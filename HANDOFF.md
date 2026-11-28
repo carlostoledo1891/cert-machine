@@ -22,6 +22,8 @@ make drift     re-hash the lift against the source lab
 
 **EARLIER (history): NOW (2026-11-25 ~22:50 UTC): ONE POD IS RUNNING — alt1te1i1gsnpy** (lean-bridge-slabC-2026-11-25, cpu3c 32 vCPU / 64 GB, US$0.96/h read from the catalog, EU-RO-1, `ssh -i ~/.ssh/id_ed25519_runpod -p 33780 root@213.173.105.97`, created 22:42:45 UTC; cap US$25 on the operator's word; agent hard stop 2026-11-26 18:00 UTC): the Lean soundness theorem for the claimbox bridge's slab C (gate LB1, work on claimbox branch bridge-lean-sound-2026-11-25, worktree ~/Projects/claimbox-lean-sound). DELETE it when the agent reports or at the stop. ω's DOI is published; δ₃'s CakeML line is on the README and the page.
 
+**NOW (2026-11-28 ~23:45 UTC): handoff on the operator's word.** No pod runs (RunPod balance US$10.14). R(3,10) paused on the ChatGPT usage limit until 1 Dec; Qwen Stages 1 + 3 done and sent to the author, not announced; grh-lean done, issue #8747 open. Everything is in the TASKS BACKLOG's START HERE and its private block (notes/handoff-private-2026-11-28.md).
+
 **EARLIER (history): NOW (2026-11-25 ~21:05 UTC): handoff on the operator's word.** ω closed (Zenodo click pending); δ₃ in HOL4 public with green CI. Everything is in the TASKS BACKLOG's START HERE and its private block (notes/handoff-private-2026-11-25.md).
 
 **EARLIER (history): NOW (2026-11-24 ~10:15 UTC): NO POD IS RUNNING** — the RH judge bmwjdc3l37zuwh was stopped on cost and deleted at about 10:10 UTC on the operator's word ("Stop it now"); the focus is the R(3,10) lane, on the Mac, with Astra (private notes). VP ≠ VNP is parked. Everything is in the TASKS BACKLOG's START HERE.
@@ -87,7 +89,20 @@ K2, C5 and KR), the bridge waiter p3 and the con-leche waiter p4. The clean pod 
 
 **RUNNING POD (2026-11-20 22:04 UTC): phden71h9yeked** (alpoge-grh-build-2026-11-20, cpu3m 32 vCPU / 256 GB, US$1.76/h, EU-RO-1) — the build of Alpöge's Lean release (notes/alpoge-grh-preregistration-2026-11-20.md, amendments A1–A11). B1 PASSED 16:55 UTC 11-21 (exit 0, 183,903 jobs, 175,188 oleans, no sorry); phase 2 restarted 17:01 under amendment A13 (challenge gate on the compiled files; log part 1 kept as _phase.log.part1); the bridge (p3) and con-leche (p4) waiters restarted with it. DELETE it when the build and the checks are pulled home; after a session restart, list pods first. Release (his answers, current): public channels only, each text on his word — one post on the Lean Zulip thread Tao's 11-20 post names, a comment on Tao's post, one X post; no Alpöge heads-up, no Palomar; announce our work with full credits, never "a replication" (A8); ceiling US$150. The page is LIVE and LISTED as a draft since 2026-11-21 03:39 UTC (e03c61a5, his word: "Listed now", no posts until final, refresh at milestones): tools/build-report-alpoge-grh.js → /reports/alpoge-grh.html; each milestone = pull, check-alpoge-grh.py --write, a dated line in corpus/alpoge-grh/page-log.json (the builder refuses if its count differs), make page R=alpoge-grh, commit, push; FINAL=1 refuses pending rows. STAGE 2 (his word 2026-11-21 ~03:20 UTC: "Two stages and let's wait for the full verifications to discuss again"): after the verification release, discuss — nothing before — the extension that organises and fills the gaps of the three 2026 claims (Alpöge, Masullo, Nielsen–Semita) as a report + paper + repo, with claimbox (its own session), the Lean intake and cert-machine; candidate items: ζ/L-function definition fidelity in Lean, con-leche as a third kernel on our export, a closure-only rebuild of the proof, a universe-level census, the Nielsen–Semita Lean intake (57ea6117), adopting instruments/rh-comparison/ (untracked, built by another session 11-21 ~03:00 UTC on Lean 4.35.0 — port to the release pin + our judges + an Astra red-team before any citation); pre-register it as A12 before anything runs.
 
-## TASKS BACKLOG — the standing menu (updated 2026-11-25 ~22:50 UTC)
+## TASKS BACKLOG — the standing menu (updated 2026-11-28 ~23:45 UTC)
+
+START HERE (2026-11-28 ~23:45 UTC; the operator: "handoff to start on the next session". Control room: Claude Opus 5.5.)
+The FULL block is in notes/handoff-private-2026-11-28.md (untracked) — read it first. First: `date -u`; list the pods (NONE
+should run); `pmset -g batt`; disk.
+  1. R(3,10): Astra lines D (G33 part b), E (W1j), F (H4) resume when the ChatGPT limit resets (1 Dec 13:59) with the saved
+     resume texts; G33 part (a) done by Claude, pending Astra's second reading. Rebuild /r310/ at the next gate.
+  2. Qwen self-rewriting: Stages 1 and 3 done (certs/qwen-self-rewriting-stage1.json, -stage3.json), sent to the first
+     author, not announced; his reply in; owed: the short reply, a report page after his quote answer, arm D on a top-up.
+  3. AI for Math Fund seed grant: SEND BY 4 DEC (outreach/aiformath-seed-2026-11/).
+  4. Strategy of 28 Nov (private block §3): fidelity referee now; mathematical physics next; quantum ground-energy
+     certificates the first physics target (qmb-ground-energy-2026-11), waiting for the operator's go.
+  5. Waiting on others: grh-lean issue #8747; Edward's files; HOL4 PR #2228; the GitHub Sponsors listing.
+
 
 START HERE (2026-11-25 ~21:05 UTC; the operator: "When safe, handoff to start a new session". Control room: Claude
 Opus 5.5.) The FULL block, with the private lanes, is in notes/handoff-private-2026-11-25.md (untracked) — read it first.
