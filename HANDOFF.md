@@ -109,6 +109,14 @@ should run); `pmset -g batt`; disk.
   4. Strategy of 28 Nov (private block §3): fidelity referee now; mathematical physics next; quantum ground-energy
      certificates the first physics target (qmb-ground-energy-2026-11), waiting for the operator's go.
   5. Waiting on others: grh-lean issue #8747; Edward's files; HOL4 PR #2228; the GitHub Sponsors listing.
+  6. PHYSICS FRONT opened 29 Nov on his word (dialog): scouts written (notes/physics-scout-2026-11-29/, private, notes/ NOT
+     git-ignored — never stage it); six targets rows (12c57d02). (a) NS UNFORCED (Alpöge–Buckmaster, 20 Nov,
+     tristanbuckmaster/navier-stokes ad53419d): an agent drafts PREREG + pod runner (corpus/ns-unforced-check/,
+     instruments/ns-unforced/), then seal, then ONE CPU pod (ceiling US$25) — needs a RunPod top-up (balance US$10.09,
+     29 Nov, no pod). Heads-up to Alpöge after the build result (draft mine, send his). (b) Quantum calibration
+     (qmb-ground-energy): Phase A agent builds instruments/qmb/ (two deciders + battery) and PREREG-draft; claim
+     narrowed (QMBCertify's own exact verifier, 21 Nov). (c) Grad-conjecture counterexamples after the NS rules are sealed.
+  7. Embraer Startup Program: packet outreach/embraer-startup-2026-11/ (SkyAudit, 10-slide deck); the form send is his.
 
 
 START HERE (2026-11-25 ~21:05 UTC; the operator: "When safe, handoff to start a new session". Control room: Claude
