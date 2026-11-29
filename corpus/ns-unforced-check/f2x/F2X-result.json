@@ -1,0 +1,207 @@
+{
+ "row": "F2X",
+ "credit": "manvirjaswal, issue #2 of tristanbuckmaster/navier-stokes, 2026-11-20",
+ "sealedBy": "A2 (7a3c4777, SEAL-A2 e519e4f0)",
+ "started": "2026-11-29T04:20:30.116Z",
+ "node": "v24.14.1",
+ "steps": {
+  "P0": {
+   "pins": {
+    "issue": {
+     "file": "~/Projects/ns-unforced-scout/issues/2.json",
+     "sha256": "2fc011e6f543562de1d56afb3eff2d68f1e6927517efa98a921c2df65a69aa08",
+     "expected": "2fc011e6f543562de1d56afb3eff2d68f1e6927517efa98a921c2df65a69aa08",
+     "ok": true
+    },
+    "paper": {
+     "file": "~/Projects/ns-unforced-scout/repo/paper/finite-time-blow-up-navier-stokes.pdf",
+     "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+     "expected": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+     "ok": true
+    },
+    "reading": {
+     "file": "~/Projects/cert-machine/corpus/ns-unforced-check/F2X-reading.md",
+     "sha256": "a6f38b6b874fa82995c40050d77d75f86ac501b0e68233b30da503b56284fbd9",
+     "expected": "a6f38b6b874fa82995c40050d77d75f86ac501b0e68233b30da503b56284fbd9",
+     "ok": true
+    }
+   },
+   "code": {
+    "instruments/interval/interval.js": "5b25b6f6039ad303d4457106f1165b85f1ed150344759a1cf92aeba64fca4f2e",
+    "instruments/interval/rational.js": "59e97fc40328adc7866f148d8ee61156810dbbcd890b4361dca697aa58d71920",
+    "instruments/interval/transcendental.js": "7d62c491ab6e79a7873f78111f666eb71924b26cc406a8758b91ebd77ad69b79",
+    "instruments/interval/algebraic.js": "bf6bbbccc41237c3519e173cf5a9439c3da59f8487b74c090f56a3c3fa57cfb0",
+    "instruments/interval/taylor2.js": "e8fe058b351adebdca8a79b3ee7e34a72ba27989b4c3103c7ef260fbefc86f2c",
+    "instruments/interval/quadrature.js": "2b2f723e6dce48b7ba136dd580597f59910c8756f48927dca6c006f039a3b577",
+    "instruments/ns-unforced/f2x/poly.js": "7cdda818f8f3fe0420bb66c8eb6e24b82d57ba5569c89c455136e80069900384",
+    "instruments/ns-unforced/f2x/field.js": "c4842c7368f24c29f4b1167eb9ef164db11d37ca40991023ca0d4f964ec5eee0",
+    "instruments/ns-unforced/f2x/engine.js": "b9de71404a26d629c4070096fcfe8835b744546f1574f033f02315804e3d3ee7",
+    "instruments/ns-unforced/f2x/worker.js": "a11adcff98a7d58051b1c18f2d62880019e6ed24041146cad7651c636b62381b",
+    "instruments/ns-unforced/f2x/par.js": "584b50ba1d023a978663b586d7c35af8826c6f887adf3443dd47cc5b15c47f1d",
+    "instruments/ns-unforced/f2x/run.js": "51815454cd3a126144c24f6b03cc21c5720c002db07c0a01d784194dc8d98bed"
+   }
+  },
+  "P1": [
+   {
+    "id": "P1.div",
+    "what": "div v ≡ 0 (polynomial factor of G is the zero polynomial)",
+    "ok": true,
+    "detail": "terms 0"
+   },
+   {
+    "id": "P1.Rstar",
+    "what": "v(R_* y) = R_* v(y) for R_* y = (y1, −y2, −y3)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "id": "P1.vr",
+    "what": "v·e_r ≡ 0",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "id": "P1.vphi",
+    "what": "v·e_φ = 2 y3 r C (r times the frame component equals 2 y3 C r²)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "id": "P1.vz",
+    "what": "v·e_z = −S",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "id": "P1.CS",
+    "what": "C² + S² = r^12 (C + iS = (y1+iy2)^6, so C = r^6 cos 6φ, S = r^6 sin 6φ)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "id": "P1.hess=lap",
+    "what": "∫|∇²v|² = ∫|Δv|² (exact Gaussian moments)",
+    "ok": true,
+    "detail": "71880 vs 71880"
+   },
+   {
+    "id": "P1.7.43",
+    "what": "(7.43): −⟨T_S v, Δv⟩ = ‖Δv‖² + ¼‖∇v‖² (exact)",
+    "ok": true,
+    "detail": "72500 vs 72500"
+   },
+   {
+    "id": "P1.gradcurl",
+    "what": "∫|∇curl v|² = ∫|Δv|² for divergence-free v (exact)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "id": "P1.grad=curl",
+    "what": "∫|∇v|² = ∫|curl v|² (exact), so Z ≡ 1 integrates |∇v|² − |curl v|² to 0",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "id": "P1.cross",
+    "what": "|∇v|² − |curl v|² = Σ ∂_i v_j ∂_j v_i pointwise (polynomial identity)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "id": "P1.P0",
+    "what": "P, P′, P″ = 0, 0, 0 at σ = 1/20 from both sides",
+    "ok": true
+   },
+   {
+    "id": "P1.P1",
+    "what": "P, P′, P″ = 1, 0, 0 at σ = 1/10 from both sides",
+    "ok": true
+   },
+   {
+    "id": "P1.Pmono",
+    "what": "s′(t) = 30 t²(1 − t)² (so 0 ≤ P ≤ 1, P nondecreasing)",
+    "ok": true
+   },
+   {
+    "id": "P1.radii",
+    "what": "σ(1/9) = 1/10 and σ(1/19) = 1/20 exactly",
+    "ok": true
+   }
+  ],
+  "P2": {
+   "positive": {
+    "mesh": "h = 2^-6, no refinement",
+    "ms": 1797,
+    "results": [
+     {
+      "integrand": "|v|²",
+      "enclosure": [
+       1252.9053282668408,
+       1254.697692700555
+      ],
+      "exact": [
+       1253.8015104836961,
+       1253.8015104836984
+      ],
+      "exactK": "130",
+      "contains": true
+     },
+     {
+      "integrand": "|∇v|²",
+      "enclosure": [
+       23883.425481469047,
+       23953.924456985853
+      ],
+      "exact": [
+       23918.674969227435,
+       23918.674969227475
+      ],
+      "exactK": "2480",
+      "contains": true
+     },
+     {
+      "integrand": "|∇v|²−|curl v|²",
+      "enclosure": [
+       -18.45678934450764,
+       18.456789344511936
+      ],
+      "exact": [
+       -5e-324,
+       5e-324
+      ],
+      "exactK": "0",
+      "contains": true
+     }
+    ]
+   },
+   "redRemainder": [
+    {
+     "integrand": "|v|²",
+     "enclosure": [
+      1253.80151048358,
+      1253.8015104838166
+     ],
+     "misses": false
+    },
+    {
+     "integrand": "|∇v|²",
+     "enclosure": [
+      23918.67496922513,
+      23918.674969229793
+     ],
+     "misses": false
+    }
+   ]
+  }
+ },
+ "verdicts": {},
+ "stops": [
+  {
+   "rule": "SX-2",
+   "why": "the remainder-dropped red control stayed green",
+   "at": "2026-11-29T04:20:33.355Z"
+  }
+ ],
+ "finished": "2026-11-29T04:20:33.355Z"
+}

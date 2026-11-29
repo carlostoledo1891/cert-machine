@@ -1,0 +1,27 @@
+[2026-11-29T04:20:30.123Z +0.0s] P0 integrity
+[2026-11-29T04:20:30.124Z +0.0s]   issue OK 2fc011e6f543562de1d56afb3eff2d68f1e6927517efa98a921c2df65a69aa08
+[2026-11-29T04:20:30.126Z +0.0s]   paper OK 4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901
+[2026-11-29T04:20:30.127Z +0.0s]   reading OK a6f38b6b874fa82995c40050d77d75f86ac501b0e68233b30da503b56284fbd9
+[2026-11-29T04:20:30.127Z +0.0s] P1 exact preconditions
+[2026-11-29T04:20:30.134Z +0.0s]   OK   P1.div div v ≡ 0 (polynomial factor of G is the zero polynomial)
+[2026-11-29T04:20:30.134Z +0.0s]   OK   P1.Rstar v(R_* y) = R_* v(y) for R_* y = (y1, −y2, −y3)
+[2026-11-29T04:20:30.134Z +0.0s]   OK   P1.vr v·e_r ≡ 0
+[2026-11-29T04:20:30.134Z +0.0s]   OK   P1.vphi v·e_φ = 2 y3 r C (r times the frame component equals 2 y3 C r²)
+[2026-11-29T04:20:30.134Z +0.0s]   OK   P1.vz v·e_z = −S
+[2026-11-29T04:20:30.134Z +0.0s]   OK   P1.CS C² + S² = r^12 (C + iS = (y1+iy2)^6, so C = r^6 cos 6φ, S = r^6 sin 6φ)
+[2026-11-29T04:20:30.134Z +0.0s]   OK   P1.hess=lap ∫|∇²v|² = ∫|Δv|² (exact Gaussian moments)
+[2026-11-29T04:20:30.134Z +0.0s]   OK   P1.7.43 (7.43): −⟨T_S v, Δv⟩ = ‖Δv‖² + ¼‖∇v‖² (exact)
+[2026-11-29T04:20:30.134Z +0.0s]   OK   P1.gradcurl ∫|∇curl v|² = ∫|Δv|² for divergence-free v (exact)
+[2026-11-29T04:20:30.134Z +0.0s]   OK   P1.grad=curl ∫|∇v|² = ∫|curl v|² (exact), so Z ≡ 1 integrates |∇v|² − |curl v|² to 0
+[2026-11-29T04:20:30.134Z +0.0s]   OK   P1.cross |∇v|² − |curl v|² = Σ ∂_i v_j ∂_j v_i pointwise (polynomial identity)
+[2026-11-29T04:20:30.134Z +0.0s]   OK   P1.P0 P, P′, P″ = 0, 0, 0 at σ = 1/20 from both sides
+[2026-11-29T04:20:30.134Z +0.0s]   OK   P1.P1 P, P′, P″ = 1, 0, 0 at σ = 1/10 from both sides
+[2026-11-29T04:20:30.134Z +0.0s]   OK   P1.Pmono s′(t) = 30 t²(1 − t)² (so 0 ≤ P ≤ 1, P nondecreasing)
+[2026-11-29T04:20:30.135Z +0.0s]   OK   P1.radii σ(1/9) = 1/10 and σ(1/19) = 1/20 exactly
+[2026-11-29T04:20:30.135Z +0.0s] P2 engine controls
+[2026-11-29T04:20:31.948Z +1.8s]   positive |v|² CONTAINS exact [1252.9053282668408,1254.697692700555] exact [1253.8015104836961,1253.8015104836984]
+[2026-11-29T04:20:31.949Z +1.8s]   positive |∇v|² CONTAINS exact [23883.425481469047,23953.924456985853] exact [23918.674969227435,23918.674969227475]
+[2026-11-29T04:20:31.949Z +1.8s]   positive |∇v|²−|curl v|² CONTAINS exact [-18.45678934450764,18.456789344511936] exact [-5e-324,5e-324]
+[2026-11-29T04:20:33.355Z +3.2s]   red remainder |v|² CONTAINS (bad) [1253.80151048358,1253.8015104838166]
+[2026-11-29T04:20:33.355Z +3.2s]   red remainder |∇v|² CONTAINS (bad) [23918.67496922513,23918.674969229793]
+[2026-11-29T04:20:33.355Z +3.2s] STOP SX-2 the remainder-dropped red control stayed green
