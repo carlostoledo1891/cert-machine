@@ -102,6 +102,8 @@ should run); `pmset -g batt`; disk.
      SENT-2026-11-29.md). Decision "within 4 weeks". Owed: the bridge's prior-art scout (Dedukti, hol2dk, OpenTheory) + its targets row.
      A SECOND seed proposal SENT ~00:40 UTC (quantum ground-energy certificates, qmb-ground-energy-2026-11; US$49,300, PI 50%;
      outreach/aiformath-seed-2026-11/second-qmb/). If both are funded: #1 drops to 50% FTE, as its Personnel line promises.
+     Anthropic AI for Science SENT ~00:55 UTC 29 Nov (US$50,000 credits, both lanes; outreach/anthropic-ai4science-2026-11/);
+     reviewed the first Monday of each month, no reply if declined.
   4. Strategy of 28 Nov (private block §3): fidelity referee now; mathematical physics next; quantum ground-energy
      certificates the first physics target (qmb-ground-energy-2026-11), waiting for the operator's go.
   5. Waiting on others: grh-lean issue #8747; Edward's files; HOL4 PR #2228; the GitHub Sponsors listing.
