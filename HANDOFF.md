@@ -117,6 +117,16 @@ should run); `pmset -g batt`; disk.
      (qmb-ground-energy): Phase A agent builds instruments/qmb/ (two deciders + battery) and PREREG-draft; claim
      narrowed (QMBCertify's own exact verifier, 21 Nov). (c) Grad-conjecture counterexamples after the NS rules are sealed.
   7. Embraer Startup Program: packet outreach/embraer-startup-2026-11/ (SkyAudit, 10-slide deck); the form send is his.
+  8. STATE 29 Nov ~04:30 UTC (his dialog answers; top-up ~US$110 promised for 30 Nov; balance US$10.09, no pod):
+     (a) NS unforced: SEALED f9b3d96a + SEAL-0 a353a0ca; A2 (F2X reading) 7a3c4777 + SEAL-A2 e519e4f0; F1 reader 1
+     (Claude) sealed by hash f290b959 (file withheld until Astra's reading, Mon 1 Dec after 13:59 local); F2X Phase 2
+     computing on the Mac (8 h cap). After the top-up: read balance, write the pod's start conditions as A3, create cpu3m
+     16/128/200 (ceiling US$25), run instruments/ns-unforced/run-pod.sh at the sealed commit. Heads-up to Alpöge after B1.
+     (b) Weight-edit lane (our own edits to Qwen3.5-27B; agent arm Claude+Astra + SELF arm; bar W-a..W-d + outside
+     replay by the paper's authors after a first result): drafts in notes/weight-edits-2026-11-29/ + instruments/weight-edits/
+     (untracked); ceilings 1a US$32 (approved), 1b US$35, 1c US$28, 2 US$92, 3 US$57 — each later one on his word;
+     Astra red-teams Mon 1 Dec (RED-TEAM-BRIEF.md), then seal (rules + self-proposer-prompt template sha 625d41f5… +
+     family.py), salts/passphrase his. (c) Qwen arm D after the top-up. (d) Quantum phase A agent still building.
 
 
 START HERE (2026-11-25 ~21:05 UTC; the operator: "When safe, handoff to start a new session". Control room: Claude
