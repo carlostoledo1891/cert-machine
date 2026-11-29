@@ -104,7 +104,7 @@ should run); `pmset -g batt`; disk.
      outreach/aiformath-seed-2026-11/second-qmb/). If both are funded: #1 drops to 50% FTE, as its Personnel line promises.
      Anthropic AI for Science SENT ~00:55 UTC 29 Nov (US$50,000 credits, both lanes; outreach/anthropic-ai4science-2026-11/);
      reviewed the first Monday of each month, no reply if declined.
-     BlueDot Rapid SENT ~01:45 UTC 29 Nov (Qwen self-improvement audit series, US$11,100, 3 months half time;
+     BlueDot Rapid SENT ~01:20 UTC 29 Nov (Qwen self-improvement audit series, US$11,100, 3 months half time;
      outreach/bluedot-rapid-qwen-2026-11/); decision in about 5 days. Promised: three more claims by a pre-registered rule.
   4. Strategy of 28 Nov (private block §3): fidelity referee now; mathematical physics next; quantum ground-energy
      certificates the first physics target (qmb-ground-energy-2026-11), waiting for the operator's go.
