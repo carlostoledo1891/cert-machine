@@ -1737,6 +1737,66 @@
    "open": "An independent, pre-registered check at 72fead10 of BOTH editions: build, #print axioms, Comparator with its real sandbox against OUR Mathlib-only challenge (and theirs), nanoda, con-leche, Lean's fresh replay, planted controls, our textbook bridge (CHAR) re-run at the new Mathlib, the two editions proving the same five statements, and the list of declarations the five theorems never use (their README's 'several hundred', named) — the last one a cleanup contribution.",
    "cost": "Estimated (not measured): readable edition on cpu3m 16 vCPU / 128 GB at US$0.88/h, ~6–10 h; compact smaller. ~US$10–15 for both, cap to be set by the operator.",
    "next": "Pre-register (corpus/grh-lean-check/PREREG.md, sealed before any run), then a pod on the operator's word; the community texts are facts sheets he writes (no LLM comments on Zulip/GitHub)."
+  },
+  {
+   "id": "navier-stokes-unforced-alpoge-buckmaster-2026-11",
+   "name": "Alpöge & Buckmaster, 'Finite-time blow-up for the Navier–Stokes equations' (20 Nov 2026; github.com/tristanbuckmaster/navier-stokes @ ad53419d): UNFORCED blow-up from smooth compactly supported data on R^3 and smooth data on T^3, claimed to prove Fefferman's (C) and (D); 79-page paper plus Lean v4.33.1 (~2,270 files, ~600,000 lines); the profile comes from a numerical certificate (sha256 3f7a335b84b6c7631742cacc5343dfcd11cf72f5221ff79b2b9268790b4b22c5, 'will be released soon') checked by 128-bit Arb/FLINT interval arithmetic outside the formalization. Companion: Alpöge, Buckmaster, Coiculescu, unforced 3D Euler on T^3 (cims.nyu.edu/~tristanb/cc.pdf; github.com/mcoiculescu/EulerBlowupPublic, Lean v4.34.0-rc2).",
+   "scouted": "2026-11-29",
+   "verdict": "OPEN — nothing in this repository mentions it before this scout. Decidable now: the patched package's build (the README: 'The patched package was not rebuilt when this repository was assembled'), a second-kernel Comparator run (comparator-certificate.json has \"enable_nanoda\": false), and fidelity of Challenge.lean and CellSystemCondition. Decidable on release: the certificate's hash and its 15 Appendix-B conditions in a non-Arb interval decider. PARTLY OCCUPIED on the statement face only: rocqwash issue #22 (statement-face audit, no build, no kernel, no certificate); issue #2 found a printed-vs-Lean join condition gap in Prop. B.1 (Lean has plane_joins); issue #7 offers an Arb verifier shell with a malformed URL (untrusted, not independent).",
+   "finding": "Paper sha256 4a01929b2f8a5956…69901 (1,615,293 bytes, my download). README: the formalization contains no data; the 128-bit Arb/FLINT check is not in the repository; the formal Theorem 7.1 stops at a weak profile; 13 definition differences between the formal and printed certificate were 'made by reading them, and not a formal statement'. Repo: created 2026-11-20T10:40Z, 456 stars, 7 open issues, no LICENSE. Issues #2/#3 (20 Nov) unanswered; #6 (28 Nov) asks for the certificate. Tao: strategy 'broadly clear' [secondary].",
+   "measured": "Nothing run. Only the paper PDF and the Euler PDF were downloaded (scratchpad) and the README, the issues and one comparator config read.",
+   "next": "If picked (recommended FIRST of the physics front): Phase 0 now — the patched build plus #print axioms plus Linux Comparator with nanoda on a CPU pod (64–128 GB, ~half a day, estimate); a fidelity table against Fefferman (C)/(D) reusing the September rows; a pre-registered, red-controlled Appendix-B decider in our own interval arithmetic. Phase 1 on release — sha256, then decide each condition. Euler companion Lean (132k lines per rocqwash) on the Mac in parallel as calibration. Sends are the operator's.",
+   "note": "Scouted on the physics-front brief of 2026-11-29; facts from primary pages unless marked secondary; see notes/physics-scout-2026-11-29/CLAIMS.md."
+  },
+  {
+   "id": "openai-yang-mills-family-2026-11",
+   "name": "OpenAI's Lean constructions assessed by the Gross-led yang-mills-group: pure Yang–Mills existence via Wilson scaling limit, Wightman axioms, no mass gap, no uniqueness (received 27 Oct; OpenAI-YM-20261028); YM perturbative matching (4 Nov; OpenAI-YM-20261104); massive QCD, SU(3) with six flavours (4 Nov; OpenAI-QCD-20261104, 7,594 modules); chiral SU(5) with three generations, UV coefficient 43/3 (15 Nov; OpenAI-chiral-20261115, 16,523 Lean files).",
+   "scouted": "2026-11-29",
+   "verdict": "OPEN for an independent replay and fidelity read — PARTLY OCCUPIED by the claimant-appointed group, which ran Comparator on all of it and two kernels (con-ron) on chiral SU(5) only. Its own records: the October checks 'used pinned upstream tools in macOS development mode, without Linux/Landrun isolation or an external kernel'; the QCD runs 'used macOS without the supplied Linux isolation'; chiral 'fresh export hashes differ from OpenAI's recorded hashes … the cause remains unresolved'. hairer/humanise-yang-mills: 'A full build, axiom audit, and line-by-line mathematical audit are still outstanding.'",
+   "finding": "Repos (github.com/yang-mills-group): YM (created 10 Nov, 85 stars), OpenAI-YM-20261028 (9,508 archive files), OpenAI-YM-20261104, OpenAI-QCD-20261104, OpenAI-chiral-20261115, QCD, chiral, submissions, OpenAI-informal-20261027 and -20261115; most made public 24–25 Nov with 2–3 stars. The group's scope note: the OS bridge 'concerns that scalar family, not a separately specified all-field OS interface' — the fidelity question. SciAm (11 Nov): committee led by David Gross; 'We do not claim to fully understand the proof yet.' Critics: Woit (blog), Armstrong (open review), Hairer (selection) [secondary].",
+   "measured": "Nothing run; READMEs, the checks scope and the evidence README read via the GitHub API.",
+   "next": "If picked: a fresh Linux build plus Comparator with a real sandbox plus nanoda/lean4lean for the October and November existence theorems (pod; Matching needs a raised vm.max_map_count); a deterministic re-export to decide the chiral hash mismatch; a Clay (Jaffe–Witten) and OS/Wightman fidelity table of the Lean definitions; Craig's arXiv:2610.09093 Lean (Zenodo 10.5281/zenodo.23196062) as a chiral cross-check. Second lane after the unforced Navier–Stokes.",
+   "note": "Scouted on the physics-front brief of 2026-11-29; see notes/physics-scout-2026-11-29/CLAIMS.md."
+  },
+  {
+   "id": "grad-conjecture-counterexamples-2026-09",
+   "name": "Counterexamples to Grad's 1967 conjecture: Landreman arXiv:2609.26742 (explicit analytic non-axisymmetric MHD equilibria with nested flux surfaces, 'discovered using … GPT-6 Astra Pro'); Issan, Citrin, Landreman, Tracey arXiv:2610.07304 (Google DeepMind, Gemini 4 agents; without stellarator symmetry); Gómez-Serrano, Liehr, Taylor arXiv:2609.24739 (smooth solutions in a solid torus for every large N, Lean 4 via GPT/Claude models).",
+   "scouted": "2026-11-29",
+   "verdict": "OPEN — no independent exact check found (2 searches). The claimants self-checked: Landreman 'All equations were confirmed manually'; the repository notebooks check div B, B·∇ψ and force balance; Issan et al.: 'independently re-derived and checked symbolically by the authors', with Gemini-written verification code. The Lean build of 2609.24739 was reproduced once by an outsider (lukasliehr/Grad-Conjecture issue #1, standard axioms), with no second kernel.",
+   "finding": "github.com/landreman/analytic_3d_equilibria (41 stars; includes 'the original prompt and chat with GPT-6 Astra Pro'); github.com/lukasliehr/Grad-Conjecture (Lean v4.33.1, Comparator folder; issue #1: two packaging checks fail at 1b2d0c1); 2610.07304 links no repository.",
+   "measured": "Nothing run.",
+   "next": "If picked: a clean-room exact check of the closed forms (identities in a CAS of our own choosing plus interval arithmetic for ∇p ≠ 0 off the axis and the nesting of surfaces on a parameter box), Mac, 1–2 days; then a two-kernel replay of Grad-Conjecture plus a fidelity read of which Grad statement is refuted. The fastest first public physics verdict.",
+   "note": "Scouted on the physics-front brief of 2026-11-29; see notes/physics-scout-2026-11-29/CLAIMS.md."
+  },
+  {
+   "id": "anthropic-modular-bootstrap-2026-11",
+   "name": "Anthropic, 'Claude solves two open problems in black-hole physics' (17 Nov 2026): the spinless modular bootstrap at large c, Δ1 ≤ c/Λ_V + o(c) with Λ_V = 12π²/(π² + 4 arcsinh²(1)) ≈ 9.1266, optimal in its class, plus an explicit functional with Δ1 < c/Λ_V + 0.483 c^{1/3} + O(1) (hexagonmath.org/2611.00174v1); and the weak-coupling Hawking–Page transition (hexagonmath.org/2611.00175v1).",
+   "scouted": "2026-11-29",
+   "verdict": "OPEN with NEEDS DATA — the post says the bootstrap result was 'formally verified in Lean … in September', but no Lean repository, code or data is linked. Checked so far only by an unnamed physicist and further Claude agents. Made with Claude: a check here is independent by procedure only.",
+   "finding": "Prior ranges: Hellerman c/6 (2009), numerical ~c/9.1, Hartman–Mazáč–Rastelli proven c/8.5 (per the post). The abstract gives the prior range for the optimal slope as roughly 8.503 to 12. Numerics up to c = 2048 support a conjecture on the c^{1/3} coefficient.",
+   "measured": "Nothing run.",
+   "next": "If picked: read the preprint for the explicit functional; decide its positivity with interval arithmetic; re-solve finite-c bounds with exact rounding; ask for the Lean (the send is the operator's).",
+   "note": "Scouted on the physics-front brief of 2026-11-29; see notes/physics-scout-2026-11-29/CLAIMS.md."
+  },
+  {
+   "id": "lgt-two-sided-sdp-2026-10",
+   "name": "Vallée, Kelman, Mildenberger, Tura, Emonts, 'Two-Sided Bounds on Ground State Properties in Lattice Gauge Theories', arXiv:2610.06272 (v1 5 Oct 2026): 'certified intervals' for Z2 LGT ground energies (0.04% spread at 129 sites in 1D; 2.08% at 97 sites, a 7x8 lattice, in 2D) and bounds on Wilson loops; with Lin, Rivera Cardoso, Bondesan arXiv:2609.40336 (local relaxation hierarchies, message passing; code github.com/rick1924/gse-message-passing).",
+   "scouted": "2026-11-29",
+   "verdict": "OPEN, NEEDS DATA — the bounds are MOSEK floats ('relative duality gap below 2 × 10^-5'), with no rational rounding; the Zenodo record 10.5281/zenodo.22872270 is a single 30,018-byte data.zip (plots), so no dual matrices to decide. Not AI-made. 2609.40336 released code but no result numbers: a tool, not a target.",
+   "finding": "The same exact PSD-rounding decider as qmb-ground-energy-2026-11; the upper end of the interval presumably needs an exact or interval MPS energy.",
+   "measured": "Nothing run.",
+   "next": "Fold into qmb-ground-energy-2026-11 when the operator says go: reproduce one 1D row with our own SDP, round and decide exactly; ask the authors for the dual solutions (his send).",
+   "note": "Scouted on the physics-front brief of 2026-11-29; see notes/physics-scout-2026-11-29/CLAIMS.md."
+  },
+  {
+   "id": "deepmind-formal-quantum-programs-2026-11",
+   "name": "Google DeepMind and Google Quantum AI, 'Discovering formally verified quantum programs with AI', arXiv:2611.09822 (v1 6 Nov, v3 16 Nov 2026): Gemini 4 agents synthesise Lean-verified quantum programs; claimed gains of 290x (arithmetic), 12x (fusion simulation), 8x (photochemistry), 2.5x (drug metabolism), 2.57x (parallel search). Lean: github.com/google-deepmind/formal-quantum-computation (discoveries branch), built on Mathlib and physlib QuantumInfo.",
+   "scouted": "2026-11-29",
+   "verdict": "OPEN for fidelity (does the Lean cost model count what the cited baselines count?) — the community is active (9 issues by 29 Nov, some lowering costs further, e.g. #7 369,800 -> 366,200); no fidelity audit of the baseline comparisons found.",
+   "finding": "Repo created 2026-11-14, 119 stars, pushed 2026-11-23.",
+   "measured": "Nothing run.",
+   "next": "Low priority: a two-kernel replay of the discoveries branch plus a cost-model fidelity read for the 12x fusion row.",
+   "note": "Scouted on the physics-front brief of 2026-11-29; see notes/physics-scout-2026-11-29/CLAIMS.md."
   }
  ]
 }
