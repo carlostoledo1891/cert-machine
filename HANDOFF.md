@@ -98,7 +98,8 @@ should run); `pmset -g batt`; disk.
      resume texts; G33 part (a) done by Claude, pending Astra's second reading. Rebuild /r310/ at the next gate.
   2. Qwen self-rewriting: Stages 1 and 3 done (certs/qwen-self-rewriting-stage1.json, -stage3.json), sent to the first
      author, not announced; his reply in; owed: the short reply, a report page after his quote answer, arm D on a top-up.
-  3. AI for Math Fund seed grant: SEND BY 4 DEC (outreach/aiformath-seed-2026-11/).
+  3. AI for Math Fund seed grant: SENT 29 Nov ~00:25 UTC (US$87,300, 12 months; what was sent: outreach/aiformath-seed-2026-11/
+     SENT-2026-11-29.md). Decision "within 4 weeks". Owed: the bridge's prior-art scout (Dedukti, hol2dk, OpenTheory) + its targets row.
   4. Strategy of 28 Nov (private block §3): fidelity referee now; mathematical physics next; quantum ground-energy
      certificates the first physics target (qmb-ground-energy-2026-11), waiting for the operator's go.
   5. Waiting on others: grh-lean issue #8747; Edward's files; HOL4 PR #2228; the GitHub Sponsors listing.
