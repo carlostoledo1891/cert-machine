@@ -1,0 +1,115 @@
+[2026-11-29T09:12:55.730Z +0.0s] P0 integrity
+[2026-11-29T09:12:55.731Z +0.0s]   issue OK 2fc011e6f543562de1d56afb3eff2d68f1e6927517efa98a921c2df65a69aa08
+[2026-11-29T09:12:55.733Z +0.0s]   paper OK 4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901
+[2026-11-29T09:12:55.733Z +0.0s]   reading OK a6f38b6b874fa82995c40050d77d75f86ac501b0e68233b30da503b56284fbd9
+[2026-11-29T09:12:55.734Z +0.0s]   code instruments/interval/interval.js 5b25b6f6039ad303d4457106f1165b85f1ed150344759a1cf92aeba64fca4f2e
+[2026-11-29T09:12:55.734Z +0.0s]   code instruments/interval/rational.js 59e97fc40328adc7866f148d8ee61156810dbbcd890b4361dca697aa58d71920
+[2026-11-29T09:12:55.734Z +0.0s]   code instruments/interval/transcendental.js 7d62c491ab6e79a7873f78111f666eb71924b26cc406a8758b91ebd77ad69b79
+[2026-11-29T09:12:55.734Z +0.0s]   code instruments/interval/algebraic.js bf6bbbccc41237c3519e173cf5a9439c3da59f8487b74c090f56a3c3fa57cfb0
+[2026-11-29T09:12:55.734Z +0.0s]   code instruments/interval/taylor2.js e8fe058b351adebdca8a79b3ee7e34a72ba27989b4c3103c7ef260fbefc86f2c
+[2026-11-29T09:12:55.734Z +0.0s]   code instruments/interval/quadrature.js 2b2f723e6dce48b7ba136dd580597f59910c8756f48927dca6c006f039a3b577
+[2026-11-29T09:12:55.734Z +0.0s]   code instruments/ns-unforced/f2x/poly.js 7cdda818f8f3fe0420bb66c8eb6e24b82d57ba5569c89c455136e80069900384
+[2026-11-29T09:12:55.734Z +0.0s]   code instruments/ns-unforced/f2x/field.js c4842c7368f24c29f4b1167eb9ef164db11d37ca40991023ca0d4f964ec5eee0
+[2026-11-29T09:12:55.735Z +0.0s]   code instruments/ns-unforced/f2x/engine.js b9de71404a26d629c4070096fcfe8835b744546f1574f033f02315804e3d3ee7
+[2026-11-29T09:12:55.735Z +0.0s]   code instruments/ns-unforced/f2x/worker.js a11adcff98a7d58051b1c18f2d62880019e6ed24041146cad7651c636b62381b
+[2026-11-29T09:12:55.735Z +0.0s]   code instruments/ns-unforced/f2x/par.js 584b50ba1d023a978663b586d7c35af8826c6f887adf3443dd47cc5b15c47f1d
+[2026-11-29T09:12:55.735Z +0.0s]   code instruments/ns-unforced/f2x/polar.js 70de807dba8afd09288607ea4c51a1d3e634dc043316ac92d8b623f602cb9101
+[2026-11-29T09:12:55.735Z +0.0s]   code instruments/ns-unforced/f2x/polarpar.js 88c8cfc0e1269546df9bdcf6060b577942616643c4eb3bd922519891e9dc602f
+[2026-11-29T09:12:55.735Z +0.0s]   code instruments/ns-unforced/f2x/ball.js 3bf9f71b5b46d2c4af48092041939c0cac672c9be69e19194e3a8ebf004e5c73
+[2026-11-29T09:12:55.735Z +0.0s]   code instruments/ns-unforced/f2x/run2.js 223468caf026c527055fe28d7a2f50d794d9f73600d20086271d0510cb89fa53
+[2026-11-29T09:12:55.735Z +0.0s] P1 exact preconditions
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.div div v ≡ 0 (polynomial factor of G is the zero polynomial)
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.Rstar v(R_* y) = R_* v(y) for R_* y = (y1, −y2, −y3)
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.vr v·e_r ≡ 0
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.vphi v·e_φ = 2 y3 r C (r times the frame component equals 2 y3 C r²)
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.vz v·e_z = −S
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.CS C² + S² = r^12 (C + iS = (y1+iy2)^6, so C = r^6 cos 6φ, S = r^6 sin 6φ)
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.hess=lap ∫|∇²v|² = ∫|Δv|² (exact Gaussian moments)
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.7.43 (7.43): −⟨T_S v, Δv⟩ = ‖Δv‖² + ¼‖∇v‖² (exact)
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.gradcurl ∫|∇curl v|² = ∫|Δv|² for divergence-free v (exact)
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.grad=curl ∫|∇v|² = ∫|curl v|² (exact), so Z ≡ 1 integrates |∇v|² − |curl v|² to 0
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.cross |∇v|² − |curl v|² = Σ ∂_i v_j ∂_j v_i pointwise (polynomial identity)
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.P0 P, P′, P″ = 0, 0, 0 at σ = 1/20 from both sides
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.P1 P, P′, P″ = 1, 0, 0 at σ = 1/10 from both sides
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.Pmono s′(t) = 30 t²(1 − t)² (so 0 ≤ P ≤ 1, P nondecreasing)
+[2026-11-29T09:12:55.743Z +0.0s]   OK   P1.radii σ(1/9) = 1/10 and σ(1/19) = 1/20 exactly
+[2026-11-29T09:12:55.744Z +0.0s] P2 controls
+[2026-11-29T09:12:58.008Z +2.3s]   2D positive |v|² CONTAINS exact [1252.9053282668408,1254.697692700555]
+[2026-11-29T09:12:58.008Z +2.3s]   2D positive |∇v|² CONTAINS exact [23883.425481469047,23953.924456985853]
+[2026-11-29T09:12:58.008Z +2.3s]   2D positive |∇v|²−|curl v|² CONTAINS exact [-18.45678934450764,18.456789344511936]
+[2026-11-29T09:12:58.364Z +2.6s]   A3.1 red |v|² dropped MISSES (good) kept CONTAINS (good)
+[2026-11-29T09:12:58.364Z +2.6s]   A3.1 red |∇v|² dropped MISSES (good) kept CONTAINS (good)
+[2026-11-29T09:12:58.830Z +3.1s]   red tail MISSES (good)
+[2026-11-29T09:12:59.788Z +4.1s]   2D Hessian vs AD: 14000 cells, 0 + 0 disjoint; planted caught on 11421
+[2026-11-29T09:13:02.486Z +6.8s]   polar positive |v|² CONTAINS exact [1253.8014873872735,1253.8015335801128]
+[2026-11-29T09:13:02.487Z +6.8s]   polar positive |∇v|² CONTAINS exact [23918.67439811721,23918.67554033763]
+[2026-11-29T09:13:02.487Z +6.8s]   polar positive |∇v|²−|curl v|² CONTAINS exact [-0.0005861579179675865,0.0005861579312060877]
+[2026-11-29T09:13:10.231Z +14.5s]   polar driver vs quadrature.js: true, true, true
+[2026-11-29T09:13:10.237Z +14.5s]   polar red (remainder dropped, K = 2, 4): miss, miss, miss, miss, miss, miss
+[2026-11-29T09:13:13.311Z +17.6s]   ρ = 1 Hessian vs AD: 12256 cells, 0 disjoint; planted caught on 12088
+[2026-11-29T09:13:13.312Z +17.6s] P3 enclosures
+[2026-11-29T09:13:13.313Z +17.6s]   (a) K = 8508892/125 K(7.43) = 8508892/125 enclosure [656520.7164395469,656520.7164395483]
+[2026-11-29T09:13:48.613Z +52.9s]   (b′) [904.4182736998705,904.4182740207427] width 3.2087223189591896e-7 K = 2^18 ms 35287
+[2026-11-29T09:13:48.872Z +53.1s]    (b) polar K = 2^10 ms 245 {"mid":1024,"range":0} width 1.097641265870152
+[2026-11-29T09:13:49.167Z +53.4s]    (b) polar K = 2^11 ms 281 {"mid":2048,"range":0} width 0.1960360007226427
+[2026-11-29T09:13:49.530Z +53.8s]    (b) polar K = 2^12 ms 348 {"mid":4096,"range":0} width 0.03930783106659419
+[2026-11-29T09:13:50.090Z +54.4s]    (b) polar K = 2^13 ms 547 {"mid":8192,"range":0} width 0.008617937642839024
+[2026-11-29T09:13:50.973Z +55.2s]    (b) polar K = 2^14 ms 868 {"mid":16384,"range":0} width 0.0020034941667290695
+[2026-11-29T09:13:52.492Z +56.8s]    (b) polar K = 2^15 ms 1505 {"mid":32768,"range":0} width 0.0004820067160835606
+[2026-11-29T09:13:55.169Z +59.4s]    (b) polar K = 2^16 ms 2663 {"mid":65536,"range":0} width 0.00011814467995918676
+[2026-11-29T09:14:00.248Z +64.5s]    (b) polar K = 2^17 ms 5065 {"mid":131072,"range":0} width 0.00002924370278378774
+[2026-11-29T09:14:10.448Z +74.7s]    (b) polar K = 2^18 ms 10186 {"mid":262144,"range":0} width 0.000007278371867869282
+[2026-11-29T09:14:30.891Z +95.2s]    (b) polar K = 2^19 ms 20428 {"mid":524288,"range":0} width 0.0000018232479988000705
+[2026-11-29T09:15:13.153Z +137.4s]    (b) polar K = 2^20 ms 42244 {"mid":1048576,"range":0} width 4.7143441861408064e-7
+[2026-11-29T09:16:46.204Z +230.5s]    (b) polar K = 2^21 ms 93029 {"mid":2097152,"range":0} width 1.4986937912908616e-7
+[2026-11-29T09:20:09.034Z +433.3s]    (b) polar K = 2^22 ms 202809 {"mid":4194304,"range":0} width 1.0129940619663103e-7
+[2026-11-29T09:20:09.961Z +434.2s]    (b) ball ρ ≤ 1/9: [[4.115172443190273e-17,2.245597928466424e-16],[-8.358219430837906e-14,-3.568231966463688e-14],[-8.37875499316246e-14,-3.57426755585292e-14]] {"cells":2048,"origin":2,"mid":1332,"zero":714}
+[2026-11-29T09:20:13.316Z +437.6s]    (b) 2D floor 0 ms 3340 overlaps polar: true,true,true
+[2026-11-29T09:20:21.172Z +445.4s]    (b) 2D floor 1 ms 7841 overlaps polar: true,true,true
+[2026-11-29T09:20:46.178Z +470.4s]    (b) 2D floor 2 ms 24988 overlaps polar: true,true,true
+[2026-11-29T09:22:21.379Z +565.6s]    (b) 2D floor 3 ms 95184 overlaps polar: true,true,true
+[2026-11-29T09:22:21.569Z +565.8s]    (b) route 2 polar K = 2^10 ms 175 {"mid":1024,"range":0} width 0.009638999654768554
+[2026-11-29T09:22:21.808Z +566.1s]    (b) route 2 polar K = 2^11 ms 224 {"mid":2048,"range":0} width 0.0017616666949535897
+[2026-11-29T09:22:22.188Z +566.5s]    (b) route 2 polar K = 2^12 ms 364 {"mid":4096,"range":0} width 0.00036079782334041965
+[2026-11-29T09:22:22.716Z +567.0s]    (b) route 2 polar K = 2^13 ms 512 {"mid":8192,"range":0} width 0.00008031542652631174
+[2026-11-29T09:22:23.535Z +567.8s]    (b) route 2 polar K = 2^14 ms 801 {"mid":16384,"range":0} width 0.000018847055759607656
+[2026-11-29T09:22:25.003Z +569.3s]    (b) route 2 polar K = 2^15 ms 1450 {"mid":32768,"range":0} width 0.000004558024873091426
+[2026-11-29T09:22:27.528Z +571.8s]    (b) route 2 polar K = 2^16 ms 2509 {"mid":65536,"range":0} width 0.0000011203329570719234
+[2026-11-29T09:22:32.293Z +576.6s]    (b) route 2 polar K = 2^17 ms 4746 {"mid":131072,"range":0} width 2.777472261072944e-7
+[2026-11-29T09:22:41.887Z +586.2s]    (b) route 2 polar K = 2^18 ms 9574 {"mid":262144,"range":0} width 6.926109108462697e-8
+[2026-11-29T09:22:41.921Z +586.2s]    (b) route 2 ball ρ ≤ 1/9: [[-4.3031727177233173e-13,4.218883273474133e-13]] {"cells":2048,"origin":2,"range":1332,"zero":714}
+[2026-11-29T09:22:44.171Z +588.4s]    (b) route 2 2D floor 0 ms 2230 overlaps polar: true
+[2026-11-29T09:22:48.582Z +592.9s]    (b) route 2 2D floor 1 ms 4391 overlaps polar: true
+[2026-11-29T09:23:01.277Z +605.5s]    (b) route 2 2D floor 2 ms 12678 overlaps polar: true
+[2026-11-29T09:23:41.737Z +646.0s]    (b) route 2 2D floor 3 ms 40444 overlaps polar: true
+[2026-11-29T09:23:41.738Z +646.0s]   route 2 + (b′) [872.7188805936139,872.7188809837482] overlaps (b): true
+[2026-11-29T09:23:42.037Z +646.3s]    (c) polar K = 2^10 ms 281 {"mid":1518,"range":38} width 0.047709464324668716
+[2026-11-29T09:23:42.447Z +646.7s]    (c) polar K = 2^11 ms 393 {"mid":2504,"range":38} width 0.00890411865523788
+[2026-11-29T09:23:42.948Z +647.2s]    (c) polar K = 2^12 ms 485 {"mid":4514,"range":38} width 0.001857853632060369
+[2026-11-29T09:23:43.659Z +647.9s]    (c) polar K = 2^13 ms 693 {"mid":8572,"range":38} width 0.00041888641331411236
+[2026-11-29T09:23:44.848Z +649.1s]    (c) polar K = 2^14 ms 1171 {"mid":16726,"range":38} width 0.00009905109962460301
+[2026-11-29T09:23:46.822Z +651.1s]    (c) polar K = 2^15 ms 1957 {"mid":33072,"range":38} width 0.000024055965042180105
+[2026-11-29T09:23:50.417Z +654.7s]    (c) polar K = 2^16 ms 3577 {"mid":65802,"range":38} width 0.000005926243744625026
+[2026-11-29T09:23:58.599Z +662.9s]    (c) polar K = 2^17 ms 8162 {"mid":131300,"range":38} width 0.0000014713247651343409
+[2026-11-29T09:24:12.449Z +676.7s]    (c) polar K = 2^18 ms 13835 {"mid":262334,"range":38} width 3.676944402286608e-7
+[2026-11-29T09:24:45.872Z +710.1s]    (c) polar K = 2^19 ms 33403 {"mid":524440,"range":38} width 9.38760251756321e-8
+[2026-11-29T09:24:45.903Z +710.2s]    (c) ball ρ ≤ 1/9: [[-1.5651766962612678e-13,1.7581935648004487e-12]] {"cells":2048,"origin":2,"range":1332,"zero":714}
+[2026-11-29T09:24:47.896Z +712.2s]    (c) 2D floor 0 ms 1978 overlaps polar: true
+[2026-11-29T09:24:52.935Z +717.2s]    (c) 2D floor 1 ms 5020 overlaps polar: true
+[2026-11-29T09:25:09.938Z +734.2s]    (c) 2D floor 2 ms 16983 overlaps polar: true
+[2026-11-29T09:25:53.156Z +777.4s]    (c) 2D floor 3 ms 43196 overlaps polar: true
+[2026-11-29T09:25:53.159Z +777.4s]   (d) [674.1759487506107,674.1759489457885] direct [674.1759486358675,674.1759490879125]
+[2026-11-29T09:25:53.159Z +777.4s] P4 comparison with the printed values (R15)
+[2026-11-29T09:25:53.160Z +777.4s]   a 656520.716 -> CERTIFIED COMPUTED: the print is the correct rounding
+[2026-11-29T09:25:53.160Z +777.4s]   b 872.7189 -> CERTIFIED COMPUTED: the print is the correct rounding
+[2026-11-29T09:25:53.160Z +777.4s]   bprime 904.42 -> CERTIFIED COMPUTED: the print is the correct rounding
+[2026-11-29T09:25:53.161Z +777.4s]   c 198.5429 -> CERTIFIED COMPUTED: the print is the correct rounding
+[2026-11-29T09:25:53.161Z +777.4s]   d 674.176 -> CERTIFIED COMPUTED: the print is the correct rounding
+[2026-11-29T09:25:53.161Z +777.4s]   (a) exact CERTIFIED
+[2026-11-29T09:25:53.161Z +777.4s] P5 planted decision controls
+[2026-11-29T09:25:53.162Z +777.4s]   a_w40 {"exactEqual":false}
+[2026-11-29T09:25:53.162Z +777.4s]   b_Zx1001 "REFUTED"
+[2026-11-29T09:25:53.162Z +777.4s]   c_Zx1001 "REFUTED"
+[2026-11-29T09:25:53.162Z +777.4s]   d_Zx1001 "REFUTED"
+[2026-11-29T09:25:53.163Z +777.4s]   bprime_2to1999 "REFUTED"
+[2026-11-29T09:25:53.163Z +777.4s] F2X CERTIFIED in 13.0 min
