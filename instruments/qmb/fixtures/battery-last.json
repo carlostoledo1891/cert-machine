@@ -1,0 +1,1007 @@
+{
+ "summary": {
+  "tests_passed": 47,
+  "tests": 47,
+  "reds_fired": 20,
+  "reds": 20,
+  "seconds": 564.9
+ },
+ "results": [
+  {
+   "section": "A",
+   "name": "single-site Pauli products vs 2x2 matrices (16)",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "A",
+   "name": "300 random products on 1-4 sites vs Kronecker matrices",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "A",
+   "name": "local block expansion tr(Zw)/2^k reconstructs Z (k=1,2,3)",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "A",
+   "name": "\u03bb bound on 40 random 2x2 Hermitian: rigorous and tight",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "A",
+   "name": "\u03bb bound on 6 random 12x12 B\u2020B\u2212sI: A\u2212\u03bbI \u2ab0 0 decided exactly",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "A",
+   "name": "grid rounding: nearest, ties to even",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "A",
+   "name": "signed letter maps: det +1 unitary, det \u22121 antiunitary",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "B",
+   "name": "2-site singlet, exact Gram, grid=exact: E_cert = -3/4",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3/4 verdict=CERTIFIED agree=True"
+  },
+  {
+   "section": "B",
+   "name": "2-site singlet, exact Gram, grid=48: E_cert = -3/4",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3/4 verdict=CERTIFIED agree=True"
+  },
+  {
+   "section": "B",
+   "name": "2-site singlet: claim 1e-10 above E0 REFUSED",
+   "ok": true,
+   "red": false,
+   "detail": "0.000000000100"
+  },
+  {
+   "section": "B",
+   "name": "Majumdar\u2013Ghosh ring N=6 by 3-site local blocks: E_cert = -3N/8",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-9/4 verdict=CERTIFIED agree=True"
+  },
+  {
+   "section": "B",
+   "name": "Majumdar\u2013Ghosh ring N=8 by 3-site local blocks: E_cert = -3N/8",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3 verdict=CERTIFIED agree=True"
+  },
+  {
+   "section": "B",
+   "name": "Majumdar\u2013Ghosh ring N=10 by 3-site local blocks: E_cert = -3N/8",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-15/4 verdict=CERTIFIED agree=True"
+  },
+  {
+   "section": "B",
+   "name": "MG N=8: per-site claim above -3/8 REFUSED",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "C",
+   "name": "chain10_J05: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-3.750000000000 (ED -3.750000000000, 0.0s)"
+  },
+  {
+   "section": "C",
+   "name": "chain10_J05.raw: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.750000147450 E_solver=-3.749999999940 L1raw=5.89e-11 L1sym=5.89e-11 verdict@-3.750010=CERTIFIED py 24.4s js 21.9s"
+  },
+  {
+   "section": "C",
+   "name": "chain10_J05.proj: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.750000147410 E_solver=-3.749999999945 L1raw=4.63e-12 L1sym=4.63e-12 verdict@-3.750010=CERTIFIED py 23.8s js 21.4s"
+  },
+  {
+   "section": "C",
+   "name": "chain10_J05.sym: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.750001233107 E_solver=-3.749999999626 L1raw=5.22e+00 L1sym=8.01e-10 verdict@-3.750010=CERTIFIED py 23.9s js 25.0s"
+  },
+  {
+   "section": "C",
+   "name": "chain10_J05: claim E_upper+0.001 REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "claim -3.74900000"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J0: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-2.802775637732 (ED -2.802775637732, 0.0s)"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J0.raw: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.802775637788 E_solver=-2.802775637740 L1raw=2.34e-12 L1sym=2.34e-12 verdict@-2.802786=CERTIFIED py 4.5s js 1.2s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J0.proj: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.802775637788 E_solver=-2.802775637732 L1raw=2.33e-12 L1sym=2.33e-12 verdict@-2.802786=CERTIFIED py 4.4s js 1.2s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J0.sym: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.802775639533 E_solver=-2.802775637611 L1raw=3.32e-08 L1sym=2.01e-12 verdict@-2.802786=CERTIFIED py 4.7s js 1.2s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J0.asym: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.803521156827 E_solver=-2.803521051277 L1raw=1.00e-01 L1sym=4.70e-12 verdict@-2.803532=CERTIFIED py 5.1s js 1.3s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J0.asym without symmetry: E_cert drops by \u2265 0.05 (needs the average)",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert(no sym)=-2.903521156868"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J0: claim E_upper+0.001 REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "claim -2.80177564"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J05: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-2.250000000000 (ED -2.250000000000, 0.0s)"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J05.raw: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.250000000016 E_solver=-2.250000000103 L1raw=3.10e-12 L1sym=3.10e-12 verdict@-2.250011=CERTIFIED py 4.4s js 1.1s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J05.proj: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.250000000016 E_solver=-2.250000000000 L1raw=2.95e-12 L1sym=2.95e-12 verdict@-2.250010=CERTIFIED py 4.4s js 1.1s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J05.sym: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.250000003813 E_solver=-2.250000000068 L1raw=3.28e-12 L1sym=2.74e-12 verdict@-2.250011=CERTIFIED py 4.5s js 1.4s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J05.asym: deciders agree, E_cert \u2264 E_upper (solver optimal_inaccurate)",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.252814915288 E_solver=-2.251642816758 L1raw=1.00e-01 L1sym=1.63e-04 verdict@-2.251653=REFUSED py 6.0s js 2.4s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J05.asym without symmetry: E_cert drops by \u2265 0.05 (needs the average)",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert(no sym)=-2.352906555979"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J05: claim E_upper+0.001 REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "claim -2.24900000"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J05: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-3.000000000000 (ED -3.000000000000, 0.0s)"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J05.raw: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.000000043209 E_solver=-3.000000000002 L1raw=2.24e-11 L1sym=2.24e-11 verdict@-3.000011=CERTIFIED py 12.3s js 3.8s"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J05.proj: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.000000043202 E_solver=-2.999999999993 L1raw=2.88e-12 L1sym=2.88e-12 verdict@-3.000010=CERTIFIED py 13.8s js 3.9s"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J05.sym: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.000001430755 E_solver=-2.999999999691 L1raw=5.50e-06 L1sym=3.20e-11 verdict@-3.000010=CERTIFIED py 10.9s js 8.1s"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J05: claim E_upper+0.001 REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "claim -2.99900000"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J1: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-4.128419063845 (ED -4.128419063845, 0.0s)"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J1.raw: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-4.142557005212 E_solver=-4.142556686644 L1raw=2.24e-09 L1sym=2.24e-09 verdict@-4.142567=CERTIFIED py 14.9s js 9.3s"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J1.proj: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-4.142557003081 E_solver=-4.142556686714 L1raw=3.44e-12 L1sym=3.44e-12 verdict@-4.142567=CERTIFIED py 23.3s js 8.4s"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J1.sym: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-4.142558245931 E_solver=-4.142556686326 L1raw=2.82e-01 L1sym=4.00e-09 verdict@-4.142567=CERTIFIED py 26.4s js 13.0s"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J1: claim E_upper+0.001 REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "claim -4.12741907"
+  },
+  {
+   "section": "C",
+   "name": "sq3_J05: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-3.484500874965 (ED -3.484500874964, 0.0s)"
+  },
+  {
+   "section": "C",
+   "name": "sq3_J05.raw: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.867937376117 E_solver=-3.867936253573 L1raw=8.83e-10 L1sym=8.83e-10 verdict@-3.867947=CERTIFIED py 10.4s js 4.2s"
+  },
+  {
+   "section": "C",
+   "name": "sq3_J05.proj: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.867937375470 E_solver=-3.867936253622 L1raw=7.92e-12 L1sym=7.92e-12 verdict@-3.867947=CERTIFIED py 10.5s js 4.1s"
+  },
+  {
+   "section": "C",
+   "name": "sq3_J05.sym: deciders agree, E_cert \u2264 E_upper (solver optimal_inaccurate)",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.878145269510 E_solver=-3.867891548111 L1raw=8.75e-01 L1sym=4.96e-08 verdict@-3.867902=REFUSED py 9.3s js 6.1s"
+  },
+  {
+   "section": "C",
+   "name": "sq3_J05.asym: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.870296172121 E_solver=-3.870287907279 L1raw=1.00e-01 L1sym=1.92e-09 verdict@-3.870298=CERTIFIED py 10.9s js 6.0s"
+  },
+  {
+   "section": "C",
+   "name": "sq3_J05.asym without symmetry: E_cert drops by \u2265 0.05 (needs the average)",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert(no sym)=-3.970296173336"
+  },
+  {
+   "section": "C",
+   "name": "sq3_J05: claim E_upper+0.001 REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "claim -3.48350088"
+  },
+  {
+   "section": "D",
+   "name": "reference chain6_J05.proj CERTIFIED at -2.250001",
+   "ok": true,
+   "red": false,
+   "detail": "-2.250000000016"
+  },
+  {
+   "section": "D",
+   "name": "perturbed Gram entry (+1e-3 Hermitian pair) REFUSED, E_cert lower",
+   "ok": true,
+   "red": true,
+   "detail": "E_cert=-2.270358236011 (ref -2.250000000016) agree=True"
+  },
+  {
+   "section": "D",
+   "name": "dropped monomial REFUSED, E_cert lower",
+   "ok": true,
+   "red": true,
+   "detail": "E_cert=-2.310299277929 (ref -2.250000000016) agree=True"
+  },
+  {
+   "section": "D",
+   "name": "wrong sign on one Hamiltonian term (X0 X2) REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "E_cert=-2.500000000016 (ref -2.250000000016) agree=True"
+  },
+  {
+   "section": "D",
+   "name": "same, with the symmetry generators declared: refused (H not invariant)",
+   "ok": true,
+   "red": true,
+   "detail": "refused: symmetry 0 does not leave H invariant"
+  },
+  {
+   "section": "D",
+   "name": "non-PSD Gram (identity entry \u22121: E* up by 1) E_cert lower",
+   "ok": true,
+   "red": true,
+   "detail": "E_cert=-73.789523642390 (ref -2.250000000016) agree=True"
+  },
+  {
+   "section": "D",
+   "name": "a generator under which H is not invariant: refused",
+   "ok": true,
+   "red": true,
+   "detail": "refused: symmetry 0 does not leave H invariant"
+  },
+  {
+   "section": "D",
+   "name": "stated E raised to +5: E_cert unchanged (E is never read)",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "D",
+   "name": "a JSON float in a Gram entry: refused by both",
+   "ok": true,
+   "red": true,
+   "detail": "refused: JSON float 0.006319038304681937: numbers must be strings"
+  },
+  {
+   "section": "D",
+   "name": "a basis word not in normal form: refused by both",
+   "ok": true,
+   "red": true,
+   "detail": "refused: site 0 twice in word 'X0 X0' (words must be in normal form)"
+  },
+  {
+   "section": "D",
+   "name": "coarse grid 2^-8: rounding error is charged, REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "E_cert=-4.376953125000"
+  },
+  {
+   "section": "D",
+   "name": "per-site claim exactly at E0 = -0.375: REFUSED, reaches round-to-nearest",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert/N=-0.375000000003"
+  },
+  {
+   "section": "E",
+   "name": "sabotage: Pauli phase flipped (XY = \u2212iZ)",
+   "ok": true,
+   "red": true,
+   "detail": "honest quiet=True; sabotaged: E_cert>E_upper=False, deciders disagree=True"
+  },
+  {
+   "section": "E",
+   "name": "sabotage: \u03bb term dropped",
+   "ok": true,
+   "red": true,
+   "detail": "honest quiet=True; sabotaged: E_cert>E_upper=True, deciders disagree=True"
+  },
+  {
+   "section": "E",
+   "name": "sabotage: every \u03bb raised by 1e-4",
+   "ok": true,
+   "red": true,
+   "detail": "honest quiet=True; sabotaged: E_cert>E_upper=False, deciders disagree=True"
+  },
+  {
+   "section": "E",
+   "name": "sabotage: residual term dropped",
+   "ok": true,
+   "red": true,
+   "detail": "honest quiet=True; sabotaged: E_cert>E_upper=True, deciders disagree=True"
+  },
+  {
+   "section": "E",
+   "name": "sabotage: H-invariance check skipped (time reversal vs a field)",
+   "ok": true,
+   "red": true,
+   "detail": "honest quiet=True; sabotaged: E_cert>E_upper=True, deciders disagree=True"
+  }
+ ],
+ "candidates": {
+  "chain10_J05.raw": {
+   "E_cert": "-2111062408336553/562949953421312",
+   "E_cert_dec": "-3.750000147450",
+   "E_solver": -3.7499999999398432,
+   "E_upper": "-15/4",
+   "loss_vs_solver": 1.4750955701359203e-07,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.750010",
+   "verdict": "CERTIFIED",
+   "py_s": 24.4,
+   "js_s": 21.9,
+   "blocks": [
+    121,
+    120,
+    120,
+    120
+   ],
+   "lambdas": [
+    "chol-resid(delta=2000209099/4611686018427387904)",
+    "chol-resid(delta=1238257369/4611686018427387904)",
+    "chol-resid(delta=1318945999/4611686018427387904)",
+    "chol-resid(delta=1092336169/4611686018427387904)"
+   ]
+  },
+  "chain10_J05.proj": {
+   "E_cert": "-65970700259811/17592186044416",
+   "E_cert_dec": "-3.750000147410",
+   "E_solver": -3.749999999944975,
+   "E_upper": "-15/4",
+   "loss_vs_solver": 1.4746427767775572e-07,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.750010",
+   "verdict": "CERTIFIED",
+   "py_s": 23.77,
+   "js_s": 21.42,
+   "blocks": [
+    121,
+    120,
+    120,
+    120
+   ],
+   "lambdas": [
+    "chol-resid(delta=2000335579/4611686018427387904)",
+    "chol-resid(delta=1238398639/4611686018427387904)",
+    "chol-resid(delta=41222027/144115188075855872)",
+    "chol-resid(delta=1092456529/4611686018427387904)"
+   ]
+  },
+  "chain10_J05.sym": {
+   "E_cert": "-1055531509753697/281474976710656",
+   "E_cert_dec": "-3.750001233107",
+   "E_solver": -3.7499999996259055,
+   "E_upper": "-15/4",
+   "loss_vs_solver": 1.2334809982306183e-06,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.750010",
+   "verdict": "CERTIFIED",
+   "py_s": 23.91,
+   "js_s": 25.04,
+   "blocks": [
+    121,
+    120,
+    120,
+    120
+   ],
+   "lambdas": [
+    "chol-resid(delta=17394395389/4611686018427387904)",
+    "chol-resid(delta=4061883047/2305843009213693952)",
+    "chol-resid(delta=11380496809/4611686018427387904)",
+    "chol-resid(delta=1290982133/576460752303423488)"
+   ]
+  },
+  "chain6_J0.raw": {
+   "E_cert": "-788911207371483/281474976710656",
+   "E_cert_dec": "-2.802775637788",
+   "E_solver": -2.802775637739744,
+   "E_upper": "-788911113695913/281474943293822",
+   "loss_vs_solver": 4.794209473857336e-11,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-2.802786",
+   "verdict": "CERTIFIED",
+   "py_s": 4.5,
+   "js_s": 1.19,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=12571078501/75557863725914323419136)",
+    "chol-resid(delta=60182572249/302231454903657293676544)",
+    "chol-resid(delta=28266897677/151115727451828646838272)",
+    "chol-resid(delta=53954708269/302231454903657293676544)"
+   ]
+  },
+  "chain6_J0.proj": {
+   "E_cert": "-788911207371481/281474976710656",
+   "E_cert_dec": "-2.802775637788",
+   "E_solver": -2.8027756377322284,
+   "E_upper": "-788911113695913/281474943293822",
+   "loss_vs_solver": 5.545075509871822e-11,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-2.802786",
+   "verdict": "CERTIFIED",
+   "py_s": 4.43,
+   "js_s": 1.2,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=12577892101/75557863725914323419136)",
+    "chol-resid(delta=30126585647/151115727451828646838272)",
+    "chol-resid(delta=28262019017/151115727451828646838272)",
+    "chol-resid(delta=6751379243/37778931862957161709568)"
+   ]
+  },
+  "chain6_J0.sym": {
+   "E_cert": "-1577822415725487/562949953421312",
+   "E_cert_dec": "-2.802775639533",
+   "E_solver": -2.802775637610749,
+   "E_upper": "-788911113695913/281474943293822",
+   "loss_vs_solver": 1.9222450298173044e-09,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-2.802786",
+   "verdict": "CERTIFIED",
+   "py_s": 4.7,
+   "js_s": 1.24,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=540021923/147573952589676412928)",
+    "chol-resid(delta=4308611357/590295810358705651712)",
+    "chol-resid(delta=993299213/147573952589676412928)",
+    "chol-resid(delta=8781613819/1180591620717411303424)"
+   ]
+  },
+  "chain6_J0.asym": {
+   "E_cert": "-98640131540699/35184372088832",
+   "E_cert_dec": "-2.803521156827",
+   "E_solver": -2.8035210512766056,
+   "E_upper": "-788911113695913/281474943293822",
+   "loss_vs_solver": 1.0554997098566332e-07,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-2.803532",
+   "verdict": "CERTIFIED",
+   "py_s": 5.11,
+   "js_s": 1.25,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=1791483949/4611686018427387904)",
+    "chol-resid(delta=1868644399/4611686018427387904)",
+    "chol-resid(delta=669141197/2305843009213693952)",
+    "chol-resid(delta=1742734069/4611686018427387904)"
+   ]
+  },
+  "chain6_J05.raw": {
+   "E_cert": "-633318697603403/281474976710656",
+   "E_cert_dec": "-2.250000000016",
+   "E_solver": -2.250000000103335,
+   "E_upper": "-9/4",
+   "loss_vs_solver": -8.760725478396125e-11,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-2.250011",
+   "verdict": "CERTIFIED",
+   "py_s": 4.43,
+   "js_s": 1.11,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=21030066049/302231454903657293676544)",
+    "chol-resid(delta=10804959769/302231454903657293676544)",
+    "chol-resid(delta=10470818989/302231454903657293676544)",
+    "chol-resid(delta=5379898997/151115727451828646838272)"
+   ]
+  },
+  "chain6_J05.proj": {
+   "E_cert": "-633318697603289/281474976710656",
+   "E_cert_dec": "-2.250000000016",
+   "E_solver": -2.2499999999995843,
+   "E_upper": "-9/4",
+   "loss_vs_solver": 1.573852159708622e-11,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-2.250010",
+   "verdict": "CERTIFIED",
+   "py_s": 4.44,
+   "js_s": 1.1,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=21030066049/302231454903657293676544)",
+    "chol-resid(delta=10672219519/302231454903657293676544)",
+    "chol-resid(delta=2625215581/75557863725914323419136)",
+    "chol-resid(delta=10733570989/302231454903657293676544)"
+   ]
+  },
+  "chain6_J05.sym": {
+   "E_cert": "-316659349335999/140737488355328",
+   "E_cert_dec": "-2.250000003813",
+   "E_solver": -2.2500000000677822,
+   "E_upper": "-9/4",
+   "loss_vs_solver": 3.744357712776036e-09,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-2.250011",
+   "verdict": "CERTIFIED",
+   "py_s": 4.49,
+   "js_s": 1.38,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=3266584489/1180591620717411303424)",
+    "chol-resid(delta=20005554589/1180591620717411303424)",
+    "chol-resid(delta=2500626653/147573952589676412928)",
+    "chol-resid(delta=20005107319/1180591620717411303424)"
+   ]
+  },
+  "chain6_J05.asym": {
+   "E_cert": "-634111025814047/281474976710656",
+   "E_cert_dec": "-2.252814915288",
+   "E_solver": -2.251642816758019,
+   "E_upper": "-9/4",
+   "loss_vs_solver": 0.0011720985297634101,
+   "agree": true,
+   "solver_status": "optimal_inaccurate",
+   "claim": "-2.251653",
+   "verdict": "REFUSED",
+   "py_s": 5.96,
+   "js_s": 2.37,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=143456820139/18014398509481984)",
+    "chol-resid(delta=3133395383/2251799813685248)",
+    "chol-resid(delta=23670312047/9007199254740992)",
+    "chol-resid(delta=34597829629/18014398509481984)"
+   ]
+  },
+  "chain8_J05.raw": {
+   "E_cert": "-1688849884588315/562949953421312",
+   "E_cert_dec": "-3.000000043209",
+   "E_solver": -3.0000000000016223,
+   "E_upper": "-3",
+   "loss_vs_solver": 4.320715474293024e-08,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.000011",
+   "verdict": "CERTIFIED",
+   "py_s": 12.29,
+   "js_s": 3.84,
+   "blocks": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "lambdas": [
+    "chol-resid(delta=167294119159/1180591620717411303424)",
+    "chol-resid(delta=13174672163/147573952589676412928)",
+    "chol-resid(delta=131826899989/1180591620717411303424)",
+    "chol-resid(delta=62458217717/590295810358705651712)"
+   ]
+  },
+  "chain8_J05.proj": {
+   "E_cert": "-1688849884583983/562949953421312",
+   "E_cert_dec": "-3.000000043202",
+   "E_solver": -2.999999999993314,
+   "E_upper": "-3",
+   "loss_vs_solver": 4.3207768030129046e-08,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.000010",
+   "verdict": "CERTIFIED",
+   "py_s": 13.82,
+   "js_s": 3.86,
+   "blocks": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "lambdas": [
+    "chol-resid(delta=83664611867/590295810358705651712)",
+    "chol-resid(delta=26358216541/295147905179352825856)",
+    "chol-resid(delta=65933503577/590295810358705651712)",
+    "chol-resid(delta=1952335591/18446744073709551616)"
+   ]
+  },
+  "chain8_J05.sym": {
+   "E_cert": "-1688850665706999/562949953421312",
+   "E_cert_dec": "-3.000001430755",
+   "E_solver": -2.9999999996907065,
+   "E_upper": "-3",
+   "loss_vs_solver": 1.4310635871872535e-06,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.000010",
+   "verdict": "CERTIFIED",
+   "py_s": 10.87,
+   "js_s": 8.07,
+   "blocks": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "lambdas": [
+    "chol-resid(delta=19710247249/4611686018427387904)",
+    "chol-resid(delta=16298076439/4611686018427387904)",
+    "chol-resid(delta=16909554199/4611686018427387904)",
+    "chol-resid(delta=7807603547/2305843009213693952)"
+   ]
+  },
+  "chain8_J1.raw": {
+   "E_cert": "-291506534141151/70368744177664",
+   "E_cert_dec": "-4.142557005212",
+   "E_solver": -4.142556686643567,
+   "E_upper": "-290511668341400/70368744996271",
+   "loss_vs_solver": 3.185684027684488e-07,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-4.142567",
+   "verdict": "CERTIFIED",
+   "py_s": 14.94,
+   "js_s": 9.33,
+   "blocks": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "lambdas": [
+    "chol-resid(delta=5384009087/2305843009213693952)",
+    "chol-resid(delta=2003344579/4611686018427387904)",
+    "chol-resid(delta=111425800907/590295810358705651712)",
+    "chol-resid(delta=1438300279/4611686018427387904)"
+   ]
+  },
+  "chain8_J1.proj": {
+   "E_cert": "-1166026135964735/281474976710656",
+   "E_cert_dec": "-4.142557003081",
+   "E_solver": -4.142556686714483,
+   "E_upper": "-290511668341400/70368744996271",
+   "loss_vs_solver": 3.1636632336073944e-07,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-4.142567",
+   "verdict": "CERTIFIED",
+   "py_s": 23.32,
+   "js_s": 8.41,
+   "blocks": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "lambdas": [
+    "chol-resid(delta=10768294339/4611686018427387904)",
+    "chol-resid(delta=2003986159/4611686018427387904)",
+    "chol-resid(delta=13977956839/73786976294838206464)",
+    "chol-resid(delta=359867491/1152921504606846976)"
+   ]
+  },
+  "chain8_J1.sym": {
+   "E_cert": "-2332052971591805/562949953421312",
+   "E_cert_dec": "-4.142558245931",
+   "E_solver": -4.1425566863255945,
+   "E_upper": "-290511668341400/70368744996271",
+   "loss_vs_solver": 1.5596051863298044e-06,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-4.142567",
+   "verdict": "CERTIFIED",
+   "py_s": 26.43,
+   "js_s": 12.96,
+   "blocks": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "lambdas": [
+    "chol-resid(delta=34579121299/4611686018427387904)",
+    "chol-resid(delta=13010557789/4611686018427387904)",
+    "chol-resid(delta=11974910479/4611686018427387904)",
+    "chol-resid(delta=14798332699/4611686018427387904)"
+   ]
+  },
+  "sq3_J05.raw": {
+   "E_cert": "-1088727582860663/281474976710656",
+   "E_cert_dec": "-3.867937376117",
+   "E_solver": -3.8679362535725303,
+   "E_upper": "-3923199138251713/1125899886104084",
+   "loss_vs_solver": 1.122543952902788e-06,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.867947",
+   "verdict": "CERTIFIED",
+   "py_s": 10.43,
+   "js_s": 4.17,
+   "blocks": [
+    109,
+    81,
+    81,
+    81
+   ],
+   "lambdas": [
+    "chol-resid(delta=6773921761/1152921504606846976)",
+    "chol-resid(delta=9020707939/4611686018427387904)",
+    "chol-resid(delta=2181912871/1152921504606846976)",
+    "chol-resid(delta=1205976863/576460752303423488)"
+   ]
+  },
+  "sq3_J05.proj": {
+   "E_cert": "-1088727582678497/281474976710656",
+   "E_cert_dec": "-3.867937375470",
+   "E_solver": -3.8679362536220228,
+   "E_upper": "-3923199138251713/1125899886104084",
+   "loss_vs_solver": 1.1218472768526055e-06,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.867947",
+   "verdict": "CERTIFIED",
+   "py_s": 10.46,
+   "js_s": 4.09,
+   "blocks": [
+    109,
+    81,
+    81,
+    81
+   ],
+   "lambdas": [
+    "chol-resid(delta=13549385507/2305843009213693952)",
+    "chol-resid(delta=9024101989/4611686018427387904)",
+    "chol-resid(delta=8731133509/4611686018427387904)",
+    "chol-resid(delta=9649744999/4611686018427387904)"
+   ]
+  },
+  "sq3_J05.sym": {
+   "E_cert": "-2183201698831471/562949953421312",
+   "E_cert_dec": "-3.878145269510",
+   "E_solver": -3.8678915481105043,
+   "E_upper": "-3923199138251713/1125899886104084",
+   "loss_vs_solver": 0.010253721399025029,
+   "agree": true,
+   "solver_status": "optimal_inaccurate",
+   "claim": "-3.867902",
+   "verdict": "REFUSED",
+   "py_s": 9.27,
+   "js_s": 6.1,
+   "blocks": [
+    109,
+    81,
+    81,
+    81
+   ],
+   "lambdas": [
+    "chol-resid(delta=6560497519/70368744177664)",
+    "chol-resid(delta=6748851229/18014398509481984)",
+    "chol-resid(delta=6748851229/18014398509481984)",
+    "chol-resid(delta=1716983611/4503599627370496)"
+   ]
+  },
+  "sq3_J05.asym": {
+   "E_cert": "-136173940613867/35184372088832",
+   "E_cert_dec": "-3.870296172121",
+   "E_solver": -3.870287907278825,
+   "E_upper": "-3923199138251713/1125899886104084",
+   "loss_vs_solver": 8.264841593774719e-06,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.870298",
+   "verdict": "CERTIFIED",
+   "py_s": 10.92,
+   "js_s": 6.04,
+   "blocks": [
+    109,
+    81,
+    81,
+    81
+   ],
+   "lambdas": [
+    "chol-resid(delta=88280511707/2305843009213693952)",
+    "chol-resid(delta=39286752257/2305843009213693952)",
+    "chol-resid(delta=81062718889/4611686018427387904)",
+    "chol-resid(delta=18303538681/1152921504606846976)"
+   ]
+  }
+ }
+}
