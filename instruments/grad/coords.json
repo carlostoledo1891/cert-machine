@@ -1,0 +1,59 @@
+{
+ "what": "A3 §2: the coordinate context of the sheared families (LS, IS). Shared DATA for D1 and D2. Variables m, zeta, z; the rational confocal coordinates alpha = a_c, beta = b_c, sigma = alpha*beta, h = alpha^2 + beta^2; the family's defs are re-evaluated with x, y, omega, omegabar and K replaced by the 'override' expressions (K only after the branch rows BR-K1, BR-K2 are zero); every later def is the sealed formula file's text. Every expression in a row must be identically zero.",
+ "points": {
+  "LS": [
+   {"label": "A", "params": {"eps": "27/25", "S": "3", "delta": "49/200", "lam": "7/2", "pa": "0"}},
+   {"label": "B", "params": {"eps": "4", "S": "7/2", "delta": "49/200", "lam": "7/2", "pa": "0"}},
+   {"label": "C", "params": {"eps": "28/5", "S": "4", "delta": "8/25", "lam": "2", "pa": "0"}},
+   {"label": "D", "params": {"eps": "2", "S": "1", "delta": "1/200", "lam": "1", "pa": "0"}}
+  ],
+  "IS": [
+   {"label": "tau1=2/5", "params": {"eps": "6/5", "S": "7/5", "lam": "8/5", "delta": "7/50", "tau1": "2/5", "pa": "0"}},
+   {"label": "tau1=-2/5", "params": {"eps": "6/5", "S": "7/5", "lam": "8/5", "delta": "7/50", "tau1": "-2/5", "pa": "0"}},
+   {"label": "tau1=0 (control)", "params": {"eps": "6/5", "S": "7/5", "lam": "8/5", "delta": "7/50", "tau1": "0", "pa": "0"}}
+  ]
+ },
+ "vars": ["m", "zeta"],
+ "defs": [
+  ["alpha", "(m - eps/m)/2"],
+  ["beta", "(m + eps/m)/2"],
+  ["sigma", "alpha*beta"],
+  ["h", "alpha^2 + beta^2"],
+  ["G", "(h + eps*cos(2*zeta))/2"],
+  ["nu", "(eps/2)*sin(2*zeta)"],
+  ["tau", "-lam*z"],
+  ["xi", "sigma - S"]
+ ],
+ "nu_IS": "(eps/2)*sin(2*zeta) + tau1",
+ "override": {
+  "x": "alpha*cos(zeta)",
+  "y": "beta*sin(zeta)",
+  "omega": "alpha*cos(zeta) + I*beta*sin(zeta)",
+  "omegabar": "alpha*cos(zeta) - I*beta*sin(zeta)",
+  "K": "beta*cos(zeta) - I*alpha*sin(zeta)"
+ },
+ "plant_P11_K": "-(beta*cos(zeta) - I*alpha*sin(zeta))",
+ "branch": {
+  "BR-K1": "K^2 - (omegabar^2 + eps)",
+  "BR-K2": "Re(K/omegabar)*(alpha^2*cos(zeta)^2 + beta^2*sin(zeta)^2) - sigma"
+ },
+ "lets": [
+  ["X", "lam*B_z"],
+  ["Y", "sin(tau)"],
+  ["amp", "sqrt(cosh(nu)^2 - sin(tau)^2)"],
+  ["detJ", "d(x, m)*d(y, zeta) - d(x, zeta)*d(y, m)"],
+  ["dXds", "d(X, m)/d(sigma, m)"]
+ ],
+ "rows": {
+  "KELL": {"claim": "(3.10) / IS: omega K = sigma + i nu", "exprs": ["omega*K - (sigma + I*(eps/2)*sin(2*zeta))"]},
+  "XELL": {"claim": "(3.11) / IS (19)", "exprs": ["X - (-sin(xi)*cosh(nu)*cos(tau) + cos(xi)*sinh(nu)*sin(tau))"]},
+  "PSI2": {"claim": "(3.8), (3.14)", "exprs": ["psi - (X^2 + Y^2)/2", "2*psi - (sin(xi)^2 + (cos(xi)*cosh(nu)*sin(tau) - sin(xi)*sinh(nu)*cos(tau))^2)"]},
+  "AMP": {"claim": "the inverse (3.12) without arcsin: X = -amp sin(xi - phi)", "exprs": ["(cosh(nu)*cos(tau)/amp)^2 + (sinh(nu)*sin(tau)/amp)^2 - 1", "X + amp*(sin(xi)*cosh(nu)*cos(tau)/amp - cos(xi)*sinh(nu)*sin(tau)/amp)"]},
+  "HJAC": {"claim": "after (3.16): det d(x,y)/d(sigma,zeta) = G/h", "exprs": ["detJ - (G/h)*d(sigma, m)"]},
+  "DXDS": {"claim": "(3.17): (dX/dsigma)^2 = cosh^2 nu - X^2 - Y^2", "exprs": ["dXds^2 - (cosh(nu)^2 - X^2 - Y^2)"]},
+  "GZETA": {"claim": "(3.22): grad zeta = (-a_c sin zeta, b_c cos zeta, 0)/G", "exprs": ["-d(y, m)/detJ - (-alpha*sin(zeta))/G", "d(x, m)/detJ - beta*cos(zeta)/G"]},
+  "NV": {"claim": "(3.23): B . grad zeta = -(2G)^-1 dX/dsigma", "exprs": ["B_x*(-d(y, m))/detJ + B_y*d(x, m)/detJ + dXds/(2*G)"]},
+  "HAM": {"claim": "(3.21) premise: B . grad(-sin(lam z)) = -lam B_z cos(lam z)", "exprs": ["B_z*d(-sin(lam*z), z) + lam*B_z*cos(lam*z)"]}
+ },
+ "plant_P12_XELL": "X - (sin(xi)*cosh(nu)*cos(tau) + cos(xi)*sinh(nu)*sin(tau))"
+}

@@ -1,0 +1,15 @@
+{
+ "what": "A3 §3: I2 axis candidates. f(zeta) = |gamma'|^2 on the printed axis (12) (|B|^2 = Omega^2 f there, by TOP-FLOW on the axis). Shared DATA for D1 and D2.",
+ "cells": 4096,
+ "f": "Ax2*sin(zeta)^2 + Ay2*cos(zeta)^2 + eps^2*cos(2*zeta + gam)^2",
+ "fp": "(Ax2 - Ay2)*sin(2*zeta) - 2*eps^2*sin(4*zeta + 2*gam)",
+ "fpp": "2*(Ax2 - Ay2)*cos(2*zeta) - 8*eps^2*cos(4*zeta + 2*gam)",
+ "axis": ["sqrt(Ax2)*cos(zeta)", "sqrt(Ay2)*sin(zeta)", "zc + (eps/2)*sin(2*zeta + gam)"],
+ "defs": [["Om2", "1 - tau0^2"], ["Ax2", "(1 + eps)*(1 - Om2*eps)/Om2"], ["Ay2", "(1 - eps)*(1 + Om2*eps)/Om2"], ["zc", "-tau0/(2*Om2)"]],
+ "points": [
+  {"label": "tau0=1/2", "params": {"eps": "1/2", "tau0": "1/2", "gam": "pi/6"}},
+  {"label": "tau0=-1/2", "params": {"eps": "1/2", "tau0": "-1/2", "gam": "-pi/6"}},
+  {"label": "P13: tau0=0", "params": {"eps": "1/2", "tau0": "0", "gam": "0"}, "control": "must REFUSE (tied extrema) or contain the four L2 symmetries"}
+ ],
+ "note": "arcsin(1/2) = pi/6 exactly, used for gam = arcsin(tau0) (I2 field-line defs)."
+}

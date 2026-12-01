@@ -34,7 +34,33 @@ function csqrt(a) {
   return R(re, div(a.im, mul(re, iv(2))));
 }
 function cpow(a, n) { if (n < 0) return cpow(cinv(a), -n); let r = R(iv(1)), b = a; while (n > 0) { if (n & 1) r = cmul(r, b); n >>= 1; if (n) b = cmul(b, b); } return r; }
-const FUN = { sqrt: csqrt, exp: cexp, sin: csin, cos: ccos, sinh: csinh, cosh: ccosh, Re: (a) => R(a.re), Im: (a) => R(a.im), conj: cconj };
+// ---- arcsin / arctan (A3 §1): bisection on [-pi/2, pi/2] with certified comparisons of transcendental.sin
+const MUT = process.env.GRAD_MUTATE;   // 'asin_off' only for the battery's planted control P14 (A5)
+function asinPoint(x) { // x: interval inside (-1, 1); returns [a, b] with sin(a) < x.lo and sin(b) > x.hi certified
+  if (x[0] <= -1 || x[1] >= 1) throw new Error('arcsin argument must lie in (-1, 1)');
+  let a = TR.HALF_PI[1] * -1, b = TR.HALF_PI[1];
+  a = nextDown(a); b = nextUp(b);           // sin(-pi/2 - ) < -1 < x.lo ; sin(pi/2 +) > x.hi certified below
+  if (!(TR.sin([a, a])[1] < x[0])) throw new Error('arcsin: lower start not certified');
+  if (!(TR.sin([b, b])[0] > x[1])) throw new Error('arcsin: upper start not certified');
+  // two monotone bisections: the largest certified lower end, the smallest certified upper end
+  let lo = a, hiL = b;
+  for (let k = 0; k < 60; k++) { const m = (lo + hiL) / 2; if (m <= lo || m >= hiL) break; if (TR.sin([m, m])[1] < x[0]) lo = m; else hiL = m; }
+  let up = b, loU = a;
+  for (let k = 0; k < 60; k++) { const m = (loU + up) / 2; if (m <= loU || m >= up) break; if (TR.sin([m, m])[0] > x[1]) up = m; else loU = m; }
+  a = lo; b = up;
+  if (MUT === 'asin_off') { a += 1e-9; b += 1e-9; }   // A5: the planted unsound mutation (the bracket shifted off the truth)
+  if (!(a <= b)) throw new Error('ORDER: arcsin enclosure lo > hi');
+  return [a, b];
+}
+function atanI(t) { // arctan(t) = arcsin(t / sqrt(1 + t^2)) on an interval, increasing
+  const lo = asinPoint(div([t[0], t[0]], sqrtI(add(mul([t[0], t[0]], [t[0], t[0]]), iv(1)))))[0];
+  const hi = asinPoint(div([t[1], t[1]], sqrtI(add(mul([t[1], t[1]], [t[1], t[1]]), iv(1)))))[1];
+  if (!(lo <= hi)) throw new Error('ORDER: arctan enclosure lo > hi');   // A5 condition (a)
+  return [lo, hi];
+}
+function asinI(x) { const r = [asinPoint([x[0], x[0]])[0], asinPoint([x[1], x[1]])[1]]; if (!(r[0] <= r[1])) throw new Error('ORDER: arcsin enclosure lo > hi'); return r; }
+const realOnly = (f) => (a) => { if (!isReal(a)) throw new Error('real argument required'); return R(f(a.re)); };
+const FUN = { arcsin: realOnly(asinI), arctan: realOnly(atanI), tanh: realOnly((a) => TR.tanh(a)), sqrt: csqrt, exp: cexp, sin: csin, cos: ccos, sinh: csinh, cosh: ccosh, Re: (a) => R(a.re), Im: (a) => R(a.im), conj: cconj };
 
 function evaluate(src, env) {
   const T = []; let i = 0;
@@ -83,4 +109,4 @@ function context(formula, params, point, extra = {}) {
 }
 const excludes0 = (c) => c.re[0] > 0 || c.re[1] < 0 || c.im[0] > 0 || c.im[1] < 0;
 const fl = (c) => [c.re[0], c.re[1], c.im[0], c.im[1]];
-module.exports = { evaluate, context, excludes0, fl, cadd, csub, cmul, R, iv };
+module.exports = { asinI, atanI, evaluate, context, excludes0, fl, cadd, csub, cmul, R, iv };

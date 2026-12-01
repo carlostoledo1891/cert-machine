@@ -1,0 +1,236 @@
+{
+ "decider": "D1",
+ "inputs_sha256": {
+  "instruments/grad/axis.json": "f0f4a7b9b89277aa9a2efd38f69ba3a7406a9a12ed0ab1a998c7aebbf13935c4",
+  "instruments/grad/sym.json": "328c557cd633b529f95671e48566f6632452ecfcf67ed5bd247a51a4fff3be26",
+  "instruments/grad/witness.py": "777ccd2dea3c0e5c86922a354b85c85437e61d1ff8e5afea3a2082076af29183",
+  "instruments/grad/d1_sym.py": "c345bcce79696467c4ad60c5207af43d870e29db491bf30ef63f3e38997810c2",
+  "instruments/grad/algebra.py": "f6612ab23277d88138af17665fb8d794212a891c1dc38fcfa1e3080e16a2fd5c",
+  "instruments/grad/d1_axis.py": "7a52e42531fc811bb85abcccaed25c16409ac06623b6c30efd753bcc06a5c815"
+ },
+ "started_utc": "2026-12-01T16:01:15Z",
+ "points": {
+  "tau0=1/2": {
+   "control": null,
+   "n_clusters": 4,
+   "critical_points": [
+    {
+     "cells": [
+      520,
+      521
+     ],
+     "type": "min",
+     "f": [
+      0.9810683800744684,
+      0.9832981117570521
+     ]
+    },
+    {
+     "cells": [
+      1791,
+      1792
+     ],
+     "type": "max",
+     "f": [
+      1.4815970464964072,
+      1.4845128953093556
+     ]
+    },
+    {
+     "cells": [
+      2964,
+      2966
+     ],
+     "type": "min",
+     "f": [
+      1.1388626163489268,
+      1.1441460016594367
+     ]
+    },
+    {
+     "cells": [
+      3598,
+      3600
+     ],
+     "type": "max",
+     "f": [
+      1.1960537460572946,
+      1.201581348541176
+     ]
+    }
+   ],
+   "E_max_cells": [
+    1791,
+    1792
+   ],
+   "E_min_cells": [
+    520,
+    521
+   ],
+   "det": [
+    0.9695093202464599,
+    0.9776914682932056
+   ],
+   "non_coplanar": true,
+   "|P-Q|^2": [
+    1.052984369730061,
+    1.0578545253009275
+   ],
+   "|P-RzQ|^2": [
+    3.3493567661820545,
+    3.357912402158791
+   ],
+   "mixed_permutations_excluded": true,
+   "candidates": [
+    "diag(1,1,1)",
+    "diag(-1,-1,1)"
+   ],
+   "decisions": {
+    "diag(1,1,1) s=+1": "identity",
+    "diag(1,1,1) s=-1": "refuted: component 0 of B(O x0) - s O B(x0) = [-0.6236665365399284, -0.6236665365399284, 0.0, 0.0]",
+    "diag(-1,-1,1) s=+1": "proved by identity (all parameters)",
+    "diag(-1,-1,1) s=-1": "refuted: component 0 of B(O x0) - s O B(x0) = [0.6236665365399284, 0.6236665365399284, 0.0, 0.0]"
+   },
+   "verdict": "COMPUTED",
+   "seconds": 154.51
+  },
+  "tau0=-1/2": {
+   "control": null,
+   "n_clusters": 4,
+   "critical_points": [
+    {
+     "cells": [
+      496,
+      498
+     ],
+     "type": "max",
+     "f": [
+      1.1960537460572946,
+      1.201581348541176
+     ]
+    },
+    {
+     "cells": [
+      1130,
+      1132
+     ],
+     "type": "min",
+     "f": [
+      1.1388626163489268,
+      1.1441460016594367
+     ]
+    },
+    {
+     "cells": [
+      2304,
+      2305
+     ],
+     "type": "max",
+     "f": [
+      1.4815970464964072,
+      1.4845128953093556
+     ]
+    },
+    {
+     "cells": [
+      3575,
+      3576
+     ],
+     "type": "min",
+     "f": [
+      0.9810683800744684,
+      0.9832981117570521
+     ]
+    }
+   ],
+   "E_max_cells": [
+    2304,
+    2305
+   ],
+   "E_min_cells": [
+    3575,
+    3576
+   ],
+   "det": [
+    0.9695093202464599,
+    0.9776914682932056
+   ],
+   "non_coplanar": true,
+   "|P-Q|^2": [
+    1.052984369730061,
+    1.0578545253009275
+   ],
+   "|P-RzQ|^2": [
+    3.3493567661820545,
+    3.357912402158791
+   ],
+   "mixed_permutations_excluded": true,
+   "candidates": [
+    "diag(1,1,1)",
+    "diag(-1,-1,1)"
+   ],
+   "decisions": {
+    "diag(1,1,1) s=+1": "identity",
+    "diag(1,1,1) s=-1": "refuted: component 0 of B(O x0) - s O B(x0) = [-0.6236665365399284, -0.6236665365399284, 0.0, 0.0]",
+    "diag(-1,-1,1) s=+1": "proved by identity (all parameters)",
+    "diag(-1,-1,1) s=-1": "refuted: component 0 of B(O x0) - s O B(x0) = [0.6236665365399284, 0.6236665365399284, 0.0, 0.0]"
+   },
+   "verdict": "COMPUTED",
+   "seconds": 155.72
+  },
+  "P13: tau0=0": {
+   "control": "must REFUSE (tied extrema) or contain the four L2 symmetries",
+   "n_clusters": 4,
+   "critical_points": [
+    {
+     "cells": [
+      -1,
+      1
+     ],
+     "type": "max",
+     "f": [
+      0.9980831122894074,
+      1.0000004412056982
+     ]
+    },
+    {
+     "cells": [
+      1023,
+      1025
+     ],
+     "type": "min",
+     "f": [
+      0.7483732618111465,
+      0.7516285030116467
+     ]
+    },
+    {
+     "cells": [
+      2047,
+      2049
+     ],
+     "type": "max",
+     "f": [
+      0.9980831122894074,
+      1.0000004412056982
+     ]
+    },
+    {
+     "cells": [
+      3071,
+      3073
+     ],
+     "type": "min",
+     "f": [
+      0.7483732618111465,
+      0.7516285030116467
+     ]
+    }
+   ],
+   "verdict": "REFUSED",
+   "reason": "extrema not strictly separated (ties)",
+   "seconds": 168.13
+  }
+ },
+ "finished_utc": "2026-12-01T16:09:13Z"
+}

@@ -183,8 +183,23 @@ def split_gen(p, g):
         out.setdefault(k, {})[tuple(rest)] = c
     return out
 
+def posnorm(a):
+    """Move negative exponents of base symbols (from Laurent exp arguments, A3 §2) into the denominator."""
+    lows = {}
+    for m in a.n:
+        for i, e in m:
+            if SYMS[i].kind in ('var', 'param') and e < 0: lows[i] = min(lows.get(i, 0), e)
+    if not lows: return a
+    shift = tuple(sorted((i, -e) for i, e in lows.items()))
+    n = {mmul(m, shift): c for m, c in a.n.items()}
+    d = dict(a.d)
+    for i, k in shift:
+        fid, _ = factor_id({((i, 1),): ONE}); d[fid] = d.get(fid, 0) + k
+    return E(n, d)
+
 def reduce(a):
-    """Bring every sqrt generator to exponent 0 or 1 (highest index first)."""
+    """Bring every sqrt generator to exponent 0 or 1 (highest index first); base exponents non-negative."""
+    a = posnorm(a)
     while True:
         gs = set()
         for m in a.n:
@@ -314,7 +329,17 @@ UNIT = {}
 
 def eexp(f):
     f = reduce(f)
-    if f.d: raise Unsupported('exp of an argument with a denominator')
+    if f.d:
+        shift = []
+        for fid, e in f.d.items():
+            P = FACT[fid]
+            if len(P) == 1 and list(P.values())[0] == ONE and len(list(P.keys())[0]) == 1 and list(P.keys())[0][0][1] == 1 \
+                    and SYMS[list(P.keys())[0][0][0]].kind in ('var', 'param'):
+                shift.append((list(P.keys())[0][0][0], -e))
+            else:
+                raise Unsupported('exp of an argument with a non-monomial denominator')
+        sh = tuple(sorted(shift))
+        f = E({mmul(m, sh): c for m, c in f.n.items()})   # Laurent monomials, kept un-normalised inside the exponent
     r = eint(1)
     pi = BYNAME.get('pi')
     for m, c in f.n.items():
@@ -531,6 +556,9 @@ class Parser:
             name = tok[1]
             if s.peek() == ('op', '('):
                 s.eat('(')
+                if name == 'ct':
+                    f = s.expr(); s.eat(','); v = s.eat()[1]; s.eat(')')
+                    return ect(f, BYNAME[v])
                 if name == 'd':
                     f = s.expr(); s.eat(','); v = s.eat()[1]; s.eat(')')
                     if v not in BYNAME or SYMS[BYNAME[v]].kind != 'var': raise ValueError('d(): %s is not a variable' % v)
@@ -567,6 +595,30 @@ def build_context(formula, edits=None, extra_vars=(), param_values=None):
         else:
             ctx[d['name']] = parse(expr, ctx)
     return ctx
+
+def ect(a, v):
+    """The zeta-average (constant Fourier term) of a in the variable v: allowed only when v enters through atoms
+    exp(i v / EXP_DEN) with exponents that are multiples of EXP_DEN (integer frequencies) and nowhere else."""
+    a = reduce(a)
+    def dep(i):
+        s_ = SYMS[i]
+        if i == v: return True
+        if s_.kind == 'exp': return any(j == v or dep(j) for m in s_.arg.n for j, _ in m)
+        if s_.kind == 'sqrt': return any(j == v or dep(j) for m in s_.rad.n for j, _ in m)
+        return False
+    four = set()
+    for m in a.n:
+        for i, e in m:
+            if i == v: raise Unsupported('ct: polynomial dependence on the variable')
+            if SYMS[i].kind == 'exp' and dep(i):
+                arg = SYMS[i].arg.n
+                if list(arg.keys()) != [((v, 1),)] or arg[((v, 1),)] != (Fr(0), Fr(1, EXP_DEN)): raise Unsupported('ct: non-Fourier atom')
+                if e % EXP_DEN: raise Unsupported('ct: non-integer frequency')
+                four.add(i)
+            elif dep(i): raise Unsupported('ct: generator depends on the variable')
+    for f in a.d:
+        if any(j == v or dep(j) for m in FACT[f] for j, _ in m): raise Unsupported('ct: denominator depends on the variable')
+    return E({m: c for m, c in a.n.items() if all(e == 0 for i, e in m if i in four)}, dict(a.d))
 
 def esubst(a, sub, gensub=None):
     """a o sub, sub: {var index: element}. sqrt(R) -> sqrt(R o sub) and exp(f) -> exp(f o sub): equalities of

@@ -1,0 +1,20 @@
+{
+ "what": "A3 §2 inequalities (I1)-(I4) at the pinned points, plus planted P16 and P17. Shared DATA for D1 and D2 (witness evaluators). kb = sqrt(2 delta); nu_max = eps/2 (LS) or eps/2 + |tau1| (IS). Each inequality is CERTIFIED when its interval enclosure lies strictly on the stated side.",
+ "points": [
+  {"family": "LS", "label": "A", "eps": "27/25", "S": "3", "delta": "49/200", "tau1": "0"},
+  {"family": "LS", "label": "B", "eps": "4", "S": "7/2", "delta": "49/200", "tau1": "0"},
+  {"family": "LS", "label": "C", "eps": "28/5", "S": "4", "delta": "8/25", "tau1": "0"},
+  {"family": "LS", "label": "D", "eps": "2", "S": "1", "delta": "1/200", "tau1": "0"},
+  {"family": "IS", "label": "tau1=2/5", "eps": "6/5", "S": "7/5", "delta": "7/50", "tau1": "2/5"},
+  {"family": "IS", "label": "tau1=-2/5", "eps": "6/5", "S": "7/5", "delta": "7/50", "tau1": "-2/5"},
+  {"family": "IS", "label": "tau1=0 (control)", "eps": "6/5", "S": "7/5", "delta": "7/50", "tau1": "0"},
+  {"family": "LS", "label": "P16 (planted)", "eps": "2", "S": "1/2", "delta": "9/50", "tau1": "0", "plant": true}
+ ],
+ "inequalities": {
+  "I1": ["1 - 2*delta", ">0"],
+  "I2": ["1 - 2*delta", ">0", "kb^2 = 2 delta < 1 (same quantity as I1)"],
+  "I3": ["S - arcsin(sqrt(2*delta))", ">0"],
+  "I4": ["pi - (arctan(tanh(eps/2 + abs_tau1)*sqrt(2*delta)/sqrt(1 - 2*delta)) + 2*arcsin(sqrt(2*delta)))", ">0"]
+ },
+ "P17": {"what": "LS at eps = 0: the axis ellipse has b_c^2 - a_c^2 = eps = 0, so SYM(a) must not be certified", "eps": "0"}
+}

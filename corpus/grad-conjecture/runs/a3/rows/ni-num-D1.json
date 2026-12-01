@@ -1,0 +1,35 @@
+{
+ "decider": "D1",
+ "inputs_sha256": {
+  "instruments/grad/algebra.py": "f6612ab23277d88138af17665fb8d794212a891c1dc38fcfa1e3080e16a2fd5c",
+  "instruments/grad/witness.py": "777ccd2dea3c0e5c86922a354b85c85437e61d1ff8e5afea3a2082076af29183",
+  "instruments/grad/d1_ni_num.py": "c6f517f23487e1171c52f7e014fb4e16082fef16eebf45a538f4a363de666b12"
+ },
+ "rows": {
+  "NI-derivative": {
+   "expr": "d/d eps [(h0-eps)/(h0+eps)] + 8 S^2/(h0 (h0+eps)^2)",
+   "result": "zero"
+  },
+  "IS-NI values": {
+   "eps=6/5": [
+    0.43480329315952143,
+    0.43480329315952143
+   ],
+   "eps=1": [
+    0.4966291455449742,
+    0.4966291455449742
+   ],
+   "separated": true
+  },
+  "LS-NUM iota(0) at D": {
+   "enclosure": [
+    2.286898461966128,
+    2.2869017897479003
+   ],
+   "printed": "2.28690",
+   "inside_printed_rounding": true,
+   "seconds": 205.9
+  }
+ },
+ "finished_utc": "2026-12-01T16:20:37Z"
+}

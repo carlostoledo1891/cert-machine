@@ -1,0 +1,122 @@
+{
+ "what": "A3 §3 (I2-NI) and L2-NUM: the zeta-average of |d r/d zeta|^2 on the field-line map r (rational parametrisation of A2 item 3), its constant Fourier term ct(.), checked against c0 + c1 psi. |B o r|^2 = |d r/d zeta|^2 (L2) and Omega^2 |d r/d zeta|^2 (I2) by TOP-FLOW (Phase B). Shared DATA for D1 and D2.",
+ "L2": {
+  "points": [
+   {
+    "label": "eps=1/2",
+    "params": {
+     "eps": "1/2"
+    }
+   }
+  ],
+  "map": {
+   "vars": [
+    "t",
+    "w",
+    "zeta"
+   ],
+   "defs": [
+    [
+     "L",
+     "(1 - t^2)/(1 + t^2)"
+    ],
+    [
+     "q",
+     "(1 - t^2)/(1 + t^2)*2*t/(1 + t^2)"
+    ],
+    [
+     "u",
+     "q*(1 - w^2)/(1 + w^2)"
+    ],
+    [
+     "v",
+     "q*2*w/(1 + w^2)"
+    ]
+   ],
+   "defs_from": "field_line_coordinates",
+   "skip": [
+    "L"
+   ],
+   "image": [
+    "r_x",
+    "r_y",
+    "r_z"
+   ]
+  },
+  "rows": {
+   "B2AVG": [
+    "ct(d(r_x, zeta)^2 + d(r_y, zeta)^2 + d(r_z, zeta)^2, zeta) - (1 - eps^2/2 + 2*((u + eps/2)^2 + v^2))"
+   ]
+  }
+ },
+ "I2": {
+  "points": [
+   {
+    "label": "tau0=1/2",
+    "params": {
+     "eps": "1/2",
+     "tau0": "1/2"
+    }
+   },
+   {
+    "label": "tau0=-1/2",
+    "params": {
+     "eps": "1/2",
+     "tau0": "-1/2"
+    }
+   },
+   {
+    "label": "tau0=0",
+    "params": {
+     "eps": "1/2",
+     "tau0": "0"
+    }
+   }
+  ],
+  "map": {
+   "vars": [
+    "t",
+    "w",
+    "zeta"
+   ],
+   "defs": [
+    [
+     "L",
+     "(1 - t^2)/(1 + t^2)"
+    ],
+    [
+     "q",
+     "(1 - t^2)/(1 + t^2)*2*t/(1 + t^2)"
+    ],
+    [
+     "u",
+     "q*(1 - w^2)/(1 + w^2)"
+    ],
+    [
+     "v",
+     "q*2*w/(1 + w^2)"
+    ],
+    [
+     "q2",
+     "u^2 + v^2"
+    ]
+   ],
+   "defs_from": "field_line_coordinates",
+   "skip": [
+    "L"
+   ],
+   "image": [
+    "r_x",
+    "r_y",
+    "r_z"
+   ]
+  },
+  "rows": {
+   "B2AVG": [
+    "Omega^2*ct(d(r_x, zeta)^2 + d(r_y, zeta)^2 + d(r_z, zeta)^2, zeta) - (1 - Omega^2*eps^2/2 + 2*((u - ua)^2 + v^2)/Omega^2)"
+   ]
+  }
+ },
+ "J": "J = 2(<p>_V - p_b)/<|B|^2>_V; with B2AVG and <(u - u_axis)^2 + v^2>_V = delta/2 (uniform measure, TOP-JAC): I2: J = 2(delta/Omega^2)/(1 - Omega^2 eps^2/2 + delta/Omega^2); L2: beta_V = 2 delta/(1 - eps^2/2 + delta) with p_a = 2 delta (2.29).",
+ "delta": "1/64"
+}

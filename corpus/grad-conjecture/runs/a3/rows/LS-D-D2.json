@@ -1,0 +1,169 @@
+{
+ "decider": "D2",
+ "family": "LS",
+ "point": "D",
+ "plant": null,
+ "inputs_sha256": {
+  "corpus/grad-conjecture/formulas/LS.json": "cb9b0624dcd715ec211bc9f0ae880f90dd721fb455f2b5b3362e8ce17e52283d",
+  "instruments/grad/coords.json": "49a1789465c903222b18c164c81d9bd237f0e2819216443608051c1cbc73d6bd",
+  "instruments/grad/js/algebra.js": "6b34f81e2bfd1032adb9d69ca46c193c886614b643c63ba354b1d847a226a95e",
+  "instruments/grad/js/d2_coords.js": "361fadbb1872ea57fbe3ac245a81df4cde60f6e0f2b060e5318ff0210b188095"
+ },
+ "started_utc": "2026-12-01T16:15:44.867Z",
+ "rows": {
+  "BR-K1": {
+   "claim": "branch fact: K is the principal root composed with the coordinates",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "K^2 - (omegabar^2 + eps)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 1.228
+    }
+   ]
+  },
+  "BR-K2": {
+   "claim": "branch fact: K is the principal root composed with the coordinates",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "Re(K/omegabar)*(alpha^2*cos(zeta)^2 + beta^2*sin(zeta)^2) - sigma",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 2.595
+    }
+   ]
+  },
+  "KELL": {
+   "claim": "(3.10) / IS: omega K = sigma + i nu",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "omega*K - (sigma + I*(eps/2)*sin(2*zeta))",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.575
+    }
+   ]
+  },
+  "XELL": {
+   "claim": "(3.11) / IS (19)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "X - (-sin(xi)*cosh(nu)*cos(tau) + cos(xi)*sinh(nu)*sin(tau))",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 1.286
+    }
+   ]
+  },
+  "PSI2": {
+   "claim": "(3.8), (3.14)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "psi - (X^2 + Y^2)/2",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 2.578
+    },
+    {
+     "expr": "2*psi - (sin(xi)^2 + (cos(xi)*cosh(nu)*sin(tau) - sin(xi)*sinh(nu)*cos(tau))^2)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 3.885
+    }
+   ]
+  },
+  "AMP": {
+   "claim": "the inverse (3.12) without arcsin: X = -amp sin(xi - phi)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "(cosh(nu)*cos(tau)/amp)^2 + (sinh(nu)*sin(tau)/amp)^2 - 1",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 10.723
+    },
+    {
+     "expr": "X + amp*(sin(xi)*cosh(nu)*cos(tau)/amp - cos(xi)*sinh(nu)*sin(tau)/amp)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 5.218
+    }
+   ]
+  },
+  "HJAC": {
+   "claim": "after (3.16): det d(x,y)/d(sigma,zeta) = G/h",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "detJ - (G/h)*d(sigma, m)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.654
+    }
+   ]
+  },
+  "DXDS": {
+   "claim": "(3.17): (dX/dsigma)^2 = cosh^2 nu - X^2 - Y^2",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "dXds^2 - (cosh(nu)^2 - X^2 - Y^2)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 3.223
+    }
+   ]
+  },
+  "GZETA": {
+   "claim": "(3.22): grad zeta = (-a_c sin zeta, b_c cos zeta, 0)/G",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "-d(y, m)/detJ - (-alpha*sin(zeta))/G",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 2.062
+    },
+    {
+     "expr": "d(x, m)/detJ - beta*cos(zeta)/G",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 2.104
+    }
+   ]
+  },
+  "NV": {
+   "claim": "(3.23): B . grad zeta = -(2G)^-1 dX/dsigma",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "B_x*(-d(y, m))/detJ + B_y*d(x, m)/detJ + dXds/(2*G)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 6.796
+    }
+   ]
+  },
+  "HAM": {
+   "claim": "(3.21) premise: B . grad(-sin(lam z)) = -lam B_z cos(lam z)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "B_z*d(-sin(lam*z), z) + lam*B_z*cos(lam*z)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.835
+    }
+   ]
+  }
+ },
+ "branch_ok": true,
+ "peak_rss_mb": 3617.1,
+ "seconds": 79.898,
+ "finished_utc": "2026-12-01T16:17:04.766Z"
+}

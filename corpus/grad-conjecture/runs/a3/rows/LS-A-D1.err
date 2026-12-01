@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/Users/carlostoledo/Projects/cert-machine/instruments/grad/d1_coords.py", line 60, in <module>
+    main()
+  File "/Users/carlostoledo/Projects/cert-machine/instruments/grad/d1_coords.py", line 33, in main
+    else: ctx[d['name']] = A.parse(ex, ctx)
+  File "/Users/carlostoledo/Projects/cert-machine/instruments/grad/algebra.py", line 577, in parse
+    def parse(text, ctx): return Parser(text, ctx).parse()
+  File "/Users/carlostoledo/Projects/cert-machine/instruments/grad/algebra.py", line 510, in parse
+    e = s.expr()
+  File "/Users/carlostoledo/Projects/cert-machine/instruments/grad/algebra.py", line 514, in expr
+    e = s.term()
+  File "/Users/carlostoledo/Projects/cert-machine/instruments/grad/algebra.py", line 522, in term
+    op = s.eat()[1]; r = s.unary()
+  File "/Users/carlostoledo/Projects/cert-machine/instruments/grad/algebra.py", line 530, in unary
+    return s.power()
+  File "/Users/carlostoledo/Projects/cert-machine/instruments/grad/algebra.py", line 532, in power
+    b = s.atom()
+  File "/Users/carlostoledo/Projects/cert-machine/instruments/grad/algebra.py", line 568, in atom
+    return FUNCS[name](arg)
+  File "/Users/carlostoledo/Projects/cert-machine/instruments/grad/algebra.py", line 381, in esin
+    a = eexp(escale(f, IU)); b = eexp(escale(f, (Fr(0), Fr(-1))))
+  File "/Users/carlostoledo/Projects/cert-machine/instruments/grad/algebra.py", line 367, in eexp
+    if c[1] != 0: r = emul(r, exp_atom(m, (Fr(0), c[1])))
+  File "/Users/carlostoledo/Projects/cert-machine/instruments/grad/algebra.py", line 320, in exp_atom
+    if kq.denominator != 1: raise Unsupported('exponent coefficient denominator does not divide EXP_DEN')
+algebra.Unsupported: exponent coefficient denominator does not divide EXP_DEN

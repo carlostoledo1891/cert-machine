@@ -1,0 +1,55 @@
+{
+ "decider": "D2",
+ "family": "LS",
+ "point": "D",
+ "plant": "P12",
+ "inputs_sha256": {
+  "corpus/grad-conjecture/formulas/LS.json": "cb9b0624dcd715ec211bc9f0ae880f90dd721fb455f2b5b3362e8ce17e52283d",
+  "instruments/grad/coords.json": "49a1789465c903222b18c164c81d9bd237f0e2819216443608051c1cbc73d6bd",
+  "instruments/grad/js/algebra.js": "6b34f81e2bfd1032adb9d69ca46c193c886614b643c63ba354b1d847a226a95e",
+  "instruments/grad/js/d2_coords.js": "361fadbb1872ea57fbe3ac245a81df4cde60f6e0f2b060e5318ff0210b188095"
+ },
+ "started_utc": "2026-12-01T15:59:03.638Z",
+ "rows": {
+  "BR-K1": {
+   "claim": "branch fact: K is the principal root composed with the coordinates",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "K^2 - (omegabar^2 + eps)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 1.651
+    }
+   ]
+  },
+  "BR-K2": {
+   "claim": "branch fact: K is the principal root composed with the coordinates",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "Re(K/omegabar)*(alpha^2*cos(zeta)^2 + beta^2*sin(zeta)^2) - sigma",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 3.799
+    }
+   ]
+  },
+  "XELL": {
+   "claim": "(3.11) / IS (19)",
+   "all_zero": false,
+   "exprs": [
+    {
+     "expr": "X - (sin(xi)*cosh(nu)*cos(tau) + cos(xi)*sinh(nu)*sin(tau))",
+     "result": "nonzero",
+     "terms": 8,
+     "seconds": 2.473
+    }
+   ]
+  }
+ },
+ "branch_ok": true,
+ "peak_rss_mb": 2000.9,
+ "seconds": 55.069,
+ "finished_utc": "2026-12-01T15:59:58.708Z"
+}

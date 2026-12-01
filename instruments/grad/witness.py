@@ -81,21 +81,70 @@ def exp_point(x):
 def iexp(a): return I(exp_point(a.lo).lo, exp_point(a.hi).hi)
 
 def sincos_point(x):
-    """enclosures of sin(x), cos(x) for a Fraction x with |x| <= 8 (Taylor, remainder bound)"""
+    """enclosures of sin(x), cos(x) for a Fraction x with |x| <= 8 (Taylor; stop once the terms decrease by at least
+    a factor 2 per step and the last term is below 2^-(PREC+8); remainder <= 2 |next term|)"""
     if abs(x) > 8: raise ValueError('argument too large')
-    ss = Fr(0); cc = Fr(0); t = Fr(1); N = 160
-    for n in range(N):
+    ss = Fr(0); cc = Fr(0); t = Fr(1); n = 0
+    while True:
         if n % 2 == 0: cc += t if (n // 2) % 2 == 0 else -t
         else: ss += t if (n // 2) % 2 == 0 else -t
-        t = t * x / (n + 1)
+        t = t * x / (n + 1); n += 1
+        if n + 1 >= 2 * abs(x) and abs(t) * SCALE < Fr(1, 256): break
     err = abs(t) * 2
     return I(rdown(ss - err), rup(ss + err)), I(rdown(cc - err), rup(cc + err))
 def isincos(a):
     """sin and cos of an interval: midpoint enclosure widened by the radius (both are 1-Lipschitz)."""
     m = (a.lo + a.hi) / 2; r = (a.hi - a.lo) / 2
-    s, c = sincos_point(m)
+    if abs(m) > 4:   # reduce by an integer multiple of 2 pi (an interval, so the reduction is exact in enclosure)
+        k = round(m / (2 * PI.lo))
+        a = isub(a, imul(PI, I(Fr(2 * k))))
+        m = (a.lo + a.hi) / 2; r = (a.hi - a.lo) / 2
+    mt = Fr(round(m * (1 << 96)), 1 << 96)     # a short dyadic centre; the shift is added to the radius
+    r = r + abs(m - mt)
+    s, c = sincos_point(mt)
     clip = lambda v: I(max(v.lo, Fr(-1)), min(v.hi, Fr(1)))
     return clip(iwiden(s, r)), clip(iwiden(c, r))
+
+# ---- arctan / arcsin (A3 §1). Exact rational argument transformations, then the alternating series with its bound.
+import os as _os
+_MUT = _os.environ.get('GRAD_MUTATE')   # 'atan_noremainder' only for the battery's planted control P14
+
+def _atan_series(x, N=110):
+    """enclosure of atan(x) for a Fraction |x| <= 1/2"""
+    if _MUT == 'atan_noremainder': N = 30
+    s = Fr(0); p = x; x2 = x * x
+    for k in range(N):
+        s += p / (2 * k + 1) if k % 2 == 0 else -p / (2 * k + 1)
+        p = p * x2
+    err = abs(p) / (2 * N + 1)
+    if _MUT == 'atan_noremainder': err = Fr(0)
+    return I(rdown(s - err), rup(s + err))
+
+def atan_point(x):
+    x = Fr(x)
+    if x < 0:
+        r = atan_point(-x); return I(-r.hi, -r.lo)
+    if x <= Fr(1, 2): return _atan_series(x)
+    if x <= 2:   # atan(x) = pi/4 + atan((x - 1)/(x + 1)), |(x-1)/(x+1)| <= 1/3
+        return iadd(imul(PI, I(Fr(1, 4))), _atan_series((x - 1) / (x + 1)))
+    return isub(imul(PI, I(Fr(1, 2))), _atan_series(1 / x))   # x > 2
+
+def iatan(a): return I(atan_point(a.lo).lo, atan_point(a.hi).hi)
+
+def iasin(a):
+    """arcsin on an interval inside (-1, 1): atan(x / sqrt(1 - x^2)), increasing, endpoints enclosed separately"""
+    if a.lo <= -1 or a.hi >= 1: raise ValueError('arcsin argument must lie in (-1, 1)')
+    def at(x, lower):
+        xi = I(x)
+        q = idiv(xi, isqrt(isub(I(Fr(1)), imul(xi, xi))))
+        return atan_point(q.lo).lo if lower else atan_point(q.hi).hi
+    return I(at(a.lo, True), at(a.hi, False))
+
+def itanh(a):
+    def tp(x):
+        e = exp_point(2 * x)
+        return idiv(isub(e, I(Fr(1))), iadd(e, I(Fr(1))))
+    return I(tp(a.lo).lo, tp(a.hi).hi)
 
 # ---- complex rectangles
 class C:
@@ -151,7 +200,13 @@ def cpow(a, n):
     return r
 
 # ---- evaluator of the grammar
-FUN = {'sqrt': csqrt, 'exp': cexp, 'sin': csin, 'cos': ccos, 'sinh': csinh, 'cosh': ccosh,
+def _real_only(f):
+    def g(a):
+        if not is_real(a): raise ValueError('real argument required')
+        return C(f(a.re))
+    return g
+FUN = {'arcsin': _real_only(lambda a: iasin(a)), 'arctan': _real_only(lambda a: iatan(a)), 'tanh': _real_only(lambda a: itanh(a)),
+       'sqrt': csqrt, 'exp': cexp, 'sin': csin, 'cos': ccos, 'sinh': csinh, 'cosh': ccosh,
        'Re': lambda a: C(a.re), 'Im': lambda a: C(a.im), 'conj': cconj}
 
 def tok(s):

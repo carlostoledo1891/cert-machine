@@ -1,0 +1,53 @@
+
+<--- Last few GCs --->
+
+[29706:0x74f140c000]   121165 ms: Scavenge 4092.3 (4098.1) -> 4092.3 (4102.1) MB, pooled: 0 MB, 16.83 / 0.00 ms  (average mu = 0.323, current mu = 0.248) allocation failure; 
+[29706:0x74f140c000]   122178 ms: Mark-Compact (reduce) 4216.1 (4225.8) -> 4042.4 (4045.4) MB, pooled: 0 MB, 914.29 / 0.00 ms  (+ 0.1 ms in 1 steps since start of marking, biggest step 0.1 ms, walltime since start of marking 1013 ms) (average mu = 0.256, 
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x100d4c83c node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/usr/local/bin/node]
+ 2: 0x100f4c620 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/usr/local/bin/node]
+ 3: 0x1011aba1c v8::internal::Heap::stack() [/usr/local/bin/node]
+ 4: 0x1011aedf0 v8::internal::Heap::HasLowYoungGenerationAllocationRate() [/usr/local/bin/node]
+ 5: 0x1011bffe4 v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace, v8::internal::GarbageCollectionReason, v8::GCCallbackFlags)::$_1::operator()() const [/usr/local/bin/node]
+ 6: 0x1011bf8b8 void heap::base::Stack::SetMarkerAndCallbackImpl<v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace, v8::internal::GarbageCollectionReason, v8::GCCallbackFlags)::$_1>(heap::base::Stack*, void*, void const*) [/usr/local/bin/node]
+ 7: 0x101b75f10 PushAllRegistersAndIterateStack [/usr/local/bin/node]
+ 8: 0x1011a9720 v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace, v8::internal::GarbageCollectionReason, v8::GCCallbackFlags) [/usr/local/bin/node]
+ 9: 0x1011210b8 v8::internal::StackGuard::HandleInterrupts(v8::internal::StackGuard::InterruptLevel) [/usr/local/bin/node]
+10: 0x10160f234 v8::internal::Runtime_StackGuard(int, unsigned long*, v8::internal::Isolate*) [/usr/local/bin/node]
+11: 0x101c66234 Builtins_CEntry_Return1_ArgvOnStack_NoBuiltinExit [/usr/local/bin/node]
+12: 0x101c2e4a8 Builtins_MapPrototypeHas [/usr/local/bin/node]
+13: 0x127eadffc 
+14: 0x127ea99c0 
+15: 0x127eb229c 
+16: 0x127e9d000 
+17: 0x127ea3784 
+18: 0x127eaa7e8 
+19: 0x127e9c2ac 
+20: 0x127e9cc8c 
+21: 0x127e9cd44 
+22: 0x127ea38b8 
+23: 0x127e8ec98 
+24: 0x101bc8bec Builtins_InterpreterEntryTrampoline [/usr/local/bin/node]
+25: 0x101bc8bec Builtins_InterpreterEntryTrampoline [/usr/local/bin/node]
+26: 0x101bc8bec Builtins_InterpreterEntryTrampoline [/usr/local/bin/node]
+27: 0x101bc8bec Builtins_InterpreterEntryTrampoline [/usr/local/bin/node]
+28: 0x101bc8bec Builtins_InterpreterEntryTrampoline [/usr/local/bin/node]
+29: 0x101bc8bec Builtins_InterpreterEntryTrampoline [/usr/local/bin/node]
+30: 0x101bc8bec Builtins_InterpreterEntryTrampoline [/usr/local/bin/node]
+31: 0x101bc8bec Builtins_InterpreterEntryTrampoline [/usr/local/bin/node]
+32: 0x101bc8bec Builtins_InterpreterEntryTrampoline [/usr/local/bin/node]
+33: 0x101bc68cc Builtins_JSEntryTrampoline [/usr/local/bin/node]
+34: 0x101bc6570 Builtins_JSEntry [/usr/local/bin/node]
+35: 0x1010efbe0 v8::internal::(anonymous namespace)::Invoke(v8::internal::Isolate*, v8::internal::(anonymous namespace)::InvokeParams const&) [/usr/local/bin/node]
+36: 0x1010ef544 v8::internal::Execution::Call(v8::internal::Isolate*, v8::internal::DirectHandle<v8::internal::Object>, v8::internal::DirectHandle<v8::internal::Object>, v8::base::Vector<v8::internal::DirectHandle<v8::internal::Object> const>) [/usr/local/bin/node]
+37: 0x100f63fe0 v8::Function::Call(v8::Isolate*, v8::Local<v8::Context>, v8::Local<v8::Value>, int, v8::Local<v8::Value>*) [/usr/local/bin/node]
+38: 0x100d25aa4 node::builtins::BuiltinLoader::CompileAndCall(v8::Local<v8::Context>, char const*, node::Realm*) [/usr/local/bin/node]
+39: 0x100ded394 node::Realm::ExecuteBootstrapper(char const*) [/usr/local/bin/node]
+40: 0x100d02c18 node::StartExecution(node::Environment*, char const*) [/usr/local/bin/node]
+41: 0x100d02b6c node::StartExecution(node::Environment*, std::__1::function<v8::MaybeLocal<v8::Value> (node::StartExecutionCallbackInfoWithModule const&)>) [/usr/local/bin/node]
+42: 0x100c517c0 node::LoadEnvironment(node::Environment*, std::__1::function<v8::MaybeLocal<v8::Value> (node::StartExecutionCallbackInfoWithModule const&)>, std::__1::function<void (node::Environment*, v8::Local<v8::Value>, v8::Local<v8::Value>)>) [/usr/local/bin/node]
+43: 0x100da0864 node::NodeMainInstance::Run() [/usr/local/bin/node]
+44: 0x100d06468 node::Start(int, char**) [/usr/local/bin/node]
+45: 0x19e1afe80 start [/usr/lib/dyld]

@@ -1,0 +1,34 @@
+{
+ "decider": "D2",
+ "inputs_sha256": {
+  "instruments/grad/js/algebra.js": "6b34f81e2bfd1032adb9d69ca46c193c886614b643c63ba354b1d847a226a95e",
+  "instruments/interval/quadrature.js": "2b2f723e6dce48b7ba136dd580597f59910c8756f48927dca6c006f039a3b577",
+  "instruments/grad/js/d2_ni_num.js": "94f84b69c9d668311c1644f2365f0914d7276a9c26dfd493ec46d03fdbb5ce68"
+ },
+ "rows": {
+  "NI-derivative": {
+   "result": "zero"
+  },
+  "IS-NI values": {
+   "eps=6/5": [
+    0.43480329315952065,
+    0.43480329315952226
+   ],
+   "eps=1": [
+    0.49662914554497345,
+    0.49662914554497495
+   ],
+   "separated": true
+  },
+  "LS-NUM iota(0) at D": {
+   "enclosure": [
+    2.2868996098207544,
+    2.2869006418932685
+   ],
+   "printed": "2.28690",
+   "inside_printed_rounding": true,
+   "seconds": 0.232
+  }
+ },
+ "finished_utc": "2026-12-01T16:20:37.813Z"
+}

@@ -1,0 +1,43 @@
+{
+ "decider": "D1",
+ "family": "LS",
+ "point": "D",
+ "plant": "P11",
+ "inputs_sha256": {
+  "corpus/grad-conjecture/formulas/LS.json": "cb9b0624dcd715ec211bc9f0ae880f90dd721fb455f2b5b3362e8ce17e52283d",
+  "instruments/grad/coords.json": "49a1789465c903222b18c164c81d9bd237f0e2819216443608051c1cbc73d6bd",
+  "instruments/grad/algebra.py": "f6612ab23277d88138af17665fb8d794212a891c1dc38fcfa1e3080e16a2fd5c",
+  "instruments/grad/d1_coords.py": "66a241374b5020e952351d59013ed49757381ad72348f2b3d653ac285ac2cd80"
+ },
+ "started_utc": "2026-12-01T15:58:26Z",
+ "rows": {
+  "BR-K1": {
+   "claim": "branch fact: K is the principal root composed with the coordinates",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "K^2 - (omegabar^2 + eps)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.0
+    }
+   ]
+  },
+  "BR-K2": {
+   "claim": "branch fact: K is the principal root composed with the coordinates",
+   "all_zero": false,
+   "exprs": [
+    {
+     "expr": "Re(K/omegabar)*(alpha^2*cos(zeta)^2 + beta^2*sin(zeta)^2) - sigma",
+     "result": "nonzero",
+     "terms": 6,
+     "seconds": 0.002
+    }
+   ]
+  }
+ },
+ "branch_ok": false,
+ "peak_rss_mb": 15.3,
+ "seconds": 0.031,
+ "finished_utc": "2026-12-01T15:58:26Z"
+}

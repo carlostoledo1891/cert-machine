@@ -187,7 +187,16 @@ function epow(a, n) {
   if (n < 0) return epow(einv(a), -n);
   let r = eint(1), b = a; while (n > 0) { if (n & 1) r = emul(r, b); n >>= 1; if (n) b = emul(b, b); } return r;
 }
+function posnorm(a) { // negative exponents of base symbols (Laurent exp arguments, A3 §2) move to the denominator
+  const lows = new Map();
+  for (const [m] of terms(a.n)) for (const [v, e] of m) if ((SY[v].kind === 'var' || SY[v].kind === 'param') && e < 0) lows.set(v, Math.min(lows.get(v) || 0, e));
+  if (!lows.size) return a;
+  let n = a.n; const d = Object.assign({}, a.d);
+  for (const [v, e] of lows) { n = pmul(n, pmono(v, -e)); const [fid] = factorOf(pmono(v, 1)); d[fid] = (d[fid] || 0) - e; }
+  return el(n, d);
+}
 function reduce(a) {
+  a = posnorm(a);
   for (;;) {
     let g = -1;
     for (const [m] of terms(a.n)) for (const [v, e] of m) if (SY[v].kind === 'sqrt' && (e >= 2 || e < 0) && v > g) g = v;
@@ -281,7 +290,15 @@ function expAtom(m, c) { // c real or imaginary, non-zero
 }
 function eexp(f) {
   f = reduce(f);
-  if (Object.keys(f.d).length) throw new Error('Unsupported: exp of an argument with a denominator');
+  if (Object.keys(f.d).length) {
+    let n = f.n;
+    for (const fid in f.d) {
+      const t = terms(FA[fid]);
+      if (t.length === 1 && t[0][0].length === 1 && t[0][0][0][1] === 1 && gkey(t[0][1]) === gkey(G1) && ['var', 'param'].includes(SY[t[0][0][0][0]].kind)) n = pmul(n, pmono(t[0][0][0][0], -f.d[fid]));
+      else throw new Error('Unsupported: exp of an argument with a non-monomial denominator');
+    }
+    f = el(n);   // Laurent monomials, kept un-normalised inside the exponent
+  }
   let r = eint(1);
   const pi = BYNAME.has('pi') ? BYNAME.get('pi') : -2;
   for (const [m, c] of terms(f.n)) {
@@ -423,6 +440,7 @@ function parse(src, ctx) {
     if (t.t === 'id') {
       if (is('(')) {
         k++;
+        if (t.v === 'ct') { const f = sum(); need(','); const vn = pk().v; k++; need(')'); return ect(f, BYNAME.get(vn)); }
         if (t.v === 'd') { const f = sum(); need(','); const vn = pk().v; k++; need(')'); const vi = BYNAME.get(vn); if (vi === undefined || SY[vi].kind !== 'var') throw new Error('d(): not a variable ' + vn); return ederiv(f, vi); }
         const a = sum(); need(')'); if (!FN[t.v]) throw new Error('unknown function ' + t.v); return FN[t.v](a);
       }
@@ -467,6 +485,31 @@ function esubst(a, sub, gensub = new Map()) { // sub: Map var index -> element; 
   }
   function inner(x) { let r = spoly(x.n); for (const f in x.d) r = ediv(r, epow(spoly(FA[f]), x.d[f])); return r; }
   return inner(a);
+}
+function ect(a, v) { // the constant Fourier term in v (see algebra.py ect); refuses anything else
+  a = reduce(a);
+  const memo = new Map();
+  const dep = (i) => { if (i === v) return true; if (memo.has(i)) return memo.get(i); const s = SY[i]; let r = false;
+    if (s.kind === 'exp') r = terms(s.arg.n).some(([m]) => m.some(([j]) => dep(j))); else if (s.kind === 'sqrt') r = terms(s.rad.n).some(([m]) => m.some(([j]) => dep(j))); memo.set(i, r); return r; };
+  const four = new Set();
+  const D = Number(EXP_DEN);
+  const keep = [];
+  for (const [m, c] of terms(a.n)) {
+    let ok = true;
+    for (const [i, e] of m) {
+      if (i === v) throw new Error('Unsupported: ct: polynomial dependence');
+      if (SY[i].kind === 'exp' && dep(i)) {
+        const at = terms(SY[i].arg.n);
+        if (!(at.length === 1 && at[0][0].length === 1 && at[0][0][0][0] === v && at[0][0][0][1] === 1 && qz(at[0][1].re) && at[0][1].im.n === 1n && at[0][1].im.d === EXP_DEN)) throw new Error('Unsupported: ct: non-Fourier atom');
+        if (e % D !== 0) throw new Error('Unsupported: ct: non-integer frequency');
+        if (e !== 0) ok = false;
+      } else if (dep(i)) throw new Error('Unsupported: ct: generator depends on the variable');
+    }
+    if (ok) keep.push([m, c]);
+  }
+  for (const f in a.d) if (terms(FA[f]).some(([m]) => m.some(([j]) => dep(j)))) throw new Error('Unsupported: ct: denominator depends on the variable');
+  let n = PZ; for (const [m, c] of keep) n = padd(n, fromMono(m, c));
+  return el(n, Object.assign({}, a.d));
 }
 function nterms(a) { return terms(a.n).length; }
 module.exports = { esubst, BYNAME, parse, buildContext, reduce, ez, nterms, SY, FA, symbol, esym, eint, econst, G, q, ederiv, einv, emul, eadd, esub, terms };

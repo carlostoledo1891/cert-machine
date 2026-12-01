@@ -1,0 +1,41 @@
+{
+ "decider": "D1",
+ "mutation": "atan_noremainder",
+ "checks": {
+  "arcsin(1/2) vs pi/6": {
+   "enclosure": [
+    0.5235987755982989,
+    0.5235987755982989
+   ],
+   "width_lt_1e-50": true,
+   "pass": false
+  },
+  "arctan(1) vs pi/4": {
+   "enclosure": [
+    0.7853981633974483,
+    0.7853981633974483
+   ],
+   "width_lt_1e-50": true,
+   "pass": true
+  },
+  "arctan(sqrt 3) vs pi/3": {
+   "enclosure": [
+    1.0471975511965979,
+    1.0471975511965979
+   ],
+   "width_lt_1e-50": true,
+   "pass": false
+  },
+  "round_trips_200": {
+   "failures": 27,
+   "pass": false
+  }
+ },
+ "failures": [
+  "arcsin(1/2) vs pi/6",
+  "arctan(sqrt 3) vs pi/3",
+  "round trips"
+ ],
+ "pass": false,
+ "finished_utc": "2026-12-01T15:58:26Z"
+}

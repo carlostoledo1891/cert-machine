@@ -1,0 +1,39 @@
+A3 start 2026-12-01T15:56:08Z
+battery/D1 exit=0 132s 15:58:20
+battery/D2 exit=0 1s 15:58:21
+battery/D1-mutant exit=1 5s 15:58:26
+battery/D2-mutant exit=1 0s 15:58:26
+controls/P11-D1 exit=0 0s 15:58:26
+controls/P11-D2 exit=0 37s 15:59:03
+controls/P12-D1 exit=0 0s 15:59:03
+controls/P12-D2 exit=0 55s 15:59:58
+controls/ineq-D1 exit=0 76s 16:01:14
+controls/ineq-D2 exit=0 0s 16:01:14
+controls/axis-D1 exit=0 479s 16:09:13
+controls/axis-D2 exit=0 1s 16:09:14
+controls/num-D1 exit=0 1s 16:09:15
+controls/num-D2 exit=0 66s 16:10:21
+controls done 2026-12-01T16:10:21Z - the agent checks every control before the rows stage
+A3 end 2026-12-01T16:10:21Z
+battery/D2 exit=0 0s 16:13:11 (A5 re-run)
+battery/D2-mutant exit=1 1s 16:13:12 (A5 re-run)
+controls/ineq-D2 exit=0 0s 16:13:30 (re-run on the A5 witness.js)
+controls/axis-D2 exit=0 1s 16:13:31 (re-run on the A5 witness.js)
+A3 start rowsonly 2026-12-01T16:13:36Z
+rows/LS-A-D1 exit=1 0s 16:13:36
+rows/LS-A-D2 exit=1 3s 16:13:39
+rows/LS-B-D1 exit=0 0s 16:13:39
+rows/LS-B-D2 exit=134 122s 16:15:41
+rows/LS-C-D1 exit=1 1s 16:15:42
+rows/LS-C-D2 exit=1 2s 16:15:44
+rows/LS-D-D1 exit=0 0s 16:15:44
+rows/LS-D-D2 exit=0 80s 16:17:04
+rows/IS-tau1=25-D1 exit=1 0s 16:17:04
+rows/IS-tau1=25-D2 exit=1 3s 16:17:07
+rows/IS-tau1=-25-D1 exit=1 0s 16:17:07
+rows/IS-tau1=-25-D2 exit=1 2s 16:17:09
+rows/IS-tau1=0control-D1 exit=1 0s 16:17:09
+rows/IS-tau1=0control-D2 exit=1 2s 16:17:11
+rows/ni-num-D1 exit=0 206s 16:20:37
+rows/ni-num-D2 exit=0 0s 16:20:37
+A3 end 2026-12-01T16:20:37Z

@@ -1,0 +1,442 @@
+{
+ "controls": {
+  "P14": {
+   "D1 green": true,
+   "D2 green": true,
+   "D1 mutant red": true,
+   "D2 mutant (asin_off) red via exact containment": true,
+   "A5 (b): unmutated D2 battery has 0 enclosures with lo > hi": true
+  },
+  "P11 D1": true,
+  "P12 D1": true,
+  "P13 D1": true,
+  "P15 D1": true,
+  "P16 D1": true,
+  "P17 D1": true,
+  "P11 D2": true,
+  "P12 D2": true,
+  "P13 D2": true,
+  "P15 D2": true,
+  "P16 D2": true,
+  "P17 D2": true
+ },
+ "all_controls_as_stated": true,
+ "files": {
+  "battery/D1-mutant.json": "e9766469edb2aece37b6bc4c3cfcc44ce0f74b8e47d7eab7bf16512bf4aa451a",
+  "battery/D1.json": "e85c6a179742b17e18845490fe61e211d6755967b7696b9c70ac40fdd4c24eca",
+  "battery/D2-mutant.json": "09636be6a5aad8a8921b009282f2c979d7f4dc9bbcc7cf320f46220c24dcd070",
+  "battery/D2.json": "7c317f6fefc34e9aa4f636020f2b977dccd0cbdedac33a86ed79fed01c1ce2e5",
+  "controls/P11-D1.json": "4ce893c2bcae28c9142cecc9cd3286b7ebc42da41d6a93ad393b811aa083acf6",
+  "controls/P11-D2.json": "3aa4930880dd26aa87cd9ac1e82d30eccdf6bbf95364a232001cf163be22a4a6",
+  "controls/P12-D1.json": "17c706aec8b69d9a549c5f9aed8d9db5624f35f14126607711d9ae283cb1d22a",
+  "controls/P12-D2.json": "cade6cb14086c0add6ea8b4cc3cbef10d4a7b5e9b1add4e8ff2f004b38030310",
+  "controls/axis-D1.json": "e83b6ad97d532d9d3befc5672a104d53d16cca56901c456a466f96d6675cc9cf",
+  "controls/axis-D2.json": "bc387fcdffb0e1f7e448dfa414c49e72750d602175546f1cd6b49e9dfc0eb6c1",
+  "controls/ineq-D1.json": "55d64e114dbadfd7c8036c648f56aa9ae88d3e02acf2da98010312d16f81e39f",
+  "controls/ineq-D2.json": "87db0cfef4e61806e0e83ce10b31031c7ece2b1c49bb8d3a8661ac55d2e2ef91",
+  "controls/num-D1.json": "db08336641131852c67953ebb6e783c9402f8ce9b9508a67b79c4dfe2654b36a",
+  "controls/num-D2.json": "128040ac6ec9c3c987b18f950cb08bf1a5a1309057d304cf71a5aa80cd8b0785",
+  "rows/IS-tau1=-25-D1.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rows/IS-tau1=-25-D2.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rows/IS-tau1=0control-D1.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rows/IS-tau1=0control-D2.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rows/IS-tau1=25-D1.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rows/IS-tau1=25-D2.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rows/LS-A-D1.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rows/LS-A-D2.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rows/LS-B-D1.json": "51a390136fcbfd6c14285229d93fd3d02ca8b2413454d5d4c62b6248074bfcd3",
+  "rows/LS-B-D2.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rows/LS-C-D1.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rows/LS-C-D2.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rows/LS-D-D1.json": "377053e156ab4d3981ba14586785d7d80a398553b429bd49b8eda04585a6e237",
+  "rows/LS-D-D2.json": "d8c4a036c3b3e42eac0d77ce56942930fde73f320a182043f2c19951b20c84fa",
+  "rows/ni-num-D1.json": "9b97241924f62d8a053495353199d65f8db5d306c404d566dccde951bc7458ac",
+  "rows/ni-num-D2.json": "9cc98976ba4f7b6ec2fb0432d06a627c1730360614b447c8c0f0da3d1b1b4ef3"
+ },
+ "coordinate_rows": {
+  "IS-tau1=-25": {
+   "branch_ok": [
+    null,
+    null
+   ],
+   "rows": {},
+   "seconds": [
+    null,
+    null
+   ],
+   "peak_rss_mb": [
+    null,
+    null
+   ]
+  },
+  "IS-tau1=0control": {
+   "branch_ok": [
+    null,
+    null
+   ],
+   "rows": {},
+   "seconds": [
+    null,
+    null
+   ],
+   "peak_rss_mb": [
+    null,
+    null
+   ]
+  },
+  "IS-tau1=25": {
+   "branch_ok": [
+    null,
+    null
+   ],
+   "rows": {},
+   "seconds": [
+    null,
+    null
+   ],
+   "peak_rss_mb": [
+    null,
+    null
+   ]
+  },
+  "LS-A": {
+   "branch_ok": [
+    null,
+    null
+   ],
+   "rows": {},
+   "seconds": [
+    null,
+    null
+   ],
+   "peak_rss_mb": [
+    null,
+    null
+   ]
+  },
+  "LS-B": {
+   "branch_ok": [
+    true,
+    null
+   ],
+   "rows": {
+    "BR-K1": [
+     true,
+     null
+    ],
+    "BR-K2": [
+     true,
+     null
+    ],
+    "KELL": [
+     true,
+     null
+    ],
+    "XELL": [
+     true,
+     null
+    ],
+    "PSI2": [
+     true,
+     null
+    ],
+    "AMP": [
+     true,
+     null
+    ],
+    "HJAC": [
+     true,
+     null
+    ],
+    "DXDS": [
+     true,
+     null
+    ],
+    "GZETA": [
+     true,
+     null
+    ],
+    "NV": [
+     true,
+     null
+    ],
+    "HAM": [
+     true,
+     null
+    ]
+   },
+   "seconds": [
+    0.053,
+    null
+   ],
+   "peak_rss_mb": [
+    15.5,
+    null
+   ]
+  },
+  "LS-C": {
+   "branch_ok": [
+    null,
+    null
+   ],
+   "rows": {},
+   "seconds": [
+    null,
+    null
+   ],
+   "peak_rss_mb": [
+    null,
+    null
+   ]
+  },
+  "LS-D": {
+   "branch_ok": [
+    true,
+    true
+   ],
+   "rows": {
+    "BR-K1": [
+     true,
+     true
+    ],
+    "BR-K2": [
+     true,
+     true
+    ],
+    "KELL": [
+     true,
+     true
+    ],
+    "XELL": [
+     true,
+     true
+    ],
+    "PSI2": [
+     true,
+     true
+    ],
+    "AMP": [
+     true,
+     true
+    ],
+    "HJAC": [
+     true,
+     true
+    ],
+    "DXDS": [
+     true,
+     true
+    ],
+    "GZETA": [
+     true,
+     true
+    ],
+    "NV": [
+     true,
+     true
+    ],
+    "HAM": [
+     true,
+     true
+    ]
+   },
+   "seconds": [
+    0.056,
+    79.898
+   ],
+   "peak_rss_mb": [
+    15.3,
+    3617.1
+   ]
+  }
+ },
+ "ineq D1": {
+  "LS A": true,
+  "LS B": true,
+  "LS C": true,
+  "LS D": true,
+  "IS tau1=2/5": true,
+  "IS tau1=-2/5": true,
+  "IS tau1=0 (control)": true,
+  "LS P16 (planted)": false
+ },
+ "axis D1": {
+  "tau0=1/2": {
+   "verdict": "COMPUTED",
+   "reason": null,
+   "non_coplanar": true,
+   "mixed_permutations_excluded": true,
+   "candidates": [
+    "diag(1,1,1)",
+    "diag(-1,-1,1)"
+   ],
+   "decisions": {
+    "diag(1,1,1) s=+1": "identity",
+    "diag(1,1,1) s=-1": "refuted: component 0 of B(O x0) - s O B(x0) = [-0.6236665365399284, -0.6236665365399284, 0.0, 0.0]",
+    "diag(-1,-1,1) s=+1": "proved by identity (all parameters)",
+    "diag(-1,-1,1) s=-1": "refuted: component 0 of B(O x0) - s O B(x0) = [0.6236665365399284, 0.6236665365399284, 0.0, 0.0]"
+   }
+  },
+  "tau0=-1/2": {
+   "verdict": "COMPUTED",
+   "reason": null,
+   "non_coplanar": true,
+   "mixed_permutations_excluded": true,
+   "candidates": [
+    "diag(1,1,1)",
+    "diag(-1,-1,1)"
+   ],
+   "decisions": {
+    "diag(1,1,1) s=+1": "identity",
+    "diag(1,1,1) s=-1": "refuted: component 0 of B(O x0) - s O B(x0) = [-0.6236665365399284, -0.6236665365399284, 0.0, 0.0]",
+    "diag(-1,-1,1) s=+1": "proved by identity (all parameters)",
+    "diag(-1,-1,1) s=-1": "refuted: component 0 of B(O x0) - s O B(x0) = [0.6236665365399284, 0.6236665365399284, 0.0, 0.0]"
+   }
+  },
+  "P13: tau0=0": {
+   "verdict": "REFUSED",
+   "reason": "extrema not strictly separated (ties)",
+   "non_coplanar": null,
+   "mixed_permutations_excluded": null,
+   "candidates": null,
+   "decisions": null
+  }
+ },
+ "num D1": {
+  "rows": {
+   "L2 B2AVG eps=1/2": true,
+   "I2 B2AVG tau0=1/2": true,
+   "I2 B2AVG tau0=-1/2": true,
+   "I2 B2AVG tau0=0": true
+  },
+  "exact": {
+   "L2 beta_V (eps=1/2, delta=1/64, p_a=2 delta)": "2/57",
+   "I2 J tau0=1/2": "4/89",
+   "I2 J tau0=-1/2": "4/89",
+   "I2 J tau0=0": "2/57",
+   "I2-NI: J(1/2) != J(0)": true,
+   "P15: J(1/2) - J(-1/2)": "0",
+   "P15: separated from 0 (must be False)": false
+  }
+ },
+ "ni-num D1": {
+  "NI-derivative": {
+   "expr": "d/d eps [(h0-eps)/(h0+eps)] + 8 S^2/(h0 (h0+eps)^2)",
+   "result": "zero"
+  },
+  "IS-NI values": {
+   "eps=6/5": [
+    0.43480329315952143,
+    0.43480329315952143
+   ],
+   "eps=1": [
+    0.4966291455449742,
+    0.4966291455449742
+   ],
+   "separated": true
+  },
+  "LS-NUM iota(0) at D": {
+   "enclosure": [
+    2.286898461966128,
+    2.2869017897479003
+   ],
+   "printed": "2.28690",
+   "inside_printed_rounding": true,
+   "seconds": 205.9
+  }
+ },
+ "ineq D2": {
+  "LS A": true,
+  "LS B": true,
+  "LS C": true,
+  "LS D": true,
+  "IS tau1=2/5": true,
+  "IS tau1=-2/5": true,
+  "IS tau1=0 (control)": true,
+  "LS P16 (planted)": false
+ },
+ "axis D2": {
+  "tau0=1/2": {
+   "verdict": "COMPUTED",
+   "reason": null,
+   "non_coplanar": true,
+   "mixed_permutations_excluded": true,
+   "candidates": [
+    "diag(1,1,1)",
+    "diag(-1,-1,1)"
+   ],
+   "decisions": {
+    "diag(1,1,1) s=+1": "identity",
+    "diag(1,1,1) s=-1": "refuted: B component 0 = [-0.623666536539978,-0.6236665365398782,0,0]",
+    "diag(-1,-1,1) s=+1": "proved by identity (all parameters)",
+    "diag(-1,-1,1) s=-1": "refuted: B component 0 = [0.6236665365398782,0.623666536539978,0,0]"
+   }
+  },
+  "tau0=-1/2": {
+   "verdict": "COMPUTED",
+   "reason": null,
+   "non_coplanar": true,
+   "mixed_permutations_excluded": true,
+   "candidates": [
+    "diag(1,1,1)",
+    "diag(-1,-1,1)"
+   ],
+   "decisions": {
+    "diag(1,1,1) s=+1": "identity",
+    "diag(1,1,1) s=-1": "refuted: B component 0 = [-0.6236665365399782,-0.6236665365398794,0,0]",
+    "diag(-1,-1,1) s=+1": "proved by identity (all parameters)",
+    "diag(-1,-1,1) s=-1": "refuted: B component 0 = [0.6236665365398794,0.6236665365399782,0,0]"
+   }
+  },
+  "P13: tau0=0": {
+   "verdict": "REFUSED",
+   "reason": "extrema not strictly separated (ties)",
+   "non_coplanar": null,
+   "mixed_permutations_excluded": null,
+   "candidates": null,
+   "decisions": null
+  }
+ },
+ "num D2": {
+  "rows": {
+   "L2 B2AVG eps=1/2": true,
+   "I2 B2AVG tau0=1/2": true,
+   "I2 B2AVG tau0=-1/2": true,
+   "I2 B2AVG tau0=0": true
+  },
+  "exact": {
+   "L2 beta_V (eps=1/2, delta=1/64, p_a=2 delta)": "2/57",
+   "I2 J tau0=1/2": "4/89",
+   "I2 J tau0=-1/2": "4/89",
+   "I2 J tau0=0": "2/57",
+   "I2-NI: J(1/2) != J(0)": true,
+   "P15: J(1/2) - J(-1/2)": "0",
+   "P15: separated from 0 (must be False)": false
+  }
+ },
+ "ni-num D2": {
+  "NI-derivative": {
+   "result": "zero"
+  },
+  "IS-NI values": {
+   "eps=6/5": [
+    0.43480329315952065,
+    0.43480329315952226
+   ],
+   "eps=1": [
+    0.49662914554497345,
+    0.49662914554497495
+   ],
+   "separated": true
+  },
+  "LS-NUM iota(0) at D": {
+   "enclosure": [
+    2.2868996098207544,
+    2.2869006418932685
+   ],
+   "printed": "2.28690",
+   "inside_printed_rounding": true,
+   "seconds": 0.232
+  }
+ }
+}
