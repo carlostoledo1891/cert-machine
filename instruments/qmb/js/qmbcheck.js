@@ -483,7 +483,7 @@ function decide(path, opts) {
   let L1raw = Z0;
   for (const v of r.values()) L1raw = qadd(L1raw, qabs(v));
   // symmetry
-  let L1sym = L1raw, groupSize = 1, invariant = null, orbits = r.size, dead = 0;
+  let L1sym = L1raw, groupSize = 1, invariant = null, orbits = r.size, dead = 0, rep_search = 'none';
   if (opts.symmetry && cand.symmetry && cand.symmetry.length) {
     const gens = cand.symmetry.map((g, i) => parseGen(g, n, i));
     invariant = true;
@@ -495,10 +495,67 @@ function decide(path, opts) {
       for (const [w, c] of img) if (!H.has(w) || qcmp(H.get(w), c) !== 0) invariant = false;
     }
     if (!invariant) throw new Refusal('H is not invariant under the declared generators');
-    const G = closeGroup(gens, n);
-    groupSize = G.length;
+    // translations first: when a tblock (path avg) supplies a regular translation group, normal in the group, every
+    // word is anchored under it and only the remaining generators are closed and searched exhaustively
+    const tbAvg = tbs.find((tb, i) => paths[i] === 'avg' && tb.size === n);
+    let tfirst = null;
+    if (tbAvg && !opts.noTwoStage) {
+      const Tp = [...tbAvg.perm.values()];
+      const to0 = new Map();
+      let regular = Tp.length === n;
+      for (const pp of Tp) for (let st = 0; st < n; st++) if (pp[st] === 0) { if (to0.has(st)) regular = false; to0.set(st, pp); }
+      regular = regular && to0.size === n;
+      const keys = new Set(Tp.map((pp) => pp.join(',')));
+      const normal = gens.every((g) => {
+        const inv = new Array(n); g.perm.forEach((t2, s2) => { inv[t2] = s2; });
+        return Tp.every((t) => keys.has([...Array(n).keys()].map((s2) => g.perm[t[inv[s2]]]).join(',')));
+      });
+      if (regular && normal) {
+        const isT = (g) => ['X', 'Y', 'Z'].every((a) => g.lm[a][0] === 1 && g.lm[a][1] === a) && keys.has(g.perm.join(','));
+        const P = closeGroup(gens.filter((g) => !isT(g)), n);
+        tfirst = { to0, P };
+      }
+    }
+    if (tfirst) {
+      const anchor = (pairs) => {
+        let best = null, bestPairs = null;
+        for (const [st] of pairs) {
+          const e = tfirst.to0.get(st);
+          const m = pairs.map(([q, a]) => [e[q], a]).sort((u, v) => u[0] - v[0]);
+          const key = m.map(([q, a]) => a + q).join(' ');
+          if (best === null || key < best) { best = key; bestPairs = m; }
+        }
+        return [best, bestPairs];
+      };
+      const memo = new Map();
+      const Tsum = new Map(), aliveR = new Map();
+      groupSize = tfirst.P.length * n;
+      for (const [w, v] of r) {
+        const pairs = [];
+        for (let i = 0; i < n; i++) if (w[i] !== 'I') pairs.push([i, w[i]]);
+        const [cT, cPairs] = anchor(pairs);
+        let info = memo.get(cT);
+        if (!info) {
+          let best = null; let signs = new Set();
+          for (const g of tfirst.P) {
+            let sg = 1;
+            const img = cPairs.map(([q, a]) => { const [s1, b1] = g.lm[a]; sg *= s1; return [g.perm[q], b1]; });
+            const [k2] = anchor(img);
+            if (best === null || k2 < best) { best = k2; signs = new Set([sg]); } else if (k2 === best) signs.add(sg);
+          }
+          info = { rep: best, sign: [...signs][0], dead: signs.size > 1 };
+          memo.set(cT, info);
+        }
+        if (info.dead) aliveR.set(info.rep, false); else if (!aliveR.has(info.rep)) aliveR.set(info.rep, true);
+        Tsum.set(info.rep, qadd(Tsum.get(info.rep) || Z0, info.sign > 0 ? v : qneg(v)));
+      }
+      L1sym = Z0; orbits = Tsum.size; dead = 0;
+      for (const [w0, t] of Tsum) { if (aliveR.get(w0)) L1sym = qadd(L1sym, qabs(t)); else dead++; }
+    }
+    const G = tfirst ? [] : closeGroup(gens, n);
+    if (!tfirst) groupSize = G.length;
     const T = new Map(), alive = new Map();
-    for (const [w, v] of r) {
+    for (const [w, v] of (tfirst ? [] : r)) {
       let best = null, signs = new Set();
       for (const g of G) {
         const [s, w2] = applyGen(g, w);
@@ -510,8 +567,11 @@ function decide(path, opts) {
       if (signs.size > 1) alive.set(best, false); else if (!alive.has(best)) alive.set(best, true);
       T.set(best, qadd(T.get(best) || Z0, s > 0 ? v : qneg(v)));
     }
-    L1sym = Z0; orbits = T.size; dead = 0;
-    for (const [w0, t] of T) { if (alive.get(w0)) L1sym = qadd(L1sym, qabs(t)); else dead++; }
+    if (!tfirst) {
+      L1sym = Z0; orbits = T.size; dead = 0;
+      for (const [w0, t] of T) { if (alive.get(w0)) L1sym = qadd(L1sym, qabs(t)); else dead++; }
+    }
+    rep_search = tfirst ? 'translations first' : 'exhaustive';
   }
   const lines = [...r].map(([w, v]) => w + ' ' + qstr(v)).sort();
   const textOut = ['Estar ' + qstr(Estar), 'L1raw ' + qstr(L1raw), 'L1sym ' + qstr(L1sym)].concat(lines).join('\n') + '\n';
@@ -519,7 +579,7 @@ function decide(path, opts) {
   const rep = {
     decider: 'qmbcheck.js', candidate: path, n_sites: n, grid,
     E_star: qstr(Estar), L1_raw: qstr(L1raw), L1_sym: qstr(L1sym), residual_words: r.size,
-    group_size: groupSize, orbits, dead_orbits: dead, H_invariant: invariant, residual_digest: digest, tblock_paths: paths,
+    group_size: groupSize, orbits, dead_orbits: dead, H_invariant: invariant, residual_digest: digest, tblock_paths: paths, orbit_search: rep_search,
   };
   if (opts.lambdas) {
     const py = JSON.parse(fs.readFileSync(opts.lambdas, 'utf8'));
@@ -568,6 +628,7 @@ function main() {
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--grid') { const g = args[++i]; opts.grid = g === 'exact' ? 'exact' : parseInt(g, 10); }
     else if (args[i] === '--no-symmetry') opts.symmetry = false;
+    else if (args[i] === '--one-stage') opts.noTwoStage = true;
     else if (args[i] === '--lambdas') opts.lambdas = args[++i];
     else path = args[i];
   }

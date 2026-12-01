@@ -678,6 +678,19 @@ def section_F():
                      "agree": agree(py, js), "py_s": round(tp, 2), "js_s": round(tj, 2), "m_orbits": g["m_orbits"],
                      "types": g["types"], "status": g["status"], "verdict": py.get("verdict"), "claim": claim,
                      "lambda_hows": sorted({l["how"].split("(")[0] + ("(hinted)" if "hinted" in l["how"] else "") for l in py.get("lambdas", [])})}
+        # the two orbit searches (Python: two-stage vs one-stage; JS: translations first vs exhaustive) agree
+        Q.TWO_STAGE = False
+        py1 = run_py(cand, lam="none")
+        Q.TWO_STAGE = True
+        py2 = run_py(cand, lam="none")
+        js2 = run_js(cand, None)
+        out1 = subprocess.run(["node", JS, cand, "--grid", "48", "--one-stage"], capture_output=True, text=True, timeout=3600)
+        js1 = json.loads(out1.stdout)
+        keys = ("L1_sym", "orbits", "dead_orbits")
+        rec("F", "%s: orbit search, two-stage = one-stage (Python) = translations-first = exhaustive (JS)" % name,
+            py2.get("orbit_search", "").startswith("two-stage") and js2.get("orbit_search") == "translations first"
+            and all(py1[k] == py2[k] == js1[k] == js2[k] for k in keys),
+            "orbits %s, dead %s" % (py2.get("orbits"), py2.get("dead_orbits")))
         # the same certificate as ordinary blocks
         ex = write(explicit_from_tblocks(json.load(open(cand))), name + ".explicit.json")
         pyx = run_py(ex, lam="none")
@@ -754,7 +767,8 @@ def section_F():
     planted("tblock: order 5 (characters outside Q(i,√3)): refused by both", order5, "refused")
     # sabotage: the √3 part dropped from D_k, and λ_k raised, must be caught by the JS confirmation
     for kind, what in (("drop-sqrt3", "√3 part of D_k dropped"), ("raise", "every tblock λ_k raised by 1e-6"),
-                       ("avg-always", "path avg used without the group average")):
+                       ("avg-always", "path avg used without the group average"),
+                       ("no-dead", "two-stage search never marks an orbit dead")):
         m = importlib.reload(importlib.import_module("qmbcheck"))
         py0 = run_py(base, mod=m)
         js0 = run_js(base, py0)
@@ -767,6 +781,36 @@ def section_F():
                     t = len(Qr)
                     yield k, Pr, Pi, [[0] * t for _ in range(t)], [[0] * t for _ in range(t)]
             m.TBlock.momentum_blocks = mb
+        elif kind == "no-dead":
+            orig2 = m.orbit_l1_two_stage
+
+            def nodead(r, gens, T, _o=orig2, _m=m):
+                # recompute with every orbit alive: the loop sign test switched off
+                R = {}
+                for (x, z), v in r.items():
+                    c = T.canon(x, z)
+                    R[c] = R.get(c, Fraction(0)) + v
+                seen, sums = {}, []
+                for c0 in R:
+                    if c0 in seen:
+                        continue
+                    oid = len(sums)
+                    sums.append(Fraction(0))
+                    seen[c0] = (oid, 1)
+                    q = [c0]
+                    while q:
+                        c = q.pop()
+                        for g in gens:
+                            nx, nz, sg = g.apply(*c)
+                            c2 = T.canon(nx, nz)
+                            if c2 not in seen:
+                                seen[c2] = (oid, seen[c][1] * sg)
+                                q.append(c2)
+                for c, v in R.items():
+                    oid, sg = seen[c]
+                    sums[oid] += sg * v
+                return sum((abs(t) for t in sums), Fraction(0)), len(sums), 0, 0
+            m.orbit_l1_two_stage = nodead
         elif kind == "raise":
             orig = m.TBlock.lambdas
             m.TBlock.lambdas = lambda self, meth, _o=orig: [(k, l + Fraction(1, 10 ** 6), h) for k, l, h in _o(self, meth)]

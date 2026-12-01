@@ -1,0 +1,57 @@
+23:58:18 rss=0.05GB basis 5017 types {(0, 0): 85, (0, 1): 78, (1, 0): 78, (1, 1): 78}
+23:58:20 rss=0.17GB triples 407632 classes 5255
+23:58:20 rss=0.17GB real variables 5177
+23:58:30 rss=0.28GB word orbits 1926 alive (equality rows) 1104
+23:58:30 rss=0.28GB equality nnz 2995
+23:58:30 rss=0.28GB momentum representatives 6 [(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)]
+23:58:30 rss=0.29GB psd rows built for signature (0, 0) rows so far 87210
+23:58:30 rss=0.31GB psd rows built for signature (0, 1) rows so far 160686
+23:58:30 rss=0.32GB psd rows built for signature (1, 0) rows so far 234162
+23:58:30 rss=0.34GB psd rows built for signature (1, 1) rows so far 307638
+23:58:30 rss=0.44GB equality rows with no variable but a non-zero right-hand side: 0
+23:58:30 rss=0.44GB A (308742, 5178) nnz 2113711 psd cones 24 max 170 build 12s
+------------------------------------------------------------------
+	       SCS v3.3.2 - Splitting Conic Solver
+	(c) Brendan O'Donoghue, Stanford University, 2012
+------------------------------------------------------------------
+problem:  variables n: 5177, constraints m: 308741
+cones: 	  z: primal zero / dual free vars: 1103
+	  s: psd vars: 307638, ssize: 24
+settings: eps_abs: 1.0e-07, eps_rel: 1.0e-07, eps_infeas: 1.0e-07
+	  alpha: 1.50, scale: 1.00e-01, adaptive_scale: 1
+	  max_iters: 10000000, normalize: 1, rho_x: 1.00e-06
+	  acceleration_lookback: 10, acceleration_interval: 5
+	  time_limit_secs: 6.00e+02
+lin-sys:  sparse-direct-apple-accelerate
+	  nnz(A): 2113677, nnz(P): 0
+------------------------------------------------------------------
+ iter | pri res | dua res |   gap   |   obj   |  scale  | time (s)
+------------------------------------------------------------------
+     0| 5.20e+02  7.68e+02  5.07e+05 -2.53e+05  1.00e-01  1.10e+00 
+   250| 7.17e-04  1.16e+00  7.79e-02  8.47e+00  8.98e+02  6.53e+01 
+   500| 1.42e-04  1.48e+00  1.36e-02  8.52e+00  8.98e+02  1.07e+02 
+   750| 2.27e-04  3.83e-01  1.55e-03  8.53e+00  5.90e+01  1.42e+02 
+  1000| 1.57e-04  2.90e-01  1.14e-03  8.52e+00  5.90e+01  1.75e+02 
+  1250| 7.50e-05  2.60e-01  3.12e-04  8.52e+00  5.90e+01  2.09e+02 
+  1500| 8.77e-05  2.39e-01  4.76e-04  8.52e+00  5.90e+01  2.41e+02 
+  1750| 6.76e-05  1.84e-01  3.67e-04  8.52e+00  5.90e+01  2.75e+02 
+  2000| 6.65e-05  1.44e-01  3.90e-04  8.52e+00  5.90e+01  3.09e+02 
+  2250| 7.23e-05  1.22e-01  4.02e-04  8.52e+00  5.90e+01  3.45e+02 
+  2500| 6.81e-05  1.02e-01  3.63e-04  8.52e+00  5.90e+01  3.79e+02 
+  2750| 6.74e-05  9.56e-02  4.04e-04  8.52e+00  5.90e+01  4.15e+02 
+  3000| 7.89e-05  1.05e-01  3.21e-04  8.53e+00  5.90e+01  4.50e+02 
+  3250| 4.75e-05  4.93e-02  1.45e-04  8.53e+00  5.90e+01  4.86e+02 
+  3500| 3.90e-05  4.02e-02  3.35e-04  8.53e+00  5.90e+01  5.22e+02 
+  3750| 3.40e-05  3.26e-02  3.10e-04  8.53e+00  5.90e+01  5.58e+02 
+  4000| 2.93e-05  2.63e-02  3.21e-04  8.53e+00  5.90e+01  5.94e+02 
+  4050| 2.89e-05  2.61e-02  3.26e-04  8.53e+00  5.90e+01  6.01e+02 
+------------------------------------------------------------------
+status:  solved (inaccurate - reached time_limit_secs)
+timings: total: 6.01e+02s = setup: 7.70e-01s + solve: 6.00e+02s
+	 lin-sys: 1.58e+02s, cones: 4.28e+02s, accel: 3.06e+00s
+------------------------------------------------------------------
+objective = 8.525106 (inaccurate)
+------------------------------------------------------------------
+00:08:31 rss=0.74GB SCS solved (inaccurate - reached time_limit_secs) iters 4050 E -8.524943380937376 E/N -0.532808961308586
+00:08:32 rss=0.74GB projection: max |row residual| before 1.233e-05 after 7.105e-15
+00:08:33 rss=0.74GB written /private/tmp/claude-501/-Users-carlostoledo-Projects-cert-machine/4cf3e53e-2058-4a53-ae19-2dbb6a1509ec/scratchpad/sq4e.json {"J2": "0.5", "basis": 5017, "types": [85, 78, 78, 78], "classes": 5255, "variables": 5177, "eq_rows": 1104, "word_orbits": 1926, "momentum_reps": 6, "psd_cones": 24, "A_shape": [308742, 5178], "A_nnz": 2113711, "build_s": 12.3, "scs_status": "solved (inaccurate - reached time_limit_secs)", "scs_iter": 4050, "solve_s": 601.2, "E_scs": -8.524943380937376, "pobj": 8.524943380937376, "res_pri": 2.893494796022098e-05, "res_dual": 0.026089082756685103, "gap": 0.00032581988015776333, "linear_solver": "accelerate", "eps": 1e-07, "proj_max_resid_before": 1.2333939277908712e-05, "hint_min_eig": -0.00010749582912151075}

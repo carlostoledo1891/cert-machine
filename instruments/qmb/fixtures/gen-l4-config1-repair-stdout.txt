@@ -1,0 +1,70 @@
+23:31:14 rss=0.05GB basis 5017 types {(0, 0): 85, (0, 1): 78, (1, 0): 78, (1, 1): 78}
+23:31:16 rss=0.16GB triples 407632 classes 5255
+23:31:16 rss=0.16GB real variables 5177
+23:31:27 rss=0.26GB word orbits 1926 alive (equality rows) 1104
+23:31:27 rss=0.26GB equality nnz 2995
+23:31:27 rss=0.26GB momentum representatives 6 [(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)]
+23:31:27 rss=0.28GB psd rows built for signature (0, 0) rows so far 87210
+23:31:27 rss=0.30GB psd rows built for signature (0, 1) rows so far 160686
+23:31:27 rss=0.32GB psd rows built for signature (1, 0) rows so far 234162
+23:31:28 rss=0.33GB psd rows built for signature (1, 1) rows so far 307638
+23:31:28 rss=0.45GB equality rows with no variable but a non-zero right-hand side: 0
+23:31:28 rss=0.45GB A (308742, 5178) nnz 2113711 psd cones 24 max 170 build 14s
+------------------------------------------------------------------
+	       SCS v3.3.2 - Splitting Conic Solver
+	(c) Brendan O'Donoghue, Stanford University, 2012
+------------------------------------------------------------------
+problem:  variables n: 5178, constraints m: 308742
+cones: 	  z: primal zero / dual free vars: 1104
+	  s: psd vars: 307638, ssize: 24
+settings: eps_abs: 1.0e-07, eps_rel: 1.0e-07, eps_infeas: 1.0e-07
+	  alpha: 1.50, scale: 1.00e-01, adaptive_scale: 1
+	  max_iters: 10000000, normalize: 1, rho_x: 1.00e-06
+	  time_limit_secs: 6.00e+02
+lin-sys:  sparse-direct-apple-accelerate
+	  nnz(A): 2113711, nnz(P): 0
+------------------------------------------------------------------
+ iter | pri res | dua res |   gap   |   obj   |  scale  | time (s)
+------------------------------------------------------------------
+     0| 4.41e+02  6.52e+00  4.36e+05 -2.18e+05  1.00e-01  1.24e+00 
+   250| 3.49e-02  1.70e-01  5.63e-06  7.04e+00  6.62e+00  7.24e+01 
+   500| 1.01e-02  4.90e-02  2.32e-06  7.14e+00  6.62e+00  1.14e+02 
+   750| 5.71e-03  7.60e-02  2.00e-06  7.18e+00  6.62e+00  1.50e+02 
+  1000| 5.45e-03  3.98e-02  1.91e-06  7.21e+00  6.62e+00  1.90e+02 
+  1250| 4.08e-03  3.82e-02  1.93e-06  7.24e+00  6.62e+00  2.26e+02 
+  1500| 3.95e-03  5.61e-02  1.77e-06  7.28e+00  6.62e+00  2.68e+02 
+  1750| 3.54e-03  5.75e-02  1.66e-06  7.30e+00  6.62e+00  3.22e+02 
+  2000| 3.32e-03  4.24e-02  4.70e-07  7.32e+00  2.04e+00  3.71e+02 
+  2250| 3.38e-03  1.49e-02  4.89e-07  7.33e+00  2.04e+00  4.08e+02 
+  2500| 3.56e-03  1.12e-02  7.91e-07  7.34e+00  2.04e+00  4.53e+02 
+  2750| 3.78e-03  1.20e-02  2.99e-07  7.35e+00  2.04e+00  4.98e+02 
+  3000| 3.77e-03  1.30e-02  7.80e-07  7.35e+00  2.04e+00  5.32e+02 
+  3250| 3.72e-03  1.04e-02  3.00e-07  7.36e+00  2.04e+00  5.63e+02 
+  3500| 3.65e-03  1.41e-02  4.43e-07  7.37e+00  2.04e+00  5.94e+02 
+  3575| 3.67e-03  1.28e-02  4.65e-07  7.37e+00  2.04e+00  6.04e+02 
+------------------------------------------------------------------
+status:  solved (inaccurate - reached time_limit_secs)
+timings: total: 6.04e+02s = setup: 8.99e-01s + solve: 6.03e+02s
+	 lin-sys: 1.78e+02s, cones: 4.14e+02s, accel: 0.00e+00s
+------------------------------------------------------------------
+objective = 7.374815 (inaccurate)
+------------------------------------------------------------------
+23:41:31 rss=0.66GB SCS solved (inaccurate - reached time_limit_secs) iters 3575 E -7.374815053475761 E/N -0.46092594084223504
+23:41:31 rss=0.66GB projection: max |row residual| before 6.398e-04 after 7.105e-15
+23:41:32 rss=0.66GB repair 0: min eig before clip -9.630e-03, E -7.374815199
+23:41:33 rss=0.66GB repair 10: min eig before clip -1.962e-03, E -7.374817055
+23:41:34 rss=0.66GB repair 20: min eig before clip -1.826e-03, E -7.374819090
+23:41:35 rss=0.66GB repair 30: min eig before clip -1.768e-03, E -7.374821321
+23:41:36 rss=0.66GB repair 40: min eig before clip -1.729e-03, E -7.374823751
+23:41:37 rss=0.66GB repair 50: min eig before clip -1.700e-03, E -7.374826365
+23:41:38 rss=0.66GB repair 60: min eig before clip -1.678e-03, E -7.374829145
+23:41:38 rss=0.66GB repair 70: min eig before clip -1.659e-03, E -7.374832066
+23:41:39 rss=0.66GB repair 80: min eig before clip -1.646e-03, E -7.374835098
+23:41:40 rss=0.66GB repair 90: min eig before clip -1.630e-03, E -7.374838236
+23:41:41 rss=0.66GB repair 100: min eig before clip -1.618e-03, E -7.374841481
+23:41:42 rss=0.66GB repair 110: min eig before clip -1.609e-03, E -7.374844816
+23:41:43 rss=0.66GB repair 120: min eig before clip -1.601e-03, E -7.374848235
+23:41:44 rss=0.66GB repair 130: min eig before clip -1.594e-03, E -7.374851725
+23:41:45 rss=0.66GB repair 140: min eig before clip -1.590e-03, E -7.374855277
+23:41:46 rss=0.66GB repair 149: min eig before clip -1.587e-03, E -7.374858519
+23:41:47 rss=0.66GB written /private/tmp/claude-501/-Users-carlostoledo-Projects-cert-machine/4cf3e53e-2058-4a53-ae19-2dbb6a1509ec/scratchpad/sq4r.json {"J2": "0.5", "basis": 5017, "types": [85, 78, 78, 78], "classes": 5255, "variables": 5177, "eq_rows": 1104, "word_orbits": 1926, "momentum_reps": 6, "psd_cones": 24, "A_shape": [308742, 5178], "A_nnz": 2113711, "build_s": 14.1, "scs_status": "solved (inaccurate - reached time_limit_secs)", "scs_iter": 3575, "solve_s": 603.7, "E_scs": -7.374815053475761, "pobj": 7.374815053475761, "res_pri": 0.0036670888131947106, "res_dual": 0.01281500295980727, "gap": 4.64851734843901e-07, "linear_solver": "accelerate", "eps": 1e-07, "proj_max_resid_before": 0.0006397697045485984, "repair_iters": 150, "repair_last_min_eig": -0.0015869690239011067, "E_after_repair": -7.374858519228251, "hint_min_eig": -0.0015867344905805656}

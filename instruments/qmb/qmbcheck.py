@@ -437,6 +437,7 @@ def floor_to(f, den):
 # D_k = P_k + √3·Q_k with P_k, Q_k Gaussian-rational Hermitian, and λ_min(D_k) ≥ λ_min(P + r·Q) − (√3 − r)‖Q‖_∞
 # for a rational r ≤ √3 with √3 − r ≤ 2^-R3_BITS.
 
+TWO_STAGE = True          # battery switches it off to compare with the one-stage search
 R3_BITS = 100
 MARGIN_BITS = 72          # λ_k is reported 4·t·2^-72 below the bound, so the JS decider can confirm it on a coarse grid
 # cos and sin of 30°·t as (p + q√3)/2
@@ -788,7 +789,19 @@ def check(path, grid=48, use_symmetry=True, claim=None, per_site=False, lam_meth
             r[w] = v
     L1raw = sum((abs(v) for v in r.values()), Fraction(0))
     t2 = time.time()
-    L1sym, n_orbits, n_dead, orbit_words = residual_l1(r, gens)
+    # two-stage orbit search when a tblock's translations (declared, normal, regular) are available
+    tgroup = None
+    if gens and TWO_STAGE:
+        for tb, pth in zip(tbs, tb_paths):
+            if pth == "avg" and tb.size == n:
+                try:
+                    cand_T = TGroup(tb.perm.values(), n)
+                except ValueError:
+                    continue
+                if cand_T.normal_in(gens):
+                    tgroup = cand_T
+                    break
+    L1sym, n_orbits, n_dead, orbit_words = residual_l1(r, gens, tgroup) if tgroup is not None else residual_l1(r, gens)
     timing["orbits_s"] = round(time.time() - t2, 3)
     # eigenvalues
     t3 = time.time()
@@ -824,6 +837,7 @@ def check(path, grid=48, use_symmetry=True, claim=None, per_site=False, lam_meth
         "symmetry": sym_note, "E_stated": cand.get("E"),
         "E_star": ratstr(Estar), "L1_raw": ratstr(L1raw), "L1_sym": ratstr(L1sym),
         "lambda_term": ratstr(lam_term), "E_cert": ratstr(Ecert), "E_cert_dec": dec_floor(Ecert, 12),
+        "orbit_search": "two-stage (translations first)" if tgroup is not None else ("one-stage" if gens else "none"),
         "residual_words": len(r), "orbits": n_orbits, "dead_orbits": n_dead, "orbit_words_visited": orbit_words,
         "residual_digest": digest, "lambdas": lams,
         "blocks": [len(b[0]) for b in blocks], "local_sites": [len(l[0]) for l in locs],
@@ -864,11 +878,102 @@ def verify_invariance(H, gens):
             raise Refuse("symmetry %d does not leave H invariant" % gi)
 
 
-def residual_l1(r, gens):
-    """(Σ_w |r̄_w|, orbits, dead orbits, words visited); r̄ = r when there are no generators"""
+def residual_l1(r, gens, tgroup=None):
+    """(Σ_w |r̄_w|, orbits, dead orbits, nodes visited); r̄ = r when there are no generators.
+    tgroup (a TGroup of declared, normal, regular translations) switches to the two-stage search."""
     if not gens:
         return sum((abs(v) for v in r.values()), Fraction(0)), len(r), 0, len(r)
+    if tgroup is not None:
+        return orbit_l1_two_stage(r, gens, tgroup)
     return orbit_l1(r, gens)
+
+
+class TGroup:
+    """a translation group T (site permutations, letters untouched) acting regularly on the sites: for every site s
+    exactly one element sends s to site 0. canon(w) = the least T-image of w with site 0 occupied."""
+
+    def __init__(self, perms, n):
+        self.n = n
+        self.perms = [list(p) for p in perms]
+        self.to0 = {}
+        for p in self.perms:
+            for s in range(n):
+                if p[s] == 0:
+                    if s in self.to0:
+                        raise ValueError("not regular")
+                    self.to0[s] = p
+        if len(self.to0) != n or len(self.perms) != n:
+            raise ValueError("not regular")
+        self.keys = {tuple(p) for p in self.perms}
+
+    def canon(self, x, z):
+        if not (x | z):
+            return (0, 0)
+        best = None
+        m = x | z
+        while m:
+            low = m & -m
+            s = low.bit_length() - 1
+            m ^= low
+            c = perm_apply_word(self.to0[s], x, z)
+            if best is None or c < best:
+                best = c
+        return best
+
+    def normal_in(self, gens):
+        """g T g^-1 = T for the site part of every generator"""
+        for g in gens:
+            P = g.perm
+            Pinv = [0] * self.n
+            for s, t in enumerate(P):
+                Pinv[t] = s
+            for t in self.perms:
+                conj = [P[t[Pinv[s]]] for s in range(self.n)]
+                if tuple(conj) not in self.keys:
+                    return False
+        return True
+
+
+def orbit_l1_two_stage(r, gens, T):
+    """the same Σ|r̄| as orbit_l1, searching over T-orbits: every word is first replaced by its translation-canonical
+    form (translations carry sign +1), then the generators act on canonical forms. T must be normal in the group, so
+    the action on T-orbits is well defined; a Schreier loop with sign −1 on that quotient means some element maps a
+    word to minus a translate of itself, so the averaged residual on the orbit is zero."""
+    R = {}
+    for (x, z), v in r.items():
+        c = T.canon(x, z)
+        R[c] = R.get(c, Fraction(0)) + v
+    seen = {}
+    Tsum = []
+    alive = []
+    visited = 0
+    for c0 in R:
+        if c0 in seen:
+            continue
+        oid = len(Tsum)
+        Tsum.append(Fraction(0))
+        alive.append(True)
+        seen[c0] = (oid, 1)
+        queue = [c0]
+        while queue:
+            c = queue.pop()
+            visited += 1
+            sc = seen[c][1]
+            for g in gens:
+                nx, nz, sg = g.apply(*c)
+                c2 = T.canon(nx, nz)
+                sig = sc * sg
+                got = seen.get(c2)
+                if got is None:
+                    seen[c2] = (oid, sig)
+                    queue.append(c2)
+                elif got[1] != sig:
+                    alive[oid] = False
+    for c, v in R.items():
+        oid, sg = seen[c]
+        Tsum[oid] += sg * v
+    total = sum((abs(Tsum[o]) for o in range(len(Tsum)) if alive[o]), Fraction(0))
+    return total, len(Tsum), alive.count(False), visited
 
 
 def orbit_l1(r, gens):
