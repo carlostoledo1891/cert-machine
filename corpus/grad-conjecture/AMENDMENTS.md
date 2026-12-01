@@ -436,3 +436,69 @@ Laurent arrays. A coordinate row therefore uses about 2.5 GB and runs for about 
 4 GB / 2 h caps but close; it is a fact, not a change.
 
 **Sealed by the control room before any A3 row ran as a record (2026-12-01).**
+
+# A5 (draft) — P14's D2 half again not as stated; proposed repair
+
+Draft written 2026-12-01 ~16:15 UTC (`date -u`) by the lane's agent (Claude Opus 5.5). It follows the A3/A4
+batteries-and-controls stage, which ran 15:56:08–16:10:21 UTC (`runs/a3/LOG`), under A4 (sealed e055cc02, stamped
+0cd2fb31). **The rows stage has NOT been run.**
+
+## 1. What happened (gap first)
+
+The control checker (`instruments/grad/a3_check.py`, output `runs/a3/SUMMARY.json`) reports every A3/A4 control as
+stated in both deciders, except one:
+
+- **P11, P12, P13, P15, P16, P17:** as stated in D1 and in D2.
+- **P14, D1:** the battery is green on the code and red under `atan_noremainder`, as stated.
+- **P14, D2:** the battery is green on the code (round trips 0 failures, exact containment of D1's enclosures 0
+  failures at all 200 points, the known values inside). Under A4's mutation `asin_point` the battery exited
+  non-zero, but **not as A4 stated** ("red ... caught by (iii)"):
+  - It crashed with `transcendental.sin: bad interval` in the arctan round-trip loop, before writing a record
+    (`runs/a3/battery/D2-mutant.json` is empty; `D2-mutant.err` holds the trace).
+  - A scratch diagnosis, not a record (`diag.js` in the session scratchpad), shows the cause:
+    - under `asin_point`, check (iii) finds **0** failures among the 100 arcsin points;
+    - 6 of the 100 arctan enclosures come out with lo > hi, which is what made `transcendental.sin` throw.
+
+## 2. Why: the mutation is still not unsound enough to be seen
+
+- **The mutated arcsin lands back inside the truth.** The battery's inputs are rationals p/q, which are not doubles,
+  so each enters as a 1-ulp interval [x₀, x₁].
+  - The mutated arcsin returns [Math.asin(x₀), Math.asin(x₁)].
+  - Math.asin is accurate to within about an ulp, so that hull still contains the true arcsin of p/q.
+  - Check (iii) therefore cannot fire: the "point" mutation is, in effect, a valid enclosure at these inputs.
+- **The arctan composite reversed.** In arctan the two ends come from two separate point evaluations; in 6 cases
+  rounding put them in the wrong order.
+
+A4's prediction "caught by (iii)" was the drafting agent's error, the second on this control.
+
+## 3. Proposed repair (for the seal)
+
+- **(a) A mutation whose outputs are certainly wrong.** `GRAD_MUTATE=asin_off` returns the certified bracket
+  shifted by +10⁻⁹ at both ends. D2's brackets are narrower than 10⁻¹² (battery check (i)), so every shifted
+  enclosure excludes the true value.
+- **(b) The battery records instead of crashing.** Each point's checks run inside try/catch; an exception counts as
+  a failure of that point, with its message in the record. The record is always written.
+- **(c) Acceptance for P14, D2:**
+  - green on the code;
+  - under `asin_off`, red, with at least one failure of (iii) (exact containment) recorded in `D2-mutant.json`.
+
+  The D1 half and every other control stand as run; their records are kept.
+- **(d) Then the rows,** as A3 states and `run_A3.sh rows` runs them: LS A–D and the three IS points in coordinates,
+  plus NI and LS-NUM. The I2 axis, inequality and B2AVG/J rows have already run inside the controls stage, as records
+  (§4).
+
+## 4. Already recorded in the controls stage (records under `runs/a3/controls/`; verdicts withheld until P14 passes)
+
+- **Inequalities (I1)–(I4):** hold at LS A–D and at the three IS points, in both deciders; the planted P16 fails (I3).
+- **I2 axis procedure:**
+  - at τ₀ = ±1/2, both deciders find 4 critical pairs, E non-coplanar, and the mixed permutations excluded;
+  - the candidates are {I, R_z(π)}: R_z(π) with s = +1 is proved by identity for all parameters, and both s = −1
+    maps are refuted by witnesses;
+  - at τ₀ = 0, REFUSED (ties), as stated.
+- **B2AVG:** zero at L2 ε = 1/2 and at I2 τ₀ = 1/2, −1/2, 0. Exact values: β_V = 2/57, J(±1/2) = 4/89, J(0) = 2/57.
+
+Under S-5 none of these is stated as CERTIFIED until P14 behaves as stated.
+
+**Added at sealing by the control room (2026-12-01):** (a) every D2 enclosure (arcsin, arctan, and any interval passed to transcendental.sin) asserts lo ≤ hi, and a violation is recorded as a failure of that point, never a crash; (b) before the rows run, the record must show that the 6 arctan enclosures with lo > hi seen under the asin_point mutation arise only through the mutation (D2's arctan path through arcsin), i.e. the unmutated battery has 0 such enclosures on all 100 points. If (b) fails, stop and draft A6.
+
+**Sealed before the rows stage ran.**
