@@ -1,0 +1,213 @@
+{
+ "what": "The record of /yang-mills-statements/, written by tools/ym-statements-records.js from corpus/ym-fidelity/ (F1-result.md the only source of a verdict word, each reader’s own verdict lines read and the lane’s rule applied again).",
+ "lane": "corpus/ym-fidelity/",
+ "read_on": "2026-12-01",
+ "clauses": 21,
+ "clause_ids": [
+  "G1",
+  "E1",
+  "E2",
+  "Q1",
+  "Q2",
+  "Q3",
+  "Q4",
+  "Q5",
+  "Q6",
+  "Q7",
+  "Q8",
+  "AX",
+  "F1c",
+  "S1",
+  "S2",
+  "S3",
+  "M1",
+  "M2",
+  "W2c",
+  "X1",
+  "X2"
+ ],
+ "readers": 2,
+ "packages": [
+  {
+   "id": "october",
+   "name": "The October package",
+   "received": "OpenAI's submission of 27/28 Oct",
+   "repo": "github.com/yang-mills-group/OpenAI-YM-20261028",
+   "commit": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+   "files": 4,
+   "lines": 613,
+   "existence": "REFUSED",
+   "mass_gap": "REFUSED",
+   "full_problem": "REFUSED",
+   "full_problem_carried_by": "both halves"
+  },
+  {
+   "id": "november",
+   "name": "The November package",
+   "received": "OpenAI's submission of 4 Nov",
+   "repo": "github.com/yang-mills-group/OpenAI-YM-20261104",
+   "commit": "c1bb5a5566b2bad9d593980d470439f815895317",
+   "files": 19,
+   "lines": 1677,
+   "existence": "CERTIFIED",
+   "mass_gap": "REFUSED",
+   "full_problem": "REFUSED",
+   "full_problem_carried_by": "the mass gap"
+  }
+ ],
+ "claimant_words": [
+  "\"A positive mass gap … outside its scope\"",
+  "\"Neither comparator proves that a mass gap exists or that the infinite-volume limit and its vacuum sector are unique\""
+ ],
+ "october": {
+  "found": [
+   {
+    "kind": "missing",
+    "lane": "MISSING: no tie of the field spaces to gauge-invariant polynomials in F (Clay's footnote 1); no stress tensor.",
+    "plain": [
+     "Nothing ties the theory’s fields to the gauge-invariant polynomials in the curvature, which the problem description asks for in its first footnote.",
+     "No stress tensor."
+    ]
+   },
+   {
+    "kind": "weaker",
+    "lane": "WEAKER: only one short-distance signature is pinned (no free-field ultraviolet limit); the OPE singularities are only bounded, not prescribed; the lattice running slope may be any positive number and the lattice insertions are free.",
+    "plain": [
+     "Only one short-distance signature is pinned; there is no free-field limit at short distances.",
+     "The singularities of the operator product expansion are only bounded, not prescribed.",
+     "The lattice running slope may be any positive number, and the lattice insertions are free."
+    ]
+   }
+  ],
+  "yardstick_note": "Yardstick note (both readers): the label action may be any representation, with no finite-dimensionality. This rests on the yardstick's \"finite-dimensional representation\", which Clay's text does not state; recorded as a note.",
+  "undecided": "Undecided by both: whether a degenerate witness (a generalized free field; a trivial theory using the boundary clause's missing integrability premise, where Mathlib's integral returns 0) can actually exploit these."
+ },
+ "november": {
+  "closed": "closing the October gaps (multilinear correlations; integrability in the boundary clause; the slope pinned at the one-loop value, re-derived by both readers; a stress tensor with Ward identities; field spaces tied exactly to gauge-invariant polynomials)",
+  "readings": [
+   {
+    "lane": "\"Agree with asymptotic freedom and perturbative renormalization\" is read as the leading free ultraviolet limit, one-loop running and the trace-anomaly logarithm; if agreement to all perturbative orders is required, November is weaker there.",
+    "plain": "“Agree with asymptotic freedom and perturbative renormalization” is read as the leading free limit at short distances, one-loop running and the trace-anomaly logarithm. If agreement to all orders of perturbation theory is required, the November statement is weaker there."
+   },
+   {
+    "lane": "Footnote 1's polynomials are read on shell at zero coupling (reader A); under an off-shell reading, weaker.",
+    "plain": "The first footnote’s polynomials are counted on shell at zero coupling (reader A’s reading). Counted off shell, the statement is weaker there."
+   },
+   {
+    "lane": "Separability of the Hilbert space is not stated in either package; both readers derive it inside the theorems, so it is counted a match (if that derivation is rejected, it is weaker in both packages).",
+    "plain": "Neither package states that the Hilbert space is separable. Both readers derive it from what the theorems do state, so it counts as a match; if that derivation is rejected, both packages are weaker there."
+   }
+  ]
+ },
+ "rules": {
+  "wording": "Public wording: \"read against the published problem description\", never \"Clay ruling\"",
+  "never_refuted": "It is **never** called a refutation of anything.",
+  "no_refuted": "REFUTED is not a word of this lane. A reading proves nothing false.",
+  "no_authority": "This lane is an independent reading of the published text. It has no authority over the problem's authors, and it is never presented as a Clay ruling.",
+  "not_built": "This is a reading of statements only: no build, no kernel check.",
+  "yardstick_ours": "This is cert-machine's transcription, written by the drafting agent without the books, and it is NOT a quotation of [45] or [35].",
+  "out_of_scope": "anything beyond the two packages read (QCD and chiral SU(5) out of scope)"
+ },
+ "disclosures": {
+  "jaffe": "This document was prepared by Michael R. Douglas, Arthur Jaffe, Ron Nissim and Fred Rajasekaran",
+  "jaffe_assessment": "OpenAI's construction does not certify the full Jaffe–Witten problem: no mass gap is claimed",
+  "models": "We used OpenAI's Astra to help translate the Lean … We used **Anthropic's Fable** to give feedback on this document."
+ },
+ "clay": {
+  "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+  "sha256": "3558403ca14c11e382f73a09e548222708540bfdf478cf96aa11c52d43e23e09",
+  "file": "corpus/ym-fidelity/statements/clay-jaffe-witten-yangmills.pdf",
+  "pages": 14
+ },
+ "manifest_sha256": "c05756a6416047320b9215cd49501f27acb28ab89240c1bce2c1945ad2ea63de",
+ "seals": [
+  {
+   "id": "SEAL-0",
+   "file": "corpus/ym-fidelity/SEAL-0.sha256",
+   "at_utc": "2026-12-01T01:18:02Z",
+   "what": "sealed at commit b149ce5acffffcd26379621ceb1e3391d6bac768",
+   "files": [
+    {
+     "file": "corpus/ym-fidelity/PREREG.md",
+     "sha256": "b9ff00fe5e31aa74bd10ca1cd14558483856f218bbcf867d2bb901ed648054b3",
+     "state": "unchanged"
+    },
+    {
+     "file": "corpus/ym-fidelity/F1-template.md",
+     "sha256": "664097e508d6023d693fb06c7ef291defd3ea77bbe63a13e8ed8f676abfc531a",
+     "state": "unchanged"
+    },
+    {
+     "file": "corpus/ym-fidelity/statements/clay-jaffe-witten-yangmills.pdf",
+     "sha256": "3558403ca14c11e382f73a09e548222708540bfdf478cf96aa11c52d43e23e09",
+     "state": "unchanged"
+    },
+    {
+     "file": "readers-input/MANIFEST.sha256",
+     "sha256": "c05756a6416047320b9215cd49501f27acb28ab89240c1bce2c1945ad2ea63de",
+     "state": "outside this repository, not re-hashed here"
+    }
+   ],
+   "file_sha256": "f8ee4c7da03b9fcbbf6122a67e89e739e94076bb66195bc72d4bdd64e3784d26",
+   "ots": "corpus/ym-fidelity/SEAL-0.sha256.ots",
+   "ots_state": "pending",
+   "bitcoin_block": null
+  },
+  {
+   "id": "F1-reader-B",
+   "file": "corpus/ym-fidelity/F1-reader-B.sha256",
+   "at_utc": "2026-12-01T01:33:02Z",
+   "what": "F1 reader B (Claude agent) sealed by hash before reader A's file is opened",
+   "files": [
+    {
+     "file": "corpus/ym-fidelity/F1-reader-B.md",
+     "sha256": "5ec857638c0ec3a9ffcb1c7ba71eb3bb26466c651ee96994ea90739c95e9be14",
+     "state": "unchanged"
+    }
+   ],
+   "file_sha256": "56cc95bc71420e166663d28817d1c4faa88ad164de68a3683e96b513aad08cf7",
+   "ots": "corpus/ym-fidelity/F1-reader-B.sha256.ots",
+   "ots_state": "pending",
+   "bitcoin_block": null
+  },
+  {
+   "id": "F1-reader-A",
+   "file": "corpus/ym-fidelity/F1-reader-A.sha256",
+   "at_utc": "2026-12-01T01:34:24Z",
+   "what": "F1 reader A (Claude agent) sealed by hash; reader B's file was sealed earlier and not opened by reader A",
+   "files": [
+    {
+     "file": "corpus/ym-fidelity/F1-reader-A.md",
+     "sha256": "773c7dbec86807ff3c4cb19c252f194293b366c981148c2a62222125bf13e2fc",
+     "state": "unchanged"
+    }
+   ],
+   "file_sha256": "d9274a00980d25b652dc06fc8be534c04046189c1adb815588f0b3ab489ab6be",
+   "ots": "corpus/ym-fidelity/F1-reader-A.sha256.ots",
+   "ots_state": "pending",
+   "bitcoin_block": null
+  }
+ ],
+ "sources": [
+  {
+   "file": "corpus/ym-fidelity/PREREG.md",
+   "sha256_12": "b9ff00fe5e31"
+  },
+  {
+   "file": "corpus/ym-fidelity/F1-result.md",
+   "sha256_12": "567cc93b1781"
+  },
+  {
+   "file": "corpus/ym-fidelity/F1-reader-A.md",
+   "sha256_12": "773c7dbec868"
+  },
+  {
+   "file": "corpus/ym-fidelity/F1-reader-B.md",
+   "sha256_12": "5ec857638c0e"
+  },
+  {
+   "file": "corpus/ym-fidelity/F1-template.md",
+   "sha256_12": "664097e508d6"
+  }
+ ]
+}

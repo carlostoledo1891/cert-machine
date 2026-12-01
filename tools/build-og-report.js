@@ -483,6 +483,23 @@ const CARDS = {
       o.push('</svg>');
       return o.join('');
     })() },
+  /* an ART card for /yang-mills-statements/ (2026-12-01, an unlisted report draft): two solid blocks at the left, the two
+     packages, each sending thin lines to one column of small hollow squares at the right, the clauses read; one tone, so
+     the card states no verdict. LIGHT theme, no number, no label. */
+  'yang-mills-statements': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · Yang–Mills, the statements read', path: '/yang-mills-statements/',
+    title: 'OpenAI’s Yang–Mills statements, read against the problem description',
+    alt: 'Two solid blocks at the left; from each, thin lines run right to one column of small hollow squares.',
+    svgRaw: (() => {
+      const o = ['<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Two solid blocks; thin lines to a column of hollow squares" style="position:absolute;left:0;top:0">'];
+      const blocks = [{ y: 196, h: 92 }, { y: 336, h: 92 }], bx = 140, bw = 132, sx = 1010, s = 11, top = 150, n = 21, gap = (480 - top) / (n - 1);
+      for (const b of blocks) {
+        o.push('<rect x="' + bx + '" y="' + b.y + '" width="' + bw + '" height="' + b.h + '" rx="6" fill="var(--ink)"/>');
+        for (let i = 0; i < n; i += 4) { const y = top + i * gap; o.push('<path d="M' + (bx + bw) + ' ' + (b.y + b.h / 2) + ' C' + (bx + bw + 280) + ' ' + (b.y + b.h / 2) + ' ' + (sx - 300) + ' ' + y.toFixed(1) + ' ' + (sx - 10) + ' ' + y.toFixed(1) + '" fill="none" stroke="var(--ink-4)" stroke-width="1.3"/>'); }
+      }
+      for (let i = 0; i < n; i++) { const y = top + i * gap; o.push('<rect x="' + sx + '" y="' + (y - s / 2).toFixed(1) + '" width="' + s + '" height="' + s + '" rx="2" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.4"/>'); }
+      o.push('</svg>');
+      return o.join('');
+    })() },
   /* an ART card for /reports/twelve-blocks-exact.html (2026-11-19): the page's own figure without its words, read from the
      record (certs/twelve-blocks-exact.json) and the first run's table: what is left of the minimum after its two leading
      terms, a heavy solid line where the value is decided (n = 1..95) ending in a dot, and a lighter line continuing

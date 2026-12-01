@@ -73,6 +73,14 @@ const PAGES = {
     quote: 'No commit links or hashes as visible text above the trust layer.',
     relayed: 'the control room\'s brief of 2026-11-26 for the live /grh-lean/ page, which the operator approved that night, relaying its rules: plain words first, the dense material one click down',
   },
+  /* the Yang–Mills statements reading (2026-12-01, published UNLISTED on the operator's word). Its rigor is one click
+     down, in its "why you can trust this" layer, where every pin, seal and source is listed with its hash */
+  'yang-mills-statements/index.html': {
+    url: '/yang-mills-statements/',
+    ruled: '2026-12-01',
+    quote: 'The operator, 1 Dec 2026: publish the Yang–Mills statements page now, unlisted',
+    relayed: 'the control room\'s message of 2026-12-01 relaying the operator\'s decision, with the brief\'s rule: no hashes or commit links above the trust layer',
+  },
   'extremos/index.html': {
     url: '/extremos/',
     ruled: '2026-11-04',
