@@ -1,0 +1,70 @@
+{
+ "id": "FN-9",
+ "written_utc": "2026-12-01T01:40:29.916Z",
+ "verdict": "CERTIFIED",
+ "claims": {
+  "1.3 r (log rho)'(x*+r) <= 0.95 on 0 < r <= 0.64 (delta = pi r, regular form)": {
+   "decision": "pass",
+   "obtained": 0.9171935076901936,
+   "at": [
+    2.0104965798344376,
+    2.0106192982974687
+   ],
+   "leaves": 16384,
+   "maxDepth": 0,
+   "evals": 16384,
+   "tiling": {
+    "ok": true,
+    "cells": 16384
+   },
+   "range": [
+    0,
+    2.0106192982974687
+   ],
+   "bound": [
+    0.9499999999999998,
+    0.9500000000000001
+   ],
+   "side": "le",
+   "cells": 16384,
+   "depth": 20,
+   "concordance": "obtained 0.9212; 0.65 +- 0.002 near r = 0"
+  },
+  "(log rho)'(x*+r) <= 3.10 on 0.18 <= r <= 8": {
+   "decision": "pass",
+   "obtained": 3.0682059540179365,
+   "at": [
+    0.4605499261695893,
+    0.46102722109146427
+   ],
+   "leaves": 16384,
+   "maxDepth": 0,
+   "evals": 16384,
+   "tiling": {
+    "ok": true,
+    "cells": 16384
+   },
+   "range": [
+    0.4605499261695893,
+    8.280549926169593
+   ],
+   "bound": [
+    3.0999999999999996,
+    3.1000000000000005
+   ],
+   "side": "le",
+   "cells": 16384,
+   "depth": 20,
+   "concordance": "obtained 3.0656"
+  }
+ },
+ "supporting": {
+  "FN-9.T (r >= 8)": "CERTIFIED",
+  "pi sqrt((S^2+1)/(S^2-1))/arccosh S at r = 8": [
+   0.12076492611192051,
+   0.12076492611193516
+  ],
+  "monotonicity": "sqrt((s^2+1)/(s^2-1)) decreasing in s; arccosh increasing; s = sinh(pi x) increasing"
+ },
+ "wall_s": 1.63
+}

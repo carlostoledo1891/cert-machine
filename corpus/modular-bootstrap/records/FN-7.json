@@ -1,0 +1,33 @@
+{
+ "id": "FN-7",
+ "written_utc": "2026-12-01T01:40:26.563Z",
+ "verdict": "CERTIFIED",
+ "exact": {
+  "h+_1(1/2) = 6 - 4 log 3 (coefficients over log2, log3, 1)": "CERTIFIED",
+  "coefficients": {
+   "l2": 0,
+   "l3": -4,
+   "c": 6
+  },
+  "pieces": "(1+u)(2-u) = 2+u-u^2 and u(1-u) have their vertex at u = 1/2; d/du of -2[F(u+1)-F(u-2)] = 2 log((2-u)/(1+u)) > 0 iff (2-u) > (1+u) iff u < 1/2 (exact)"
+ },
+ "6 - 4log3 <= 1.606": [
+  1.6055508453275482,
+  1.6055508453275744
+ ],
+ "e^1.606 < 5.0": [
+  4.98283995210205,
+  4.982839952102101
+ ],
+ "h+_1(1/2) numeric (COMPUTED)": [
+  1.6055508453275098,
+  1.6055508453275897
+ ],
+ "supporting_covering": {
+  "outcome": "COMPUTED",
+  "decision": "pass",
+  "obtained": 1.605995987585529,
+  "range": "[2^-20, 1-2^-20]"
+ },
+ "wall_s": 1.12
+}

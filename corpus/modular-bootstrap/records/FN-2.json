@@ -1,0 +1,41 @@
+{
+ "id": "FN-2",
+ "written_utc": "2026-12-01T01:40:02.391Z",
+ "verdict": "CERTIFIED",
+ "claims": {
+  "sup varpi_inf <= 0.41 on (x*, 1.33]": {
+   "decision": "pass",
+   "obtained": 0.3938202350983746,
+   "at": [
+    1.329967973325384,
+    1.3300000000000003
+   ],
+   "leaves": 32768,
+   "maxDepth": 0,
+   "evals": 32768,
+   "tiling": {
+    "ok": true,
+    "cells": 32768
+   },
+   "range": [
+    0.2805499261695894,
+    1.3300000000000003
+   ],
+   "bound": [
+    0.4099999999999999,
+    0.41000000000000003
+   ],
+   "side": "le",
+   "cells": 32768,
+   "depth": 20,
+   "concordance": "obtained 0.39368; 0.394 at x = 1.33"
+  }
+ },
+ "supporting": {
+  "varpi(1.33) COMPUTED": [
+   0.3935486489339477,
+   0.39354864893409375
+  ]
+ },
+ "wall_s": 3.02
+}

@@ -1,0 +1,69 @@
+{
+ "id": "FN-8",
+ "written_utc": "2026-12-01T01:40:28.286Z",
+ "verdict": "CERTIFIED",
+ "claims": {
+  "G_L' > 0 on [0, 1/4]": {
+   "decision": "pass",
+   "obtained": 0.19711267991190692,
+   "at": [
+    0,
+    0.0000152587890625
+   ],
+   "leaves": 16384,
+   "maxDepth": 0,
+   "evals": 16384,
+   "tiling": {
+    "ok": true,
+    "cells": 16384
+   },
+   "range": [
+    0,
+    0.25
+   ],
+   "bound": 0,
+   "side": "ge",
+   "cells": 16384,
+   "depth": 20,
+   "concordance": ""
+  },
+  "G_L > 0 on [1/4, 1/2]": {
+   "decision": "pass",
+   "obtained": 0.3488319471845138,
+   "at": [
+    0.25,
+    0.2500152587890625
+   ],
+   "leaves": 16384,
+   "maxDepth": 0,
+   "evals": 16384,
+   "tiling": {
+    "ok": true,
+    "cells": 16384
+   },
+   "range": [
+    0.25,
+    0.5
+   ],
+   "bound": 0,
+   "side": "ge",
+   "cells": 16384,
+   "depth": 20,
+   "concordance": ""
+  }
+ },
+ "supporting": {
+  "I(0) > 3.476": "CERTIFIED",
+  "I(0)": [
+   3.476751856235441,
+   3.476751856235469
+  ],
+  "G_R statements": "identical to the G_L statements under u -> 1-u (recorded, not run twice)",
+  "eta reduction (:6512-6520)": "READ",
+  "FN-8b (supporting): min h-_1(u;1/4) >= 2log(1/4)+log(17/16)+3.476": {
+   "decision": "pass",
+   "obtained": 0.7644287298374078
+  }
+ },
+ "wall_s": 1.72
+}

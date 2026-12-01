@@ -1,0 +1,99 @@
+{
+ "id": "FN-10",
+ "written_utc": "2026-12-01T01:40:30.643Z",
+ "verdict": "CERTIFIED",
+ "claims": {
+  "e1(delta) >= 0.0589 on 0 < delta <= 2": {
+   "decision": "pass",
+   "obtained": 0.05890648831156297,
+   "at": [
+    0,
+    0.000244140625
+   ],
+   "leaves": 4097,
+   "maxDepth": 1,
+   "evals": 4098,
+   "tiling": {
+    "ok": true,
+    "cells": 4097
+   },
+   "range": [
+    0,
+    2
+   ],
+   "bound": [
+    0.058899999999999994,
+    0.05890000000000001
+   ],
+   "side": "ge",
+   "cells": 4096,
+   "depth": 24,
+   "concordance": "e1(0+) = sqrt2/24 = 0.058926; enclosures in [0.058906, 0.104993]"
+  },
+  "e1(delta) <= 0.105 on 0 < delta <= 2": {
+   "decision": "pass",
+   "obtained": 0.10471134496917357,
+   "at": [
+    1.99951171875,
+    2
+   ],
+   "leaves": 4096,
+   "maxDepth": 0,
+   "evals": 4096,
+   "tiling": {
+    "ok": true,
+    "cells": 4096
+   },
+   "range": [
+    0,
+    2
+   ],
+   "bound": [
+    0.10499999999999998,
+    0.10500000000000001
+   ],
+   "side": "le",
+   "cells": 4096,
+   "depth": 24,
+   "concordance": ""
+  },
+  "(10c supporting) 2/sinh 2z <= 1.24 on [u1-0.25, 4]": {
+   "decision": "pass",
+   "obtained": 1.2299200560608765,
+   "at": [
+    0.631373587019541,
+    0.6321960055773976
+   ],
+   "leaves": 4096,
+   "maxDepth": 0,
+   "evals": 4096,
+   "tiling": {
+    "ok": true,
+    "cells": 4096
+   },
+   "range": [
+    0.631373587019541,
+    4
+   ],
+   "bound": [
+    1.2399999999999998,
+    1.2400000000000002
+   ],
+   "side": "le",
+   "cells": 4096,
+   "depth": 24,
+   "concordance": "1.22992 at the left end"
+  }
+ },
+ "supporting": {
+  "guard: regular vs definition at 64 dyadic delta in [1/4, 2]": "agree",
+  "10b": "READ (proof at :6113-6121 read complete)",
+  "10c: 2/sinh(2 z_lo) <= 1.24 with 2/sinh 2z decreasing and positive (G8)": "CERTIFIED",
+  "value": [
+   1.2299200560608639,
+   1.229920056060876
+  ],
+  "z_lo": 0.631373587019541
+ },
+ "wall_s": 0.72
+}

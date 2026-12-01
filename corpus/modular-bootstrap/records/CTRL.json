@@ -1,0 +1,109 @@
+{
+ "id": "CTRL",
+ "written_utc": "2026-12-01T01:37:21.795Z",
+ "outcome": "all controls behaved",
+ "behaved": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true,
+  "P6": true,
+  "P7": true,
+  "P8": true,
+  "P9": true,
+  "P11": true,
+  "P12": true
+ },
+ "detail": {
+  "P1": "REFUTED",
+  "P2": "REFUTED",
+  "P3": {
+   "decider": "refuted",
+   "witness": {
+    "cell": [
+     2.999336071759319,
+     2.9993367201267414
+    ],
+    "enclosure": [
+     0.5027068080169357,
+     0.50272124948594
+    ]
+   }
+  },
+  "P4": {
+   "j1": "refuted",
+   "j1_witness": {
+    "cell": [
+     0.9990234375,
+     1
+    ],
+    "enclosure": [
+     0.33454602566075925,
+     0.3385368148278651
+    ]
+   },
+   "j4": "refuted",
+   "j4_witness": {
+    "cell": [
+     0.9990234375,
+     1
+    ],
+    "enclosure": [
+     0.41802774831362144,
+     0.4267685856505131
+    ]
+   }
+  },
+  "P5": "REFUTED",
+  "P6": {
+   "upper_FIL": 94.47959369034672,
+   "cells": 262144,
+   "decider": "refuted"
+  },
+  "P7": {
+   "decider": "refused-tiling",
+   "tiling": {
+    "ok": false,
+    "why": "gap/overlap at 1.9994601412933521 vs 2.000124069534033"
+   }
+  },
+  "P8": {
+   "midpoint_only_max": 0.7691629177343932,
+   "true_left_end_lower": 1.2299200560608636,
+   "missed": true
+  },
+  "P9": {
+   "value": "3019/2500000",
+   "holds_ge_0_07": false
+  },
+  "P11": {
+   "decider": "refuted",
+   "witness": {
+    "cell": [
+     0.999755859375,
+     0.9997634887695312
+    ],
+    "enclosure": [
+     0.2447278432040329,
+     0.24482617401836454
+    ]
+   }
+  },
+  "P12": {
+   "decider": "refuted",
+   "witness": {
+    "cell": [
+     3.950131588424404,
+     3.950652493900514
+    ],
+    "enclosure": [
+     0.001640462591497533,
+     0.0016417608858057538
+    ]
+   }
+  }
+ },
+ "note": "P10 is the FID planted clause, run by the operator's readers, not here.",
+ "wall_s": 18.96
+}

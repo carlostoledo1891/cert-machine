@@ -502,3 +502,58 @@ None of these choices changes a function the paper defines. Each one changes onl
 each is checked by a battery or a guard before the real row runs.
 
 **At sealing (2026-12-01, the control room):** M1 regular forms (C1) adopted, each guarded by its battery check against the printed form; M2 one-sided Riemann bounds for FN-11, the mean-value form only by a later amendment; M3 the budgets accepted (FN-11 120 min, 6 h total); M4 controls P11 and P12 kept.
+
+## A2 — DEVIATIONS RECORDED AFTER THE RUNS (2026-12-01, sealed by the control room after reading them)
+
+This is not a pre-registration: every item below was found or done during session 2 and is recorded after the runs, so that a reader can judge each one. None changes a function the paper defines, a claim, a bound or a verdict word. Two items breach the sealed procedure and are named as such: the integrity row I1 ran last instead of first (the sources were byte-identical, so no row is affected), and two smoke tests printed ϖ(3) ≈ 0.5027140 and μ₁ ≈ 0.5371346 while the instruments were being built, before the controls ran. The rows' verdicts stand with these disclosed.
+Written by an agent of the control room (Claude Opus 5.5) on 2026-12-01, about 01:58 UTC. Not sealed. These notes record
+every place where the code in `instruments/modular-bootstrap/` does something that A1 does not spell out word for word.
+None of them changes a function the paper defines, a claim, a bound, or a verdict word. Each one either encloses a
+function in a way A1 permits, or makes a written rule slightly more conservative. They are listed so the operator can
+judge whether any of them is a rule change. If one is, it needs its own amendment, and the rows that use it would be
+re-run after the seal.
+
+1. **The shc series runs on |z| ≤ 4, not |z| ≤ 2.**
+   - A1 FN-9 says the series is truncated at k = 30 "for |z| ≤ 2". But FN-9a's δ = πr reaches 0.64π = 2.0106, so the
+     sheet's own range needs a little more than 2.
+   - The code uses the same G6 tail rule (a geometric tail of at most 2 × the next term). That bound holds for |z| ≤ 4
+     with K = 30, because the ratio of successive terms is at most 16/((2K+4)(2K+5)) < ½.
+   - Used by FN-9 and FN-10.
+2. **arcsin is a natural interval extension.** It is the series on [0, ½], and above ½ it uses the exact identity
+   arcsin y = π/2 − 2 arcsin(√((1−y)/2)) with an interval argument. No monotonicity of arcsin is used, because G8 does
+   not list arcsin. Used by CONST (U₀ and the 6-identity) only.
+3. **FN-4, Q_a in the cell that contains ϑ = A.**
+   - A1 encloses y log|y|, with y = √ϑ − √A, "through the bound |y log y| ≤ 1/e for |y| ≤ 1". Applied directly, that
+     bound does not shrink when the cell is bisected.
+   - The code writes y = m·w, with m = max|Y| ≤ 1 and |w| ≤ 1. Then y log|y| = m·w log|w| + m·w log m, so
+     |y log|y|| ≤ m(1/e + log(1/m)). This uses only the sheet's 1/e bound.
+   - Used on one cell per covering, FN-4 cell 2 at ϑ̂₂.
+4. **Interval bounds and exact decimals.**
+   - The decider takes the claimed bound as an interval that contains the exact decimal. It passes against the far
+     end and refutes against the near end.
+   - Every decimal in a decision is either an exact rational or such an enclosure. Before 01:37 UTC some of them were
+     plain doubles, and every affected row was re-run (item 8).
+5. **Domain intersections, each named in the code as G2 requires:**
+   - t ≥ 0 for δ ≥ 0 (FN-9, FN-10);
+   - t/2 ≥ 0 as φ's argument;
+   - s² − 1 ≥ 0 and s ≥ 1 for x ≥ x* (FN-1, FN-2, FN-9b, ILL);
+   - sinh πs ≤ 1 for s ≤ x* (U₀);
+   - sin πs ≥ 0 on [0, ½] (the 6-identity).
+6. **FN-11.**
+   - The first factor |ϑ − ϑ̂₂| of S_B,n is multiplied outside the logarithm, because it vanishes at ϑ̂₂ on cell 2.
+   - Each band cell is covered as [ϑ̂_n.lo, ϑ̂_{n+1}.hi], a superset. S_B ≥ 0, so upper bounds stay upper bounds.
+   - Adaptive refinement doubles the sub-cells of the band cell whose upper − lower gap is largest. That took 5 rounds
+     (cell 2 reached 2¹⁶ sub-cells, cell 3 reached 2¹³). The lobe doubled from 2¹⁸ to 2¹⁹ cells.
+   - Margins in the record: R̂(30) ≤ 0.10199947 against 0.1020, and R̂(100) ≤ 0.10208884 against 0.1021.
+7. **Order.** I1 ran after the tiers instead of first (A1 §5). It passed, and the sources are byte-identical to the
+   sealed ones.
+8. **Re-runs, none of them a change of verdict:**
+   - Tier 1 crashed at FN-9 on a domain error. The fix was item 5's t ≥ 0; the run resumed from FN-9.
+   - The decimal clean-up of item 4 made me re-run CTRL, all of Tier 1, and ILL in full, from 01:37:02 to 01:40:51 UTC.
+   - Tier 2 crashed at FN-5's supporting block. A variable named D shadowed the decimal helper. The fix was a rename,
+     and FN-5 and FN-11 were re-run.
+   - The first CONC run treated the printed extremum values of rows 3 and 6 as bounds. They are rounded values, and
+     the record now judges them with the printed-decimal rule.
+   - The records on disk come from the final runs.
+9. **Disclosure.** While I was building the instruments, before the controls ran, two smoke evaluations printed
+   ϖ_∞(3) ∈ [0.5027140, 0.5027141] and ¼e^{h⁻₁(0;¼)} ∈ [0.5371345, 0.5371346] to the terminal. No decider had run.

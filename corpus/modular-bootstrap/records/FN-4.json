@@ -1,0 +1,130 @@
+{
+ "id": "FN-4",
+ "written_utc": "2026-12-01T01:43:33.971Z",
+ "verdict": "CERTIFIED",
+ "claims": {
+  "min 1/4 e^{H_3} >= 0.679 on [hat_3, hat_4]": {
+   "decision": "pass",
+   "obtained": 0.6950531360856446,
+   "at": [
+    1.962856102634912,
+    1.9629661776737009
+   ],
+   "leaves": 4096,
+   "maxDepth": 0,
+   "evals": 4096,
+   "tiling": {
+    "ok": true,
+    "cells": 4096
+   },
+   "range": [
+    1.962856102634912,
+    2.4137234615140963
+   ],
+   "bound": [
+    0.6789999999999999,
+    0.6790000000000002
+   ],
+   "side": "ge",
+   "cells": 4096,
+   "depth": 20,
+   "concordance": "0.6978"
+  },
+  "min 1/4 e^{H_4} >= 0.683 on [hat_4, hat_5]": {
+   "decision": "pass",
+   "obtained": 0.6998003583239386,
+   "at": [
+    2.825015563916252,
+    2.825116148925399
+   ],
+   "leaves": 4096,
+   "maxDepth": 0,
+   "evals": 4096,
+   "tiling": {
+    "ok": true,
+    "cells": 4096
+   },
+   "range": [
+    2.413723461514053,
+    2.8257196589802813
+   ],
+   "bound": [
+    0.6829999999999999,
+    0.6830000000000002
+   ],
+   "side": "ge",
+   "cells": 4096,
+   "depth": 20,
+   "concordance": "0.7027"
+  },
+  "min 1/4 e^{H_5} >= 0.686 on [hat_5, hat_6]": {
+   "decision": "pass",
+   "obtained": 0.7033673758031399,
+   "at": [
+    3.208995748286307,
+    3.2090894588215897
+   ],
+   "leaves": 4096,
+   "maxDepth": 0,
+   "evals": 4096,
+   "tiling": {
+    "ok": true,
+    "cells": 4096
+   },
+   "range": [
+    2.8257196589802467,
+    3.209558011498003
+   ],
+   "bound": [
+    0.6859999999999999,
+    0.6860000000000002
+   ],
+   "side": "ge",
+   "cells": 4096,
+   "depth": 20,
+   "concordance": "0.7063"
+  },
+  "cell 2 slope form: G2 >= 0.686 on [hat_2, hat_3]": {
+   "decision": "pass",
+   "obtained": 0.6894246314570169,
+   "at": [
+    1.9627314298641216,
+    1.9628561026349332
+   ],
+   "leaves": 4096,
+   "maxDepth": 0,
+   "evals": 4096,
+   "tiling": {
+    "ok": true,
+    "cells": 4096
+   },
+   "range": [
+    1.4521964333909096,
+    1.9628561026349332
+   ],
+   "bound": [
+    0.6859999999999999,
+    0.6860000000000002
+   ],
+   "side": "ge",
+   "cells": 4096,
+   "depth": 20,
+   "concordance": "least quotient 0.6924 at hat_3; 1.550 at the zero; 3.774 at relative position 0.350"
+  }
+ },
+ "supporting": {
+  "G2 at the zero (COMPUTED; printed 1.550)": [
+   1.5501036315800458,
+   1.550103631609684
+  ],
+  "G2 at relative 0.350 (printed 3.774)": [
+   3.77436242263599,
+   3.7743624226725
+  ],
+  "G2 at hat_3 (printed 0.6924)": [
+   0.6924043273433045,
+   0.692404327346226
+  ]
+ },
+ "wall_s": 2.05
+}
