@@ -309,7 +309,7 @@ test:
 	@printf "%-30s " "measure (layout ruler)"; $(NODE) tools/check-measure.js >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
 	@printf "%-30s " "grammar (the dash census)"; $(NODE) tools/check-grammar.js >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
 	@printf "%-30s " "marks (pointed numbers)"; $(NODE) tools/check-marks.js >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
-	@printf "%-30s " "home (no layout shift)"; $(NODE) tools/check-home.js >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
+	@printf "%-30s " "home (plain marketing)"; $(NODE) tools/check-home.js >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
 	@printf "%-30s " "textbook machine (no shift)"; $(NODE) tools/check-textbook-machine.js >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
 	@printf "%-30s " "claims page (words, no shift)"; $(NODE) tools/check-textbook-claims.js >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
 	@printf "%-30s " "stylesheet re-bake at sync"; $(NODE) design/sheet.js --selftest >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }

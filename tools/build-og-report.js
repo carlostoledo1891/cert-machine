@@ -590,43 +590,33 @@ const CARDS = {
       o.push('</svg>');
       return o.join('');
     })() },
-  /* the home page's own card (2026-11-11, the operator's headline "Looks right? Zoom in."): LIGHT, the headline and one
-     sentence beside the two circles at the overlap. The two circles are the pair the claims record names, drawn at
-     their true places and sizes from the pinned bytes (the same file tools/home-page.js reads, refused there on a
-     sha256 mismatch), touching to the eye; a loupe beside them shows what the zoom shows, the two edges crossed, the
-     overlap filled in ink and marked with the witness ×. The loupe's magnification is a picture, and no number is on
-     the card. The source of the circles is not named on it (it is credited in the page's footer). */
+  /* the home page's own card (2026-12-01, the plain marketing redo): LIGHT, the page's headline and its one sentence
+     (both read from tools/home-page.js, so the card says what the page says) beside a quiet drawing that reads at once:
+     a claim (a dashed frame: quoted, not yet decided), an arrow, the exact check (a solid frame), an arrow, the three
+     answers. Three words and no number on it. */
   home: { theme: 'light', eyebrow: 'Carlos Toledo · independent exact certification', path: '/',
-    title: 'Looks right? Zoom in.',
-    deck: 'I check published results exactly, whoever printed them, and answer in one word: certified, refuted or refused.',
-    css: 'h1{font-size:64px}',
+    title: require(path.join(ROOT, 'tools', 'home-page.js')).H1,
+    deck: require(path.join(ROOT, 'tools', 'home-page.js')).SUB,
+    css: 'h1{font-size:56px}',
     svgRaw: (() => {
-      const W = require(path.join(ROOT, 'playground', 'warrant.js'));
-      const G = require(path.join(ROOT, 'design', 'grammar.js'));
-      const IN = JSON.parse(fs.readFileSync(path.join(ROOT, 'certs', 'claims-intake-2026-11-08.json'), 'utf8')).claims['5'];
-      const list = JSON.parse(fs.readFileSync(path.join(ROOT, 'corpus', 'claims-intake', 'inputs', 'thetaevolve-7c12898-CirclePacking-data.json'), 'utf8')).find((e) => e.name === IN.entry).list;
-      const [i, j] = IN.decision.worstPairDistance.pair, A = list[i], B = list[j];
-      const d = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / d, uy = (B[1] - A[1]) / d, t = A[2] - (A[2] + B[2] - d) / 2;
-      /* the pair at its true geometry, fitted into the upper left of the drawing */
-      const x0 = Math.min(A[0] - A[2], B[0] - B[2]), y0 = Math.min(A[1] - A[2], B[1] - B[2]);
-      const K = 270 / Math.max(Math.max(A[0] + A[2], B[0] + B[2]) - x0, Math.max(A[1] + A[2], B[1] + B[2]) - y0);
-      const X = (v) => 14 + (v - x0) * K, Y = (v) => 14 + (v - y0) * K, f = (v) => v.toFixed(2);
-      const px = X(A[0] + ux * t), py = Y(A[1] + uy * t);
-      /* the loupe: what the zoom shows at the point, turned as the pair is turned */
-      const lx = 356, ly = 352, lr = 106, gap = 40, ang = Math.atan2(uy, ux) * 180 / Math.PI, a2 = Math.atan2(ly - py, lx - px);
-      const o = ['<svg viewBox="0 0 470 470" width="470" height="470" role="img" aria-label="Two circles that look as if they touch; a loupe on the point where they meet shows that they overlap, the overlap marked with a red cross">'];
-      o.push('<defs><clipPath id="og-loupe"><circle cx="' + lx + '" cy="' + ly + '" r="' + lr + '"/></clipPath></defs>');
-      for (const c of [A, B]) o.push('<circle cx="' + f(X(c[0])) + '" cy="' + f(Y(c[1])) + '" r="' + f(c[2] * K) + '" fill="var(--band-fill)" stroke="var(--ink)" stroke-width="1.8"/>');
-      o.push('<circle cx="' + f(px) + '" cy="' + f(py) + '" r="13" fill="none" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="' + G.GUIDE + '"/>');
-      o.push('<line x1="' + f(px + 13 * Math.cos(a2)) + '" y1="' + f(py + 13 * Math.sin(a2)) + '" x2="' + f(lx - lr * Math.cos(a2)) + '" y2="' + f(ly - lr * Math.sin(a2)) + '" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="' + G.GUIDE + '"/>');
-      o.push('<circle cx="' + lx + '" cy="' + ly + '" r="' + lr + '" fill="var(--paper)"/>');
-      o.push('<g clip-path="url(#og-loupe)"><g transform="translate(' + lx + ' ' + ly + ') rotate(' + f(ang) + ')">');
-      o.push('<rect x="-300" y="-300" width="' + (300 + gap / 2) + '" height="600" fill="var(--band-fill)"/><rect x="' + (-gap / 2) + '" y="-300" width="' + (300 + gap / 2) + '" height="600" fill="var(--band-fill)"/>');
-      o.push('<rect x="' + (-gap / 2) + '" y="-300" width="' + gap + '" height="600" fill="var(--ink)" opacity="0.26"/>');
-      o.push('<line x1="' + (gap / 2) + '" y1="-300" x2="' + (gap / 2) + '" y2="300" stroke="var(--ink)" stroke-width="1.8"/><line x1="' + (-gap / 2) + '" y1="-300" x2="' + (-gap / 2) + '" y2="300" stroke="var(--ink)" stroke-width="1.8"/>');
-      o.push('</g></g>');
-      o.push('<circle cx="' + lx + '" cy="' + ly + '" r="' + lr + '" fill="none" stroke="var(--ink)" stroke-width="1.8"/>');
-      o.push(W.witnessMark(lx, ly, { size: 10, width: 3.6 }));
+      const oy = 52, mono = 'style="font-family:var(--f-mono);letter-spacing:.12em"';
+      const arrow = (y0, y1) => '<line x1="235" y1="' + (oy + y0) + '" x2="235" y2="' + (oy + y1 - 2) + '" stroke="var(--ink-3)" stroke-width="2"/>'
+        + '<path d="M227,' + (oy + y1 - 10) + 'L235,' + (oy + y1) + 'L243,' + (oy + y1 - 10) + '" fill="none" stroke="var(--ink-3)" stroke-width="2"/>';
+      const bar = (y, w, fill) => '<rect x="84" y="' + (oy + y) + '" width="' + w + '" height="7" rx="3.5" fill="' + fill + '"/>';
+      const o = ['<svg viewBox="0 0 470 470" width="470" height="470" role="img" aria-label="A claim, in a dashed frame; an arrow to the exact check, in a solid frame; an arrow to the three answers: certified, refuted, refused">'];
+      o.push('<rect x="60" y="' + (oy + 10) + '" width="350" height="110" rx="8" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="8 6"/>');
+      o.push('<text x="84" y="' + (oy + 44) + '" font-size="14" fill="var(--ink-3)" ' + mono + '>CLAIM</text>');
+      o.push(bar(62, 250, 'var(--rule-strong)') + bar(80, 210, 'var(--rule-strong)') + bar(98, 150, 'var(--rule-strong)'));
+      o.push(arrow(120, 168));
+      o.push('<rect x="60" y="' + (oy + 172) + '" width="350" height="96" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.4"/>');
+      o.push('<text x="84" y="' + (oy + 206) + '" font-size="14" fill="var(--ink)" ' + mono + '>EXACT CHECK</text>');
+      o.push(bar(224, 230, 'var(--ink-3)') + bar(242, 170, 'var(--ink-3)'));
+      o.push(arrow(268, 316));
+      ['CERTIFIED', 'REFUTED', 'REFUSED'].forEach((w, i) => {
+        const x = 60 + i * 121;
+        o.push('<rect x="' + x + '" y="' + (oy + 320) + '' + '" width="108" height="44" rx="22" fill="none" stroke="var(--ink)" stroke-width="1.8"/>');
+        o.push('<text x="' + (x + 54) + '" y="' + (oy + 347) + '" font-size="12.5" text-anchor="middle" fill="var(--ink)" ' + mono + '>' + w + '</text>');
+      });
       o.push('</svg>');
       return o.join('');
     })() },
@@ -694,7 +684,9 @@ function cardHtml(c) {
     cssRaw: 'h1,.deck,.stats{animation:none}\nnav.topnav,[class*="theme"]{display:none !important}\n.page{padding-top:var(--s-10)}\n.og-host{margin-top:var(--s-7)}\nh1{font-size:clamp(34px,4.2vw,54px);line-height:1.08}\n.deck{font-size:clamp(18px,1.9vw,24px);line-height:1.45}' + (c.css ? '\n' + c.css : ''),
     bodyRaw: c.svgRaw
       ? '<div class="og-two" style="display:grid;grid-template-columns:1fr 470px;gap:44px;align-items:center;padding:0 56px;margin-top:-64px">'
-        + '<div>' + C.header({ eyebrow: c.eyebrow, title: c.title, deck: c.deck }) + '<div class="eyebrow" style="margin-top:22px">carlostoledo.co' + c.path + '</div></div>'
+        /* a word joined by a hyphen ("AI-made") is kept on one line of the headline */
+        + '<div>' + C.header({ eyebrow: c.eyebrow, title: c.title, deck: c.deck }).replace(/<h1>([^<]*)<\/h1>/, (m, t) => '<h1>' + t.replace(/(\S+-\S+)/g, '<span style="white-space:nowrap">$1</span>') + '</h1>')
+        + '<div class="eyebrow" style="margin-top:22px">carlostoledo.co' + c.path + '</div></div>'
         + '<div>' + c.svgRaw + '</div></div>'
       : C.header({ eyebrow: c.eyebrow, title: c.title, deck: c.deck })
         + '\n<div class="col og-host"><div class="eyebrow">carlostoledo.co' + c.path + '</div></div>'

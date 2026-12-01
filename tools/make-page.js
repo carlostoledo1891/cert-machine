@@ -85,8 +85,8 @@ step('sync site/', 'tools/build-site.js', [], 1);
 step('copy census', 'tools/check-copy.js', [], 1);
 step('style', 'tools/check-style.js', [], 1);
 step('marks (pointed numbers re-read)', 'tools/check-marks.js', [], 1);
-/* the home page's controls move nothing (2026-11-11): its layout shift under every control, measured in Chrome */
-step('home (no layout shift under any control)', 'tools/check-home.js', [], 3);
+/* the home page holds its shape (2026-12-01): plain marketing, four parts, three lines a block */
+step('home (plain marketing, three lines a block)', 'tools/check-home.js', [], 3);
 step('textbook machine (no layout shift under any control)', 'tools/check-textbook-machine.js', [], 2);
 step('claims page (the tab\'s words against Node, no layout shift)', 'tools/check-textbook-claims.js', [], 3);
 const now = hashes();
