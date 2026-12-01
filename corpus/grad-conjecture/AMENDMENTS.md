@@ -121,3 +121,230 @@ before it computed anything. If the control room rejects an item, the rows that 
    `subrows.json`, `sym.json`) and the deciders were written and run in the same session without a control-room seal
    between writing and running; instead every record lists the sha256 of every file it read, computed before the
    computation. The final records come from one pipeline run (`instruments/grad/run_phaseB.sh`) on the final code.
+
+# A3 (draft) — method for the rows left PENDING by Phase B
+
+Draft written 2026-12-01 ~15:15 UTC (`date -u`) by the lane's agent (Claude Opus 5.5). It was written after the Phase B
+commit (e12e3254) and after A2 was sealed (2f95f530), on the control room's word: "do the free Mac work, A3 first, STOP
+for the seal". Nothing below has been built or computed. Every rule of PREREG, A1 and A2 still holds unless an item
+here changes it explicitly.
+
+The rows covered:
+- LS and IS: TOP, AX, NV, NEST, NI, HAM, and SM beyond its parameter part;
+- the completeness behind LS-SYM (a)/(b) and the wide reading of IS-SS;
+- I2: the wide SS reading, the full symmetry group (I2-SYM) and NI;
+- the optional numbers L2-NUM and LS-NUM.
+
+## 0. What does not change
+
+- **Deciders.** There are two, sharing no code: D1 is `instruments/grad/algebra.py` plus `witness.py` (Python
+  standard library); D2 is `instruments/grad/js/algebra.js` plus `witness.js` (Node, BigInt, and
+  `instruments/interval/`).
+- **Verdict words and the soundness direction.** A zero normal form proves an identity. A witness proves an
+  inequality only when its enclosure excludes the bound. A straddling enclosure is never read.
+- **Records.** Every run writes the sha256 of every input before it computes. All final records come from one pipeline
+  on the final code (`run_phaseB.sh`, extended by new stages).
+- **Limits.** Mac only, US$0, `nice`, one `caffeinate`, at most 4 GB and 2 h per row (stop rule S-2).
+- **Battery (new, operator's word).** The pipeline's battery guard moves from 20 % to 25 %. Below 25 % it stops
+  before the next row, writes `STOP battery` to runs/LOG, and the agent reports to the control room.
+- **Controls first.** The new controls (§6) run, and must behave as stated, before any of the rows below is run.
+
+## 1. New interval functions: arcsin and arctan
+
+`instruments/interval/` is vendored and gated byte-identical elsewhere, so it is NOT edited. The two functions go
+into the lane's own witness modules, written independently in each decider.
+
+**D1 (`witness.py`, Fractions, outward rounding to 2⁻²⁰⁰).**
+- arctan(t) at a rational point: reduce with atan(t) = 2·atan(t/(1 + √(1 + t²))), using outward square roots,
+  until |t| ≤ 1/8. Then sum the alternating series with the bound |R| ≤ |t|^{2N+1}/(2N+1), and undo the halvings.
+- arcsin(x) for |x| < 1: atan(x/√(1 − x²)).
+- Interval arguments: both functions are increasing, so the endpoints are enclosed separately.
+
+**D2 (`js/witness.js`, doubles).**
+- arcsin(x) by bisection on [−π/2, π/2]. The search uses `transcendental.sin` enclosures, and stops at a bracket
+  [a, b] where sin(a).hi < x.lo and sin(b).lo > x.hi are both proved; 60 halvings.
+- arctan(t) = arcsin(t/√(1 + t²)), with the outward root of A2's witness rules.
+
+**Battery (`instruments/grad/battery_trig.py`, `js/battery_trig.js`). Each must pass before any row uses the
+functions.**
+- (i) Known values are contained:
+  - arcsin(1/2) ∩ PI/6 ≠ ∅, arctan(1) ∩ PI/4 ≠ ∅, arctan(√3) ∩ PI/3 ≠ ∅;
+  - each enclosure narrower than 10⁻¹² (D2) or 10⁻⁵⁰ (D1).
+- (ii) Round trips: at 200 seeded random rationals, sin(arcsin x) ∋ x and tan(arctan t) ∋ t.
+- (iii) Cross-check: D1 and D2 enclosures overlap at every one of those points.
+- (iv) Mutation, must turn red:
+  - D1 with the remainder term dropped is caught by (i) or (ii) at the planted high-precision point;
+  - D2 with its bracket shifted by 1 ulp inward is caught by (ii).
+
+## 2. LS and IS: the elliptic coordinates, made rational
+
+**The coordinates.** The confocal coordinates (3.9) are parametrised rationally by m > √ε:
+- α(m) = (m − ε/m)/2 = a_c, β(m) = (m + ε/m)/2 = b_c;
+- σ = αβ = (m² − ε²/m²)/4 and h = α² + β² = √(4σ² + ε²);
+- then x = α cos ζ, y = β sin ζ, with z kept as is.
+
+β² − α² = ε holds identically, so no square root remains in the coordinates. The paper's map
+(σ, ζ) ↦ (x, y) is the classical confocal-ellipse diffeomorphism of (0, ∞) × S¹ onto R² minus the segment
+{x = 0, |y| ≤ √ε}; its Jacobian is decided as an identity (row HJAC, below). That it is a diffeomorphism onto this set
+is stated as an argument.
+
+**The coordinate context: how the fields are composed.**
+- The family's defs are re-evaluated in a context where:
+  - ω = αc + iβs and ω̄ = αc − iβs (c = cos ζ, s = sin ζ, as exponential atoms);
+  - K is replaced by K_c = βc − iαs, after the branch rows below.
+- Each later def (Ξ, W, B, ψ, p, Q) is parsed from the sealed formula file unchanged. So the coordinate expressions
+  ARE the composed Cartesian formulas, given the two branch facts.
+- Branch rows, all zero in both deciders:
+  - BR-K1: K_c² − (ω̄² + ε) ≡ 0.
+  - BR-K2: Re(K_c/ω̄)·|ω|² − σ ≡ 0. Since σ > 0 for m > √ε, this makes K_c/ω̄ the root with positive real part, i.e.
+    the paper's principal branch.
+- For IS, Ξ carries +iτ₁ as printed.
+
+**One algebra extension (both deciders).** exp of an argument whose denominator is a product of powers of single
+variables is accepted. The variables become Laurent monomials (here m^{−2} in σ), and the atom is keyed by that
+monomial, as before. Any other denominator is still refused.
+
+**Identity rows (subrows-style, at the pinned points of §5, both deciders).** Here ξ = σ − S, τ = −λz,
+Y = −sin λz = sin τ, ν = (ε/2) sin 2ζ (IS: ν̃ = ν + τ₁), and G = (h + ε cos 2ζ)/2.
+
+| row | claim | expression(s) that must vanish |
+|---|---|---|
+| KELL | (3.10) | ω K_c − (σ + iν) |
+| XELL | (3.11), IS (19) | λB_z − (−sin ξ cosh ν cos τ + cos ξ sinh ν sin τ) |
+| PSI2 | (3.8), (3.14) | ψ − (X² + Y²)/2, and 2ψ − (sin²ξ + (cos ξ cosh ν sin τ − sin ξ sinh ν cos τ)²) |
+| AMP | the inverse (3.12), without arcsin | with amp = √(cosh²ν − sin²τ), c_φ = cosh ν cos τ/amp, s_φ = sinh ν sin τ/amp: c_φ² + s_φ² − 1, and X + amp(sin ξ c_φ − cos ξ s_φ) |
+| HJAC | after (3.16) | det ∂(x,y)/∂(m,ζ) − (G/h)·dσ/dm |
+| DXDS | (3.17) | (∂X/∂σ)² − (cosh²ν − X² − Y²), with ∂/∂σ = (dσ/dm)⁻¹ ∂/∂m at fixed ζ, z |
+| NV | (3.22)–(3.23) | ∇ζ from the inverse of the 2×2 Jacobian; B·∇ζ + (2G)⁻¹ ∂X/∂σ |
+| HAM premise | (3.21), IS §3.2 | B·∇(−sin λz) + λB_z cos λz (Cartesian) |
+
+**Inequalities.** These use exact rationals, or intervals with the new arcsin/arctan, at each pinned point.
+- (I1) 1 − 2δ > 0. Then T² = cosh²ν − 2ψ ≥ 1 − 2δ > 0 on Ω_δ.
+- (I2) kb² = 2δ < 1.
+- (I3) S − arcsin kb > 0.
+- (I4) The branch bound |φ| + 2 arcsin kb < π, with |φ| ≤ arctan(tanh ν_max · kb/√(1 − kb²)). Here ν_max = ε/2
+  for LS and ε/2 + |τ₁| for IS. tanh is increasing, so its endpoint enclosure is used.
+
+**The argument, written in the record and not machine-checked.**
+1. For fixed ζ and |τ| < π/2, AMP shows X = −amp·sin(ξ − φ), with amp ≥ √(1 − Y²) > 0. So ξ ↦ X is a bijection from
+   (φ − π/2, φ + π/2) onto (−amp, amp), and (3.12) is its inverse.
+2. Ω_δ is the paper's image of {X² + Y² ≤ kb²} × S¹ under (3.13). It is therefore a closed-disk bundle over S¹, i.e. a
+   solid torus.
+3. On Ω_δ, PSI2 gives sin²ξ ≤ 2ψ ≤ kb². Together with (I4) and connectedness from the axis, this gives
+   |ξ| ≤ arcsin kb. With (I3), σ > 0, so Ω_δ avoids the cut (LS-SM). Also |λz| ≤ arcsin kb < π/2.
+4. DXDS plus (I1) plus connectedness gives −∂X/∂σ = T > 0. This is (3.17), and the sign in (3.18).
+
+**What the rows then decide.**
+- **TOP:** KELL, XELL, PSI2, AMP, HJAC, DXDS zero, (I1)–(I4) holding, and the argument above.
+- **AX:** ψ = (X² + Y²)/2 vanishes exactly where X = Y = 0. That means τ = 0 and then ξ = φ(ζ, 0) = 0, so σ = S and
+  z = 0: the printed ellipse (3.20)/(20). By TOP the coordinates are a diffeomorphism, so ∇ψ vanishes only there.
+  The ellipse has a_c(S) ≠ b_c(S) for ε > 0 (b_c² − a_c² = ε exactly).
+- **NV:** the NV identity plus T > 0 give B·∇ζ > 0, so B ≠ 0 on Ω̄_δ, including on the axis.
+- **NEST:** Cardona Prop. 2.2, from SM, TOP and AX.
+- **HAM** (IS, optional): the premise identity is decided. The reduction of ∮dℓ/|B| to the complete elliptic integral
+  is argued in the record.
+- **Completeness of LS-SYM (a)/(b) and IS-SS (wide).**
+  - AX decides that the axis is the ellipse with a_c ≠ b_c. A2 item 1 then makes D2h complete.
+  - The Phase B witness results are re-used unchanged: their records and hashes are kept.
+  - (a) No continuous symmetry, because the axis is not a round circle.
+  - (b) No plane reflection, because all D2h reflections were already refuted.
+
+## 3. I2: the axis candidate set (PREREG §6 for the non-planar axis)
+
+On the axis (12), B = Ω γ′ (TOP-FLOW on the axis), so |B|²∘γ = Ω² f(ζ) with
+f(ζ) = A_x² sin²ζ + A_y² cos²ζ + ε² cos²(2ζ + γ), and γ = arcsin τ₀ = ±π/6 at τ₀ = ±1/2 (exact).
+
+**Step 1: the critical points of f.**
+- f′(ζ) = (A_x² − A_y²) sin 2ζ − 2ε² sin(4ζ + 2γ) is enclosed on [0, π) split into 4096 equal cells. The square roots in
+  A_x, A_y are exact; π is enclosed.
+- A cell is kept when f′ is not provably nonzero on it. Kept cells are merged.
+- Each root is certified unique in its merged cell: f′ changes sign at the cell ends, and f″ is enclosed away from 0
+  on the cell.
+- If any kept cell fails this test, the row is REFUSED (resolution); the grid is not tuned after the fact.
+- f(ζ + π) = f(ζ) exactly, so critical points come in pairs ζ, ζ + π. Those are the axis points P and R_z(π)P.
+
+**Step 2: the extremal sets.**
+- The values f(critical point) are enclosed.
+- E_max is the pair whose f-enclosure lies strictly above every other pair's; E_min likewise strictly below.
+- If the extremum cannot be separated from another pair, the row is REFUSED.
+
+**Step 3: the candidate maps.**
+- Let E = E_max ∪ E_min, four points. The determinant of their differences must exclude 0 (non-coplanar). That also
+  shows the axis is not planar, hence not a circle, which gives SYM(a).
+- An element of Stab± maps E_max to E_max and E_min to E_min. So the candidates are the 2 × 2 = 4 permutations that
+  preserve both pairs, each determining a unique affine map.
+- A permutation is excluded when some pairwise distance is not preserved, shown by an interval separation.
+- The identity and R_z(π) are exact candidates by structure: R_z(π) swaps each pair, and A_x, A_y, f are R_z(π)-even.
+
+**Step 4: decide each surviving candidate and sign.**
+- Each (O, s) among the survivors is proved by exact identity, as in Phase B's identity part, or refuted by a witness
+  in Ω_δ, as in A2 item 2.
+- Expected: Stab± = {I, R_z(π)} with s = +1.
+- The wide SS reading is CERTIFIED when every surviving candidate with s = −1 is refuted.
+
+**I2-NI.**
+- The invariant is J = 2(⟨p⟩_V − p_b)/⟨|B|²⟩_V. It is invariant under the whole moduli action (1.3) of GS, including
+  the pressure shift.
+- It is decided EXACTLY. With the rational (t, w) parametrisation of A2 item 3 at each pinned point:
+  - row B2AVG: the ζ-average of |B∘r|² is the ζ-constant term of a Laurent polynomial in e^{iζ}, extracted exactly,
+    and it is checked to equal c₀ + c₁ψ;
+  - ⟨ψ⟩_V = δ/2 follows from the constant Jacobian (TOP-JAC).
+- So J is an exact rational in τ₀. Non-isolation needs J non-constant. J is analytic in τ₀, so two pinned values with
+  J(1/2) ≠ J(0) suffice (exact rationals).
+- The same B2AVG construction gives L2-NUM (2.26)–(2.29) exactly: V(ψ), Φ_t and β_V = 2/57 at Fig. 1.
+
+**LS-NI and IS-NI.**
+- The invariant is the axis aspect ratio a_c(S)/b_c(S) = √((h₀ − ε)/(h₀ + ε)). It is similarity-invariant, since the
+  axis is intrinsic once AX is decided.
+- Along the ε-family at fixed (S, λ, δ, τ₁), its value at two pinned ε is separated exactly (squares are rational in
+  h₀; intervals).
+- For IS, the second point is (ε, S) = (1, 7/5) beside (6/5, 7/5), at τ₁ = 2/5 and δ = 7/50. This is a new point,
+  fixed here, used only for NI.
+
+## 4. Optional: LS-NUM
+
+ι(0) = h₀·(1/2π)∫₀^{2π} sech((ε/2) sin 2ζ) dζ at point D. The value is h₀ = 2√2 times the enclosed integral.
+- D1: composite midpoint rule with K = 2¹² cells and an explicit second-derivative bound on each cell.
+- D2: `instruments/interval/quadrature.js` (midpoint01).
+- CERTIFIED if both enclosures lie inside the printed 2.28690 ± 0.000005. ι(δ) remains not decided.
+
+## 5. Pinned points (as PREREG §4; one addition)
+
+- LS: A, B, C, D as sealed.
+- IS: τ₁ ∈ {2/5, −2/5, 0} at (ε, S, λ, δ) = (6/5, 7/5, 8/5, 7/50); plus (ε = 1, τ₁ = 2/5) for IS-NI only.
+- I2: τ₀ ∈ {1/2, −1/2, 0} at ε = 1/2, δ = 1/64.
+- L2-NUM: ε = 1/2, δ = 1/64.
+
+## 6. Controls (run first; each must behave as stated)
+
+- **P11.** K_c with the wrong sign (−K_c) must fail BR-K2 (the real part becomes −σ/|ω|²). The coordinate rows are
+  then not run on it.
+- **P12.** XELL with the sign of the cosh term flipped must give a non-zero normal form.
+- **P13 (control of §3).** At τ₀ = 0 the extrema are tied: A_x = A_y and f is π/2-periodic, so four maxima at
+  ζ = 0, π/2, π, 3π/2 and four minima. Step 2 must then REFUSE (ties cannot be separated by intervals). If the
+  procedure instead returns a candidate set, that set must contain Phase B's four L2 symmetries, including R_x(π) and
+  R_y(π) with s = −1. A candidate set missing a true symmetry is a failure of the instrument (S-5).
+- **P14.** The arcsin/arctan battery mutations of §1 must go red.
+- **P15.** J(τ₀) − J(−τ₀) must NOT be separated from 0 (J is even in τ₀): no false non-constancy.
+- **P16.** LS-SM at a planted point S = 1/2, δ = 9/50 (kb = 3/5, arcsin kb ≈ 0.6435 > 1/2): (I3) must fail and SM be
+  REFUSED.
+- **P17.** LS at ε = 0 (an axisymmetric limit): the AX ellipse has a_c = b_c, so SYM(a) must NOT be certified.
+
+## 7. Cost and stop rules
+
+- **Build:** about 3–5 h of agent time.
+  - Coordinate-context runners in both deciders; the Laurent-exp extension; arcsin/arctan and their batteries.
+  - The I2 axis procedure in both deciders; B2AVG constant-term extraction; LS-NUM.
+- **Compute, estimated from Phase B:** coordinate rows 5–15 min per point per decider, 7 points; the I2 axis procedure
+  minutes; total about 2–4 h.
+- **Overruns:** a row over 4 GB or 2 h is REFUSED on resources (S-2), measured, and not retried without an amendment.
+- **Battery:** below 25 %, the pipeline stops and the agent reports.
+
+## 8. What A3 will still not establish
+
+- The sheared families' ι profile off the axis; magnetic shear.
+- Anything on the GS Lean beyond G-SRC.
+- Symmetry statements away from the pinned points.
+- The topology arguments of §2 and §3 remain written arguments built on decided identities and inequalities.
+
+**Sealed by the control room before any computation of these rows (2026-12-01).**
