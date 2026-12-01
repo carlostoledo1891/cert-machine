@@ -1797,6 +1797,16 @@
    "measured": "Nothing run.",
    "next": "Low priority: a two-kernel replay of the discoveries branch plus a cost-model fidelity read for the 12x fusion row.",
    "note": "Scouted on the physics-front brief of 2026-11-29; see notes/physics-scout-2026-11-29/CLAIMS.md."
+  },
+  {
+   "id": "lean-hol4-bridge-2026-11",
+   "name": "One claim, two kernels: the Lean–HOL4 bridge (claimbox bridge/delta3-slab at main 2cc8330; the AI for Math Fund proposal sent 2026-11-29): one claimbox object emits a HOL4 and a Lean statement, each read back and compared field by field with the object, each kernel proving its own — statements, not proofs",
+   "scouted": "2026-12-01",
+   "verdict": "OPEN, narrow — no prior work emits one claim object to two kernels and reads each emitted statement back with planted mismatches; no HOL4 <-> Lean pipeline of any kind found. Not a moat: the semantic alignment (Lean's Sem.lean is a hand transcription of HOL4's delta3_semScript.sml; the reader checks shape and constants, not definitions' bodies) is exactly what the prior art works on, and is done by hand here.",
+   "finding": "Proof transport (Dedukti/Logipedia arXiv 2305.00064; hol2dk HOL Light -> Dedukti/Lambdapi/Rocq with unchecked type mappings; OpenTheory article files HOL Light/HOL4/ProofPower; lean2dk arXiv 2609.24604, preliminary) moves proofs and trusts mapping files. Statement translation by alignments (Müller–Rothgang–Liu–Rabe arXiv 1712.01489; Gauthier–Kaliszyk arXiv 1405.3906, 398 matched constants/types) is heuristic or manual, not kernel-checked. Multi-prover statement sets (miniF2F; ITPEval arXiv 2607.19407: Lean/Rocq/Isabelle/HOL Light, no HOL4, Lean BEq fidelity only) and LLM translation (Lean2Isabelle, ICML 2026) have no read-back. Equivalence checking is funded in one prover: 'Reliable Equivalence Checking for Autoformalization' (Si, Gupta, Malik et al., AI for Math Fund 2026; no prover named, no cross-prover claim) and ACE (arXiv 2610.25018, Lean-backed). HOL4 outward: Kaufmann–Slind HOL4 -> ACL2(zfc) (ACL2 Workshop 2026), soundness 'outlined (not mechanized)'. Differentiator: statements not proofs; the reference is an external claim object, not the other prover's statement; read-back recall measured on planted changes (17/17, 23/23).",
+   "measured": "Nothing run; 33 web searches/fetches; claimbox read at main 2cc8330 (read-only).",
+   "next": "Name the alignment gap first in claimbox's bridge PLAN.md §4; close it by having each kernel decide its semantics equal on the shared data, or by emitting Sem itself from one source and reading it back. Reviewer line: Dedukti moves proofs and trusts its mappings; the bridge moves statements and checks each against an external object; the two compose. Position beside RECA (complementary: cross-kernel), never against it.",
+   "note": "Owed since the 2026-11-29 send (outreach/aiformath-seed-2026-11/SENT-2026-11-29.md). See notes/bridge-prior-art-2026-11-30/SCOUT.md (folder named by the brief; the clock read 2026-12-01 00:41 UTC)."
   }
  ]
 }
