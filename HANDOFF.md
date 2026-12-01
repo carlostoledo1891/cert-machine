@@ -89,7 +89,24 @@ K2, C5 and KR), the bridge waiter p3 and the con-leche waiter p4. The clean pod 
 
 **RUNNING POD (2026-11-20 22:04 UTC): phden71h9yeked** (alpoge-grh-build-2026-11-20, cpu3m 32 vCPU / 256 GB, US$1.76/h, EU-RO-1) — the build of Alpöge's Lean release (notes/alpoge-grh-preregistration-2026-11-20.md, amendments A1–A11). B1 PASSED 16:55 UTC 11-21 (exit 0, 183,903 jobs, 175,188 oleans, no sorry); phase 2 restarted 17:01 under amendment A13 (challenge gate on the compiled files; log part 1 kept as _phase.log.part1); the bridge (p3) and con-leche (p4) waiters restarted with it. DELETE it when the build and the checks are pulled home; after a session restart, list pods first. Release (his answers, current): public channels only, each text on his word — one post on the Lean Zulip thread Tao's 11-20 post names, a comment on Tao's post, one X post; no Alpöge heads-up, no Palomar; announce our work with full credits, never "a replication" (A8); ceiling US$150. The page is LIVE and LISTED as a draft since 2026-11-21 03:39 UTC (e03c61a5, his word: "Listed now", no posts until final, refresh at milestones): tools/build-report-alpoge-grh.js → /reports/alpoge-grh.html; each milestone = pull, check-alpoge-grh.py --write, a dated line in corpus/alpoge-grh/page-log.json (the builder refuses if its count differs), make page R=alpoge-grh, commit, push; FINAL=1 refuses pending rows. STAGE 2 (his word 2026-11-21 ~03:20 UTC: "Two stages and let's wait for the full verifications to discuss again"): after the verification release, discuss — nothing before — the extension that organises and fills the gaps of the three 2026 claims (Alpöge, Masullo, Nielsen–Semita) as a report + paper + repo, with claimbox (its own session), the Lean intake and cert-machine; candidate items: ζ/L-function definition fidelity in Lean, con-leche as a third kernel on our export, a closure-only rebuild of the proof, a universe-level census, the Nielsen–Semita Lean intake (57ea6117), adopting instruments/rh-comparison/ (untracked, built by another session 11-21 ~03:00 UTC on Lean 4.35.0 — port to the release pin + our judges + an Astra red-team before any citation); pre-register it as A12 before anything runs.
 
-## TASKS BACKLOG — the standing menu (updated 2026-11-28 ~23:45 UTC)
+## TASKS BACKLOG — the standing menu (updated 2026-12-01 ~17:10 UTC)
+
+START HERE (2026-12-01 ~17:10 UTC; the operator: "handoff". Control room: Claude Opus 5.5. Private detail:
+notes/handoff-private-2026-12-01.md — read it first.) First: `date -u`; pods (NONE run); `pmset -g batt` (it was 17 %,
+discharging — the guard is 20 %); disk (6.7 GiB free: remove merged agent worktrees under .claude/worktrees/ first).
+RunPod balance US$10.09 — the operator promised a top-up (~US$110); nothing on a pod runs before it.
+  DONE 29 Nov–1 Dec (all sealed, records committed): Navier–Stokes issue #2 numbers CERTIFIED (022ed581); Grad conjecture
+  (GS statement fidelity CERTIFIED 305ebe17; Landreman ι=2 + sheared at point D, Issan τ₀ family CERTIFIED e12e3254,
+  61df1fdf); Yang–Mills statements (Nov CERTIFIED, Oct REFUSED, mass gap missing) page LIVE + LISTED (/yang-mills-statements/)
+  + X post 2127803402495176848; modular bootstrap computer half CERTIFIED (fa8e8964); Erdős #1038 D3 + Budala C/U + cheap
+  families (5b7e45ec, 654e1d5e); home page = plain marketing (8218f9ea; the interferometer-style rebuild was reverted).
+  Grants sent: AI for Math ×2, Anthropic AI for Science, BlueDot Rapid (Qwen series). /vp-vnp/ SEAL title corrected.
+  NEXT, in order: (1) Astra is back (reset 1 Dec 16:59 UTC): weight-edit red-team (RED-TEAM-BRIEF.md) → seal; second
+  FID readers for ns-unforced, modular-bootstrap, erdos1038; R(3,10) lines D/E/F resume + G33a second reading.
+  (2) After the top-up: NS pod (A4 = start conditions), #1038 pod (A2), #189 Comparator, Qwen arm D, edit session 1a.
+  (3) Mac, free: Grad A6 (per-run exp denominator with 5⁴ + sparse Laurent in D2) for LS A–C and IS; #1038 middle/K/ledger
+  (~24 h, A4 budget); Grad page (branch worktree-agent-a7ff00fad415a0fc8, rebuild with the A3 results) then publish.
+  Paused: quantum (MOSEK, the operator's), BlueDot series (only if funded), #189 Mac rows (≥ 13 GiB disk).
 
 START HERE (2026-11-28 ~23:45 UTC; the operator: "handoff to start on the next session". Control room: Claude Opus 5.5.)
 The FULL block is in notes/handoff-private-2026-11-28.md (untracked) — read it first. First: `date -u`; list the pods (NONE
