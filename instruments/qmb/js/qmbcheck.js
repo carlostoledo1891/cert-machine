@@ -266,6 +266,117 @@ function closeGroup(gens, n) {
   return [...seen.values()];
 }
 
+/* ---------------------------------------------------------------- translation-covariant blocks */
+// cos and sin of a multiple of 30 degrees, each as [rational, coefficient of sqrt 3]
+const HALF = Q(1n, 2n), ONE = Q(1n), NEG = (q) => qneg(q);
+const TRIGJS = new Map();
+{
+  const r = (a) => [a, Z0], s3 = (a) => [Z0, a];
+  const table = [[0, r(ONE), r(Z0)], [30, s3(HALF), r(HALF)], [60, r(HALF), s3(HALF)], [90, r(Z0), r(ONE)]];
+  for (const [deg, c, sn] of table) {
+    TRIGJS.set(deg, [c, sn]);                                        // first quadrant
+    TRIGJS.set(180 - deg, [[NEG(c[0]), NEG(c[1])], sn]);              // cos(180−x) = −cos x, sin same
+    TRIGJS.set((180 + deg) % 360, [[NEG(c[0]), NEG(c[1])], [NEG(sn[0]), NEG(sn[1])]]);
+    TRIGJS.set((360 - deg) % 360, [c, [NEG(sn[0]), NEG(sn[1])]]);
+  }
+}
+function permPower(p, k) { let q = [...p.keys()]; for (let i = 0; i < k; i++) q = q.map((v) => p[v]); return q; }
+function samePerm(a, b) { return a.length === b.length && a.every((v, i) => v === b[i]); }
+function parseTBlock(spec, n, idx, grid) {
+  const types = (spec.types || []).map((w) => parseWord(w, n));
+  const tr = spec.translations;
+  if (!Array.isArray(tr) || tr.length < 1 || tr.length > 2) throw new Refusal('tblock ' + idx + ': 1 or 2 translations');
+  const gens = [], orders = [];
+  for (const g of tr) {
+    const p = g.sites, L = g.order;
+    if (!Array.isArray(p) || p.length !== n || [...p].sort((a, b) => a - b).some((v, i) => v !== i) || !Number.isInteger(L) || L < 1)
+      throw new Refusal('tblock ' + idx + ': bad translation');
+    if (12 % L !== 0) throw new Refusal('tblock ' + idx + ': order does not divide 12');
+    gens.push(p); orders.push(L);
+  }
+  if (gens.length === 1) { gens.push([...Array(n).keys()]); orders.push(1); }
+  const [L1, L2] = orders;
+  const id = [...Array(n).keys()];
+  for (let i = 0; i < 2; i++) if (!samePerm(permPower(gens[i], orders[i]), id)) throw new Refusal('tblock ' + idx + ': wrong order');
+  const c01 = gens[0].map((v) => gens[1][v]), c10 = gens[1].map((v) => gens[0][v]);
+  if (!samePerm(c01, c10)) throw new Refusal('tblock ' + idx + ': translations do not commute');
+  const offsets = [], perm = new Map();
+  for (let d1 = 0; d1 < L1; d1++) for (let d2 = 0; d2 < L2; d2++) {
+    const a = permPower(gens[0], d1), b = permPower(gens[1], d2);
+    offsets.push([d1, d2]); perm.set(d1 + ',' + d2, a.map((v) => b[v]));
+  }
+  if (new Set([...perm.values()].map((p) => p.join(','))).size !== L1 * L2) throw new Refusal('tblock ' + idx + ': group not faithful');
+  const t = types.length;
+  const raw = new Map();
+  for (const [key, blk] of Object.entries(spec.C || {})) {
+    const [d1, d2] = key.split(',').map((v) => parseInt(v, 10));
+    if (!(d1 >= 0 && d1 < L1 && d2 >= 0 && d2 < L2)) throw new Refusal('tblock ' + idx + ': offset out of range');
+    const [R, I] = readMatrix(blk, t, 'tblock ' + idx);
+    const den = 1n << B(grid === 'exact' ? 0 : grid);
+    const rd = (v) => (grid === 'exact' ? v : Q(roundGrid(v, grid), den));
+    raw.set(d1 + ',' + d2, [R.map((r) => r.map(rd)), I.map((r) => r.map(rd))]);
+  }
+  const zero = Array.from({ length: t }, () => Array(t).fill(Z0));
+  const Cr = new Map(), Ci = new Map();
+  for (const [d1, d2] of offsets) {
+    const key = d1 + ',' + d2, mkey = ((L1 - d1) % L1) + ',' + ((L2 - d2) % L2);
+    const [Rd, Id] = raw.get(key) || [zero, zero];
+    const [Rm, Im] = raw.get(mkey) || [zero, zero];
+    Cr.set(key, Rd.map((row, a) => row.map((v, b) => qmul(HALF, qadd(v, Rm[b][a])))));
+    Ci.set(key, Id.map((row, a) => row.map((v, b) => qmul(HALF, qsub(v, Im[b][a])))));
+  }
+  return { types, gens, orders, offsets, perm, L1, L2, size: L1 * L2, t, n: t * L1 * L2, Cr, Ci };
+}
+function permWord(p, w) { const out = new Array(w.length).fill('I'); for (let i = 0; i < w.length; i++) if (w[i] !== 'I') out[p[i]] = w[i]; return out.join(''); }
+// D_k = P + sqrt3·Q, as four rational matrices
+function momentumBlock(tb, k1, k2) {
+  const t = tb.t;
+  const mk = () => Array.from({ length: t }, () => Array(t).fill(Z0));
+  const Pr = mk(), Pi = mk(), Qr = mk(), Qi = mk();
+  for (const [d1, d2] of tb.offsets) {
+    const deg = ((360 * k1 * d1) / tb.L1 + (360 * k2 * d2) / tb.L2) % 360;
+    const [[cr0, cr3], [sr0, sr3]] = TRIGJS.get(deg);
+    const R = tb.Cr.get(d1 + ',' + d2), I = tb.Ci.get(d1 + ',' + d2);
+    for (let a = 0; a < t; a++) for (let b = 0; b < t; b++) {
+      const x = R[a][b], y = I[a][b];
+      if (x.n === 0n && y.n === 0n) continue;
+      // (x + i y)(cos + i sin)
+      Pr[a][b] = qadd(Pr[a][b], qsub(qmul(x, cr0), qmul(y, sr0)));
+      Qr[a][b] = qadd(Qr[a][b], qsub(qmul(x, cr3), qmul(y, sr3)));
+      Pi[a][b] = qadd(Pi[a][b], qadd(qmul(x, sr0), qmul(y, cr0)));
+      Qi[a][b] = qadd(Qi[a][b], qadd(qmul(x, sr3), qmul(y, cr3)));
+    }
+  }
+  return [Pr, Pi, Qr, Qi];
+}
+function bisqrt(v) { if (v < 2n) return v; let x = B(Math.floor(Math.sqrt(Number(v)))) || 1n; for (;;) { const y = (x + v / x) >> 1n; if (y >= x && y - x <= 1n) { while (x * x > v) x -= 1n; while ((x + 1n) * (x + 1n) <= v) x += 1n; return x; } x = y; } }
+const R3BITS_JS = 160n;
+// confirm D_k − λ I ⪰ 0:  M = P + r·Q − (λ + 2^-160‖Q‖_∞) I, r = R/2^160 ≤ √3 < r + 2^-160; coarsen M to 2^-72 and
+// show M' − t·2^-72 I ⪰ 0 (every entry moved by at most 2^-72 in |re| + |im|)
+function tblockConfirm(tb, k1, k2, lam) {
+  const t = tb.t;
+  const [Pr, Pi, Qr, Qi] = momentumBlock(tb, k1, k2);
+  const R = bisqrt(3n << (2n * R3BITS_JS));
+  if (!(R * R <= 3n << (2n * R3BITS_JS) && (R + 1n) * (R + 1n) > 3n << (2n * R3BITS_JS))) throw new Error('isqrt');
+  const r3 = Q(R, 1n << R3BITS_JS);
+  let qn = Z0;
+  for (let a = 0; a < t; a++) { let row = Z0; for (let b = 0; b < t; b++) row = qadd(row, qadd(qabs(Qr[a][b]), qabs(Qi[a][b]))); if (qcmp(row, qn) > 0) qn = row; }
+  const shift = qadd(lam, qmul(qn, Q(1n, 1n << R3BITS_JS)));
+  const G72 = 1n << 72n;
+  const rnd = (q) => { const m = q.n * G72; let f = m / q.d; if (m < 0n && f * q.d !== m) f -= 1n; const rem = m - f * q.d; if (2n * rem >= q.d) f += 1n; return f; };
+  const Mr = [], Mi = [];
+  for (let a = 0; a < t; a++) {
+    Mr.push([]); Mi.push([]);
+    for (let b = 0; b < t; b++) {
+      let re = qadd(Pr[a][b], qmul(r3, Qr[a][b]));
+      if (a === b) re = qsub(re, shift);
+      const im = qadd(Pi[a][b], qmul(r3, Qi[a][b]));
+      Mr[a].push(Q(rnd(re) - (a === b ? B(t) : 0n), G72)); Mi[a].push(Q(rnd(im), G72));
+    }
+  }
+  return psdConfirm(Mr, Mi, Z0);
+}
+
 /* ---------------------------------------------------------------- the check */
 function decide(path, opts) {
   const text = fs.readFileSync(path, 'utf8');
@@ -325,6 +436,41 @@ function decide(path, opts) {
       add(w.join(''), cr, ci);
     }
   });
+  // tblocks: path "avg" (|T|·Re X) when symmetry is used and every non-trivial translation is a declared generator
+  // with the identity letter map; otherwise path "full" (Σ_u T^u X)
+  const declared = (opts.symmetry && cand.symmetry && cand.symmetry.length)
+    ? cand.symmetry.filter((g) => !g.letters || ['X', 'Y', 'Z'].every((a) => g.letters[a] === '+' + a)).map((g) => g.sites || [...Array(n).keys()])
+    : null;
+  const tbs = (cand.tblocks || []).map((spec, i) => parseTBlock(spec, n, i, grid));
+  const paths = [];
+  for (const tb of tbs) {
+    let D = 1n;
+    for (const M of [...tb.Cr.values(), ...tb.Ci.values()]) for (const row of M) for (const q of row) D = blcm(D, q.d);
+    const acc = new Map();
+    for (const [d1, d2] of tb.offsets) {
+      const key = d1 + ',' + d2, p = tb.perm.get(key), R = tb.Cr.get(key), I = tb.Ci.get(key);
+      const sh = tb.types.map((m) => permWord(p, m));
+      for (let a = 0; a < tb.t; a++) for (let b = 0; b < tb.t; b++) {
+        const gr = (R[a][b].n * D) / R[a][b].d, gi = (I[a][b].n * D) / I[a][b].d;
+        if (gr === 0n && gi === 0n) continue;
+        const [e, w] = wordMul(tb.types[a], sh[b]);
+        let cr = gr, ci = gi;
+        for (let s2 = 0; s2 < e; s2++) { const nr = -ci, ni = cr; cr = nr; ci = ni; }
+        const cur = acc.get(w) || [0n, 0n]; cur[0] += cr; cur[1] += ci; acc.set(w, cur);
+      }
+    }
+    const nontriv = tb.gens.filter((g, i) => tb.orders[i] > 1);
+    const avg = declared !== null && nontriv.every((g) => declared.some((d) => samePerm(d, g)));
+    paths.push(avg ? 'avg' : 'full');
+    if (avg) {
+      for (const [w, [cr]] of acc) add(w, Q(cr * B(tb.size), D), Z0);
+    } else {
+      for (const [d1, d2] of tb.offsets) {
+        const p = tb.perm.get(d1 + ',' + d2);
+        for (const [w, [cr, ci]] of acc) add(permWord(p, w), Q(cr, D), Q(ci, D));
+      }
+    }
+  }
   for (const [w, v] of Si) if (v.n !== 0n) throw new Refusal('non-real coefficient of ' + w + ' in S');
   const ID = 'I'.repeat(n);
   const Estar = qsub(H.get(ID) || Z0, Sr.get(ID) || Z0);
@@ -373,13 +519,24 @@ function decide(path, opts) {
   const rep = {
     decider: 'qmbcheck.js', candidate: path, n_sites: n, grid,
     E_star: qstr(Estar), L1_raw: qstr(L1raw), L1_sym: qstr(L1sym), residual_words: r.size,
-    group_size: groupSize, orbits, dead_orbits: dead, H_invariant: invariant, residual_digest: digest,
+    group_size: groupSize, orbits, dead_orbits: dead, H_invariant: invariant, residual_digest: digest, tblock_paths: paths,
   };
   if (opts.lambdas) {
     const py = JSON.parse(fs.readFileSync(opts.lambdas, 'utf8'));
     let term = Z0; const conf = []; let allOk = true;
+    const tbmin = tbs.map(() => Z0), tbseen = tbs.map(() => new Set());
     for (const L of py.lambdas || []) {
       const lam = parseNum(L.lambda, 'lambda');
+      if (L.kind === 'tblock') {
+        const tb = tbs[L.index];
+        const [k1, k2] = L.k.split(',').map((v) => parseInt(v, 10));
+        const res = tblockConfirm(tb, k1, k2, lam);
+        conf.push({ kind: 'tblock', index: L.index, k: L.k, lambda: L.lambda, confirmed: res.ok, how: res.how });
+        if (!res.ok) allOk = false;
+        tbseen[L.index].add(k1 + ',' + k2);
+        if (qcmp(lam, tbmin[L.index]) < 0) tbmin[L.index] = lam;
+        continue;
+      }
       const M = L.kind === 'block' ? blocks[L.index] : locals[L.index];
       const nk = L.kind === 'block' ? M.basis.length : 1;
       const res = psdConfirm(M.Hr, M.Hi, lam);
@@ -389,8 +546,12 @@ function decide(path, opts) {
     }
     // every block and every local block must carry exactly one λ
     const want = new Set([...blocks.keys()].map((i) => 'block' + i).concat([...locals.keys()].map((i) => 'local' + i)));
-    const got = (py.lambdas || []).map((L) => L.kind + L.index);
+    const got = (py.lambdas || []).filter((L) => L.kind !== 'tblock').map((L) => L.kind + L.index);
     if (got.length !== want.size || new Set(got).size !== got.length || got.some((k) => !want.has(k))) allOk = false;
+    tbs.forEach((tb, i) => {
+      if (tbseen[i].size !== tb.size || tb.offsets.some(([a, b]) => !tbseen[i].has(a + ',' + b))) allOk = false;
+      term = qadd(term, qmul(Q(B(tb.n)), tbmin[i]));
+    });
     const Ecert = qadd(qsub(Estar, L1sym), term);
     rep.lambdas_confirmed = conf;
     rep.all_lambdas_confirmed = allOk;

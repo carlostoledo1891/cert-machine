@@ -1,0 +1,112 @@
+Tue Dec  1 00:41:33 UTC 2026
+A pass       single-site Pauli products vs 2x2 matrices (16)            
+A pass       300 random products on 1-4 sites vs Kronecker matrices     
+A pass       local block expansion tr(Zw)/2^k reconstructs Z (k=1,2,3)  
+A pass       λ bound on 40 random 2x2 Hermitian: rigorous and tight     
+A pass       λ bound on 6 random 12x12 B†B−sI: A−λI ⪰ 0 decided exactly 
+A pass       grid rounding: nearest, ties to even                       
+A pass       signed letter maps: det +1 unitary, det −1 antiunitary     
+B pass       2-site singlet, exact Gram, grid=exact: E_cert = -3/4      E_cert=-3/4 verdict=CERTIFIED agree=True
+B pass       2-site singlet, exact Gram, grid=48: E_cert = -3/4         E_cert=-3/4 verdict=CERTIFIED agree=True
+B pass       2-site singlet: claim 1e-10 above E0 REFUSED               0.000000000100
+B pass       Majumdar–Ghosh ring N=6 by 3-site local blocks: E_cert = -3N/8 E_cert=-9/4 verdict=CERTIFIED agree=True
+B pass       Majumdar–Ghosh ring N=8 by 3-site local blocks: E_cert = -3N/8 E_cert=-3 verdict=CERTIFIED agree=True
+B pass       Majumdar–Ghosh ring N=10 by 3-site local blocks: E_cert = -3N/8 E_cert=-15/4 verdict=CERTIFIED agree=True
+B pass       MG N=8: per-site claim above -3/8 REFUSED                  
+C pass       chain10_J05: exact Rayleigh upper bound                    E_upper=-3.750000000000 (ED -3.750000000000, 0.0s)
+C pass       chain10_J05.raw: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-3.750000147450 E_solver=-3.749999999940 L1raw=5.89e-11 L1sym=5.89e-11 verdict@-3.750010=CERTIFIED py 26.4s js 23.1s
+C pass       chain10_J05.proj: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-3.750000147410 E_solver=-3.749999999945 L1raw=4.63e-12 L1sym=4.63e-12 verdict@-3.750010=CERTIFIED py 24.4s js 21.7s
+C pass       chain10_J05.sym: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-3.750001233107 E_solver=-3.749999999626 L1raw=5.22e+00 L1sym=8.01e-10 verdict@-3.750010=CERTIFIED py 24.5s js 25.9s
+C RED FIRED  chain10_J05: claim E_upper+0.001 REFUSED                   claim -3.74900000
+C pass       chain6_J0: exact Rayleigh upper bound                      E_upper=-2.802775637732 (ED -2.802775637732, 0.0s)
+C pass       chain6_J0.raw: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-2.802775637788 E_solver=-2.802775637740 L1raw=2.34e-12 L1sym=2.34e-12 verdict@-2.802786=CERTIFIED py 4.6s js 1.2s
+C pass       chain6_J0.proj: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-2.802775637788 E_solver=-2.802775637732 L1raw=2.33e-12 L1sym=2.33e-12 verdict@-2.802786=CERTIFIED py 4.5s js 1.2s
+C pass       chain6_J0.sym: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-2.802775639533 E_solver=-2.802775637611 L1raw=3.32e-08 L1sym=2.01e-12 verdict@-2.802786=CERTIFIED py 4.7s js 1.3s
+C pass       chain6_J0.asym: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-2.803521156827 E_solver=-2.803521051277 L1raw=1.00e-01 L1sym=4.70e-12 verdict@-2.803532=CERTIFIED py 5.1s js 1.3s
+C pass       chain6_J0.asym without symmetry: E_cert drops by ≥ 0.05 (needs the average) E_cert(no sym)=-2.903521156868
+C RED FIRED  chain6_J0: claim E_upper+0.001 REFUSED                     claim -2.80177564
+C pass       chain6_J05: exact Rayleigh upper bound                     E_upper=-2.250000000000 (ED -2.250000000000, 0.0s)
+C pass       chain6_J05.raw: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-2.250000000016 E_solver=-2.250000000103 L1raw=3.10e-12 L1sym=3.10e-12 verdict@-2.250011=CERTIFIED py 4.5s js 1.1s
+C pass       chain6_J05.proj: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-2.250000000016 E_solver=-2.250000000000 L1raw=2.95e-12 L1sym=2.95e-12 verdict@-2.250010=CERTIFIED py 4.5s js 1.1s
+C pass       chain6_J05.sym: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-2.250000003813 E_solver=-2.250000000068 L1raw=3.28e-12 L1sym=2.74e-12 verdict@-2.250011=CERTIFIED py 4.6s js 1.4s
+C pass       chain6_J05.asym: deciders agree, E_cert ≤ E_upper (solver optimal_inaccurate) E_cert=-2.252814915288 E_solver=-2.251642816758 L1raw=1.00e-01 L1sym=1.63e-04 verdict@-2.251653=REFUSED py 6.0s js 2.5s
+C pass       chain6_J05.asym without symmetry: E_cert drops by ≥ 0.05 (needs the average) E_cert(no sym)=-2.352906555979
+C RED FIRED  chain6_J05: claim E_upper+0.001 REFUSED                    claim -2.24900000
+C pass       chain8_J05: exact Rayleigh upper bound                     E_upper=-3.000000000000 (ED -3.000000000000, 0.0s)
+C pass       chain8_J05.raw: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-3.000000043209 E_solver=-3.000000000002 L1raw=2.24e-11 L1sym=2.24e-11 verdict@-3.000011=CERTIFIED py 9.6s js 4.2s
+C pass       chain8_J05.proj: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-3.000000043202 E_solver=-2.999999999993 L1raw=2.88e-12 L1sym=2.88e-12 verdict@-3.000010=CERTIFIED py 9.0s js 4.1s
+C pass       chain8_J05.sym: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-3.000001430755 E_solver=-2.999999999691 L1raw=5.50e-06 L1sym=3.20e-11 verdict@-3.000010=CERTIFIED py 11.4s js 8.2s
+C RED FIRED  chain8_J05: claim E_upper+0.001 REFUSED                    claim -2.99900000
+C pass       chain8_J1: exact Rayleigh upper bound                      E_upper=-4.128419063845 (ED -4.128419063845, 0.0s)
+C pass       chain8_J1.raw: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-4.142557005212 E_solver=-4.142556686644 L1raw=2.24e-09 L1sym=2.24e-09 verdict@-4.142567=CERTIFIED py 11.9s js 4.8s
+C pass       chain8_J1.proj: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-4.142557003081 E_solver=-4.142556686714 L1raw=3.44e-12 L1sym=3.44e-12 verdict@-4.142567=CERTIFIED py 11.8s js 4.8s
+C pass       chain8_J1.sym: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-4.142558245931 E_solver=-4.142556686326 L1raw=2.82e-01 L1sym=4.00e-09 verdict@-4.142567=CERTIFIED py 12.7s js 6.3s
+C RED FIRED  chain8_J1: claim E_upper+0.001 REFUSED                     claim -4.12741907
+C pass       sq3_J05: exact Rayleigh upper bound                        E_upper=-3.484500874965 (ED -3.484500874964, 0.0s)
+C pass       sq3_J05.raw: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-3.867937376117 E_solver=-3.867936253573 L1raw=8.83e-10 L1sym=8.83e-10 verdict@-3.867947=CERTIFIED py 10.5s js 4.3s
+C pass       sq3_J05.proj: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-3.867937375470 E_solver=-3.867936253622 L1raw=7.92e-12 L1sym=7.92e-12 verdict@-3.867947=CERTIFIED py 10.9s js 4.2s
+C pass       sq3_J05.sym: deciders agree, E_cert ≤ E_upper (solver optimal_inaccurate) E_cert=-3.878145269510 E_solver=-3.867891548111 L1raw=8.75e-01 L1sym=4.96e-08 verdict@-3.867902=REFUSED py 9.4s js 5.9s
+C pass       sq3_J05.asym: deciders agree, E_cert ≤ E_upper, E_cert ≥ E_solver−1e-5 E_cert=-3.870296172121 E_solver=-3.870287907279 L1raw=1.00e-01 L1sym=1.92e-09 verdict@-3.870298=CERTIFIED py 11.0s js 6.0s
+C pass       sq3_J05.asym without symmetry: E_cert drops by ≥ 0.05 (needs the average) E_cert(no sym)=-3.970296173336
+C RED FIRED  sq3_J05: claim E_upper+0.001 REFUSED                       claim -3.48350088
+D pass       reference chain6_J05.proj CERTIFIED at -2.250001           -2.250000000016
+D RED FIRED  perturbed Gram entry (+1e-3 Hermitian pair) REFUSED, E_cert lower E_cert=-2.270358236011 (ref -2.250000000016) agree=True
+D RED FIRED  dropped monomial REFUSED, E_cert lower                     E_cert=-2.310299277929 (ref -2.250000000016) agree=True
+D RED FIRED  wrong sign on one Hamiltonian term (X0 X2) REFUSED         E_cert=-2.500000000016 (ref -2.250000000016) agree=True
+D RED FIRED  same, with the symmetry generators declared: refused (H not invariant) refused: symmetry 0 does not leave H invariant
+D RED FIRED  non-PSD Gram (identity entry −1: E* up by 1) E_cert lower  E_cert=-73.789523642390 (ref -2.250000000016) agree=True
+D RED FIRED  a generator under which H is not invariant: refused        refused: symmetry 0 does not leave H invariant
+D pass       stated E raised to +5: E_cert unchanged (E is never read)  
+D RED FIRED  a JSON float in a Gram entry: refused by both              refused: JSON float 0.006319038304681937: numbers must be strings
+D RED FIRED  a basis word not in normal form: refused by both           refused: site 0 twice in word 'X0 X0' (words must be in normal form)
+D RED FIRED  coarse grid 2^-8: rounding error is charged, REFUSED       E_cert=-4.376953125000
+D pass       per-site claim exactly at E0 = -0.375: REFUSED, reaches round-to-nearest E_cert/N=-0.375000000003
+E RED FIRED  sabotage: Pauli phase flipped (XY = −iZ)                   honest quiet=True; sabotaged: E_cert>E_upper=False, deciders disagree=True
+E RED FIRED  sabotage: λ term dropped                                   honest quiet=True; sabotaged: E_cert>E_upper=True, deciders disagree=True
+E RED FIRED  sabotage: every λ raised by 1e-4                           honest quiet=True; sabotaged: E_cert>E_upper=False, deciders disagree=True
+E RED FIRED  sabotage: residual term dropped                            honest quiet=True; sabotaged: E_cert>E_upper=True, deciders disagree=True
+E RED FIRED  sabotage: H-invariance check skipped (time reversal vs a field) honest quiet=True; sabotaged: E_cert>E_upper=True, deciders disagree=True
+F pass       characters exp(2πi t/12) as (p+q√3)/2; √3 enclosure R3/2^100 
+F pass       fast Rayleigh (symplectic) = slow Rayleigh (site by site), 6 sites 
+F pass       tb_chain6_J05: exact Rayleigh upper bound                  E_upper=-2.250000000000 (ED -2.250000000000, 0.0s)
+F pass       tb_chain6_J05 (tblocks, path avg): deciders agree, E_cert ≤ E_upper, ≥ E_solver−1e-5 E_cert=-2.250000000412 E_solver=-2.249999998596 L1sym=1.96e-12 momenta=6 types=[13, 12, 12, 12] py 0.9s js 0.3s
+F pass       tb_chain6_J05: explicit-block rewrite has the same E* and Σ|r̄| (group average) L1sym explicit=1.961e-12 tblock=1.961e-12
+F pass       tb_chain6_J05: no symmetry, path full = explicit blocks word for word (same residual digest) L1raw=1.140e-01
+F RED FIRED  tb_chain6_J05: the same exact test refuses λ + 1e-6 (it can go red) 
+F pass       tb_chain6_J05: every tblock λ = min_k λ_k is < λ_min of the explicit Gram (exact Bareiss) min λ=-1.917e-12
+F pass       tb_chain6_J05: hints removed: E_cert within 1e-9 of the hinted one hinted 0.9s, unhinted 1.0s
+F pass       tb_chain6_J0: exact Rayleigh upper bound                   E_upper=-2.802775637732 (ED -2.802775637732, 0.0s)
+F pass       tb_chain6_J0 (tblocks, path avg): deciders agree, E_cert ≤ E_upper, ≥ E_solver−1e-5 E_cert=-2.802775640402 E_solver=-2.802775637673 L1sym=7.61e-12 momenta=6 types=[13, 12, 12, 12] py 1.0s js 0.4s
+F pass       tb_chain6_J0: explicit-block rewrite has the same E* and Σ|r̄| (group average) L1sym explicit=7.610e-12 tblock=7.610e-12
+F pass       tb_chain6_J0: no symmetry, path full = explicit blocks word for word (same residual digest) L1raw=8.734e-02
+F RED FIRED  tb_chain6_J0: the same exact test refuses λ + 1e-6 (it can go red) 
+F pass       tb_chain6_J0: every tblock λ = min_k λ_k is < λ_min of the explicit Gram (exact Bareiss) min λ=-1.014e-11
+F pass       tb_chain6_J0: hints removed: E_cert within 1e-9 of the hinted one hinted 1.0s, unhinted 1.1s
+F pass       tb_sq3_J05: exact Rayleigh upper bound                     E_upper=-3.484500874965 (ED -3.484500874964, 0.0s)
+F pass       tb_sq3_J05 (tblocks, path avg): deciders agree, E_cert ≤ E_upper E_cert=-3.867961520896 E_solver=-3.867929176927 L1sym=3.71e-12 momenta=9 types=[13, 9, 9, 9] py 0.6s js 1.2s
+F pass       tb_sq3_J05: explicit-block rewrite has the same E* and Σ|r̄| (group average) L1sym explicit=3.709e-12 tblock=3.709e-12
+F pass       tb_sq3_J05: no symmetry, path full = explicit blocks word for word (same residual digest) L1raw=2.151e-03
+F RED FIRED  tb_sq3_J05: the same exact test refuses λ + 1e-6 (it can go red) 
+F pass       tb_sq3_J05: every tblock λ = min_k λ_k is < λ_min of the explicit Gram (exact Bareiss) min λ=-9.437e-08
+F pass       tb_sq3_J05: hints removed: E_cert within 1e-9 of the hinted one hinted 0.6s, unhinted 0.9s
+F pass       tb_sq4_J05: exact Rayleigh upper bound                     E_upper=-8.457923351368 (ED -8.457923351395, 1.6s)
+F pass       tb_sq4_J05 (tblocks, path avg): deciders agree, E_cert ≤ E_upper E_cert=-8.663813461068 E_solver=-8.663620751882 L1sym=1.26e-09 momenta=16 types=[25, 23, 23, 23] py 11.9s js 51.3s
+F pass       tb_sq4_J05: explicit-block rewrite has the same E* and Σ|r̄| (group average) L1sym explicit=1.257e-09 tblock=1.257e-09
+F pass       tb_sq4_J05: no symmetry, path full = explicit blocks word for word (same residual digest) L1raw=1.068e+01
+F pass       tb_sq4_J05: hints removed: E_cert within 1e-9 of the hinted one hinted 11.9s, unhinted 15.6s
+F pass       tb_sq4_J0: exact Rayleigh upper bound                      E_upper=-11.228483208393 (ED -11.228483208429, 0.8s)
+F pass       tb_sq4_J0 (tblocks, path avg): deciders agree, E_cert ≤ E_upper E_cert=-11.323857987332 E_solver=-11.323543761364 L1sym=6.48e-10 momenta=16 types=[25, 23, 23, 23] py 605.8s js 333.6s
+F pass       tb_sq4_J0: explicit-block rewrite has the same E* and Σ|r̄| (group average) L1sym explicit=6.484e-10 tblock=6.484e-10
+F pass       tb_sq4_J0: no symmetry, path full = explicit blocks word for word (same residual digest) L1raw=2.439e+01
+F pass       tb_sq4_J0: hints removed: E_cert within 1e-9 of the hinted one hinted 605.8s, unhinted 16.7s
+F RED FIRED  tblock: one C(d) entry +1e-3 (no partner): REFUSED, E_cert lower E_cert=-2.275907478051 (ref -2.250000000412)
+F RED FIRED  tblock: translation with the wrong order: refused by both  tblock 0: a translation does not have the stated order
+F RED FIRED  tblock: non-commuting translations: refused by both        tblock 0: the translations do not commute
+F RED FIRED  tblock: order 5 (characters outside Q(i,√3)): refused by both tblock 0: order 5 does not divide 12 (characters outside Q(i, sqrt 3))
+F RED FIRED  sabotage: √3 part of D_k dropped                           honest quiet=True; sabotaged deciders disagree=True
+F RED FIRED  sabotage: every tblock λ_k raised by 1e-6                  honest quiet=True; sabotaged deciders disagree=True
+F RED FIRED  sabotage: path avg used without the group average          honest quiet=True; sabotaged deciders disagree=True
+
+SUMMARY tests 77/77 pass, red controls 30/30 fired, 1725.4 s
+exit 0
+Tue Dec  1 01:10:18 UTC 2026

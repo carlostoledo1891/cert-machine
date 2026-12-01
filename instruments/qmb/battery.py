@@ -115,10 +115,10 @@ def rayleigh(truth):
 
 # ---------------------------------------------------------------- running the deciders
 
-def run_py(cand, claim=None, per_site=False, grid=48, sym=True, mod=None):
+def run_py(cand, claim=None, per_site=False, grid=48, sym=True, mod=None, lam="auto"):
     m = mod or Q
     try:
-        rep, _ = m.check(cand, grid=grid, use_symmetry=sym, claim=claim, per_site=per_site)
+        rep, _ = m.check(cand, grid=grid, use_symmetry=sym, claim=claim, per_site=per_site, lam_method=lam)
     except m.Refuse as e:
         return {"verdict": "REFUSED", "refusal": str(e)}
     return rep
@@ -522,14 +522,290 @@ def section_E():
     importlib.reload(importlib.import_module("qmbcheck"))
 
 
+# ---------------------------------------------------------------- F: translation-covariant blocks (Phase B extension)
+
+TB_MODELS = ["tb_chain6_J05", "tb_chain6_J0", "tb_sq3_J05", "tb_sq4_J05", "tb_sq4_J0"]
+
+
+def rayleigh_fast(truth):
+    """the same exact Rayleigh quotient by the symplectic action w|b> = i^{|x∧z|}(−1)^{|z∧b|}|b⊕x>"""
+    n = truth["n_sites"]
+    terms = []
+    for ws, c in truth["hamiltonian"]:
+        x = z = 0
+        if ws != "I":
+            for tok in ws.split():
+                k = int(tok[1:])
+                if tok[0] in "XY":
+                    x |= 1 << k
+                if tok[0] in "YZ":
+                    z |= 1 << k
+        terms.append((x, z, bin(x & z).count("1") & 3, Fraction(c)))
+    vr, vi = truth["vector_re"], truth["vector_im"]
+    num = Fraction(0)
+    for x, z, e, c in terms:
+        acc = 0
+        for b in range(1 << n):
+            pr, pi = vr[b], vi[b]
+            if not pr and not pi:
+                continue
+            sg = -1 if bin(z & b).count("1") & 1 else 1
+            tr, ti = sg * pr, sg * pi
+            for _ in range(e):
+                tr, ti = -ti, tr
+            b2 = b ^ x
+            acc += vr[b2] * tr + vi[b2] * ti
+        num += c * acc
+    den = sum(a * a + b * b for a, b in zip(vr, vi))
+    return num / den
+
+
+def explicit_from_tblocks(cand):
+    """the same certificate written as ordinary blocks over (T^u m_a), G[(a,u),(b,u')] = C_ab(u'−u), strings copied"""
+    n = cand["n_sites"]
+    out = {k: v for k, v in cand.items() if k != "tblocks"}
+    out["blocks"] = list(cand.get("blocks", []))
+    for tb in cand["tblocks"]:
+        trs = tb["translations"]
+        L1 = trs[0]["order"]
+        L2 = trs[1]["order"] if len(trs) > 1 else 1
+        p1 = trs[0]["sites"]
+        p2 = trs[1]["sites"] if len(trs) > 1 else list(range(n))
+
+        def power(p, k):
+            q = list(range(n))
+            for _ in range(k):
+                q = [p[q[s]] for s in range(n)]
+            return q
+        offs = [(d1, d2) for d1 in range(L1) for d2 in range(L2)]
+        perms = {}
+        for d1, d2 in offs:
+            a, b = power(p1, d1), power(p2, d2)
+            perms[(d1, d2)] = [b[a[s]] for s in range(n)]
+
+        def mv(word, perm):
+            if word == "I":
+                return "I"
+            toks = [(perm[int(t[1:])], t[0]) for t in word.split()]
+            return " ".join("%s%d" % (c, s) for s, c in sorted(toks))
+        types = tb["types"]
+        t = len(types)
+        basis = [mv(m, perms[u]) for m in types for u in offs]
+        idx = [(a, u) for a in range(t) for u in offs]
+        re = [["0"] * len(idx) for _ in idx]
+        im = [["0"] * len(idx) for _ in idx]
+        for i, (a, u) in enumerate(idx):
+            for j, (b, v) in enumerate(idx):
+                d = "%d,%d" % ((v[0] - u[0]) % L1, (v[1] - u[1]) % L2)
+                C = tb["C"].get(d)
+                if C is not None:
+                    re[i][j] = C["re"][a][b]
+                    im[i][j] = C["im"][a][b]
+        out["blocks"].append({"basis": basis, "re": re, "im": im})
+    return out
+
+
+def bareiss_pd(Are, Aim, scale, lam):
+    """battery's own exact test that A/scale − lam·I ≻ 0 (fraction-free elimination; all leading minors > 0).
+    lam is first rounded UP to the grid 2^-80, which only makes the test harder."""
+    D = 1 << 80
+    lam_up = Fraction(-((-lam.numerator * D) // lam.denominator), D)
+    L = scale * D // Q._gcd(scale, D)
+    n = len(Are)
+    Mr = [[Are[i][j] * (L // scale) - (lam_up * L if i == j else 0) for j in range(n)] for i in range(n)]
+    Mi = [[Aim[i][j] * (L // scale) for j in range(n)] for i in range(n)]
+    Mr = [[int(v) for v in row] for row in Mr]
+    prev = 1
+    for k in range(n):
+        p = Mr[k][k]
+        if Mi[k][k] != 0 or p <= 0:
+            return False
+        for i in range(k + 1, n):
+            ar, ai = Mr[i][k], Mi[i][k]
+            rowr, rowi = Mr[i], Mi[i]
+            kr, ki = Mr[k], Mi[k]
+            for j in range(k + 1, n):
+                br, bi = kr[j], ki[j]
+                xr = p * rowr[j] - (ar * br - ai * bi)
+                xi = p * rowi[j] - (ar * bi + ai * br)
+                rowr[j] = xr // prev
+                rowi[j] = xi // prev
+        prev = p
+    return True
+
+
+def section_F():
+    # F1 the characters and the √3 enclosure
+    import cmath
+    ok = True
+    for t, ((cp_, cq), (sp_, sq)) in enumerate(Q.TRIG):
+        z = cmath.exp(2j * cmath.pi * t / 12)
+        ok &= abs((cp_ + cq * 3 ** 0.5) / 2 - z.real) < 1e-12 and abs((sp_ + sq * 3 ** 0.5) / 2 - z.imag) < 1e-12
+    R3 = Q._isqrt(3 << (2 * Q.R3_BITS))
+    ok &= R3 * R3 <= 3 << (2 * Q.R3_BITS) < (R3 + 1) * (R3 + 1)
+    rec("F", "characters exp(2πi t/12) as (p+q√3)/2; √3 enclosure R3/2^100", ok)
+    tr = json.load(open(os.path.join(FIX, "chain6_J05.truth.json")))
+    rec("F", "fast Rayleigh (symplectic) = slow Rayleigh (site by site), 6 sites", rayleigh_fast(tr) == rayleigh(tr))
+    log = json.load(open(os.path.join(FIX, "gen-tblock-log.json")))
+    out = {}
+    for name in TB_MODELS:
+        if name not in log:
+            rec("F", "%s: candidate present" % name, False)
+            continue
+        g = log[name]
+        cand = os.path.join(FIX, name + ".json")
+        truth = json.load(open(os.path.join(FIX, name + ".truth.json")))
+        t0 = time.time()
+        Eup = rayleigh_fast(truth)
+        t_ray = time.time() - t0
+        rec("F", "%s: exact Rayleigh upper bound" % name, Eup >= Fraction(g["E0_ed"]) - Fraction(1, 10 ** 9),
+            "E_upper=%s (ED %.12f, %.1fs)" % (Q.dec_floor(Eup, 12), g["E0_ed"], t_ray))
+        Es = g["E_scs"]
+        claim = Q.dec_floor(Fraction(Es) - TOL, 6)
+        t0 = time.time()
+        py = run_py(cand, claim=claim)
+        tp = time.time() - t0
+        t0 = time.time()
+        js = run_js(cand, py)
+        tj = time.time() - t0
+        Ec = F(py["E_cert"]) if "E_cert" in py else None
+        need_close = g["status"] == "optimal"
+        okc = agree(py, js) and Ec is not None and Ec <= Eup and (not need_close or (Ec >= Fraction(Es) - TOL and py["verdict"] == "CERTIFIED"))
+        rec("F", "%s (tblocks, path avg): deciders agree, E_cert ≤ E_upper%s" % (name, ", ≥ E_solver−1e-5" if need_close else ""),
+            okc, "E_cert=%s E_solver=%.12f L1sym=%.2e momenta=%d types=%s py %.1fs js %.1fs" % (
+                py.get("E_cert_dec"), Es, float(F(py.get("L1_sym", "0"))), g["momenta"], g["types"], tp, tj))
+        out[name] = {"E_cert": py.get("E_cert"), "E_cert_dec": py.get("E_cert_dec"), "E_solver": Es, "E_upper": Q.ratstr(Eup),
+                     "agree": agree(py, js), "py_s": round(tp, 2), "js_s": round(tj, 2), "m_orbits": g["m_orbits"],
+                     "types": g["types"], "status": g["status"], "verdict": py.get("verdict"), "claim": claim,
+                     "lambda_hows": sorted({l["how"].split("(")[0] + ("(hinted)" if "hinted" in l["how"] else "") for l in py.get("lambdas", [])})}
+        # the same certificate as ordinary blocks
+        ex = write(explicit_from_tblocks(json.load(open(cand))), name + ".explicit.json")
+        pyx = run_py(ex, lam="none")
+        rec("F", "%s: explicit-block rewrite has the same E* and Σ|r̄| (group average)" % name,
+            pyx.get("E_star") == py.get("E_star") and pyx.get("L1_sym") == py.get("L1_sym"),
+            "L1sym explicit=%.3e tblock=%.3e" % (float(F(pyx.get("L1_sym", "0"))), float(F(py.get("L1_sym", "0")))))
+        pyf = run_py(cand, sym=False, lam="none")
+        pyxf = run_py(ex, sym=False, lam="none")
+        jsf = run_js(cand, None, sym=False)
+        rec("F", "%s: no symmetry, path full = explicit blocks word for word (same residual digest)" % name,
+            pyf.get("residual_digest") == pyxf.get("residual_digest") == jsf.get("residual_digest") and pyf["tblocks"][0]["path"] == "full",
+            "L1raw=%.3e" % float(F(pyf.get("L1_raw", "0"))))
+        lam_tb = min([F(l["lambda"]) for l in py["lambdas"] if l["kind"] == "tblock"] + [Fraction(0)])
+        if name in ("tb_chain6_J05", "tb_chain6_J0", "tb_sq3_J05"):
+            # the Fourier λ checked against the explicit real-space Gram by exact LDLᵀ, block by block
+            c2, nn = Q.read_candidate(ex)
+            okl = True
+            red = False
+            for bi, blk in enumerate(c2["blocks"]):
+                R, I = Q.read_matrix(blk, len(blk["basis"]), "x")
+                Are, Aim, sc = Q.hermitise(R, I, 48)
+                tl = min(F(l["lambda"]) for l in py["lambdas"] if l["kind"] == "tblock" and l["index"] == bi)
+                okl &= bareiss_pd(Are, Aim, sc, tl)
+                red |= not bareiss_pd(Are, Aim, sc, tl + Fraction(1, 10 ** 6))
+            rec("F", "%s: the same exact test refuses λ + 1e-6 (it can go red)" % name, red, red=True)
+            rec("F", "%s: every tblock λ = min_k λ_k is < λ_min of the explicit Gram (exact Bareiss)" % name, okl,
+                "min λ=%.3e" % float(lam_tb))
+        # hints stripped: still sound, and the bound barely moves
+        c = json.load(open(cand))
+        for tb in c["tblocks"]:
+            tb.pop("lambda_hints", None)
+        noh = write(c, name + ".nohint.json")
+        t0 = time.time()
+        pyn = run_py(noh, claim=claim)
+        tn = time.time() - t0
+        rec("F", "%s: hints removed: E_cert within 1e-9 of the hinted one" % name,
+            "E_cert" in pyn and abs(F(pyn["E_cert"]) - Ec) < Fraction(1, 10 ** 9),
+            "hinted %.1fs, unhinted %.1fs" % (tp, tn))
+        out[name]["unhinted_py_s"] = round(tn, 2)
+    # planted errors on the 1D L = 6 model (√3 in the characters)
+    base = os.path.join(FIX, "tb_chain6_J05.json")
+    ref = run_py(base, claim="-2.250011")
+    Eref = F(ref["E_cert"])
+
+    def planted(tag, fn, expect="lower", sym=True):
+        c = json.load(open(base))
+        fn(c)
+        p = write(c, "f-%d.json" % random.getrandbits(32))
+        py = run_py(p, claim="-2.250011", sym=sym)
+        js = run_js(p, py if "E_cert" in py else None, sym=sym)
+        if expect == "refused":
+            ok = "refusal" in py and "refusal" in js
+            rec("F", tag, ok, py.get("refusal", "")[:70], red=True)
+        else:
+            ok = "E_cert" in py and F(py["E_cert"]) < Eref and py["verdict"] == "REFUSED" and agree(py, js)
+            rec("F", tag, ok, "E_cert=%s (ref %s)" % (py.get("E_cert_dec"), ref.get("E_cert_dec")), red=True)
+
+    def pert(c):
+        C = c["tblocks"][1]["C"]["1,0"]
+        C["re"][0][3] = repr(float(C["re"][0][3]) + 1e-3)
+    planted("tblock: one C(d) entry +1e-3 (no partner): REFUSED, E_cert lower", pert)
+
+    def order(c):
+        c["tblocks"][0]["translations"][0]["order"] = 3
+    planted("tblock: translation with the wrong order: refused by both", order, "refused")
+
+    def noncomm(c):
+        n = c["n_sites"]
+        c["tblocks"][0]["translations"].append({"sites": [(-i) % n for i in range(n)], "order": 2})
+    planted("tblock: non-commuting translations: refused by both", noncomm, "refused")
+
+    def order5(c):
+        c["tblocks"][0]["translations"][0]["order"] = 5
+    planted("tblock: order 5 (characters outside Q(i,√3)): refused by both", order5, "refused")
+    # sabotage: the √3 part dropped from D_k, and λ_k raised, must be caught by the JS confirmation
+    for kind, what in (("drop-sqrt3", "√3 part of D_k dropped"), ("raise", "every tblock λ_k raised by 1e-6"),
+                       ("avg-always", "path avg used without the group average")):
+        m = importlib.reload(importlib.import_module("qmbcheck"))
+        py0 = run_py(base, mod=m)
+        js0 = run_js(base, py0)
+        quiet = agree(py0, js0)
+        if kind == "drop-sqrt3":
+            orig = m.TBlock.momentum_blocks
+
+            def mb(self, _o=orig):
+                for k, Pr, Pi, Qr, Qi in _o(self):
+                    t = len(Qr)
+                    yield k, Pr, Pi, [[0] * t for _ in range(t)], [[0] * t for _ in range(t)]
+            m.TBlock.momentum_blocks = mb
+        elif kind == "raise":
+            orig = m.TBlock.lambdas
+            m.TBlock.lambdas = lambda self, meth, _o=orig: [(k, l + Fraction(1, 10 ** 6), h) for k, l, h in _o(self, meth)]
+        else:
+            src = open(m.__file__).read().replace("if gens and all(p in declared for p in nontriv):", "if True:")
+            ns = {"__name__": "qmb_sab", "__file__": m.__file__}
+            exec(compile(src, m.__file__, "exec"), ns)
+
+            class Mod:
+                pass
+            mm = Mod()
+            for k2, v2 in ns.items():
+                setattr(mm, k2, v2)
+            m = mm
+        py = run_py(base, mod=m, sym=(kind != "avg-always"))
+        js = run_js(base, py if "E_cert" in py else None, sym=(kind != "avg-always"))
+        rec("F", "sabotage: %s" % what, quiet and not agree(py, js),
+            "honest quiet=%s; sabotaged deciders disagree=%s" % (quiet, not agree(py, js)), red=True)
+    importlib.reload(importlib.import_module("qmbcheck"))
+    return out
+
+
 def main():
     quick = "--quick" in sys.argv
     t0 = time.time()
-    section_A()
-    section_B()
-    cres = section_C(quick)
-    section_D()
-    section_E()
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else "ABCDEF"
+    cres = {}
+    if "A" in only:
+        section_A()
+    if "B" in only:
+        section_B()
+    if "C" in only:
+        cres = section_C(quick)
+    if "D" in only:
+        section_D()
+    if "E" in only:
+        section_E()
+    if "F" in only:
+        cres["tblocks"] = section_F()
     tests = [r for r in RESULTS if not r["red"]]
     reds = [r for r in RESULTS if r["red"]]
     summary = {"tests_passed": sum(r["ok"] for r in tests), "tests": len(tests),

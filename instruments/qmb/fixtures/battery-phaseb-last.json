@@ -1,0 +1,1408 @@
+{
+ "summary": {
+  "tests_passed": 77,
+  "tests": 77,
+  "reds_fired": 30,
+  "reds": 30,
+  "seconds": 1725.4
+ },
+ "results": [
+  {
+   "section": "A",
+   "name": "single-site Pauli products vs 2x2 matrices (16)",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "A",
+   "name": "300 random products on 1-4 sites vs Kronecker matrices",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "A",
+   "name": "local block expansion tr(Zw)/2^k reconstructs Z (k=1,2,3)",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "A",
+   "name": "\u03bb bound on 40 random 2x2 Hermitian: rigorous and tight",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "A",
+   "name": "\u03bb bound on 6 random 12x12 B\u2020B\u2212sI: A\u2212\u03bbI \u2ab0 0 decided exactly",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "A",
+   "name": "grid rounding: nearest, ties to even",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "A",
+   "name": "signed letter maps: det +1 unitary, det \u22121 antiunitary",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "B",
+   "name": "2-site singlet, exact Gram, grid=exact: E_cert = -3/4",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3/4 verdict=CERTIFIED agree=True"
+  },
+  {
+   "section": "B",
+   "name": "2-site singlet, exact Gram, grid=48: E_cert = -3/4",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3/4 verdict=CERTIFIED agree=True"
+  },
+  {
+   "section": "B",
+   "name": "2-site singlet: claim 1e-10 above E0 REFUSED",
+   "ok": true,
+   "red": false,
+   "detail": "0.000000000100"
+  },
+  {
+   "section": "B",
+   "name": "Majumdar\u2013Ghosh ring N=6 by 3-site local blocks: E_cert = -3N/8",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-9/4 verdict=CERTIFIED agree=True"
+  },
+  {
+   "section": "B",
+   "name": "Majumdar\u2013Ghosh ring N=8 by 3-site local blocks: E_cert = -3N/8",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3 verdict=CERTIFIED agree=True"
+  },
+  {
+   "section": "B",
+   "name": "Majumdar\u2013Ghosh ring N=10 by 3-site local blocks: E_cert = -3N/8",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-15/4 verdict=CERTIFIED agree=True"
+  },
+  {
+   "section": "B",
+   "name": "MG N=8: per-site claim above -3/8 REFUSED",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "C",
+   "name": "chain10_J05: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-3.750000000000 (ED -3.750000000000, 0.0s)"
+  },
+  {
+   "section": "C",
+   "name": "chain10_J05.raw: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.750000147450 E_solver=-3.749999999940 L1raw=5.89e-11 L1sym=5.89e-11 verdict@-3.750010=CERTIFIED py 26.4s js 23.1s"
+  },
+  {
+   "section": "C",
+   "name": "chain10_J05.proj: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.750000147410 E_solver=-3.749999999945 L1raw=4.63e-12 L1sym=4.63e-12 verdict@-3.750010=CERTIFIED py 24.4s js 21.7s"
+  },
+  {
+   "section": "C",
+   "name": "chain10_J05.sym: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.750001233107 E_solver=-3.749999999626 L1raw=5.22e+00 L1sym=8.01e-10 verdict@-3.750010=CERTIFIED py 24.5s js 25.9s"
+  },
+  {
+   "section": "C",
+   "name": "chain10_J05: claim E_upper+0.001 REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "claim -3.74900000"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J0: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-2.802775637732 (ED -2.802775637732, 0.0s)"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J0.raw: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.802775637788 E_solver=-2.802775637740 L1raw=2.34e-12 L1sym=2.34e-12 verdict@-2.802786=CERTIFIED py 4.6s js 1.2s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J0.proj: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.802775637788 E_solver=-2.802775637732 L1raw=2.33e-12 L1sym=2.33e-12 verdict@-2.802786=CERTIFIED py 4.5s js 1.2s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J0.sym: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.802775639533 E_solver=-2.802775637611 L1raw=3.32e-08 L1sym=2.01e-12 verdict@-2.802786=CERTIFIED py 4.7s js 1.3s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J0.asym: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.803521156827 E_solver=-2.803521051277 L1raw=1.00e-01 L1sym=4.70e-12 verdict@-2.803532=CERTIFIED py 5.1s js 1.3s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J0.asym without symmetry: E_cert drops by \u2265 0.05 (needs the average)",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert(no sym)=-2.903521156868"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J0: claim E_upper+0.001 REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "claim -2.80177564"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J05: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-2.250000000000 (ED -2.250000000000, 0.0s)"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J05.raw: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.250000000016 E_solver=-2.250000000103 L1raw=3.10e-12 L1sym=3.10e-12 verdict@-2.250011=CERTIFIED py 4.5s js 1.1s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J05.proj: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.250000000016 E_solver=-2.250000000000 L1raw=2.95e-12 L1sym=2.95e-12 verdict@-2.250010=CERTIFIED py 4.5s js 1.1s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J05.sym: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.250000003813 E_solver=-2.250000000068 L1raw=3.28e-12 L1sym=2.74e-12 verdict@-2.250011=CERTIFIED py 4.6s js 1.4s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J05.asym: deciders agree, E_cert \u2264 E_upper (solver optimal_inaccurate)",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.252814915288 E_solver=-2.251642816758 L1raw=1.00e-01 L1sym=1.63e-04 verdict@-2.251653=REFUSED py 6.0s js 2.5s"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J05.asym without symmetry: E_cert drops by \u2265 0.05 (needs the average)",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert(no sym)=-2.352906555979"
+  },
+  {
+   "section": "C",
+   "name": "chain6_J05: claim E_upper+0.001 REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "claim -2.24900000"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J05: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-3.000000000000 (ED -3.000000000000, 0.0s)"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J05.raw: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.000000043209 E_solver=-3.000000000002 L1raw=2.24e-11 L1sym=2.24e-11 verdict@-3.000011=CERTIFIED py 9.6s js 4.2s"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J05.proj: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.000000043202 E_solver=-2.999999999993 L1raw=2.88e-12 L1sym=2.88e-12 verdict@-3.000010=CERTIFIED py 9.0s js 4.1s"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J05.sym: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.000001430755 E_solver=-2.999999999691 L1raw=5.50e-06 L1sym=3.20e-11 verdict@-3.000010=CERTIFIED py 11.4s js 8.2s"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J05: claim E_upper+0.001 REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "claim -2.99900000"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J1: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-4.128419063845 (ED -4.128419063845, 0.0s)"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J1.raw: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-4.142557005212 E_solver=-4.142556686644 L1raw=2.24e-09 L1sym=2.24e-09 verdict@-4.142567=CERTIFIED py 11.9s js 4.8s"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J1.proj: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-4.142557003081 E_solver=-4.142556686714 L1raw=3.44e-12 L1sym=3.44e-12 verdict@-4.142567=CERTIFIED py 11.8s js 4.8s"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J1.sym: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-4.142558245931 E_solver=-4.142556686326 L1raw=2.82e-01 L1sym=4.00e-09 verdict@-4.142567=CERTIFIED py 12.7s js 6.3s"
+  },
+  {
+   "section": "C",
+   "name": "chain8_J1: claim E_upper+0.001 REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "claim -4.12741907"
+  },
+  {
+   "section": "C",
+   "name": "sq3_J05: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-3.484500874965 (ED -3.484500874964, 0.0s)"
+  },
+  {
+   "section": "C",
+   "name": "sq3_J05.raw: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.867937376117 E_solver=-3.867936253573 L1raw=8.83e-10 L1sym=8.83e-10 verdict@-3.867947=CERTIFIED py 10.5s js 4.3s"
+  },
+  {
+   "section": "C",
+   "name": "sq3_J05.proj: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.867937375470 E_solver=-3.867936253622 L1raw=7.92e-12 L1sym=7.92e-12 verdict@-3.867947=CERTIFIED py 10.9s js 4.2s"
+  },
+  {
+   "section": "C",
+   "name": "sq3_J05.sym: deciders agree, E_cert \u2264 E_upper (solver optimal_inaccurate)",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.878145269510 E_solver=-3.867891548111 L1raw=8.75e-01 L1sym=4.96e-08 verdict@-3.867902=REFUSED py 9.4s js 5.9s"
+  },
+  {
+   "section": "C",
+   "name": "sq3_J05.asym: deciders agree, E_cert \u2264 E_upper, E_cert \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.870296172121 E_solver=-3.870287907279 L1raw=1.00e-01 L1sym=1.92e-09 verdict@-3.870298=CERTIFIED py 11.0s js 6.0s"
+  },
+  {
+   "section": "C",
+   "name": "sq3_J05.asym without symmetry: E_cert drops by \u2265 0.05 (needs the average)",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert(no sym)=-3.970296173336"
+  },
+  {
+   "section": "C",
+   "name": "sq3_J05: claim E_upper+0.001 REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "claim -3.48350088"
+  },
+  {
+   "section": "D",
+   "name": "reference chain6_J05.proj CERTIFIED at -2.250001",
+   "ok": true,
+   "red": false,
+   "detail": "-2.250000000016"
+  },
+  {
+   "section": "D",
+   "name": "perturbed Gram entry (+1e-3 Hermitian pair) REFUSED, E_cert lower",
+   "ok": true,
+   "red": true,
+   "detail": "E_cert=-2.270358236011 (ref -2.250000000016) agree=True"
+  },
+  {
+   "section": "D",
+   "name": "dropped monomial REFUSED, E_cert lower",
+   "ok": true,
+   "red": true,
+   "detail": "E_cert=-2.310299277929 (ref -2.250000000016) agree=True"
+  },
+  {
+   "section": "D",
+   "name": "wrong sign on one Hamiltonian term (X0 X2) REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "E_cert=-2.500000000016 (ref -2.250000000016) agree=True"
+  },
+  {
+   "section": "D",
+   "name": "same, with the symmetry generators declared: refused (H not invariant)",
+   "ok": true,
+   "red": true,
+   "detail": "refused: symmetry 0 does not leave H invariant"
+  },
+  {
+   "section": "D",
+   "name": "non-PSD Gram (identity entry \u22121: E* up by 1) E_cert lower",
+   "ok": true,
+   "red": true,
+   "detail": "E_cert=-73.789523642390 (ref -2.250000000016) agree=True"
+  },
+  {
+   "section": "D",
+   "name": "a generator under which H is not invariant: refused",
+   "ok": true,
+   "red": true,
+   "detail": "refused: symmetry 0 does not leave H invariant"
+  },
+  {
+   "section": "D",
+   "name": "stated E raised to +5: E_cert unchanged (E is never read)",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "D",
+   "name": "a JSON float in a Gram entry: refused by both",
+   "ok": true,
+   "red": true,
+   "detail": "refused: JSON float 0.006319038304681937: numbers must be strings"
+  },
+  {
+   "section": "D",
+   "name": "a basis word not in normal form: refused by both",
+   "ok": true,
+   "red": true,
+   "detail": "refused: site 0 twice in word 'X0 X0' (words must be in normal form)"
+  },
+  {
+   "section": "D",
+   "name": "coarse grid 2^-8: rounding error is charged, REFUSED",
+   "ok": true,
+   "red": true,
+   "detail": "E_cert=-4.376953125000"
+  },
+  {
+   "section": "D",
+   "name": "per-site claim exactly at E0 = -0.375: REFUSED, reaches round-to-nearest",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert/N=-0.375000000003"
+  },
+  {
+   "section": "E",
+   "name": "sabotage: Pauli phase flipped (XY = \u2212iZ)",
+   "ok": true,
+   "red": true,
+   "detail": "honest quiet=True; sabotaged: E_cert>E_upper=False, deciders disagree=True"
+  },
+  {
+   "section": "E",
+   "name": "sabotage: \u03bb term dropped",
+   "ok": true,
+   "red": true,
+   "detail": "honest quiet=True; sabotaged: E_cert>E_upper=True, deciders disagree=True"
+  },
+  {
+   "section": "E",
+   "name": "sabotage: every \u03bb raised by 1e-4",
+   "ok": true,
+   "red": true,
+   "detail": "honest quiet=True; sabotaged: E_cert>E_upper=False, deciders disagree=True"
+  },
+  {
+   "section": "E",
+   "name": "sabotage: residual term dropped",
+   "ok": true,
+   "red": true,
+   "detail": "honest quiet=True; sabotaged: E_cert>E_upper=True, deciders disagree=True"
+  },
+  {
+   "section": "E",
+   "name": "sabotage: H-invariance check skipped (time reversal vs a field)",
+   "ok": true,
+   "red": true,
+   "detail": "honest quiet=True; sabotaged: E_cert>E_upper=True, deciders disagree=True"
+  },
+  {
+   "section": "F",
+   "name": "characters exp(2\u03c0i t/12) as (p+q\u221a3)/2; \u221a3 enclosure R3/2^100",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "F",
+   "name": "fast Rayleigh (symplectic) = slow Rayleigh (site by site), 6 sites",
+   "ok": true,
+   "red": false,
+   "detail": ""
+  },
+  {
+   "section": "F",
+   "name": "tb_chain6_J05: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-2.250000000000 (ED -2.250000000000, 0.0s)"
+  },
+  {
+   "section": "F",
+   "name": "tb_chain6_J05 (tblocks, path avg): deciders agree, E_cert \u2264 E_upper, \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.250000000412 E_solver=-2.249999998596 L1sym=1.96e-12 momenta=6 types=[13, 12, 12, 12] py 0.9s js 0.3s"
+  },
+  {
+   "section": "F",
+   "name": "tb_chain6_J05: explicit-block rewrite has the same E* and \u03a3|r\u0304| (group average)",
+   "ok": true,
+   "red": false,
+   "detail": "L1sym explicit=1.961e-12 tblock=1.961e-12"
+  },
+  {
+   "section": "F",
+   "name": "tb_chain6_J05: no symmetry, path full = explicit blocks word for word (same residual digest)",
+   "ok": true,
+   "red": false,
+   "detail": "L1raw=1.140e-01"
+  },
+  {
+   "section": "F",
+   "name": "tb_chain6_J05: the same exact test refuses \u03bb + 1e-6 (it can go red)",
+   "ok": true,
+   "red": true,
+   "detail": ""
+  },
+  {
+   "section": "F",
+   "name": "tb_chain6_J05: every tblock \u03bb = min_k \u03bb_k is < \u03bb_min of the explicit Gram (exact Bareiss)",
+   "ok": true,
+   "red": false,
+   "detail": "min \u03bb=-1.917e-12"
+  },
+  {
+   "section": "F",
+   "name": "tb_chain6_J05: hints removed: E_cert within 1e-9 of the hinted one",
+   "ok": true,
+   "red": false,
+   "detail": "hinted 0.9s, unhinted 1.0s"
+  },
+  {
+   "section": "F",
+   "name": "tb_chain6_J0: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-2.802775637732 (ED -2.802775637732, 0.0s)"
+  },
+  {
+   "section": "F",
+   "name": "tb_chain6_J0 (tblocks, path avg): deciders agree, E_cert \u2264 E_upper, \u2265 E_solver\u22121e-5",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-2.802775640402 E_solver=-2.802775637673 L1sym=7.61e-12 momenta=6 types=[13, 12, 12, 12] py 1.0s js 0.4s"
+  },
+  {
+   "section": "F",
+   "name": "tb_chain6_J0: explicit-block rewrite has the same E* and \u03a3|r\u0304| (group average)",
+   "ok": true,
+   "red": false,
+   "detail": "L1sym explicit=7.610e-12 tblock=7.610e-12"
+  },
+  {
+   "section": "F",
+   "name": "tb_chain6_J0: no symmetry, path full = explicit blocks word for word (same residual digest)",
+   "ok": true,
+   "red": false,
+   "detail": "L1raw=8.734e-02"
+  },
+  {
+   "section": "F",
+   "name": "tb_chain6_J0: the same exact test refuses \u03bb + 1e-6 (it can go red)",
+   "ok": true,
+   "red": true,
+   "detail": ""
+  },
+  {
+   "section": "F",
+   "name": "tb_chain6_J0: every tblock \u03bb = min_k \u03bb_k is < \u03bb_min of the explicit Gram (exact Bareiss)",
+   "ok": true,
+   "red": false,
+   "detail": "min \u03bb=-1.014e-11"
+  },
+  {
+   "section": "F",
+   "name": "tb_chain6_J0: hints removed: E_cert within 1e-9 of the hinted one",
+   "ok": true,
+   "red": false,
+   "detail": "hinted 1.0s, unhinted 1.1s"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq3_J05: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-3.484500874965 (ED -3.484500874964, 0.0s)"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq3_J05 (tblocks, path avg): deciders agree, E_cert \u2264 E_upper",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-3.867961520896 E_solver=-3.867929176927 L1sym=3.71e-12 momenta=9 types=[13, 9, 9, 9] py 0.6s js 1.2s"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq3_J05: explicit-block rewrite has the same E* and \u03a3|r\u0304| (group average)",
+   "ok": true,
+   "red": false,
+   "detail": "L1sym explicit=3.709e-12 tblock=3.709e-12"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq3_J05: no symmetry, path full = explicit blocks word for word (same residual digest)",
+   "ok": true,
+   "red": false,
+   "detail": "L1raw=2.151e-03"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq3_J05: the same exact test refuses \u03bb + 1e-6 (it can go red)",
+   "ok": true,
+   "red": true,
+   "detail": ""
+  },
+  {
+   "section": "F",
+   "name": "tb_sq3_J05: every tblock \u03bb = min_k \u03bb_k is < \u03bb_min of the explicit Gram (exact Bareiss)",
+   "ok": true,
+   "red": false,
+   "detail": "min \u03bb=-9.437e-08"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq3_J05: hints removed: E_cert within 1e-9 of the hinted one",
+   "ok": true,
+   "red": false,
+   "detail": "hinted 0.6s, unhinted 0.9s"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq4_J05: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-8.457923351368 (ED -8.457923351395, 1.6s)"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq4_J05 (tblocks, path avg): deciders agree, E_cert \u2264 E_upper",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-8.663813461068 E_solver=-8.663620751882 L1sym=1.26e-09 momenta=16 types=[25, 23, 23, 23] py 11.9s js 51.3s"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq4_J05: explicit-block rewrite has the same E* and \u03a3|r\u0304| (group average)",
+   "ok": true,
+   "red": false,
+   "detail": "L1sym explicit=1.257e-09 tblock=1.257e-09"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq4_J05: no symmetry, path full = explicit blocks word for word (same residual digest)",
+   "ok": true,
+   "red": false,
+   "detail": "L1raw=1.068e+01"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq4_J05: hints removed: E_cert within 1e-9 of the hinted one",
+   "ok": true,
+   "red": false,
+   "detail": "hinted 11.9s, unhinted 15.6s"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq4_J0: exact Rayleigh upper bound",
+   "ok": true,
+   "red": false,
+   "detail": "E_upper=-11.228483208393 (ED -11.228483208429, 0.8s)"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq4_J0 (tblocks, path avg): deciders agree, E_cert \u2264 E_upper",
+   "ok": true,
+   "red": false,
+   "detail": "E_cert=-11.323857987332 E_solver=-11.323543761364 L1sym=6.48e-10 momenta=16 types=[25, 23, 23, 23] py 605.8s js 333.6s"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq4_J0: explicit-block rewrite has the same E* and \u03a3|r\u0304| (group average)",
+   "ok": true,
+   "red": false,
+   "detail": "L1sym explicit=6.484e-10 tblock=6.484e-10"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq4_J0: no symmetry, path full = explicit blocks word for word (same residual digest)",
+   "ok": true,
+   "red": false,
+   "detail": "L1raw=2.439e+01"
+  },
+  {
+   "section": "F",
+   "name": "tb_sq4_J0: hints removed: E_cert within 1e-9 of the hinted one",
+   "ok": true,
+   "red": false,
+   "detail": "hinted 605.8s, unhinted 16.7s"
+  },
+  {
+   "section": "F",
+   "name": "tblock: one C(d) entry +1e-3 (no partner): REFUSED, E_cert lower",
+   "ok": true,
+   "red": true,
+   "detail": "E_cert=-2.275907478051 (ref -2.250000000412)"
+  },
+  {
+   "section": "F",
+   "name": "tblock: translation with the wrong order: refused by both",
+   "ok": true,
+   "red": true,
+   "detail": "tblock 0: a translation does not have the stated order"
+  },
+  {
+   "section": "F",
+   "name": "tblock: non-commuting translations: refused by both",
+   "ok": true,
+   "red": true,
+   "detail": "tblock 0: the translations do not commute"
+  },
+  {
+   "section": "F",
+   "name": "tblock: order 5 (characters outside Q(i,\u221a3)): refused by both",
+   "ok": true,
+   "red": true,
+   "detail": "tblock 0: order 5 does not divide 12 (characters outside Q(i, sqrt 3))"
+  },
+  {
+   "section": "F",
+   "name": "sabotage: \u221a3 part of D_k dropped",
+   "ok": true,
+   "red": true,
+   "detail": "honest quiet=True; sabotaged deciders disagree=True"
+  },
+  {
+   "section": "F",
+   "name": "sabotage: every tblock \u03bb_k raised by 1e-6",
+   "ok": true,
+   "red": true,
+   "detail": "honest quiet=True; sabotaged deciders disagree=True"
+  },
+  {
+   "section": "F",
+   "name": "sabotage: path avg used without the group average",
+   "ok": true,
+   "red": true,
+   "detail": "honest quiet=True; sabotaged deciders disagree=True"
+  }
+ ],
+ "candidates": {
+  "chain10_J05.raw": {
+   "E_cert": "-2111062408336553/562949953421312",
+   "E_cert_dec": "-3.750000147450",
+   "E_solver": -3.7499999999398432,
+   "E_upper": "-15/4",
+   "loss_vs_solver": 1.4750955701359203e-07,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.750010",
+   "verdict": "CERTIFIED",
+   "py_s": 26.37,
+   "js_s": 23.1,
+   "blocks": [
+    121,
+    120,
+    120,
+    120
+   ],
+   "lambdas": [
+    "chol-resid(delta=2000209099/4611686018427387904)",
+    "chol-resid(delta=1238257369/4611686018427387904)",
+    "chol-resid(delta=1318945999/4611686018427387904)",
+    "chol-resid(delta=1092336169/4611686018427387904)"
+   ]
+  },
+  "chain10_J05.proj": {
+   "E_cert": "-65970700259811/17592186044416",
+   "E_cert_dec": "-3.750000147410",
+   "E_solver": -3.749999999944975,
+   "E_upper": "-15/4",
+   "loss_vs_solver": 1.4746427767775572e-07,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.750010",
+   "verdict": "CERTIFIED",
+   "py_s": 24.37,
+   "js_s": 21.72,
+   "blocks": [
+    121,
+    120,
+    120,
+    120
+   ],
+   "lambdas": [
+    "chol-resid(delta=2000335579/4611686018427387904)",
+    "chol-resid(delta=1238398639/4611686018427387904)",
+    "chol-resid(delta=41222027/144115188075855872)",
+    "chol-resid(delta=1092456529/4611686018427387904)"
+   ]
+  },
+  "chain10_J05.sym": {
+   "E_cert": "-1055531509753697/281474976710656",
+   "E_cert_dec": "-3.750001233107",
+   "E_solver": -3.7499999996259055,
+   "E_upper": "-15/4",
+   "loss_vs_solver": 1.2334809982306183e-06,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.750010",
+   "verdict": "CERTIFIED",
+   "py_s": 24.46,
+   "js_s": 25.85,
+   "blocks": [
+    121,
+    120,
+    120,
+    120
+   ],
+   "lambdas": [
+    "chol-resid(delta=17394395389/4611686018427387904)",
+    "chol-resid(delta=4061883047/2305843009213693952)",
+    "chol-resid(delta=11380496809/4611686018427387904)",
+    "chol-resid(delta=1290982133/576460752303423488)"
+   ]
+  },
+  "chain6_J0.raw": {
+   "E_cert": "-788911207371483/281474976710656",
+   "E_cert_dec": "-2.802775637788",
+   "E_solver": -2.802775637739744,
+   "E_upper": "-788911113695913/281474943293822",
+   "loss_vs_solver": 4.794209473857336e-11,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-2.802786",
+   "verdict": "CERTIFIED",
+   "py_s": 4.58,
+   "js_s": 1.24,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=12571078501/75557863725914323419136)",
+    "chol-resid(delta=60182572249/302231454903657293676544)",
+    "chol-resid(delta=28266897677/151115727451828646838272)",
+    "chol-resid(delta=53954708269/302231454903657293676544)"
+   ]
+  },
+  "chain6_J0.proj": {
+   "E_cert": "-788911207371481/281474976710656",
+   "E_cert_dec": "-2.802775637788",
+   "E_solver": -2.8027756377322284,
+   "E_upper": "-788911113695913/281474943293822",
+   "loss_vs_solver": 5.545075509871822e-11,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-2.802786",
+   "verdict": "CERTIFIED",
+   "py_s": 4.55,
+   "js_s": 1.24,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=12577892101/75557863725914323419136)",
+    "chol-resid(delta=30126585647/151115727451828646838272)",
+    "chol-resid(delta=28262019017/151115727451828646838272)",
+    "chol-resid(delta=6751379243/37778931862957161709568)"
+   ]
+  },
+  "chain6_J0.sym": {
+   "E_cert": "-1577822415725487/562949953421312",
+   "E_cert_dec": "-2.802775639533",
+   "E_solver": -2.802775637610749,
+   "E_upper": "-788911113695913/281474943293822",
+   "loss_vs_solver": 1.9222450298173044e-09,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-2.802786",
+   "verdict": "CERTIFIED",
+   "py_s": 4.71,
+   "js_s": 1.28,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=540021923/147573952589676412928)",
+    "chol-resid(delta=4308611357/590295810358705651712)",
+    "chol-resid(delta=993299213/147573952589676412928)",
+    "chol-resid(delta=8781613819/1180591620717411303424)"
+   ]
+  },
+  "chain6_J0.asym": {
+   "E_cert": "-98640131540699/35184372088832",
+   "E_cert_dec": "-2.803521156827",
+   "E_solver": -2.8035210512766056,
+   "E_upper": "-788911113695913/281474943293822",
+   "loss_vs_solver": 1.0554997098566332e-07,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-2.803532",
+   "verdict": "CERTIFIED",
+   "py_s": 5.13,
+   "js_s": 1.3,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=1791483949/4611686018427387904)",
+    "chol-resid(delta=1868644399/4611686018427387904)",
+    "chol-resid(delta=669141197/2305843009213693952)",
+    "chol-resid(delta=1742734069/4611686018427387904)"
+   ]
+  },
+  "chain6_J05.raw": {
+   "E_cert": "-633318697603403/281474976710656",
+   "E_cert_dec": "-2.250000000016",
+   "E_solver": -2.250000000103335,
+   "E_upper": "-9/4",
+   "loss_vs_solver": -8.760725478396125e-11,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-2.250011",
+   "verdict": "CERTIFIED",
+   "py_s": 4.46,
+   "js_s": 1.15,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=21030066049/302231454903657293676544)",
+    "chol-resid(delta=10804959769/302231454903657293676544)",
+    "chol-resid(delta=10470818989/302231454903657293676544)",
+    "chol-resid(delta=5379898997/151115727451828646838272)"
+   ]
+  },
+  "chain6_J05.proj": {
+   "E_cert": "-633318697603289/281474976710656",
+   "E_cert_dec": "-2.250000000016",
+   "E_solver": -2.2499999999995843,
+   "E_upper": "-9/4",
+   "loss_vs_solver": 1.573852159708622e-11,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-2.250010",
+   "verdict": "CERTIFIED",
+   "py_s": 4.48,
+   "js_s": 1.14,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=21030066049/302231454903657293676544)",
+    "chol-resid(delta=10672219519/302231454903657293676544)",
+    "chol-resid(delta=2625215581/75557863725914323419136)",
+    "chol-resid(delta=10733570989/302231454903657293676544)"
+   ]
+  },
+  "chain6_J05.sym": {
+   "E_cert": "-316659349335999/140737488355328",
+   "E_cert_dec": "-2.250000003813",
+   "E_solver": -2.2500000000677822,
+   "E_upper": "-9/4",
+   "loss_vs_solver": 3.744357712776036e-09,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-2.250011",
+   "verdict": "CERTIFIED",
+   "py_s": 4.56,
+   "js_s": 1.42,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=3266584489/1180591620717411303424)",
+    "chol-resid(delta=20005554589/1180591620717411303424)",
+    "chol-resid(delta=2500626653/147573952589676412928)",
+    "chol-resid(delta=20005107319/1180591620717411303424)"
+   ]
+  },
+  "chain6_J05.asym": {
+   "E_cert": "-634111025814047/281474976710656",
+   "E_cert_dec": "-2.252814915288",
+   "E_solver": -2.251642816758019,
+   "E_upper": "-9/4",
+   "loss_vs_solver": 0.0011720985297634101,
+   "agree": true,
+   "solver_status": "optimal_inaccurate",
+   "claim": "-2.251653",
+   "verdict": "REFUSED",
+   "py_s": 6.01,
+   "js_s": 2.53,
+   "blocks": [
+    73,
+    72,
+    72,
+    72
+   ],
+   "lambdas": [
+    "chol-resid(delta=143456820139/18014398509481984)",
+    "chol-resid(delta=3133395383/2251799813685248)",
+    "chol-resid(delta=23670312047/9007199254740992)",
+    "chol-resid(delta=34597829629/18014398509481984)"
+   ]
+  },
+  "chain8_J05.raw": {
+   "E_cert": "-1688849884588315/562949953421312",
+   "E_cert_dec": "-3.000000043209",
+   "E_solver": -3.0000000000016223,
+   "E_upper": "-3",
+   "loss_vs_solver": 4.320715474293024e-08,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.000011",
+   "verdict": "CERTIFIED",
+   "py_s": 9.57,
+   "js_s": 4.18,
+   "blocks": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "lambdas": [
+    "chol-resid(delta=167294119159/1180591620717411303424)",
+    "chol-resid(delta=13174672163/147573952589676412928)",
+    "chol-resid(delta=131826899989/1180591620717411303424)",
+    "chol-resid(delta=62458217717/590295810358705651712)"
+   ]
+  },
+  "chain8_J05.proj": {
+   "E_cert": "-1688849884583983/562949953421312",
+   "E_cert_dec": "-3.000000043202",
+   "E_solver": -2.999999999993314,
+   "E_upper": "-3",
+   "loss_vs_solver": 4.3207768030129046e-08,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.000010",
+   "verdict": "CERTIFIED",
+   "py_s": 8.99,
+   "js_s": 4.1,
+   "blocks": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "lambdas": [
+    "chol-resid(delta=83664611867/590295810358705651712)",
+    "chol-resid(delta=26358216541/295147905179352825856)",
+    "chol-resid(delta=65933503577/590295810358705651712)",
+    "chol-resid(delta=1952335591/18446744073709551616)"
+   ]
+  },
+  "chain8_J05.sym": {
+   "E_cert": "-1688850665706999/562949953421312",
+   "E_cert_dec": "-3.000001430755",
+   "E_solver": -2.9999999996907065,
+   "E_upper": "-3",
+   "loss_vs_solver": 1.4310635871872535e-06,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.000010",
+   "verdict": "CERTIFIED",
+   "py_s": 11.35,
+   "js_s": 8.23,
+   "blocks": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "lambdas": [
+    "chol-resid(delta=19710247249/4611686018427387904)",
+    "chol-resid(delta=16298076439/4611686018427387904)",
+    "chol-resid(delta=16909554199/4611686018427387904)",
+    "chol-resid(delta=7807603547/2305843009213693952)"
+   ]
+  },
+  "chain8_J1.raw": {
+   "E_cert": "-291506534141151/70368744177664",
+   "E_cert_dec": "-4.142557005212",
+   "E_solver": -4.142556686643567,
+   "E_upper": "-290511668341400/70368744996271",
+   "loss_vs_solver": 3.185684027684488e-07,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-4.142567",
+   "verdict": "CERTIFIED",
+   "py_s": 11.9,
+   "js_s": 4.79,
+   "blocks": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "lambdas": [
+    "chol-resid(delta=5384009087/2305843009213693952)",
+    "chol-resid(delta=2003344579/4611686018427387904)",
+    "chol-resid(delta=111425800907/590295810358705651712)",
+    "chol-resid(delta=1438300279/4611686018427387904)"
+   ]
+  },
+  "chain8_J1.proj": {
+   "E_cert": "-1166026135964735/281474976710656",
+   "E_cert_dec": "-4.142557003081",
+   "E_solver": -4.142556686714483,
+   "E_upper": "-290511668341400/70368744996271",
+   "loss_vs_solver": 3.1636632336073944e-07,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-4.142567",
+   "verdict": "CERTIFIED",
+   "py_s": 11.77,
+   "js_s": 4.76,
+   "blocks": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "lambdas": [
+    "chol-resid(delta=10768294339/4611686018427387904)",
+    "chol-resid(delta=2003986159/4611686018427387904)",
+    "chol-resid(delta=13977956839/73786976294838206464)",
+    "chol-resid(delta=359867491/1152921504606846976)"
+   ]
+  },
+  "chain8_J1.sym": {
+   "E_cert": "-2332052971591805/562949953421312",
+   "E_cert_dec": "-4.142558245931",
+   "E_solver": -4.1425566863255945,
+   "E_upper": "-290511668341400/70368744996271",
+   "loss_vs_solver": 1.5596051863298044e-06,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-4.142567",
+   "verdict": "CERTIFIED",
+   "py_s": 12.69,
+   "js_s": 6.25,
+   "blocks": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "lambdas": [
+    "chol-resid(delta=34579121299/4611686018427387904)",
+    "chol-resid(delta=13010557789/4611686018427387904)",
+    "chol-resid(delta=11974910479/4611686018427387904)",
+    "chol-resid(delta=14798332699/4611686018427387904)"
+   ]
+  },
+  "sq3_J05.raw": {
+   "E_cert": "-1088727582860663/281474976710656",
+   "E_cert_dec": "-3.867937376117",
+   "E_solver": -3.8679362535725303,
+   "E_upper": "-3923199138251713/1125899886104084",
+   "loss_vs_solver": 1.122543952902788e-06,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.867947",
+   "verdict": "CERTIFIED",
+   "py_s": 10.54,
+   "js_s": 4.33,
+   "blocks": [
+    109,
+    81,
+    81,
+    81
+   ],
+   "lambdas": [
+    "chol-resid(delta=6773921761/1152921504606846976)",
+    "chol-resid(delta=9020707939/4611686018427387904)",
+    "chol-resid(delta=2181912871/1152921504606846976)",
+    "chol-resid(delta=1205976863/576460752303423488)"
+   ]
+  },
+  "sq3_J05.proj": {
+   "E_cert": "-1088727582678497/281474976710656",
+   "E_cert_dec": "-3.867937375470",
+   "E_solver": -3.8679362536220228,
+   "E_upper": "-3923199138251713/1125899886104084",
+   "loss_vs_solver": 1.1218472768526055e-06,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.867947",
+   "verdict": "CERTIFIED",
+   "py_s": 10.91,
+   "js_s": 4.19,
+   "blocks": [
+    109,
+    81,
+    81,
+    81
+   ],
+   "lambdas": [
+    "chol-resid(delta=13549385507/2305843009213693952)",
+    "chol-resid(delta=9024101989/4611686018427387904)",
+    "chol-resid(delta=8731133509/4611686018427387904)",
+    "chol-resid(delta=9649744999/4611686018427387904)"
+   ]
+  },
+  "sq3_J05.sym": {
+   "E_cert": "-2183201698831471/562949953421312",
+   "E_cert_dec": "-3.878145269510",
+   "E_solver": -3.8678915481105043,
+   "E_upper": "-3923199138251713/1125899886104084",
+   "loss_vs_solver": 0.010253721399025029,
+   "agree": true,
+   "solver_status": "optimal_inaccurate",
+   "claim": "-3.867902",
+   "verdict": "REFUSED",
+   "py_s": 9.41,
+   "js_s": 5.92,
+   "blocks": [
+    109,
+    81,
+    81,
+    81
+   ],
+   "lambdas": [
+    "chol-resid(delta=6560497519/70368744177664)",
+    "chol-resid(delta=6748851229/18014398509481984)",
+    "chol-resid(delta=6748851229/18014398509481984)",
+    "chol-resid(delta=1716983611/4503599627370496)"
+   ]
+  },
+  "sq3_J05.asym": {
+   "E_cert": "-136173940613867/35184372088832",
+   "E_cert_dec": "-3.870296172121",
+   "E_solver": -3.870287907278825,
+   "E_upper": "-3923199138251713/1125899886104084",
+   "loss_vs_solver": 8.264841593774719e-06,
+   "agree": true,
+   "solver_status": "optimal",
+   "claim": "-3.870298",
+   "verdict": "CERTIFIED",
+   "py_s": 11.02,
+   "js_s": 6.0,
+   "blocks": [
+    109,
+    81,
+    81,
+    81
+   ],
+   "lambdas": [
+    "chol-resid(delta=88280511707/2305843009213693952)",
+    "chol-resid(delta=39286752257/2305843009213693952)",
+    "chol-resid(delta=81062718889/4611686018427387904)",
+    "chol-resid(delta=18303538681/1152921504606846976)"
+   ]
+  },
+  "tblocks": {
+   "tb_chain6_J05": {
+    "E_cert": "-186922686941425119802144292785914231/83076749736557242056487941267521536",
+    "E_cert_dec": "-2.250000000412",
+    "E_solver": -2.2499999985962416,
+    "E_upper": "-9/4",
+    "agree": true,
+    "py_s": 0.94,
+    "js_s": 0.32,
+    "m_orbits": 24,
+    "types": [
+     13,
+     12,
+     12,
+     12
+    ],
+    "status": "optimal",
+    "verdict": "CERTIFIED",
+    "claim": "-2.250010",
+    "lambda_hows": [
+     "chol-resid",
+     "chol-resid(hinted)",
+     "ldl-exact"
+    ],
+    "unhinted_py_s": 1.04
+   },
+   "tb_chain6_J0": {
+    "E_cert": "-7451055694251950660350060377274494579/2658455991569831745807614120560689152",
+    "E_cert_dec": "-2.802775640402",
+    "E_solver": -2.8027756376734803,
+    "E_upper": "-788911113695913/281474943293822",
+    "agree": true,
+    "py_s": 1.02,
+    "js_s": 0.4,
+    "m_orbits": 24,
+    "types": [
+     13,
+     12,
+     12,
+     12
+    ],
+    "status": "optimal",
+    "verdict": "CERTIFIED",
+    "claim": "-2.802786",
+    "lambda_hows": [
+     "chol-resid",
+     "chol-resid(hinted)",
+     "ldl-exact; sqrt3 enclosure"
+    ],
+    "unhinted_py_s": 1.1
+   },
+   "tb_sq3_J05": {
+    "E_cert": "-20565610960772705873049687113046318519/5316911983139663491615228241121378304",
+    "E_cert_dec": "-3.867961520896",
+    "E_solver": -3.867929176927225,
+    "E_upper": "-3923199138251713/1125899886104084",
+    "agree": true,
+    "py_s": 0.63,
+    "js_s": 1.2,
+    "m_orbits": 19,
+    "types": [
+     13,
+     9,
+     9,
+     9
+    ],
+    "status": "optimal_inaccurate",
+    "verdict": "REFUSED",
+    "claim": "-3.867940",
+    "lambda_hows": [
+     "chol-resid(hinted)"
+    ],
+    "unhinted_py_s": 0.93
+   },
+   "tb_sq4_J05": {
+    "E_cert": "-1439522925338706841008337163101814407/166153499473114484112975882535043072",
+    "E_cert_dec": "-8.663813461068",
+    "E_solver": -8.66362075188163,
+    "E_upper": "-595173376074916/70368736077363",
+    "agree": true,
+    "py_s": 11.91,
+    "js_s": 51.34,
+    "m_orbits": 275,
+    "types": [
+     25,
+     23,
+     23,
+     23
+    ],
+    "status": "optimal_inaccurate",
+    "verdict": "REFUSED",
+    "claim": "-8.663631",
+    "lambda_hows": [
+     "chol-resid(hinted)"
+    ],
+    "unhinted_py_s": 15.56
+   },
+   "tb_sq4_J0": {
+    "E_cert": "-940749316065871961337572799110047399/83076749736557242056487941267521536",
+    "E_cert_dec": "-11.323857987332",
+    "E_solver": -11.323543761363752,
+    "E_upper": "-1580268674281640/140737501669011",
+    "agree": true,
+    "py_s": 605.78,
+    "js_s": 333.63,
+    "m_orbits": 275,
+    "types": [
+     25,
+     23,
+     23,
+     23
+    ],
+    "status": "optimal_inaccurate",
+    "verdict": "REFUSED",
+    "claim": "-11.323554",
+    "lambda_hows": [
+     "chol-resid(hinted)"
+    ],
+    "unhinted_py_s": 16.74
+   }
+  }
+ }
+}

@@ -25,7 +25,13 @@ CANDIDATE FORMAT (qmb-candidate/1; every number a string "a.bcd[e±k]" or "p/q",
    "E": "-0.75",                                                 informational
    "blocks": [{"basis": ["I", "X0", "X0 X1", ...], "re": [[...]], "im": [[...]]}],    im optional (zero)
    "local":  [{"sites": [0, 1], "re": [[...]], "im": [[...]]}],  2^k x 2^k; basis index bit t = state of sites[t]
-   "symmetry": [{"sites": [1, 2, ..., 0], "letters": {"X": "+Y", "Y": "+X", "Z": "-Z"}}]}
+   "symmetry": [{"sites": [1, 2, ..., 0], "letters": {"X": "+Y", "Y": "+X", "Z": "-Z"}}],
+   "tblocks": [{"types": ["I", "X0 X1", ...], "translations": [{"sites": [...], "order": 6}, ...],   1 or 2, commuting
+                "C": {"d1,d2": {"re": [[...]], "im": [[...]]}, ...}, "lambda_hints": {"k1,k2": "-1e-9"}}]}
+  A block may carry "lambda_hint". Hints are untrusted: they only choose where the δ search starts.
+  A tblock is the translation-covariant Gram G[(a,u),(b,u')] = C_ab(u'−u) over the basis (T^u m_a), n = t·|T|; its
+  λ is min over momenta k of a bound on λ_min(D_k), D_k = Σ_d C(d) χ_k(d) in Q(i, √3) (orders dividing 12), each
+  reported 4t·2^-72 below the bound so the JS decider can confirm it on a coarse grid.
 
 HOW TO RERUN.
   python3 instruments/qmb/qmbcheck.py check CAND.json [--claim -0.51495867 --per-site] [--grid 48|exact]
@@ -345,8 +351,15 @@ def gershgorin(Are, Aim, scale):
     return best
 
 
-def lambda_lower(Are, Aim, scale, method="auto"):
-    """a rigorous λ ≤ λ_min(A/scale), as (λ, how). Only min(0, λ) is ever used, so λ = 0 means 'proved PSD'."""
+def _q2(f):
+    """f on the grid 2^-(2·CHOL_BITS), rounded up"""
+    D = 1 << (2 * CHOL_BITS)
+    return Fraction(-((-f.numerator * D) // f.denominator), D)
+
+
+def lambda_lower(Are, Aim, scale, method="auto", hint=None):
+    """a rigorous λ ≤ λ_min(A/scale), as (λ, how). Only min(0, λ) is ever used, so λ = 0 means 'proved PSD'.
+    hint (untrusted, from the candidate): an estimate of λ_min that only chooses where the δ search starts."""
     n = len(Are)
     if n == 0:
         return Fraction(0), "empty"
@@ -355,6 +368,23 @@ def lambda_lower(Are, Aim, scale, method="auto"):
             return Fraction(0), "ldl-exact"
         if method == "ldl":
             return gershgorin(Are, Aim, scale), "gershgorin"
+    if hint is not None and hint < 0:
+        d0 = -hint
+        hi = _q2(d0 * (1 + Fraction(1, 1 << 12)) + Fraction(1, 1 << 80))
+        lam = chol_resid(Are, Aim, scale, hi)
+        if lam is not None:
+            lo = _q2(d0 * (1 - Fraction(1, 1 << 12)))
+            best, d_ok = lam, hi
+            for _ in range(8):
+                mid = _q2((lo + d_ok) / 2)
+                if mid <= lo or mid >= d_ok:
+                    break
+                l2 = chol_resid(Are, Aim, scale, mid)
+                if l2 is None:
+                    lo = mid
+                else:
+                    d_ok, best = mid, max(best, l2)
+            return best, "chol-resid(hinted, delta=%s)" % ratstr(d_ok)
     lam = chol_resid(Are, Aim, scale, Fraction(0))
     if lam is not None:
         # try to lift to a proof of PSD: factor A − s·I with s a little above ‖Δ‖
@@ -397,6 +427,201 @@ def lambda_lower(Are, Aim, scale, method="auto"):
 def floor_to(f, den):
     """largest multiple of 1/den that is ≤ f"""
     return Fraction((f.numerator * den) // f.denominator, den)
+
+
+# ---------------------------------------------------------------- translation-covariant blocks (tblocks)
+# A tblock declares types m_a, an abelian translation group T = <T1> x <T2> (site permutations, orders L1, L2) and
+# coefficient matrices C(d), d in Z_L1 x Z_L2. Its basis is v = (T^u m_a) and its Gram G[(a,u),(b,u')] = C_ab(u'−u),
+# so S_tb = Σ_u T^u X with X = Σ_{a,b,d} C_ab(d) m_a T^d(m_b), n = t·|T|, and G is unitarily similar to ⊕_k D_k,
+# D_k(a,b) = Σ_d C_ab(d) χ_k(d), χ_k(d) = exp(2πi(k1 d1/L1 + k2 d2/L2)). For L | 12 every χ lies in Q(i, √3):
+# D_k = P_k + √3·Q_k with P_k, Q_k Gaussian-rational Hermitian, and λ_min(D_k) ≥ λ_min(P + r·Q) − (√3 − r)‖Q‖_∞
+# for a rational r ≤ √3 with √3 − r ≤ 2^-R3_BITS.
+
+R3_BITS = 100
+MARGIN_BITS = 72          # λ_k is reported 4·t·2^-72 below the bound, so the JS decider can confirm it on a coarse grid
+# cos and sin of 30°·t as (p + q√3)/2
+TRIG = [((2, 0), (0, 0)), ((0, 1), (1, 0)), ((1, 0), (0, 1)), ((0, 0), (2, 0)), ((-1, 0), (0, 1)), ((0, -1), (1, 0)),
+        ((-2, 0), (0, 0)), ((0, -1), (-1, 0)), ((-1, 0), (0, -1)), ((0, 0), (-2, 0)), ((1, 0), (0, -1)), ((0, 1), (-1, 0))]
+
+
+def perm_apply_word(perm, x, z):
+    nx = nz = 0
+    m = x | z
+    while m:
+        low = m & -m
+        s = low.bit_length() - 1
+        m ^= low
+        t = perm[s]
+        nx |= ((x >> s) & 1) << t
+        nz |= ((z >> s) & 1) << t
+    return nx, nz
+
+
+def compose(p, q):
+    """(p∘q)[s] = p[q[s]]"""
+    return [p[q[s]] for s in range(len(q))]
+
+
+class TBlock:
+    def __init__(self, spec, n, idx, grid):
+        self.types = [parse_word(w, n) for w in spec.get("types", [])]
+        t = len(self.types)
+        tr = spec.get("translations")
+        if not isinstance(tr, list) or not 1 <= len(tr) <= 2:
+            raise Refuse("tblock %d: 1 or 2 translations" % idx)
+        self.gens = []
+        self.orders = []
+        for g in tr:
+            perm = g.get("sites")
+            L = g.get("order")
+            if not isinstance(perm, list) or sorted(perm) != list(range(n)) or not isinstance(L, int) or L < 1:
+                raise Refuse("tblock %d: a translation needs 'sites' (a permutation) and 'order'" % idx)
+            if 12 % L:
+                raise Refuse("tblock %d: order %d does not divide 12 (characters outside Q(i, sqrt 3))" % (idx, L))
+            self.gens.append(perm)
+            self.orders.append(L)
+        if len(self.gens) == 1:
+            self.gens.append(list(range(n)))
+            self.orders.append(1)
+        L1, L2 = self.orders
+        ident = list(range(n))
+        for perm, L in zip(self.gens, self.orders):
+            q = ident
+            for _ in range(L):
+                q = compose(perm, q)
+            if q != ident:
+                raise Refuse("tblock %d: a translation does not have the stated order" % idx)
+        if compose(self.gens[0], self.gens[1]) != compose(self.gens[1], self.gens[0]):
+            raise Refuse("tblock %d: the translations do not commute" % idx)
+        self.offsets = [(d1, d2) for d1 in range(L1) for d2 in range(L2)]
+        self.perm = {}
+        p1 = ident
+        for d1 in range(L1):
+            p2 = p1
+            for d2 in range(L2):
+                self.perm[(d1, d2)] = p2
+                p2 = compose(self.gens[1], p2)
+            p1 = compose(self.gens[0], p1)
+        if len({tuple(v) for v in self.perm.values()}) != L1 * L2:
+            raise Refuse("tblock %d: the translation group is not Z_%d x Z_%d (two offsets give one permutation)" % (idx, L1, L2))
+        self.size = L1 * L2
+        self.t = t
+        self.n = t * self.size
+        # read and Hermitise: Ĉ_ab(d) = (C̃_ab(d) + conj(C̃_ba(−d)))/2
+        Craw = {}
+        C = spec.get("C", {})
+        if not isinstance(C, dict):
+            raise Refuse("tblock %d: 'C' must map 'd1,d2' to matrices" % idx)
+        for key, blk in C.items():
+            try:
+                d1, d2 = [int(v) for v in key.split(",")]
+            except ValueError:
+                raise Refuse("tblock %d: bad offset %r" % (idx, key))
+            if not (0 <= d1 < L1 and 0 <= d2 < L2):
+                raise Refuse("tblock %d: offset %r out of range" % (idx, key))
+            Craw[(d1, d2)] = read_matrix(blk, t, "tblock %d C(%s)" % (idx, key))
+        dens = 1
+        if grid == "exact":
+            for R, I in Craw.values():
+                for M in (R, I):
+                    for row in M:
+                        for v in row:
+                            dens = _lcm(dens, v.denominator)
+            conv = lambda v: int(v * dens)
+            self.scale = 2 * dens
+        else:
+            conv = lambda v: to_grid(v, grid)
+            self.scale = 2 << grid
+        Ci = {d: ([[conv(v) for v in row] for row in R], [[conv(v) for v in row] for row in I]) for d, (R, I) in Craw.items()}
+        zero = [[0] * t for _ in range(t)]
+        self.Cre, self.Cim = {}, {}
+        for d in self.offsets:
+            md = ((-d[0]) % L1, (-d[1]) % L2)
+            Rd, Id = Ci.get(d, (zero, zero))
+            Rm, Im = Ci.get(md, (zero, zero))
+            self.Cre[d] = [[Rd[a][b] + Rm[b][a] for b in range(t)] for a in range(t)]
+            self.Cim[d] = [[Id[a][b] - Im[b][a] for b in range(t)] for a in range(t)]
+        hints = spec.get("lambda_hints", {}) or {}
+        self.hints = {}
+        for key, v in hints.items():
+            k1, k2 = [int(u) for u in key.split(",")]
+            self.hints[(k1 % L1, k2 % L2)] = num(v, "lambda hint")
+
+    def expand_X(self, add, f):
+        """X = Σ_{a,b,d} Ĉ_ab(d) m_a·T^d(m_b), added into S at integer factor f"""
+        shifted = {d: [perm_apply_word(self.perm[d], *m) for m in self.types] for d in self.offsets}
+        for d in self.offsets:
+            Rd, Id = self.Cre[d], self.Cim[d]
+            sh = shifted[d]
+            for a, (xa, za) in enumerate(self.types):
+                ra, ia = Rd[a], Id[a]
+                for b in range(self.t):
+                    gr, gi = ra[b], ia[b]
+                    if not gr and not gi:
+                        continue
+                    xb, zb = sh[b]
+                    x, z, e = mul(xa, za, xb, zb)
+                    if e == 0:
+                        cr, ci = gr, gi
+                    elif e == 1:
+                        cr, ci = -gi, gr
+                    elif e == 2:
+                        cr, ci = -gr, -gi
+                    else:
+                        cr, ci = gi, -gr
+                    add((x, z), cr * f, ci * f)
+
+    def momentum_blocks(self):
+        """yield (k, Pre, Pim, Qre, Qim) at integer scale 2·self.scale"""
+        L1, L2 = self.orders
+        t = self.t
+        for k in self.offsets:
+            Pr = [[0] * t for _ in range(t)]
+            Pi = [[0] * t for _ in range(t)]
+            Qr = [[0] * t for _ in range(t)]
+            Qi = [[0] * t for _ in range(t)]
+            for d in self.offsets:
+                ang = (12 * k[0] * d[0] // L1 + 12 * k[1] * d[1] // L2) % 12
+                (cp, cq), (sp, sq) = TRIG[ang]
+                Rd, Id = self.Cre[d], self.Cim[d]
+                for a in range(t):
+                    ra, ia = Rd[a], Id[a]
+                    pra, pia, qra, qia = Pr[a], Pi[a], Qr[a], Qi[a]
+                    for b in range(t):
+                        cr, ci = ra[b], ia[b]
+                        if not cr and not ci:
+                            continue
+                        # (cr + i ci)(cos + i sin), cos = (cp + cq√3)/2, sin = (sp + sq√3)/2
+                        pra[b] += cr * cp - ci * sp
+                        qra[b] += cr * cq - ci * sq
+                        pia[b] += cr * sp + ci * cp
+                        qia[b] += cr * sq + ci * cq
+            yield k, Pr, Pi, Qr, Qi
+
+    def lambdas(self, lam_method):
+        """[(k, λ_k, how)], each λ_k ≤ λ_min(D_k) − 4·t·2^-MARGIN_BITS, on the grid 1/(2·scale·2^MARGIN_BITS)"""
+        out = []
+        sc = 2 * self.scale
+        R3 = _isqrt(3 << (2 * R3_BITS))          # R3² ≤ 3·4^R3_BITS < (R3+1)², so 0 ≤ √3 − R3/2^R3_BITS < 2^-R3_BITS
+        for k, Pr, Pi, Qr, Qi in self.momentum_blocks():
+            t = self.t
+            for a in range(t):
+                for b in range(t):
+                    if Pr[a][b] != Pr[b][a] or Pi[a][b] != -Pi[b][a] or Qr[a][b] != Qr[b][a] or Qi[a][b] != -Qi[b][a]:
+                        raise Refuse("internal: momentum block not Hermitian")
+            qnorm = Fraction(max(sum(abs(Qr[a][b]) + abs(Qi[a][b]) for b in range(t)) for a in range(t)) if t else 0, sc)
+            if qnorm == 0:
+                Are, Aim, ascale = Pr, Pi, sc
+            else:
+                Are = [[(Pr[a][b] << R3_BITS) + Qr[a][b] * R3 for b in range(t)] for a in range(t)]
+                Aim = [[(Pi[a][b] << R3_BITS) + Qi[a][b] * R3 for b in range(t)] for a in range(t)]
+                ascale = sc << R3_BITS
+            lam, how = lambda_lower(Are, Aim, ascale, lam_method, self.hints.get(k))
+            lam = min(lam, Fraction(0))
+            lam = lam - qnorm * Fraction(1, 1 << R3_BITS) - Fraction(4 * t, 1 << MARGIN_BITS)
+            lam = floor_to(lam, self.scale << (MARGIN_BITS + 1))
+            out.append((k, lam, how + ("" if qnorm == 0 else "; sqrt3 enclosure")))
+        return out
 
 
 # ---------------------------------------------------------------- the check
@@ -452,12 +677,25 @@ def check(path, grid=48, use_symmetry=True, claim=None, per_site=False, lam_meth
         R, I = read_matrix(blk, 1 << k, "local %d" % li)
         Are, Aim, scale = hermitise(R, I, grid)
         locs.append((sites, Are, Aim, scale))
+    tbs = [TBlock(spec, n, ti, grid) for ti, spec in enumerate(cand.get("tblocks", []))]
+    hints = [num(b["lambda_hint"], "lambda hint") if b.get("lambda_hint") is not None else None for b in cand.get("blocks", [])]
+    # symmetry first: it decides how a tblock is expanded
+    gens = []
+    sym_note = "none declared"
+    if use_symmetry and cand.get("symmetry"):
+        gens = [Gen(g, n, i) for i, g in enumerate(cand["symmetry"])]
+        verify_invariance(H, gens)
+        sym_note = "%d generators (%d antiunitary), H invariant" % (len(gens), sum(g.antiunitary for g in gens))
+    elif cand.get("symmetry"):
+        sym_note = "declared but not used (--no-symmetry)"
     timing["read_s"] = round(time.time() - t0, 3)
     # one common integer scale for S
     kmax = max([len(l[0]) for l in locs] + [0])
     SC = 1
     for b in blocks:
         SC = _lcm(SC, b[3])
+    for tb in tbs:
+        SC = _lcm(SC, tb.scale)
     for l in locs:
         SC = _lcm(SC, l[3])
     SC <<= kmax
@@ -498,6 +736,41 @@ def check(path, grid=48, use_symmetry=True, claim=None, per_site=False, lam_meth
             key = (x, z)
             Sre[key] = Sre.get(key, 0) + cr * f
             Sim[key] = Sim.get(key, 0) + ci * f
+    # tblocks: S_tb = Σ_u T^u X. When every translation of the tblock is itself a declared generator (and symmetry is
+    # in use), the group average makes Σ_u T^u X and |T|·X interchangeable, and |T|·X is what is added (path "avg");
+    # otherwise every translate is added (path "full"). The two paths give different r but the same r̄.
+    # Path "avg" is only sound because the residual is then averaged over a group containing the translations.
+    tb_paths = []
+    declared = {tuple(g.perm) for g in gens if all(g.lmap[b] == (1, b) for b in g.lmap)}
+    for tb in tbs:
+        f = SC // tb.scale
+        nontriv = [tuple(p) for p, L in zip(tb.gens, tb.orders) if L > 1]
+        if gens and all(p in declared for p in nontriv):
+            tb_paths.append("avg")
+
+            # X itself is not Hermitian (only Σ_u T^u X is), but avg(X) = avg(X†) and X† has the conjugate
+            # coefficients, so |T|·Re(X) has the same group average: the imaginary parts are dropped here
+            def add(key, cr, ci, _m=tb.size):
+                Sre[key] = Sre.get(key, 0) + cr * _m
+            tb.expand_X(add, f)
+        else:
+            tb_paths.append("full")
+            X = {}
+
+            def addx(key, cr, ci):
+                v = X.get(key)
+                if v is None:
+                    X[key] = [cr, ci]
+                else:
+                    v[0] += cr
+                    v[1] += ci
+            tb.expand_X(addx, f)
+            for d in tb.offsets:
+                perm = tb.perm[d]
+                for (x, z), (cr, ci) in X.items():
+                    key = perm_apply_word(perm, x, z)
+                    Sre[key] = Sre.get(key, 0) + cr
+                    Sim[key] = Sim.get(key, 0) + ci
     bad_im = [w for w, v in Sim.items() if v != 0]
     if bad_im:
         raise Refuse("internal: %d words with a non-zero imaginary coefficient in S (non-Hermitian expansion)" % len(bad_im))
@@ -514,15 +787,6 @@ def check(path, grid=48, use_symmetry=True, claim=None, per_site=False, lam_meth
         if v != 0:
             r[w] = v
     L1raw = sum((abs(v) for v in r.values()), Fraction(0))
-    # symmetry
-    gens = []
-    sym_note = "none declared"
-    if use_symmetry and cand.get("symmetry"):
-        gens = [Gen(g, n, i) for i, g in enumerate(cand["symmetry"])]
-        verify_invariance(H, gens)
-        sym_note = "%d generators (%d antiunitary), H invariant" % (len(gens), sum(g.antiunitary for g in gens))
-    elif cand.get("symmetry"):
-        sym_note = "declared but not used (--no-symmetry)"
     t2 = time.time()
     L1sym, n_orbits, n_dead, orbit_words = residual_l1(r, gens)
     timing["orbits_s"] = round(time.time() - t2, 3)
@@ -530,18 +794,26 @@ def check(path, grid=48, use_symmetry=True, claim=None, per_site=False, lam_meth
     t3 = time.time()
     lams = []
     lam_term = Fraction(0)
-    for bi, (basis, Are, Aim, scale) in enumerate(blocks):
-        lam, how = lambda_lower(Are, Aim, scale, lam_method)
+    for bi, (basis, Are, Aim, scale) in enumerate(blocks if lam_method != "none" else []):
+        lam, how = lambda_lower(Are, Aim, scale, lam_method, hints[bi])
         lam = floor_to(lam, scale) if lam < 0 else Fraction(0)
         lams.append({"kind": "block", "index": bi, "n": len(basis), "lambda": ratstr(lam), "how": how})
         lam_term += len(basis) * lam
-    for li, (sites, Are, Aim, scale) in enumerate(locs):
+    for li, (sites, Are, Aim, scale) in enumerate(locs if lam_method != "none" else []):
         lam, how = lambda_lower(Are, Aim, scale, lam_method)
         lam = floor_to(lam, scale) if lam < 0 else Fraction(0)
         lams.append({"kind": "local", "index": li, "n": 1, "lambda": ratstr(lam), "how": how})
         lam_term += lam
+    for ti, tb in enumerate(tbs if lam_method != "none" else []):
+        ks = tb.lambdas(lam_method)
+        lo = min([lam for _, lam, _ in ks] + [Fraction(0)])
+        for k, lam, how in ks:
+            lams.append({"kind": "tblock", "index": ti, "k": "%d,%d" % k, "t": tb.t, "n": tb.n, "lambda": ratstr(lam), "how": how})
+        lam_term += tb.n * lo
     timing["lambda_s"] = round(time.time() - t3, 3)
     Ecert = Estar - L1sym + lam_term
+    if lam_method == "none":
+        claim = None          # residual only: no bound is stated without the λ term
     # digest of the residual (the two deciders must agree on it)
     lines = sorted("%s %s" % (word_str(x, z, n), ratstr(v)) for (x, z), v in r.items())
     head = ["Estar %s" % ratstr(Estar), "L1raw %s" % ratstr(L1raw), "L1sym %s" % ratstr(L1sym)]
@@ -555,6 +827,7 @@ def check(path, grid=48, use_symmetry=True, claim=None, per_site=False, lam_meth
         "residual_words": len(r), "orbits": n_orbits, "dead_orbits": n_dead, "orbit_words_visited": orbit_words,
         "residual_digest": digest, "lambdas": lams,
         "blocks": [len(b[0]) for b in blocks], "local_sites": [len(l[0]) for l in locs],
+        "tblocks": [{"t": tb.t, "translations": tb.orders, "n": tb.n, "path": p} for tb, p in zip(tbs, tb_paths)],
     }
     if per_site:
         rep["E_cert_per_site_dec"] = dec_floor(Ecert / n, 12)
@@ -644,7 +917,7 @@ def main(argv=None):
     c.add_argument("--per-site", action="store_true")
     c.add_argument("--grid", default="48")
     c.add_argument("--no-symmetry", action="store_true")
-    c.add_argument("--lambda-method", default="auto", choices=["auto", "ldl", "chol"])
+    c.add_argument("--lambda-method", default="auto", choices=["auto", "ldl", "chol", "none"])
     c.add_argument("--report")
     c.add_argument("--residual-out")
     a = ap.parse_args(argv)
