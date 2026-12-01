@@ -180,3 +180,141 @@ squaring) and `hSqrt` (interval Newton with a final inclusion check), each with 
 before use.
 
 **At sealing (control room, after the Mac run):** this text was fixed by its sha256 (27d3af71…) in runs/mac-2026-12-01/A3-draft.sha256 at 02:43:57 UTC on 1 Dec, before any decider ran; it is committed and OpenTimestamps-stamped AFTER the run. It changes no rule. Every Mac record quotes the hash.
+
+# A4 (DRAFT, NOT SEALED) — Budala's remaining families: inventory, method, controls, budget
+
+Written 2026-12-01 from 15:11 to about 15:28 UTC (`date -u`) by an agent of the control room, on the operator's word "do
+the free Mac work" relayed by the control room after A3 was sealed (8122dfbf; the Mac rows committed at 5b7e45ec). A2
+stays reserved for the pod. **Nothing below has been computed.** This file and the four inventory files it pins are for the
+operator to seal; no decider of these families runs before his word. Rules of PREREG.md, A1 and A3 are unchanged; this file
+fills in what BUD's row leaves to an amendment ("BUD-R1… the rest … as the inventory lists them", "each with its own
+budget", A1 Q6).
+
+## 1. The inventory (the transcriptions), pinned
+
+Every finite claim of the six remaining families (A3 §3: small-k, high-k, middle, high tail, the 512-cell terminal ledger,
+the explicit sequence) is transcribed, with its file:line in the v1.0.0 supplement
+(`erdos_1038_public_verification_v1.0.0.tar.gz`, sha256 99f4d31d…, internal SHA256SUMS all OK), in four files:
+
+| file | families | ids | sha256 |
+|---|---|---|---|
+| `A4-inventory/SK-SEQ.md` | small-k (clean_small_k_global.md, clean_small_k_extended.md, clean_low_range_assembly.md); explicit sequence (explicit_sequence.md, paper §8) | SK-1…SK-77, SEQ-1…SEQ-21 (SEQ-16 = 42 per-n checks) | ce317a23afba40f2b5035fe6c528fb4b3f2f36184c86c17319b88c4585a10ccd |
+| `A4-inventory/HK.md` | high-k (clean_highk_domain_split.md, clean_highk_adversarial_audit.md) | HK-1…HK-92, DEF-* (47) | 3d89ac94aaf7def63849bdea19e3e28a1add83eb58fe9bf0e51c2baf9beb2600 |
+| `A4-inventory/MID.md` | middle (clean_middle_bridge_assembly.md and the 13 notes and transcripts it rests on) | MID-1…MID-339 | 004041ec4ee42cccbb0ffe1dff122d947bad288eefe2ad7eed18e98789965135 |
+| `A4-inventory/HT-TL-RU.md` | high tail (HT-1…19), transition and 512-cell terminal ledger incl. preflight (TL-1…44, TL-12a–g), range union (RU-1…14), platform identities (PL-1…11), author-marked non-dependencies (ND-1…15) | 110 ids | 637886e8204c0f11de21faef465b27755c56fa2f023fa8df01fe4b0d72ddf4a9 |
+
+About 640 ids in all, each with: file:line, the statement verbatim (his LaTeX), the definitions it needs (each with
+file:line), its kind (exact-rational, transcendental-point, cover-over-range, table-row, bracket, identity,
+certificate-data, per-cell-ledger, provenance), the margin he prints, flags (SOIC = statement only in code; DIAG/ND =
+he marks it as a diagnostic or non-dependency; DUP = a restatement; UPSTREAM = a claim of another family), and, per file,
+the analytic (prose) steps, one line each with file:line, which are READ and never decided.
+
+**How the inventory was made (disclosed).** Four sub-agents of the control room, each told to read only the named notes,
+transcripts and the paper's text (never a `.py`, never the web), wrote one file each (2026-12-01, ~15:12–15:26 UTC). The
+control room spot-checked seven items against the source lines (HK-40…42 table, HK-22, HT-1, TL-6, MID-150, MID-200,
+MID-210): the statements and numbers match; a cited line can be off by up to two lines (a block's first line versus the
+printed statement). The middle file's author grep-checked every decimal of nine or more places against the sources. One
+agent ran `shasum` on named files (every stated SHA-256 matched). Readers of this lane may trust the numbers as printed
+in the inventory only after the decider re-reads the cited line; every decider prints, for each item, the source line it
+evaluated (rule §4.1).
+
+**Ambiguities the inventory records** (each file's last part lists them; the ones that change what can be decided):
+D_upper is not printed where several notes use it; two sign conventions for E; the seam (6.6) printed as ">" in the paper
+and "=" in four notes; route counts that do not sum to box counts in three middle runs; files cited but not in the
+release (`check_highk_surrogates.py`, `explore_abel_chebyshev_coupled_dual_3p84.py` and its PASS, two `conditional_*.log`,
+`SHA256SUMS.clean_high_xi`); two different "middle unions" (capped Abel–Chebyshev to 17/5 then the coupled wrapper,
+versus cap-free to 3.30, small-atom to 3.64, coupled from 3.40); the 384-bit audits running to 96/25 = 3.84 past the
+paper's 3.832; the explicit sequence's constants C_st, δ₀ and "for all sufficiently large n" given no numbers.
+
+## 2. Classification (mechanical, from the inventory's own fields)
+
+Each id is put in exactly one class by this rule, applied in order; the class table is written by the decider before it
+evaluates anything and is part of its record:
+
+1. **P (provenance)**: kind provenance / a sha256 claim → re-hashed by `shasum`; CERTIFIED on a match.
+2. **N (not a dependency)**: flagged DIAG or ND, or called "diagnostic", "exploratory", "not claimed", "numerical evidence
+   only" by him → not decided; COMPUTED at most (a value printed beside his), never a verdict.
+3. **R (duplicate)**: flagged DUP → decided once, under the id it duplicates.
+4. **U (undecidable as stated)**: the statement needs a quantity the notes never give (an undefined constant, an
+   unprinted configuration, "for all sufficiently large n" without numbers, D_upper where no value is printed and the
+   statement's truth depends on which value) → REFUSED (reading), with what is missing. A1 Q5 applies: if the missing
+   piece is a STATEMENT written in a named `.py` file of the release, that file may be opened for that statement only
+   (file and line recorded in the class table; never executed, imported or copied); if found, the item moves to D.
+5. **S (schedule-only SOIC)**: the statement is evaluable from the text and only his box schedule, grid, bisection rule or
+   route criteria are missing → decided with cert-machine's own schedule (D below). His schedule is not needed: a
+   re-decision covers the stated range with our boxes.
+6. **K (certificate to construct)**: the statement is a pointwise inequality he proves with certificate data he does not
+   print (the coupled-dual measures ζ₁…ζ₂₀, λ, a, b; the per-box duals) → decided only if cert-machine constructs its own
+   certificate inside the family's budget (our own LP/dual search proposes, our interval code decides); otherwise
+   REFUSED (resources), stated.
+7. **D (decide)**: everything else that is finite: exact-rational, transcendental-point, table-row, bracket, identity
+   (checked at its printed instances or symbolically by exact arithmetic where it is an identity of rational functions;
+   an identity with transcendental functions is checked by interval evaluation at the points the note uses and otherwise
+   READ), cover-over-range.
+8. **A (analytic)**: the per-file lists of prose steps → READ, not decided.
+
+## 3. Method (cert-machine's own code only)
+
+- **Arithmetic.** `instruments/interval/` (outward-rounded doubles, `log`, `exp`, `tanh`, `sin`, `cos`), `rational.js`
+  and BigInt rationals (exact), and the BigInt fixed-point layer `instruments/erdos1038-three/hp.js` at 10⁻⁴⁸ (sealed in A3)
+  for items whose printed margin is below what doubles resolve. New functions needed (e.g. arcsine potentials, Clausen
+  Cl₂, Chebyshev/Abel series with explicit tails, the Fourier sums of G_r) are written in
+  `instruments/erdos1038-three/bud2/`, each with a test against an independent evaluation (exact rationals, a convergent
+  series with a proven tail, or a quadrature from `quadrature.js`) BEFORE use, the test recorded.
+- **Never** Arb, FLINT, python-flint, mpmath for a decision, or any line of Budala's code (A1 Q5). Float evaluation may
+  propose boxes or roots; it never decides.
+- **D.** "D" in a statement is the constant; it is decided against cert-machine's D3bc enclosure
+  [1.8344304757626617110907536351247861430208808775, …8863] (D3.json, sealed run). Where a statement prints D_upper as a
+  number, that number is used; where it does not, the class is U unless the statement holds for every value in Budala's
+  printed bracket (then D with his upper end 1.834430475762661711090753635124786145, stated).
+- **Covers** (cover-over-range, per-cell-ledger): adaptive bisection over the stated range from a uniform start, with a
+  minimum box width per item fixed in the class table; root enclosures by interval Newton with strict inclusion; values
+  by the centred (mean-value) form where a derivative is available. An item is CERTIFIED when every box decides; REFUTED
+  when a box is decided entirely on the wrong side (a person traces it, and only an amendment records REFUTED); REFUSED
+  (resolution) when a box reaches the minimum width undecided; REFUSED (resources) when the family's budget runs out.
+- **The 512-cell ledger (TL-23)**: G_r(a) ≥ 0 for 0 ≤ a < 1 and 2751/1000 ≤ r ≤ 34547/10000, from G_r's definition as
+  the inventory transcribes it; his 512 uniform r-cells of width 7037/5120000 are used as our outer partition (so that
+  progress and refusals are reported per cell), each covered by our own (r, s) boxes, θ₀ = πs; the region 1 − a ≤ 10⁻⁴ by
+  our own expansion of G_r at a = 1 with an explicit remainder, written and tested before use. His logs are not inputs.
+  His 1,148,422 accepted boxes at 320 bits took him about 1.3 core-hours by the inventory's estimate; in doubles we may
+  need more boxes or may not resolve cells whose margin is below double precision: those are REFUSED (resolution).
+- **Order** (cheapest and most self-contained first): P items; SK; SEQ (the 42 per-n checks and any other decidable
+  item); HK; HT points and brackets; TL preflight items; RU; MID points, brackets and tables; HT/TL/MID covers; K items;
+  TL-23 last.
+
+## 4. Controls and records
+
+1. Every decided item prints the source line(s) it evaluated (re-read from the release at run time, sha256 of the note
+   recorded) beside our enclosure.
+2. **Planted false version first, through the same path** (the A3 run-4 rule): for a point or bracket, the threshold
+   moved past our enclosure and fed exactly as the real one is fed; for a cover, the same cover with the bound moved past
+   our worst box value (or over a range extended across a known sign change); for an exact item, a falsified variant
+   (one digit changed). The planted version must not be CERTIFIED, or the item is REFUSED (control accepted: instrument
+   broken) and every item of that decider is withheld (S-6).
+3. **Family-level control** before each family: one item from his text with one printed digit changed (chosen by the
+   class table, not after seeing results) must be refused.
+4. One record per family under `runs/mac-A4-<date>/`: the class table, every item's verdict, enclosure, margin, boxes,
+   seconds, the sha256 of every input, and the A4 sha256.
+
+**Per-family verdict.** A family is CERTIFIED only when every item of class D, S and P is CERTIFIED and no K item is
+REFUTED; otherwise it is REFUSED with the counts per class and verdict word. N items never count; U and K items that are
+REFUSED keep the family REFUSED (stated as "n items undecidable from the text", "n certificates not constructed"). No
+family verdict says anything about the prose (class A).
+
+## 5. Budget and machine
+
+Mac only; `nice -n 19`; one decider process at a time; RAM ≤ 4 GB (each decider checks its own RSS and stops at 3.5 GB);
+one `caffeinate -i` per run; **the battery is read before every family and every 15 minutes during a run: below 25 %
+the run pauses (the decider checkpoints between boxes) and resumes only on AC power or above 40 %.** Compute caps
+(wall-clock, our code): small-k 2 h; explicit sequence 1 h; high-k 2 h; high tail 3 h; TL without the ledger 2 h; range
+union 0.5 h; middle without K 6 h; K items 6 h in total; the 512-cell ledger 12 h. Total cap 34.5 h. A family that hits
+its cap stops: its undecided items are REFUSED (resources), and the remaining families still run. No pod, no paid
+service; a pod for the ledger only by a later amendment and the operator's word.
+
+## 6. What this cannot establish
+
+That Budala's proof is complete: the reductions that make these finite claims sufficient are prose (class A); the
+author's own "middle unions" differ between notes, and this amendment decides the items, not which union is the proof's;
+the explicit sequence's asymptotic statements without numbers stay READ. Nothing about Wang's Lean or DPT.
+
+**Sealed by the control room before any decider of these families ran (2026-12-01).**
