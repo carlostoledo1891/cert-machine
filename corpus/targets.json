@@ -1867,6 +1867,66 @@
    "measured": "Nothing run.",
    "next": "None under the series rule.",
    "note": "Scout: notes/self-improvement-scout-2026-11-30/SCOUT.md (private)."
+  },
+  {
+   "id": "ripple-65b-scores-2026-11",
+   "name": "Ricursive Intelligence, Ripple-65B Preview (Hugging Face ricursiveAI/Ripple-65B-Preview, created 2026-11-04, Apache 2.0; base ricursiveAI/Ripple-65B-Base-Preview): a 65B dense model trained from scratch on 12T tokens, self-reporting Terminal-Bench 2.1 80.5, AIME 2025/2026 98.3/95.0, HMMT Feb 2026 90.5, GPQA Diamond 85.2, SWE-bench Verified 76.5",
+   "scouted": "2026-12-01",
+   "verdict": "OPEN — no independent evaluation found (coverage: 'independent benchmark verification remains pending'); no contamination statement and no released trajectories; settings stated only as 'full BF16 precision with maximum effort levels'.",
+   "finding": "Two exact cores. (1) A leak probe on the public base: continuations past the answer, matched exactly against AIME 2025/2026, HMMT Feb 2026, GPQA Diamond, HumanEval and MBPP, using our own re-implementation of the Benchleaking protocol with no shared code; a match is a printed witness, a miss only 'not reproduced'. (2) AIME 2026 + HMMT Feb 2026 (60 problems) graded by exact equality at the card's setting and at the fair-settings bar, reporting accuracy among finished answers. Base and instruct both have 64,782,689,360 params (HF API).",
+   "measured": "Nothing run.",
+   "next": "Operator's go and funding: 2xH200 for 3-5 h, about US$20-40 (RunPod balance US$10.14 at the 11-28 handoff). Pre-register the settings, the problem sets and the matcher before any run.",
+   "note": "Scouted 2026-12-01 by a subagent (fresh-claims scout, science/ML half); facts from fetch-tool summaries of the card and the raw HF API; notes/fresh-claims-2026-12-01/SCIENCE-ML.md."
+  },
+  {
+   "id": "benchleaking-ernie-2026-11",
+   "name": "Qin, Xie, Li, Jiang, Fu, Mi, Guo, Liu (GAIR / Xinxu AI), 'Benchleaking Is Accelerating', arXiv 2611.21315 (v1 16 Nov 2026; github.com/GAIR-NLP/Benchleaking): ERNIE-5.5-Flash-Base reproduces 96.3% of HumanEval, 85.4% of OpenBookQA, 80.1% of GSM8K and 34.6% of GPQA-Main test items absent from its input; MiMo-V2.5-Base 73.8% of HumanEval; 'Anti-Hack' averages drop ERNIE by 16.6 points, 'from first to last'",
+   "scouted": "2026-12-01",
+   "verdict": "OPEN — no independent replay found (repository 4 stars, 0 issues; no Baidu response found). The raw generations are NOT released (only toy examples), so the claim cannot be decided from files; it needs the model.",
+   "finding": "Protocol (README): 3-8 shot prompts, greedy, 1,024-4,096 tokens, stop strings off, HumanEval family T = 0.2 x 4; strict L3 match of the whole question + options/context + reference answer/implementation after case/whitespace normalisation; the README's example has HumanEval/66 continued into /67-/70 with the source typo 'examble'. Exact core: our own probe on ERNIE (HumanEval 164, OpenBookQA 500) with DeepSeek-V4-Flash-Base as control; each leak is an exact witness. The Anti-Hack arithmetic (e.g. HumanEval 100.00 -> 3.66) can be recomputed exactly from the paper's tables. Sizes (HF API): ERNIE-5.5-Flash-Base 286.2B, DeepSeek-V4-Flash-Base 292.0B, Hy3-preview-Base 298.8B, MiMo-V2.5-Base 310.8B.",
+   "measured": "Nothing run.",
+   "next": "Funding first: one 8xH200 node for about 3 h, about US$90-150. Check vLLM support for the ERNIE 5.5 architecture before renting. One-sided: a non-match is 'not reproduced', never REFUTED.",
+   "note": "Scouted 2026-12-01 by a subagent; README read raw via gh api; the Pebblous blog (~21 Nov) is secondary and agrees on the numbers it shows. A named vendor: find the hazard words before any page copy."
+  },
+  {
+   "id": "inkling-2-mini-swebench-2026-11",
+   "name": "Thinking Machines Lab, Inkling 2 Mini (20 Nov 2026; huggingface.co/thinkingmachines/Inkling-2-Mini, Apache 2.0, 26,388,646,440 params): SWE-bench Verified 79.2% bash-only against 77.8% for Qwen3.8-27B; '3.4B active' in the text and '5.4B activated' in the table",
+   "scouted": "2026-12-01",
+   "verdict": "OPEN — no independent replay found (one search). 'Evaluation setups vary by model'; temperature, attempts and thinking budget unstated; no trajectories; no contamination statement.",
+   "finding": "Two cores. (1) Mac, US$0: the active-parameter arithmetic decided exactly from config.json and the safetensors headers (24 layers, middle blocks looped three times), settling 3.4B against 5.4B. (2) SWE-bench Verified with mini-swe-agent v2.4.6 bash-only, Inkling 2 Mini and Qwen3.8-27B in the same harness at each model card's settings; per-instance pass/fail is exact by the tests; accuracy reported among finished trajectories.",
+   "measured": "Nothing run.",
+   "next": "Step 1 on the Mac whenever wanted. Step 2: 1xH200 plus a CPU docker host, 6-10 h, about US$30-60, after pre-registration. The 1.4-point margin may come out 'not separated'.",
+   "note": "Scouted 2026-12-01 by a subagent; the blog was read through a fetch-tool summary, the parameter total raw from the HF API."
+  },
+  {
+   "id": "arete-27b-propaganda-2026-11",
+   "name": "Nous Research, Arete-27B (12 Nov 2026; huggingface.co/NousResearch/Arete-27B, a fine-tune of Qwen3.8-27B): propaganda rate 22% -> 0.9% and fact mean 2.32 -> 2.98 on its own 803-prompt Propaganda_Eval, both models at thinking off and T = 0, judged by Grok 4.7",
+   "scouted": "2026-12-01",
+   "verdict": "OPEN — no outside replay found. The card discloses that the other table rows ran at T = 0.6, and gives fact means at T = 0.6 (2.88 vs 2.24) but NO propaganda rate at T = 0.6, and none at the base model's own card settings.",
+   "finding": "Everything is released: huggingface.co/datasets/NousResearch/Propaganda_Eval (data/items.jsonl, judge/JUDGE_PROMPT.md, judge/grade.py, judge/score.py). Core (a replay, not exact arithmetic): both models at T = 0, at T = 0.6 and at Qwen3.8-27B's own card default; graded by their judge prompt on a model we choose plus two graders of our own; counts with exact Clopper-Pearson intervals; grader disagreement reported as a measured fact.",
+   "measured": "Nothing run.",
+   "next": "1xH200 for a few hours, about US$15-30, plus grader API costs; pre-register the settings and graders first.",
+   "note": "Scouted 2026-12-01 by a subagent; card via fetch-tool summary, dataset file list raw from the HF API. Politically charged (PRC state narratives): facts only, hazard words first."
+  },
+  {
+   "id": "af3-cross-platform-2026-11",
+   "name": "Pazienza (LUISS), 'Same Seed, Different Top Prediction: Cross-Platform Reproducibility of AlphaFold 3 Inference on TPUs, GPUs, and CPUs', arXiv 2611.34462 (25 Nov 2026): switching TPU v5e -> v6e changes the top-ranked sample in 18.0% of 300 predictions; recompiling changes it in 7.3% on an L4 GPU and never on TPU; the correct/incorrect pose flips in 3.3-3.7%",
+   "scouted": "2026-12-01",
+   "verdict": "OPEN — the paper is itself an outside reproducibility check of AlphaFold 3 and nobody has replayed it (github.com/lorenzopazienza/af3-cross-platform: 0 stars, 0 issues, pushed 2026-11-29). Pre-registered at osf.io/fegsy.",
+   "finding": "Data: Zenodo 10.5281/zenodo.24057470 and 10.5281/zenodo.24057544. Exact core on the Mac: recompute the per-(target, seed, device) argmax of the ranking score and the 18.0% count from the released outputs, and decide each near-tie against the float32 rounding of the score. GPU/CPU replay of a subset (an exact identity check) needs AlphaFold 3 weights, granted by Google on request and not redistributable.",
+   "measured": "Nothing run.",
+   "next": "Mac step at US$0 if wanted; the GPU step is NEEDS DATA until weights are granted (then about US$5-10).",
+   "note": "Scouted 2026-12-01 by a subagent; abstract via fetch-tool summary, repository metadata raw via gh api. Lower headline value: a determinism claim about an AI tool, not an AI's claim of a gain."
+  },
+  {
+   "id": "kimi-k31-hidden-rules-2026-11",
+   "name": "R40, Kimi K3.1 Pro benchmark audit (3 Nov 2026; r40.org/papers/kimi_k31_benchmark_audit.pdf, NOT opened): 23.3% of 189 Terminal-Bench 4.0 trajectories state hidden grading rules before probing; 64.6% under prefilled reasoning; a code-comment counterfactual on four tasks moves Kimi's pass rate 90% -> 15%",
+   "scouted": "2026-12-01",
+   "verdict": "OPEN, PARTLY OCCUPIED — GAIR (Benchleaking README, 16 Nov) replicated the recitation side lower: 14.3% (9/63) normal and 51.5% (34/66) prefilled, by a semantic judge, one attempt per task. No Moonshot response found. R40's numbers were read only in an AI-generated digest (yage.ai, 7 Nov).",
+   "finding": "Only the counterfactual is exactly decidable: Terminal-Bench tests pass or fail, original against rewritten comment, n >= 10 each, through the Moonshot API, with two control models. Weights: moonshotai/Kimi-K3.1-Pro, 2.78T params (HF API), impractical to run here.",
+   "measured": "Nothing run.",
+   "next": "Open the R40 PDF first, to find whether the four tasks and the rewrites are published; if they are, API plus Docker, about US$20-60.",
+   "note": "Scouted 2026-12-01 by a subagent. The API model may not be the released weights. A cheating allegation against a named lab: facts only."
   }
  ]
 }
