@@ -1,6 +1,6 @@
 {
   "note": "Recorded layout geometry per built page, with the page's sha256 at recording. tools/check-measure.js refuses any number that grows, and --accept refuses to LOWER a row whose page bytes did not change (a lower read on unchanged bytes is a page measured before it rendered) unless --accept-better. Lower these by fixing the page, never by editing this file. `browser` is the Chrome that recorded these numbers: a layout ruler is a browser measurement, and a whole-baseline shift after an upgrade is the browser, not the pages.",
-  "recorded": "2026-11-25",
+  "recorded": "2026-12-01",
   "browser": "Chrome/158.0.8127.88",
   "viewports": [
     1440,
@@ -54,7 +54,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "9826a16d0769c0f452d2117f6c34a721cc74712219e736d20aa0fdb0efdd14df"
+      "sha": "9fc54716d5baf3e3cdf26739aa3bdeb74193b9d30b6a7e10a5570de69d22f10a"
     },
     "site/apps/index.html": {
       "390": {
@@ -75,7 +75,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "7330398f05ae511b9304242d0110ea4a6b5eb1b4a873d3f86993c5d1ebb09960"
+      "sha": "f630657c0d4d05fc9a46f3e9df535f79e943dd6c10dca4e9fb81b9d460c00458"
     },
     "site/apps/skyaudit/index.html": {
       "390": {
@@ -1001,6 +1001,27 @@
       },
       "sha": "e5a71ab5f72fc255b72460069865085b0d4bd0b0a5246738b40f140c669a8a4f"
     },
+    "site/contact/index.html": {
+      "390": {
+        "spines": 3,
+        "pageOverflow": 0,
+        "escapes": 0,
+        "clipped": 0
+      },
+      "768": {
+        "spines": 4,
+        "pageOverflow": 0,
+        "escapes": 0,
+        "clipped": 0
+      },
+      "1440": {
+        "spines": 4,
+        "pageOverflow": 0,
+        "escapes": 0,
+        "clipped": 0
+      },
+      "sha": "c9bb46e4957a0a33ab7fb0bad204bba4038cdb18029cfdfb21be1c719360cb3a"
+    },
     "site/contraprova/index.html": {
       "390": {
         "spines": 13,
@@ -1062,7 +1083,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "c0c4de6336cc5ce56f74654359de8e482fa2f47d311e2706324455c301913827"
+      "sha": "0ae6f58332cf0c45a824fedbccadfdd0d52e629ccb059e688e94b8aad85a2911"
     },
     "site/eleicoes2026/index.html": {
       "390": {
@@ -1146,7 +1167,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "bd056e17afbc33d64f107744413ed095fe166021188dfd9a86bb48952b9cbbbb"
+      "sha": "82a3bc69bc1c96b7e526305081e309c032c123c18e4f540fd1ec176d41bb3b89"
     },
     "site/grh-lean/index.html": {
       "390": {
@@ -1167,7 +1188,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "a24b243ebccbdbfd185720ad33cc63d6ed919c9ca62eab76ff5e4a5937331921"
+      "sha": "71f69c9392f400a6a810ba0633ce0915c2e323f87efbb991fc6273c3f6bc7250"
     },
     "site/how-it-works/index.html": {
       "390": {
@@ -1188,28 +1209,28 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "2d40503e9f8e8672356cfcedde26273688c0bb0d2589c545ab819a9d76910463"
+      "sha": "7ae0eee6ea54b94d8887529ff3ac8180a17dd71a319e154090c8310183a857be"
     },
     "site/index.html": {
       "390": {
-        "spines": 2,
+        "spines": 1,
         "pageOverflow": 0,
         "escapes": 0,
         "clipped": 0
       },
       "768": {
-        "spines": 8,
+        "spines": 3,
         "pageOverflow": 0,
         "escapes": 0,
         "clipped": 0
       },
       "1440": {
-        "spines": 8,
+        "spines": 5,
         "pageOverflow": 0,
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "b96982f71a2b233ed080bf1d88c484bbfc5ca6bbaca3a2fdcf26a3c070d5e93b"
+      "sha": "fe27bef2a578fe86e72e70382012fc19da93a0c8d58544e704c3bf833e6b65b7"
     },
     "site/instruments/affect/index.html": {
       "390": {
@@ -1881,7 +1902,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "bdcd4283c8846b8a085855330b263aa5eb0f4b47fc94cb0066b2263d2381b40f"
+      "sha": "81293ed469266840f3ab92ea5b10c2ae50455fb5b869a3480ef96fec238b7134"
     },
     "site/machine/log.html": {
       "390": {
@@ -1909,10 +1930,10 @@
         "spines": 6,
         "pageOverflow": 0,
         "escapes": 0,
-        "clipped": 10
+        "clipped": 5
       },
       "768": {
-        "spines": 13,
+        "spines": 12,
         "pageOverflow": 0,
         "escapes": 0,
         "clipped": 1
@@ -1923,7 +1944,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "879012d96b42d540c29aaa2a83266dcb178067f481c2a97daed2ecbcd701fa97"
+      "sha": "76ec8237a417369bfb53a80d039f2f8e59185f049ae5456a6dcbf94eab38ae33"
     },
     "site/oracle/index.html": {
       "390": {
@@ -1944,7 +1965,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "e7f08ca2964aaa3194efb1fd128841f277990bc5151c60cf6e8603cd689b59b6"
+      "sha": "ca7d0cf2fec6684cf36bd12ba408ccfa4ab3a12b0795de635592afc9abde0487"
     },
     "site/papers/index.html": {
       "390": {
@@ -1965,28 +1986,28 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "966c73f9d021cd195d6a819bd8460d6c64658b812aeaf40c44ae7f3868ec513b"
+      "sha": "3d7fbdafbc027e39be9df065da4ad3587fbeff1ff89bf0b8a2ce181837d8cec3"
     },
     "site/r310/index.html": {
       "390": {
-        "spines": 19,
+        "spines": 18,
         "pageOverflow": 0,
         "escapes": 0,
-        "clipped": 7
+        "clipped": 3
       },
       "768": {
-        "spines": 24,
-        "pageOverflow": 0,
-        "escapes": 0,
-        "clipped": 1
-      },
-      "1440": {
-        "spines": 32,
+        "spines": 22,
         "pageOverflow": 0,
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "39d64a02c776972b12bd5b279f7a372c51792842ba5311b91eabbd219c0e5f95"
+      "1440": {
+        "spines": 29,
+        "pageOverflow": 0,
+        "escapes": 0,
+        "clipped": 0
+      },
+      "sha": "d8cc1531c32a8bf5fe3680820d565356fb952c197503df2f1f5fa17703aa1db4"
     },
     "site/reports/aag.html": {
       "390": {
@@ -3162,7 +3183,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "a4b550e638b118c60814986fa94fd279d49c8586247c3e9f0bf6f21153904bd6"
+      "sha": "c3b070414d4fededbc997442a0b9113356a8234d51c85d09b614766ffb9a9c41"
     },
     "site/reports/intmul.html": {
       "390": {

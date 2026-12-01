@@ -1,318 +1,262 @@
-/* home-page.js — the home page (/), on the operator's draft of 2026-11-11: "Looks right? Zoom in."
+/* home-page.js — the home page (/), rebuilt on the operator's brief of 2026-12-01.
    tools/ · cert-machine
 
-   WHY. Several readers had told the operator the site was almost unreadable, and he drew the home page he wanted: one
-   idea per section, plain words, first person, a figure a reader can turn. This file builds that page in the house
-   system: the pieces are design/home.js's components, the shell is design/template.js's, and every number, quotation
-   and verdict word is READ here from the record that decided it. The page is a marketing touchpoint
-   (design/marketing.js): it prints no record line, no hash and no stop sentence. The refusals are below all the same
-   (hg), and they stop the build like the old landing's guards: a record that no longer supports a sentence refuses
-   the page.
+   WHY. The home page of 2026-11-11 had grown to thirteen sections and about 1,350 words, and the operator found its copy
+   almost unreadable. His brief (1 Dec 2026): three parts only, in the visual language of /instruments/interferometer/,
+   under about two hundred words before the cards —
+     1  THE HERO: one drawing of a real decided claim as "the set of answers the evidence allows", one record per page
+        load, every number read from its record; a left column with a small label, a two-to-three-line headline, one
+        italic sentence, and one strip of three numbers the old page already printed;
+     2  ONE EXPLAINING SECTION: the three answers, each with a tiny mark in the same line language, and three steps;
+     3  SIX FLAGSHIP REPORT CARDS, the operator's pick, with the latest decision above them and a link to all reports.
+   What it moved out is linked once from the close: the /verify/ product blocks and the form (/verify/, /contact/), the
+   AI forecast (/r310/, in its forecasts section), the two long stories (the ETH chain behind the /eth/ card, the
+   "what they printed" audits behind All reports). design/home.js holds the pieces and their rules; this file reads
+   every number, quotation and verdict word from the record that decided it and hands the pieces data. The page is a
+   marketing touchpoint (design/marketing.js): no record line, no hash, no stop sentence on it, and the refusals below
+   (hg) stop the build when a record no longer supports a sentence.
 
-   Called once by tools/build-site.js, which hands it the numbers the hubs already share (the tolerance rate, the
-   asterisks, the outside re-runs, the pinned quotations, the kissing wave), so the home page, /verify/ and
-   /how-it-works/ cannot disagree. Everything else is read here.
+   THE THREE RECORDS THE HERO DRAWS, and why these (the brief named four candidates; each choice is a decided row of the
+   register, with a public report one click down):
+     · C₂ ≥ 0.9469 (the claims desk, certs/claims-intake-2026-11-08.json, claim 4: REFUTED). The paper's own step
+       function gives 0.94689701315…, so the printed bound is its value rounded up; the gap, 0.0000029868…, is a
+       number a reader can see on two number lines, and the claim region misses the evidence entirely: the × is
+       honest.
+     · C₈₄b (certs/sumproduct-ledger.json, REPAIRED). The quoted c ≥ 0.000719 lies beyond every value the cited
+       calculation can reach (at most 0.0007150508), while the note's own 0.0007 holds: the one record whose evidence
+       is a band of real width, so the stipple shows.
+     · C₃b ≥ 1.77898884 (certs/sumdiff-ledger.json, CERTIFIED). The same drawing with the opposite answer: the exact
+       value lies inside the claimed region, no ×. A hero that only ever showed failures would misdescribe the work.
+   NOT drawn, and why: the Navier–Stokes issue #2 numbers (corpus/ns-unforced-check/f2x/run-2/F2X-result.json) are
+   CERTIFIED but are no row of the register and have no public page yet; the modular-bootstrap Table 4 rows
+   (corpus/modular-bootstrap/records/) were decided on 1 Dec, are no register row and have no page, and their own
+   record says they do not verify the paper's theorem. Either can join the rotation when it has a row and a page.
 
-   WHAT THE DRAFT HAD WRONG, and what the records say (each is a guard below):
-     · "23 instruments": the instruments' manifest counts 24.
-     · "OpenAI and Anthropic each proved it false": the claims are the labs'; the page says each published a proof.
-     · the overlap and the sentence under it in the witness red: WARRANT rule 5 keeps the red to a × beside words, so
-       the overlap is filled in ink and the × marks it.
-     · every refuted cell a red ×: a cell's shape is its verdict, and the red never marks a verdict; the cells are ink.
-       (The × beside "Refuted" in the hero's three words is red on the operator's word of 2026-11-11: it is the key of
-       the witness mark, beside "the thing that breaks it".)
-     · "Everything re-runs": the rerun kit re-derives most records in one line, not all, so the footer does not say it.
-   The register's own sentence for the Ramanujan Machine row says "52 printed rows"; the ledger holds 51 printed rows
-   and our correction, and this page counts the printed ones (the house rule since 2026-08-27).                    MIT */
+   Called once by tools/build-site.js, which hands it the numbers the hubs already share (the outside re-runs, the
+   self-audit's mutants, the asterisks), so the home page, /verify/ and /how-it-works/ cannot disagree.        MIT */
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
 
-module.exports = function homePage(X) {
-  const { ROOT, C, W, fmt, fail, GITHUB, numword, D1, registerSince, tolAdmit, asterisksOff, externalReruns, rerunParties,
-    regQuote, qiushi, peer, OUTSIDE, KW, sci15, INSTR, paperStatus, rmPrinted, rmSurvive } = X;
+/* exact decimal subtraction of two decimal strings, a − b, as a decimal string */
+function subDec(a, b) {
+  const sc = (s) => { const [i, f = ''] = String(s).replace(/^\+/, '').split('.'); return { i, f }; };
+  const A = sc(a), B = sc(b), n = Math.max(A.f.length, B.f.length);
+  const big = (x) => BigInt((x.i.startsWith('-') ? '-' : '') + (x.i.replace('-', '') + x.f.padEnd(n, '0')));
+  const d = big(A) - big(B), neg = d < 0n, s = (neg ? -d : d).toString().padStart(n + 1, '0');
+  return (neg ? '-' : '') + s.slice(0, s.length - n) + (n ? '.' + s.slice(s.length - n) : '');
+}
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dateWords = (iso) => Number(iso.slice(8, 10)) + ' ' + MON[Number(iso.slice(5, 7)) - 1] + ' ' + iso.slice(0, 4);
+
+/* THE HERO'S PANELS, from their records. Exported so the share card (tools/build-og-report.js `home`) draws the same
+   figure from the same reading. `fail` stops the build. */
+function panels({ ROOT, C, W, fail }) {
   const H = require(path.join(ROOT, 'design', 'home.js'));
-  const CT = require(path.join(ROOT, 'design', 'contact.js'));
-  const MKT = require(path.join(ROOT, 'design', 'marketing.js'));
   const OUT = require(path.join(ROOT, 'design', 'outward.js'));
   const J = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
   const hg = (plain, ok, msg) => { if (!ok) fail((msg ? msg + ' — ' : '') + 'the home page refuses to build if ' + plain); };
-  const Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-  const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
-  const pow10 = (e) => '10' + String(e).split('').map((c) => SUP[c]).join('');
+  const REG = 'certs/claims-ledger.json', L = J(REG);
+  const has = (f) => fs.existsSync(path.join(ROOT, f));
+  const printed = (t, addr) => W.value(t, W.COMPUTED, { claim: addr });
+  const LEGEND = (breaks) => 'Dashed: the claim. Stippled: every value the evidence allows.' + (breaks ? ' ×: where it breaks.' : '');
+
+  /* 1 · C₂ ≥ 0.9469, the claims desk's claim 4 */
+  const IN_ = 'certs/claims-intake-2026-11-08.json', IN = J(IN_), c4 = IN.claims && IN.claims['4'], d4 = c4 && c4.decision;
+  const r4 = c4 ? L.rows.filter((r) => r.decidedFrom === IN_ && r.issue && r.issue === c4.issue) : [];
+  const m4 = c4 && /\bC2 >= (\d+\.\d+)$/.exec(c4.text);
+  hg('the register no longer holds one row for the claims desk\'s C₂ claim, REFUTED, or the claims record no longer encloses the exact value below the printed bound',
+    r4.length === 1 && r4[0].verdict === 'REFUTED' && c4.verdict === 'REFUTED' && d4.verdict === 'REFUTED' && !!m4 && d4.domain === true
+    && d4['printed' + m4[1]] && d4['printed' + m4[1]].rounds === true && Number(d4.Q30[1]) < Number(m4[1]) && d4.margin.every((x) => Number(x) < 0)
+    && Number(subDec(d4.Q30[1], m4[1])) <= Number(d4.margin[1]) + 1e-28);
+  const gap4 = OUT.fixed(subDec('0', d4.margin[1]), 10, false);
+  hg('the C₂ gap printed is not a lower bound of the record\'s margin', /[1-9]/.test(gap4) && Number(gap4) <= -Number(d4.margin[1]));
+  hg('the claims desk\'s report page is gone', has('reports/claims.html'));
+  const q4 = W.val({ rec: { path: IN_, ptr: '/claims/4/decision/Q30/0' }, standing: W.DECIDED, fmt: 'lo:10' });
+  const q4t = q4.replace(/<[^>]+>/g, '');
+  const claimant4 = String(r4[0].claimant).split(',')[0];
+
+  /* 2 · C₈₄b, Tao's registry, as the note's chain reaches it */
+  const SP = 'certs/sumproduct-ledger.json', S84 = (J(SP).rows || []).find((r) => r.id === '84b');
+  const m84 = S84 && /\(c >= (0\.\d+)\)$/.exec(S84.claim), p84 = S84 && /\(c >= (0\.\d+),/.exec(S84.repairedTo);
+  const r84 = S84 ? L.rows.filter((r) => r.decidedFrom === SP && r.claim.startsWith(S84.claim)) : [];
+  hg('the register no longer holds one row for C₈₄b, REPAIRED, or the sum-product record no longer finds the quoted constant beyond the chain\'s ceiling and the note\'s own constant under it',
+    r84.length === 1 && r84[0].verdict === 'REPAIRED' && S84.verdict === 'REPAIRED' && !!m84 && !!p84 && S84.checks.every((c) => c.ok === true)
+    && Number(p84[1]) < Number(S84.ceiling) && Number(S84.ceiling) < Number(m84[1]) && S84.checks.some((c) => c.name.includes('c <= ' + S84.ceiling + ' < ' + m84[1])));
+  hg('the optimization-constants report is gone', has('reports/optimization-constants.html'));
+  const claimant84 = String(r84[0].claimant).split(' (')[0];
+
+  /* 3 · C₃b ≥ 1.77898884, the same drawing with the other answer */
+  const SD = 'certs/sumdiff-ledger.json', S3 = (J(SD).rows || []).find((r) => r.id === '3b');
+  const m3 = S3 && /^C3b >= (\d+\.\d+)$/.exec(S3.claim);
+  const r3 = S3 ? L.rows.filter((r) => r.decidedFrom === SD && r.claim.startsWith(S3.claim)) : [];
+  hg('the register no longer holds one row for C₃b, CERTIFIED, or the sum-difference record no longer encloses the certificate\'s value above the printed bound',
+    r3.length === 1 && r3[0].verdict === 'CERTIFIED' && S3.verdict === 'CERTIFIED' && !!m3 && Number(S3.rho[0]) > Number(m3[1]) && Number(subDec(S3.rho[0], m3[1])) > 0);
+  const gap3 = OUT.fixed(subDec(S3.rho[0], m3[1]), 10, false);
+  hg('the C₃b margin printed is not a lower bound of the record\'s', /[1-9]/.test(gap3) && Number(gap3) <= Number(subDec(S3.rho[0], m3[1])));
+  const q3 = W.val({ rec: { path: SD, ptr: '/rows[id=3b]/rho/0' }, standing: W.DECIDED, fmt: 'lo:10' });
+  const q3t = q3.replace(/<[^>]+>/g, '');
+  const claimant3 = String(r3[0].claimant).split(' (')[0];
+  const ceil84 = W.val({ rec: { path: SP, ptr: '/rows[id=84b]/ceiling' }, standing: W.DECIDED, fmt: 'raw' });
+
+  return [
+    { kicker: 'C₂ · ' + claimant4 + ' · ' + dateWords(r4[0].recordedOn),
+      italic: 'An AI search printed a record bound. Its own function, computed exactly, falls just short.',
+      href: 'reports/claims.html', go: 'Read the check', verdict: r4[0].verdict,
+      fig: { i: 0, record: IN_, dir: 'ge', claim: Number(m4[1]), band: [Number(d4.Q30[0]), Number(d4.Q30[1])], breaks: true,
+        claimK: 'printed ≥', claimRaw: printed(m4[1], IN_ + '#/claims/4/text'),
+        bandLabels: [{ at: 'lo', anchor: 'end', row: 'top', k: 'exact value', vRaw: q4 + '…' }],
+        gap: { k: 'short by', vRaw: W.value(gap4, W.DECIDED, { derived: IN_ + '#/claims/4/decision/margin/1' }) },
+        verdictRaw: C.tag(r4[0].verdict), legend: LEGEND(true),
+        alt: 'Two number lines. At a glance the printed bound, ' + m4[1] + ', and the exact value of the paper’s own step function meet. Up close they part: the exact value, '
+          + q4t + '…, lies below the claimed region by more than ' + gap4 + ', and a red cross marks where the claim breaks. The exact value is enclosed in an interval far narrower than a pixel, drawn wider so that it shows.' } },
+    { kicker: 'C₈₄b · ' + claimant84 + ' · ' + dateWords(r84[0].recordedOn),
+      italic: 'A constant quoted in Tao’s registry was out of reach of the calculation it cites. The note’s own value holds.',
+      href: 'reports/optimization-constants.html', go: 'Read the check', verdict: r84[0].verdict,
+      fig: { i: 1, record: SP, dir: 'ge', claim: Number(m84[1]), band: [Number(p84[1]), Number(S84.ceiling)], breaks: true,
+        claimK: 'quoted ≥', claimRaw: printed(m84[1], SP + '#/rows[id=84b]/claim'),
+        bandLabels: [{ at: 'lo', anchor: 'end', row: 'top', k: 'holds', vRaw: W.value(p84[1], W.DECIDED, { derived: SP + '#/rows[id=84b]/repairedTo' }) },
+          { at: 'hi', anchor: 'end', row: 'bot', k: 'ceiling', vRaw: ceil84 }],
+        gap: null, verdictRaw: C.tag(r84[0].verdict), legend: LEGEND(true),
+        alt: 'Two number lines. At a glance the quoted constant, ' + m84[1] + ', and what the cited calculation can reach meet. Up close they part: every choice of the calculation’s parameters stops at '
+          + S84.ceiling + ', below the quoted value, which a red cross marks; the note’s own constant, ' + p84[1] + ', holds.' } },
+    { kicker: 'C₃b · ' + claimant3 + ' · ' + dateWords(r3[0].recordedOn),
+      italic: 'A record bound in Tao’s registry, recomputed exactly from its own certificate. It holds.',
+      href: 'reports/optimization-constants.html', go: 'Read the check', verdict: r3[0].verdict,
+      fig: { i: 2, record: SD, dir: 'ge', claim: Number(m3[1]), band: [Number(S3.rho[0]), Number(S3.rho[1])], breaks: false,
+        claimK: 'printed ≥', claimRaw: printed(m3[1], SD + '#/rows[id=3b]/claim'),
+        bandLabels: [{ at: 'lo', anchor: 'start', row: 'top', k: 'exact value', vRaw: q3 + '…' }],
+        gap: { k: 'clears it by', vRaw: W.value(gap3, W.DECIDED, { derived: [SD + '#/rows[id=3b]/rho/0', SD + '#/rows[id=3b]/claim'] }) },
+        verdictRaw: C.tag(r3[0].verdict), legend: LEGEND(false),
+        alt: 'Two number lines. At a glance the printed bound, ' + m3[1] + ', and the exact value of the certificate meet. Up close the exact value, ' + q3t
+          + '…, lies inside the claimed region, above the bound by more than ' + gap3 + '; nothing breaks. The exact value is enclosed in an interval far narrower than a pixel, drawn wider so that it shows.' } }
+  ];
+}
+
+module.exports = function homePage(X) {
+  const { ROOT, C, W, fmt, fail, GITHUB, D1, asterisksOff, externalReruns, rerunParties, regQuote, vMut } = X;
+  const H = require(path.join(ROOT, 'design', 'home.js'));
+  const MKT = require(path.join(ROOT, 'design', 'marketing.js'));
+  const J = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
+  const hg = (plain, ok, msg) => { if (!ok) fail((msg ? msg + ' — ' : '') + 'the home page refuses to build if ' + plain); };
   hg('it is not on design/marketing.js\'s list of marketing pages, and it prints no record lines', MKT.isMarketing('index.html'));
+  const REG = 'certs/claims-ledger.json', L = J(REG);
 
-  /* THE PLAIN WORDS OF THE FOUR STANDINGS, said once: the plate near the end prints them, and every value's tooltip is
-     its standing's line, so no value keeps a reason the page does not print (R22) */
-  const SAY = {
-    decided: { k: 'Solid', g: 'Proved. Exactly.' },
-    computed: { k: 'Dashed', g: 'Someone printed it, or it was computed and not proved.' },
-    chosen: { k: 'Dotted', g: 'Somebody chose it.' },
-    refused: { k: 'Nothing', g: 'Refused. So no line at all.' }
+  /* ---- 1 · THE HERO ---------------------------------------------------------------------------------------------- */
+  const P = panels({ ROOT, C, W, fail });
+  hg('the hero draws fewer than three records, or its first (the one the markup leads with) does not break, or none holds', P.length >= 3 && P[0].fig.breaks && P.some((p) => !p.fig.breaks));
+  /* the strip: the three numbers the old page printed, by its own readers (no new counting rule) */
+  const SA = 'certs/selfaudit-mutations.json';
+  hg('the self-audit record counts a false certification, or no mutant', vMut && vMut.falseCertifications === 0 && vMut.mutants > 0 && J(SA).all.mutants === vMut.mutants);
+  hg('an outside re-run on record came back with a verdict other than mine', externalReruns.length > 0 && externalReruns.every((r) => /same verdict|identical/.test(r.outcome)) && rerunParties.length > 0);
+  const strip = [
+    { k: 'results checked', vRaw: W.val({ rec: { path: REG, ptr: '/decided' }, standing: W.DECIDED, fmt: 'int' }) },
+    { k: 'outside reruns', vRaw: fmt(externalReruns.length) + ' by ' + fmt(rerunParties.length) + ' parties' },
+    { k: 'false certifications', vRaw: W.val({ rec: { path: SA, ptr: '/all/falseCertifications' }, standing: W.DECIDED, fmt: 'int' })
+      + ' in ' + W.val({ rec: { path: SA, ptr: '/all/mutants' }, standing: W.DECIDED, fmt: 'int' }) + ' mutants' }
+  ];
+  const H1 = ['Not the claim.', 'Every answer the evidence allows.'];
+  const PARA = 'I’m Carlos. I recheck published results in exact arithmetic, with code that shares nothing with the claimant’s.';
+  const hero = H.hero({ panels: P, h1: H1, para: PARA, strip });
+
+  /* ---- 2 · THE EXPLAINING SECTION --------------------------------------------------------------------------------- */
+  const EX = {
+    title: 'Every claim gets one of three answers.',
+    items: [
+      { word: 'CERTIFIED', text: 'Proved for every case, with a file anyone can run again.' },
+      { word: 'REFUTED', text: 'An exact counterexample: the object that breaks the claim, printed.' },
+      { word: 'REFUSED', text: 'The evidence isn’t enough, and here is the number that is missing.' }],
+    steps: [
+      { title: 'Rules sealed first', text: 'What counts as a pass is written down and timestamped before anything runs.' },
+      { title: 'Two independent checks', text: 'My code shares nothing with the claimant’s; a second check shares nothing with mine.' },
+      { title: 'Everything public', text: 'Records, code and certificates are online, for anyone to run again.' }]
   };
-  const WHY = { [W.DECIDED]: 'decided — ' + SAY.decided.g, [W.COMPUTED]: 'computed — ' + SAY.computed.g, [W.CHOSEN]: 'chosen — ' + SAY.chosen.g };
-  const val = (file, ptr, standing, f) => W.val({ rec: { path: file, ptr }, standing, fmt: f || 'int', why: WHY[standing] });
-  const dateWordsFc = (iso) => Number(iso.slice(8, 10)) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(iso.slice(5, 7)) - 1] + ' ' + iso.slice(0, 4);
-  const value = (text, standing, from) => W.value(text, standing, Object.assign({ title: WHY[standing] }, from));
+  const explain = H.explain(EX);
 
-  /* ---- THE HERO: one published circle packing, zoomed onto the pair its record names ---------------------------- */
-  const INTAKE = 'certs/claims-intake-2026-11-08.json', REG = 'certs/claims-ledger.json';
-  const DATA = 'corpus/claims-intake/inputs/thetaevolve-7c12898-CirclePacking-data.json';
-  const IN = J(INTAKE), L = J(REG);
-  const c5 = IN.claims && IN.claims['5'], dec = c5 && c5.decision;
-  const A5 = INTAKE + '#/claims/5/decision/', P5 = '/claims/5/decision/';
-  const raw = fs.readFileSync(path.join(ROOT, DATA));
-  const pin = ((IN.pins.thetaevolve || {}).files || {})[path.basename(DATA)];
-  hg('the circle packing it draws is not, byte for byte, the file the claims record pins',
-    !!pin && crypto.createHash('sha256').update(raw).digest('hex') === pin.sha256 && raw.length === pin.bytes);
-  const entry = JSON.parse(raw.toString('utf8')).find((e) => e.name === c5.entry);
-  const circles = entry ? entry.list : [];
-  /* the hero's row in the register, found from the records and never by a typed row id: the one row decided from this
-     claims record whose public filing is the claim's own (both name the issue), saying the claim's own sentence */
-  const rows5 = c5 ? L.rows.filter((r) => r.decidedFrom === INTAKE && r.issue && r.issue === c5.issue) : [];
-  const row5 = rows5[0];
-  hg('the register no longer holds exactly one row for the claim its figure draws, decided from the claims record and saying the claim\'s own sentence',
-    rows5.length === 1 && row5.claim === c5.text);
-  hg('the claims record no longer certifies that entry at the tolerance its authors state, with the strict reading failing on the pairs it counts',
-    c5 && c5.verdict === 'CERTIFIED' && dec.verdict === 'CERTIFIED' && c5.agree === true && row5 && row5.verdict === 'CERTIFIED' && row5.decidedFrom === INTAKE
-    && circles.length === dec.n && circles.every((t) => Array.isArray(t) && t.length === 3 && t.every((v) => typeof v === 'number'))
-    && dec.strict && dec.strict.holds === false && dec.strict.pairViolations > 0 && dec.strict.pairs.length === dec.strict.pairViolations
-    && dec.underReading.pairViolations === 0 && dec.underReading.sideViolations === 0);
-  const tolM = /^0\.(0*)1$/.exec(String(dec.tolerance));
-  hg('the tolerance the authors state is no longer a power of ten', !!tolM);
-  const tolWord = pow10(-(tolM[1].length + 1));
-  const pairsAll = dec.n * (dec.n - 1) / 2;
-  const worst = dec.worstPairDistance, [wi, wj] = worst.pair;
-  const overlapLo = OUT.fixed(worst.sumMinusDistance[0], 7, false);
-  /* the picture is drawn in the browser's doubles from the same coordinates: it must show the overlap the record decided */
-  const pic = (() => { const a = circles[wi], b = circles[wj]; return (a[2] + b[2]) - Math.hypot(b[0] - a[0], b[1] - a[1]); })();
-  hg('the pair it zooms onto is not the record\'s worst pair, among the pairs that overlap, or the drawing\'s overlap is not the one the record decided',
-    dec.strict.pairs.some((p) => p[0] === wi && p[1] === wj) && /[1-9]/.test(overlapLo) && pic > 0 && Math.abs(pic - Number(worst.sumMinusDistance[0])) < 1e-12
-    && Number(worst.sumMinusDistance[0]) <= Number(worst.sumMinusDistance[1]));
-  const overlap = val(INTAKE, P5 + 'worstPairDistance/sumMinusDistance/0', W.DECIDED, 'lo:7');
-  const scope = H.scope({
-    caption: dec.n + ' circles in a square · a published record',
-    alt: Cap(numword(dec.n)) + ' circles packed in a unit square, drawn from the published coordinates. From afar each touches its neighbours. '
-      + 'Zoomed in about a million times on one pair, the two circles overlap, by ' + overlapLo + ' of the side. With no tolerance, '
-      + dec.strict.pairViolations + ' of the ' + pairsAll + ' pairs overlap; at the tolerance the authors state, ' + tolWord + ', the packing is certified.',
-    /* the figure names its record, the claims record, which pins the published file by sha256; the file's own path is
-       not written into the figure (the operator, 2026-11-11: the source is unnamed in the figure and credited, with
-       its licence, in the footer) */
-    circles, pair: [wi, wj], record: INTAKE,
-    sliderLabel: 'Zoom, from one to about a million and a half times',
-    /* the still under the controls: the frame the slider ends on, said in words (the zoom's own word for its end) */
-    stillAlt: (z) => 'The end of the zoom as a still: the same pair about ' + z + ' times closer. The two edges have crossed and the circles overlap, by '
-      + overlapLo + ' of the side; a cross marks the overlap.',
-    saysRaw: ['They touch.', 'Still touching.', 'Still touching?', 'They overlap.', 'They overlap, by ' + overlap + '.'],
-    chipsRaw: [
-      '<span class="hm-chip">' + C.tag(c5.verdict) + '</span><span>as the authors stated it, with a tolerance of '
-        + value(tolWord, W.COMPUTED, { claim: A5 + 'tolerance' }) + '</span>',
-      '<span class="hm-chip">' + W.witness('the pair that overlaps, marked in the figure') + C.tag('Fails', 'dep') + '</span><span>with no tolerance: '
-        + val(INTAKE, P5 + 'strict/pairViolations', W.DECIDED) + ' of ' + value(String(pairsAll), W.DECIDED, { derived: A5 + 'n' }) + ' pairs overlap</span>'
-    ]
-  });
-  hg('the figure names the source of its circles (it is credited in the footer, with its licence, and nowhere in the figure)', !/thetaevolve/i.test(scope));
-  /* ---- AI FORECASTS (2026-11-26): read from corpus/forecasts/; each model asked alone, each question on its own; the
-     line shows the average of the two models' points, the tooltip each model's number, range and basis ---------- */
-  const FCR = J('corpus/forecasts/r310-2026-11-26.json');
-  const okModels = (ms) => ms.length === 2 && ms.every((m) => m.range[0] <= m.point && m.point <= m.range[1] && m.basis.length >= 2 && /(not a|no) commitment/i.test(m.text));
-  hg('the forecast record does not hold, for this lane and for others, two models each with a range, a point inside it and a basis, or its horizon is not 30 June 2027',
-    okModels(FCR.models) && FCR.others && okModels(FCR.others.models) && FCR.horizon === '2027-06-30' && FCR.others.horizon === '2027-06-30');
-  const mean = (ms) => ms.reduce((a, m) => a + m.point, 0) / ms.length;
-  const forecastRaw = H.forecast({ title: 'Forecast · R(3,10) resolved before July 2027',
-    rows: [
-      { label: 'by this lane', mean: mean(FCR.models), question: FCR.question, models: FCR.models },
-      { label: 'by others', mean: mean(FCR.others.models), question: FCR.others.question, models: FCR.others.models }],
-    note: 'AI forecast: the average of Claude and GPT, each asked alone on ' + dateWordsFc(FCR.asked_utc) + ' with the same brief. A guess, not a commitment and not a result. Hover a line for each model’s number and reasons.',
-    href: 'r310/' });
-  const hero = H.hero({
+  /* ---- 3 · THE SIX CARDS (the operator's pick, 2026-12-01; the order: the four lab-scale Lean audits, newest first, then
+     the AI models' exact minimum, then the registry's queue) ------------------------------------------------------ */
+  const unesc = (s) => String(s).replace(/&#39;/g, '’').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  const headOf = (file) => {
+    const h = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    const t = /<title>([^<]*)<\/title>/.exec(h), d = /name="description" content="([^"]*)"/.exec(h);
+    hg(file + ' has no title or description to read', !!(t && d));
+    return { title: unesc(t[1]).replace(/\s*·\s*Carlos Toledo\s*$/, '').replace(/,\s*(checked( in the open)?|decided where decidable)$/, ''), desc: unesc(d[1]) };
+  };
+  const one = (words) => { const s = [...new Set(words)]; return s.length === 1 ? s[0] : null; };
+  const GRH = J('corpus/grh-lean-check/record.json'), GRHS = J('corpus/grh-lean-live/state.json');
+  const OM = J('certs/omega-nine-fourths.json'), VP = J('corpus/vp-vnp-live/state.json');
+  const ethRows = L.rows.filter((r) => r.page === '/eth/');
+  const TB = J('certs/twelve-blocks.json'), tbWords = Object.values(TB.statements).map((s) => s.verdict);
+  const OQ = J('certs/optq-ledger.json');
+  hg('a flagship record no longer gives its verdict: RH/GRH in Lean, ω, VP ≠ VNP, the ETH rows, the twelve blocks\' finite facts or the registry queue',
+    GRH.claim && GRH.claim.verdict === GRHS.claim.verdict && !!OM.verdict && !!VP.verdict && !!VP.verdict_words && ethRows.length > 0 && !!one(ethRows.map((r) => r.verdict))
+    && tbWords.length > 0 && one(tbWords) === 'CERTIFIED' && /NOT DECIDED/.test(TB.theorem) && OQ.rows.length > 0);
+  const oqCount = ['CERTIFIED', 'REFUTED', 'REFUSED'].map((w) => ({ word: w, n: OQ.rows.filter((r) => r.verdict === w).length })).filter((x) => x.n);
+  hg('the registry queue holds a verdict this card has no word for', oqCount.reduce((a, x) => a + x.n, 0) === OQ.rows.length);
+  const tbHead = headOf('reports/twelve-blocks.html'), oqHead = headOf('reports/optconst-queue.html');
+  const tbLine = (/[^.]*\bfinite facts are decided; the theorem is not\.$/.exec(tbHead.desc) || [''])[0].trim();
+  const oqLine = (/decided where a finite object exists, refused where the evidence is not in the submission/.exec(oqHead.desc) || [''])[0];
+  hg('the twelve blocks\' report no longer says the finite facts are decided and the theorem is not, or the queue\'s report no longer says what it decided and what it refused', !!tbLine && !!oqLine);
+  const CARDS = [
+    { href: 'grh-lean/', head: headOf('site/grh-lean/index.html'), verdicts: [{ word: GRH.claim.verdict }], date: GRHS.as_of,
+      line: 'Rebuilt from source and rechecked by independent kernels and a judge, by rules sealed in advance.' },
+    { href: 'omega/', head: headOf('site/omega/index.html'), verdicts: [{ word: OM.verdict }], date: OM.as_of,
+      line: 'OpenAI’s Lean proof under independent checkers, and its statement read against the textbooks.' },
+    { href: 'vp-vnp/', head: headOf('site/vp-vnp/index.html'), verdicts: [{ word: VP.verdict }], date: VP.as_of,
+      line: 'Anthropic’s Lean proof, certified for ' + VP.verdict_words + '.' },
+    { href: 'eth/', head: headOf('site/eth/index.html'), verdicts: [{ word: one(ethRows.map((r) => r.verdict)) }],
+      line: 'Both labs’ Lean proofs replay; what they mean for the textbook ETH is marked as a reading.' },
+    { href: 'reports/twelve-blocks.html', head: tbHead, verdicts: [{ word: one(tbWords) }], date: TB.decidedOn, line: tbLine },
+    { href: 'reports/optconst-queue.html', head: oqHead, verdicts: oqCount.map((x) => ({ word: x.word, n: fmt(x.n) })),
+      line: oqLine.charAt(0).toUpperCase() + oqLine.slice(1) + '.' }
+  ];
+  hg('a flagship card\'s verdict is not one of the register\'s words', CARDS.every((c) => c.verdicts.every((v) => C.VERDICT_KIND[v.word])));
+  /* THE LATEST LINE: the newest decision among the register's decided rows and the flagship records that carry a date;
+     a tie goes to the flagship */
+  const cut = (s, n) => { const t = String(s).replace(/\s+/g, ' ').trim(); return t.length <= n ? t : t.slice(0, n).replace(/[\s,;:—–(-]+\S*$/, '') + '…'; };
+  const cand = L.rows.filter((r) => r.verdict !== 'QUEUED' && /^\d{4}-\d{2}-\d{2}$/.test(String(r.recordedOn)))
+    .map((r) => ({ date: r.recordedOn, title: cut(r.claim, 64), href: /^https?:/.test(r.page) ? r.page : String(r.page).replace(/^\//, ''), verdict: r.verdict, k: 0 }))
+    .concat(CARDS.filter((c) => c.date).map((c) => ({ date: String(c.date).slice(0, 10), title: c.head.title, href: c.href, verdict: c.verdicts[0].word, k: 1 })));
+  hg('the latest line has no dated decision to read', cand.length > 0 && cand.every((c) => /^\d{4}-\d{2}-\d{2}$/.test(c.date)));
+  const latest = cand.slice().sort((a, b) => b.date.localeCompare(a.date) || b.k - a.k)[0];
+  const cards = H.cards({ latest: { date: dateWords(latest.date), title: latest.title, href: latest.href, verdict: latest.verdict },
+    items: CARDS.map((c) => ({ href: c.href, title: c.head.title, verdicts: c.verdicts, line: c.line })),
+    all: { href: 'reports/', text: 'All reports' } });
 
-    lines: ['Looks right?', 'Zoom in.'],
-    ledeRaw: 'I’m Carlos. I check published results <b>exactly</b>, whoever printed them: an AI lab, a journal, a simulation, a spreadsheet. '
-      + 'You get one word back, and a file you can run.',
-    ctasRaw: H.btn({ href: '#register', raw: 'See what I’ve checked', solid: true }) + H.btn({ href: '#doors', raw: 'Work with me' }),
-    scopeRaw: scope, forecastRaw,
-    /* the three words, compact, at the foot of the left column (the operator, 2026-11-11: the section was too big) */
-    wordsRaw: H.words({ label: 'Three words. That’s the whole product.', items: [
-      { word: 'Certified', text: 'It holds. Here’s the file that proves it.' },
-      { word: 'Refuted', text: 'It fails. Here’s the thing that breaks it.' },
-      { word: 'Refused', text: 'I can’t decide it, and here’s why. No guessing.' }
-    ] })
-  });
+  /* ---- the close: the one description (D1, word for word, once) and the doors that moved off this page -------------- */
+  const closeHtml = H.close({ d1: D1.text, links: [
+    { href: 'verify/', text: 'Get a result checked' },
+    { href: 'contact/', text: 'Write to Carlos' },
+    { href: 'how-it-works/', text: 'How it works' },
+    { href: 'r310/#forecasts', text: 'AI forecasts' },
+    { href: GITHUB, text: 'The code · MIT' }], pageRaw: hero + explain + cards });
 
-  /* ---- THE REGISTER: one cell per decided row of certs/claims-ledger.json, by month ------------------------------ */
-  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const decided = L.rows.map((r, i) => ({ r, i })).filter((x) => x.r.verdict !== 'QUEUED')
-    .sort((a, b) => String(a.r.recordedOn).localeCompare(String(b.r.recordedOn)) || a.i - b.i).map((x) => x.r);
-  const NOTE = { CERTIFIED: 'it holds', PARTIAL: 'part holds, part refused', MIXED: 'part holds, part fails', REPAIRED: 'failed, then fixed', REFUTED: 'it fails', 'NEEDS DATA': 'refused' };
-  const WORDS = Object.keys(H.CELL);
-  hg('the register\'s decided count is not its rows that are not queued, a decided row has no date, no page or a verdict this page has no shape for, or its counts by verdict do not add up',
-    L.decided === decided.length && decided.every((r) => /^\d{4}-\d{2}-\d{2}$/.test(String(r.recordedOn)) && r.page && H.CELL[r.verdict])
-    && WORDS.every((w) => (L.byVerdict[w] || 0) === decided.filter((r) => r.verdict === w).length)
-    && WORDS.reduce((a, w) => a + (L.byVerdict[w] || 0), 0) === L.decided && Object.keys(NOTE).join() === WORDS.join(),
-    L.decided + ' vs ' + decided.length);
-  /* a long sentence is cut at a word, as the old landing cut its claimant column */
-  const cut = (s, n) => { const t = String(s).replace(/\s+/g, ' ').trim(); if (t.length <= n) return t;
-    const c = t.slice(0, n).replace(/[\s,;:—–-]+\S*$/, '').replace(/[\s,;:—–(-]+$/, ''); return (c || t.slice(0, n)) + '…'; };
-  const hrefOf = (p) => (/^https?:\/\//.test(p) ? p : p.replace(/^\//, ''));
-  const dateWords = (iso) => Number(iso.slice(8)) + ' ' + MON[Number(iso.slice(5, 7)) - 1] + ' ' + iso.slice(0, 4);
-  const rows = decided.map((r) => ({ d: dateWords(r.recordedOn), verdict: r.verdict, w: cut(r.claimant, 60), t: cut(r.claim, 132), h: hrefOf(r.page) }));
-  const months = [];
-  decided.forEach((r, i) => { const k = r.recordedOn.slice(0, 7); if (!months.length || months[months.length - 1].key !== k) months.push({ key: k, label: MON[Number(k.slice(5)) - 1], rows: [] }); months[months.length - 1].rows.push(i); });
-  /* THE ROW THE REGISTER OPENS ON (the operator's ruling, 2026-11-11): its first row, the first cell in the register's
-     own order (by date, then by its place in the ledger), top left. THE RULE names no row: the first decided row, and
-     the build refuses when that row's verdict is neither CERTIFIED nor REFUTED, so the register never opens on a mixed
-     word. (Tried and dropped the same day: the most recent REFUTED row, which set "REFUTED" beside "The Prime Number
-     Theorem"; and the hero's own record, whose readout named the circles' source right under the figure that leaves
-     it unnamed.) */
-  const first = 0;
-  hg('the register\'s first row has a verdict that is neither certified nor refuted, so the register has no clear row to open on',
-    decided.length > 0 && ['CERTIFIED', 'REFUTED'].includes(decided[first].verdict));
-  hg('the register no longer starts in ' + registerSince + ', or its months are no longer one year\'s, in order',
-    months.length > 0 && new Set(months.map((m) => m.key.slice(0, 4))).size === 1
-    && registerSince === ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(months[0].key.slice(5)) - 1] + ' ' + months[0].key.slice(0, 4));
-  const register = H.section({ id: 'register', bodyRaw:
-    H.head({ titleRaw: val(REG, '/decided', W.DECIDED) + ' results checked since ' + C.esc(registerSince.replace(/\s+\d{4}$/, '')) + '. Touch one.' })
-    + H.field({ months, rows, first, record: REG,
-      label: 'The register: ' + L.decided + ' decided results, one cell each, by month. The arrow keys move between them.',
-      legend: WORDS.filter((w) => L.byVerdict[w]).map((w) => ({ verdict: w, nRaw: val(REG, '/byVerdict/' + w, W.DECIDED), note: NOTE[w] })) }) });
+  /* ---- THE WORD BUDGET (the brief: under about two hundred words before the cards), counted on the page's own text:
+     the hero with its longest panel, the explaining section and the latest line ---------------------------------------- */
+  const words = (html) => html.replace(/<(script|style|svg)[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ')
+    .split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  const heroMax = Math.max(...P.map((p) => {
+    const parts = [p.kicker, p.italic, p.go].join(' ');
+    return words(parts) + words(H.figure(p.fig));
+  })) + words(H1.join(' ') + ' ' + PARA) + words(strip.map((s) => s.k + ' ' + s.vRaw).join(' '));
+  const latestWords = words((/<p class="hx-latest">[\s\S]*?<\/p>/.exec(cards) || [''])[0]);
+  const before = heroMax + words(explain) + latestWords;
+  hg('the page carries more than two hundred words before the cards (' + before + ')', before <= 200);
 
-  /* ---- WHAT THEY PRINTED, WHAT I FOUND: six audits, each a printed number above the decided one ------------------- */
-  const WSPB = 'certs/wsp-baseline.json', PG = 'certs/prime-gaps-186.json', GSM = 'certs/gsm8k-ledger.json', ENV = 'certs/envs-record.json';
-  const OREL = 'corpus/openai-math/release.json', OK_ = 'certs/openai-math-kernel.json', OST = 'certs/openai-math-statements.json';
-  const Wb = J(WSPB), Pg = J(PG), Gs = J(GSM), En = J(ENV), Orel = J(OREL), Ok = J(OK_), S = J(OST);
-  /* 1 · the Weights audit */
-  const wspBest = Wb.reading && Wb.reading.best_no_edit_arm, wspRow = decided.find((r) => /weight-space-programming/.test(r.page));
-  const wspPrinted = Wb.post_printed.unedited_math500_printed * 100;
-  hg('the Weights record no longer holds the post\'s printed score with no edit, a best no-edit arm, and the reading "mostly a settings effect"; or the register no longer holds the Weights audit\'s row, quoting the post\'s "6×"',
-    wspBest && typeof wspBest.percent === 'number' && wspPrinted > 0 && wspPrinted < wspBest.percent && /settings effect/i.test(String(Wb.reading.verdict || ''))
-    && wspRow && /\(6×\)/.test(wspRow.claim) && /MIT CSAIL/.test(wspRow.claimant) && wspBest.percent > 0.9 * Wb.reading.target_percent);
-  /* 2 · prime gaps */
-  const pgAxioms = Pg.lean.audit.axioms.filter((a) => /^PrimeGap186\./.test(a));
-  const pgBound = (/_le_(\d+)$/.exec((Pg.lean.audit.theorems.find((t) => /primeGapLiminf_le_\d+$/.test(t.name)) || {}).name || '') || [])[1];
-  hg('the prime-gaps record no longer says OpenAI\'s Lean proof of the bound holds on three declared assumptions, all three still assumed',
-    pgBound && pgAxioms.length === 3 && Pg.verdicts.axioms === 'ASSUMED, all three' && Pg.verdicts.statementLayer === 'CERTIFIED' && /accept/.test(Pg.verdicts.kernels)
-    && /openai/i.test(Pg.pins.repository));
-  /* 3 · GSM8K */
-  const gsmItems = Gs.test.items + Gs.train.items, gsmWrong = Gs.test.classes.PRINTED_STEP_WRONG + Gs.train.classes.PRINTED_STEP_WRONG;
-  hg('the GSM8K ledger\'s classes do not number its items, or its count of wrong printed steps disagrees with its findings',
-    ['test', 'train'].every((k) => Object.values(Gs[k].classes).reduce((a, n) => a + n, 0) === Gs[k].items)
-    && gsmWrong === Gs.findings.printedStepWrongTest + Gs.findings.printedStepWrongTrain && gsmWrong > 0);
-  /* 4 · the Ramanujan Machine: the printed rows only, never our correction row (tools/build-site.js counts them) */
-  hg('the Ramanujan Machine audit no longer finds exactly one printed row refuted', rmPrinted > 0 && rmSurvive === rmPrinted - 1);
-  /* 5 · OpenAI's math release */
-  const sShort = (S.counts.words.DIFFERENT || 0) + (S.counts.words['NARROWER — UNDECLARED'] || 0);
-  hg('the kernel record no longer decides every proof of OpenAI\'s release as certified or refused, on a second kernel; or no formalized family states less than its headline',
-    Ok.counts.decided === Orel.counted.challenges && (Ok.counts.words.CERTIFIED || 0) + (Ok.counts.words.REFUSED || 0) === Ok.counts.decided
-    && (Ok.counts.words.REFUSED || 0) > 0 && /\bnanoda/.test(Ok.decider) && sShort > 0 && S.rows.length === S.counts.families);
-  /* 6 · the graders: the rate is exact over a mix picked here, so it is CHOSEN (dotted) */
-  const gi = En.graders.findIndex((g) => /absolute/.test(g.name)), gEnc = En.graders.find((g) => /^enclosure/.test(g.name));
-  hg('the graders record no longer gives the tolerance grader\'s rate this page prints, or its certificate grader admits a wrong answer',
-    gi >= 0 && Math.round(En.graders[gi].falseAccept * En.graders[gi].wrongSubmissions) === tolAdmit.k && En.graders[gi].wrongSubmissions === tolAdmit.n && gEnc && gEnc.falseAccept === 0);
-  const pairs = H.pairs([
-    { href: 'reports/weight-space-programming.html', k: 'A viral post · MIT CSAIL',
-      wasRaw: value((Math.round(wspPrinted * 10) / 10).toFixed(1) + '%', W.COMPUTED, { claim: WSPB + '#/post_printed/unedited_math500_printed' }) + ' before the edit',
-      isRaw: val(WSPB, '/reading/best_no_edit_arm/percent', W.DECIDED, 'lo:1') + '%',
-      textRaw: 'The model was already that good. The “6×” was mostly a settings effect.' },
-    { href: 'reports/prime-gaps-186.html', k: 'A Lean proof · OpenAI',
-      wasRaw: 'prime gaps ≤ ' + value(pgBound, W.COMPUTED, { claim: PG + '#/lean/audit/theorems' }),
-      isRaw: value(pgBound, W.DECIDED, { derived: PG + '#/verdicts/statementLayer' }),
-      smallRaw: '<em>if ' + value(String(pgAxioms.length), W.DECIDED, { derived: PG + '#/lean/audit/axioms' }) + ' things hold</em>',
-      textRaw: 'The proof is fine. It rests on ' + numword(pgAxioms.length) + ' assumptions, and they’re still assumptions.' },
-    { href: 'reports/gsm8k-audit.html', k: 'A benchmark · GSM8K',
-      wasRaw: value(fmt(gsmItems), W.COMPUTED, { claim: [GSM + '#/test/items', GSM + '#/train/items'] }) + ' answer keys',
-      isRaw: value(fmt(gsmWrong), W.DECIDED, { derived: [GSM + '#/test/classes/PRINTED_STEP_WRONG', GSM + '#/train/classes/PRINTED_STEP_WRONG'] }),
-      smallRaw: 'wrong steps',
-      textRaw: 'Models are graded against this key. I re-did its arithmetic, step by step.' },
-    { href: 'reports/rm-audit.html', k: 'A results table · the Ramanujan Machine',
-      wasRaw: fmt(rmPrinted) + ' formulas', isRaw: fmt(rmSurvive), smallRaw: 'hold',
-      textRaw: 'One has a sign slip. The corrected constant is certified next to it.' },
-    { href: 'reports/openai-math.html', k: 'A release · OpenAI',
-      wasRaw: val(OREL, '/counted/challenges', W.COMPUTED) + ' formal proofs',
-      isRaw: val(OK_, '/counts/words/CERTIFIED', W.DECIDED),
-      smallRaw: '+ ' + val(OK_, '/counts/words/REFUSED', W.DECIDED) + ' refused',
-      textRaw: 'The proofs pass a second checker. But ' + value(fmt(sShort) + ' of ' + fmt(S.counts.families), W.COMPUTED, { derived: [OST + '#/counts/words', OST + '#/rows'] }) + ' prove less than their headline says.' },
-    { href: 'reports/envs.html', k: 'A grader · “close enough”',
-      wasRaw: 'within tolerance',
-      isRaw: value(tolAdmit.pct, W.CHOSEN, { derived: [ENV + '#/graders/' + gi + '/falseAccept', ENV + '#/graders/' + gi + '/wrongSubmissions'] }),
-      textRaw: 'of provably wrong answers get through. A certificate grader lets none.' }
-  ]);
-  const printed = H.section({ bodyRaw: H.head({ title: 'What they printed. What I found.' }) + pairs
-    + '<p class="hm-key"><span><span class="w-computed">Dashed</span> means someone printed it, or it was computed and not proved.</span>'
-    + '<span>Plain means I decided it.</span><span><span class="w-chosen">Dotted</span> means I picked the test mix.</span></p>' });
-
-  /* ---- THE HARD ONE: the two claimed refutations of ETH, carried to a standard machine --------------------------- */
-  const ethA = J('certs/eth-chain.json'), ethO = J('certs/eth-openai-chain.json'), ethH = J('certs/eth-hawkley-bridge.json');
-  hg('one of the two ETH chains or Hawkley\'s bridge is no longer certified, a chain no longer ends on a standard multitape Turing machine, or the report no longer dates the conjecture to 1999',
-    ethA.verdict === 'CERTIFIED' && ethO.verdict === 'CERTIFIED' && ethH.word === 'CERTIFIED'
-    && /multitape Turing machine/.test(ethA.scope) && /multitape Turing machine/.test(ethO.scope) && /Hawkley/.test(ethO.scope)
-    && /Impagliazzo and Paturi in 1999/.test(fs.readFileSync(path.join(ROOT, 'reports', 'eth-chain.html'), 'utf8')));
-  const eth = H.section({ bodyRaw:
-    H.head({ title: 'The hard one: two labs, one famous conjecture.',
-      pRaw: 'OpenAI and Anthropic each published a proof that it is false. Each on a computer of its own design. With AI agents, I carried both proofs to the textbook computer.' })
-    + H.chain({
-      alt: 'OpenAI’s theorem links to Anthropic’s theorem, which links to a standard Turing machine, each link decided in Lean. The last step, to the textbook’s definition, has no line: it is a reading.',
-      nodes: [{ title: 'OpenAI’s theorem', sub: 'on OpenAI’s machine' }, { title: 'Anthropic’s theorem', sub: 'on Anthropic’s machine' },
-        { title: 'A standard Turing machine', sub: 'the one every course teaches' }, { title: 'The textbook’s conjecture', sub: 'ETH, 1999', read: true }],
-      links: [{ decided: true, word: 'decided' }, { decided: true, word: 'decided' }, { decided: false, word: 'a reading' }] })
-    + '<div class="hm-after"><p>Solid lines are checked by machine; the first is Daniel Hawkley’s proof, replayed here. The last step has no line. '
-    + 'It takes a human to read a definition, and I won’t draw what I didn’t decide.</p>' + H.more({ href: 'reports/eth-chain.html', text: 'The full story' }) + '</div>' });
-
-  /* ---- OTHER PEOPLE RAN IT AGAIN: three pinned quotations (design/outside.js checked each against its snapshot) ---- */
-  const qReg = OUTSIDE.plain(regQuote.quote);
-  const qQiu = /independently verified the complete configurations in all (\d+) dimensions/.exec(OUTSIDE.plain(qiushi.quote));
-  const qPeer = OUTSIDE.plain(peer.quote).split(', and ')[0];
-  hg('one of the three quotations is no longer, word for word, part of its pinned credit; the registry\'s is no longer Davis, Ivanisvili and Tao\'s; or the Qiushi Engine\'s dimensions are not the bounds decided here',
-    /^with no code shared with the claimants, by C\. Toledo$/.test(qReg) && /D\. Davis, P\. Ivanisvili, T\. Tao/.test(regQuote.who)
-    && qQiu && Number(qQiu[1]) === KW.rows && /Qiushi Engine authors/.test(qiushi.who) && KW.atRequest.length > 0
-    && OUTSIDE.plain(peer.quote).startsWith(qPeer) && /^It covers much of the same ground, carefully$/.test(qPeer) && /^maximusrufus, an independent replayer/.test(peer.who));
-  hg('an outside re-run on record came back with a verdict other than mine, or the one quoted is not among the replayers',
-    externalReruns.length > 0 && externalReruns.every((r) => /same verdict|identical/.test(r.outcome)) && rerunParties.includes(peer.who.replace(/,.*$/, '')));
-  /* each quotation links to where it was said: the public source its credit pins (the `url` of its row in
-     corpus/recognition.json), read here and never typed; the label says what kind of place the address is */
-  hg('a quotation\'s credit no longer gives the public address where it was said, or the address is no longer the registry\'s README, the Qiushi Engine\'s README and the thread on cert-machine',
-    [regQuote, qiushi, peer].every((r) => /^https:\/\/github\.com\//.test(String(r.url || '')))
-    && /\/teorth\/optimizationproblems\/blob\/[0-9a-f]+\/README\.md$/.test(regQuote.url) && /\/Oxelra-AI\/[^/]+\/blob\/[0-9a-f]+\/README\.md$/.test(qiushi.url)
-    && /\/carlostoledo1891\/cert-machine\/issues\/\d+$/.test(peer.url));
-  const voices = H.section({ bodyRaw: H.head({ title: 'Other people ran it again.' }) + H.voices([
-    { href: regQuote.url, go: 'In the registry’s README', quote: qReg, byRaw: 'The optimization-constants registry of Davis, Ivanisvili and Tao. ' + Cap(numword(asterisksOff)) + ' asterisks came off on my replays.' },
-    { href: qiushi.url, go: 'In their README', quote: qQiu[0], byRaw: 'The Qiushi Engine authors, after I asked for their data and checked every pair. All ' + C.esc(sci15(KW.pairs)).replace(/ /g, '\u00a0') + ' of them.' },
-    { href: peer.url, go: 'On the thread', quote: qPeer, byRaw: C.esc(peer.who.replace(/,.*$/, '')) + ', an outside replayer. ' + Cap(numword(rerunParties.length)) + ' of them have re-run my work '
-      + numword(externalReruns.length) + ' times. Same verdict every time.' }
-  ]) });
-
-  /* ---- THE GRAMMAR: the house legend as a plate, in the page's plain words --------------------------------------- */
-  hg('the instruments\' manifest counts no instrument', INSTR.count && INSTR.count.all > 0 && INSTR.count.all === INSTR.cards.length);
-  const grammar = H.section({ id: 'grammar', bodyRaw: '<div class="hm-gram"><div class="hm-head"><h2>A line can’t lie here.</h2>'
-    + '<p>I was a designer first. So every stroke on this site says how much it knows.</p>'
-    + '<div class="hm-gram-links">' + H.more({ href: 'grammar/', text: 'See the grammar, drawn live' }) + H.more({ href: 'instruments/', text: 'Play with ' + INSTR.count.all + ' instruments' }) + '</div></div>'
-    + H.strokes(SAY) + '</div>' });
-
-  /* ---- THREE WAYS IN ------------------------------------------------------------------------------------------ */
-  const doors = H.section({ id: 'doors', bodyRaw: H.head({ title: 'Three ways in.' }) + H.doors([
-    { k: 'You have a result', title: 'Get it checked before the world does.', text: 'A proof, a record, a benchmark, a number in a report. Gaps listed first.',
-      goRaw: H.btn({ href: 'verify/', raw: 'See Verify', solid: true }) },
-    { k: 'You train or grade models', title: 'A grader nobody can game.', text: 'The answer key is a proof. Wrong answers don’t slip through on a tolerance.',
-      goRaw: H.btn({ href: 'reports/envs.html', raw: 'See the graders' }) },
-    { k: 'You fund open science', title: 'Keep the outside check outside.', text: 'It’s one person and rented machines. Compute, credits or a grant go a long way.',
-      goRaw: CT.trigger({ raw: 'Write to me', cls: 'hm-btn' }) }
-  ]) });
-
-  /* ---- THE CLOSE: the address, the one description (D1, word for word, once), and the documents ------------------ */
-  const contact = H.section({ id: 'contact', cls: 'hm-contact', bodyRaw: '<h2>Got a number you’re not sure about?</h2>'
-    + CT.trigger({ raw: C.esc(CT.MAIL), cls: 'hm-mail' })
-    + '<p class="hm-d1">' + C.esc(D1.text) + '</p>'
-    + '<div class="hm-docs">' + H.more({ href: 'how-it-works/', text: 'How it works' }) + H.more({ href: 'reports/', text: 'All reports' })
-    + H.more({ href: GITHUB, text: 'The code · MIT' }) + H.more({ href: 'paper/cert-machine-method.pdf', text: 'The method paper · ' + paperStatus })
-    + H.more({ href: CT.PILOT, text: 'Submit a claim in public' }) + '</div>' });
-
-  const body = [hero, register, printed, eth, voices, grammar, doors, contact].join('\n\n');
+  const body = [hero, explain, cards, closeHtml].join('\n\n');
   hg('the one description is not printed on it exactly once, word for word', body.split(C.esc(D1.text)).length === 2);
-  hg('a value on it keeps a reason the page does not print', [...body.matchAll(/<span class="w-val[^>]*title="([^"]*)"/g)].every((m) => Object.values(WHY).includes(m[1].replace(/&quot;/g, '"'))));
-  const foot = '<p>Carlos Toledo, independent, Brazil. I work with AI agents; the statements, the checks and what may be claimed are mine. '
-    + 'The circles are the entry “' + C.esc(c5.entry) + '” of ThetaEvolve’s published data (' + C.esc(IN.pins.thetaevolve.licence) + '), drawn from its own coordinates. '
-    + 'Nothing here is peer-reviewed. <a href="how-it-works/">How it works</a>.</p>';
-  hg('the footer no longer credits the circles\' source with its licence', /ThetaEvolve’s published data \(Apache-2\.0\)/.test(foot));
-  return { body, foot, css: H.css(), script: H.script() };
+
+  /* ---- the footer: who, and one quiet line of credits, read from corpus/recognition.json -------------------------- */
+  const REC = J('corpus/recognition.json').rows;
+  const oeis = REC.find((r) => r.id === 'oeis-a121385-extension');
+  const oeisRange = oeis && /\ba\((\d+)\)–a\((\d+)\)/.exec(oeis.what);
+  hg('the OEIS credit no longer names the terms it carries, or the registry credit has no public address',
+    !!oeisRange && /^https:\/\/oeis\.org\/A\d+$/.test(oeis.url) && /^https:\/\/github\.com\/teorth\/optimizationproblems\//.test(String(regQuote && regQuote.url)));
+  const foot = '<p>Carlos Toledo, independent, Brazil. I work with AI agents; the statements, the checks and what may be claimed are mine. Nothing here is peer-reviewed.</p>'
+    + H.credits([
+      { href: regQuote.url, raw: C.esc(fmt(asterisksOff)) + ' asterisks removed in Tao’s optimization-constants registry' },
+      { href: oeis.url, raw: 'OEIS ' + C.esc(oeis.url.split('/').pop()) + ' extended, a(' + oeisRange[1] + ')–a(' + oeisRange[2] + ')' }]);
+  return { body, foot, css: H.css(P.length, body), script: '', h1: H1.join(' ') };
 };
+module.exports.panels = panels;
+module.exports.subDec = subDec;

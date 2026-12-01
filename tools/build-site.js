@@ -2075,19 +2075,20 @@ put('og-landing.png', OG_LANDING);
 /* THE HOME PAGE (tools/home-page.js, 2026-11-11). It is built here, after every value it shares with the hubs has been
    guarded; its own refusals are in its builder. The one description keeps the two places the operator ruled: the
    browser title, as it has been, and one line on the page, word for word (the builder refuses on any other count). */
-const HOME = require(path.join(__dirname, 'home-page.js'))({ ROOT, C, W, fmt, fail, GITHUB, numword, D1, registerSince, tolAdmit, asterisksOff,
-  externalReruns, rerunParties, regQuote, qiushi, peer, OUTSIDE, KW, sci15, INSTR, paperStatus, rmPrinted, rmSurvive });
+/* (2026-12-01: rebuilt on the operator's brief, three parts; it reads the self-audit's mutants as /verify/ does, vMut) */
+const HOME = require(path.join(__dirname, 'home-page.js'))({ ROOT, C, W, fmt, fail, GITHUB, D1, asterisksOff,
+  externalReruns, rerunParties, regQuote, vMut });
 const HOME_TITLE = 'Carlos Toledo · ' + D1.head.charAt(0).toLowerCase() + D1.head.slice(1);
 guard('the home page\'s browser title is not the head of the one description in CLAUDE.md, or the page does not print the description once, word for word',
   D1.text.startsWith(D1.head + ' — ') && HOME_TITLE.toLowerCase().endsWith(D1.head.toLowerCase()) && HOME.body.split(C.esc(D1.text)).length === 2);
-/* the home page's own share card (tools/build-og-report.js `home`: light, illustrated with the circles it opens on); the
-   alt is the card's own words, read from its receipt */
+/* the home page's own share card (tools/build-og-report.js `home`: light, illustrated with the hero's first drawing,
+   2026-12-01); the alt is the card's own words, read from its receipt */
 const OG_HOME = (() => {
   const png = path.join(ROOT, 'design', 'assets', 'og-home.png'), rec = path.join(ROOT, 'design', 'assets', 'og-home.json');
   const ok = fs.existsSync(png) && fs.existsSync(rec);
   const buf = ok ? fs.readFileSync(png) : Buffer.alloc(0), R = ok ? JSON.parse(fs.readFileSync(rec, 'utf8')) : {};
   guard('the home page\'s own share card is missing, is not the image its receipt names, or does not set the page\'s headline',
-    ok && R.sha256 === require('crypto').createHash('sha256').update(buf).digest('hex') && HOME.body.includes('<span>' + C.esc(String(R.title).split('? ')[0]) + '?</span>'),
+    ok && R.sha256 === require('crypto').createHash('sha256').update(buf).digest('hex') && R.title === HOME.h1,
     'design/assets/og-home.png; run node tools/build-og-report.js home');
   return { buf, alt: R.title + ' — ' + R.description };
 })();
@@ -2158,6 +2159,27 @@ console.log('contact card: ' + (require(path.join(ROOT, 'design', 'contact.js'))
 put('verify/index.html', Buffer.from(TPL.render({ title: 'Verify · Don’t take the AI’s word for it', bodyRaw: verifyBody, footRaw: verifyFoot, cssRaw: verifyCss, path: '/verify/',
   desc: 'Graders that cannot be gamed and independent audits of AI-generated claims: re-decided from their own bytes, with code that shares nothing with the claimant, and returned as certified, refuted or refused.',
   og: { image: '/og-verify.png', alt: 'Don’t take the AI’s word for it: one AI release of 719 manuscripts against 131 claims decided exactly, each with its certificate.' } })));
+/* /contact/ (2026-12-01, the operator's brief: the home page's form moves to a page of its own). The form IS the one
+   design/contact.js emits after every footer — the same markup, the same Web3Forms endpoint and key, the same script —
+   moved by this page's script into its slot and shown in place instead of as an overlay; with scripts off the address
+   and the public pilot form below it are the way in. */
+{
+  const CT = require(path.join(ROOT, 'design', 'contact.js'));
+  const contactBody = C.header({ eyebrow: 'Carlos Toledo · contact', title: 'Got a number you’re not sure about?',
+    deck: 'A proof, a record, a benchmark, a number in a report. Send it, and the gaps come back listed first.' })
+    + '\n<section class="col ccp"><div id="ccp-host"></div>'
+    + C.pRaw('Or write to <a href="mailto:' + CT.MAIL + '">' + C.esc(CT.MAIL) + '</a>, or open the public <a href="' + C.escAttr(CT.PILOT) + '">pilot form on GitHub</a>.') + '</section>';
+  const contactCss = '#ccp-host .ccd.ccd-inline{position:static;inset:auto;margin:0 0 var(--s-6);width:100%;max-width:calc(var(--read) * .5);max-height:none;box-shadow:none}\n'
+    + '#ccp-host .ccd-inline [data-ccd-close]{display:none}\n.ccp.on > p{display:none}';
+  const contactJs = '<script>(function(){var d=document.getElementById("ccd-card"),h=document.getElementById("ccp-host");if(!d||!h||!d.show)return;'
+    + 'h.appendChild(d);d.removeAttribute("aria-modal");d.classList.add("ccd-inline");d.show();h.parentNode.classList.add("on");d.addEventListener("close",function(){d.show()});'
+    + 'document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("[data-contact]"):null;if(!a)return;e.preventDefault();e.stopImmediatePropagation();'
+    + 'var n=d.querySelector("input[name=name]");if(n)n.focus()},true)})();</script>';
+  guard('/contact/ has no form to show: design/contact.js holds no Web3Forms key', CT.enabled());
+  put('contact/index.html', Buffer.from(TPL.render({ title: 'Contact · Carlos Toledo', bodyRaw: contactBody, footRaw: '<p>The form is sent by Web3Forms to Carlos’s inbox; nothing is stored here.</p>',
+    cssRaw: contactCss, scriptRaw: contactJs, path: '/contact/',
+    desc: 'Write to Carlos Toledo: a proof, a record, a benchmark or a number in a report you want checked exactly, by a form, by e-mail or in public on GitHub.' })));
+}
 put('apps/index.html', Buffer.from(TPL.render({ title: 'Apps', bodyRaw: appsBody, footRaw: appsFoot, path: '/apps/',
   desc: 'The decision products built on cert-machine: SkyAudit, Janela, Swell, Decidível, Contraprova and the Registro de Abatimento — pinned public data decided over a declared envelope, the certificate one click below the answer.' })));
 for (const f of fs.readdirSync(path.join(ROOT, 'certs'))) {
