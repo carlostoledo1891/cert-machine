@@ -14,7 +14,7 @@
    against the published problem description"), any form of "refute" (a reading proves nothing false), or that
    Yang–Mills existence or the mass gap is proved or solved.
 
-   UNLISTED (2026-12-01): a draft for the operator, in no sitemap, series or hub. The sync keeps its folder
+   LISTED (2026-12-01, the operator's "list the page"): in the sitemap and the audits series lede. The sync keeps its folder
    (tools/build-site.js) and does not write it. A marketing page in design/marketing.js's sense: no hash or commit link
    above the trust layer.
 
