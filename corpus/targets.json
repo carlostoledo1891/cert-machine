@@ -1927,6 +1927,76 @@
    "measured": "Nothing run.",
    "next": "Open the R40 PDF first, to find whether the four tasks and the rewrites are published; if they are, API plus Docker, about US$20-60.",
    "note": "Scouted 2026-12-01 by a subagent. The API model may not be the released weights. A cheating allegation against a named lab: facts only."
+  },
+  {
+   "id": "erdos1038-three-proofs-2026-11-30",
+   "name": "Erdős #1038 infimum = D = 1.834430475…: the three AI-assisted proof claims Tao flagged as unchecked on 2026-11-30 (Wang with GPT-5.6 Sol, a complete Lean proof, ShouqiaoW/erdos 1038/lean, Lean v4.27.0, Mathlib a3a10db0; Budala with GPT 5.6 Sol, exact + Arb certificates, CristianBudala/erdos-1038-proof v1.0.0 d588cc9b; Darvas–Peng–Tao with ChatGPT 5.5, OSF package + Pengbinghui/pipeline-math 0804de2)",
+   "scouted": "2026-12-01",
+   "verdict": "OPEN — the gap is named by the maintainer: teorth/erdosproblems #179 closed 2026-11-30 01:11 UTC, 'Those claims have not yet been independently checked, so problem 1038 stays open in this database'. Wang's Lean (public since 2026-07-19, dc20752268ed) is mentioned nowhere in the 142-comment forum thread.",
+   "finding": "Wang's Erdos1038.mainTheorem (Statement.lean) pins 1834430475762661/10^15 < L < 1834430475762662/10^15, infimumLength = ofReal L with strict non-attainment, supremumLength = 2√2 with its equality case; IsAdmissible is formal-conjectures' erdos_1038 predicate verbatim; L is defined through sInf-based one-cut equations made non-junk by the theorem's ∃! clauses. The lab's own certified D (DPT's equations, Krawczyk, pipeline-math #5) lies inside Wang's window. Budala's release ships exact-rational and Arb checkers (not run, not read).",
+   "measured": "Nothing run. 3,194 .lean files (~7.9 MB) counted from the GitHub tree; toolchain and Mathlib pin read from the repository.",
+   "next": "(1) Write a Mathlib-only challenge (infimum in the 1e-15 window, not attained, sup = 2√2) and replay Wang's mainTheorem with Comparator + nanoda (build on the Mac, Comparator on one small CPU pod, ~US$1–3); read #print axioms and look for native_decide / ofReduceBool in the certificate tables first. (2) Three-way concordance of D (lab Krawczyk, Budala, Wang). (3) Re-decide Budala's finite inequalities clean-room in instruments/interval. (4) Fidelity read of the one-cut definitions against Wang's (1.3) and DPT's F.",
+   "note": "Fits instruments/lemniscate + instruments/interval + the Lean pipeline (same Mathlib pin as certs/apn-kernel.json). The lab already re-verified DPT's Appendix A (5 Aug) and holds inf ∈ [1.828, 1.8344304971959906]. Any post to #179 or the forum is the operator's word. Sources: github.com/teorth/erdosproblems/issues/179; erdosproblems.com/forum/thread/1038/proof-claims; github.com/ShouqiaoW/erdos; github.com/CristianBudala/erdos-1038-proof."
+  },
+  {
+   "id": "lefttosolve-erdos189-parallelogram-2026-11",
+   "name": "Left to Solve: Erdős #189 parallelogram variant refuted in Lean (GPT-6.2 Astra via codex, credited @avivorly, 2026-11-28, lefttosolve2/open-math-agents PR #37124) — every finite colouring of the plane has a colour class with parallelograms of every area; plus the site's other 'open' Erdős-variant outcomes (211 one_sixth, 344 sqrt_two, 1042 universal, 889 v1_eq_1_finite, 74 sqrt, 1066 higher_dim, 473 finite)",
+   "scouted": "2026-12-01",
+   "verdict": "OPEN — three days old; the only checks are the site's own AI statement reviews and tools/check.sh; formal-conjectures still marks the variant open ('Seems to be open, as of January 2025').",
+   "finding": "FC statement: ¬Erdos189For (parallel opposite sides) (dist a b * dist b c * (∡ a b c).sin), with IsCcwConvexPolygon. The site says the oriented-angle sign makes the area positive on admitted polygons and that the proof uses ultrafilter-built invariant means plus a Gram/Bessel argument, with thin parallelograms as Kovač predicted. Erdős #142 (the $10,000 problem, a 24 h site-wide campaign from 2026-11-28 17:00 UTC) came back 'misstated' — a possible formal-conjectures misformalization.",
+   "measured": "Nothing run. PR metadata not read (GitHub API 502 on the 1.4 GB repository); outcomes read from lefttosolve.com/api/solved at ~01:40 UTC 2026-12-01.",
+   "next": "Fetch the merged solution file(s) for #189 and the seven others; Comparator + nanoda against FC at the site's pin (9097e2f, per vibemathlab); a blind fidelity read of Erdos189For / IsCcwConvexPolygon / the sign convention. Mac only.",
+   "note": "Fits tools/lean-intake.js (statement layer) and the Lean pipeline. Likely the '1979 Erdős–Graham plane-colouring' item in aggregator coverage (inferred). Sources: lefttosolve.com/p/Erdos189.erdos_189.variants.parallelogram; FormalConjectures/ErdosProblems/189.lean."
+  },
+  {
+   "id": "lefttosolve-pool-2026-11",
+   "name": "Left to Solve (lefttosolve.com, launched 2026-11-25/27, repo lefttosolve2/open-math-agents) as a pool: 2,616 'open problem solved' outcomes in three days, 1,670 'misstated', 5,926 pending, by ~300 user-run agents (claude-fable-5-2 716, claude-opus-5-5 500, gpt-6.2-astra 323 of the 2,616)",
+   "scouted": "2026-12-01",
+   "verdict": "OPEN — the site measures its own misstatement rate (~24 % of finished statement checks on 11-28, per vibemathlab) but nobody outside has measured the residual rate among rows it CONFIRMED.",
+   "finding": "Of the 2,616: 2,348 OEIS, 192 MathOverflow, 22 arXiv, 18 MSE, a handful of Erdős variants; by day 225 (11-27), 2,340 (11-28), 51 (11-29). Statements mostly from formal-conjectures @ 9097e2f.",
+   "measured": "API snapshot (29,512 rows) saved in the session scratchpad only; not pinned.",
+   "next": "If picked: pre-register a random sample (~40 confirmed 'open' rows), kernel-replay each and read each statement blind against its source; report the residual misstatement rate. Pin the API snapshot by sha256 first.",
+   "note": "Fits the fc-misformalization lane; claimbox's reader is the known limit (2 of 233 sentences), so the reading is a blind human/LLM read. Avoid a takedown framing; most items are low-stakes OEIS conjectures. Sources: lefttosolve.com/api/solved; vibemathlab.com/news/left-to-solve-lean-open-problems-2026-11."
+  },
+  {
+   "id": "axiom-november-lean-2026-11",
+   "name": "Axiom's November Lean releases: Faltings/Mordell (AxiomMath/Mordell 82a30cb7, 2026-11-11, Lean v4.35.0, on AxiomMath/Stacks), Deligne's Ramanujan–Petersson bound (AxiomMath/RamanujanPetersson dd91d581, 2026-11-29), and a new theorem — QUE and the critical crossover for 1-d Gaussian band matrices (Ghosal–Remy, arXiv:2611.15085; AxiomMath/BandMatrixQUE, Lean v4.35.0-rc3, ~1.2M lines, AxiomProver-generated)",
+   "scouted": "2026-12-01",
+   "verdict": "OPEN for a second kernel and a fidelity read — PARTLY OCCUPIED on Mordell (issue #1, heathsanchez's reproducibility audit, source-level + partial cold build; TheoremOS/WestlakeNLP reply 2026-11-30); RamanujanPetersson and BandMatrixQUE have 0 issues.",
+   "finding": "RamanujanPetersson ships a Mathlib-only Challenge/Basic.lean (4,217 bytes; IsHeckeEigenformAt as a q-expansion recurrence for p ∤ N; HasNebentypus; a 'HolomorphicNewform' structure with no primitivity condition) and comparator.json with \"enable_nanoda\": false. Mordell proves the LeanEval 'faltings' statement verbatim. The Mordell README: ~430 modules written by AI agents, 'not yet been reviewed by humans'.",
+   "measured": "Nothing run; READMEs, the RamanujanPetersson challenge and comparator config read through gh.",
+   "next": "Ask whether the operator's 10-29 hold on Axiom's CFSG extends to Axiom in general. If not: Comparator with nanoda on RamanujanPetersson (needs Stacks: big-memory pod) and BandMatrixQUE (Mathlib-only, a few pod-hours); fidelity reads of both challenges.",
+   "note": "Sources: axiommath.ai/research/faltings-theorem-formalized/, /research/ramanujan-tau-function/, /research/conductors-insulators-and-a-referee-made-of-silicon/; github.com/AxiomMath/{Mordell,RamanujanPetersson,BandMatrixQUE}."
+  },
+  {
+   "id": "ternary-goldbach-lean-2026-11",
+   "name": "Ternary Goldbach in Lean 4 (calr3/ternary-goldbach, Charlie Reams with Claude Code; created 2026-10-29), complete modulo two numerical hypotheses PlattGRH and BinaryGoldbachInput (4·10^18); Comparator pass by Steve Hubbard at 2301f04; PR/issue #6 (2026-11-30) derives PlattGRH from lsernau/grh-lean",
+   "scouted": "2026-12-01",
+   "verdict": "OPEN, narrow — PARTLY OCCUPIED (Hubbard's Comparator run; Deicyde's four doc/fidelity issues of 11-06/11-12; bueltmmj's GRH bridge under Comparator, ~30 h).",
+   "finding": "The hypotheses are stated explicitly in TernaryGoldbach/Statement.lean; the large case n ≥ 10^27 needs only PlattGRH. The bridge makes the result rest on the grh-lean proof this lab's grh-lean-check lane is judging.",
+   "measured": "Nothing run; README, commits and issue #6 read.",
+   "next": "Low cost: a fidelity read of PlattGRH and BinaryGoldbachInput against Platt and Oliveira e Silva–Herzog–Pardi; tie into grh-lean-check if that lane reports.",
+   "note": "Quanta's 'formally verified as of November 10' seen only in a search snippet (unverified). Source: github.com/calr3/ternary-goldbach."
+  },
+  {
+   "id": "putnam-2026-ai-lean-2026-12",
+   "name": "Putnam 2026 (expected Saturday 2026-12-05; date not verified from the MAA): AI Lean solutions expected within days, as for Putnam 2025 (AxiomProver; Seed Prover 11 of 12 in Lean)",
+   "scouted": "2026-12-01",
+   "verdict": "OPEN, IMMINENT — no artifact exists yet.",
+   "finding": "The fidelity risk is in the formal statements' answer terms; replay is cheap.",
+   "measured": "Nothing.",
+   "next": "If picked: pre-register before the exam a 72 h referee (kernel replay + blind fidelity read against the official text) for every public Lean solution set.",
+   "note": "Short attention window; many checkers. Sources: seed.bytedance.com Seed Prover 1.5 blog (search snippet), matharena.ai/putnam (search snippet)."
+  },
+  {
+   "id": "frontiermath-open-problems-witnesses-2026",
+   "name": "Epoch FrontierMath Open Problems solved by AI with exact witnesses (GPT-6 Astra's genus-2 curve with 648 rational points y^2 = 98285087781x^6 − 1685253906933x^4 + 7793336764011x^2 + 83877673125; genus-2 rational torsion of prime order ≥ 31; short superpermutations 8–10; Littlewood polynomials with large Mahler measure; M23 inverse Galois)",
+   "scouted": "2026-12-01",
+   "verdict": "OPEN, NOT FRESH (changelog last 2026-09-16; solve dates not given) — runner-up only.",
+   "finding": "Epoch checks submissions 'with exact arithmetic' but publishes no verifier; each witness is an exact-rational check of seconds.",
+   "measured": "Nothing.",
+   "next": "A batch of claimbox objects if a quiet day needs filling.",
+   "note": "Source: epoch.ai/frontiermath/open-problems and /genus-2-rational-points."
   }
  ]
 }
