@@ -1,0 +1,2305 @@
+{
+ "family": "HT+TL+RU+PL+ND",
+ "started": "2026-12-01T15:45:40.759Z",
+ "amendments_sha256": "2e1221270e3926c4ab90cfa393ca81529b029cd31494090d2f74103343ad94ab",
+ "seal_a4": "2026-12-01T15:28:36Z A4 sealed at commit 3cfb79edbb82334b0ea0300701d8878373310b86\n2e1221270e3926c4ab90cfa393ca81529b029cd31494090d2f74103343ad94ab  corpus/erdos1038-three-proofs/AMENDMENTS.md\nce317a23afba40f2b5035fe6c528fb4b3f2f36184c86c17319b88c4585a10ccd  corpus/erdos1038-three-proofs/A4-inventory/SK-SEQ.md\n3d89ac94aaf7def63849bdea19e3e28a1add83eb58fe9bf0e51c2baf9beb2600  corpus/erdos1038-three-proofs/A4-inventory/HK.md\n004041ec4ee42cccbb0ffe1dff122d947bad288eefe2ad7eed18e98789965135  corpus/erdos1038-three-proofs/A4-inventory/MID.md\n637886e8204c0f11de21faef465b27755c56fa2f023fa8df01fe4b0d72ddf4a9  corpus/erdos1038-three-proofs/A4-inventory/HT-TL-RU.md\n",
+ "inventory_sha256": {
+  "HK.md": "3d89ac94aaf7def63849bdea19e3e28a1add83eb58fe9bf0e51c2baf9beb2600",
+  "HT-TL-RU.md": "637886e8204c0f11de21faef465b27755c56fa2f023fa8df01fe4b0d72ddf4a9",
+  "MID.md": "004041ec4ee42cccbb0ffe1dff122d947bad288eefe2ad7eed18e98789965135",
+  "SK-SEQ.md": "ce317a23afba40f2b5035fe6c528fb4b3f2f36184c86c17319b88c4585a10ccd"
+ },
+ "code": {
+  "bud2/lib.js": "9418bb0f76aac3779cfa384377c526c8adb4c4f3d40cb6e8f04f112e8b7bd0c8",
+  "bud2/ht_tl.js": "84f999557970b79d6e320d9b890e787a2ee84576fb542d10d39b4c98d07341d1",
+  "onecut.js": "a6eb27e4460aba18fff46e23fba4d00a8ac567baa066c3a7e172b16ae57ffa93",
+  "hp.js": "9194372b0d70467e4fb21da052db289b9d21fe642c3fce3599569562e99c8b92",
+  "interval/interval.js": "5b25b6f6039ad303d4457106f1165b85f1ed150344759a1cf92aeba64fca4f2e",
+  "interval/transcendental.js": "7d62c491ab6e79a7873f78111f666eb71924b26cc406a8758b91ebd77ad69b79"
+ },
+ "classes": [
+  {
+   "id": "HT-2",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "HT-5",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "HT-6",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "HT-13",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "HT-16",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "HT-17",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "HT-18",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "HT-19",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "HT-11",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "HT-3",
+   "cls": "S",
+   "why": "statement printed; his cells and root boxes not printed (our own cover)"
+  },
+  {
+   "id": "HT-7",
+   "cls": "S",
+   "why": "statement printed; his cells and root boxes not printed (our own cover)"
+  },
+  {
+   "id": "HT-8",
+   "cls": "S",
+   "why": "statement printed; his cells and root boxes not printed (our own cover)"
+  },
+  {
+   "id": "HT-9",
+   "cls": "S",
+   "why": "statement printed; his cells and root boxes not printed (our own cover)"
+  },
+  {
+   "id": "HT-10",
+   "cls": "D",
+   "why": "identity (checked at samples) + T > A cover on [3.45469, 4.35573]"
+  },
+  {
+   "id": "HT-1",
+   "cls": "D",
+   "why": "derived from HT-2 and HT-3"
+  },
+  {
+   "id": "HT-4",
+   "cls": "D",
+   "why": "derived from HT-2 and HT-3"
+  },
+  {
+   "id": "HT-12",
+   "cls": "R",
+   "why": "external: D3 / BUD-C, high-k family"
+  },
+  {
+   "id": "HT-14",
+   "cls": "R",
+   "why": "external: D3 / BUD-C, high-k family"
+  },
+  {
+   "id": "HT-15",
+   "cls": "R",
+   "why": "external: D3 / BUD-C, high-k family"
+  },
+  {
+   "id": "TL-1",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "TL-2",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "TL-3",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "TL-6",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "TL-7",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "TL-8",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "TL-16",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "TL-25",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "TL-26",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "TL-4",
+   "cls": "S",
+   "why": "statement printed; his 704 / 4096 boxes not printed (our own cover)"
+  },
+  {
+   "id": "TL-5",
+   "cls": "S",
+   "why": "statement printed; his 704 / 4096 boxes not printed (our own cover)"
+  },
+  {
+   "id": "TL-9",
+   "cls": "S",
+   "why": "statement printed; his 704 / 4096 boxes not printed (our own cover)"
+  },
+  {
+   "id": "TL-10",
+   "cls": "S",
+   "why": "statement printed; his 704 / 4096 boxes not printed (our own cover)"
+  },
+  {
+   "id": "TL-12a",
+   "cls": "S",
+   "why": "margin >= his printed certified lower endpoint on the whole range; his 4096 cells not printed"
+  },
+  {
+   "id": "TL-12b",
+   "cls": "S",
+   "why": "margin >= his printed certified lower endpoint on the whole range; his 4096 cells not printed"
+  },
+  {
+   "id": "TL-12c",
+   "cls": "S",
+   "why": "margin >= his printed certified lower endpoint on the whole range; his 4096 cells not printed"
+  },
+  {
+   "id": "TL-12d",
+   "cls": "S",
+   "why": "margin >= his printed certified lower endpoint on the whole range; his 4096 cells not printed"
+  },
+  {
+   "id": "TL-12e",
+   "cls": "S",
+   "why": "margin >= his printed certified lower endpoint on the whole range; his 4096 cells not printed"
+  },
+  {
+   "id": "TL-12f",
+   "cls": "S",
+   "why": "margin >= his printed certified lower endpoint on the whole range; his 4096 cells not printed"
+  },
+  {
+   "id": "TL-12g",
+   "cls": "S",
+   "why": "margin >= his printed certified lower endpoint on the whole range; his 4096 cells not printed"
+  },
+  {
+   "id": "TL-13",
+   "cls": "D",
+   "why": "derived: TL-12 + TL-9 + w_x, h_x > 0 (exact)"
+  },
+  {
+   "id": "TL-11",
+   "cls": "U",
+   "why": "SOIC: not stated precisely enough to evaluate"
+  },
+  {
+   "id": "TL-14",
+   "cls": "U",
+   "why": "SOIC: not stated precisely enough to evaluate"
+  },
+  {
+   "id": "TL-15",
+   "cls": "U",
+   "why": "SOIC: not stated precisely enough to evaluate"
+  },
+  {
+   "id": "TL-17",
+   "cls": "A",
+   "why": "analytic identities/bounds of the checker's model, READ"
+  },
+  {
+   "id": "TL-18",
+   "cls": "A",
+   "why": "analytic identities/bounds of the checker's model, READ"
+  },
+  {
+   "id": "TL-19",
+   "cls": "A",
+   "why": "analytic identities/bounds of the checker's model, READ"
+  },
+  {
+   "id": "TL-20",
+   "cls": "A",
+   "why": "analytic identities/bounds of the checker's model, READ"
+  },
+  {
+   "id": "TL-21",
+   "cls": "A",
+   "why": "analytic identities/bounds of the checker's model, READ"
+  },
+  {
+   "id": "TL-22",
+   "cls": "A",
+   "why": "analytic identities/bounds of the checker's model, READ"
+  },
+  {
+   "id": "TL-38",
+   "cls": "A",
+   "why": "analytic identities/bounds of the checker's model, READ"
+  },
+  {
+   "id": "TL-41",
+   "cls": "A",
+   "why": "analytic identities/bounds of the checker's model, READ"
+  },
+  {
+   "id": "TL-42",
+   "cls": "A",
+   "why": "analytic identities/bounds of the checker's model, READ"
+  },
+  {
+   "id": "TL-44",
+   "cls": "A",
+   "why": "analytic identities/bounds of the checker's model, READ"
+  },
+  {
+   "id": "TL-23",
+   "cls": "D",
+   "why": "the 512-cell ledger: run last (A4 order), not in this script"
+  },
+  {
+   "id": "TL-24",
+   "cls": "N",
+   "why": "a row of the claimant's run log (his box counts), not a mathematical statement"
+  },
+  {
+   "id": "TL-27",
+   "cls": "P",
+   "why": "provenance digests"
+  },
+  {
+   "id": "TL-28",
+   "cls": "P",
+   "why": "provenance digests"
+  },
+  {
+   "id": "TL-29",
+   "cls": "P",
+   "why": "provenance digests"
+  },
+  {
+   "id": "TL-30",
+   "cls": "D",
+   "why": "exact closed-form identities (derivations recorded)"
+  },
+  {
+   "id": "TL-31",
+   "cls": "D",
+   "why": "exact closed-form identities (derivations recorded)"
+  },
+  {
+   "id": "TL-32",
+   "cls": "D",
+   "why": "exact closed-form identities (derivations recorded)"
+  },
+  {
+   "id": "TL-33",
+   "cls": "D",
+   "why": "exact closed-form identities (derivations recorded)"
+  },
+  {
+   "id": "TL-34",
+   "cls": "D",
+   "why": "exact closed-form identities (derivations recorded)"
+  },
+  {
+   "id": "TL-35",
+   "cls": "D",
+   "why": "exact closed-form identities (derivations recorded)"
+  },
+  {
+   "id": "TL-36",
+   "cls": "D",
+   "why": "exact closed-form identities (derivations recorded)"
+  },
+  {
+   "id": "TL-37",
+   "cls": "D",
+   "why": "exact closed-form identities (derivations recorded)"
+  },
+  {
+   "id": "TL-39",
+   "cls": "D",
+   "why": "exact closed-form identities (derivations recorded)"
+  },
+  {
+   "id": "TL-40",
+   "cls": "D",
+   "why": "exact closed-form identities (derivations recorded)"
+  },
+  {
+   "id": "TL-43",
+   "cls": "N",
+   "why": "a counterexample to a generic-kernel variant the proof does not use (KA:620-654); reclassifiable by amendment"
+  },
+  {
+   "id": "RU-3",
+   "cls": "D",
+   "why": "exact rational order facts"
+  },
+  {
+   "id": "RU-4",
+   "cls": "D",
+   "why": "exact rational order facts"
+  },
+  {
+   "id": "RU-10",
+   "cls": "D",
+   "why": "exact rational order facts"
+  },
+  {
+   "id": "RU-11",
+   "cls": "D",
+   "why": "exact rational order facts"
+  },
+  {
+   "id": "RU-1",
+   "cls": "U",
+   "why": "RU-1: the r-range of \"the admissible branch\" is not given; RU-12: the \"seven intervals\" are not listed"
+  },
+  {
+   "id": "RU-12",
+   "cls": "U",
+   "why": "RU-1: the r-range of \"the admissible branch\" is not given; RU-12: the \"seven intervals\" are not listed"
+  },
+  {
+   "id": "RU-2",
+   "cls": "A",
+   "why": "asymptotic"
+  },
+  {
+   "id": "RU-5",
+   "cls": "R",
+   "why": "restatements of items of other rows"
+  },
+  {
+   "id": "RU-6",
+   "cls": "R",
+   "why": "restatements of items of other rows"
+  },
+  {
+   "id": "RU-7",
+   "cls": "R",
+   "why": "restatements of items of other rows"
+  },
+  {
+   "id": "RU-8",
+   "cls": "R",
+   "why": "restatements of items of other rows"
+  },
+  {
+   "id": "RU-9",
+   "cls": "R",
+   "why": "restatements of items of other rows"
+  },
+  {
+   "id": "RU-14",
+   "cls": "R",
+   "why": "restatements of items of other rows"
+  },
+  {
+   "id": "RU-13",
+   "cls": "N",
+   "why": "\"valid but redundant\", not in the chain"
+  },
+  {
+   "id": "PL-3",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "PL-4",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "PL-7",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "PL-8",
+   "cls": "D",
+   "why": "finite / exact"
+  },
+  {
+   "id": "PL-1",
+   "cls": "A",
+   "why": "analytic identities of the platform, READ"
+  },
+  {
+   "id": "PL-2",
+   "cls": "A",
+   "why": "analytic identities of the platform, READ"
+  },
+  {
+   "id": "PL-5",
+   "cls": "A",
+   "why": "analytic identities of the platform, READ"
+  },
+  {
+   "id": "PL-6",
+   "cls": "A",
+   "why": "analytic identities of the platform, READ"
+  },
+  {
+   "id": "PL-9",
+   "cls": "A",
+   "why": "analytic identities of the platform, READ"
+  },
+  {
+   "id": "PL-10",
+   "cls": "A",
+   "why": "analytic identities of the platform, READ"
+  },
+  {
+   "id": "PL-11",
+   "cls": "A",
+   "why": "analytic identities of the platform, READ"
+  },
+  {
+   "id": "ND-1",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "ND-2",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "ND-3",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "ND-4",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "ND-5",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "ND-6",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "ND-7",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "ND-8",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "ND-9",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "ND-10",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "ND-11",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "ND-12",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "ND-13",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "ND-14",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "ND-15",
+   "cls": "N",
+   "why": "marked by the author as not dependencies"
+  },
+  {
+   "id": "A:HT-TL-RU",
+   "cls": "A",
+   "why": "§6 analytic steps, READ"
+  }
+ ],
+ "items": [
+  {
+   "id": "HT-2",
+   "statement": "Xi(r_lo) < -5.60e-35",
+   "backend": "bigint1e-48",
+   "lhs": "[-0.0000000000000000000000000000000000560918357034, -0.0000000000000000000000000000000000560918331764]",
+   "threshold": "-0.0000000000000000000000000000000000560",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "-0.000000000000000000000000000000000056091938230492",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_high_interval_audit.md",
+    "lines": "381-384",
+    "text": "\\Xi(3.45469994120483429882370181607027361)\n&<-5.60\\cdot10^{-35},\\\\\n\\Xi(3.45469994120483429882370181607027378)\n&> 6.16\\cdot10^{-35}."
+   },
+   "seconds": 0.001
+  },
+  {
+   "id": "HT-2",
+   "statement": "Xi(r_hi) > 6.16e-35",
+   "backend": "bigint1e-48",
+   "lhs": "[0.0000000000000000000000000000000000616287394558, 0.0000000000000000000000000000000000616287419791]",
+   "threshold": "0.0000000000000000000000000000000000616",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.000000000000000000000000000000000061628844502508",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "HT-5",
+   "statement": "k(r_lo) > 4.47555534527121681987709617661282644",
+   "backend": "bigint1e-48",
+   "lhs": "[4.4755553452712168198770961766128264452570057249, 4.4755553452712168198770961766128264452570057326]",
+   "threshold": "4.47555534527121681987709617661282644",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "4.475555345271216819877096176612826445257105740298",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_high_interval_audit.md",
+    "lines": "33-35",
+    "text": "4.47555534527121681987709617661282644\n&<k_\\Xi:=k(r_\\Xi)\\\\\n&<4.47555534527121681987709617661282663."
+   },
+   "seconds": 0
+  },
+  {
+   "id": "HT-5",
+   "statement": "k(r_hi) < 4.47555534527121681987709617661282663",
+   "backend": "bigint1e-48",
+   "lhs": "[4.4755553452712168198770961766128266243229356760, 4.4755553452712168198770961766128266243229356837]",
+   "threshold": "4.47555534527121681987709617661282663",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "4.475555345271216819877096176612826624322835668238",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "HT-6",
+   "statement": "k(4.35573) > 5.5240274816872787",
+   "backend": "bigint1e-48",
+   "lhs": "[5.524027481687278745936428512387, 5.524027481687278745936428512387]",
+   "threshold": "5.5240274816872787",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "5.524027481687278745936428512387852408057535135972",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_high_interval_audit.md",
+    "lines": "52-54",
+    "text": " k(4.35573)\n >5.5240274816872787\n >5.52401716487163."
+   },
+   "seconds": 0
+  },
+  {
+   "id": "HT-6",
+   "statement": "5.5240274816872787 > 5.52401716487163",
+   "backend": "exact",
+   "control": {
+    "decided": "CERTIFIED",
+    "refused": false,
+    "planted": "planted: > 5.52402716487163"
+   },
+   "verdict": "REFUSED (control accepted: instrument broken)"
+  },
+  {
+   "id": "HT-13",
+   "statement": "M0(3.45469) >= 1.8354745014437997796 (printed prefix)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8354745014437997796203853185650508008454009931, 1.8354745014437997796203853185650508008454010779]",
+   "threshold": "1.8354745014437997796",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.835474501443799779620385318565050800845501162751",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_high_interval_audit.md",
+    "lines": "424-428",
+    "text": "M_0(3.45469)\n&=1.8354745014437997796\\ldots>D,\\\\\nM_0(4.35573)\n&=1.8416885999328365283\\ldots>D.\n\\end{aligned}"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "HT-13",
+   "statement": "M0(3.45469) < 1.8354745014437997797",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8354745014437997796203853185650508008454009931, 1.8354745014437997796203853185650508008454010779]",
+   "threshold": "1.8354745014437997797",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "1.835474501443799779620385318565050800845300908360",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "HT-13",
+   "statement": "M0(4.35573) >= 1.8416885999328365283 (printed prefix)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8416885999328365283337579075452999287445855168, 1.8416885999328365283337579075452999287445856600]",
+   "threshold": "1.8416885999328365283",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.841688599932836528333757907545299928744685803182",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "HT-13",
+   "statement": "M0(4.35573) < 1.8416885999328365284",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8416885999328365283337579075452999287445855168, 1.8416885999328365283337579075452999287445856600]",
+   "threshold": "1.8416885999328365284",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "1.841688599932836528333757907545299928744485373681",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "HT-13",
+   "statement": "M0(3.45469) > D",
+   "backend": "bigint1e-48",
+   "lhs": "[0.0010440256811380685296316, 0.0010440256811380685296316]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.001044025681138068529631683440264657824620294051",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "HT-13",
+   "statement": "M0(4.35573) > D",
+   "backend": "bigint1e-48",
+   "lhs": "[0.0072581241701748172430042, 0.0072581241701748172430042]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.007258124170174817243004272420513785723804934482",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "HT-16",
+   "statement": "[k_Xi, 5.52401716487163] u [5.52401716487163, inf) = [k_Xi, inf) (k_Xi < 5.52401716487163 by HT-5)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: a gap"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_high_interval_audit.md",
+    "lines": "72-75",
+    "text": " &[k_\\Xi,\\,5.52401716487163]\n \\ \\cup\\\n [5.52401716487163,\\,\\infty)\\\\\n &\\hspace{42mm}=[k_\\Xi,\\infty)."
+   }
+  },
+  {
+   "id": "HT-17",
+   "statement": "r_* (BUD-C C6 certified bracket) >= 3.6606599224103889 (printed prefix)",
+   "backend": "bigint1e-48",
+   "lhs": "[3.6606599224103889297925119199297050125283900000, 3.6606599224103889297925119199297050125284000000]",
+   "threshold": "3.6606599224103889",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "3.660659922410388929792511919929705012528510000000",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_abel.md",
+    "lines": "196-197",
+    "text": " r=r_*=3.6606599224103889\\ldots,\\qquad\n k=k_*=4.698711274850896\\ldots."
+   },
+   "seconds": 0.001
+  },
+  {
+   "id": "HT-17",
+   "statement": "r_* (BUD-C C6 certified bracket) < 3.6606599224103890",
+   "backend": "bigint1e-48",
+   "lhs": "[3.6606599224103889297925119199297050125283900000, 3.6606599224103889297925119199297050125284000000]",
+   "threshold": "3.6606599224103890",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "3.660659922410388929792511919929705012528280000000",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "HT-17",
+   "statement": "k_* = k(r_*) >= 4.698711274850896 (printed prefix)",
+   "backend": "bigint1e-48",
+   "lhs": "[4.6987112748508944025463800651595659461426283274, 4.6987112748508944025463800651595659461427947585]",
+   "threshold": "4.698711274850896",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "4.698711274850894402546380065159565946143061189741",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "REFUTED",
+   "seconds": 0
+  },
+  {
+   "id": "HT-17",
+   "statement": "k_* = k(r_*) < 4.698711274850897",
+   "backend": "bigint1e-48",
+   "lhs": "[4.6987112748508944025463800651595659461426283274, 4.6987112748508944025463800651595659461427947585]",
+   "threshold": "4.698711274850897",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "4.698711274850894402546380065159565946142361896261",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "HT-18",
+   "statement": "Xi(r_*) >= 0.1323104 (printed prefix)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.1323104877981247695232421213214067008531606408, 0.1323104877981247695232421213214067008610723654]",
+   "threshold": "0.1323104",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.132310487798124769523242121321406700869084090120",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_abel.md",
+    "lines": "885-897",
+    "text": " \\Xi(r_*)=0.1323104\\ldots>0.\n\\tag{8.13}\n\\]\n\nThe 320-bit Arb program `certify_quantile_adjoint_candidate.py` proves\nthe stronger outward-rounded statement\n\n\\[\n \\Xi(r_*)>0.12\n\\tag{8.14}\n\\]\n\nthroughout the independently isolated \\(r_*\\)-box.  It also certifies"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "HT-18",
+   "statement": "Xi(r_*) < 0.1323105",
+   "backend": "bigint1e-48",
+   "lhs": "[0.1323104877981247695232421213214067008531606408, 0.1323104877981247695232421213214067008610723654]",
+   "threshold": "0.1323105",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "0.132310487798124769523242121321406700845148916182",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "HT-18",
+   "statement": "Xi > 0.12 on the r_* bracket",
+   "backend": "bigint1e-48",
+   "lhs": "[0.1323104877981247695232421, 0.1323104877981247695232421]",
+   "threshold": "0.12",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.132310487798124769523242121321406700869084090120",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "HT-11",
+   "statement": "L(C) = (C/pi) int_0^{pi/C} log(2 sin(t/2)) dt = -(C/pi) Cl2(pi/C), since Cl2(a) = -int_0^a log(2 sin(t/2)) dt; hence Cl2'(a) = -log(2 sin(a/2))",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: +(C/pi) Cl2"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_high_interval_audit.md",
+    "lines": "330-348",
+    "text": "\\[\n\\mathcal L(C)\n=-\\frac C\\pi\\operatorname{Cl}_2(\\pi/C).\n\\tag{4.5}\n\\]\n\nThe identity follows first for \\(|z|<1\\) from the absolutely convergent\npower series for \\(\\operatorname{Li}_2(z)\\), and then on the upper unit\nsemicircle by radial convergence. The path stays away from the principal\npolylogarithm cut. Arb/Acb evaluates (4.4) directly with outward rounding;\nthere is no omitted Fourier tail.\n\nFor the derivative audit the elementary identity\n\n\\[\n\\operatorname{Cl}_2'(a)\n=-\\log\\left(2\\sin\\frac a2\\right)\n\\tag{4.6}\n\\]"
+   }
+  },
+  {
+   "id": "HT-3",
+   "statement": "Xi'(r) > 0 on [3.45469, 4.35573] (our jets; Cl2' = -log(2 sin(a/2)))",
+   "backend": "double",
+   "control": {
+    "planted": "Xi'(r) > 0.5 on the same range (false: his minimum is 0.3225)",
+    "refused": true,
+    "boxes": 198364,
+    "stopped": "unresolved"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 7400,
+   "worst": {
+    "m": 0.0000034060098648147626,
+    "U": [
+     4.137728377777778,
+     4.137978666666667
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_quantile_adjoint_high_interval_audit.md",
+    "lines": "363-374",
+    "text": "\\[\n\\boxed{\\Xi'(r)>0}\n\\tag{4.8}\n\\]\n\non the whole interval. The smallest certified lower endpoint returned by\nthe derivative cover was\n\n\\[\n\\Xi'(r)>0.3224956913618370890.\n\\tag{4.9}\n\\]"
+   },
+   "seconds": 499.323
+  },
+  {
+   "id": "HT-7",
+   "statement": "w(d0) = k + 1 - k/T > 0 on [3.45469, 4.35573]",
+   "backend": "double",
+   "control": {
+    "planted": "w(d0) > 1 (false: about 0.71)",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 90,
+   "worst": {
+    "m": 0.7070025012894621,
+    "U": [
+     3.45469,
+     3.4647015555555556
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_quantile_adjoint_high_interval_audit.md",
+    "lines": "116-123",
+    "text": " w(d_0)=k+1-\\frac{k}{T}>0\n\\tag{2.1}\n\\]\n\non every parameter cell. Its smallest returned enclosure was\n\n\\[\n w(d_0)\\in[0.708\\mathbin{+/-}2.74\\cdot10^{-4}]."
+   },
+   "seconds": 0.394
+  },
+  {
+   "id": "HT-8",
+   "statement": "root boxes: G_z < 0 on the u-box and G_z > 0 on the v-box, uniformly on every r-box of [3.45469, 4.35573]",
+   "backend": "double",
+   "control": {
+    "planted": "G_z < 0 on the v-box (false)",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 900,
+   "worst": {
+    "m": 0.48070735219884736,
+    "U": [
+     3.45469,
+     3.4556911555555554
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_quantile_adjoint_high_interval_audit.md",
+    "lines": "158-190",
+    "text": "Every root box was accepted only after Arb proved the four endpoint signs\n\n\\[\n\\begin{array}{ll}\nG(r,u_-)>0,&G(r,u_+)<0,\\\\\nG(r,v_-)<0,&G(r,v_+)>0,\n\\end{array}\n\\tag{2.7}\n\\]\n\nuniformly on the complete \\(r\\)-cell, together with\n\n\\[\nG_z(r,[u_-,u_+])<0,\\qquad\nG_z(r,[v_-,v_+])>0.\n\\tag{2.8}\n\\]\n\nHere\n\n\\[\nG_z=1-\\frac{A\\sinh r}{\\cosh r-\\cosh z}.\n\\tag{2.9}\n\\]\n\nThe smallest returned simplicity enclosures were\n\n\\[\n -G_z(r,u)\\in[0.484\\mathbin{+/-}5.10\\cdot10^{-4}],\n\\qquad\n G_z(r,v)\\in[2.92\\mathbin{+/-}4.97\\cdot10^{-3}].\n\\tag{2.10}\n\\]"
+   },
+   "seconds": 2.001
+  },
+  {
+   "id": "HT-9",
+   "statement": "h'(x)w(x) - h(x)w'(x) > 0 on [3.45469, 4.35573] x {x(theta): theta in [0, pi]} (so b_max = b(2))",
+   "backend": "double",
+   "control": {
+    "planted": "the same numerator > 1 (false: his smallest is 0.22)",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 44640,
+   "worst": {
+    "m": 0.02690868394784845,
+    "X": [
+     3.45469,
+     3.4596957777777777
+    ],
+    "Y": [
+     3.043417883165112,
+     3.0679615757712826
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_quantile_adjoint_high_interval_audit.md",
+    "lines": "262-288",
+    "text": " h'(x)w(x)-h(x)w'(x)>0\n\\tag{3.4}\n\\]\n\non a product cover of all parameter cells and all\n\\(\\theta\\)-cells, where\n\n\\[\nx=1+T^2-(1-T^2)\\cos\\theta,\\qquad0\\le\\theta\\le\\pi.\n\\tag{3.5}\n\\]\n\nThe smallest returned enclosure for the numerator in (3.4) was\n\n\\[\n [0.22\\mathbin{+/-}6.59\\cdot10^{-3}]>0.\n\\tag{3.6}\n\\]\n\nTherefore\n\n\\[\n\\boxed{b_{\\max}=b(2)}\n\\tag{3.7}\n\\]\n\nthroughout the audited interval. No sampled maximization is used."
+   },
+   "seconds": 99.306
+  },
+  {
+   "id": "HT-10",
+   "statement": "T - A > 0 on [3.45469, 4.35573] (so A' = (T-A)/r > 0 and k' = A'/(1-A)^2 > 0)",
+   "backend": "double",
+   "control": {
+    "planted": "A - T > 0 (false)",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 90,
+   "worst": {
+    "m": 0.12136262886778162,
+    "U": [
+     3.45469,
+     3.4647015555555556
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_quantile_adjoint_high_interval_audit.md",
+    "lines": "198-216",
+    "text": "\\boxed{\nz'(r)=\n\\frac{\n \\dfrac{A'}A z\n -\\dfrac{A\\sinh z}{\\cosh r-\\cosh z}\n}{\n 1-\\dfrac{A\\sinh r}{\\cosh r-\\cosh z}\n},\n\\qquad\nA'=\\frac{T-A}{r}.\n}\n\\tag{2.11}\n\\]\n\nSince \\(T>A\\), this also proves\n\n\\[\nk'(r)=\\frac{A'}{(1-A)^2}>0.\n\\tag{2.12}"
+   },
+   "seconds": 0.379
+  },
+  {
+   "id": "HT-10",
+   "statement": "z'(r) = ((A'/A) z - A sinh z/(cosh r - cosh z))/(1 - A sinh r/(cosh r - cosh z)), A' = (T-A)/r: his formula equals our implicit derivative -G_r/G_z at r = 3.5, 4.0 for z = u, v",
+   "samples": [
+    {
+     "r": "3.5",
+     "z": "u",
+     "his": "[1.12613464525, 1.12613464525]",
+     "ours": "[1.12613464525, 1.12613464525]"
+    },
+    {
+     "r": "3.5",
+     "z": "v",
+     "his": "[0.994744127764, 0.994744127764]",
+     "ours": "[0.994744127764, 0.994744127764]"
+    },
+    {
+     "r": "4.0",
+     "z": "u",
+     "his": "[1.06564185757, 1.06564185757]",
+     "ours": "[1.06564185757, 1.06564185757]"
+    },
+    {
+     "r": "4.0",
+     "z": "v",
+     "his": "[1.00107942422, 1.00107942422]",
+     "ours": "[1.00107942422, 1.00107942422]"
+    }
+   ],
+   "control": {
+    "planted": "his formula + 0.01",
+    "refused": true
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "HT-1",
+   "verdict": "CERTIFIED",
+   "why": "Xi(r_lo) < 0 < Xi(r_hi) (HT-2) and Xi' > 0 on [3.45469, 4.35573] (HT-3), which contains the bracket: one zero r_Xi inside",
+   "source": {
+    "file": "clean_quantile_adjoint_high_interval_audit.md",
+    "lines": "22-24",
+    "text": "3.45469994120483429882370181607027361\n&<r_\\Xi\\\\\n&<3.45469994120483429882370181607027378,"
+   }
+  },
+  {
+   "id": "HT-4",
+   "verdict": "CERTIFIED",
+   "why": "Xi >= 0 on [r_Xi, 4.35573] from HT-2 and HT-3",
+   "source": {
+    "file": "clean_quantile_adjoint_high_interval_audit.md",
+    "lines": "43-46",
+    "text": " \\Xi(r)\\ge0\n \\qquad\n (r_\\Xi\\le r\\le4.35573).\n\\tag{1.3}"
+   }
+  },
+  {
+   "id": "HT-19",
+   "statement": "b increasing at r_* (h'w - hw' > 0 over the BUD-C C6 r_* bracket x theta in [0, pi])",
+   "backend": "double",
+   "control": {
+    "planted": "numerator > 1 (false)",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 16,
+   "worst": {
+    "m": 0.2223494974870388,
+    "X": [
+     3.660659922410389,
+     3.6606599224103893
+    ],
+    "Y": [
+     2.552544031041707,
+     2.748893571891069
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_quantile_adjoint_abel.md",
+    "lines": "897-899",
+    "text": "throughout the independently isolated \\(r_*\\)-box.  It also certifies\nthat \\(b\\) is increasing on \\(K\\), so \\(b_{\\max}=b(2)\\), rather than\nusing a sampled maximization."
+   },
+   "seconds": 0.033
+  },
+  {
+   "id": "HT-12",
+   "verdict": "R",
+   "why": "decided elsewhere (D3, BUD-C; high-k HK-20/21/33/34/36)",
+   "source": null
+  },
+  {
+   "id": "HT-14",
+   "verdict": "R",
+   "why": "decided elsewhere (D3, BUD-C; high-k HK-20/21/33/34/36)",
+   "source": null
+  },
+  {
+   "id": "HT-15",
+   "verdict": "R",
+   "why": "decided elsewhere (D3, BUD-C; high-k HK-20/21/33/34/36)",
+   "source": null
+  },
+  {
+   "id": "TL-1",
+   "statement": "k(2751/1000) >= 3.831977515913131316763844804343952 (printed prefix)",
+   "backend": "bigint1e-48",
+   "lhs": "[3.8319775159131313167638448043439522418772466137, 3.8319775159131313167638448043439522418772466242]",
+   "threshold": "3.831977515913131316763844804343952",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "3.831977515913131316763844804343952241877346634670",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_uncapped_preflight_audit.md",
+    "lines": "34-37",
+    "text": " k(2.751)\n =\n 3.831977515913131316763844804343952\\ldots\n <3.832."
+   },
+   "seconds": 0
+  },
+  {
+   "id": "TL-1",
+   "statement": "k(2751/1000) < 3.831977515913131316763844804343953",
+   "backend": "bigint1e-48",
+   "lhs": "[3.8319775159131313167638448043439522418772466137, 3.8319775159131313167638448043439522418772466242]",
+   "threshold": "3.831977515913131316763844804343953",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "3.831977515913131316763844804343952241877146603287",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "TL-1",
+   "statement": "k(2751/1000) < 479/125",
+   "backend": "bigint1e-48",
+   "lhs": "[3.8319775159131313167638448, 3.8319775159131313167638448]",
+   "threshold": "3.832",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "3.831977515913131316763844804343952241877146603287",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "TL-2",
+   "statement": "3.832 - k(2.751) > 2.2484086868683236155e-5",
+   "backend": "bigint1e-48",
+   "lhs": "[0.0000224840868686832361551956560477581227, 0.0000224840868686832361551956560477581227]",
+   "threshold": "0.000022484086868683236155",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.000022484086868683236155195656047758122853396713",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_uncapped_preflight_audit.md",
+    "lines": "43-45",
+    "text": " 3.832-k(2.751)\n >\n 2.2484086868683236155\\cdot10^{-5}."
+   },
+   "seconds": 0
+  },
+  {
+   "id": "TL-3",
+   "statement": "34547/10000 - r_Xi,upper = 5.879516570117629818392972622e-8 exactly (AB/PA/RA/RU/PF form \"=\")",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: …623"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_uncapped_preflight_audit.md",
+    "lines": "62-69",
+    "text": "The uncapped right endpoint exceeds the upper end of this bracket by the\nexact positive rational number whose decimal expansion is\n\n\\[\n 3.4547-\n 3.45469994120483429882370181607027378\n =\n 5.879516570117629818392972622\\cdot10^{-8}."
+   }
+  },
+  {
+   "id": "TL-3",
+   "statement": "the paper's (6.6) form \"34547/10000 - r_Xi,upper > 5.879516570117629818392972622e-8\" (strict)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: > twice the value"
+   },
+   "verdict": "REFUTED",
+   "source": {
+    "file": "PAPER",
+    "lines": "606-611",
+    "text": "                                                                                           479\n                       𝑘(2751/1000) = 3.831977515913131316763844804343952 … <                  ,\n                                                                                           125\n                    34547                                                                                 (6.6)\n                          − 𝑟Ξ,upper > 5.879516570117629818392972622 ⋅ 10−8 ,\n                    10000"
+   }
+  },
+  {
+   "id": "TL-4",
+   "statement": "k'(r) > 0 on [2751/1000, 34547/10000]",
+   "backend": "double",
+   "control": {
+    "planted": "k' > 1 (false)",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 64,
+   "worst": {
+    "m": 0.6501380288895955,
+    "U": [
+     2.751,
+     2.7619953125
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_quantile_adjoint_uncapped_preflight_audit.md",
+    "lines": "143-143",
+    "text": "| \\(k'(r)\\) | \\(0.7356284194\\ldots\\) |"
+   },
+   "seconds": 0.147
+  },
+  {
+   "id": "TL-5",
+   "statement": "M0'(r) < 0 on [2751/1000, 34547/10000]",
+   "backend": "double",
+   "control": {
+    "planted": "M0' < 0 on [3.5, 3.8] (false: M0 has its minimum at r_* = 3.6607)",
+    "refused": true,
+    "boxes": 55995,
+    "stopped": "unresolved"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 1798,
+   "worst": {
+    "m": 0.000001356915610387088,
+    "U": [
+     3.1288389204545455,
+     3.129838494318182
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_quantile_adjoint_uncapped_preflight_audit.md",
+    "lines": "80-84",
+    "text": "The independent one-cut derivative checker covers the complete\n\\(r\\)-interval in 704 outward-rounded boxes and proves that \\(M_0\\) is\ndecreasing.  Consequently the convex hull of the two endpoint\nenclosures used by `build_platform` contains \\(M_0(r)\\) on every\nplatform box."
+   },
+   "seconds": 122.938
+  },
+  {
+   "id": "TL-6",
+   "statement": "M0(3.4547) - D_upper > 0.0010439180995380140886 (D_upper = his largest printed, 1.834…145)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.0010439181348305854516588332137050067624, 0.0010439181348305854516588332137050067624]",
+   "threshold": "0.0010439180995380140886",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.001043918134830585451658833213705006762503147157",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_uncapped_preflight_audit.md",
+    "lines": "89-95",
+    "text": " M_0(3.4547)-D_{\\rm upper}\n >\n 0.0010439180995380140886.\n\\]\n\nIn particular the uniform reserve \\(m_-=0.001\\) is valid, with certified\nslack greater than \\(4.39180995\\cdot10^{-5}\\)."
+   },
+   "seconds": 0
+  },
+  {
+   "id": "TL-6",
+   "statement": "0.0010439180995380140886 - 0.001 > 4.39180995e-5",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: > 4.49e-5"
+   },
+   "verdict": "REFUTED"
+  },
+  {
+   "id": "TL-7",
+   "statement": "K = g+[-log(2d-/w+^2) + 2(1 + log 2) + log(g+/2)], d- = 0.10, w+ = 1.50, g+ = 1 >= 5.11351530921037444797 (printed prefix)",
+   "backend": "bigint1e-48",
+   "lhs": "[5.1135153092103744479740176856130624807450823350, 5.1135153092103744479740176856130624807450823361]",
+   "threshold": "5.11351530921037444797",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "5.113515309210374447974017685613062480745182337242",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_uncapped_preflight_audit.md",
+    "lines": "97-116",
+    "text": "Equation (9.40) gives\n\n\\[\n K=\n g_+\\left[\n -\\log\\frac{2d_-}{w_+^2}\n +2(1+\\log2)+\\log\\frac{g_+}{2}\n \\right].\n\\]\n\nSubstitution of the certified coarse constants\n\n\\[\n d_-=0.10,\\qquad w_+=1.50,\\qquad g_+=1\n\\]\n\ngives\n\n\\[\n K=5.11351530921037444797\\ldots<5.2."
+   },
+   "seconds": 0
+  },
+  {
+   "id": "TL-7",
+   "statement": "K = g+[-log(2d-/w+^2) + 2(1 + log 2) + log(g+/2)], d- = 0.10, w+ = 1.50, g+ = 1 < 5.11351530921037444798",
+   "backend": "bigint1e-48",
+   "lhs": "[5.1135153092103744479740176856130624807450823350, 5.1135153092103744479740176856130624807450823361]",
+   "threshold": "5.11351530921037444798",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "5.113515309210374447974017685613062480744982333918",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "TL-7",
+   "statement": "K < 5.2",
+   "backend": "bigint1e-48",
+   "lhs": "[5.1135153092103744479740176, 5.1135153092103744479740176]",
+   "threshold": "5.2",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "5.113515309210374447974017685613062480744982333918",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "TL-8",
+   "statement": "5.2 * 10^-4 = 0.00052 < 0.001, slack 0.00048 (exact)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: slack 0.00049"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_uncapped_preflight_audit.md",
+    "lines": "119-125",
+    "text": "With \\(q_0=10^{-4}\\),\n\n\\[\n 5.2q_0=0.00052<0.001,\n\\]\n\nwith exact slack \\(0.00048\\).  Hence the universal estimate"
+   }
+  },
+  {
+   "id": "TL-9",
+   "statement": "m_alpha > 0, m_beta > 0, alpha < d0, beta < d0 on [2751/1000, 34547/10000]",
+   "backend": "double",
+   "control": {
+    "planted": "beta < 1 (false: beta is about 1.03-1.09)",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 64,
+   "worst": {
+    "m": 0.22862177237571366,
+    "U": [
+     3.4437046875,
+     3.4547
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_quantile_adjoint_uncapped_preflight_audit.md",
+    "lines": "147-150",
+    "text": "\\[\n m_\\alpha,m_\\beta>0,\\qquad\n \\alpha,\\beta<d_0.\n\\]"
+   },
+   "seconds": 0.147
+  },
+  {
+   "id": "TL-10",
+   "statement": "T, k, d0 increase and alpha, beta, m_alpha, m_beta, C decrease on [2751/1000, 34547/10000] (derivative signs, our jets)",
+   "backend": "double",
+   "control": {
+    "planted": "alpha increases (false)",
+    "refused": true,
+    "boxes": 5,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 1452,
+   "worst": {
+    "m": 0.000006414256605746792,
+    "U": [
+     3.0519966796875,
+     3.05337109375
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_quantile_adjoint_uncapped_reaudit.md",
+    "lines": "244-248",
+    "text": "The endpoint hulls in lines 149--172 rely on global monotonicity.  The\npreflight verifies, on 4096 exact \\(r\\)-cells, that \\(T,k,d_0\\) increase\nand that \\(\\alpha,\\beta,m_\\alpha,m_\\beta,C\\) decrease.  The separate\none-cut checker proves \\(M_0'(r)<0\\).  Thus the endpoint unions really\nenclose the corresponding fields on every adaptive \\(r\\)-box."
+   },
+   "seconds": 3.313
+  },
+  {
+   "id": "TL-12a",
+   "statement": "d0 - 1 >= 0.5485874079 (his certified lower endpoint, truncated) on [2751/1000, 34547/10000]",
+   "backend": "double",
+   "control": {
+    "planted": "threshold + 0.01",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 82,
+   "worst": {
+    "m": 3.049149821521269e-11,
+    "U": [
+     2.751,
+     2.7510214752197264
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_quantile_adjoint_uncapped_preflight_audit.md",
+    "lines": "131-143",
+    "text": "The preflight checks 4096 exact rational \\(r\\)-cells.  The quantities\nreported below are margins over the coarse constants, not the constants\nthemselves:\n\n| check | certified lower endpoint |\n|---|---:|\n| \\(d_0-1\\) | \\(0.5485874079\\ldots\\) |\n| \\((1-T^2)-0.10\\) | \\(0.0187634724\\ldots\\) |\n| \\(w(d_0)-0.40\\) | \\(0.0770147124\\ldots\\) |\n| \\(1.50-w(2)\\) | \\(0.0398045450\\ldots\\) |\n| \\(0.38-h(2)\\) | \\(0.0173013372\\ldots\\) |\n| \\(w(d_0)-h(2)\\) | \\(0.1143160497\\ldots\\) |\n| \\(k'(r)\\) | \\(0.7356284194\\ldots\\) |"
+   },
+   "seconds": 0.36
+  },
+  {
+   "id": "TL-12b",
+   "statement": "(1 - T^2) - 0.10 >= 0.0187634724 (his certified lower endpoint, truncated) on [2751/1000, 34547/10000]",
+   "backend": "double",
+   "control": {
+    "planted": "threshold + 0.01",
+    "refused": true,
+    "boxes": 118,
+    "stopped": "unresolved"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 80,
+   "worst": {
+    "m": 3.401411097225804e-12,
+    "U": [
+     3.454657049560547,
+     3.4547
+    ]
+   },
+   "failed_at": null,
+   "source": null,
+   "seconds": 0.884
+  },
+  {
+   "id": "TL-12c",
+   "statement": "w(d0) - 0.40 >= 0.0770147124 (his certified lower endpoint, truncated) on [2751/1000, 34547/10000]",
+   "backend": "double",
+   "control": {
+    "planted": "threshold + 0.01",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 68,
+   "worst": {
+    "m": 0.00005608437093243546,
+    "U": [
+     2.751,
+     2.7537488281249995
+    ]
+   },
+   "failed_at": null,
+   "source": null,
+   "seconds": 0.303
+  },
+  {
+   "id": "TL-12d",
+   "statement": "1.50 - w(2) >= 0.0398045450 (his certified lower endpoint, truncated) on [2751/1000, 34547/10000]",
+   "backend": "double",
+   "control": {
+    "planted": "threshold + 0.01",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 68,
+   "worst": {
+    "m": 0.00006174006040896712,
+    "U": [
+     2.751,
+     2.7537488281249995
+    ]
+   },
+   "failed_at": null,
+   "source": null,
+   "seconds": 0.294
+  },
+  {
+   "id": "TL-12e",
+   "statement": "0.38 - h(2) >= 0.0173013372 (his certified lower endpoint, truncated) on [2751/1000, 34547/10000]",
+   "backend": "double",
+   "control": {
+    "planted": "threshold + 0.01",
+    "refused": true,
+    "boxes": 2,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 82,
+   "worst": {
+    "m": 0.00001347478292022461,
+    "U": [
+     2.751,
+     2.7511718017578124
+    ]
+   },
+   "failed_at": null,
+   "source": null,
+   "seconds": 0.375
+  },
+  {
+   "id": "TL-12f",
+   "statement": "w(d0) - h(2) >= 0.1143160497 (his certified lower endpoint, truncated) on [2751/1000, 34547/10000]",
+   "backend": "double",
+   "control": {
+    "planted": "threshold + 0.01",
+    "refused": true,
+    "boxes": 3,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 74,
+   "worst": {
+    "m": 0.00007994535526542612,
+    "U": [
+     2.751,
+     2.7516872070312495
+    ]
+   },
+   "failed_at": null,
+   "source": null,
+   "seconds": 0.353
+  },
+  {
+   "id": "TL-12g",
+   "statement": "k'(r) >= 0.7356284194 (his certified lower endpoint, truncated) on [2751/1000, 34547/10000]",
+   "backend": "double",
+   "control": {
+    "planted": "threshold + 0.01",
+    "refused": true,
+    "boxes": 5,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 190,
+   "worst": {
+    "m": 0.00013814773585807405,
+    "U": [
+     2.7527180175781245,
+     2.7530616210937495
+    ]
+   },
+   "failed_at": null,
+   "source": null,
+   "seconds": 0.459
+  },
+  {
+   "id": "TL-13",
+   "verdict": "CERTIFIED",
+   "why": "0.40 <= w <= 1.50, 0 <= h <= 0.38, g = h/w <= 1 on the platform: w_x = 2kT/x^2 > 0 and h_x = m_a/(x-a)^2 + m_b/(x-b)^2 > 0 (TL-9) make w, h increasing on [d0, 2], h(d0) = 0 by the definition of C, and TL-12c/d/e/f bound the ends",
+   "source": {
+    "file": "clean_quantile_adjoint_uncapped_preflight_audit.md",
+    "lines": "155-165",
+    "text": " w_x=\\frac{2kT}{x^2}>0,\\qquad\n h_x=\\frac{m_\\alpha}{(x-\\alpha)^2}\n     +\\frac{m_\\beta}{(x-\\beta)^2}>0,\n\\]\n\nthe endpoint checks rigorously imply, on the entire platform,\n\n\\[\n0.40\\le w\\le1.50,\\qquad\n0\\le h\\le0.38,\\qquad\ng=\\frac hw\\le1."
+   }
+  },
+  {
+   "id": "TL-16",
+   "statement": "int_{theta0}^{pi} cos(n theta) d theta = [sin(n theta)/n]_{theta0}^{pi} = -sin(n theta0)/n",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: +sin"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_abel.md",
+    "lines": "2001-2003",
+    "text": " \\int_{\\theta_0}^{\\pi}\\cos(n\\theta)\\,d\\theta\n =-\\frac{\\sin(n\\theta_0)}n\n\\tag{9.67c}"
+   }
+  },
+  {
+   "id": "TL-25",
+   "statement": "the 512 logs carry chunk indices 0..511 exactly once, line 6 interval = line 12 interval",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: an index missing"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_uncapped_terminal_analytic_final_audit.md",
+    "lines": "141-158",
+    "text": "- adjacent rational endpoints agree exactly;\n- the first endpoint is \\(2751/1000\\), the last is \\(34547/10000\\);\n- every cell has exact width \\(7037/5120000\\);\n- the sole source hash and all four dependency declarations are identical\n  to the frozen identities above;\n- exactly one `terminal G cover passed` marker and one final chunk PASS\n  occur in every file;\n- no terminal file contains the obsolete conditional-route marker or a\n  failure marker.\n\nThus the exact seed union is \\(0,\\ldots,511\\), equivalently the contiguous\nclosed \\(r\\)-range stated in the verdict.  The 512 terminal transcripts\ncontain 672592 raw bytes.  As an additional reproducibility fingerprint,\nSHA-256 of the numeric-order concatenation\n`filename || NUL || raw-content || NUL` is\n\n```text\n12c9b509fd8806d0cca23e56c279e7c5935af8091110e78e7c2d8ee44a6b3589"
+   }
+  },
+  {
+   "id": "TL-26",
+   "statement": "adjacent cells share exact rational endpoints; first 2751/1000, last 34547/10000; every width 7037/5120000",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: width 7037/5120001"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "TL-27",
+   "statement": "SHA-256 of the numeric-order concatenation = 12c9b509…; 672592 raw bytes",
+   "tries": {
+    "bare": {
+     "digest": "12c9b509fd8806d0cca23e56c279e7c5935af8091110e78e7c2d8ee44a6b3589",
+     "bytes": 672592
+    },
+    "chunks/": {
+     "digest": "8846a17268c621aaa45cac6c15ade0ba08fb7695fb4233388bf3e0fcf4f59189",
+     "bytes": 672592
+    },
+    "uncapped_ce5eda68_transcripts/chunks/": {
+     "digest": "0bb165b70abadfc7b84c86fd634d926a3e20155d6771639c5effc24eb0381eb7",
+     "bytes": 672592
+    }
+   },
+   "control": {
+    "planted": "digest with one byte appended",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "why": "filename form: bare",
+   "source": {
+    "file": "clean_uncapped_terminal_analytic_final_audit.md",
+    "lines": "150-158",
+    "text": "\nThus the exact seed union is \\(0,\\ldots,511\\), equivalently the contiguous\nclosed \\(r\\)-range stated in the verdict.  The 512 terminal transcripts\ncontain 672592 raw bytes.  As an additional reproducibility fingerprint,\nSHA-256 of the numeric-order concatenation\n`filename || NUL || raw-content || NUL` is\n\n```text\n12c9b509fd8806d0cca23e56c279e7c5935af8091110e78e7c2d8ee44a6b3589"
+   }
+  },
+  {
+   "id": "TL-28",
+   "statement": "named-ledger digest e4410819…",
+   "tries": {
+    "raw": "e441081937fe575794047bcd9fd632f16efeb3c5214c08ebb47f2eabc7384981",
+    "hex": "3cc4473909d799ef839040da463ce0e9f0a926dfd9243035c4dacc14d11054f0",
+    "raw+NUL": "db54fcb6443318a704342fa57cc149495117e2b2e9091c48b49aadb3af93b378",
+    "hex+NUL": "5e2d42ba91c78dc3d2f8ea25745d4e85abae5b4ab04d9f9875e51bf625a9a5fb"
+   },
+   "control": {
+    "planted": "n/a (digest comparison)",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "why": "encoding: raw",
+   "source": {
+    "file": "uncapped_ce5_terminal_ledger_independent_audit.md",
+    "lines": "51-61",
+    "text": "aggregate named-ledger sha256 = e441081937fe575794047bcd9fd632f16efeb3c5214c08ebb47f2eabc7384981\n```\n\nThe named-ledger digest is computed in this exact order:\n\n1. `uncapped_ce5eda68_transcripts/preflight.log`;\n2. `uncapped_ce5eda68_transcripts/chunks/terminal_*.log`, ordered by the\n   parsed exact chunk index `0,...,511`.\n\nFor each entry the digest includes its path relative to the work\ndirectory, a NUL separator, and the raw SHA-256 digest of its contents."
+   }
+  },
+  {
+   "id": "TL-29",
+   "statement": "the 9 pins of FA:30-38 match the release files",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: one hex digit changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_uncapped_terminal_analytic_final_audit.md",
+    "lines": "28-40",
+    "text": "| role | file | SHA-256 |\n|---|---|---|\n| terminal checker | `certify_quantile_adjoint_uncapped.py` | `ce5eda68ea459e651115b9c313709d02dd6455d4cc883dcf27d35fcf2df28e65` |\n| high-\\(\\Xi\\) dependency | `certify_quantile_adjoint_high_interval_audit.py` | `c693c42f886e2983a8305be0e22989f9ba188d16717998d87484d73d8df60d2d` |\n| one-cut dependency | `interval_cert.py` | `9c17b673d6e3092197890b56e4b34687ba96cf665daa0ae60f67944aa7c36949` |\n| standalone preflight | `certify_quantile_adjoint_uncapped_preflight.py` | `9f415dcd6ee7150a92abf2b05180c2d02ba1dcfd22f9a3b28f4b39884c76f522` |\n| hash-locked launcher | `run_quantile_adjoint_uncapped_ce5eda68.py` | `d764451231aee1078b61c35f28660014162e4fcc7ed1cafdb07651c1f52b81db` |\n| canonical analytic proof | `clean_normalized_adjoint_H_sign.md` | `7eff97a3161276f705e63fd6730e5e9a11d435b0e3bbf3b87f627862f2741456` |\n| hostile mixture audit | `clean_normalized_h_terminal_mixture_audit.md` | `d8695a8aaf72a0345a4d00a620e201480a0aabddd2741b43e3c6863f8cc12e3b` |\n| independent kernel audit | `clean_normalized_h_kernel_audit.md` | `a4a03e8b8a6fed18914474040d0927062c9fb6ceb843739c79d08acf64637eaf` |\n| final assembler | `assemble_quantile_adjoint_uncapped_analytic.py` | `0ca13d68baae12171c156b0d5dfed52a146789eabb596d12f539b6e0dc8236f9` |\n\nThe embedded version of the proof in `clean_quantile_adjoint_abel.md`"
+   }
+  },
+  {
+   "id": "TL-30",
+   "statement": "j(y) = log(1-y^2) - int_0^1 log|x^2-y^2| dx = 2 + y log((1-y)/(1+y)): int_0^1 log|x-y| + log(x+y) dx = (1-y)log(1-y) + (1+y)log(1+y) - 2",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: a sign or constant changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_normalized_adjoint_H_sign.md",
+    "lines": "270-276",
+    "text": "\\[\n\\begin{aligned}\nj(y)\n&=\\log(1-y^2)-\\int_0^1\\log|x^2-y^2|\\,dx\\\\\n&=2+y\\log\\frac{1-y}{1+y}.\n\\end{aligned}\n\\tag{2.11}"
+   }
+  },
+  {
+   "id": "TL-31",
+   "statement": "j'(y) = log((1-y)/(1+y)) - 2y/(1-y^2) < 0 on (0,1); int_0^1 j = 2 + int y log(1-y) - int y log(1+y) = 2 - 3/4 - 1/4 = 1",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: a sign or constant changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_normalized_adjoint_H_sign.md",
+    "lines": "279-283",
+    "text": "The function \\(j\\) is decreasing on \\((0,1)\\), and\n\n\\[\n\\int_0^1j(y)\\,dy=1.\n\\tag{2.12}"
+   }
+  },
+  {
+   "id": "TL-32",
+   "statement": "I(x) = int_0^1 log|x^2 - y^2| dy = (1-x)log(1-x) + (1+x)log(1+x) - 2 (same antiderivative as TL-30)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: a sign or constant changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_normalized_adjoint_H_sign.md",
+    "lines": "292-293",
+    "text": "I(x)=\\int_0^1\\log|x^2-y^2|\\,dy\n=(1-x)\\log(1-x)+(1+x)\\log(1+x)-2."
+   }
+  },
+  {
+   "id": "TL-33",
+   "statement": "I'(x) = -log(1-x) - 1 + log(1+x) + 1 = log((1+x)/(1-x)) > 0",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: a sign or constant changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_normalized_adjoint_H_sign.md",
+    "lines": "300-300",
+    "text": "I'(x)=\\log\\frac{1+x}{1-x}>0,"
+   }
+  },
+  {
+   "id": "TL-34",
+   "statement": "int_0^1 log(1-y^2) dy = -1 + (2 log 2 - 1) = 2 log 2 - 2; int_0^1 I = -1/4 + (2 log 2 - 3/4) - 2 = 2 log 2 - 3; difference 1",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: a sign or constant changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_normalized_adjoint_H_sign.md",
+    "lines": "308-317",
+    "text": "\\int_0^1\\log(1-y^2)\\,dy=2\\log2-2,\n\\tag{2.15}\n\\]\n\n\\[\n\\int_0^1I(x)\\,dx=2\\log2-3.\n\\tag{2.16}\n\\]\n\nTheir difference is \\(1\\).  This proves (2.1)."
+   }
+  },
+  {
+   "id": "TL-35",
+   "statement": "k(x) = (2 log 2 - 2) - I(x) = 2 log 2 - (1-x)log(1-x) - (1+x)log(1+x); decreasing since I' > 0; int_0^1 k = 1 (TL-34)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: a sign or constant changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_normalized_h_kernel_audit.md",
+    "lines": "356-371",
+    "text": " k(x)\n &:=\n \\int_0^1\n \\log\\frac{1-y^2}{|x^2-y^2|}\\,dy\\\\\n &=2\\log2\n -(1-x)\\log(1-x)\n -(1+x)\\log(1+x).\n\\end{aligned}\n\\tag{2.12}\n\\]\n\nAgain \\(k\\) is strictly decreasing and\n\n\\[\n \\int_0^1k(x)\\,dx=1.\n\\tag{2.13}"
+   }
+  },
+  {
+   "id": "TL-36",
+   "statement": "f_s(t) = t cot(st): f' = cot(st) - st csc^2(st) = (sin(2st)/2 - st)/sin^2(st) < 0; f'' = 2s csc^2(st)(st cot(st) - 1) < 0 for 0 < st < pi",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: a sign or constant changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_normalized_adjoint_H_sign.md",
+    "lines": "166-178",
+    "text": "f_s(t)=t\\cot(st),\\qquad f_s(0)=\\frac1s.\n\\]\n\nFor \\(0<s<\\pi\\) and \\(0\\leq t\\leq1\\),\n\n\\[\nf_s'(t)=\\cot(st)-st\\,\\csc^2(st)<0,\n\\tag{2.5}\n\\]\n\n\\[\nf_s''(t)\n=2s\\,\\csc^2(st)\\bigl(st\\cot(st)-1\\bigr)<0."
+   }
+  },
+  {
+   "id": "TL-37",
+   "statement": "int int log|U^2 - V^2| = int_0^1 I(x) dx = 2 log 2 - 3; log|U^2-V^2| = log|U-V| + log(U+V)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: a sign or constant changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_abel.md",
+    "lines": "1051-1056",
+    "text": " \\int_0^1\\!\\!\\int_0^1\\log|U^2-V^2|\\,dU\\,dV\n &=\n \\int_0^1\\!\\!\\int_0^1\n \\bigl[\\log|U-V|+\\log(U+V)\\bigr]\\,dU\\,dV\\\\\n &=2\\log2-3.\n\\end{aligned}"
+   }
+  },
+  {
+   "id": "TL-39",
+   "statement": "2 sum cos(nx)cos(ny)/n = sum [cos n(x-y) + cos n(x+y)]/n = -log|2 sin((x-y)/2)| - log|2 sin((x+y)/2)| = -log 2 - log|cos x - cos y|",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: a sign or constant changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_normalized_h_terminal_mixture_audit.md",
+    "lines": "111-113",
+    "text": "2\\sum_{n\\ge1}\\frac{\\cos(nx)\\cos(ny)}n\n=-\\log2-\\log|\\cos x-\\cos y|\n\\tag{2.2}"
+   }
+  },
+  {
+   "id": "TL-40",
+   "statement": "2 sum [lambda u_n(v_n - c_n) + v_n(u_n - c_n)]/n = 2(1+lambda)S/(qB) - (2/B) sum c_n(gW_n + H_n)/n (lambda u_n = g W_n/B), i.e. (2/B)((1+lambda)S/q - T)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: a sign or constant changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_normalized_h_terminal_mixture_audit.md",
+    "lines": "73-96",
+    "text": "\\[\n\\boxed{\nH\n=-1-\\lambda\n+2\\sum_{n\\ge1}\n\\frac{\\lambda u_n(v_n-c_n)+v_n(u_n-c_n)}n.\n}\n\\tag{2.1}\n\\]\n\nIndeed, if\n\n\\[\nS=\\sum_{n\\ge1}\\frac{H_nW_n}{n},\\qquad\nT=\\sum_{n\\ge1}\n\\frac{c_n(g(b)W_n+H_n)}n,\n\\]\n\nthe checker formula\n\n\\[\nH=-1-\\lambda+\\frac2B\n\\left(\\frac{(1+\\lambda)S}{q}-T\\right)\n\\]"
+   }
+  },
+  {
+   "id": "PL-4",
+   "statement": "h(d0) = C - m_a/(d0-a) - m_b/(d0-b) = 0 by the definition of C; h'(x) = m_a/(x-a)^2 + m_b/(x-b)^2 > 0",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: a sign or constant changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_abel.md",
+    "lines": "244-249",
+    "text": "\\[\n h(d_0)=0,\\qquad\n h'(x)=\n \\frac{\\zeta_\\alpha{\\cal R}(\\alpha)}{(x-\\alpha)^2}\n \\mathbin{+}\\frac{\\zeta_\\beta{\\cal R}(\\beta)}{(x-\\beta)^2}>0.\n\\tag{2.5}"
+   }
+  },
+  {
+   "id": "PL-7",
+   "statement": "|x(t)-x(f)| = (1-T^2)|cos t - cos f| = ((1-T^2)/2)|2 sin((t-f)/2)||2 sin((t+f)/2)| = c_-|e^{it}-e^{if}||e^{it}-e^{-if}|",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: a sign or constant changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_abel.md",
+    "lines": "776-783",
+    "text": "\\[\n |x(\\theta)-x(\\phi)|\n =c_-|e^{i\\theta}-e^{i\\phi}|\n       |e^{i\\theta}-e^{-i\\phi}|,\n\\qquad\n c_-=\\frac{1-T^2}{2}.\n\\tag{8.2}\n\\]"
+   }
+  },
+  {
+   "id": "PL-3",
+   "statement": "r_0 (BUD-C C1 bracket) >= 2.0904565 (printed prefix)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.0904565070882892592901463420208690067215900000, 2.0904565070882892592901463420208690067216000000]",
+   "threshold": "2.0904565",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.090456507088289259290146342020869006721710000000",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_quantile_adjoint_abel.md",
+    "lines": "159-166",
+    "text": "\\[\n r_0\\tanh(r_0/2)\n =\\log2+2\\log\\cosh(r_0/2),\n\\tag{1.7}\n\\]\n\nnamely \\(r_0=2.0904565\\ldots\\), at which\n\\(k=3.5443034\\ldots\\).  Thus this particular positive zero-platform"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "PL-3",
+   "statement": "r_0 (BUD-C C1 bracket) < 2.0904566",
+   "backend": "bigint1e-48",
+   "lhs": "[2.0904565070882892592901463420208690067215900000, 2.0904565070882892592901463420208690067216000000]",
+   "threshold": "2.0904566",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "2.090456507088289259290146342020869006721480000000",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "PL-3",
+   "statement": "k(r_0) >= 3.5443034 (printed prefix)",
+   "backend": "bigint1e-48",
+   "lhs": "[3.5443034139784917995942317779037360092413311392, 3.5443034139784917995942317779037360092415314209]",
+   "threshold": "3.5443034",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "3.544303413978491799594231777903736009241831702650",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "PL-3",
+   "statement": "k(r_0) < 3.5443035",
+   "backend": "bigint1e-48",
+   "lhs": "[3.5443034139784917995942317779037360092413311392, 3.5443034139784917995942317779037360092415314209]",
+   "threshold": "3.5443035",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "3.544303413978491799594231777903736009241030857544",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "PL-8",
+   "verdict": "CERTIFIED",
+   "why": "0 <= w <= kappa = w(2) on K: w_x > 0 and w(d0) > 0 on both ranges (HT-7, TL-12c)",
+   "source": {
+    "file": "clean_quantile_adjoint_abel.md",
+    "lines": "787-791",
+    "text": "\\[\n 0\\le w(\\theta)\\le\\kappa,\n\\qquad\n \\kappa=w(\\pi)=k+1-kT.\n\\tag{8.3}"
+   }
+  },
+  {
+   "id": "RU-3",
+   "statement": "K_M = 479/125 = 3.832; R_L = 2751/1000; R_R = 34547/10000 (exact)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 3.833"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_final_exact_range_union_audit.md",
+    "lines": "53-62",
+    "text": " K_-:=2.73249433298317,\\quad\n K_M:=\\frac{479}{125},\\quad\n R_L:=\\frac{2751}{1000},\\quad\n R_R:=\\frac{34547}{10000},\n\\]\n\nand\n\n\\[\n K_+:=5.52401716487163."
+   }
+  },
+  {
+   "id": "RU-4",
+   "statement": "2.371245799496 > 2.1 (kappa_SC itself: SK-40)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: > 2.4"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_final_exact_range_union_audit.md",
+    "lines": "67-73",
+    "text": "1. The low assembly covers the exact closed interval\n   \\[\n   1\\le k\\le K_-.\n   \\]\n   Its small-\\(k\\) pieces overlap the \\(k\\ge2.1\\) compactification\n   calculation.  The latter proves that any counterexample in its domain\n   must satisfy the strict inequality \\(k>K_-\\)."
+   }
+  },
+  {
+   "id": "RU-10",
+   "statement": "r_Xi,upper < 34547/10000 < 4.35573, and 3.45469994120483429882370181607027378 < 3.4547 (exact)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: < 3.4546"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_final_exact_range_union_audit.md",
+    "lines": "124-128",
+    "text": "Now let \\(k>K_M\\) and take its unique \\(r>R_L\\).  If \\(r\\le R_R\\), use\nthe transition certificate.  If \\(R_R<r\\le4.35573\\), then\n\\(r>r_\\Xi\\) and use the high-\\(\\Xi\\) theorem.  If \\(r>4.35573\\), use the\ncompact upper cutoff.  Together with the first two pieces, this proves\nthe displayed all-\\(k\\) theorem with no endpoint gap."
+   }
+  },
+  {
+   "id": "RU-11",
+   "statement": "2751/1000 = 2.751 and 34547/10000 = 3.4547 (exact)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "PAPER",
+    "lines": "992-992",
+    "text": "to a unique 𝑟 > 2.751. If 𝑟 ≤ 3.4547, (6.28) and the frozen terminal certificate exclude it. Since"
+   }
+  },
+  {
+   "id": "RU-1",
+   "verdict": "REFUSED (reading)",
+   "why": "class U (computed: T > A on [3.45469, 4.35573] is HT-10; on the transition, k' > 0 is TL-4)",
+   "source": null
+  },
+  {
+   "id": "RU-12",
+   "verdict": "REFUSED (reading)",
+   "why": "class U",
+   "source": null
+  },
+  {
+   "id": "TL-11",
+   "verdict": "REFUSED (reading)",
+   "why": "class U",
+   "source": null
+  },
+  {
+   "id": "TL-14",
+   "verdict": "REFUSED (reading)",
+   "why": "class U",
+   "source": null
+  },
+  {
+   "id": "TL-15",
+   "verdict": "REFUSED (reading)",
+   "why": "class U",
+   "source": null
+  },
+  {
+   "id": "RU-5",
+   "verdict": "R",
+   "why": "restatement; decided under the item it restates",
+   "source": null
+  },
+  {
+   "id": "RU-6",
+   "verdict": "R",
+   "why": "restatement; decided under the item it restates",
+   "source": null
+  },
+  {
+   "id": "RU-7",
+   "verdict": "R",
+   "why": "restatement; decided under the item it restates",
+   "source": null
+  },
+  {
+   "id": "RU-8",
+   "verdict": "R",
+   "why": "restatement; decided under the item it restates",
+   "source": null
+  },
+  {
+   "id": "RU-9",
+   "verdict": "R",
+   "why": "restatement; decided under the item it restates",
+   "source": null
+  },
+  {
+   "id": "RU-14",
+   "verdict": "R",
+   "why": "restatement; decided under the item it restates",
+   "source": null
+  },
+  {
+   "id": "TL-23",
+   "verdict": "PENDING",
+   "why": "the 512-cell ledger runs last (A4 order)",
+   "source": null
+  }
+ ],
+ "sources": {
+  "clean_quantile_adjoint_high_interval_audit.md": "c236a7d7548d2293c331086300b294ef3e77beefe28396b875f4d74b1a6edc92",
+  "clean_quantile_adjoint_abel.md": "a19ad9fce665752e22a1f01671b035ba6c1cfc5914d1ba5033b4193a2b61a179",
+  "clean_quantile_adjoint_uncapped_preflight_audit.md": "92c3a8e04da6210e1a679dd9345d19596aff9b841cfcf57d90fcf9d2fb1058f0",
+  "PAPER": "3bb03be1782eb29c1997eb09ff35edac55b406a3f6c5e4ead70ab21f0f7097a6",
+  "clean_quantile_adjoint_uncapped_reaudit.md": "aa15a4a6ed396475499b9a7facb0278219cba2d4bb2a968265c19882e304fceb",
+  "clean_uncapped_terminal_analytic_final_audit.md": "bc88cec52b71399046555231771da5260b9eaf0e4f3777bbb47d83b9aa0c8fdc",
+  "uncapped_ce5_terminal_ledger_independent_audit.md": "e15e5a23467801fe95b47ddf8dd7ac1165bcf13bd8a2d3dae261433f7e6f786f",
+  "clean_normalized_adjoint_H_sign.md": "7eff97a3161276f705e63fd6730e5e9a11d435b0e3bbf3b87f627862f2741456",
+  "clean_normalized_h_kernel_audit.md": "a4a03e8b8a6fed18914474040d0927062c9fb6ceb843739c79d08acf64637eaf",
+  "clean_normalized_h_terminal_mixture_audit.md": "d8695a8aaf72a0345a4d00a620e201480a0aabddd2741b43e3c6863f8cc12e3b",
+  "clean_final_exact_range_union_audit.md": "a0c3ef2e8cdf65333ba54ca6de5e75fabe227cb653ae81844482ce7c8999a339"
+ },
+ "battery": [
+  {
+   "at": "2026-12-01T15:45:40.774Z",
+   "where": "start",
+   "pct": 65,
+   "state": "discharging"
+  },
+  {
+   "at": "2026-12-01T15:57:52.162Z",
+   "where": "family",
+   "pct": 57,
+   "state": "discharging"
+  }
+ ],
+ "log": [],
+ "out": "/Users/carlostoledo/Projects/cert-machine/corpus/erdos1038-three-proofs/runs/mac-A4-2026-12-01/HT-TL-RU.json",
+ "D": {
+  "enclosure": "[1.8344304757626617110907536351247861430208808775, 1.8344304757626617110907536351247861430208808863]",
+  "D3_json_sha256": "5ca975024fc7b723a5c78b166ea87b421d131ee2c1ea717ab4bdce826bce50d8"
+ },
+ "family_controls": {
+  "HT": "HT-13 prefix 1.8354745014437997796 -> …7896",
+  "TL": "TL-7 prefix 5.11351530921037444797 -> …798",
+  "RU": "RU-10: r_Xi,upper < 3.4546 (digit changed from 3.4547)"
+ },
+ "family_control": {
+  "HT": {
+   "value": "[1.8354745014437997796203853, 1.8354745014437997796203853]",
+   "certified": false
+  },
+  "TL": {
+   "value": "[5.1135153092103744479740176, 5.1135153092103744479740176]",
+   "certified": false
+  },
+  "RU": {
+   "certified": false
+  },
+  "refused": true
+ },
+ "tl29": [
+  {
+   "file": "certify_quantile_adjoint_uncapped.py",
+   "printed": "ce5eda68ea459e651115b9c313709d02dd6455d4cc883dcf27d35fcf2df28e65",
+   "ok": true
+  },
+  {
+   "file": "certify_quantile_adjoint_high_interval_audit.py",
+   "printed": "c693c42f886e2983a8305be0e22989f9ba188d16717998d87484d73d8df60d2d",
+   "ok": true
+  },
+  {
+   "file": "interval_cert.py",
+   "printed": "9c17b673d6e3092197890b56e4b34687ba96cf665daa0ae60f67944aa7c36949",
+   "ok": true
+  },
+  {
+   "file": "certify_quantile_adjoint_uncapped_preflight.py",
+   "printed": "9f415dcd6ee7150a92abf2b05180c2d02ba1dcfd22f9a3b28f4b39884c76f522",
+   "ok": true
+  },
+  {
+   "file": "run_quantile_adjoint_uncapped_ce5eda68.py",
+   "printed": "d764451231aee1078b61c35f28660014162e4fcc7ed1cafdb07651c1f52b81db",
+   "ok": true
+  },
+  {
+   "file": "clean_normalized_adjoint_H_sign.md",
+   "printed": "7eff97a3161276f705e63fd6730e5e9a11d435b0e3bbf3b87f627862f2741456",
+   "ok": true
+  },
+  {
+   "file": "clean_normalized_h_terminal_mixture_audit.md",
+   "printed": "d8695a8aaf72a0345a4d00a620e201480a0aabddd2741b43e3c6863f8cc12e3b",
+   "ok": true
+  },
+  {
+   "file": "clean_normalized_h_kernel_audit.md",
+   "printed": "a4a03e8b8a6fed18914474040d0927062c9fb6ceb843739c79d08acf64637eaf",
+   "ok": true
+  },
+  {
+   "file": "assemble_quantile_adjoint_uncapped_analytic.py",
+   "printed": "0ca13d68baae12171c156b0d5dfed52a146789eabb596d12f539b6e0dc8236f9",
+   "ok": true
+  }
+ ],
+ "counts": {
+  "CERTIFIED": 77,
+  "REFUSED (control accepted: instrument broken)": 1,
+  "REFUTED": 3,
+  "R": 9,
+  "REFUSED (reading)": 5,
+  "PENDING": 1
+ },
+ "family_verdict": {
+  "word": "HT REFUSED / TL(without TL-23) REFUSED / RU REFUSED / PL CERTIFIED",
+  "HT": {
+   "word": "REFUSED",
+   "decided_DSP": 30,
+   "not_certified_DSP": [
+    "HT-6: REFUSED (control accepted: instrument broken)",
+    "HT-17: REFUTED"
+   ],
+   "missing_DSP": [],
+   "U_items_refused_reading": 0,
+   "K_not_constructed": 0
+  },
+  "TL": {
+   "word": "REFUSED",
+   "decided_DSP": 40,
+   "not_certified_DSP": [
+    "TL-3: REFUTED",
+    "TL-6: REFUTED"
+   ],
+   "missing_DSP": [],
+   "U_items_refused_reading": 3,
+   "K_not_constructed": 0
+  },
+  "RU": {
+   "word": "REFUSED",
+   "decided_DSP": 4,
+   "not_certified_DSP": [],
+   "missing_DSP": [],
+   "U_items_refused_reading": 2,
+   "K_not_constructed": 0
+  },
+  "PL": {
+   "word": "CERTIFIED",
+   "decided_DSP": 7,
+   "not_certified_DSP": [],
+   "missing_DSP": [],
+   "U_items_refused_reading": 0,
+   "K_not_constructed": 0
+  }
+ },
+ "seconds": 731.387,
+ "finished": "2026-12-01T15:57:52.146Z",
+ "memory_max_rss_mb": 229
+}

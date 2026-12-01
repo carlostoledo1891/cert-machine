@@ -1,0 +1,1839 @@
+{
+ "family": "HK",
+ "started": "2026-12-01T15:37:59.209Z",
+ "amendments_sha256": "2e1221270e3926c4ab90cfa393ca81529b029cd31494090d2f74103343ad94ab",
+ "seal_a4": "2026-12-01T15:28:36Z A4 sealed at commit 3cfb79edbb82334b0ea0300701d8878373310b86\n2e1221270e3926c4ab90cfa393ca81529b029cd31494090d2f74103343ad94ab  corpus/erdos1038-three-proofs/AMENDMENTS.md\nce317a23afba40f2b5035fe6c528fb4b3f2f36184c86c17319b88c4585a10ccd  corpus/erdos1038-three-proofs/A4-inventory/SK-SEQ.md\n3d89ac94aaf7def63849bdea19e3e28a1add83eb58fe9bf0e51c2baf9beb2600  corpus/erdos1038-three-proofs/A4-inventory/HK.md\n004041ec4ee42cccbb0ffe1dff122d947bad288eefe2ad7eed18e98789965135  corpus/erdos1038-three-proofs/A4-inventory/MID.md\n637886e8204c0f11de21faef465b27755c56fa2f023fa8df01fe4b0d72ddf4a9  corpus/erdos1038-three-proofs/A4-inventory/HT-TL-RU.md\n",
+ "inventory_sha256": {
+  "HK.md": "3d89ac94aaf7def63849bdea19e3e28a1add83eb58fe9bf0e51c2baf9beb2600",
+  "HT-TL-RU.md": "637886e8204c0f11de21faef465b27755c56fa2f023fa8df01fe4b0d72ddf4a9",
+  "MID.md": "004041ec4ee42cccbb0ffe1dff122d947bad288eefe2ad7eed18e98789965135",
+  "SK-SEQ.md": "ce317a23afba40f2b5035fe6c528fb4b3f2f36184c86c17319b88c4585a10ccd"
+ },
+ "code": {
+  "bud2/lib.js": "9418bb0f76aac3779cfa384377c526c8adb4c4f3d40cb6e8f04f112e8b7bd0c8",
+  "bud2/hk.js": "02bbab01a2c4ad713b1594c697d9eeb9dd9dc4f00c4a317961e0b797836ea4c5",
+  "onecut.js": "a6eb27e4460aba18fff46e23fba4d00a8ac567baa066c3a7e172b16ae57ffa93",
+  "hp.js": "9194372b0d70467e4fb21da052db289b9d21fe642c3fce3599569562e99c8b92",
+  "interval/interval.js": "5b25b6f6039ad303d4457106f1165b85f1ed150344759a1cf92aeba64fca4f2e",
+  "interval/transcendental.js": "7d62c491ab6e79a7873f78111f666eb71924b26cc406a8758b91ebd77ad69b79"
+ },
+ "classes": [
+  {
+   "id": "HK-1",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-2",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-3",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-4",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-6",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-7",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-8",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-10",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-11",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-12",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-13",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-14",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-15",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-16",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-17",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-18",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-19",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-5",
+   "cls": "U",
+   "why": "\"the relevant branch\" is not quantified"
+  },
+  {
+   "id": "HK-9",
+   "cls": "A",
+   "why": "its finite part is HK-2; the rest (rho increasing, all k >= k_inf) is analytic"
+  },
+  {
+   "id": "HK-20",
+   "cls": "D",
+   "why": "cover over [21/10, 29/5] (our own boxes)"
+  },
+  {
+   "id": "HK-21",
+   "cls": "D",
+   "why": "cover over [21/10, 29/5] (our own boxes)"
+  },
+  {
+   "id": "HK-47",
+   "cls": "D",
+   "why": "cover over [21/10, 29/5] (our own boxes)"
+  },
+  {
+   "id": "HK-22",
+   "cls": "S",
+   "why": "statement printed; no cell schedule (our own boxes)"
+  },
+  {
+   "id": "HK-23",
+   "cls": "S",
+   "why": "statement printed; no cell schedule (our own boxes)"
+  },
+  {
+   "id": "HK-24",
+   "cls": "D",
+   "why": "D_upper not printed, but the left side increases with r = D_upper - 23/20, so it is decided at Budala's largest printed D_upper (A4 §3 rule)"
+  },
+  {
+   "id": "HK-25",
+   "cls": "U",
+   "why": "turning-point formula, y-range and k-range not printed (SOIC)"
+  },
+  {
+   "id": "HK-26",
+   "cls": "D",
+   "why": "exact identity"
+  },
+  {
+   "id": "HK-27",
+   "cls": "D",
+   "why": "exact identity"
+  },
+  {
+   "id": "HK-28",
+   "cls": "D",
+   "why": "exact identity"
+  },
+  {
+   "id": "HK-29",
+   "cls": "D",
+   "why": "cover (our own boxes; his width 1/1000 not needed)"
+  },
+  {
+   "id": "HK-30",
+   "cls": "D",
+   "why": "cover (our own boxes; his width 1/1000 not needed)"
+  },
+  {
+   "id": "HK-31",
+   "cls": "D",
+   "why": "points and brackets"
+  },
+  {
+   "id": "HK-32",
+   "cls": "D",
+   "why": "points and brackets"
+  },
+  {
+   "id": "HK-33",
+   "cls": "D",
+   "why": "points and brackets"
+  },
+  {
+   "id": "HK-34",
+   "cls": "D",
+   "why": "points and brackets"
+  },
+  {
+   "id": "HK-35",
+   "cls": "D",
+   "why": "points and brackets"
+  },
+  {
+   "id": "HK-36",
+   "cls": "D",
+   "why": "points and brackets"
+  },
+  {
+   "id": "HK-37",
+   "cls": "A",
+   "why": "the assembled cutoff is a logical assembly (READ); its finite constituents are decided; the note treats no k < 2.1"
+  },
+  {
+   "id": "HK-38",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-39",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-40",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-41",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-42",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-43",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-44",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-45",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-46",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-48",
+   "cls": "D",
+   "why": "exact (monotonicity of t/(2k+(k+1)t))"
+  },
+  {
+   "id": "HK-49",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-50",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-51",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-52",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-53",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-54",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-55",
+   "cls": "N",
+   "why": "S:697: \"diagnostics, not certificate inputs\""
+  },
+  {
+   "id": "HK-56",
+   "cls": "N",
+   "why": "S:697: \"diagnostics, not certificate inputs\""
+  },
+  {
+   "id": "HK-57",
+   "cls": "N",
+   "why": "S:697: \"diagnostics, not certificate inputs\""
+  },
+  {
+   "id": "HK-58",
+   "cls": "N",
+   "why": "S:697: \"diagnostics, not certificate inputs\""
+  },
+  {
+   "id": "HK-59",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-60",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-61",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-62",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-63",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-64",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-65",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-66",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-67",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-68",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-69",
+   "cls": "R",
+   "why": "imported from clean_middle_large_atom.md (middle family)"
+  },
+  {
+   "id": "HK-70",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-71",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-72",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-73",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-74",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-75",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-76",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-77",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-78",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-79",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-80",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-81",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-82",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-83",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-84",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-85",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-86",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-87",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-88",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-89",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-90",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-91",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-92",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "A:HK",
+   "cls": "A",
+   "why": "HK.md §6 analytic steps, READ"
+  }
+ ],
+ "items": [
+  {
+   "id": "HK-1",
+   "statement": "k_inf = -log(1+D)/log(D-1) >= 5.75584168281997085429 (printed prefix)",
+   "backend": "bigint1e-48",
+   "lhs": "[5.755841682819970854292061351975, 5.755841682819970854292061351975]",
+   "threshold": "5.75584168281997085429",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "5.755841682819970854292061351975130746098121417011",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "172-174",
+    "text": " k\\ge k_\\infty:=\n -\\frac{\\log(1+D)}{\\log(D-1)}\n =5.75584168281997085429\\ldots .                        \\tag{2.15}"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "HK-1",
+   "statement": "k_inf < 5.75584168281997085430",
+   "backend": "bigint1e-48",
+   "lhs": "[5.755841682819970854292061351975, 5.755841682819970854292061351975]",
+   "threshold": "5.75584168281997085430",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "5.755841682819970854292061351975130746097919634660",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "HK-2",
+   "statement": "(D-1)^{k_inf}(2+(D-1)) = exp(k_inf log(D-1))(1+D) = exp(-log(1+D))(1+D) = 1, exactly, for any D > 1",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: = 2"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "177-177",
+    "text": "Indeed, at \\(k=k_\\infty\\), (2.9) has the root \\(\\rho=D-1\\)."
+   }
+  },
+  {
+   "id": "HK-3",
+   "statement": "y = 2 - a - a^{-k} inverts a^k(m - a) = 1, m = 2 - y",
+   "backend": "exact derivation + double check",
+   "derivation": "a^k(m-a)=1 <=> m-a = a^{-k} <=> y = 2-a-a^{-k}",
+   "samples": [
+    {
+     "at": [
+      2.5,
+      1.1
+     ],
+     "lhs": "[1.00000000000, 1.00000000000]",
+     "rhs": "[1.00000000000, 1.00000000000]"
+    },
+    {
+     "at": [
+      4,
+      1.05
+     ],
+     "lhs": "[1.00000000000, 1.00000000000]",
+     "rhs": "[1.00000000000, 1.00000000000]"
+    }
+   ],
+   "control": {
+    "planted": "a wrong right side",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "122-122",
+    "text": " y=2-a-a^{-k},\\qquad y=2+r-r^{-k}.                      \\tag{2.8}"
+   }
+  },
+  {
+   "id": "HK-4",
+   "statement": "y = 2 + r - r^{-k} inverts r^k(m + r) = 1",
+   "backend": "exact derivation + double check",
+   "derivation": "r^k(m+r)=1 <=> m+r = r^{-k} <=> y = 2+r-r^{-k}",
+   "samples": [
+    {
+     "at": [
+      2.5,
+      0.6
+     ],
+     "lhs": "[1.00000000000, 1.00000000000]",
+     "rhs": "[1.00000000000, 1.00000000000]"
+    },
+    {
+     "at": [
+      4,
+      0.75
+     ],
+     "lhs": "[1.00000000000, 1.00000000000]",
+     "rhs": "[1.00000000000, 1.00000000000]"
+    }
+   ],
+   "control": {
+    "planted": "a wrong right side",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "122-122",
+    "text": " y=2-a-a^{-k},\\qquad y=2+r-r^{-k}.                      \\tag{2.8}"
+   }
+  },
+  {
+   "id": "HK-6",
+   "statement": "a_k(0) = 1 (1^k(2-1) = 1, and x^k(2-x) < 1 on (0,1)); r_k(0) = rho(k) by (2.9)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: a_k(0) = 2"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "129-129",
+    "text": " a_k(0)=1,\\qquad r_k(0)=\\rho(k),\\qquad"
+   }
+  },
+  {
+   "id": "HK-7",
+   "statement": "a_k'(0) = 1/(k-1): dy/da = -1 + k a^{-k-1} = k - 1 at a = 1",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1/k"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "136-136",
+    "text": " a_k'(0)=\\frac1{k-1},\\qquad"
+   }
+  },
+  {
+   "id": "HK-8",
+   "statement": "r_k'(0) = rho/(k(2+rho)+rho): dy/dr = 1 + k r^{-k-1} = 1 + k(2+rho)/rho at r = rho (rho^{-k} = 2+rho)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: rho/(k+rho)"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "137-137",
+    "text": " r_k'(0)="
+   }
+  },
+  {
+   "id": "HK-10",
+   "statement": "2^{2.1}/e > 1 (then 2^k/e >= 1 for k >= 2.1 by monotonicity; z >= x/e since x = z e^{1-z} <= z e for z <= 1)",
+   "backend": "double",
+   "lhs": "[1.577133689840914954061191, 1.577133689840951369376398]",
+   "threshold": "1",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.577133689841988095636793",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "224-225",
+    "text": "is feasible in the range used here: (3.4) is equivalently\n\\(z e^{1-z}=2^k y\\), hence \\(z\\ge2^ky/e\\ge y\\) for \\(k\\ge2.1\\)."
+   },
+   "seconds": 0
+  },
+  {
+   "id": "HK-11",
+   "statement": "exp F(1-z) = 2^{-k} e^{-z} when z e^{-z} = 2^k y/e",
+   "backend": "exact derivation + double check",
+   "derivation": "F(1-z) = [-k log2 + z log(z/y)]/(1-z); log(z/y) = k log2 + z - 1 => F = -k log2 - z",
+   "samples": [
+    {
+     "at": [
+      2.5,
+      0.4
+     ],
+     "lhs": "[-2.13286795140, -2.13286795140]",
+     "rhs": "[-2.13286795140, -2.13286795140]"
+    },
+    {
+     "at": [
+      3.3,
+      0.7
+     ],
+     "lhs": "[-2.98738569585, -2.98738569585]",
+     "rhs": "[-2.98738569585, -2.98738569585]"
+    }
+   ],
+   "control": {
+    "planted": "a wrong right side",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "219-220",
+    "text": "\\[\n R_N\\ge2^{-k}e^{-z}.                                    \\tag{3.5}"
+   }
+  },
+  {
+   "id": "HK-12",
+   "statement": "w^2 F'(w) = k log2 - log((1-w)/y) - w",
+   "backend": "exact derivation + double check",
+   "derivation": "F = N/w, N = -k log2 + (1-w) log((1-w)/y), N' = -log((1-w)/y) - 1; w^2F' = wN' - N",
+   "samples": [
+    {
+     "at": [
+      2.5,
+      0.3,
+      0.1
+     ],
+     "lhs": "[-0.513042197655, -0.513042197655]",
+     "rhs": "[-0.513042197655, -0.513042197655]"
+    },
+    {
+     "at": [
+      4,
+      0.6,
+      0.05
+     ],
+     "lhs": "[0.0931471805599, 0.0931471805600]",
+     "rhs": "[0.0931471805599, 0.0931471805600]"
+    }
+   ],
+   "control": {
+    "planted": "a wrong right side",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "232-234",
+    "text": "\\[\n w^2F'(w)=\n k\\log2-\\log\\frac{1-w}{y}-w.                            \\tag{3.6}"
+   }
+  },
+  {
+   "id": "HK-13",
+   "statement": "d(e^{-z})/dx = -e^{-z}/((1-z)e^{1-z}) = -1/(e(1-z)), decreasing in x (z increases with x on [0,1])",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: -1/e"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "243-247",
+    "text": "\\[\n \\frac{d(e^{-z})}{dx}=-\\frac1{e(1-z)}\n\\]\n\nis decreasing.  Its endpoint chord yields the convenient linear bound"
+   }
+  },
+  {
+   "id": "HK-14",
+   "statement": "e^{-z(x)} >= 1 - (1 - 1/e) x on [0,1]: concave in x (HK-13) and equal to the chord at x = 0 (z = 0) and x = 1 (z = 1)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: >= 1 - x/2"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "249-253",
+    "text": "\\[\n \\boxed{\n R_N\\ge2^{-k}-(1-e^{-1})y\n \\qquad(0\\le y\\le2^{-k}).\n }                                                       \\tag{3.7}"
+   }
+  },
+  {
+   "id": "HK-15",
+   "statement": "y = 0: N = 1, d_1 = 2, q_1 = 1, R_N = e^{-k log 2} = 2^{-k}",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 2^{1-k}"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "256-257",
+    "text": "The case \\(y=0\\) is interpreted directly: all residual mass is at \\(2\\),\nso \\(N=1\\) and \\(R_N=2^{-k}\\)."
+   }
+  },
+  {
+   "id": "HK-16",
+   "statement": "(2.12) + 2 x (3.7): 1 + rho + c_0 y + 2(2^{-k} - (1 - 1/e) y) = 1 + rho + 2^{1-k} + (c_0 - 2(1 - e^{-1})) y",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: coefficient c_0 - (1 - 1/e)"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "264-270",
+    "text": "\\begin{aligned}\n \\mathcal J_k\n &\\ge\n 1+\\rho(k)+2^{1-k}\\\\\n &\\quad+\n \\left(c_0(k)-2(1-e^{-1})\\right)y .\n\\end{aligned}                                           \\tag{4.1}"
+   }
+  },
+  {
+   "id": "HK-17",
+   "statement": "B_0 = value at y = 0; B_1 = 1 + rho + 2^{1-k} + (c_0 - 2 + 2/e) 2^{-k} = 1 + rho + c_0 2^{-k} + 2^{1-k}/e",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: B_1 without 2^{1-k}/e"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "273-279",
+    "text": "The right side is affine in \\(y\\), so its minimum on\n\\([0,2^{-k}]\\) occurs at an endpoint.  Define\n\n\\[\n\\begin{aligned}\n B_0(k)&=1+\\rho(k)+2^{1-k},\\\\\n B_1(k)&=1+\\rho(k)+c_0(k)2^{-k}+\\frac{2^{1-k}}e."
+   }
+  },
+  {
+   "id": "HK-18",
+   "statement": "l_0 <= rho <= u_1, l_2 <= rho for every k > 0: rho^k = 1/(2+rho) with 0 < rho < 1 gives rho^k >= 1/3; then rho^k <= 1/(2+l_0), and rho^k >= 1/(2+u_1)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: rho <= l_0"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "303-304",
+    "text": "\\[\n \\ell_0\\le\\rho\\le u_1,\\qquad \\ell_2\\le\\rho.             \\tag{4.5}"
+   }
+  },
+  {
+   "id": "HK-19",
+   "statement": "rho/(k(2+rho)+rho) > 0 for rho, k > 0",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: < 0"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "307-307",
+    "text": "Dropping the positive \\(\\rho\\)-dependent term in \\(c_0\\), it is enough to"
+   }
+  },
+  {
+   "id": "HK-20",
+   "statement": "1 + l_2(k) + 2^{1-k} > D on [21/10, 29/5]",
+   "backend": "double",
+   "control": {
+    "planted": "the same with D replaced by 1.95",
+    "refused": true,
+    "boxes": 119,
+    "stopped": "unresolved"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 74,
+   "worst": {
+    "m": 0.03566275282689846,
+    "U": [
+     5.75,
+     5.8
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "312-326",
+    "text": " 1+\\ell_2(k)+2^{1-k}&>D,\\\\\n 1+\\ell_2(k)+\\frac{2^{-k}}{k-1}\n +\\frac{2^{1-k}}e&>D.                                  \\tag{4.6}\n\\end{aligned}\n\\]\n\nArb evaluates (4.6) directly on the 74 rational cells of width \\(1/20\\)\ncovering\n\n\\[\n \\frac{21}{10}\\le k\\le\\frac{29}{5}.                    \\tag{4.7}\n\\]\n\nThe worst interval lower endpoint is greater than \\(1.8383\\), still more\nthan \\(0.0038\\) above the certified upper endpoint for \\(D\\).  Therefore"
+   },
+   "seconds": 0.018
+  },
+  {
+   "id": "HK-21",
+   "statement": "1 + l_2(k) + 2^{-k}/(k-1) + 2^{1-k}/e > D on [21/10, 29/5]",
+   "backend": "double",
+   "control": {
+    "planted": "the same with D replaced by 1.95",
+    "refused": true,
+    "boxes": 77,
+    "stopped": "unresolved"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 74,
+   "worst": {
+    "m": 0.0038757919747627323,
+    "U": [
+     4.199999999999999,
+     4.25
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "313-314",
+    "text": " 1+\\ell_2(k)+\\frac{2^{-k}}{k-1}\n +\\frac{2^{1-k}}e&>D.                                  \\tag{4.6}"
+   },
+   "seconds": 0.009
+  },
+  {
+   "id": "HK-47",
+   "statement": "1 + l_2 + 2^{-k}[1/(k-1) + l_2/(2k+(k+1)l_2)] + 2*2^{-k/(71/100)} > D on [21/10, 29/5]",
+   "backend": "double",
+   "control": {
+    "planted": "the same with D replaced by 1.95",
+    "refused": true,
+    "boxes": 72,
+    "stopped": "unresolved"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 94,
+   "worst": {
+    "m": 0.000025039527354664415,
+    "U": [
+     4.199999999999999,
+     4.25
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "466-480",
+    "text": "The Arb checker uses (4.4)--(4.5) and verifies on cells of width \\(1/100\\)\nthat\n\n\\[\n 1+\\ell_2(k)+\n 2^{-k}\\left[\n \\frac1{k-1}+\n \\frac{\\ell_2(k)}\n {2k+(k+1)\\ell_2(k)}\n \\right]\n +2\\,2^{-k/(71/100)}\n >D                                                     \\tag{6.4}\n\\]\n\nthroughout (4.7).  Therefore"
+   },
+   "seconds": 0.01
+  },
+  {
+   "id": "HK-22",
+   "statement": "eps(k) <= 2^{-k} on [2.1, 2.48] (decided strictly)",
+   "backend": "double",
+   "control": {
+    "planted": "the same on [2.1, 2.6] (crosses the sign change)",
+    "refused": true,
+    "boxes": 221,
+    "stopped": "unresolved"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 56,
+   "worst": {
+    "m": 0.00008841174352361424,
+    "U": [
+     2.4724999999999997,
+     2.4749999999999996
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "346-356",
+    "text": "1. If \\(\\varepsilon(k)\\le2^{-k}\\), the separator bound (2.7) contradicts\n   (4.8).\n2. If \\(m_k(2^{-k})\\ge D\\), monotonicity of \\(m_k\\) contradicts (2.14).\n\nLet\n\n\\[\n F(k)=m_k(2^{-k}).                                      \\tag{5.2}\n\\]\n\nThe Arb checker proves the first alternative on \\([2.1,2.48]\\).  On the"
+   },
+   "seconds": 0.005
+  },
+  {
+   "id": "HK-23",
+   "statement": "k log(23/20) + log(2 - 2^{-k} - 23/20) < 0 on [2.48, 2.484]",
+   "backend": "double",
+   "control": {
+    "planted": "the reversed sign",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 8,
+   "worst": {
+    "m": 0.05144217246725601,
+    "U": [
+     2.4835,
+     2.484
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "356-362",
+    "text": "The Arb checker proves the first alternative on \\([2.1,2.48]\\).  On the\nshort bridge \\([2.48,2.484]\\), it uses the fixed rational split\n\\(x=23/20\\), \\(r=D_{\\rm upper}-x\\), and verifies\n\n\\[\n\\begin{aligned}\n k\\log x+\\log(2-2^{-k}-x)&<0,\\\\"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "HK-24",
+   "statement": "k log r + log(2 - 2^{-k} + r) < 0 on [2.48, 2.484], r = D_upper - 23/20, D_upper = 1.834430475762661711090753635124786145 (largest printed; the left side increases in r)",
+   "backend": "double",
+   "control": {
+    "planted": "the reversed sign",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 8,
+   "worst": {
+    "m": 0.02194935416157606,
+    "U": [
+     2.48,
+     2.4805
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "358-363",
+    "text": "\\(x=23/20\\), \\(r=D_{\\rm upper}-x\\), and verifies\n\n\\[\n\\begin{aligned}\n k\\log x+\\log(2-2^{-k}-x)&<0,\\\\\n k\\log r+\\log(2-2^{-k}+r)&<0."
+   },
+   "seconds": 0.001
+  },
+  {
+   "id": "HK-26",
+   "statement": "mu = 2 - 2^{-k} => mu' = (log 2) 2^{-k}",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: mu' = 2^{-k}"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "372-372",
+    "text": "\\(\\mu'(k)=(\\log2)2^{-k}\\).  Implicit differentiation at the two roots gives"
+   }
+  },
+  {
+   "id": "HK-27",
+   "statement": "a' = -(log a + mu'/(mu-a))/(k/a - 1/(mu-a)): implicit differentiation of k log a + log(mu(k) - a) = 0",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: sign flipped"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "376-378",
+    "text": " a'(k)&=\n -\\frac{\\log a+\\mu'/(\\mu-a)}\n {k/a-1/(\\mu-a)},\\\\"
+   }
+  },
+  {
+   "id": "HK-28",
+   "statement": "r' = -(log r + mu'/(mu+r))/(k/r + 1/(mu+r)): implicit differentiation of k log r + log(mu(k) + r) = 0",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: sign flipped"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "379-381",
+    "text": " r'(k)&=\n -\\frac{\\log r+\\mu'/(\\mu+r)}\n {k/r+1/(\\mu+r)}."
+   }
+  },
+  {
+   "id": "HK-29",
+   "statement": "F'(k) < 0 on [2.484, 2.733] (our jets)",
+   "backend": "double",
+   "control": {
+    "planted": "F' > 0 on the same range",
+    "refused": true,
+    "boxes": 2,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 251,
+   "worst": {
+    "m": 0.17843938562780576,
+    "U": [
+     2.732,
+     2.733
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "385-390",
+    "text": "On every rational cell of width \\(1/1000\\), Arb first encloses \\(a,r\\)\nby residual sign changes and then evaluates (5.4).  It certifies\n\n\\[\n\\begin{aligned}\n F'(k)&<0 &&(2.484\\le k\\le2.733),\\\\"
+   },
+   "seconds": 0.069
+  },
+  {
+   "id": "HK-30",
+   "statement": "F'(k) > 0 on [5.5, 5.8] (our jets)",
+   "backend": "double",
+   "control": {
+    "planted": "F' < 0 on the same range",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 300,
+   "worst": {
+    "m": 0.02042755705902934,
+    "U": [
+     5.7989999999999995,
+     5.8
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "385-391",
+    "text": "On every rational cell of width \\(1/1000\\), Arb first encloses \\(a,r\\)\nby residual sign changes and then evaluates (5.4).  It certifies\n\n\\[\n\\begin{aligned}\n F'(k)&<0 &&(2.484\\le k\\le2.733),\\\\\n F'(k)&>0 &&(5.5\\le k\\le5.8)."
+   },
+   "seconds": 0.088
+  },
+  {
+   "id": "HK-31",
+   "statement": "F(2.73249433298317) > D",
+   "backend": "bigint1e-48",
+   "lhs": "[0.000000000000000890188663516187, 0.000000000000000890188663516187]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.000000000000000890188663516187057559124284841627",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "398-402",
+    "text": "\\begin{aligned}\n F(2.73249433298317)&>D,\\\\\n F(2.73249433298318)&<D,\\\\\n F(5.52401716487162)&<D,\\\\\n F(5.52401716487163)&>D."
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "HK-32",
+   "statement": "F(2.73249433298318) < D",
+   "backend": "bigint1e-48",
+   "lhs": "[-0.000000000000000898991662499945, -0.000000000000000898991662499945]",
+   "threshold": "0",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "-0.000000000000000898991662499945156321312768611985",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.001
+  },
+  {
+   "id": "HK-33",
+   "statement": "F(5.52401716487162) < D",
+   "backend": "bigint1e-48",
+   "lhs": "[-0.000000000000000137816765011581, -0.000000000000000137816765011581]",
+   "threshold": "0",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "-0.000000000000000137816765011581449526778716027200",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.001
+  },
+  {
+   "id": "HK-34",
+   "statement": "F(5.52401716487163) > D",
+   "backend": "bigint1e-48",
+   "lhs": "[0.000000000000000075386816681605, 0.000000000000000075386816681605]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.000000000000000075386816681605834155468537895143",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.002
+  },
+  {
+   "id": "HK-35",
+   "verdict": "CERTIFIED",
+   "why": "k_- bracket from HK-29 (F decreasing), HK-31, HK-32",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "411-411",
+    "text": " 2.73249433298317&<k_-<2.73249433298318,\\\\"
+   }
+  },
+  {
+   "id": "HK-36",
+   "verdict": "CERTIFIED",
+   "why": "k_+ bracket from HK-30 (F increasing), HK-33, HK-34",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "412-412",
+    "text": " 5.52401716487162&<k_+<5.52401716487163."
+   }
+  },
+  {
+   "id": "HK-37",
+   "verdict": "READ",
+   "why": "assembly; finite constituents above; HK-25 (U) and HK-5 (U) are among its inputs; no k < 2.1 is treated in this note",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "421-423",
+    "text": " \\boxed{\n 2.73249433298317<k<5.52401716487163.\n }                                                       \\tag{5.8}"
+   }
+  },
+  {
+   "id": "HK-48",
+   "statement": "t -> t/(2k+(k+1)t) is increasing: derivative 2k/(2k+(k+1)t)^2 > 0; and rho/(k(2+rho)+rho) = rho/(2k+(k+1)rho)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: decreasing"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "474-474",
+    "text": " {2k+(k+1)\\ell_2(k)}"
+   }
+  },
+  {
+   "id": "HK-49",
+   "statement": "sum_{j != i} q_j (z - y_j)^2 = sum_j q_j (z - y_j)^2 (the j = i term is 0 since z = y_i) = V + (z - y)^2; divide by 1 - q",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: V - (z-y)^2"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "517-519",
+    "text": "\\[\n \\frac1{1-q}\\sum_{j\\ne i}q_j(z-y_j)^2\n =\\frac{V+(z-y)^2}{1-q}.                               \\tag{6.9}"
+   }
+  },
+  {
+   "id": "HK-50",
+   "statement": "|t - z| <= z + t - 2zt/H on [0,H]^2: for t >= z it reads 2zt/H <= 2z, i.e. t <= H; symmetric otherwise",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: |t-z| <= t - z"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "559-562",
+    "text": "\\(t\\mapsto|t-z|\\) and its endpoint chord give\n\n\\[\n |t-z|\\le z+t-\\frac{2zt}{H}.                            \\tag{6.13}"
+   }
+  },
+  {
+   "id": "HK-51",
+   "statement": "C(A,y) -> 1/(2A^2) as y -> 0",
+   "backend": "exact derivation + double check",
+   "derivation": "(u - log(1+u))/u^2 -> 1/2 (Taylor), u = y/A, divide by A^2",
+   "samples": [
+    {
+     "at": [
+      0.7,
+      0.000001
+     ],
+     "lhs": "[1.02027093968, 1.02071504943]",
+     "rhs": "[1.02039816327, 1.02041816327]"
+    },
+    {
+     "at": [
+      1.3,
+      0.000001
+     ],
+     "lhs": "[0.295562425971, 0.296006525345]",
+     "rhs": "[0.295847988166, 0.295867988166]"
+    }
+   ],
+   "control": {
+    "planted": "a wrong right side",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "611-611",
+    "text": " \\displaystyle\\frac1{2A^2},&y=0."
+   }
+  },
+  {
+   "id": "HK-52",
+   "statement": "(z - log(1+z))/z^2 = int_0^1 s/(1+zs) ds",
+   "backend": "exact derivation + double check",
+   "derivation": "int s/(1+zs) ds = [s/z - log(1+zs)/z^2]_0^1",
+   "samples": [
+    {
+     "at": [
+      0.5
+     ],
+     "lhs": "[0.378139567567, 0.378139567567]",
+     "rhs": "[0.378139567567, 0.378139567567]"
+    },
+    {
+     "at": [
+      -0.5
+     ],
+     "lhs": "[0.772588722240, 0.772588722240]",
+     "rhs": "[0.772588722240, 0.772588722240]"
+    },
+    {
+     "at": [
+      3
+     ],
+     "lhs": "[0.179300626542, 0.179300626542]",
+     "rhs": "[0.179300626542, 0.179300626542]"
+    }
+   ],
+   "control": {
+    "planted": "a wrong right side",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "615-619",
+    "text": "For \\(-1<z<\\infty\\),\n\n\\[\n \\frac{z-\\log(1+z)}{z^2}\n =\\int_0^1\\frac{s}{1+zs}\\,ds                           \\tag{7.2}"
+   }
+  },
+  {
+   "id": "HK-53",
+   "statement": "(7.2) strictly decreasing in z on (-1, inf): the integrand s/(1+zs) decreases in z for s in (0,1]",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: increasing"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "620-620",
+    "text": "\\]"
+   }
+  },
+  {
+   "id": "HK-54",
+   "statement": "log(A+X) <= log A + X/A - C(A,y) X^2 for X <= y (A > 0, A + X > 0): log(1+u) = u - u^2 phi(u), phi decreasing (HK-53), u = X/A <= y/A",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: >="
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "622-627",
+    "text": "is strictly decreasing in \\(z\\).  If \\(X=y-y_i\\le y\\), (7.2) therefore\ngives\n\n\\[\n \\log(A+X)\\le\n \\log A+\\frac XA-C(A,y)X^2.                             \\tag{7.3}"
+   }
+  },
+  {
+   "id": "HK-59",
+   "statement": "V = sum_{i<j} q_i q_j (y_i - y_j)^2 when sum q = 1 (standard)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: factor 2"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "701-704",
+    "text": "The variance has the exact pair form\n\n\\[\n V=\\sum_{i<j}q_iq_j(y_i-y_j)^2.                         \\tag{8.1}"
+   }
+  },
+  {
+   "id": "HK-60",
+   "statement": "1 - S = (sum q)^2 - sum q^2 = 2 sum_{i<j} q_i q_j",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: = sum_{i<j}"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "707-707",
+    "text": "Put \\(t=1-S=2\\sum_{i<j}q_iq_j\\).  Jensen applied to the squared pair"
+   }
+  },
+  {
+   "id": "HK-61",
+   "statement": "q_i log R_i = -H_i => sum q_i^2 log R_i = -sum q_i H_i = -k sum q_i log d_i - 2 sum_{i<j} q_i q_j log|d_i - d_j|",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: factor 1"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "723-729",
+    "text": "The exact radius-energy identity is\n\n\\[\n \\sum_iq_i^2\\log R_i\n =\n -k\\sum_iq_i\\log d_i\n -2\\sum_{i<j}q_iq_j\\log|d_i-d_j|.                       \\tag{8.4}"
+   }
+  },
+  {
+   "id": "HK-62",
+   "statement": "H_cap(A) >= -log A on (0,1]: r_A < A <= 1 => -r_A log r_A >= -r_A log A, so H_cap >= -(n_A A + r_A) log A = -log A",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: <="
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "779-781",
+    "text": "\\[\n H(\\alpha)\\ge H_{\\rm cap}(A)\\ge-\\log A\n =\\log\\frac{S}{p^2}.                                    \\tag{8.10}"
+   }
+  },
+  {
+   "id": "HK-63",
+   "statement": "w^2 F'(w) = log(2^k y/((1-w)e^w))",
+   "backend": "exact derivation + double check",
+   "derivation": "k log2 - log((1-w)/y) - w (HK-12) rewritten",
+   "samples": [
+    {
+     "at": [
+      2.5,
+      0.3,
+      0.1
+     ],
+     "lhs": "[-0.513042197655, -0.513042197655]",
+     "rhs": "[-0.513042197655, -0.513042197655]"
+    },
+    {
+     "at": [
+      4,
+      0.6,
+      0.05
+     ],
+     "lhs": "[0.0931471805599, 0.0931471805600]",
+     "rhs": "[0.0931471805599, 0.0931471805600]"
+    }
+   ],
+   "control": {
+    "planted": "a wrong right side",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "820-823",
+    "text": "\n\\[\n w^2F'(w)=\n \\log\\frac{2^ky}{(1-w)e^w}>0,                           \\tag{9.1}"
+   }
+  },
+  {
+   "id": "HK-64",
+   "statement": "(1-w)e^w <= 1 on [0,1): equals 1 at 0, derivative -w e^w <= 0",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: >= 1"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "826-826",
+    "text": "because \\((1-w)e^w\\le1<2^ky\\).  Hence"
+   }
+  },
+  {
+   "id": "HK-65",
+   "statement": "V >= w y^2/(1-w) <=> V(1-w) >= w y^2 <=> V >= w(V + y^2) <=> w <= V/(V + y^2) (0 < w < 1)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: w >= …"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "850-853",
+    "text": "\\[\n V\\ge\\frac{w y^2}{1-w},\n\\qquad\n \\boxed{w\\le\\frac{V}{V+y^2}.}                           \\tag{9.5}"
+   }
+  },
+  {
+   "id": "HK-66",
+   "statement": "max_u u^a (D-u)^b = D^s a^a b^b / s^s = D^s e^{-s h(theta)} (s = a + b, theta = a/s); 1 <= 2^k D^s e^{-s h} => D >= exp(-k log2/s + h)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: + k log2/s"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "889-907",
+    "text": "\\[\n 1\\le2^k u^{q_i}(\\Delta_i-u)^{q_{i+1}}.                 \\tag{10.2}\n\\]\n\nMaximizing over \\(u\\in(0,\\Delta_i)\\), and writing\n\n\\[\n \\theta_i=\\frac{q_i}{q_i+q_{i+1}},\\qquad\n h(\\theta)=-\\theta\\log\\theta-(1-\\theta)\\log(1-\\theta),\n\\]\n\ngives the necessary gap floor\n\n\\[\n \\boxed{\n \\Delta_i\\ge\n \\exp\\!\\left[\n -\\frac{k\\log2}{q_i+q_{i+1}}+h(\\theta_i)\n \\right]."
+   }
+  },
+  {
+   "id": "HK-67",
+   "statement": "y = sum_i q_i y_i, y_i = sum_{r >= i} Delta_r (y_N = 0) => y = sum_r Q_r Delta_r (Abel summation)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: (1 - Q_r)"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "911-914",
+    "text": "Full span gives the exact increment identities\n\n\\[\n y=\\sum_{i=1}^{N-1}Q_i\\Delta_i,                         \\tag{10.4}"
+   }
+  },
+  {
+   "id": "HK-68",
+   "statement": "V = sum_{r,s} Q_min(r,s) (1 - Q_max(r,s)) Delta_r Delta_s (the covariance of the indicator steps); coefficients in [0,1]",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: Q_max(1 - Q_min) with a negative coefficient"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_highk_domain_split.md",
+    "lines": "919-927",
+    "text": "\\[\n V=\n \\sum_{r,s=1}^{N-1}\n Q_{\\min(r,s)}\n \\bigl(1-Q_{\\max(r,s)}\\bigr)\n \\Delta_r\\Delta_s.                                      \\tag{10.5}\n\\]\n\nAll coefficients in (10.5) are nonnegative.  In particular,"
+   }
+  },
+  {
+   "id": "HK-38",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-39",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-40",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-41",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-42",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-43",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-44",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-45",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-46",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-55",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-56",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-57",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-58",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-70",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-71",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-72",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-73",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-74",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-75",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-76",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-77",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-78",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-79",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-80",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-81",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-82",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-83",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-84",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-85",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-86",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-87",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-88",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-89",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-90",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-91",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-92",
+   "verdict": "N",
+   "why": "not a dependency (class N); not decided",
+   "source": null
+  },
+  {
+   "id": "HK-5",
+   "verdict": "REFUSED (reading)",
+   "why": "class U",
+   "source": null
+  },
+  {
+   "id": "HK-25",
+   "verdict": "REFUSED (reading)",
+   "why": "class U (SOIC)",
+   "source": null
+  },
+  {
+   "id": "HK-69",
+   "verdict": "R",
+   "why": "decided under the middle family",
+   "source": null
+  },
+  {
+   "id": "HK-9",
+   "verdict": "READ",
+   "why": "class A",
+   "source": null
+  }
+ ],
+ "sources": {
+  "clean_highk_domain_split.md": "c70e865d7a47b5f27d2d8b5283446c0b0ca3c69936710973c91f73151c8e51c8"
+ },
+ "battery": [
+  {
+   "at": "2026-12-01T15:37:59.224Z",
+   "where": "start",
+   "pct": 69,
+   "state": "discharging"
+  },
+  {
+   "at": "2026-12-01T15:37:59.457Z",
+   "where": "family",
+   "pct": 69,
+   "state": "discharging"
+  }
+ ],
+ "log": [],
+ "out": "/Users/carlostoledo/Projects/cert-machine/corpus/erdos1038-three-proofs/runs/mac-A4-2026-12-01/HK.json",
+ "family_control_plan": "run 1: HK-20 at k = 2.1 with D -> 1.95 (mis-chosen: true); run 2: HK-1 prefix with one digit changed (…429 -> …439)",
+ "D": {
+  "enclosure": "[1.8344304757626617110907536351247861430208808775, 1.8344304757626617110907536351247861430208808863]",
+  "D3_json_sha256": "5ca975024fc7b723a5c78b166ea87b421d131ee2c1ea717ab4bdce826bce50d8"
+ },
+ "family_control": {
+  "planted": "k_inf >= 5.75584168281997085439 (HK-1 with one printed digit changed)",
+  "value": "[5.755841682819970854292061351975, 5.755841682819970854292061351975]",
+  "certified": false,
+  "refused": true,
+  "run1": "HK-20 at k = 2.1 with D -> 1.95 was a true statement (mis-chosen control); see HK-run1-stopped.json"
+ },
+ "counts": {
+  "CERTIFIED": 52,
+  "READ": 2,
+  "N": 36,
+  "REFUSED (reading)": 2,
+  "R": 1
+ },
+ "family_verdict": {
+  "word": "REFUSED",
+  "decided_DSP": 52,
+  "not_certified_DSP": [],
+  "missing_DSP": [],
+  "U_items_refused_reading": 2,
+  "K_not_constructed": 0
+ },
+ "seconds": 0.236,
+ "finished": "2026-12-01T15:37:59.445Z",
+ "memory_max_rss_mb": 60
+}

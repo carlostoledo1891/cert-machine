@@ -1,0 +1,524 @@
+{
+ "family": "HK",
+ "started": "2026-12-01T15:37:19.197Z",
+ "amendments_sha256": "2e1221270e3926c4ab90cfa393ca81529b029cd31494090d2f74103343ad94ab",
+ "seal_a4": "2026-12-01T15:28:36Z A4 sealed at commit 3cfb79edbb82334b0ea0300701d8878373310b86\n2e1221270e3926c4ab90cfa393ca81529b029cd31494090d2f74103343ad94ab  corpus/erdos1038-three-proofs/AMENDMENTS.md\nce317a23afba40f2b5035fe6c528fb4b3f2f36184c86c17319b88c4585a10ccd  corpus/erdos1038-three-proofs/A4-inventory/SK-SEQ.md\n3d89ac94aaf7def63849bdea19e3e28a1add83eb58fe9bf0e51c2baf9beb2600  corpus/erdos1038-three-proofs/A4-inventory/HK.md\n004041ec4ee42cccbb0ffe1dff122d947bad288eefe2ad7eed18e98789965135  corpus/erdos1038-three-proofs/A4-inventory/MID.md\n637886e8204c0f11de21faef465b27755c56fa2f023fa8df01fe4b0d72ddf4a9  corpus/erdos1038-three-proofs/A4-inventory/HT-TL-RU.md\n",
+ "inventory_sha256": {
+  "HK.md": "3d89ac94aaf7def63849bdea19e3e28a1add83eb58fe9bf0e51c2baf9beb2600",
+  "HT-TL-RU.md": "637886e8204c0f11de21faef465b27755c56fa2f023fa8df01fe4b0d72ddf4a9",
+  "MID.md": "004041ec4ee42cccbb0ffe1dff122d947bad288eefe2ad7eed18e98789965135",
+  "SK-SEQ.md": "ce317a23afba40f2b5035fe6c528fb4b3f2f36184c86c17319b88c4585a10ccd"
+ },
+ "code": {
+  "bud2/lib.js": "9418bb0f76aac3779cfa384377c526c8adb4c4f3d40cb6e8f04f112e8b7bd0c8",
+  "bud2/hk.js": "ed0acc9b501eab5c33950a11eb206c4a77eb8cfc912e6ba48589a7453c279706",
+  "onecut.js": "a6eb27e4460aba18fff46e23fba4d00a8ac567baa066c3a7e172b16ae57ffa93",
+  "hp.js": "9194372b0d70467e4fb21da052db289b9d21fe642c3fce3599569562e99c8b92",
+  "interval/interval.js": "5b25b6f6039ad303d4457106f1165b85f1ed150344759a1cf92aeba64fca4f2e",
+  "interval/transcendental.js": "7d62c491ab6e79a7873f78111f666eb71924b26cc406a8758b91ebd77ad69b79"
+ },
+ "classes": [
+  {
+   "id": "HK-1",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-2",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-3",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-4",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-6",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-7",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-8",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-10",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-11",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-12",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-13",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-14",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-15",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-16",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-17",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-18",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-19",
+   "cls": "D",
+   "why": "finite / exact identity"
+  },
+  {
+   "id": "HK-5",
+   "cls": "U",
+   "why": "\"the relevant branch\" is not quantified"
+  },
+  {
+   "id": "HK-9",
+   "cls": "A",
+   "why": "its finite part is HK-2; the rest (rho increasing, all k >= k_inf) is analytic"
+  },
+  {
+   "id": "HK-20",
+   "cls": "D",
+   "why": "cover over [21/10, 29/5] (our own boxes)"
+  },
+  {
+   "id": "HK-21",
+   "cls": "D",
+   "why": "cover over [21/10, 29/5] (our own boxes)"
+  },
+  {
+   "id": "HK-47",
+   "cls": "D",
+   "why": "cover over [21/10, 29/5] (our own boxes)"
+  },
+  {
+   "id": "HK-22",
+   "cls": "S",
+   "why": "statement printed; no cell schedule (our own boxes)"
+  },
+  {
+   "id": "HK-23",
+   "cls": "S",
+   "why": "statement printed; no cell schedule (our own boxes)"
+  },
+  {
+   "id": "HK-24",
+   "cls": "D",
+   "why": "D_upper not printed, but the left side increases with r = D_upper - 23/20, so it is decided at Budala's largest printed D_upper (A4 §3 rule)"
+  },
+  {
+   "id": "HK-25",
+   "cls": "U",
+   "why": "turning-point formula, y-range and k-range not printed (SOIC)"
+  },
+  {
+   "id": "HK-26",
+   "cls": "D",
+   "why": "exact identity"
+  },
+  {
+   "id": "HK-27",
+   "cls": "D",
+   "why": "exact identity"
+  },
+  {
+   "id": "HK-28",
+   "cls": "D",
+   "why": "exact identity"
+  },
+  {
+   "id": "HK-29",
+   "cls": "D",
+   "why": "cover (our own boxes; his width 1/1000 not needed)"
+  },
+  {
+   "id": "HK-30",
+   "cls": "D",
+   "why": "cover (our own boxes; his width 1/1000 not needed)"
+  },
+  {
+   "id": "HK-31",
+   "cls": "D",
+   "why": "points and brackets"
+  },
+  {
+   "id": "HK-32",
+   "cls": "D",
+   "why": "points and brackets"
+  },
+  {
+   "id": "HK-33",
+   "cls": "D",
+   "why": "points and brackets"
+  },
+  {
+   "id": "HK-34",
+   "cls": "D",
+   "why": "points and brackets"
+  },
+  {
+   "id": "HK-35",
+   "cls": "D",
+   "why": "points and brackets"
+  },
+  {
+   "id": "HK-36",
+   "cls": "D",
+   "why": "points and brackets"
+  },
+  {
+   "id": "HK-37",
+   "cls": "A",
+   "why": "the assembled cutoff is a logical assembly (READ); its finite constituents are decided; the note treats no k < 2.1"
+  },
+  {
+   "id": "HK-38",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-39",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-40",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-41",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-42",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-43",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-44",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-45",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-46",
+   "cls": "N",
+   "why": "S:440-441: \"for routing subdivisions\""
+  },
+  {
+   "id": "HK-48",
+   "cls": "D",
+   "why": "exact (monotonicity of t/(2k+(k+1)t))"
+  },
+  {
+   "id": "HK-49",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-50",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-51",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-52",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-53",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-54",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-55",
+   "cls": "N",
+   "why": "S:697: \"diagnostics, not certificate inputs\""
+  },
+  {
+   "id": "HK-56",
+   "cls": "N",
+   "why": "S:697: \"diagnostics, not certificate inputs\""
+  },
+  {
+   "id": "HK-57",
+   "cls": "N",
+   "why": "S:697: \"diagnostics, not certificate inputs\""
+  },
+  {
+   "id": "HK-58",
+   "cls": "N",
+   "why": "S:697: \"diagnostics, not certificate inputs\""
+  },
+  {
+   "id": "HK-59",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-60",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-61",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-62",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-63",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-64",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-65",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-66",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-67",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-68",
+   "cls": "D",
+   "why": "exact identity / elementary inequality"
+  },
+  {
+   "id": "HK-69",
+   "cls": "R",
+   "why": "imported from clean_middle_large_atom.md (middle family)"
+  },
+  {
+   "id": "HK-70",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-71",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-72",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-73",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-74",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-75",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-76",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-77",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-78",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-79",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-80",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-81",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-82",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-83",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-84",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-85",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-86",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-87",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-88",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-89",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-90",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-91",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "HK-92",
+   "cls": "N",
+   "why": "clean_highk_adversarial_audit.md tests surrogate inequalities only (A:3-9: \"None of the counterexamples below is a counterexample to J_k >= D\"; A:232 \"numerical evidence only\"); its reproducer is absent. Read as not-a-dependency (rule 2); the operator may reclassify by amendment"
+  },
+  {
+   "id": "A:HK",
+   "cls": "A",
+   "why": "HK.md §6 analytic steps, READ"
+  }
+ ],
+ "items": [],
+ "sources": {},
+ "battery": [
+  {
+   "at": "2026-12-01T15:37:19.213Z",
+   "where": "start",
+   "pct": 69,
+   "state": "discharging"
+  },
+  {
+   "at": "2026-12-01T15:37:19.227Z",
+   "where": "family",
+   "pct": 69,
+   "state": "discharging"
+  }
+ ],
+ "log": [],
+ "out": "/Users/carlostoledo/Projects/cert-machine/corpus/erdos1038-three-proofs/runs/mac-A4-2026-12-01/HK.json",
+ "family_control_plan": "HK-31 with D replaced by 1.8344304757626617111 (a value above the true D by about 1e-20): F(2.73249433298317) > that must NOT be certified if F - D is below 1e-20 there; chosen instead: HK-20 with D replaced by 1.95 (false at k = 2.1 where the left side is about 1.92)",
+ "D": {
+  "enclosure": "[1.8344304757626617110907536351247861430208808775, 1.8344304757626617110907536351247861430208808863]",
+  "D3_json_sha256": "5ca975024fc7b723a5c78b166ea87b421d131ee2c1ea717ab4bdce826bce50d8"
+ },
+ "family_control": {
+  "planted": "HK-20 at k = 2.1 with D replaced by 1.95",
+  "value": "[2.09689982326, 2.09689982326]",
+  "certified": true,
+  "refused": false
+ },
+ "counts": {},
+ "family_verdict": {
+  "word": "REFUSED",
+  "why": "family control accepted"
+ },
+ "seconds": 0.02,
+ "finished": "2026-12-01T15:37:19.217Z",
+ "memory_max_rss_mb": 51
+}

@@ -1,0 +1,3633 @@
+{
+ "family": "SK+SEQ",
+ "started": "2026-12-01T15:34:24.483Z",
+ "amendments_sha256": "2e1221270e3926c4ab90cfa393ca81529b029cd31494090d2f74103343ad94ab",
+ "seal_a4": "2026-12-01T15:28:36Z A4 sealed at commit 3cfb79edbb82334b0ea0300701d8878373310b86\n2e1221270e3926c4ab90cfa393ca81529b029cd31494090d2f74103343ad94ab  corpus/erdos1038-three-proofs/AMENDMENTS.md\nce317a23afba40f2b5035fe6c528fb4b3f2f36184c86c17319b88c4585a10ccd  corpus/erdos1038-three-proofs/A4-inventory/SK-SEQ.md\n3d89ac94aaf7def63849bdea19e3e28a1add83eb58fe9bf0e51c2baf9beb2600  corpus/erdos1038-three-proofs/A4-inventory/HK.md\n004041ec4ee42cccbb0ffe1dff122d947bad288eefe2ad7eed18e98789965135  corpus/erdos1038-three-proofs/A4-inventory/MID.md\n637886e8204c0f11de21faef465b27755c56fa2f023fa8df01fe4b0d72ddf4a9  corpus/erdos1038-three-proofs/A4-inventory/HT-TL-RU.md\n",
+ "inventory_sha256": {
+  "HK.md": "3d89ac94aaf7def63849bdea19e3e28a1add83eb58fe9bf0e51c2baf9beb2600",
+  "HT-TL-RU.md": "637886e8204c0f11de21faef465b27755c56fa2f023fa8df01fe4b0d72ddf4a9",
+  "MID.md": "004041ec4ee42cccbb0ffe1dff122d947bad288eefe2ad7eed18e98789965135",
+  "SK-SEQ.md": "ce317a23afba40f2b5035fe6c528fb4b3f2f36184c86c17319b88c4585a10ccd"
+ },
+ "code": {
+  "bud2/lib.js": "9418bb0f76aac3779cfa384377c526c8adb4c4f3d40cb6e8f04f112e8b7bd0c8",
+  "bud2/sk_seq.js": "f00ad53cb35875c9f0a3ccf14550d27c0259c68548de5004e6f8938fc508f9ee",
+  "onecut.js": "a6eb27e4460aba18fff46e23fba4d00a8ac567baa066c3a7e172b16ae57ffa93",
+  "hp.js": "9194372b0d70467e4fb21da052db289b9d21fe642c3fce3599569562e99c8b92",
+  "interval/interval.js": "5b25b6f6039ad303d4457106f1165b85f1ed150344759a1cf92aeba64fca4f2e",
+  "interval/transcendental.js": "7d62c491ab6e79a7873f78111f666eb71924b26cc406a8758b91ebd77ad69b79"
+ },
+ "classes": [
+  {
+   "id": "SK-1",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-2",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-3",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-4",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-5",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-6",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-7",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-8",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-9",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-10",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-11",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-12",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-13",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-14",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-15",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-16",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-17",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-18",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-19",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-20",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-21",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-22",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-23",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-24",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-25",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-26",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-27",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-28",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-29",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-30",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-31",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-32",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-33",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-34",
+   "cls": "D",
+   "why": "table row: 1+rho(a)+2s(b) > c and c > D_upper"
+  },
+  {
+   "id": "SK-35",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-36",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-37",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-38",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-39",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-40",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-41",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-42",
+   "cls": "S",
+   "why": "range read as k in (6.1) x mu in (0, 0.164] (the table rectangle); no schedule given"
+  },
+  {
+   "id": "SK-43",
+   "cls": "D",
+   "why": "table row: alpha(k1,u)+beta(k0,u)+2(2-u)^{-k1}exp(-Pg(k1,v)) > c and c > D_upper"
+  },
+  {
+   "id": "SK-44",
+   "cls": "D",
+   "why": "table row: alpha(k1,u)+beta(k0,u)+2(2-u)^{-k1}exp(-Pg(k1,v)) > c and c > D_upper"
+  },
+  {
+   "id": "SK-45",
+   "cls": "D",
+   "why": "table row: alpha(k1,u)+beta(k0,u)+2(2-u)^{-k1}exp(-Pg(k1,v)) > c and c > D_upper"
+  },
+  {
+   "id": "SK-46",
+   "cls": "D",
+   "why": "table row: alpha(k1,u)+beta(k0,u)+2(2-u)^{-k1}exp(-Pg(k1,v)) > c and c > D_upper"
+  },
+  {
+   "id": "SK-47",
+   "cls": "D",
+   "why": "table row: alpha(k1,u)+beta(k0,u)+2(2-u)^{-k1}exp(-Pg(k1,v)) > c and c > D_upper"
+  },
+  {
+   "id": "SK-48",
+   "cls": "D",
+   "why": "table row: alpha(k1,u)+beta(k0,u)+2(2-u)^{-k1}exp(-Pg(k1,v)) > c and c > D_upper"
+  },
+  {
+   "id": "SK-49",
+   "cls": "D",
+   "why": "table row: alpha(k1,u)+beta(k0,u)+2(2-u)^{-k1}exp(-Pg(k1,v)) > c and c > D_upper"
+  },
+  {
+   "id": "SK-50",
+   "cls": "D",
+   "why": "table row: alpha(k1,u)+beta(k0,u)+2(2-u)^{-k1}exp(-Pg(k1,v)) > c and c > D_upper"
+  },
+  {
+   "id": "SK-51",
+   "cls": "S",
+   "why": "statement printed; only his covering schedule missing (our own cover)"
+  },
+  {
+   "id": "SK-52",
+   "cls": "S",
+   "why": "statement printed; only his covering schedule missing (our own cover)"
+  },
+  {
+   "id": "SK-54",
+   "cls": "S",
+   "why": "statement printed; only his covering schedule missing (our own cover)"
+  },
+  {
+   "id": "SK-53",
+   "cls": "U",
+   "why": "the (k, mu) domain of \"P_g < 0.983\" is not written (inventory: partly SOIC); A1 Q5 not invoked"
+  },
+  {
+   "id": "SK-55",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-56",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-57",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-58",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "SK-59",
+   "cls": "S",
+   "why": "range not stated; read as box (7.6) with D the constant; no schedule"
+  },
+  {
+   "id": "SK-60",
+   "cls": "S",
+   "why": "range not stated; read as box (7.6) with D the constant; no schedule"
+  },
+  {
+   "id": "SK-61",
+   "cls": "U",
+   "why": "not stated in the note (only in his transcript)"
+  },
+  {
+   "id": "SK-62",
+   "cls": "U",
+   "why": "not stated anywhere (implied); COMPUTED side value only"
+  },
+  {
+   "id": "SK-63",
+   "cls": "D",
+   "why": "exact interval arithmetic"
+  },
+  {
+   "id": "SK-64",
+   "cls": "D",
+   "why": "exact interval arithmetic"
+  },
+  {
+   "id": "SK-65",
+   "cls": "R",
+   "why": "duplicate of the high-k item F(2.73249433298317) > D (HK family); decided there"
+  },
+  {
+   "id": "SK-66",
+   "cls": "D",
+   "why": "textual restatements: the printed numbers compared with their sources"
+  },
+  {
+   "id": "SK-67",
+   "cls": "P",
+   "why": "sha256 of a release file"
+  },
+  {
+   "id": "SK-68",
+   "cls": "P",
+   "why": "sha256 of a release file"
+  },
+  {
+   "id": "SK-69",
+   "cls": "P",
+   "why": "sha256 of a release file"
+  },
+  {
+   "id": "SK-70",
+   "cls": "P",
+   "why": "sha256 of a release file"
+  },
+  {
+   "id": "SK-71",
+   "cls": "P",
+   "why": "sha256 of a release file"
+  },
+  {
+   "id": "SK-72",
+   "cls": "P",
+   "why": "sha256 of a release file"
+  },
+  {
+   "id": "SK-73",
+   "cls": "P",
+   "why": "sha256 of a release file"
+  },
+  {
+   "id": "SK-74",
+   "cls": "P",
+   "why": "sha256 of a release file"
+  },
+  {
+   "id": "SK-75",
+   "cls": "P",
+   "why": "sha256 of a release file"
+  },
+  {
+   "id": "SK-76",
+   "cls": "U",
+   "why": "statement about hashes/code not printed in the note"
+  },
+  {
+   "id": "SK-77",
+   "cls": "U",
+   "why": "statement about hashes/code not printed in the note"
+  },
+  {
+   "id": "SEQ-1",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-2",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-3",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-4",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-5",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-6",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-7",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-8",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-9",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-10",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-11",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-12",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-13",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-14",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-15",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-16",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-17",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-18",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-19",
+   "cls": "D",
+   "why": "finite, evaluable (SEQ-16: 42 per-n checks; SEQ-9/10/19: exact symbolic identities)"
+  },
+  {
+   "id": "SEQ-20",
+   "cls": "U",
+   "why": "implied, not printed as an inequality"
+  },
+  {
+   "id": "SEQ-21",
+   "cls": "D",
+   "why": "finite, evaluable"
+  },
+  {
+   "id": "A:SK-SEQ",
+   "cls": "A",
+   "why": "Part V of SK-SEQ.md: analytic statements, READ"
+  }
+ ],
+ "items": [
+  {
+   "id": "SK-1",
+   "statement": "D in (…142, …145) (his enclosure contains our D): our upper end < …145",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344304757626617110907536351247861430208808775, 1.8344304757626617110907536351247861430208808863]",
+   "threshold": "1.834430475762661711090753635124786145",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "1.834430475762661711090753635124786143020780868700",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "49-52",
+    "text": "1.834430475762661711090753635124786142\n&<D\\\\\n&<\n1.834430475762661711090753635124786145."
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SK-1",
+   "statement": "D in (…142, …145): our lower end > …142",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344304757626617110907536351247861430208808775, 1.8344304757626617110907536351247861430208808863]",
+   "threshold": "1.834430475762661711090753635124786142",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.834430475762661711090753635124786143020980895100",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SK-3",
+   "statement": "53569684149/25000000000 = 2.14278736596 and 428557473193/200000000000 = 2.142787365965",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: …597"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "115-115",
+    "text": "2.14278736596<\\kappa_{\\rm MD}<2.142787365965,"
+   }
+  },
+  {
+   "id": "SK-4",
+   "statement": "29/20 = 1.45",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.46"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "137-137",
+    "text": "extends the earlier elementary cutoff \\(29/20=1.45\\) to"
+   }
+  },
+  {
+   "id": "SK-5",
+   "statement": "rho(1) = sqrt2 - 1: |rho(1) - (sqrt2 - 1)| below 1e-40 (lower side)",
+   "backend": "bigint1e-48",
+   "lhs": "[-0.0000000000000000000000000, 0.0000000000000000000000000]",
+   "threshold": "-0.0000000000000000000000000000000000000001",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.000000000000000000000000000000000000000100002192",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "176-176",
+    "text": " \\rho(1)=\\sqrt2-1."
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SK-5",
+   "statement": "rho(1) = sqrt2 - 1 (upper side)",
+   "backend": "bigint1e-48",
+   "lhs": "[-0.0000000000000000000000000, 0.0000000000000000000000000]",
+   "threshold": "0.0000000000000000000000000000000000000001",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "-0.000000000000000000000000000000000000000100002668",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SK-6",
+   "statement": "eps(1) = 2 - 2*1^{-1/2} = 0 (exact: 1^x = 1)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: eps(1) = 1/2"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "227-227",
+    "text": "This includes \\(k=1\\), when \\(\\varepsilon(1)=0\\)."
+   }
+  },
+  {
+   "id": "SK-7",
+   "statement": "h(1) = 2 log 2 - log 2 - log 4 = -log 2 (exact: log 4 = 2 log 2)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: h(1) = -2 log 2"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "415-415",
+    "text": " h(1)=-\\log2,\\qquad"
+   }
+  },
+  {
+   "id": "SK-8",
+   "statement": "eps(2.142787365965) < 1/7",
+   "backend": "bigint1e-48",
+   "lhs": "[0.1308257727487444641620545, 0.1308257727487444641620545]",
+   "threshold": "[0.1428571428571428571428571, 0.1428571428571428571428571]",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "[0.1308257727487444641620545, 0.1308257727487444641620545]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "370-372",
+    "text": "\\[\n\\varepsilon(2.142787365965)<\\frac17,\n\\tag{5.2}"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SK-9",
+   "statement": "2.142787365965 < 15/7",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: < 14/7"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "376-376",
+    "text": "\\(2.142787365965<15/7\\). Indeed,"
+   }
+  },
+  {
+   "id": "SK-10",
+   "statement": "(15/7)(1/7)/(2 - 1/7) = 15/91 < 1",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: = 15/90"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "379-381",
+    "text": "\\tau(k)\n<\\frac{(15/7)(1/7)}{2-1/7}\n=\\frac{15}{91}<1."
+   }
+  },
+  {
+   "id": "SK-11",
+   "statement": "P(2.142787365965) < 1",
+   "backend": "bigint1e-48",
+   "lhs": "[0.9995649749121051876128019, 0.9995649749121051876128019]",
+   "threshold": "1",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "0.999564974912105187612801902413958617003889594163",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "486-486",
+    "text": "The endpoint certificate gives \\(P(2.142787365965)<1\\). Hence \\(P(k)<1\\)"
+   },
+   "seconds": 0.001
+  },
+  {
+   "id": "SK-12",
+   "statement": "1 + rho(1) + 2 s(1.25) > 2.2432",
+   "backend": "bigint1e-48",
+   "lhs": "[2.2432886404424990717702258, 2.2432886404424990717702258]",
+   "threshold": "2.2432",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.243288640442499071770225843914231614940740568876",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "561-561",
+    "text": "| 1 | 1.25 | 2.2432 |"
+   },
+   "seconds": 0.003
+  },
+  {
+   "id": "SK-12",
+   "statement": "2.2432 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-13",
+   "statement": "1 + rho(1.25) + 2 s(1.5) > 2.1505",
+   "backend": "bigint1e-48",
+   "lhs": "[2.1505359313813065082826884, 2.1505359313813065082826884]",
+   "threshold": "2.1505",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.150535931381306508282688442958749267248435796630",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "562-562",
+    "text": "| 1.25 | 1.5 | 2.1505 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-13",
+   "statement": "2.1505 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-14",
+   "statement": "1 + rho(1.5) + 2 s(1.7) > 2.0819",
+   "backend": "bigint1e-48",
+   "lhs": "[2.0819001997944257942421428, 2.0819001997944257942421428]",
+   "threshold": "2.0819",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.081900199794425794242142811477150335810061507883",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "563-563",
+    "text": "| 1.5 | 1.7 | 2.0819 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-14",
+   "statement": "2.0819 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-15",
+   "statement": "1 + rho(1.7) + 2 s(1.85) > 2.0260",
+   "backend": "bigint1e-48",
+   "lhs": "[2.0260784385565725915086625, 2.0260784385565725915086625]",
+   "threshold": "2.0260",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.026078438556572591508662519082826356160321879813",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "564-564",
+    "text": "| 1.7 | 1.85 | 2.0260 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-15",
+   "statement": "2.0260 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-16",
+   "statement": "1 + rho(1.85) + 2 s(1.95) > 1.9857",
+   "backend": "bigint1e-48",
+   "lhs": "[1.9857309083634400510299699, 1.9857309083634400510299699]",
+   "threshold": "1.9857",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.985730908363440051029969931476762249727630563722",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "565-565",
+    "text": "| 1.85 | 1.95 | 1.9857 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-16",
+   "statement": "1.9857 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-17",
+   "statement": "1 + rho(1.95) + 2 s(2.02) > 1.9513",
+   "backend": "bigint1e-48",
+   "lhs": "[1.9513483820788412188444057, 1.9513483820788412188444057]",
+   "threshold": "1.9513",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.951348382078841218844405776761943146362081546247",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "566-566",
+    "text": "| 1.95 | 2.02 | 1.9513 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-17",
+   "statement": "1.9513 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-18",
+   "statement": "1 + rho(2.02) + 2 s(2.07) > 1.9211",
+   "backend": "bigint1e-48",
+   "lhs": "[1.9211603709063988965029558, 1.9211603709063988965029558]",
+   "threshold": "1.9211",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.921160370906398896502955874526475839544845671678",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "567-567",
+    "text": "| 2.02 | 2.07 | 1.9211 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-18",
+   "statement": "1.9211 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-19",
+   "statement": "1 + rho(2.07) + 2 s(2.105) > 1.8940",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8940474985630883494262432, 1.8940474985630883494262432]",
+   "threshold": "1.8940",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.894047498563088349426243225872649438629220331327",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "568-568",
+    "text": "| 2.07 | 2.105 | 1.8940 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-19",
+   "statement": "1.8940 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-20",
+   "statement": "1 + rho(2.105) + 2 s(2.125) > 1.8734",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8734778905644279334036203, 1.8734778905644279334036203]",
+   "threshold": "1.8734",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.873477890564427933403620357437723870170640866503",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "569-569",
+    "text": "| 2.105 | 2.125 | 1.8734 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-20",
+   "statement": "1.8734 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-21",
+   "statement": "1 + rho(2.125) + 2 s(2.135) > 1.8586",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8586993804901866563901141, 1.8586993804901866563901141]",
+   "threshold": "1.8586",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.858699380490186656390114114707376796490441901920",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "570-570",
+    "text": "| 2.125 | 2.135 | 1.8586 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-21",
+   "statement": "1.8586 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-22",
+   "statement": "1 + rho(2.135) + 2 s(2.14) > 1.8471",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8471966207422534190901676, 1.8471966207422534190901676]",
+   "threshold": "1.8471",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.847196620742253419090167602428616977740088887865",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "571-571",
+    "text": "| 2.135 | 2.14 | 1.8471 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-22",
+   "statement": "1.8471 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-23",
+   "statement": "1 + rho(2.14) + 2 s(2.142) > 1.8396",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8396774957921237015214209, 1.8396774957921237015214209]",
+   "threshold": "1.8396",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.839677495792123701521420949631392422411799427082",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "572-572",
+    "text": "| 2.14 | 2.142 | 1.8396 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-23",
+   "statement": "1.8396 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-24",
+   "statement": "1 + rho(2.142) + 2 s(2.1426) > 1.8360",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8360376857754387963157289, 1.8360376857754387963157289]",
+   "threshold": "1.8360",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.836037685775438796315728942405423628860400723018",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "573-573",
+    "text": "| 2.142 | 2.1426 | 1.8360 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-24",
+   "statement": "1.8360 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-25",
+   "statement": "1 + rho(2.1426) + 2 s(2.14278) > 1.83448",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344838974834196925373508, 1.8344838974834196925373508]",
+   "threshold": "1.83448",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.834483897483419692537350853740421887668477240561",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "574-574",
+    "text": "| 2.1426 | 2.14278 | 1.83448 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-25",
+   "statement": "1.83448 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-26",
+   "statement": "1 + rho(2.14278) + 2 s(2.142786) > 1.834443",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344437612037588716301646, 1.8344437612037588716301646]",
+   "threshold": "1.834443",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.834443761203758871630164643401540834800335897816",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "575-575",
+    "text": "| 2.14278 | 2.142786 | 1.834443 |"
+   },
+   "seconds": 0.001
+  },
+  {
+   "id": "SK-26",
+   "statement": "1.834443 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-27",
+   "statement": "1 + rho(2.142786) + 2 s(2.142787) > 1.834434",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344341117858509077623572, 1.8344341117858509077623572]",
+   "threshold": "1.834434",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.834434111785850907762357239306677131927084654621",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "576-576",
+    "text": "| 2.142786 | 2.142787 | 1.834434 |"
+   },
+   "seconds": 0.001
+  },
+  {
+   "id": "SK-27",
+   "statement": "1.834434 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-28",
+   "statement": "1 + rho(2.142787) + 2 s(2.1427873) > 1.8344311",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344311168430023525521798, 1.8344311168430023525521798]",
+   "threshold": "1.8344311",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.834431116843002352552179868406092650246532497113",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "577-577",
+    "text": "| 2.142787 | 2.1427873 | 1.8344311 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-28",
+   "statement": "1.8344311 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-29",
+   "statement": "1 + rho(2.1427873) + 2 s(2.14278735) > 1.83443063",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344306336189645704116046, 1.8344306336189645704116046]",
+   "threshold": "1.83443063",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.834430633618964570411604631402211920925462762705",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "578-578",
+    "text": "| 2.1427873 | 2.14278735 | 1.83443063 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-29",
+   "statement": "1.83443063 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-30",
+   "statement": "1 + rho(2.14278735) + 2 s(2.14278736) > 1.834430535",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344305357616791497138135, 1.8344305357616791497138135]",
+   "threshold": "1.834430535",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.834430535761679149713813538978454223858825436658",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "579-579",
+    "text": "| 2.14278735 | 2.14278736 | 1.834430535 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-30",
+   "statement": "1.834430535 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-31",
+   "statement": "1 + rho(2.14278736) + 2 s(2.142787365) > 1.834430485",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344304850218704656990772, 1.8344304850218704656990772]",
+   "threshold": "1.834430485",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.834430485021870465699077271037611469793063670821",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "580-580",
+    "text": "| 2.14278736 | 2.142787365 | 1.834430485 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-31",
+   "statement": "1.834430485 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-32",
+   "statement": "1 + rho(2.142787365) + 2 s(2.1427873659) > 1.8344304762",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344304762748919268515110, 1.8344304762748919268515110]",
+   "threshold": "1.8344304762",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.834430476274891926851511022429591314582547480718",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "581-581",
+    "text": "| 2.142787365 | 2.1427873659 | 1.8344304762 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-32",
+   "statement": "1.8344304762 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-33",
+   "statement": "1 + rho(2.1427873659) + 2 s(2.14278736595) > 1.8344304758",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344304758640496112250751, 1.8344304758640496112250751]",
+   "threshold": "1.8344304758",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.834430475864049611225075140796899878523083988924",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "582-582",
+    "text": "| 2.1427873659 | 2.14278736595 | 1.8344304758 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-33",
+   "statement": "1.8344304758 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-34",
+   "statement": "1 + rho(2.14278736595) + 2 s(2.14278736596) > 1.834430475766",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344304757661903203793584, 1.8344304757661903203793584]",
+   "threshold": "1.834430475766",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.834430475766190320379358496404391070309986401420",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "583-583",
+    "text": "| 2.14278736595 | 2.14278736596 | 1.834430475766 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-34",
+   "statement": "1.834430475766 > D_upper = 1.834430475762661711090753635124786145",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-35",
+   "statement": "B(2.14278736596) > 1.8344304757673973067041074448",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344304757673973067041074448124312619695, 1.8344304757673973067041074448124312619695]",
+   "threshold": "1.8344304757673973067041074448",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.834430475767397306704107444812431261969617589334",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "587-594",
+    "text": "\\[\n\\begin{aligned}\nB(2.14278736596)\n&>\n1.8344304757673973067041074448,\\\\\nB(2.142787365965)\n&<\n1.8344304757160536879452466494."
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-35",
+   "statement": "1.8344304757673973067041074448 > D_upper",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.83443047576 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-36",
+   "statement": "B(2.142787365965) < 1.8344304757160536879452466494",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344304757160536879452466493446320513777, 1.8344304757160536879452466493446320513777]",
+   "threshold": "1.8344304757160536879452466494",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "1.834430475716053687945246649344632051377603350636",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-36",
+   "statement": "1.8344304757160536879452466494 < D_lower",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.83443047577 < D_lower"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-37",
+   "statement": "B'(k) > -10.3649 on [53569684149/25e9, 428557473193/2e11] (our jets)",
+   "backend": "bigint1e-48",
+   "lhs": "[-10.2687255953502447626464160, -10.2687219081947028739248018]",
+   "threshold": "-10.3649",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "-10.268718221039160985203187662928144265149759101256",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "614-618",
+    "text": "Arb evaluation of (6.3) on the full rational interval in (1.11) gives\n\n\\[\n -10.3649<B'(k)<-10.2351<0.\n\\tag{6.4}"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SK-37",
+   "statement": "B'(k) < -10.2351 on the same interval",
+   "backend": "bigint1e-48",
+   "lhs": "[-10.2687255953502447626464160, -10.2687219081947028739248018]",
+   "threshold": "-10.2351",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "-10.268729282505786651368030191155420054608902342053",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SK-2",
+   "verdict": "CERTIFIED",
+   "why": "bracket of kappa_MD: B(lo) > D (SK-35), B(hi) < D (SK-36), B decreasing on the bracket (SK-37) => exactly one kappa_MD with B = D inside",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "102-108",
+    "text": "\\boxed{\\quad\n\\frac{53569684149}{25000000000}\n<\n\\kappa_{\\rm MD}\n<\n\\frac{428557473193}{200000000000},\n\\quad}"
+   }
+  },
+  {
+   "id": "SK-38",
+   "statement": "k = 1, N = 1, d_1 = 2, q_1 = 1: R_1 = d_1^{-k} = 1/2",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: R_1 = 1/3"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_global.md",
+    "lines": "638-641",
+    "text": "1. **The endpoint \\(k=1\\).** Equation (3.5) gives \\(\\bar y=0\\), hence\n   every residual location equals \\(2\\). Distinctness of the atomized\n   locations forces \\(N=1\\), and \\(R_1=1/2\\). There is no division by\n   \\(\\varepsilon\\) or \\(t\\) in this case."
+   }
+  },
+  {
+   "id": "SK-39",
+   "statement": "D >= 1.83443047576266171109075363512478614 (35-decimal prefix)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344304757626617110907536351247861430208808775, 1.8344304757626617110907536351247861430208808863]",
+   "threshold": "1.83443047576266171109075363512478614",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.834430475762661711090753635124786143020980895100",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "36-36",
+    "text": " D=1.83443047576266171109075363512478614\\ldots"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SK-39",
+   "statement": "D < 1.83443047576266171109075363512478615",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344304757626617110907536351247861430208808775, 1.8344304757626617110907536351247861430208808863]",
+   "threshold": "1.83443047576266171109075363512478615",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "1.834430475762661711090753635124786143020780868700",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SK-41",
+   "statement": "eps(2.371245799497) < 0.164",
+   "backend": "bigint1e-48",
+   "lhs": "[0.1632851429068945529805966, 0.1632851429068945529805966]",
+   "threshold": "0.164",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "0.163285142906894552980596653898254353468042877364",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "322-326",
+    "text": "The upper endpoint satisfies\n\n\\[\n \\varepsilon(2.371245799497)<0.164.\n\\tag{6.2}"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SK-42",
+   "statement": "d/dmu log P_g = 1/mu - 1/(1-mu) - k/(2-mu) > 0 on [k0,k1] x (0, 0.164] (our jets)",
+   "backend": "double",
+   "control": {
+    "planted": "the same claim on mu in [0.30, 0.45], where it is false",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 256,
+   "worst": {
+    "m": 3.609860513572263,
+    "X": [
+     2.3141311911127502,
+     2.371245799497
+    ],
+    "Y": [
+     0.1614375,
+     0.164
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "345-351",
+    "text": "Here \\(P_{\\rm g}\\) is increasing in both variables on the stated\nrectangle, because\n\n\\[\n \\partial_\\mu\\log P_{\\rm g}\n =\\frac1\\mu-\\frac1{1-\\mu}-\\frac{k}{2-\\mu}>0.\n\\tag{6.4}"
+   },
+   "seconds": 0.019
+  },
+  {
+   "id": "SK-43",
+   "statement": "alpha(k1,0) + beta(k0,0) + 2(2-u)^{-k1} exp(-P_g(k1,.02)) > 1.9532",
+   "backend": "bigint1e-48",
+   "lhs": "[1.9532328305022864897524983, 1.9532328305022864897524983]",
+   "threshold": "1.9532",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.953232830502286489752498357006067211406152769342",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "359-359",
+    "text": "| 0 | .02 | 1.9532 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-43",
+   "statement": "1.9532 > D_upper",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-44",
+   "statement": "alpha(k1,.02) + beta(k0,.02) + 2(2-u)^{-k1} exp(-P_g(k1,.04)) > 1.9244",
+   "backend": "bigint1e-48",
+   "lhs": "[1.9244684509604707620337793, 1.9244684509604707620337793]",
+   "threshold": "1.9244",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.924468450960470762033779378817803186957782568411",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "360-360",
+    "text": "| .02 | .04 | 1.9244 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-44",
+   "statement": "1.9244 > D_upper",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-45",
+   "statement": "alpha(k1,.04) + beta(k0,.04) + 2(2-u)^{-k1} exp(-P_g(k1,.06)) > 1.9078",
+   "backend": "bigint1e-48",
+   "lhs": "[1.9078616945613133697654870, 1.9078616945613133697654870]",
+   "threshold": "1.9078",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.907861694561313369765487038894978187435286317044",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "361-361",
+    "text": "| .04 | .06 | 1.9078 |"
+   },
+   "seconds": 0.001
+  },
+  {
+   "id": "SK-45",
+   "statement": "1.9078 > D_upper",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-46",
+   "statement": "alpha(k1,.06) + beta(k0,.06) + 2(2-u)^{-k1} exp(-P_g(k1,.08)) > 1.9011",
+   "backend": "bigint1e-48",
+   "lhs": "[1.9011559315930051506143124, 1.9011559315930051506143124]",
+   "threshold": "1.9011",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.901155931593005150614312443755109135535770728671",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "362-362",
+    "text": "| .06 | .08 | 1.9011 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-46",
+   "statement": "1.9011 > D_upper",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-47",
+   "statement": "alpha(k1,.08) + beta(k0,.08) + 2(2-u)^{-k1} exp(-P_g(k1,.10)) > 1.9030",
+   "backend": "bigint1e-48",
+   "lhs": "[1.9030695490039182846734793, 1.9030695490039182846734793]",
+   "threshold": "1.9030",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.903069549003918284673479394878405025547525559459",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "363-363",
+    "text": "| .08 | .10 | 1.9030 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-47",
+   "statement": "1.9030 > D_upper",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-48",
+   "statement": "alpha(k1,.10) + beta(k0,.10) + 2(2-u)^{-k1} exp(-P_g(k1,.12)) > 1.9132",
+   "backend": "bigint1e-48",
+   "lhs": "[1.9132571214065678581404462, 1.9132571214065678581404462]",
+   "threshold": "1.9132",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.913257121406567858140446215827957357972051657558",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "364-364",
+    "text": "| .10 | .12 | 1.9132 |"
+   },
+   "seconds": 0.002
+  },
+  {
+   "id": "SK-48",
+   "statement": "1.9132 > D_upper",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-49",
+   "statement": "alpha(k1,.12) + beta(k0,.12) + 2(2-u)^{-k1} exp(-P_g(k1,.14)) > 1.9326",
+   "backend": "bigint1e-48",
+   "lhs": "[1.9326667910808596833738590, 1.9326667910808596833738590]",
+   "threshold": "1.9326",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.932666791080859683373859016950747366511977814785",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "365-365",
+    "text": "| .12 | .14 | 1.9326 |"
+   },
+   "seconds": 0.001
+  },
+  {
+   "id": "SK-49",
+   "statement": "1.9326 > D_upper",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-50",
+   "statement": "alpha(k1,.14) + beta(k0,.14) + 2(2-u)^{-k1} exp(-P_g(k1,.164)) > 1.9628",
+   "backend": "bigint1e-48",
+   "lhs": "[1.9628328971119356289798058, 1.9628328971119356289798058]",
+   "threshold": "1.9628",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.962832897111935628979805835558361235965034368729",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "366-366",
+    "text": "| .14 | .164 | 1.9628 |"
+   },
+   "seconds": 0.001
+  },
+  {
+   "id": "SK-50",
+   "statement": "1.9628 > D_upper",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 1.8344 > D_upper"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SK-51",
+   "statement": "d/dalpha log calP > 0 on (7.6) (our jets)",
+   "backend": "double",
+   "control": {
+    "planted": "the same claim on alpha in [1.30, 1.40] (outside (7.6), where calP is not admissible or the sign fails)",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 64,
+   "worst": {
+    "m": 0.7392566616101109,
+    "X": [
+     2.342688495304875,
+     2.371245799497
+    ],
+    "Y": [
+     1.1837499999999999,
+     1.19
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "428-444",
+    "text": "\\begin{aligned}\n\\partial_\\alpha\\log\\mathcal P\n&=\n\\left(-1+k\\alpha^{-k-1}\\right)\n\\left(\\frac1\\mu-\\frac{k}{Z}\\right)\n-\\frac{k}{\\alpha}+\\frac1{2-\\alpha},\\\\\n\\partial_k\\log\\mathcal P\n&=\n\\alpha^{-k}\\log\\alpha\n\\left(\\frac1\\mu-\\frac{k}{Z}\\right)\n+\\log\\frac Z\\alpha.\n\\end{aligned}\n\\tag{7.7}\n\\]\n\nBoth quantities are strictly positive on (7.6); this is certified\ndirectly on a finite rational covering by the accompanying checker."
+   },
+   "seconds": 0.005
+  },
+  {
+   "id": "SK-52",
+   "statement": "d/dk log calP > 0 on (7.6) (our jets)",
+   "backend": "double",
+   "control": {
+    "planted": "d/dk log calP > 10 on (7.6) (false)",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 64,
+   "worst": {
+    "m": 1.0123834839243553,
+    "X": [
+     2.342688495304875,
+     2.371245799497
+    ],
+    "Y": [
+     1.1837499999999999,
+     1.19
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "434-444",
+    "text": "\\partial_k\\log\\mathcal P\n&=\n\\alpha^{-k}\\log\\alpha\n\\left(\\frac1\\mu-\\frac{k}{Z}\\right)\n+\\log\\frac Z\\alpha.\n\\end{aligned}\n\\tag{7.7}\n\\]\n\nBoth quantities are strictly positive on (7.6); this is certified\ndirectly on a finite rational covering by the accompanying checker."
+   },
+   "seconds": 0.005
+  },
+  {
+   "id": "SK-53",
+   "verdict": "REFUSED (reading)",
+   "why": "the domain of P_g < 0.983 is not written (class U); COMPUTED: P_g(k1, 2 - 1.14 - 1.14^{-k1}) below",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "446-448",
+    "text": "If \\(\\alpha\\le1.14\\), the simpler estimate\n\\(\\mathcal P\\le P_{\\rm g}<0.983<1\\) applies.  Thus the only relevant\nrange is covered by (7.7)."
+   },
+   "computed": "[0.98233488638462772880, 0.98233488638462772880]"
+  },
+  {
+   "id": "SK-54",
+   "statement": "F'/F = d_k log calP + d_alpha log calP * (-G_k/G_a) > 0 on (7.6), alpha free (our jets; D = our enclosure)",
+   "backend": "double",
+   "control": {
+    "planted": "F'/F > 100 on (7.6) (false)",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 64,
+   "worst": {
+    "m": 0.7365302986191852,
+    "X": [
+     2.342688495304875,
+     2.371245799497
+    ],
+    "Y": [
+     1.14,
+     1.14625
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "465-476",
+    "text": "so \\(a_D'=-G_k/G_a<0\\).  Substitution into\n\\[\n\\frac{F'}F\n=\\partial_k\\log\\mathcal P\n+\\partial_\\alpha\\log\\mathcal P\\,a_D'\n\\tag{7.13}\n\\]\nand 384-bit interval evaluation on a \\(32\\times32\\) rational covering\nof (7.6) proves\n\\[\n F'(k)>0.\n\\tag{7.14}"
+   },
+   "seconds": 0.012
+  },
+  {
+   "id": "SK-55",
+   "statement": "F(2.371245799496) < 1",
+   "backend": "bigint1e-48",
+   "lhs": "[0.999999999999345707864209953378, 0.999999999999345707864209953378]",
+   "threshold": "1",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "0.999999999999345707864209953378256928311344465610",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "484-487",
+    "text": "The certificate proves\n\\[\n\\begin{aligned}\nF(2.371245799496)&<1,\\\\"
+   },
+   "seconds": 0.004
+  },
+  {
+   "id": "SK-56",
+   "statement": "F(2.371245799497) > 1",
+   "backend": "bigint1e-48",
+   "lhs": "[1.000000000000258473692900618745, 1.000000000000258473692900618745]",
+   "threshold": "1",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.000000000000258473692900618745309955878039468780",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "488-488",
+    "text": "F(2.371245799497)&>1,"
+   },
+   "seconds": 0.003
+  },
+  {
+   "id": "SK-40",
+   "verdict": "CERTIFIED",
+   "why": "kappa_SC bracket: F(lo) < 1 (SK-55), F(hi) > 1 (SK-56), F increasing (SK-54, given SK-62 which is class U and only COMPUTED here)",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "55-57",
+    "text": "\\boxed{\\quad\n 2.371245799496<\\kappa_{\\rm SC}<2.371245799497.\n\\quad}"
+   }
+  },
+  {
+   "id": "SK-57",
+   "statement": "1.9011 - D_upper >= 0.066",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: >= 0.067"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "527-528",
+    "text": "6. **Strictness.**  The \\(P\\le1\\) cell bounds exceed \\(D\\) by at least\n   \\(0.066\\).  On the other branch, even if the main-width lower bound"
+   }
+  },
+  {
+   "id": "SK-58",
+   "statement": "0.14 < eps(k1) (the largest table u is below the double-root boundary)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.1632851429068945529805966, 0.1632851429068945529805966]",
+   "threshold": "0.14",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.163285142906894552980596653898254353468242888662",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "513-516",
+    "text": "2. **Double positive root.**  At\n   \\(\\mu=\\varepsilon(k)\\), (3.4) has a double root.  The proof uses only\n   continuity there; all certified cells evaluate \\(\\alpha\\) at lower\n   cell endpoints strictly below this boundary."
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SK-59",
+   "statement": "G_a < 0 on (7.6) (our jets, D = our enclosure)",
+   "backend": "double",
+   "control": {
+    "planted": "G_a < -100 on (7.6) (false)",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 64,
+   "worst": {
+    "m": 3.6223926285068595,
+    "X": [
+     2.14278736596,
+     2.171344670152125
+    ],
+    "Y": [
+     1.14,
+     1.14625
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "457-459",
+    "text": "\\begin{aligned}\nG_a&=-\\frac{k}{D-a}\n-\\frac{k a^{-k}}{a(D+a^{-k})}<0,\\\\"
+   },
+   "seconds": 0.005
+  },
+  {
+   "id": "SK-60",
+   "statement": "G_k < 0 on (7.6) (our jets, D = our enclosure)",
+   "backend": "double",
+   "control": {
+    "planted": "G_k < -10 on (7.6) (false)",
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 64,
+   "worst": {
+    "m": 0.4015479987376127,
+    "X": [
+     2.342688495304875,
+     2.371245799497
+    ],
+    "Y": [
+     1.14,
+     1.14625
+    ]
+   },
+   "failed_at": null,
+   "source": {
+    "file": "clean_small_k_extended.md",
+    "lines": "460-461",
+    "text": "G_k&=\\log(D-a)\n-\\frac{a^{-k}\\log a}{D+a^{-k}}<0,"
+   },
+   "seconds": 0.003
+  },
+  {
+   "id": "SK-61",
+   "verdict": "REFUSED (reading)",
+   "why": "not stated in the note (class U)",
+   "source": null
+  },
+  {
+   "id": "SK-62",
+   "verdict": "REFUSED (reading)",
+   "why": "not stated (class U); COMPUTED: a_D at the two ends of (7.6)'s k-range (a_D decreasing per SK-59/60)",
+   "source": null,
+   "computed": {
+    "a_D_k0": "[1.18580906940143255504, 1.18580906940143255504]",
+    "a_D_k1": "[1.15933272177846582941, 1.15933272177846582941]"
+   }
+  },
+  {
+   "id": "SK-63",
+   "statement": "[1, 2.14278736596] u [2.14278736596, 2.371245799496] u [2.1, 2.73249433298317] = [1, 2.73249433298317] (contiguous, closed)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 2.73249433298317 < 2.1"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_low_range_assembly.md",
+    "lines": "17-31",
+    "text": "The frozen closed rational pieces are:\n\n| Role | Closed interval used in the assembly | Mathematical source | Retained run |\n|---|---:|---|---|\n| Mean-deficit base | \\(1\\le k\\le2.14278736596\\) | `clean_small_k_global.md`, `certify_clean_small_k.py` | `certify_clean_small_k.PASS.txt` |\n| Separator-cap extension | \\(2.14278736596\\le k\\le2.371245799496\\) | `clean_small_k_extended.md`, `certify_clean_small_k_extended.py` | `certify_clean_small_k_extended.PASS.txt` |\n| Low side of high-\\(k\\) compactification | \\(2.1\\le k\\le2.73249433298317\\) | `clean_highk_domain_split.md`, `certify_clean_highk_split.py` | `certify_clean_highk_split.PASS.txt` |\n\nThe first two intervals meet exactly. The third begins strictly before their\nmeeting point and overlaps both of them. Consequently their exact closed\nunion is\n\n\\[\n\\boxed{1\\le k\\le2.73249433298317.}\n\\]"
+   }
+  },
+  {
+   "id": "SK-64",
+   "statement": "first two meet exactly; the third starts before 2.14278736596 and overlaps both",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 2.2 < 2.1"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_low_range_assembly.md",
+    "lines": "25-26",
+    "text": "The first two intervals meet exactly. The third begins strictly before their\nmeeting point and overlaps both of them. Consequently their exact closed"
+   }
+  },
+  {
+   "id": "SK-66",
+   "statement": "the restated numbers equal their sources: L:42 vs G:115 [2.14278736596,2.142787365965]; L:44 vs X:56 [2.371245799496,2.371245799497]; L:62-64 vs G:49-52 [1.834430475762661711090753635124786142,1.834430475762661711090753635124786145]",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: compare with an empty string"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_low_range_assembly.md",
+    "lines": "42-64",
+    "text": "  \\(2.14278736596<\\kappa_{\\rm MD}<2.142787365965\\);\n- the extension reaches the exact crossing\n  \\(2.371245799496<\\kappa_{\\rm SC}<2.371245799497\\).\n\nOnly the guaranteed rational subintervals are used in the integrity union,\nso no symbolic or rounded endpoint is needed at either seam.\n\n## Dependency inventory\n\nAll four mathematical checkers have the same direct Python import set:\n`__future__`, `fractions`, `mpmath`, and `flint`. They import no local\nPython module.\n\nThere are nevertheless two logical proof dependencies:\n\n1. `certify_clean_small_k_extended.py` checks the new rectangle starting at\n   \\(k=2.14278736596\\); coverage below that point comes from\n   `clean_small_k_global.md` and `certify_clean_small_k.py`.\n2. Every comparison with \\(D\\) uses\n   \\[\n   1.834430475762661711090753635124786142\n   <D<\n   1.834430475762661711090753635124786145,"
+   }
+  },
+  {
+   "id": "SK-67",
+   "statement": "sha256(interval_cert.py) = 9c17b673d6e30921… (hashed, not opened)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: first hex digit changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_low_range_assembly.md",
+    "lines": "74-96",
+    "text": "Mathematical sources:\n\n```text\n9c17b673d6e3092197890b56e4b34687ba96cf665daa0ae60f67944aa7c36949  interval_cert.py\n032c373851b14628f62dc99855a610255ed73eaecd18f710c3f1dffbd83ecd19  certify_clean_small_k.py\ne497e9eb3e68d63e99f28d1295513c133ccce1f4af799d7b322abb658cd5a5e4  certify_clean_small_k_extended.py\n5b625a0cb07f55bb9b0246634c510eff3861b00aa3811cc0e45a085945065b03  certify_clean_highk_split.py\n```\n\nRetained transcripts:\n\n```text\n0d9f0f1b7438937a40cdac193b68109f15347ce883900a0b29dd80fe6bbd83ff  interval_cert.PASS.txt\n8e5bdca4392f0646c01e657cad5ddb0713babadfa7e6a0190c4a969da13da247  certify_clean_small_k.PASS.txt\n62ccc68658e3f3229bb2af058c33f9f416268955aebe1613aaec5a536e63fcc5  certify_clean_small_k_extended.PASS.txt\ne0ec4b045caea6b413996a6681107e634b453c48844b152dbef92fec13bdff7f  certify_clean_highk_split.PASS.txt\n```\n\nIntegrity manifest:\n\n```text\nc33d8682938bb56ac761661fb60a4b6c0d93fbc07846b51e9508cd5a7e157704  certify_clean_low_range_assembly.py\n```"
+   }
+  },
+  {
+   "id": "SK-68",
+   "statement": "sha256(certify_clean_small_k.py) = 032c373851b14628… (hashed, not opened)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: first hex digit changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_low_range_assembly.md",
+    "lines": "74-96",
+    "text": "Mathematical sources:\n\n```text\n9c17b673d6e3092197890b56e4b34687ba96cf665daa0ae60f67944aa7c36949  interval_cert.py\n032c373851b14628f62dc99855a610255ed73eaecd18f710c3f1dffbd83ecd19  certify_clean_small_k.py\ne497e9eb3e68d63e99f28d1295513c133ccce1f4af799d7b322abb658cd5a5e4  certify_clean_small_k_extended.py\n5b625a0cb07f55bb9b0246634c510eff3861b00aa3811cc0e45a085945065b03  certify_clean_highk_split.py\n```\n\nRetained transcripts:\n\n```text\n0d9f0f1b7438937a40cdac193b68109f15347ce883900a0b29dd80fe6bbd83ff  interval_cert.PASS.txt\n8e5bdca4392f0646c01e657cad5ddb0713babadfa7e6a0190c4a969da13da247  certify_clean_small_k.PASS.txt\n62ccc68658e3f3229bb2af058c33f9f416268955aebe1613aaec5a536e63fcc5  certify_clean_small_k_extended.PASS.txt\ne0ec4b045caea6b413996a6681107e634b453c48844b152dbef92fec13bdff7f  certify_clean_highk_split.PASS.txt\n```\n\nIntegrity manifest:\n\n```text\nc33d8682938bb56ac761661fb60a4b6c0d93fbc07846b51e9508cd5a7e157704  certify_clean_low_range_assembly.py\n```"
+   }
+  },
+  {
+   "id": "SK-69",
+   "statement": "sha256(certify_clean_small_k_extended.py) = e497e9eb3e68d63e… (hashed, not opened)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: first hex digit changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_low_range_assembly.md",
+    "lines": "74-96",
+    "text": "Mathematical sources:\n\n```text\n9c17b673d6e3092197890b56e4b34687ba96cf665daa0ae60f67944aa7c36949  interval_cert.py\n032c373851b14628f62dc99855a610255ed73eaecd18f710c3f1dffbd83ecd19  certify_clean_small_k.py\ne497e9eb3e68d63e99f28d1295513c133ccce1f4af799d7b322abb658cd5a5e4  certify_clean_small_k_extended.py\n5b625a0cb07f55bb9b0246634c510eff3861b00aa3811cc0e45a085945065b03  certify_clean_highk_split.py\n```\n\nRetained transcripts:\n\n```text\n0d9f0f1b7438937a40cdac193b68109f15347ce883900a0b29dd80fe6bbd83ff  interval_cert.PASS.txt\n8e5bdca4392f0646c01e657cad5ddb0713babadfa7e6a0190c4a969da13da247  certify_clean_small_k.PASS.txt\n62ccc68658e3f3229bb2af058c33f9f416268955aebe1613aaec5a536e63fcc5  certify_clean_small_k_extended.PASS.txt\ne0ec4b045caea6b413996a6681107e634b453c48844b152dbef92fec13bdff7f  certify_clean_highk_split.PASS.txt\n```\n\nIntegrity manifest:\n\n```text\nc33d8682938bb56ac761661fb60a4b6c0d93fbc07846b51e9508cd5a7e157704  certify_clean_low_range_assembly.py\n```"
+   }
+  },
+  {
+   "id": "SK-70",
+   "statement": "sha256(certify_clean_highk_split.py) = 5b625a0cb07f55bb… (hashed, not opened)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: first hex digit changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_low_range_assembly.md",
+    "lines": "74-96",
+    "text": "Mathematical sources:\n\n```text\n9c17b673d6e3092197890b56e4b34687ba96cf665daa0ae60f67944aa7c36949  interval_cert.py\n032c373851b14628f62dc99855a610255ed73eaecd18f710c3f1dffbd83ecd19  certify_clean_small_k.py\ne497e9eb3e68d63e99f28d1295513c133ccce1f4af799d7b322abb658cd5a5e4  certify_clean_small_k_extended.py\n5b625a0cb07f55bb9b0246634c510eff3861b00aa3811cc0e45a085945065b03  certify_clean_highk_split.py\n```\n\nRetained transcripts:\n\n```text\n0d9f0f1b7438937a40cdac193b68109f15347ce883900a0b29dd80fe6bbd83ff  interval_cert.PASS.txt\n8e5bdca4392f0646c01e657cad5ddb0713babadfa7e6a0190c4a969da13da247  certify_clean_small_k.PASS.txt\n62ccc68658e3f3229bb2af058c33f9f416268955aebe1613aaec5a536e63fcc5  certify_clean_small_k_extended.PASS.txt\ne0ec4b045caea6b413996a6681107e634b453c48844b152dbef92fec13bdff7f  certify_clean_highk_split.PASS.txt\n```\n\nIntegrity manifest:\n\n```text\nc33d8682938bb56ac761661fb60a4b6c0d93fbc07846b51e9508cd5a7e157704  certify_clean_low_range_assembly.py\n```"
+   }
+  },
+  {
+   "id": "SK-71",
+   "statement": "sha256(interval_cert.PASS.txt) = 0d9f0f1b7438937a… (hashed, not opened)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: first hex digit changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_low_range_assembly.md",
+    "lines": "74-96",
+    "text": "Mathematical sources:\n\n```text\n9c17b673d6e3092197890b56e4b34687ba96cf665daa0ae60f67944aa7c36949  interval_cert.py\n032c373851b14628f62dc99855a610255ed73eaecd18f710c3f1dffbd83ecd19  certify_clean_small_k.py\ne497e9eb3e68d63e99f28d1295513c133ccce1f4af799d7b322abb658cd5a5e4  certify_clean_small_k_extended.py\n5b625a0cb07f55bb9b0246634c510eff3861b00aa3811cc0e45a085945065b03  certify_clean_highk_split.py\n```\n\nRetained transcripts:\n\n```text\n0d9f0f1b7438937a40cdac193b68109f15347ce883900a0b29dd80fe6bbd83ff  interval_cert.PASS.txt\n8e5bdca4392f0646c01e657cad5ddb0713babadfa7e6a0190c4a969da13da247  certify_clean_small_k.PASS.txt\n62ccc68658e3f3229bb2af058c33f9f416268955aebe1613aaec5a536e63fcc5  certify_clean_small_k_extended.PASS.txt\ne0ec4b045caea6b413996a6681107e634b453c48844b152dbef92fec13bdff7f  certify_clean_highk_split.PASS.txt\n```\n\nIntegrity manifest:\n\n```text\nc33d8682938bb56ac761661fb60a4b6c0d93fbc07846b51e9508cd5a7e157704  certify_clean_low_range_assembly.py\n```"
+   }
+  },
+  {
+   "id": "SK-72",
+   "statement": "sha256(certify_clean_small_k.PASS.txt) = 8e5bdca4392f0646… (hashed, not opened)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: first hex digit changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_low_range_assembly.md",
+    "lines": "74-96",
+    "text": "Mathematical sources:\n\n```text\n9c17b673d6e3092197890b56e4b34687ba96cf665daa0ae60f67944aa7c36949  interval_cert.py\n032c373851b14628f62dc99855a610255ed73eaecd18f710c3f1dffbd83ecd19  certify_clean_small_k.py\ne497e9eb3e68d63e99f28d1295513c133ccce1f4af799d7b322abb658cd5a5e4  certify_clean_small_k_extended.py\n5b625a0cb07f55bb9b0246634c510eff3861b00aa3811cc0e45a085945065b03  certify_clean_highk_split.py\n```\n\nRetained transcripts:\n\n```text\n0d9f0f1b7438937a40cdac193b68109f15347ce883900a0b29dd80fe6bbd83ff  interval_cert.PASS.txt\n8e5bdca4392f0646c01e657cad5ddb0713babadfa7e6a0190c4a969da13da247  certify_clean_small_k.PASS.txt\n62ccc68658e3f3229bb2af058c33f9f416268955aebe1613aaec5a536e63fcc5  certify_clean_small_k_extended.PASS.txt\ne0ec4b045caea6b413996a6681107e634b453c48844b152dbef92fec13bdff7f  certify_clean_highk_split.PASS.txt\n```\n\nIntegrity manifest:\n\n```text\nc33d8682938bb56ac761661fb60a4b6c0d93fbc07846b51e9508cd5a7e157704  certify_clean_low_range_assembly.py\n```"
+   }
+  },
+  {
+   "id": "SK-73",
+   "statement": "sha256(certify_clean_small_k_extended.PASS.txt) = 62ccc68658e3f322… (hashed, not opened)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: first hex digit changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_low_range_assembly.md",
+    "lines": "74-96",
+    "text": "Mathematical sources:\n\n```text\n9c17b673d6e3092197890b56e4b34687ba96cf665daa0ae60f67944aa7c36949  interval_cert.py\n032c373851b14628f62dc99855a610255ed73eaecd18f710c3f1dffbd83ecd19  certify_clean_small_k.py\ne497e9eb3e68d63e99f28d1295513c133ccce1f4af799d7b322abb658cd5a5e4  certify_clean_small_k_extended.py\n5b625a0cb07f55bb9b0246634c510eff3861b00aa3811cc0e45a085945065b03  certify_clean_highk_split.py\n```\n\nRetained transcripts:\n\n```text\n0d9f0f1b7438937a40cdac193b68109f15347ce883900a0b29dd80fe6bbd83ff  interval_cert.PASS.txt\n8e5bdca4392f0646c01e657cad5ddb0713babadfa7e6a0190c4a969da13da247  certify_clean_small_k.PASS.txt\n62ccc68658e3f3229bb2af058c33f9f416268955aebe1613aaec5a536e63fcc5  certify_clean_small_k_extended.PASS.txt\ne0ec4b045caea6b413996a6681107e634b453c48844b152dbef92fec13bdff7f  certify_clean_highk_split.PASS.txt\n```\n\nIntegrity manifest:\n\n```text\nc33d8682938bb56ac761661fb60a4b6c0d93fbc07846b51e9508cd5a7e157704  certify_clean_low_range_assembly.py\n```"
+   }
+  },
+  {
+   "id": "SK-74",
+   "statement": "sha256(certify_clean_highk_split.PASS.txt) = e0ec4b045caea6b4… (hashed, not opened)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: first hex digit changed"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "clean_low_range_assembly.md",
+    "lines": "74-96",
+    "text": "Mathematical sources:\n\n```text\n9c17b673d6e3092197890b56e4b34687ba96cf665daa0ae60f67944aa7c36949  interval_cert.py\n032c373851b14628f62dc99855a610255ed73eaecd18f710c3f1dffbd83ecd19  certify_clean_small_k.py\ne497e9eb3e68d63e99f28d1295513c133ccce1f4af799d7b322abb658cd5a5e4  certify_clean_small_k_extended.py\n5b625a0cb07f55bb9b0246634c510eff3861b00aa3811cc0e45a085945065b03  certify_clean_highk_split.py\n```\n\nRetained transcripts:\n\n```text\n0d9f0f1b7438937a40cdac193b68109f15347ce883900a0b29dd80fe6bbd83ff  interval_cert.PASS.txt\n8e5bdca4392f0646c01e657cad5ddb0713babadfa7e6a0190c4a969da13da247  certify_clean_small_k.PASS.txt\n62ccc68658e3f3229bb2af058c33f9f416268955aebe1613aaec5a536e63fcc5  certify_clean_small_k_extended.PASS.txt\ne0ec4b045caea6b413996a6681107e634b453c48844b152dbef92fec13bdff7f  certify_clean_highk_split.PASS.txt\n```\n\nIntegrity manifest:\n\n```text\nc33d8682938bb56ac761661fb60a4b6c0d93fbc07846b51e9508cd5a7e157704  certify_clean_low_range_assembly.py\n```"
+   }
+  },
+  {
+   "id": "SK-75",
+   "statement": "sha256(certify_clean_low_range_assembly.py) = c33d8682938bb56a… (hashed, not opened)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: first hex digit changed"
+   },
+   "verdict": "REFUTED",
+   "source": {
+    "file": "clean_low_range_assembly.md",
+    "lines": "74-96",
+    "text": "Mathematical sources:\n\n```text\n9c17b673d6e3092197890b56e4b34687ba96cf665daa0ae60f67944aa7c36949  interval_cert.py\n032c373851b14628f62dc99855a610255ed73eaecd18f710c3f1dffbd83ecd19  certify_clean_small_k.py\ne497e9eb3e68d63e99f28d1295513c133ccce1f4af799d7b322abb658cd5a5e4  certify_clean_small_k_extended.py\n5b625a0cb07f55bb9b0246634c510eff3861b00aa3811cc0e45a085945065b03  certify_clean_highk_split.py\n```\n\nRetained transcripts:\n\n```text\n0d9f0f1b7438937a40cdac193b68109f15347ce883900a0b29dd80fe6bbd83ff  interval_cert.PASS.txt\n8e5bdca4392f0646c01e657cad5ddb0713babadfa7e6a0190c4a969da13da247  certify_clean_small_k.PASS.txt\n62ccc68658e3f3229bb2af058c33f9f416268955aebe1613aaec5a536e63fcc5  certify_clean_small_k_extended.PASS.txt\ne0ec4b045caea6b413996a6681107e634b453c48844b152dbef92fec13bdff7f  certify_clean_highk_split.PASS.txt\n```\n\nIntegrity manifest:\n\n```text\nc33d8682938bb56ac761661fb60a4b6c0d93fbc07846b51e9508cd5a7e157704  certify_clean_low_range_assembly.py\n```"
+   }
+  },
+  {
+   "id": "SK-76",
+   "verdict": "REFUSED (reading)",
+   "why": "the four note hashes are not printed (class U)",
+   "source": null
+  },
+  {
+   "id": "SK-77",
+   "verdict": "REFUSED (reading)",
+   "why": "a claim about the content of a .py (class U; A1 Q5 not invoked: it is not a mathematical statement)",
+   "source": null
+  },
+  {
+   "id": "SK-65",
+   "verdict": "R",
+   "why": "decided under the high-k family (HK)",
+   "source": null
+  },
+  {
+   "id": "SEQ-1",
+   "statement": "a > 0.80446175426098",
+   "backend": "bigint1e-48",
+   "lhs": "[0.8044617542609986668416401, 0.8044617542609986668416401]",
+   "threshold": "0.80446175426098",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.804461754260998666841640107868667548767555918932",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "18-22",
+    "text": "\\[\n\\begin{aligned}\n0.80446175426098&<a<0.80446175426102,\\\\\n0.82452172925251&<A<0.82452172925253\n\\end{aligned}"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-1",
+   "statement": "a < 0.80446175426102",
+   "backend": "bigint1e-48",
+   "lhs": "[0.8044617542609986668416401, 0.8044617542609986668416401]",
+   "threshold": "0.80446175426102",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "0.804461754260998666841640107868667548767350342772",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-2",
+   "statement": "A > 0.82452172925251",
+   "backend": "bigint1e-48",
+   "lhs": "[0.8245217292525203792852391, 0.8245217292525203792852391]",
+   "threshold": "0.82452172925251",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.824521729252520379285239182988018334198671686250",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-2",
+   "statement": "A < 0.82452172925253",
+   "backend": "bigint1e-48",
+   "lhs": "[0.8245217292525203792852391, 0.8245217292525203792852391]",
+   "threshold": "0.82452172925253",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "0.824521729252520379285239182988018334198456311709",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-3",
+   "statement": "D >= 1.834430475762661711090753635124786143 (36-decimal prefix; our sealed enclosure)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344304757626617110907536351247861430208808775, 1.8344304757626617110907536351247861430208808863]",
+   "threshold": "1.834430475762661711090753635124786143",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.834430475762661711090753635124786143020980895100",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "81-81",
+    "text": "   D=1.834430475762661711090753635124786143\\ldots;"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-3",
+   "statement": "D < 1.834430475762661711090753635124786144",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344304757626617110907536351247861430208808775, 1.8344304757626617110907536351247861430208808863]",
+   "threshold": "1.834430475762661711090753635124786144",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "1.834430475762661711090753635124786143020780868700",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-4",
+   "statement": "A < T",
+   "backend": "bigint1e-48",
+   "lhs": "[-0.1253366165709499391982588, -0.1253366165709499391982588]",
+   "threshold": "0",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "-0.125336616570949939198258842452301456131191822998",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "138-138",
+    "text": "The candidate satisfies \\(A<T\\).  Since \\(x+1\\ge a+1=2T^2\\) on"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-5",
+   "statement": "alpha > -1.80810736811495",
+   "backend": "bigint1e-48",
+   "lhs": "[-1.8081073681149288604555726, -1.8081073681149288604555726]",
+   "threshold": "-1.80810736811495",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "-1.808107368114928860455572652761648339553587620796",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "174-178",
+    "text": "\\[\n\\begin{aligned}\n-1.80810736811495&<\\alpha<-1.80810736811490,\\\\\n\\phantom{-}0.02632310764771&<\\beta<\\phantom{-}0.02632310764776.\n\\end{aligned}"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-5",
+   "statement": "alpha < -1.80810736811490",
+   "backend": "bigint1e-48",
+   "lhs": "[-1.8081073681149288604555726, -1.8081073681149288604555726]",
+   "threshold": "-1.80810736811490",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "-1.808107368114928860455572652761648339554116866431",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-6",
+   "statement": "beta > 0.02632310764771",
+   "backend": "bigint1e-48",
+   "lhs": "[0.0263231076477328506351809, 0.0263231076477328506351809]",
+   "threshold": "0.02632310764771",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.026323107647732850635180982363137803467234544952",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-6",
+   "statement": "beta < 0.02632310764776",
+   "backend": "bigint1e-48",
+   "lhs": "[0.0263231076477328506351809, 0.0263231076477328506351809]",
+   "threshold": "0.02632310764776",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "0.026323107647732850635180982363137803466822731698",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-7",
+   "statement": "beta - alpha - D > -1e-40 (beta - alpha = H(u_- + 1/u_- - u_+ - 1/u_+) = Lambda exactly; checked against our sealed D)",
+   "backend": "bigint1e-48",
+   "lhs": "[-0.0000000000000000000000000, 0.0000000000000000000000000]",
+   "threshold": "-0.0000000000000000000000000000000000000001",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.000000000000000000000000000000000000000370542683",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "166-168",
+    "text": "\\[\n \\{u<0\\}=(\\alpha,\\beta),\\qquad\n \\beta-\\alpha=D,"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-7",
+   "statement": "beta - alpha - D < 1e-40",
+   "backend": "bigint1e-48",
+   "lhs": "[-0.0000000000000000000000000, 0.0000000000000000000000000]",
+   "threshold": "0.0000000000000000000000000000000000000001",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "-0.000000000000000000000000000000000000000370542606",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-8",
+   "statement": "(a - x)(1 - x) > 0 at x = alpha",
+   "backend": "bigint1e-48",
+   "lhs": "[7.3363746022533953473334051, 7.3363746022533953473334051]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "7.336374602253395347333405166748470692518101870507",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "182-192",
+    "text": "There are no other zeros off \\(K\\), except the two endpoints\n\\(\\alpha,\\beta\\).  Both are simple.  Indeed, for \\(x<a\\), \\(x\\ne-1\\),\n\n\\[\n u'(x)=\n -\\frac{1}{\\sqrt{(a-x)(1-x)}}\n \\left(1-\\frac{2AT}{x+1}\\right),\n\\tag{2.9}\n\\]\n\nand substitution of (2.8) makes the two factors nonzero."
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-8",
+   "statement": "1 - 2AT/(x+1) != 0 at x = alpha (decided as |.| > 0: sign +)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.9383039352065967904548641, 2.9383039352065967904548641]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.938303935206596790454864187617097447491538197649",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-8",
+   "statement": "(a - x)(1 - x) > 0 at x = beta",
+   "backend": "bigint1e-48",
+   "lhs": "[0.7576556192536036687468017, 0.7576556192536036687468017]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.757655619253603668746801782944198584662284448557",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "182-192",
+    "text": "There are no other zeros off \\(K\\), except the two endpoints\n\\(\\alpha,\\beta\\).  Both are simple.  Indeed, for \\(x<a\\), \\(x\\ne-1\\),\n\n\\[\n u'(x)=\n -\\frac{1}{\\sqrt{(a-x)(1-x)}}\n \\left(1-\\frac{2AT}{x+1}\\right),\n\\tag{2.9}\n\\]\n\nand substitution of (2.8) makes the two factors nonzero."
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-8",
+   "statement": "1 - 2AT/(x+1) != 0 at x = beta (decided as |.| > 0: sign -)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.5261837914539452664100464, 0.5261837914539452664100464]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.526183791453945266410046431509950246720908389624",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-9",
+   "statement": "x(0) = T^2 - (1 - T^2) = 2T^2 - 1 = a; x(pi) = T^2 + (1 - T^2) = 1 (exact algebra, cos 0 = 1, cos pi = -1)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: x(pi) = a"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "215-215",
+    "text": "Then \\(x(0)=a\\), \\(x(\\pi)=1\\), and"
+   }
+  },
+  {
+   "id": "SEQ-10",
+   "statement": "numerator at 0: 0 - 2A arctan 0 = 0; as theta -> pi: pi - 2A(pi/2) = pi(1 - A) = pi p (exact)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: pi A"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "244-245",
+    "text": "At the endpoints, the numerator in (3.4) has values \\(0\\) and\n\\(\\pi(1-A)=\\pi p\\).  Its derivative is"
+   }
+  },
+  {
+   "id": "SEQ-11",
+   "statement": "43p - sqrt43 < 0.9882",
+   "backend": "bigint1e-48",
+   "lhs": "[0.9881271178396230383906051, 0.9881271178396230383906051]",
+   "threshold": "0.9882",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "0.988127117839623038390605133879210001534351126903",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "287-292",
+    "text": "\n\\[\n\\begin{aligned}\n43p-\\sqrt{43}&<0.9882<1,\\\\\n44p-\\sqrt{44}&>1.0877>1.\n\\end{aligned}"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-11",
+   "statement": "0.9882 < 1",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: < 0.9"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SEQ-12",
+   "statement": "44p - sqrt44 > 1.0877",
+   "backend": "bigint1e-48",
+   "lhs": "[1.0877943321783036132196104, 1.0877943321783036132196104]",
+   "threshold": "1.0877",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.087794332178303613219610475185819927409445231932",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.001
+  },
+  {
+   "id": "SEQ-12",
+   "statement": "1.0877 > 1",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: > 1.1"
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "SEQ-13",
+   "statement": "p > 0.1754",
+   "backend": "bigint1e-48",
+   "lhs": "[0.1754782707474796207147608, 0.1754782707474796207147608]",
+   "threshold": "0.1754",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.175478270747479620714760817011981665801543688291",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "298-300",
+    "text": "\\[\n p-\\frac1{2\\sqrt n}>0.1754-\\frac1{2\\sqrt{44}}>0.\n\\tag{4.4}"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-14",
+   "statement": "0.1754 - 1/(2 sqrt44) > 0 <=> 4*44*0.1754^2 > 1",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: with 0.0754"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "299-299",
+    "text": " p-\\frac1{2\\sqrt n}>0.1754-\\frac1{2\\sqrt{44}}>0."
+   }
+  },
+  {
+   "id": "SEQ-15",
+   "statement": "p - 1 < 0",
+   "backend": "bigint1e-48",
+   "lhs": "[-0.8245217292525203792852391, -0.8245217292525203792852391]",
+   "threshold": "0",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "-0.824521729252520379285239182988018334198671686250",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "305-305",
+    "text": "therefore attained at an endpoint; its value at \\(1\\) is negative and its"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 1: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8245217292525203792852391, 1.8245217292525203792852391]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.824521729252520379285239182988018334198671686316",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "306-307",
+    "text": "value at \\(43\\) is \\(<1\\) by (4.3).  Hence \\(k_n\\ge1\\) for every\n\\(n\\ge44\\), whereas \\(k_n\\le0\\) for \\(1\\le n\\le42\\), and at \\(n=43\\)"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 2: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.0632570208781358073721670, 2.0632570208781358073721670]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.063257020878135807372167090185734746966915250164",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 3: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.2056159953264384313831638, 2.2056159953264384313831638]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.205615995326438431383163890469927369538620318242",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 4: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.2980869170100815171409567, 2.2980869170100815171409567]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.298086917010081517140956731952073336794386751471",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 5: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.3586766237623915928353695, 2.3586766237623915928353695]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.358676623762391592835369583671367906433576798346",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 6: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.3966201182983003739087191, 2.3966201182983003739087191]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.396620118298300373908719172634001397157477606223",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 7: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.4174034158322332454982900, 2.4174034158322332454982900]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.417403415832233245498290034555388765100360995394",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.001
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 8: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.4246009587663531318852909, 2.4246009587663531318852909]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.424600958766353131885290912323542830728017259074",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 9: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.4206955632726834135671526, 2.4206955632726834135671526]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.420695563272683413567152646892165007787245195933",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 10: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.4074949526935831248512853, 2.4074949526935831248512853]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.407494952693583124851285374312901875705372022433",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 11: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.3863638121331240212525637, 2.3863638121331240212525637]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.386363812133124021252563749538888360111477115678",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 12: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.3583623661679991384777628, 2.3583623661679991384777628]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.358362366167999138477762878867964744268570764078",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 13: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.3243337557467542238273306, 2.3243337557467542238273306]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.324333755746754223827330646314734290832828518548",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 14: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.2849615963092266955770972, 2.2849615963092266955770972]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.284961596309226695577097294148805980536123441294",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 15: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.2408092849952225744578531, 2.2408092849952225744578531]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.240809284995222574457853144602674623811597023553",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 16: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.1923476680403260685638269, 2.1923476680403260685638269]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.192347668040326068563826927808293347177247005886",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 17: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.1399750229105069976704759, 2.1399750229105069976704759]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.139975022910506997670475966770388706523017918643",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 18: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.0840318136646519735393714, 2.0840318136646519735393714]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.084031813664651973539371466413424251283406006771",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 19: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[2.0248117993385607586565264, 2.0248117993385607586565264]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "2.024811799338560758656526460631964008909965994159",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 20: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.9625705400499869785231309, 1.9625705400499869785231309]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.962570540049986978523130997222919154852770473917",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 21: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8975320092587679715780700, 1.8975320092587679715780700]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.897532009258767971578070036476393507154562018249",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.001
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 22: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8298938033788778988408921, 1.8298938033788778988408921]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.829893803378877898840892139280869632956905479999",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 23: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.7598312961206882651579392, 1.7598312961206882651579392]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.759831296120688265157939272887115606563955857421",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 24: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.6875009876268452992403085, 1.6875009876268452992403085]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.687500987626845299240308541124222804697715462612",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 25: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.6130432313130094821309795, 1.6130432313130094821309795]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.613043231313009482130979574700458354964392188552",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 26: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.5365844741583146914444428, 1.5365844741583146914444428]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.536584474158314691444442866711258678726734821041",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 27: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.4582391125246821212837969, 1.4582391125246821212837969]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.458239112524682121283796965194112124189951324713",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.001
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 28: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.3781110411997518009899286, 1.3781110411997518009899286]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.378111041199751800989928630943034208980625615152",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 29: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.2962949554575950305226467, 1.2962949554575950305226467]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.296294955457595030522646798192861248053799098040",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 30: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.2128774526272725131268733, 1.2128774526272725131268733]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.212877452627272513126873317648571365484697574224",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 31: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.1279379696581536799618859, 1.1279379696581536799618859]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.127937969658153679961885971547117880632215686542",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 32: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[1.0415495855730323323344087, 1.0415495855730323323344087]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.041549585573032332334408752455379008633081496859",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 33: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.9537797118712011762635045, 0.9537797118712011762635045]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.953779711871201176263504506823534346773230142902",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 34: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.8646906894309933665722850, 0.8646906894309933665722850]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.864690689430993366572285099138206439272935705928",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 35: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.7743403069378293175506996, 0.7743403069378293175506996]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.774340306937829317550699696142258745365610287867",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.001
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 36: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.6827822530907336542686105, 0.6827822530907336542686105]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.682782253090733654268610587568660031148680744518",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 37: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.5900665126414737225535340, 0.5900665126414737225535340]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.590066512641473722553534015758745427432222526266",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 38: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.4962397145647508630892813, 0.4962397145647508630892813]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.496239714564750863089281334998940924781448141014",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 39: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.4013454392466929979712212, 0.4013454392466929979712212]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.401345439246692997971221257472509494817355781378",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 40: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.3054244904375738354073544, 0.3054244904375738354073544]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.305424490437573835407354408386170435382077769167",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 41: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.2085151367861842371830241, 0.2085151367861842371830241]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.208515136786184237183024177130564966661959311575",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-16",
+   "statement": "n = 42: nA + sqrt n > n - 1 (so ceil(nA + sqrt n) >= n, k_n <= 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.1106533270137161609460131, 0.1106533270137161609460131]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.110653327013716160946013121584766694045315173015",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.001
+  },
+  {
+   "id": "SEQ-17",
+   "statement": "43A + sqrt43 > 42",
+   "backend": "bigint1e-48",
+   "lhs": "[42.0118728821603769616093948, 42.0118728821603769616093948]",
+   "threshold": "42",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "42.011872882160376961609394866120789998465648873097",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "307-308",
+    "text": "\\(n\\ge44\\), whereas \\(k_n\\le0\\) for \\(1\\le n\\le42\\), and at \\(n=43\\)\nthe formula gives \\(m_{43}=43\\), \\(k_{43}=0\\).  Thus \\(44\\) is the exact"
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-17",
+   "statement": "43A + sqrt43 < 43 (so m_43 = 43, k_43 = 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[42.0118728821603769616093948, 42.0118728821603769616093948]",
+   "threshold": "43",
+   "rel": "<",
+   "control": {
+    "planted_threshold": "42.011872882160376961609394866120789998464787686183",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-18",
+   "statement": "44p - sqrt44 >= 1 (k_44 >= 1), decided as > 1",
+   "backend": "bigint1e-48",
+   "lhs": "[1.0877943321783036132196104, 1.0877943321783036132196104]",
+   "threshold": "1",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "1.087794332178303613219610475185819927409445231932",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "282-282",
+    "text": " n(1-A)-\\sqrt n\\ge1."
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-19",
+   "statement": "int_{-3}^{3} |log|y|| dy = 2[int_0^1 -log y + int_1^3 log y] = 2[1 + (3 log 3 - 2)] = 6 log 3 - 2 (antiderivative y log y - y)",
+   "backend": "exact",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true,
+    "planted": "planted: 6 log 3 - 1"
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "353-356",
+    "text": " \\sup_{s\\in[-1,1]}\n \\int_{-2}^{2}|\\log|x-s||\\,dx\n \\le\\int_{-3}^{3}|\\log|y||\\,dy\n =6\\log3-2"
+   }
+  },
+  {
+   "id": "SEQ-20",
+   "verdict": "REFUSED (reading)",
+   "why": "implied, not printed (class U); COMPUTED: 2(6 log 3 - 2) vs 4 log(8e) below",
+   "source": null,
+   "computed": "difference [-3.134418702702, -3.134418702702]"
+  },
+  {
+   "id": "SEQ-21",
+   "statement": "a > 0 (log(1+a) > 0)",
+   "backend": "bigint1e-48",
+   "lhs": "[0.8044617542609986668416401, 0.8044617542609986668416401]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.804461754260998666841640107868667548767555918932",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "402-402",
+    "text": " \\ge \\frac{\\delta_n}{p}\\log(1+a)>0."
+   },
+   "seconds": 0
+  },
+  {
+   "id": "SEQ-21",
+   "statement": "p > 0",
+   "backend": "bigint1e-48",
+   "lhs": "[0.1754782707474796207147608, 0.1754782707474796207147608]",
+   "threshold": "0",
+   "rel": ">",
+   "control": {
+    "planted_threshold": "0.175478270747479620714760817011981665801543688291",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "source": {
+    "file": "explicit_sequence.md",
+    "lines": "478-478",
+    "text": "\\qquad c_{\\rm st}=\\frac{\\log(1+a)}{4p}>0"
+   },
+   "seconds": 0
+  }
+ ],
+ "sources": {
+  "clean_small_k_global.md": "12437426ae6168ffba25cbabcc196289646994c6fd2bb7112b7c6e947b01a6bd",
+  "clean_small_k_extended.md": "e6dd1ea042f39e489ac18f532dd84c67e50a7c91788fe7bec0d561feccf3e760",
+  "clean_low_range_assembly.md": "d6b76743442358f6a5bdfd9be85960a06cfc51cd40009b499d838517e7e16bb8",
+  "explicit_sequence.md": "a4bd26680c22e971f3b8e01bf731f3bd68acf4f34e3bc7a356af1f986e575630"
+ },
+ "battery": [
+  {
+   "at": "2026-12-01T15:34:24.496Z",
+   "where": "start",
+   "pct": 71,
+   "state": "discharging"
+  },
+  {
+   "at": "2026-12-01T15:34:24.671Z",
+   "where": "family",
+   "pct": 71,
+   "state": "discharging"
+  }
+ ],
+ "log": [],
+ "out": "/Users/carlostoledo/Projects/cert-machine/corpus/erdos1038-three-proofs/runs/mac-A4-2026-12-01/SK-SEQ.json",
+ "family_controls": {
+  "SK": "SK-34 with c changed 1.834430475766 -> 1.834430475776",
+  "SEQ": "SEQ-12 with 1.0877 changed -> 1.0977"
+ },
+ "D": {
+  "enclosure": "[1.8344304757626617110907536351247861430208808775, 1.8344304757626617110907536351247861430208808863]",
+  "D3_json_sha256": "5ca975024fc7b723a5c78b166ea87b421d131ee2c1ea717ab4bdce826bce50d8"
+ },
+ "family_control_SK": {
+  "planted": "SK-34 with c changed 1.834430475766 -> 1.834430475776",
+  "value": "[1.83443047576619032037, 1.83443047576619032037]",
+  "certified": false,
+  "refused": true
+ },
+ "seq_basis": {
+  "u_star_bracket": "[3.66065992241038892979251191992970501252839, …840]",
+  "from": "BUD.json C6a/C6b (sign change of ell') and C4b (ell'' > 0): certified true",
+  "BUD_json_sha256": "a6f68a848681ae1283ff2151db2de359fcefbd49001397ebcc657da4ecb92497"
+ },
+ "family_control_SEQ": {
+  "planted": "SEQ-12 with 1.0877 changed -> 1.0977",
+  "value": "[1.08779433217830361321, 1.08779433217830361321]",
+  "certified": false,
+  "refused": true
+ },
+ "counts": {
+  "CERTIFIED": 181,
+  "REFUSED (reading)": 6,
+  "REFUTED": 1,
+  "R": 1
+ },
+ "family_verdict": {
+  "word": "SK REFUSED / SEQ REFUSED",
+  "SK": {
+   "word": "REFUSED",
+   "decided_DSP": 108,
+   "not_certified_DSP": [
+    "SK-75: REFUTED"
+   ],
+   "missing_DSP": [],
+   "U_items_refused_reading": 5,
+   "K_not_constructed": 0
+  },
+  "SEQ": {
+   "word": "REFUSED",
+   "decided_DSP": 74,
+   "not_certified_DSP": [],
+   "missing_DSP": [],
+   "U_items_refused_reading": 1,
+   "K_not_constructed": 0
+  }
+ },
+ "seconds": 0.175,
+ "finished": "2026-12-01T15:34:24.658Z",
+ "memory_max_rss_mb": 64
+}
