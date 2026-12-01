@@ -48,7 +48,10 @@
    `claim.module` names the claimant's file when it is already a module of the canonical repository at the same
    commit: it is built in place, never copied. `LEAN_INTAKE_ROOT` reads specs and writes facts and records under
    another root than this repository (a claim not yet public); `LEAN_INTAKE_KEEP=1` keeps a checkout already at the
-   pinned commit (several declarations of one repository, one build).
+   pinned commit (several declarations of one repository, one build). `LEAN_INTAKE_CLAIM_SPARSE=1` fetches the
+   claimant's repository at its pinned commit only, depth 1, with no blob but the claimant's file and lean-toolchain
+   (a repository too large to clone whole); the pinned bytes are checked exactly as after a full clone, and pin.json
+   says how the file was fetched.
 
    RECORD FORMAT 2 (2026-11-11; a spec asks for it with `"format": 2`, written down in instruments/intake/SPEC.md).
    A spec without the field is decided exactly as before, so every earlier record re-derives byte for byte. What the
@@ -129,6 +132,9 @@ const WRAP = !!SPEC.canonical.selfContained, WRAP_NS = 'IntakeCanon';
 const IN_PLACE = !!SPEC.claim.module;
 if (IN_PLACE && (SPEC.claim.url !== SPEC.canonical.url || SPEC.claim.commit !== SPEC.canonical.commit)) die('claim.module needs the claimant\'s file in the canonical repository at the same commit');
 const claimMod = IN_PLACE ? SPEC.claim.module : 'Intake.Claim.' + claimStem;
+/* LEAN_INTAKE_CLAIM_SPARSE=1: the claimant's repository fetched at its commit alone (see the header); off, nothing changes */
+const CLAIM_SPARSE = process.env.LEAN_INTAKE_CLAIM_SPARSE === '1';
+const shq = (s) => "'" + String(s).replace(/'/g, "'\\''") + "'";
 const canonStem = 'C_' + path.basename(SPEC.canonical.path, '.lean').replace(/[^A-Za-z0-9_]/g, '_');
 const canonMod = WRAP ? 'Intake.Canon.' + canonStem : SPEC.canonical.module;
 const canonDecl = (WRAP ? WRAP_NS + '.' : '') + SPEC.canonical.decl;
@@ -455,11 +461,13 @@ function run() {
       const keep = process.env.LEAN_INTAKE_KEEP === '1' ? `[ "$(git -C canonical rev-parse HEAD 2>/dev/null)" = "${C.commit}" ] || ` : '';
       step('pin-canonical', WORK, `${keep}(rm -rf canonical && git clone -q --filter=blob:none ${C.url} canonical && git -C canonical checkout -q ${C.commit}) && git -C canonical rev-parse HEAD`);
       if (IN_PLACE) step('pin-claim', WORK, 'git -C canonical rev-parse HEAD');
+      else if (CLAIM_SPARSE) step('pin-claim', WORK, `rm -rf claim && git init -q claim && git -C claim remote add origin ${shq(SPEC.claim.url)} && git -C claim fetch -q --depth 1 --filter=blob:none origin ${SPEC.claim.commit} && git -C claim sparse-checkout set --no-cone ${shq('/' + SPEC.claim.file)} /lean-toolchain && git -C claim checkout -q FETCH_HEAD && git -C claim rev-parse HEAD`);
       else step('pin-claim', WORK, `rm -rf claim && git clone -q ${SPEC.claim.url} claim && git -C claim checkout -q ${SPEC.claim.commit} && git -C claim rev-parse HEAD`);
       const pin = {
         canonical: { head: fs.readFileSync(path.join(FACTS, 'pin-canonical.log'), 'utf8').trim().split('\n').pop(), sha256: sha(fs.readFileSync(path.join(CAN, C.path))), toolchain: fs.readFileSync(path.join(CAN, 'lean-toolchain'), 'utf8').trim() },
         claim: { head: fs.readFileSync(path.join(FACTS, 'pin-claim.log'), 'utf8').trim().split('\n').pop(), sha256: sha(fs.readFileSync(path.join(CLM, SPEC.claim.file))), toolchain: fs.existsSync(path.join(CLM, 'lean-toolchain')) ? fs.readFileSync(path.join(CLM, 'lean-toolchain'), 'utf8').trim() : null },
       };
+      if (CLAIM_SPARSE && !IN_PLACE) pin.claim.fetch = 'sparse: depth 1, no blobs but the file and lean-toolchain';
       /* the hazards a reader looks for first: counted with their lines, comments included (a flag, never a verdict) */
       const text = fs.readFileSync(path.join(CLM, SPEC.claim.file), 'utf8');
       pin.hazards = {};
