@@ -1772,11 +1772,11 @@
    "id": "anthropic-modular-bootstrap-2026-11",
    "name": "Anthropic, 'Claude solves two open problems in black-hole physics' (17 Nov 2026): the spinless modular bootstrap at large c, Δ1 ≤ c/Λ_V + o(c) with Λ_V = 12π²/(π² + 4 arcsinh²(1)) ≈ 9.1266, optimal in its class, plus an explicit functional with Δ1 < c/Λ_V + 0.483 c^{1/3} + O(1) (hexagonmath.org/2611.00174v1); and the weak-coupling Hawking–Page transition (hexagonmath.org/2611.00175v1).",
    "scouted": "2026-11-29",
-   "verdict": "OPEN with NEEDS DATA — the post says the bootstrap result was 'formally verified in Lean … in September', but no Lean repository, code or data is linked. Checked so far only by an unnamed physicist and further Claude agents. Made with Claude: a check here is independent by procedure only.",
+   "verdict": "BUILDING 2026-12-01 — pre-registered (corpus/modular-bootstrap/PREREG.md, sealed on the operator's word, Mac only, Claude only, US$0). The post says 'In September, the results were formally verified in Lean, a computerized proof checker.' The paper (v1, 7 Nov, sha256 dcda16c2… PDF, 6e167ddd… main.tex) never mentions Lean (0 occurrences), and no repository is linked: LEAN NEEDS DATA. The attainment half rests on 11 c-independent inequalities (Table 4) proved in Arb, with no code released; c_att is not computed. Made with Claude, so the check here is independent by procedure only.",
    "finding": "Prior ranges: Hellerman c/6 (2009), numerical ~c/9.1, Hartman–Mazáč–Rastelli proven c/8.5 (per the post). The abstract gives the prior range for the optimal slope as roughly 8.503 to 12. Numerics up to c = 2048 support a conjecture on the c^{1/3} coefficient.",
-   "measured": "Nothing run.",
-   "next": "If picked: read the preprint for the explicit functional; decide its positivity with interval arithmetic; re-solve finite-c bounds with exact rounding; ask for the Lean (the send is the operator's).",
-   "note": "Scouted on the physics-front brief of 2026-11-29; see notes/physics-scout-2026-11-29/CLAIMS.md."
+   "measured": "Phase A 2026-12-01: the paper, its source and the post are pinned (corpus/modular-bootstrap/sources/SHA256SUMS). The decidable core was extracted: the Λ_V identity is exact; ~20 closed-form constants; Table 4 rows 1–11 as one-variable interval rows (Tier 1: rows 1–3, 6–10; Tier 2: rows 4, 5, 11); the closing arithmetic is exact. Theorems 2–4 and 7 and the c-dependent analysis are by hand (HAND, never certified here). No row computed yet.",
+   "next": "Session 1: the formula sheet (sealed as amendment A1 before any decider runs), Tier 1 first, then Appendices E.7/F for rows 4, 5, 11. Then the instruments (interval arcsinh/arccosh/coth/sinh, a covering engine with an exact tiling check, controls P1–P10), the runs, and FID (a fresh Claude agent + Astra). No ask for the Lean (operator, 2026-12-01); re-check the post and Hexagon once per phase.",
+   "note": "Scouted on the physics-front brief of 2026-11-29; see notes/physics-scout-2026-11-29/CLAIMS.md. Lane: corpus/modular-bootstrap/ (PREREG.md); Phase A report notes/modular-bootstrap-2026-11-30/PHASE-A-REPORT.md."
   },
   {
    "id": "lgt-two-sided-sdp-2026-10",
