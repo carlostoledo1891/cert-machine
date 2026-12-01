@@ -1,0 +1,754 @@
+{
+ "rows": "BUD-C, BUD-U",
+ "started": "2026-12-01T02:51:35.339Z",
+ "a3_draft_sha256": "27d3af71b2aaa922e6c55d9e38d00b15a82dcdbe49243087331715f6433e585d",
+ "code": {
+  "bud.js": "8ca1f625133354f3307e8f3c3881e07fd991f4f3e93065df54b90370bad0882c",
+  "onecut.js": "a6eb27e4460aba18fff46e23fba4d00a8ac567baa066c3a7e172b16ae57ffa93",
+  "hp.js": "9194372b0d70467e4fb21da052db289b9d21fe642c3fce3599569562e99c8b92",
+  "interval/interval.js": "5b25b6f6039ad303d4457106f1165b85f1ed150344759a1cf92aeba64fca4f2e",
+  "interval/transcendental.js": "7d62c491ab6e79a7873f78111f666eb71924b26cc406a8758b91ebd77ad69b79"
+ },
+ "items": [
+  {
+   "id": "C1a",
+   "row": "BUD-C",
+   "statement": "uT(u) - B(u) < 0 at u = 2.09045650708828925929014634202086900672159",
+   "backend": "bigint1e-48",
+   "lhs": "[-0.0000000000000000000000000000000000000000014026, -0.0000000000000000000000000000000000000000013971]",
+   "threshold": "0",
+   "control": {
+    "planted_threshold": "-0.000000000000000000000000000000000000000101408183",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.001
+  },
+  {
+   "id": "C1b",
+   "row": "BUD-C",
+   "statement": "uT(u) - B(u) > 0 at u = 2.09045650708828925929014634202086900672160",
+   "backend": "bigint1e-48",
+   "lhs": "[0.0000000000000000000000000000000000000000026915, 0.0000000000000000000000000000000000000000026968]",
+   "threshold": "0",
+   "control": {
+    "planted_threshold": "0.000000000000000000000000000000000000000102702168",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.001
+  },
+  {
+   "id": "C1c",
+   "row": "BUD-C",
+   "statement": "a0 = 2T(u0)^2 - 1 > 0.216626132116051800872149480350594596",
+   "backend": "bigint1e-48",
+   "lhs": "[0.2166261321160518008721494803505945979255495846, 0.2166261321160518008721494803505945979255556993]",
+   "threshold": "0.216626132116051800872149480350594596",
+   "control": {
+    "planted_threshold": "0.216626132116051800872149480350594597925661813946",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "C1d",
+   "row": "BUD-C",
+   "statement": "a0 = 2T(u0)^2 - 1 < 0.216626132116051800872149480350594600",
+   "backend": "bigint1e-48",
+   "lhs": "[0.2166261321160518008721494803505945979255495846, 0.2166261321160518008721494803505945979255556993]",
+   "threshold": "0.216626132116051800872149480350594600",
+   "control": {
+    "planted_threshold": "0.216626132116051800872149480350594597925443470056",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "C2-HuR",
+   "row": "BUD-C",
+   "statement": "H_u(u, 0.152) > 0 for u in [u0, 2.1]",
+   "backend": "double",
+   "range": [
+    2.090456507088289,
+    2.1
+   ],
+   "control": {
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 16,
+   "worst_margin": {
+    "margin": 0.04501201117864755,
+    "box": [
+     2.090456507088289,
+     2.0910529753952707
+    ]
+   },
+   "failed_at": null,
+   "seconds": 0.009
+  },
+  {
+   "id": "C2-HR",
+   "row": "BUD-C",
+   "statement": "H(2.1, 0.152) < 0",
+   "backend": "double",
+   "lhs": "[-0.00002389678089942393396567268, -0.00002389678086656132566050446]",
+   "threshold": "0",
+   "control": {
+    "planted_threshold": "-0.00002389678193228654505130167",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "C2-HuL",
+   "row": "BUD-C",
+   "statement": "H_u(u, 1.489) > 0 for u in [u0, 2.1]",
+   "backend": "double",
+   "range": [
+    2.090456507088289,
+    2.1
+   ],
+   "control": {
+    "refused": true,
+    "boxes": 1,
+    "stopped": "fail"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 16,
+   "worst_margin": {
+    "margin": 0.20103558302816016,
+    "box": [
+     2.099403531693018,
+     2.1
+    ]
+   },
+   "failed_at": null,
+   "seconds": 0.004
+  },
+  {
+   "id": "C2-HL",
+   "row": "BUD-C",
+   "statement": "H(2.1, 1.489) < 0",
+   "backend": "double",
+   "lhs": "[-0.0003632521311859316357796568, -0.0003632521311545122157625476]",
+   "threshold": "0",
+   "control": {
+    "planted_threshold": "-0.0003632521322173511060110718",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "C2-q",
+   "row": "BUD-C",
+   "statement": "q = e^{-u} < 0.124 for u >= u0 (at u0's lower end; q decreasing)",
+   "backend": "double",
+   "lhs": "[0.1236306846493829963984368, 0.1236306846493839955991589]",
+   "threshold": "0.124",
+   "control": {
+    "planted_threshold": "0.1236306846483819776860713",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "C2-ell",
+   "row": "BUD-C",
+   "statement": "2(1.489 - 0.152 - 0.124)/(1 + 0.124)^2 > 1.92025176986107065",
+   "backend": "exact BigInt",
+   "detail": "planted: threshold + 1e-5 (past the value 1.9202517698610706551…)",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "C3",
+   "row": "BUD-C",
+   "statement": "ell(u) > 1.86451404560822112867 for u in [2.1, 2.5]",
+   "backend": "double",
+   "range": [
+    2.1,
+    2.5
+   ],
+   "control": {
+    "refused": true,
+    "boxes": 465,
+    "stopped": "unresolved"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 390,
+   "worst_margin": {
+    "margin": 0.027223640967541485,
+    "box": [
+     2.49,
+     2.5
+    ]
+   },
+   "failed_at": null,
+   "seconds": 1.379
+  },
+  {
+   "id": "C4a",
+   "row": "BUD-C",
+   "statement": "ell'(u) < 0 for u in [2.5, 3.64]",
+   "backend": "double",
+   "range": [
+    2.5,
+    3.64
+   ],
+   "control": {
+    "refused": true,
+    "boxes": 264,
+    "stopped": "unresolved",
+    "planted": "the same sign claim on [3.60, 3.70], which crosses the stationary point"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 146,
+   "worst_margin": {
+    "margin": 0.00003405014429205821,
+    "box": [
+     3.55,
+     3.56
+    ]
+   },
+   "failed_at": null,
+   "seconds": 0.879
+  },
+  {
+   "id": "C4b",
+   "row": "BUD-C",
+   "statement": "ell''(u) > 0 for u in [3.64, 3.68]",
+   "backend": "double",
+   "range": [
+    3.64,
+    3.68
+   ],
+   "control": {
+    "refused": true,
+    "boxes": 2,
+    "stopped": "fail",
+    "planted": "ell'' > 0.05 on [3.64, 3.68]"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 4,
+   "worst_margin": {
+    "margin": 0.035576324039266215,
+    "box": [
+     3.67,
+     3.68
+    ]
+   },
+   "failed_at": null,
+   "seconds": 0.013
+  },
+  {
+   "id": "C4c",
+   "row": "BUD-C",
+   "statement": "ell'(u) > 0 for u in [3.68, 6]",
+   "backend": "double",
+   "range": [
+    3.68,
+    6
+   ],
+   "control": {
+    "refused": true,
+    "boxes": 3,
+    "stopped": "fail",
+    "planted": "the same sign claim on [3.60, 3.70], which crosses the stationary point"
+   },
+   "verdict": "CERTIFIED",
+   "boxes": 386,
+   "worst_margin": {
+    "margin": 0.000023644312463363956,
+    "box": [
+     3.685,
+     3.6875
+    ]
+   },
+   "failed_at": null,
+   "seconds": 0.76
+  },
+  {
+   "id": "C5a",
+   "row": "BUD-C",
+   "statement": "2 - Q - 4Q^2 - 2Q^3 > 0, Q = e^{-6}",
+   "backend": "bigint1e-48",
+   "lhs": "[1.9974966405139608393126632, 1.9974966405139608393126632]",
+   "threshold": "0",
+   "control": {
+    "planted_threshold": "1.997496640513960839312663231063209642944484900163",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "C5b",
+   "row": "BUD-C",
+   "statement": "log(2*1.43) + A(6) log(0.43/(1.43 - Q^2)) < -0.01299",
+   "backend": "bigint1e-48",
+   "lhs": "[-0.0129912991680847144144712, -0.0129912991680847144144712]",
+   "threshold": "-0.01299",
+   "control": {
+    "planted_threshold": "-0.012991299168084714414471232914589845682776411820",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "C5c",
+   "row": "BUD-C",
+   "statement": "2(1.43 - 1/2 - Q)/(1 + Q)^2 > 1.84588019506400953516",
+   "backend": "bigint1e-48",
+   "lhs": "[1.845880195064009535160052868543, 1.845880195064009535160052868543]",
+   "threshold": "1.84588019506400953516",
+   "control": {
+    "planted_threshold": "1.845880195064009535160052868543004116570201532339",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "C6a",
+   "row": "BUD-C",
+   "statement": "ell'(u) < 0 at u = 3.66065992241038892979251191992970501252839",
+   "backend": "bigint1e-48",
+   "lhs": "[-0.0000000000000000000000000000000000000000001536, -0.0000000000000000000000000000000000000000001488]",
+   "threshold": "0",
+   "control": {
+    "planted_threshold": "-0.000000000000000000000000000000000000000100158518",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.021
+  },
+  {
+   "id": "C6b",
+   "row": "BUD-C",
+   "statement": "ell'(u) > 0 at u = 3.66065992241038892979251191992970501252840",
+   "backend": "bigint1e-48",
+   "lhs": "[0.0000000000000000000000000000000000000000002830, 0.0000000000000000000000000000000000000000002878]",
+   "threshold": "0",
+   "control": {
+    "planted_threshold": "0.000000000000000000000000000000000000000100292573",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.017
+  },
+  {
+   "id": "C6c",
+   "row": "BUD-C",
+   "statement": "q* = e^{-u*} > 0.025715536866527450322576371663919652",
+   "backend": "bigint1e-48",
+   "lhs": "[0.0257155368665274503225763716639196534435650342, 0.0257155368665274503225763716639196534435652916]",
+   "threshold": "0.025715536866527450322576371663919652",
+   "control": {
+    "planted_threshold": "0.025715536866527450322576371663919653443665548955",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "C6d",
+   "row": "BUD-C",
+   "statement": "q* = e^{-u*} < 0.025715536866527450322576371663919655",
+   "backend": "bigint1e-48",
+   "lhs": "[0.0257155368665274503225763716639196534435650342, 0.0257155368665274503225763716639196534435652916]",
+   "threshold": "0.025715536866527450322576371663919655",
+   "control": {
+    "planted_threshold": "0.025715536866527450322576371663919653443464776917",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "C6e",
+   "row": "BUD-C",
+   "statement": "ell* > 1.834430475762661711090753635124786142",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344304757626617110907536351247861430208808795, 1.8344304757626617110907536351247861430208808849]",
+   "threshold": "1.834430475762661711090753635124786142",
+   "control": {
+    "planted_threshold": "1.834430475762661711090753635124786143020980890372",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "C6f",
+   "row": "BUD-C",
+   "statement": "ell* < 1.834430475762661711090753635124786145",
+   "backend": "bigint1e-48",
+   "lhs": "[1.8344304757626617110907536351247861430208808795, 1.8344304757626617110907536351247861430208808849]",
+   "threshold": "1.834430475762661711090753635124786145",
+   "control": {
+    "planted_threshold": "1.834430475762661711090753635124786143020780874184",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U1",
+   "row": "BUD-U",
+   "statement": "arsinh(1) = log(1 + sqrt2) > 5/6",
+   "backend": "double",
+   "lhs": "[0.8813735870195412713812289, 0.8813735870195449351172101]",
+   "threshold": "[0.8333333333333332593184650, 0.8333333333333334813630700]",
+   "control": {
+    "planted_threshold": "[0.8813735870205484657091688, 0.8813735870205486877537737]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U2a",
+   "row": "BUD-U",
+   "statement": "275807^2 - 2*195025^2 = -1",
+   "backend": "exact BigInt",
+   "detail": "planted: = +1",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "U2b",
+   "row": "BUD-U",
+   "statement": "b0 = 551614/195025 < 2 sqrt2 (551614^2 < 8*195025^2)",
+   "backend": "exact BigInt",
+   "detail": "planted: the reversed inequality",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "U2c",
+   "row": "BUD-U",
+   "statement": "G(2 sqrt2) = log(11/4) log(B - 3/4) - log(3/4) log(B - 11/4) > 0",
+   "backend": "double",
+   "lhs": "[0.007779484229239685098844514, 0.007779484229274103747331370]",
+   "threshold": "0",
+   "control": {
+    "planted_threshold": "0.007779484230308523692865030",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U2d",
+   "row": "BUD-U",
+   "statement": "G(b0) > 24117/3125000",
+   "backend": "double",
+   "lhs": "[0.007779484151997139405876336, 0.007779484152027672273777004]",
+   "threshold": "[0.007717439999999999022950448, 0.007717440000000000757673924]",
+   "control": {
+    "planted_threshold": "[0.007779484153058204704001000, 0.007779484153058206438724476]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0.001
+  },
+  {
+   "id": "U3a",
+   "row": "BUD-U",
+   "statement": "log(11/4) > 2529/2500",
+   "backend": "double",
+   "lhs": "[1.011600911678476766297763, 1.011600911678483205591306]",
+   "threshold": "[1.011599999999999832667186, 1.011600000000000276756396]",
+   "control": {
+    "planted_threshold": "[1.011600911679489511740826, 1.011600911679489955830036]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U3b",
+   "row": "BUD-U",
+   "statement": "log(1621381/780100) > 1829/2500",
+   "backend": "double",
+   "lhs": "[0.7316114176225158027833118, 0.7316114176225173570955462]",
+   "threshold": "[0.7315999999999999170441356, 0.7316000000000001390887405]",
+   "control": {
+    "planted_threshold": "[0.7316114176235187782637581, 0.7316114176235190003083630]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U3c",
+   "row": "BUD-U",
+   "statement": "log(4/3) < 2877/10000",
+   "backend": "double",
+   "lhs": "[0.2876820724517781813212025, 0.2876820724517835659028719]",
+   "threshold": "[0.2876999999999999557687147, 0.2877000000000000667910172]",
+   "control": {
+    "planted_threshold": "[0.2876820724507727633501020, 0.2876820724507728743724044]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U3d",
+   "row": "BUD-U",
+   "statement": "log(780100/61181) < 1591/625",
+   "backend": "double",
+   "lhs": "[2.545585432794234659326094, 2.545585432794242208842661]",
+   "threshold": "[2.545599999999999418776042, 2.545600000000000306954462]",
+   "control": {
+    "planted_threshold": "[2.545585432793226576819734, 2.545585432793227464998154]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U4a",
+   "row": "BUD-U",
+   "statement": "(11892/10000)^4 < 2 < (118921/100000)^4",
+   "backend": "exact BigInt",
+   "detail": "planted: (11893/10000)^4 < 2",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "U4b",
+   "row": "BUD-U",
+   "statement": "(141421/100000)^2 < 2 < (707107/500000)^2 and 707107/500000 < 70711/50000",
+   "backend": "exact BigInt",
+   "detail": "planted: 141422^2 < 2*10^10",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "U4c",
+   "row": "BUD-U",
+   "statement": "5 - (77551/100000)^2 (8*707107/500000 - 3) = 1611417193/625000000000000 > 0",
+   "backend": "exact BigInt",
+   "detail": "planted: remainder 1611417194/…",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "U4d",
+   "row": "BUD-U",
+   "statement": "s = sqrt(5/(8 sqrt2 - 3)) > 77551/100000",
+   "backend": "double",
+   "lhs": "[0.7755103632362071452988062, 0.7755103632362080334772259]",
+   "threshold": "[0.7755099999999999216271362, 0.7755100000000001436717412]",
+   "control": {
+    "planted_threshold": "[0.7755103632372087885116230, 0.7755103632372090105562279]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U4e",
+   "row": "BUD-U",
+   "statement": "(qs)^2 = 5 sqrt2/(8 sqrt2 - 3) < (92225/100000)^2",
+   "backend": "double",
+   "lhs": "[0.8505311213075312792852856, 0.8505311213075348319989644]",
+   "threshold": "[0.8505450624999997266684204, 0.8505450625000003928022352]",
+   "control": {
+    "planted_threshold": "[0.8505311213065276376710244, 0.8505311213065278597156293]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U4f",
+   "row": "BUD-U",
+   "statement": "(92225/100000)^2 (8y - 3) - 5y at y = 141421/100000 equals 21895041/200000000000 > 0",
+   "backend": "exact BigInt",
+   "detail": "planted: remainder 21895042/…",
+   "control": {
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "U5a",
+   "row": "BUD-U",
+   "statement": "log((q+1)/(q-1)) > 6121/2500, q = 2^{1/4}",
+   "backend": "double",
+   "lhs": "[2.448452447678069354708441, 2.448452447678081789206317]",
+   "threshold": "[2.448399999999999465671863, 2.448400000000000353850282]",
+   "control": {
+    "planted_threshold": "[2.448452447679093868515565, 2.448452447679094756693985]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U5b",
+   "row": "BUD-U",
+   "statement": "log(1/d) < 7873/5000, d = (sqrt2 - 1)/2",
+   "backend": "double",
+   "lhs": "[1.574520767579481672626684, 1.574520767579494773258375]",
+   "threshold": "[1.574599999999999777600124, 1.574600000000000221689334]",
+   "control": {
+    "planted_threshold": "[1.574520767578468261049807, 1.574520767578468705139016]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U5c",
+   "row": "BUD-U",
+   "statement": "artanh s > 517/500",
+   "backend": "double",
+   "lhs": "[1.034006822228261679441630, 1.034006822228270783270432]",
+   "threshold": "[1.033999999999999808153461, 1.034000000000000252242671]",
+   "control": {
+    "planted_threshold": "[1.034006822229279753955211, 1.034006822229280198044421]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U5d",
+   "row": "BUD-U",
+   "statement": "artanh(qs) < 16039/10000",
+   "backend": "double",
+   "lhs": "[1.603825981476846740392261, 1.603825981476863837826841]",
+   "threshold": "[1.603899999999999881339363, 1.603900000000000325428573]",
+   "control": {
+    "planted_threshold": "[1.603825981475829332012495, 1.603825981475829776101705]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U6a",
+   "row": "BUD-U",
+   "statement": "W(2) = (q+h) log d + log((q+1)/(q-1)) > 1/125",
+   "backend": "double",
+   "lhs": "[0.009193671824368808073724146, 0.009193671824404338679959103]",
+   "threshold": "[0.007999999999999998431809978, 0.008000000000000001901256930]",
+   "control": {
+    "planted_threshold": "[0.009193671825439867981155651, 0.009193671825439871450602602]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U6b",
+   "row": "BUD-U",
+   "statement": "W(3/4) = W(2) + 2(q+h) artanh s - 2 artanh(qs) > 1233/312500",
+   "backend": "double",
+   "lhs": "[0.005323160785391853506987037, 0.005323160785495331497052529]",
+   "threshold": "[0.003945599999999998760968900, 0.003945600000000000495692376]",
+   "control": {
+    "planted_threshold": "[0.005323160786598809049441350, 0.005323160786598810784164826]",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  },
+  {
+   "id": "U6c",
+   "row": "BUD-U",
+   "statement": "q(2 - x)/x - h > 0 at x = 3/4",
+   "backend": "double",
+   "lhs": "[1.622011858337867318269332, 1.622011858337869982804591]",
+   "threshold": "0",
+   "control": {
+    "planted_threshold": "1.622011858338872958285037",
+    "decided": "REFUTED",
+    "refused": true
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 0
+  }
+ ],
+ "summary": {
+  "BUD-C": {
+   "inequalities": 23,
+   "certified": 23,
+   "other": [],
+   "controls_refused": 23
+  },
+  "BUD-U": {
+   "inequalities": 22,
+   "certified": 22,
+   "other": [],
+   "controls_refused": 22
+  }
+ },
+ "seconds": 3.122,
+ "finished": "2026-12-01T02:51:38.461Z",
+ "memory_max_rss_mb": 90
+}

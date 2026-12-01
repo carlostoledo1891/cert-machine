@@ -1,0 +1,93 @@
+{
+ "row": "D3",
+ "started": "2026-12-01T02:52:18.797Z",
+ "a3_draft_sha256": "27d3af71b2aaa922e6c55d9e38d00b15a82dcdbe49243087331715f6433e585d",
+ "code": {
+  "d3.js": "997592484dff3382998282a39e18b9e37a299ecd1cb5d40f1d6b716eddbf4ba5",
+  "onecut.js": "a6eb27e4460aba18fff46e23fba4d00a8ac567baa066c3a7e172b16ae57ffa93",
+  "hp.js": "9194372b0d70467e4fb21da052db289b9d21fe642c3fce3599569562e99c8b92",
+  "interval/interval.js": "5b25b6f6039ad303d4457106f1165b85f1ed150344759a1cf92aeba64fca4f2e",
+  "interval/transcendental.js": "7d62c491ab6e79a7873f78111f666eb71924b26cc406a8758b91ebd77ad69b79"
+ },
+ "controls": {
+  "c2_mutated_H": {
+   "L": "[1.834430475276806912387241371879, 1.834430475276806912387241371879]",
+   "inside_wang_window": false,
+   "refused": true
+  },
+  "c3_shifted_bracket": {
+   "shift": "1e-20",
+   "lo": "0.025715536866527450332576371663919653443512981020",
+   "hi": "0.025715536866527450332576371663919653443588212658",
+   "signs": [
+    1,
+    1
+   ],
+   "refused": true
+  },
+  "c1_tampered_digit": {
+   "claimed": "1.834430475762661711090753635126",
+   "mode": null,
+   "refused": true
+  }
+ },
+ "checks": {
+  "hExp_test": {
+   "e_enclosure": "[2.7182818284590452353602874713526624977572470919, 2.7182818284590452353602874713526624977572470964]",
+   "contains_exact_e_bracket": true,
+   "log_exp_roundtrip": [
+    true,
+    true,
+    true
+   ],
+   "pass": true
+  },
+  "G_consistency": {
+   "G": "[0.256294895115395226937132122916, 0.256294895115395226937132122916]",
+   "difference_quotient": "[0.256294895115395226937132122538, 0.256294895115395226937132122547]",
+   "fd_minus_G": "[-0.000000000000000000000000000377, -0.000000000000000000000000000369]",
+   "note": "by the mean value theorem the quotient equals Lambda'(xi) for some xi within 1e-15 of 0.03; agreement to ~1e-12 or better is the check (not a proof step)"
+  },
+  "verdict_inputs": {
+   "D3a_exit_and_all_checks": true,
+   "D3a_in_wang_window": true,
+   "D3bc_in_wang_window": true,
+   "D3bc_qhat_in_wang_qstar_window": true,
+   "D3a_D3bc_intersect": true,
+   "DPT_30_decimals_vs_D3bc": "rounded",
+   "DPT_30_decimals_vs_D3a": "rounded",
+   "Budala_D_bracket_contains_D3bc": true,
+   "Budala_q_bracket_contains_D3bc_qhat": true,
+   "Budala_48_decimal_value_inside_D3bc": true,
+   "width_D3bc_below_1e30": true,
+   "width_D3a_below_1e30": true
+  }
+ },
+ "enclosures": {
+  "D3bc": {
+   "q_hat": "[0.0257155368665274503225763716639196534435129810, 0.0257155368665274503225763716639196534435882126]",
+   "bisection_steps": 120,
+   "L": "[1.8344304757626617110907536351247861430208808775, 1.8344304757626617110907536351247861430208808863]",
+   "L_width": "8800 quanta of 1e-48",
+   "G_over_bracket": "[-0.0000000000000000000000000000000000094617158262, 0.0000000000000000000000000000000000094597868117]",
+   "u_plus_at_mid": "[17.8618962085235195338660674263695706824981, 17.8618962085235195338660674263695706824981]",
+   "u_minus_at_mid": "[55.4256022865747534769409725261379439880434, 55.4256022865747534769409725261379439880434]"
+  },
+  "D3a": {
+   "verify_js_sha256": "8a969d8c88f6af0de01c5dc96b828a4fa5f5e0f81433c1a7fe6969edeb4cb700",
+   "exit_ok": true,
+   "summary": "checks: 26 passed, 0 failed;  4 mutation controls rejected",
+   "verdict_line": "VERDICT: CONFIRMED (the computational fragment: the extremal triple exists,",
+   "D_40_decimals": "[1.8344304757626617110907536351247861430208, 1.8344304757626617110907536351247861430208]",
+   "output_file": "D3a-verify.out",
+   "output_sha256": "90c40c4ee67be6fce405e533c6b9e53fb804f3e2833acae988bdaf1ddd63e666",
+   "reading": "Appendix A at c6baa6e3 states the equations verify.js transcribes (A3-draft.md §1): PASSES",
+   "source_of_august_check": "REFUSED (reading): the PDF the 2026-08-04 check ran against cannot be pinned (A3-draft.md §1)"
+  }
+ },
+ "verdict": "CERTIFIED",
+ "why": "D3a and D3bc intersect, lie inside Wang's window, match DPT's 30 decimals and Budala's printed bracket, widths < 1e-30",
+ "seconds": 1.908,
+ "finished": "2026-12-01T02:52:20.705Z",
+ "memory_max_rss_mb": 65
+}

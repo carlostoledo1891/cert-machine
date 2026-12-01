@@ -1,0 +1,45 @@
+Lane B — Erdős #1038 extremal value: independent interval re-verification
+
+PASS  (A.4)  AD d/du F_R overlaps the printed closed form   [AD -5.2402332, closed -5.2402332]
+PASS  (A.5)  AD d/dv F_L overlaps the printed closed form   [AD 84.393443, closed 84.393443]
+PASS  (A.6)  AD d/du X_q(u) overlaps the printed closed form   [AD -8.6686021, closed -8.6686021]
+PASS  (A.12) 0 < p(q) < q < 1 uniformly on I_*   [p in 0.824521729252520379285 .. 0.824521729252520379285]
+PASS  (A.13) F_R(q, u0-1e-30) > 0 > F_R(q, u0+1e-30) on I_* (mean-value form)   [F_R faces 0.00000000000000000000000000000405 .. 0.00000000000000000000000000000642 | -0.00000000000000000000000000000642 .. -0.00000000000000000000000000000405]
+PASS  (A.14) F_L(q, v0-1e-30) < 0 < F_L(q, v0+1e-30) on I_* (mean-value form)   [F_L faces -0.00000000000000000000000000009038 .. -0.00000000000000000000000000007839 | 0.00000000000000000000000000007839 .. 0.00000000000000000000000000009038]
+PASS  Krawczyk (eqcert) proves existence + uniqueness of the triple   [rounds 1, maxRad 3.84e-14]
+PASS  B_* (A.9) is contained in the Krawczyk uniqueness box
+PASS  high-precision Krawczyk image lands in the interior (existence re-proved)
+PASS  refined enclosure width < 1e-40 in each coordinate   [widths(quanta 1e-48): 1636, 3183, 1124]
+PASS  q* inside I_* = q0 ± 1e-31 (A.11) — stronger than the B_* face
+PASS  (q*,u*,v*) inside B_* = centres ± 1e-30 (A.9)  =>  Lemma A.1 confirmed
+
+certified enclosures (40 decimals shown):
+  q     = 0.9498583458234703184834980254403197903296 .. 0.9498583458234703184834980254403197903296
+  u     = 0.8939661220754561161110312855080500229649 .. 0.8939661220754561161110312855080500229649
+  v     = 0.9645550969958214063969856261272815686416 .. 0.9645550969958214063969856261272815686416
+  p     = 0.8245217292525203792852391829880183341985 .. 0.8245217292525203792852391829880183341985
+  alpha = 0.8044617542609986668416401078686675487674 .. 0.8044617542609986668416401078686675487674
+  r     = 0.0263231076477328506351809823631378034670 .. 0.0263231076477328506351809823631378034670
+  z     = -1.8081073681149288604555726527616483395538 .. -1.8081073681149288604555726527616483395538
+  D     = 1.8344304757626617110907536351247861430208 .. 1.8344304757626617110907536351247861430208
+
+PASS  claimed digits  D      (p.2, 30 dec)   [rounded]
+PASS  claimed digits  alpha  (p.5)   [truncation]
+PASS  claimed digits  q*     (p.24)   [truncation]
+PASS  claimed digits  u*     (p.24)   [truncation]
+PASS  claimed digits  v*     (p.24)   [truncation]
+PASS  claimed digits  p*     (p.24)   [truncation]
+PASS  claimed digits  alpha  (p.24)   [truncation]
+PASS  claimed digits  r*     (p.24)   [truncation]
+PASS  claimed digits  z*     (p.24)   [truncation]
+PASS  claimed digits  D      (p.24)   [truncation]
+
+PASS  M1 rejected: D last digit tampered (…125 -> …126) fails the digit check
+PASS  M2 rejected: K with flipped sign has NO zero at the certified triple   [F3_mut = 1.307440418726 .. 1.307440418726]
+PASS  M3 rejected: box shifted by 1e-10 in q contains no zero of F_R   [F_R over shifted box = 0.00000000118560 .. 0.00000000118560]
+PASS  M4 rejected: p(q) constant 2 -> 2.000000001 breaks F_R at the triple   [F_R_mut = -0.00000000047753 .. -0.00000000047753]
+
+checks: 26 passed, 0 failed;  4 mutation controls rejected;  0.0 s
+VERDICT: CONFIRMED (the computational fragment: the extremal triple exists,
+is unique in the certified box, lies in B_*, and every printed decimal of
+the extremal constants — including all 30 claimed decimals of D — is correct)
