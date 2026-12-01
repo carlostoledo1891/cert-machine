@@ -89,7 +89,20 @@ K2, C5 and KR), the bridge waiter p3 and the con-leche waiter p4. The clean pod 
 
 **RUNNING POD (2026-11-20 22:04 UTC): phden71h9yeked** (alpoge-grh-build-2026-11-20, cpu3m 32 vCPU / 256 GB, US$1.76/h, EU-RO-1) — the build of Alpöge's Lean release (notes/alpoge-grh-preregistration-2026-11-20.md, amendments A1–A11). B1 PASSED 16:55 UTC 11-21 (exit 0, 183,903 jobs, 175,188 oleans, no sorry); phase 2 restarted 17:01 under amendment A13 (challenge gate on the compiled files; log part 1 kept as _phase.log.part1); the bridge (p3) and con-leche (p4) waiters restarted with it. DELETE it when the build and the checks are pulled home; after a session restart, list pods first. Release (his answers, current): public channels only, each text on his word — one post on the Lean Zulip thread Tao's 11-20 post names, a comment on Tao's post, one X post; no Alpöge heads-up, no Palomar; announce our work with full credits, never "a replication" (A8); ceiling US$150. The page is LIVE and LISTED as a draft since 2026-11-21 03:39 UTC (e03c61a5, his word: "Listed now", no posts until final, refresh at milestones): tools/build-report-alpoge-grh.js → /reports/alpoge-grh.html; each milestone = pull, check-alpoge-grh.py --write, a dated line in corpus/alpoge-grh/page-log.json (the builder refuses if its count differs), make page R=alpoge-grh, commit, push; FINAL=1 refuses pending rows. STAGE 2 (his word 2026-11-21 ~03:20 UTC: "Two stages and let's wait for the full verifications to discuss again"): after the verification release, discuss — nothing before — the extension that organises and fills the gaps of the three 2026 claims (Alpöge, Masullo, Nielsen–Semita) as a report + paper + repo, with claimbox (its own session), the Lean intake and cert-machine; candidate items: ζ/L-function definition fidelity in Lean, con-leche as a third kernel on our export, a closure-only rebuild of the proof, a universe-level census, the Nielsen–Semita Lean intake (57ea6117), adopting instruments/rh-comparison/ (untracked, built by another session 11-21 ~03:00 UTC on Lean 4.35.0 — port to the release pin + our judges + an Astra red-team before any citation); pre-register it as A12 before anything runs.
 
-## TASKS BACKLOG — the standing menu (updated 2026-12-01 ~17:10 UTC)
+## TASKS BACKLOG — the standing menu (updated 2026-12-01 ~20:45 UTC)
+
+UPDATE 2026-12-01 ~20:45 UTC — WEIGHT-EDIT LANE, the session's only focus (operator: "Full focus on Weight-edit lane"):
+  RULES SEALED (notes/weight-edits-2026-11-29/PREREG-draft.md + .ots; code CODE.sha256 899da25c…; template 41a05dea…;
+  selftest.py all --slow 150/150, answer_rule py/js 36/36). Two Astra red-team rounds (60 + 40 findings) all verified by
+  Claude agents and answered (RED-TEAM-ANSWERS.md, astra-redteam/desk/). Operator decisions 1 Dec: second claim W2
+  "fewer tokens, no significant loss of accuracy" + one efficiency finalist; both-REFUSED pairs tie, one-sided REFUSED
+  adverse, W-a also needs δ_worst ≥ 0; proposers told both goals; the WHOLE top-up goes to this lane. Public dev draw done
+  (corpus/weight-edits/dev.json, E5 = prompt > 2,048 UTF-8 bytes). targets row weight-edits-2026-12.
+  NEXT, in order: (1) the operator runs instruments/weight-edits/sealed-draw.sh (two packages, two ≥7-word passphrases,
+  no agent session open), the desk commits SEALED.json + .ots; (2) agent round 1 briefs (Claude subagent + Astra), US$0;
+  (3) after the top-up: session 1a (ceiling US$32; balance ≥ US$37 at create) — first real run of run.sh/setup.sh and the
+  torch reader; (4) round 2 → 1b (US$35) / 1c (US$28) → freeze (Astra reads FINALISTS.json) → session 2 (US$110, needs a
+  second top-up) → session 3 if anything passes → replay invitation; Jiajun told after a first result (his send).
 
 START HERE (2026-12-01 ~17:10 UTC; the operator: "handoff". Control room: Claude Opus 5.5. Private detail:
 notes/handoff-private-2026-12-01.md — read it first.) First: `date -u`; pods (NONE run); `pmset -g batt` (it was 17 %,

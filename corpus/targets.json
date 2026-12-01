@@ -1997,6 +1997,15 @@
    "measured": "Nothing.",
    "next": "A batch of claimbox objects if a quiet day needs filling.",
    "note": "Source: epoch.ai/frontiermath/open-problems and /genus-2-rational-points."
+  },
+  {
+   "id": "weight-edits-2026-12",
+   "name": "Weight edits that work on Qwen3.5-27B: AI agents (Claude, GPT-6.2 Astra) and the model itself propose edits from a declared family F0 (uniform shifts/scales of dt_bias, A_log and norm gains); our graders judge at the model card's settings (81,920 tokens)",
+   "scouted": "2026-11-29",
+   "verdict": "OPEN — rules SEALED 2026-12-01 (notes/weight-edits-2026-11-29/PREREG-draft.md) after two red-team rounds by GPT-6.2 Astra (60 + 40 findings, every one verified and answered: RED-TEAM-ANSWERS.md); two claims: W1 more correct answers, W2 fewer tokens with no significant loss of accuracy; nothing run on a GPU",
+   "finding": "Grows out of qwen-self-rewriting-2026-11 Stage 3: the paper's edit beats the base at the paper's settings, but the base at the card's settings beats the edit; its gain looks like termination, not reasoning. Here we are the claimant: sealed test sets (operator's salts and passphrases), finalists frozen before the unlock, an outside replay before the word 'works'.",
+   "next": "The operator's sealed draw (instruments/weight-edits/sealed-draw.sh); agent round 1 (US$0); after the top-up session 1a (ceiling US$32), then 1b, 1c, the freeze, session 2 (ceiling US$110).",
+   "cost": "dev stage ≤ US$95; whole program ≈ US$262 if one finalist passes"
   }
  ]
 }
