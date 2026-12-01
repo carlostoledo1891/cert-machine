@@ -249,31 +249,41 @@ wrong three pages later; a component with no row gets reinvented by the next bui
 The red controls inject a hand-typed number, a clock, a stray hex and a stripped `aria-label`
 and confirm each is detected. A check nobody has seen go red is decoration.
 
-## The home page's components (design/home.js, 2026-12-01)
+## The home page's components (design/home.js, 2026-11-11)
 
-The home page (`/`, tools/home-page.js) was rebuilt on the operator's brief of 2026-12-01: three parts only, in the
-visual language of /instruments/interferometer/, under about two hundred words before the cards. Its pieces live in
-`design/home.js`, each `(data) -> string`, with their rules (`css(n, body)`, tokens only, passed as the page's
-`cssRaw`). They are kept out of `template.css()` on purpose: one page uses them. (The components of 2026-11-11 — the
-zoom, the still, the register field, the pairs, the chain, the voices, the doors — are in the history before this date.)
+The home page (`/`, tools/home-page.js, on the operator's draft of 2026-11-11) needed seven pieces the system did not
+have. They live in `design/home.js`, each `(data) -> string`, with their rules (`css()`, tokens only, passed as the
+page's `cssRaw`) and the page's one script (`script()`). They are kept out of `template.css()` on purpose: one page
+uses them, and a rule in the template is re-baked into every page on the site.
 
 | component | data | use |
 |---|---|---|
-| `hero({panels,h1,para,strip})` | three or four panels `{kicker,italic,href,go,fig}`, the two headline lines, one paragraph, three `{k,vRaw}` | the first screen: a left text column (a mono kicker, the headline, one italic sentence, a link, a short paragraph), the drawing, and the strip of three numbers at the bottom left. The panels share one grid cell (`.hx-stack`) and only their visibility changes; a script right after the section picks one per page load (`?hero=k` shows panel k), before the first paint |
-| `figure(fig)` | `{claim, band:[lo,hi], bandLabels, gap, breaks, record, alt, verdictRaw, legend}` | ONE DECIDED CLAIM AS THE SET OF ANSWERS THE EVIDENCE ALLOWS, on two number lines: at a glance (a coarse axis) the claim and the evidence meet; up close (the fine axis, the span between them on 30 %…70 % of the width) they part. The printed claim is a dashed line (computed) with a dashed arrow over the region it claims; the evidence is an EXTENT, a stippled band with solid (decided) edges — a band under the drawing's least width is drawn solid at that width and the text alternative says so; the witness × sits on the claim where it meets the axis, only in a figure that breaks. Its labels are HTML over the drawing, in a row above and a row below, placed by `data-x` (a rule per place in `css()`, never a style attribute), each value a W.val / W.value span re-read by tools/check-marks.js |
-| `explain({title,items,steps})` | the three answers in order, three steps | the three answers, each with `mark(word)`, a tiny drawing in the figure's line language (certified: the band inside the claimed side; refuted: the band outside it and the ×; refused: a hatched void), then three steps in the same three columns |
-| `cards({latest,items,all})` | the latest decision, six cards `{href,title,verdicts:[{word,n}],line}`, the link to all reports | the latest line, the six flagship reports, each with its verdict chips (`C.tag`), and All reports |
-| `close({d1,links,pageRaw})` | the one description, the doors that moved off the page | D1 word for word, the links to /verify/, /contact/, /how-it-works/, the forecasts on /r310/ and the code, and the grammar's legend derived from the page's own marks (`W.legendHtml({from})`) |
-| `credits(items)` | `{href,raw}` | one quiet line in the footer, from corpus/recognition.json |
+| `hero({lines,ledeRaw,ctasRaw,scopeRaw,wordsRaw})` | | the first screen: the headline in two lines, the lede, the calls to action, the zoom beside them, and the three words at the foot of the left column, ending where the figure's card ends |
+| `scope({caption,alt,circles,pair,saysRaw,chipsRaw,record,sliderLabel,stillAlt})` | `circles: [[x,y,r]]`, `pair: [i,j]`, five sentences, two chips | THE ZOOM: a published configuration on a canvas, zoomed by a slider, a mouse drag or a pinch onto the pair its record names; the witness × is `W.witnessMark` in an SVG over the canvas; `alt` is required and states the finding |
+| `still({circles,pair,alt,textRaw})` (inside `scope`) | the same circles and pair | THE STILL: the frame the slider ends on, as a small inline SVG beside Replay, drawn in the build by `zoomKit()`, the geometry the canvas draws with in the browser (one source, inlined into the page's script); labelled with the zoom's own word for its end ("At ×1.6 million") and the figure's fourth sentence; `alt` is required; no script touches it |
+| `words({label,items})` | three `{word,text}` | three verdict words, compact (a label line, then one row; three rows on a phone), each with its small shape: filled, the witness × as its key (`W.witnessMark`), ∅ |
+| `field({months,rows,legend,first,label,record})` | one row per decided claim | THE REGISTER FIELD: one cell per claim, by month; the cell's SHAPE is its verdict (`CELL`), the readout has a fixed height, the arrow keys move; the legend is the figure's caption. `first` is found by a rule in tools/home-page.js, never a typed row id: the register's first row, the first decided row in its own order (the operator's ruling, 2026-11-11); the build refuses when that row's verdict is neither CERTIFIED nor REFUTED, and tools/check-home.js reads the opening cell from the built page. On a phone the readout is first in the figure and sticks under the fixed nav, on the card's own ground, while the cells pass beneath it |
+| `pairs(items)` | `{k,href,wasRaw,isRaw,smallRaw,textRaw}` | what was printed (dashed: quoted) above what was decided (plain) |
+| `chain({nodes,links,alt})` | `links: [{decided,word}]` | statements joined by decided links; a link nobody decided has no line, only ∅ and its word |
+| `voices(items)` | `{quote,byRaw,href,go}` | quotations, each with who said it and a link to where it was said, at the foot of its column |
+| `strokes(say)` | `{decided:{k,g},…}` | the house standing legend (`W.legendHtml`) as a plate, in the page's plain words; the swatches and `data-s` stay the renderer's |
+| `doors(items)`, `head`, `section`, `btn`, `more` | | three ways in; a section's head; a button-shaped link; a small mono link |
 
-**Three lines a block.** `BUDGET` gives each kind of text block a character budget it can set in three lines at 390 px;
-`fit()` refuses a longer one at build, and tools/check-home.js counts the real line boxes in Chrome at 1440 and 390.
-
-**The rotation moves nothing.** tools/check-home.js loads the page once per panel at 1440 and 390 and refuses a hero
-whose height differs between panels, a panel whose elements are not the only ones shown, a load shift above 0.01, any
-shift under the theme switch, a figure label outside its figure or over another, a sideways scroll, a phone gutter other
-than 16 px, and more than two hundred words before the cards; in the bytes it holds the three parts in order, the ×
-in exactly the figures that break, the six cards, and /verify/, /contact/ and the forecasts linked once each.
+**No layout shift.** Every element whose content changes keeps its box: the stage has a height the stylesheet fixes
+from its width (the card's width less the still's row, so the card is no taller for the still; the packing is fitted to
+the stage's smaller side and centred, a square in a stage wider than it is tall), the sentences
+are stacked in one box and only their visibility changes, the scale bar is a fixed track scaled by a transform, the
+zoom word and the scale's label are boxes of fixed width, the two chips only change opacity, the × is moved by a
+transform, the readout has a fixed height at each breakpoint and clamps its lines, the still is markup in a row of
+fixed height. `tools/check-home.js` drives the page in Chrome at 1440 and 390 and refuses a Layout Instability entry
+above zero under any control (the autoplay, the slider, Replay, 24 cells under the pointer, 24 under the keys, the
+theme), with red controls; `make page` runs it. It also holds the still to its place: in the page's bytes and named by
+no script, its box the same when the document has just been parsed, after the fonts and after every control, its label
+the word the zoom control shows at its end; and it loads the page once more with `prefers-reduced-motion`, where
+nothing plays, the figure stays at ×1, the still carries the finding and the two verdicts under the figure stand at
+full strength from the first paint. The gate also holds the hero card to the height it had before the still (two
+measured heights, at 1440 and 390), and on the phone it scrolls the register past the sticky readout and selects the
+first, the middle and the last cell: 0 shift, the readout on the screen each time.
 
 **A frame is an outline, never a border**, so a framed block and its content share one left edge (the ruler counts
 left edges and does not count an outline). **A measure that must not move when a webfont lands is a length, not `ch`.**

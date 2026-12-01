@@ -607,24 +607,10 @@ const QUESTIONS = C.section({ lab: 'where an idea could enter', title: 'Six ques
   bodyRaw: '<div class="col">' + C.pRaw('None of these needs the machinery. Each is a place where a new way of looking would change what gets tried next.') + '</div>'
     + '<div class="wide"><div class="cardgrid g3">' + FM.questions.map((q) => '<article class="card"><h3>' + esc(q.q) + '</h3><p>' + esc(q.text) + '</p></article>').join('') + '</div></div>' });
 const FC = FM.forecasts;
-/* THE AI FORECASTS (moved here from the home page on the operator's brief of 2026-12-01; first shown there 2026-11-26):
-   corpus/forecasts/r310-2026-11-26.json, each model asked alone, each question on its own. A tile shows the average of
-   the two models' points; its words give each model's own number and range. Drawn in the forecasts' own type and frame,
-   inside this section, like the lane's three bets (the guard below keeps every forecast here). */
-const FCR = JSON.parse(fs.readFileSync(path.join(ROOT, 'corpus', 'forecasts', 'r310-2026-11-26.json'), 'utf8'));
-const okModels = (ms) => ms.length === 2 && ms.every((m) => m.range[0] <= m.point && m.point <= m.range[1] && m.basis.length >= 2 && /(not a|no) commitment/i.test(m.text));
-need(okModels(FCR.models) && FCR.others && okModels(FCR.others.models) && FCR.horizon === '2027-06-30' && FCR.others.horizon === '2027-06-30' && FCR.lane === '/r310/',
-  'the AI forecast record does not hold, for this lane and for others, two models each with a range, a point inside it and a basis, or its horizon is not 30 June 2027');
-const pct = (x) => String(Math.round(x * 10) / 10) + '%';
-const aiTile = (label, q, ms) => '<div class="fc"><span class="fc-k">AI forecast · ' + esc(label) + '</span><span class="fc-v">' + esc(pct(ms.reduce((a, m) => a + m.point, 0) / ms.length)) + '</span>'
-  + '<span class="fc-d">' + esc(q) + ' ' + ms.map((m) => esc(m.name) + ': ' + esc(pct(m.point)) + ' (80% range ' + esc(pct(m.range[0])) + '–' + esc(pct(m.range[1])) + ')').join('; ') + '.</span></div>';
 const FORECASTS = C.section({ lab: 'forecasts, not facts', title: 'Three bets, and what would move them', id: 'forecasts', wide: true,
   bodyRaw: '<div class="col">' + C.pRaw('These are forecasts, written in the lane’s private field map at ' + esc(utc(FC.at)) + '. Nothing decided them and nothing on this page rests on them. They are set apart in their own type and frame so that they cannot be read as results.') + '</div>'
     + '<div class="wide"><div class="fc-grid">' + FC.items.map((f) => '<div class="fc"><span class="fc-k">forecast</span><span class="fc-v">' + esc(f.value) + '</span><span class="fc-d">' + esc(f.what) + '</span></div>').join('') + '</div></div>'
-    + '<div class="col"><p class="fc-note">' + esc(FC.moves) + '</p></div>'
-    + '<div class="col"><p class="fc-note">And two AI forecasts of whether R(3,10) is resolved before July 2027: the average of Claude and GPT, each asked alone on '
-      + esc(utc(FCR.asked_utc).replace(/,.*$/, '') + ' ' + FCR.asked_utc.slice(0, 4)) + ' with the same brief. A guess, not a commitment and not a result.</p></div>'
-    + '<div class="wide"><div class="fc-grid">' + aiTile('by this lane', FCR.question, FCR.models) + aiTile('by others', FCR.others.question, FCR.others.models) + '</div></div>' });
+    + '<div class="col"><p class="fc-note">' + esc(FC.moves) + '</p></div>' });
 const GLOSSARY = C.section({ lab: 'words', title: 'Glossary', id: 'glossary',
   bodyRaw: C.plainList(FM.glossary.map((g) => ({ b: g.word + '.', text: g.def }))) });
 
