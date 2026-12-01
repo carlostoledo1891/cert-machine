@@ -348,3 +348,91 @@ f(ζ) = A_x² sin²ζ + A_y² cos²ζ + ε² cos²(2ζ + γ), and γ = arcsin τ
 - The topology arguments of §2 and §3 remain written arguments built on decided identities and inequalities.
 
 **Sealed by the control room before any computation of these rows (2026-12-01).**
+
+# A4 (draft) — control P14 (D2 half) did not behave as A3 stated; proposed repair
+
+Draft written 2026-12-01 ~15:40 UTC (`date -u`) by the lane's agent (Claude Opus 5.5), during the A3 build, after
+A3 was sealed (fecd8f68) and stamped (ff1c8cb7). It changes nothing yet: it reports a control failure and proposes a
+repair for the control room to seal or reject. **No A3 row has been run as a record.**
+
+## 1. What happened (gap first)
+
+A3 §1 (iv) / §6 P14 required both batteries to turn red under their planted mutations.
+
+- **D1, mutation `atan_noremainder`** (the remainder term dropped, series cut at N = 30): the battery went **red** as
+  stated. All three known values failed, and 129 of 200 round trips failed.
+- **D2, mutation `asin_inward`** (the returned bracket shifted 1 ulp inward at each end): the battery stayed **green**.
+  Check (ii), the round trips, had 0 failures. Check (iii), the overlap with D1, had 0 failures.
+
+So P14 did not behave as stated for D2. Under PREREG S-5 (a planted control accepted), every CERTIFIED of that decider
+is withheld until it is repaired and every row re-run. In line with A3 §0 ("controls must behave as stated before any
+of the rows below is run"), I stopped before running any A3 row as a record.
+
+## 2. Why: the mutation is not a soundness fault, and A3's prediction was wrong
+
+- **The brackets are wider than the shift.** D2's arcsin returns a certified bracket [a, b] from two monotone
+  bisections that compare against `transcendental.sin` enclosures. The true value sits strictly inside, at least the
+  sin-enclosure uncertainty (a few ulps) away from each end. Moving each end 1 ulp inward therefore leaves a valid
+  enclosure at every tested point. The planted mutation did not create an unsound function, so no correct battery
+  could catch it.
+- **Check (iii) also masked a 1-ulp difference.** It converted D1's enclosure to doubles with a 1-ulp outward
+  margin.
+
+A3's sentence "D2 with its bracket shifted by 1 ulp inward is caught by (ii)" was a wrong prediction by the drafting
+agent.
+
+## 3. Proposed repair (for the seal)
+
+- **(a) A mutation that is unsound.** `GRAD_MUTATE=asin_point` returns the point enclosure [m, m] with
+  m = Math.asin(x), i.e. no certified bracket at all.
+- **(b) Check (iii) as exact containment, not overlap.**
+  - D2's endpoints are doubles, hence exact dyadic rationals; D1's enclosure has 2⁻²⁰⁰-grid endpoints [lo₁, hi₁].
+  - The check is a ≤ lo₁ and hi₁ ≤ b, compared exactly with BigInt rationals, with no margin.
+  - Since the true value lies in [lo₁, hi₁], a failure proves that D2's enclosure misses the true value.
+- **(c) Acceptance.** The battery is green on the unmutated code, and red under `asin_point`, caught by (iii). The D1
+  half is unchanged; it already behaved as stated.
+- **(d) Nothing else in A3 changes.** After the seal, the run proceeds in A3 order:
+  1. the batteries;
+  2. the controls P11–P17;
+  3. the rows, both deciders;
+  4. records under `corpus/grad-conjecture/runs/a3/`.
+
+## 4. The other controls, already run while building (scratch outputs, not records; re-run in the sealed pipeline)
+
+| control | D1 | D2 | as stated? |
+|---|---|---|---|
+| P11, K sign flipped | BR-K2 non-zero (branch refused), rows not run | same | yes |
+| P12, XELL cosh sign flipped | non-zero | non-zero | yes |
+| P13, I2 at τ₀ = 0 | REFUSED: extrema tied (4 clusters; both maxima f ∈ [0.99808, 1.0000004]) | REFUSED: extrema tied (maxima f ∈ [0.9999985, 1.0000004] twice) | yes |
+| P14, battery mutation | red | **green** | **D2 no** |
+| P15, J(1/2) − J(−1/2) | exactly 0, not separated | same | yes |
+| P16, S = 1/2, δ = 9/50 | (I3) fails, enclosure ≈ −0.1435 | same | yes |
+| P17, LS at ε = 0 | a_c = b_c, SYM(a) not certifiable | same | yes |
+
+## 5. Disclosed
+
+While building, the agent ran development versions of several rows to test the code. None of these is a record, and
+none will be used. They will all be re-run from the sealed pipeline after A4.
+
+- The LS point-D coordinate rows, both deciders.
+- The B2AVG rows, the J values and the I2 axis procedure.
+- The NI and LS-NUM computations.
+
+**A soundness-neutral change to D1's witness module, made during the build.**
+- `witness.py`'s sin/cos enclosure now centres on a 96-bit dyadic, adding the shift to the radius, which is valid
+  because sin and cos are 1-Lipschitz.
+- It stops the Taylor series adaptively once the terms halve per step and fall below 2⁻²⁰⁸, keeping the remainder
+  bound 2|next term|.
+- It reduces arguments with |m| > 4 by an integer multiple of 2π, using the π enclosure, so the reduction is itself
+  an interval operation.
+- Reason: the I2 axis procedure went from about 1 s to about 0.01 s per cell, and |4ζ + 2γ| reaches 13.6 > 8.
+- Phase B's records keep the hash of the old file. The A3 records will carry the new one, and the battery re-tests it.
+
+**Not yet coded.** The repaired D2 mutation (`asin_point`) and the exact-containment check (iii) of §3 will be coded
+only after A4 is sealed. The prepared pipeline `instruments/grad/run_A3.sh` already names them.
+
+**A performance note.** D2's recursive dense representation stores the exponential atoms exp(iζ/720720)^k as dense
+Laurent arrays. A coordinate row therefore uses about 2.5 GB and runs for about 90 s per point. This is within the
+4 GB / 2 h caps but close; it is a fact, not a change.
+
+**Sealed by the control room before any A3 row ran as a record (2026-12-01).**
