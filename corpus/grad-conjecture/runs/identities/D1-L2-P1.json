@@ -1,0 +1,141 @@
+{
+ "decider": "D1",
+ "family": "L2",
+ "plant": "P1",
+ "inputs_sha256": {
+  "corpus/grad-conjecture/formulas/L2.json": "332fa9e58a94c6bbe1f8bcab711b4a2d86bb68379308cd82853cda870bb0f822",
+  "corpus/grad-conjecture/formulas/PLANTS.json": "17935b4df306c1497bfcae8ab6e3d8210c12d4c45e7722904a85a4aaed41de3f",
+  "instruments/grad/rows.json": "4eb4957759a361281fe6fdbeb7469ea41d5e54b2069ef904db5a4c0269b4fba8",
+  "instruments/grad/algebra.py": "3f25c87d6309fd7984af895f3d90db56646a5c0c15f93f0afdb23d5ac03bae37",
+  "instruments/grad/d1_rows.py": "010d7a24d448eae49fa417d17e570f6339fd8a080c33f36606aebc13f504ed43"
+ },
+ "started_utc": "2026-12-01T02:16:51Z",
+ "rows": {
+  "DIV": {
+   "all_zero": false,
+   "exprs": [
+    {
+     "expr": "d(B_x, x) + d(B_y, y) + d(B_z, z)",
+     "result": "nonzero",
+     "terms": 26,
+     "digest": "da490d7e0854c65a20871d6bcdd1f191910aadf247e9cb0b1e45147cd5893eb1",
+     "seconds": 0.042
+    }
+   ]
+  },
+  "EQ": {
+   "all_zero": false,
+   "exprs": [
+    {
+     "expr": "J_y*B_z - J_z*B_y - d(p, x)",
+     "result": "nonzero",
+     "terms": 413,
+     "digest": "986215baafd224af87b0581d0ad2127541b392796306096ae3ff2a720c8579c3",
+     "seconds": 0.361
+    },
+    {
+     "expr": "J_z*B_x - J_x*B_z - d(p, y)",
+     "result": "nonzero",
+     "terms": 466,
+     "digest": "0b3b9a82e672c82b31d7b53d484fe99d8a80c70318b02295121544c9c8376b35",
+     "seconds": 0.365
+    },
+    {
+     "expr": "J_x*B_y - J_y*B_x - d(p, z)",
+     "result": "nonzero",
+     "terms": 109,
+     "digest": "50013da95b1e742934b8162bfbfa7ffd75e4a145d2beae9da16457cfa7a7a18c",
+     "seconds": 0.178
+    }
+   ]
+  },
+  "FL": {
+   "all_zero": false,
+   "exprs": [
+    {
+     "expr": "B_x*d(psi, x) + B_y*d(psi, y) + B_z*d(psi, z)",
+     "result": "nonzero",
+     "terms": 283,
+     "digest": "e13d697a3105a225f61ce9d3d904a8c459983c3117c50952c6f34dd90a6cf26c",
+     "seconds": 0.118
+    }
+   ]
+  },
+  "TENSION": {
+   "all_zero": false,
+   "exprs": [
+    {
+     "expr": "B_x*d(B_x, x) + B_y*d(B_x, y) + B_z*d(B_x, z) + d(Q, x)",
+     "result": "nonzero",
+     "terms": 413,
+     "digest": "986215baafd224af87b0581d0ad2127541b392796306096ae3ff2a720c8579c3",
+     "seconds": 0.427
+    },
+    {
+     "expr": "B_x*d(B_y, x) + B_y*d(B_y, y) + B_z*d(B_y, z) + d(Q, y)",
+     "result": "nonzero",
+     "terms": 466,
+     "digest": "0b3b9a82e672c82b31d7b53d484fe99d8a80c70318b02295121544c9c8376b35",
+     "seconds": 0.392
+    },
+    {
+     "expr": "B_x*d(B_z, x) + B_y*d(B_z, y) + B_z*d(B_z, z) + d(Q, z)",
+     "result": "nonzero",
+     "terms": 2,
+     "digest": "e28f2648bc847930773ce303272c3cf21ddf9188fa58aa4080af5cc42691f5ea",
+     "seconds": 0.002
+    }
+   ]
+  },
+  "PSI2": {
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "psi - psi_alt",
+     "result": "zero",
+     "terms": 0,
+     "digest": "3cabc92802f9680bf5b0669928ff55ea9d442e012846264f7e8d0c43dd414ee0",
+     "seconds": 0.003
+    }
+   ]
+  },
+  "NV": {
+   "all_zero": false,
+   "exprs": [
+    {
+     "expr": "x*B_y - y*B_x - a*b*F",
+     "result": "nonzero",
+     "terms": 2,
+     "digest": "96c26b1a55964f4c335fb1055f33e123b2515125ca6ef4a3063daf660b36dd3b",
+     "seconds": 0.001
+    }
+   ]
+  }
+ },
+ "plant_edit": {
+  "def": "B",
+  "component": "y",
+  "from": "(2*z*y + (b/a)*F*x)/s",
+  "to": "(2*z*y + (a/b)*F*x)/s"
+ },
+ "sabotage": null,
+ "context_seconds": 0.134,
+ "generators": [
+  {
+   "name": "sqrt#0",
+   "kind": "sqrt"
+  },
+  {
+   "name": "sqrt#1",
+   "kind": "sqrt"
+  },
+  {
+   "name": "sqrt#2",
+   "kind": "sqrt"
+  }
+ ],
+ "denominator_factors": 4,
+ "peak_rss_mb": 16.6,
+ "seconds": 2.023,
+ "finished_utc": "2026-12-01T02:16:53Z"
+}

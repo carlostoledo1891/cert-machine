@@ -1,0 +1,69 @@
+{
+ "what": "The identity rows of the grad-conjecture PREREG, stated in the grammar of corpus/grad-conjecture/formulas/GRAMMAR.md plus d(expr, var) (partial derivative). Shared DATA for D1 and D2 (no code). Each row lists expressions that must ALL be identically zero; 'lets' are evaluated first, in order, in the family's context.",
+ "lets": [
+  [
+   "J_x",
+   "d(B_z, y) - d(B_y, z)"
+  ],
+  [
+   "J_y",
+   "d(B_x, z) - d(B_z, x)"
+  ],
+  [
+   "J_z",
+   "d(B_y, x) - d(B_x, y)"
+  ]
+ ],
+ "common_rows": {
+  "DIV": [
+   "d(B_x, x) + d(B_y, y) + d(B_z, z)"
+  ],
+  "EQ": [
+   "J_y*B_z - J_z*B_y - d(p, x)",
+   "J_z*B_x - J_x*B_z - d(p, y)",
+   "J_x*B_y - J_y*B_x - d(p, z)"
+  ],
+  "FL": [
+   "B_x*d(psi, x) + B_y*d(psi, y) + B_z*d(psi, z)"
+  ],
+  "TENSION": [
+   "B_x*d(B_x, x) + B_y*d(B_x, y) + B_z*d(B_x, z) + d(Q, x)",
+   "B_x*d(B_y, x) + B_y*d(B_y, y) + B_z*d(B_y, z) + d(Q, y)",
+   "B_x*d(B_z, x) + B_y*d(B_z, y) + B_z*d(B_z, z) + d(Q, z)"
+  ]
+ },
+ "family_rows": {
+  "L2": {
+   "PSI2": [
+    "psi - psi_alt"
+   ],
+   "NV": [
+    "x*B_y - y*B_x - a*b*F"
+   ]
+  },
+  "LS": {
+   "HORIZ": [
+    "B_x + I*B_y - exp(-I*lam*z)*W"
+   ],
+   "HPSI": [
+    "H - psi/lam^2"
+   ]
+  },
+  "I2": {
+   "NV": [
+    "x*B_y - y*B_x - a*b*F"
+   ]
+  },
+  "IS": {}
+ },
+ "claim_ids": {
+  "DIV": "div B = 0 (L2 DIV p. 3; LS DIV p. 7; I2/IS DIV eq. (1))",
+  "EQ": "(curl B) x B = grad p (L2 (2.5); LS after (3.7); I2/IS eq. (1))",
+  "FL": "B . grad psi = 0",
+  "TENSION": "(B . grad) B = - grad Q (L2 p. 3; LS (3.7); I2 (2),(6); IS (2),(17))",
+  "PSI2": "L2 (2.4): the two printed forms of psi agree",
+  "NV": "L2 (2.22): (x^2 + y^2) B . grad phi = x B_y - y B_x = a b F. For I2 the same identity is OURS (not printed); with F > 0 it gives B . grad phi > 0, hence B != 0 (row I2-NV)",
+  "HORIZ": "LS p. 7: B_x + i B_y = e^{-i lam z} W",
+  "HPSI": "LS (3.7): H = psi / lam^2"
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "decider": "D2",
+ "inputs_sha256": {
+  "instruments/grad/js/d2_params.js": "a2ba26af5924b48e959dc51190bf04f106f8f1cdc9e598097021c2ce3156a331"
+ },
+ "started_utc": "2026-12-01T02:22:13.963Z",
+ "rows": {
+  "L2-SM-param": {
+   "eps=1/4": {
+    "delta": "1/64",
+    "bound": "9/64",
+    "holds": true
+   },
+   "eps=1/2": {
+    "delta": "1/64",
+    "bound": "1/16",
+    "holds": true
+   },
+   "eps=7/10": {
+    "delta": "1/64",
+    "bound": "9/400",
+    "holds": true
+   },
+   "P6: eps=1/2, delta=(1-eps)^2/4+1/100": {
+    "delta": "29/400",
+    "bound": "1/16",
+    "holds": false
+   }
+  },
+  "I2-SM-param": {
+   "tau0=1/2": {
+    "bound": "25/256",
+    "holds": true
+   },
+   "tau0=-1/2": {
+    "bound": "25/256",
+    "holds": true
+   },
+   "tau0=0/1": {
+    "bound": "1/16",
+    "holds": true
+   }
+  },
+  "LS-SM-param": {
+   "A": {
+    "kb^2": "49/100",
+    "S_above_pi_2": true,
+    "sinS_lo": 0.14112000805986571,
+    "holds": true
+   },
+   "B": {
+    "kb^2": "49/100",
+    "S_above_pi_2": true,
+    "sinS_lo": -0.350783227689622,
+    "holds": true
+   },
+   "C": {
+    "kb^2": "16/25",
+    "S_above_pi_2": true,
+    "sinS_lo": -0.7568024953079319,
+    "holds": true
+   },
+   "D": {
+    "kb^2": "1/100",
+    "S_above_pi_2": false,
+    "sinS_lo": 0.8414709848078942,
+    "holds": true
+   }
+  },
+  "IS-SM-param": {
+   "S<pi/2": true,
+   "half_sin2_lo": 0.4855555851671624,
+   "delta": "7/50",
+   "holds": true
+  },
+  "L2-AX-nonplanar": {
+   "eps=1/4": {
+    "det": "-15/16",
+    "nonplanar": true,
+    "Bsq_on_axis_constant": false
+   },
+   "eps=1/2": {
+    "det": "-3/2",
+    "nonplanar": true,
+    "Bsq_on_axis_constant": false
+   },
+   "eps=7/10": {
+    "det": "-357/250",
+    "nonplanar": true,
+    "Bsq_on_axis_constant": false
+   },
+   "P8: eps=0": {
+    "det": "0/1",
+    "nonplanar": false,
+    "Bsq_on_axis_constant": true
+   }
+  },
+  "L2-NI-invariant": {
+   "eps=1/4": "16/15",
+   "eps=1/2": "4/3",
+   "eps=7/10": "100/51"
+  }
+ },
+ "finished_utc": "2026-12-01T02:22:13.968Z"
+}

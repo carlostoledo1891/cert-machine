@@ -1,0 +1,154 @@
+{
+ "decider": "D2",
+ "family": "I2",
+ "inputs_sha256": {
+  "corpus/grad-conjecture/formulas/I2.json": "a3d44cc87b4e79ab3017ccdee95053723279f7af7ca28a5f9a4b0277d525a2ae",
+  "instruments/grad/subrows.json": "fdccc7944649c6c2fcab1fe4cc0cbba8381bd809795cd2db916da21a2d8e84ad",
+  "instruments/grad/js/algebra.js": "9e696159bc63f7e06924c2f09aab199a7f1d07d8f223453b5cd5f671d5291f69",
+  "instruments/grad/js/d2_subrows.js": "25e5a55b17078bfe2f15dc41e24e9234515f4d9f4ffe2e8296e9bbc18a68ad3b"
+ },
+ "started_utc": "2026-12-01T03:12:27.473Z",
+ "rows": {
+  "BR-L@r": {
+   "claim": "branch fact for the override",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "(1 - 4*q2) - (2*L^2 - 1)^2",
+     "result": "zero",
+     "terms": 0
+    }
+   ]
+  },
+  "BR-F@r": {
+   "claim": "branch fact for the override",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "FRAD_at_r - (2*L^2 - 1)^2/Omega^2",
+     "result": "zero",
+     "terms": 0
+    }
+   ]
+  },
+  "BR-FG@gamma": {
+   "claim": "branch fact for the override",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "FRAD_at_gamma - (Ax*Ay*Omega/(a*b))^2",
+     "result": "zero",
+     "terms": 0
+    }
+   ]
+  },
+  "TOP-FLOW": {
+   "claim": "FLOW (8)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "B_x_at_r - Omega*d(r_x, zeta)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.734
+    },
+    {
+     "expr": "B_y_at_r - Omega*d(r_y, zeta)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.717
+    },
+    {
+     "expr": "B_z_at_r - Omega*d(r_z, zeta)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.585
+    }
+   ]
+  },
+  "TOP-JAC": {
+   "claim": "JAC (11), by the chain rule",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "d(r_x,t)*(d(r_y,w)*d(r_z,zeta) - d(r_z,w)*d(r_y,zeta)) - d(r_x,w)*(d(r_y,t)*d(r_z,zeta) - d(r_z,t)*d(r_y,zeta)) + d(r_x,zeta)*(d(r_y,t)*d(r_z,w) - d(r_z,t)*d(r_y,w)) + (a*b/Omega^3)*(d(u,t)*d(v,w) - d(u,w)*d(v,t))",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 8.921
+    }
+   ]
+  },
+  "TOP-PSIUV": {
+   "claim": "PSIUV (sec. 2.2)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "psi_at_r - ((u - ua)^2 + v^2)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.657
+    }
+   ]
+  },
+  "TOP-INVU": {
+   "claim": "ours: (Omega x/a)^2 + (B_x/a)^2 = 1 + 2u",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "(Omega*r_x/a)^2 + (B_x_at_r/a)^2 - (1 + 2*u)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 4.427
+    }
+   ]
+  },
+  "TOP-INVV": {
+   "claim": "ours: v = ((Omega x/a)(Omega y/b) + (B_x/a)(B_y/b))/2",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "((Omega*r_x/a)*(Omega*r_y/b) + (B_x_at_r/a)*(B_y_at_r/b))/2 - v",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 4.765
+    }
+   ]
+  },
+  "TOP-INVZ": {
+   "claim": "ours: B_y/b + i Omega y/b = e^{i zeta}((L - u/L) + i v/L)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "(B_y_at_r/b + I*Omega*r_y/b) - exp(I*zeta)*((L - u/L) + I*v/L)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 1.584
+    }
+   ]
+  },
+  "AX-PSI": {
+   "claim": "AXIS (12): psi = 0 on the printed axis curve",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "psi_at_gamma",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0
+    }
+   ]
+  }
+ },
+ "param_values": {
+  "eps": "1/2",
+  "tau0": "0"
+ },
+ "overrides": {
+  "r": "(2*L^2 - 1)/Omega",
+  "gamma": "Ax*Ay*Omega/(a*b)"
+ },
+ "context_seconds": 190.493,
+ "peak_rss_mb": 2929,
+ "seconds": 212.883,
+ "finished_utc": "2026-12-01T03:16:00.357Z"
+}

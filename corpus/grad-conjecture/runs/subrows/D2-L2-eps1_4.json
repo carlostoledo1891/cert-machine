@@ -1,0 +1,231 @@
+{
+ "decider": "D2",
+ "family": "L2",
+ "inputs_sha256": {
+  "corpus/grad-conjecture/formulas/L2.json": "332fa9e58a94c6bbe1f8bcab711b4a2d86bb68379308cd82853cda870bb0f822",
+  "instruments/grad/subrows.json": "fdccc7944649c6c2fcab1fe4cc0cbba8381bd809795cd2db916da21a2d8e84ad",
+  "instruments/grad/js/algebra.js": "9e696159bc63f7e06924c2f09aab199a7f1d07d8f223453b5cd5f671d5291f69",
+  "instruments/grad/js/d2_subrows.js": "25e5a55b17078bfe2f15dc41e24e9234515f4d9f4ffe2e8296e9bbc18a68ad3b"
+ },
+ "started_utc": "2026-12-01T02:30:00.114Z",
+ "rows": {
+  "BR-L@r": {
+   "claim": "branch fact for the override",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "(1 - 4*q2) - (2*L^2 - 1)^2",
+     "result": "zero",
+     "terms": 0
+    }
+   ]
+  },
+  "BR-F@r": {
+   "claim": "branch fact for the override",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "FRAD_at_r - (2*L^2 - 1)^2",
+     "result": "zero",
+     "terms": 0
+    }
+   ]
+  },
+  "BR-FG@gamma": {
+   "claim": "branch fact for the override",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "FRAD_at_gamma - (a*b)^2",
+     "result": "zero",
+     "terms": 0
+    }
+   ]
+  },
+  "TOP-LQ": {
+   "claim": "LQ (2.12)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "L^2 + q2/L^2 - 1",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0
+    }
+   ]
+  },
+  "TOP-FLOW": {
+   "claim": "FLOW (after 2.12)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "B_x_at_r - d(r_x, zeta)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.958
+    },
+    {
+     "expr": "B_y_at_r - d(r_y, zeta)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.748
+    },
+    {
+     "expr": "B_z_at_r - d(r_z, zeta)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.53
+    }
+   ]
+  },
+  "TOP-JAC": {
+   "claim": "JAC (2.13), by the chain rule: det d(x,y,z)/d(t,w,zeta) = -a b det d(u,v)/d(t,w)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "d(r_x,t)*(d(r_y,w)*d(r_z,zeta) - d(r_z,w)*d(r_y,zeta)) - d(r_x,w)*(d(r_y,t)*d(r_z,zeta) - d(r_z,t)*d(r_y,zeta)) + d(r_x,zeta)*(d(r_y,t)*d(r_z,w) - d(r_z,t)*d(r_y,w)) + a*b*(d(u,t)*d(v,w) - d(u,w)*d(v,t))",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 11
+    }
+   ]
+  },
+  "TOP-ENERGY": {
+   "claim": "ENERGY (2.14); also the inverse u = ((x^2 + B_x^2)/a^2 - 1)/2",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "r_x^2 + B_x_at_r^2 - a^2*(1 + 2*u)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 6.379
+    },
+    {
+     "expr": "r_y^2 + B_y_at_r^2 - b^2*(1 - 2*u)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 5.98
+    },
+    {
+     "expr": "4*r_z^2 + B_z_at_r^2 - 4*(u^2 + v^2)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 1.659
+    }
+   ]
+  },
+  "TOP-HUV": {
+   "claim": "HUV (2.15)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "H_at_r - (1 + 2*eps*u + 2*(u^2 + v^2))",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.964
+    },
+    {
+     "expr": "psi_at_r - ((u + eps/2)^2 + v^2)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 1.184
+    }
+   ]
+  },
+  "TOP-QSQ": {
+   "claim": "QSQ (before 2.17)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "q2 - (r_z^2 + (s_at_r - 1)^2/4)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 2.308
+    }
+   ]
+  },
+  "TOP-INVV": {
+   "claim": "ours (gap G2): the inverse v = (x y + B_x B_y)/(2 a b)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "(r_x*r_y + B_x_at_r*B_y_at_r)/(2*a*b) - v",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 5.932
+    }
+   ]
+  },
+  "TOP-INVZ": {
+   "claim": "ours (gap G2): (B_y + i y)/b = e^{i zeta}((L - u/L) + i v/L)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "(B_y_at_r + I*r_y)/b - exp(I*zeta)*((L - u/L) + I*v/L)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 1.792
+    }
+   ]
+  },
+  "AX-PSI": {
+   "claim": "AXIS (2.19): psi = 0 on gamma",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "psi_at_gamma",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0
+    }
+   ]
+  },
+  "AX-FLOW": {
+   "claim": "the printed axis (2.19) is a field line: B o gamma = gamma'",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "B_x_at_gamma - d(g_x, zeta)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.806
+    },
+    {
+     "expr": "B_y_at_gamma - d(g_y, zeta)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.797
+    },
+    {
+     "expr": "B_z_at_gamma - d(g_z, zeta)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.448
+    }
+   ]
+  },
+  "AX-B2": {
+   "claim": "|B|^2 on the axis = 1 - eps^2 + eps^2 cos^2(2 zeta) (the SYM procedure's E_min/E_max and the NI invariant)",
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "B2_at_gamma - (1 - eps^2 + eps^2*cos(2*zeta)^2)",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 4.506
+    }
+   ]
+  }
+ },
+ "param_values": {
+  "eps": "1/4"
+ },
+ "overrides": {
+  "r": "2*L^2 - 1",
+  "gamma": "a*b"
+ },
+ "context_seconds": 469.814,
+ "peak_rss_mb": 3055.3,
+ "seconds": 515.807,
+ "finished_utc": "2026-12-01T02:38:35.922Z"
+}

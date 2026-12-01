@@ -1,0 +1,130 @@
+{
+ "decider": "D2",
+ "family": "L2",
+ "plant": "P1",
+ "inputs_sha256": {
+  "corpus/grad-conjecture/formulas/L2.json": "332fa9e58a94c6bbe1f8bcab711b4a2d86bb68379308cd82853cda870bb0f822",
+  "corpus/grad-conjecture/formulas/PLANTS.json": "17935b4df306c1497bfcae8ab6e3d8210c12d4c45e7722904a85a4aaed41de3f",
+  "instruments/grad/rows.json": "4eb4957759a361281fe6fdbeb7469ea41d5e54b2069ef904db5a4c0269b4fba8",
+  "instruments/grad/js/algebra.js": "9e696159bc63f7e06924c2f09aab199a7f1d07d8f223453b5cd5f671d5291f69",
+  "instruments/grad/js/d2_rows.js": "c4fb98b15230ce02c6b930f38cb628454fd08af7662feed8334dee0282aa553d"
+ },
+ "started_utc": "2026-12-01T02:16:53.526Z",
+ "rows": {
+  "DIV": {
+   "all_zero": false,
+   "exprs": [
+    {
+     "expr": "d(B_x, x) + d(B_y, y) + d(B_z, z)",
+     "result": "nonzero",
+     "terms": 26,
+     "seconds": 0.004
+    }
+   ]
+  },
+  "EQ": {
+   "all_zero": false,
+   "exprs": [
+    {
+     "expr": "J_y*B_z - J_z*B_y - d(p, x)",
+     "result": "nonzero",
+     "terms": 413,
+     "seconds": 0.032
+    },
+    {
+     "expr": "J_z*B_x - J_x*B_z - d(p, y)",
+     "result": "nonzero",
+     "terms": 466,
+     "seconds": 0.034
+    },
+    {
+     "expr": "J_x*B_y - J_y*B_x - d(p, z)",
+     "result": "nonzero",
+     "terms": 109,
+     "seconds": 0.014
+    }
+   ]
+  },
+  "FL": {
+   "all_zero": false,
+   "exprs": [
+    {
+     "expr": "B_x*d(psi, x) + B_y*d(psi, y) + B_z*d(psi, z)",
+     "result": "nonzero",
+     "terms": 283,
+     "seconds": 0.01
+    }
+   ]
+  },
+  "TENSION": {
+   "all_zero": false,
+   "exprs": [
+    {
+     "expr": "B_x*d(B_x, x) + B_y*d(B_x, y) + B_z*d(B_x, z) + d(Q, x)",
+     "result": "nonzero",
+     "terms": 413,
+     "seconds": 0.02
+    },
+    {
+     "expr": "B_x*d(B_y, x) + B_y*d(B_y, y) + B_z*d(B_y, z) + d(Q, y)",
+     "result": "nonzero",
+     "terms": 466,
+     "seconds": 0.021
+    },
+    {
+     "expr": "B_x*d(B_z, x) + B_y*d(B_z, y) + B_z*d(B_z, z) + d(Q, z)",
+     "result": "nonzero",
+     "terms": 2,
+     "seconds": 0
+    }
+   ]
+  },
+  "PSI2": {
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "psi - psi_alt",
+     "result": "zero",
+     "terms": 0,
+     "seconds": 0.001
+    }
+   ]
+  },
+  "NV": {
+   "all_zero": false,
+   "exprs": [
+    {
+     "expr": "x*B_y - y*B_x - a*b*F",
+     "result": "nonzero",
+     "terms": 2,
+     "seconds": 0
+    }
+   ]
+  }
+ },
+ "plant_edit": {
+  "def": "B",
+  "component": "y",
+  "from": "(2*z*y + (b/a)*F*x)/s",
+  "to": "(2*z*y + (a/b)*F*x)/s"
+ },
+ "sabotage": null,
+ "generators": [
+  {
+   "name": "sqrt#0",
+   "kind": "sqrt"
+  },
+  {
+   "name": "sqrt#1",
+   "kind": "sqrt"
+  },
+  {
+   "name": "sqrt#2",
+   "kind": "sqrt"
+  }
+ ],
+ "denominator_factors": 4,
+ "peak_rss_mb": 78.7,
+ "seconds": 0.164,
+ "finished_utc": "2026-12-01T02:16:53.692Z"
+}

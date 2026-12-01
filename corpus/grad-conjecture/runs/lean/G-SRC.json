@@ -1,0 +1,40 @@
+{
+ "G-SRC": {
+  "head": "1b2d0c1e8e06fbabd1c388f2c87238215c8bb0f7",
+  "modules_listed": 5839,
+  "hash_mismatches": [],
+  "missing": [],
+  "lean_files_in_repo": 5847,
+  "lean_files_not_in_MODULES": [
+   "Comparator/LakeLayoutCheck.lean",
+   "Comparator/Showcase_DefinitionCheck.lean",
+   "Comparator/Showcase_DefinitionSurface.lean",
+   "Comparator/Showcase_ProofAudit.lean",
+   "Comparator/Showcase_StatementEquivalence.lean",
+   "Comparator/Showcase_SurfaceCheck.lean",
+   "Showcase.lean",
+   "Showcase_WithProofs.lean"
+  ],
+  "all_listed_hashes_match": true
+ },
+ "issue1_surface_diff": {
+  "changed_lines": 10,
+  "diff": [
+   "--- Showcase_DefinitionSurface.lean",
+   "+++ Showcase.lean(renamed)",
+   "@@ -7,8 +6,0 @@",
+   "-/-!",
+   "-# Equilibria with exact cyclic symmetry \u2014 Theorem 1.1 of Combined2.tex",
+   "-Only Mathlib is imported. Every additional notion is defined here.",
+   "-Read the final theorem first, then the definitions of its conditions.",
+   "-`\u2200` means \u201cfor every\u201d, `\u2203` means \u201cthere exists\u201d, `\u2227` means \u201cand\u201d, and `\u2194`",
+   "-means \u201cif and only if\u201d. The two presentation proofs are omitted with `sorry`;",
+   "-Showcase_WithProofs.lean proves the same statements using the verified library.",
+   "--/",
+   "@@ -70 +62 @@",
+   "-compact fundamental cylinder; for smooth maps, every finite order is used. -/",
+   "+compact fundamental cylinder. For smooth maps, every finite order is used. -/"
+  ]
+ },
+ "finished_utc": "2026-12-01T02:10:44Z"
+}

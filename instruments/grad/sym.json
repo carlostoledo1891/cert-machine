@@ -1,0 +1,295 @@
+{
+ "what": "SYM / SS rows (PREREG §6 and rows L2-SYM, LS-SYM, I2-SS, IS-SS). Shared DATA for D1 and D2. For each family and parameter point: the candidate isometries g(x) = O x (all candidates fix the origin: the axis curves below are centred at the origin), each with the field sign s (g*B = s B means B(Ox) = s O B(x)); 'claimed' marks the symmetries the paper asserts (proved by exact identity, both algebra deciders); every other (O, s) must be refuted by a witness point x0 in Omega_delta where an interval enclosure of B(O x0) - s O B(x0) or p(O x0) - p(x0) excludes 0 (both witness deciders). WHERE x0 MAY LIE. If g is in Stab± then p o g = p and B o g = s O B on Omega_delta, an open set; both sides are real-analytic, so the identities persist on every connected open set containing Omega_delta on which both sides are analytic. L2/I2: x0 is given in the paper's field-line coordinates with (u - u_axis)^2 + v^2 <= delta, so x0 is in Omega_delta itself (L2 by TOP-HUV; I2 by the paper's definition of the tori via (10)); if F^2(O x0) < 0 then O x0 is outside U, so g Omega != Omega (refuted on the domain). LS/IS: the fields are analytic on D = R^3 minus {x = 0, |y| <= sqrt(eps)} x R (the branch cut of K and its end points), which is connected, contains Omega_delta, and is mapped onto itself by every diag(+-1,+-1,+-1); so x0 may be ANY point of D: rational Cartesian points with |x| > |y| are used (then Re(1 + eps/omegabar^2) > 0 at x0 and at every O x0).",
+ "candidate_sets": {
+  "tetra": "L2 (PREREG §6 as sealed): E = the points of the axis (2.19) where |B|^2 = |gamma'|^2 = 1 - eps^2 + eps^2 cos^2(2 zeta) is minimal (zeta = pi/4 + k pi/2), non-coplanar for eps != 0; candidates = the permutations of E that preserve all six squared distances (exact rationals), each giving the unique linear map O with O E = E (the centroid of E is the origin).",
+  "D2h": "LS and IS (A2 draft: substituted for §6's |B|^2-extremum construction): the axis is the planar ellipse (ac(S) cos zeta, bc(S) sin zeta, 0) with ac(S) != bc(S) for eps > 0, whose full isometry group in R^3 is {diag(+-1, +-1, +-1)}; every element of Stab± maps the axis onto itself, so Stab± is a subset of this group of 8.",
+  "narrow": "I2: the stellarator-symmetry map of Issan et al. eq. (3), S = diag(1, -1, -1) with s = -1, only (the wide reading over all lines is not decided this run)."
+ },
+ "families": {
+  "L2": {
+   "candidates": "tetra",
+   "claimed": [
+    [
+     "diag(1,1,1)",
+     1
+    ],
+    [
+     "diag(-1,-1,1)",
+     1
+    ],
+    [
+     "diag(1,-1,-1)",
+     -1
+    ],
+    [
+     "diag(-1,1,-1)",
+     -1
+    ]
+   ],
+   "points": [
+    {
+     "label": "eps=1/4",
+     "params": {
+      "eps": "1/4",
+      "pa": "1/32",
+      "delta": "1/64"
+     }
+    },
+    {
+     "label": "eps=1/2",
+     "params": {
+      "eps": "1/2",
+      "pa": "1/32",
+      "delta": "1/64"
+     }
+    },
+    {
+     "label": "eps=7/10",
+     "params": {
+      "eps": "7/10",
+      "pa": "1/32",
+      "delta": "1/64"
+     }
+    }
+   ],
+   "witness_coords": {
+    "map": "r",
+    "set": {
+     "u": "-eps/2 + 1/20",
+     "v": "1/40",
+     "zeta": "1/3"
+    },
+    "membership": "(u + eps/2)^2 + v^2 = 1/400 + 1/1600 = 1/320 <= 1/64"
+   },
+   "extra_witness_coords": {
+    "map": "r",
+    "set": {
+     "u": "-eps/2 - 1/25",
+     "v": "-1/30",
+     "zeta": "2"
+    },
+    "membership": "1/625 + 1/900 <= 1/64"
+   }
+  },
+  "LS": {
+   "candidates": "D2h",
+   "claimed": [
+    [
+     "diag(1,1,1)",
+     1
+    ],
+    [
+     "diag(-1,-1,1)",
+     1
+    ],
+    [
+     "diag(1,-1,-1)",
+     -1
+    ],
+    [
+     "diag(-1,1,-1)",
+     -1
+    ]
+   ],
+   "points": [
+    {
+     "label": "A",
+     "params": {
+      "eps": "27/25",
+      "S": "3",
+      "delta": "49/200",
+      "lam": "7/2",
+      "pa": "0"
+     }
+    },
+    {
+     "label": "B",
+     "params": {
+      "eps": "4",
+      "S": "7/2",
+      "delta": "49/200",
+      "lam": "7/2",
+      "pa": "0"
+     }
+    },
+    {
+     "label": "C",
+     "params": {
+      "eps": "28/5",
+      "S": "4",
+      "delta": "8/25",
+      "lam": "2",
+      "pa": "0"
+     }
+    },
+    {
+     "label": "D",
+     "params": {
+      "eps": "2",
+      "S": "1",
+      "delta": "1/200",
+      "lam": "1",
+      "pa": "0"
+     }
+    }
+   ],
+   "witness_coords": {
+    "map": "cartesian",
+    "set": {
+     "x": "1",
+     "y": "1/2",
+     "z": "1/10"
+    }
+   },
+   "extra_witness_coords": {
+    "map": "cartesian",
+    "set": {
+     "x": "3/2",
+     "y": "-1/3",
+     "z": "-1/7"
+    }
+   }
+  },
+  "I2": {
+   "candidates": "narrow",
+   "claimed_at_tau0_zero": [
+    [
+     "diag(1,-1,-1)",
+     -1
+    ]
+   ],
+   "points": [
+    {
+     "label": "tau0=1/2",
+     "params": {
+      "eps": "1/2",
+      "tau0": "1/2",
+      "pa": "0",
+      "delta": "1/64"
+     },
+     "gam": "pi/6"
+    },
+    {
+     "label": "tau0=-1/2",
+     "params": {
+      "eps": "1/2",
+      "tau0": "-1/2",
+      "pa": "0",
+      "delta": "1/64"
+     },
+     "gam": "-pi/6"
+    },
+    {
+     "label": "tau0=0 (control)",
+     "params": {
+      "eps": "1/2",
+      "tau0": "0",
+      "pa": "0",
+      "delta": "1/64"
+     },
+     "gam": "0"
+    }
+   ],
+   "witness_coords": {
+    "map": "r",
+    "set": {
+     "u": "ua + 1/20",
+     "v": "1/40",
+     "zeta": "1/3"
+    },
+    "membership": "(u - ua)^2 + v^2 = 1/320 <= 1/64"
+   },
+   "extra_witness_coords": {
+    "map": "r",
+    "set": {
+     "u": "ua - 1/25",
+     "v": "-1/30",
+     "zeta": "2"
+    },
+    "membership": "1/625 + 1/900 <= 1/64"
+   }
+  },
+  "IS": {
+   "candidates": "D2h",
+   "claimed": [
+    [
+     "diag(1,1,1)",
+     1
+    ],
+    [
+     "diag(-1,-1,1)",
+     1
+    ]
+   ],
+   "claimed_at_tau1_zero": [
+    [
+     "diag(1,1,1)",
+     1
+    ],
+    [
+     "diag(-1,-1,1)",
+     1
+    ],
+    [
+     "diag(1,-1,-1)",
+     -1
+    ],
+    [
+     "diag(-1,1,-1)",
+     -1
+    ]
+   ],
+   "points": [
+    {
+     "label": "tau1=2/5",
+     "params": {
+      "eps": "6/5",
+      "S": "7/5",
+      "lam": "8/5",
+      "delta": "7/50",
+      "tau1": "2/5",
+      "pa": "0"
+     }
+    },
+    {
+     "label": "tau1=-2/5",
+     "params": {
+      "eps": "6/5",
+      "S": "7/5",
+      "lam": "8/5",
+      "delta": "7/50",
+      "tau1": "-2/5",
+      "pa": "0"
+     }
+    },
+    {
+     "label": "tau1=0 (control)",
+     "params": {
+      "eps": "6/5",
+      "S": "7/5",
+      "lam": "8/5",
+      "delta": "7/50",
+      "tau1": "0",
+      "pa": "0"
+     }
+    }
+   ],
+   "witness_coords": {
+    "map": "cartesian",
+    "set": {
+     "x": "1",
+     "y": "1/2",
+     "z": "1/10"
+    }
+   },
+   "extra_witness_coords": {
+    "map": "cartesian",
+    "set": {
+     "x": "3/2",
+     "y": "-1/3",
+     "z": "-1/7"
+    }
+   }
+  }
+ }
+}

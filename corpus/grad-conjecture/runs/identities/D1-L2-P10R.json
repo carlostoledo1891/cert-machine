@@ -1,0 +1,81 @@
+{
+ "decider": "D1",
+ "family": "L2",
+ "plant": "P10R",
+ "inputs_sha256": {
+  "corpus/grad-conjecture/formulas/L2.json": "332fa9e58a94c6bbe1f8bcab711b4a2d86bb68379308cd82853cda870bb0f822",
+  "corpus/grad-conjecture/formulas/PLANTS.json": "17935b4df306c1497bfcae8ab6e3d8210c12d4c45e7722904a85a4aaed41de3f",
+  "instruments/grad/rows.json": "4eb4957759a361281fe6fdbeb7469ea41d5e54b2069ef904db5a4c0269b4fba8",
+  "instruments/grad/algebra.py": "3f25c87d6309fd7984af895f3d90db56646a5c0c15f93f0afdb23d5ac03bae37",
+  "instruments/grad/d1_rows.py": "010d7a24d448eae49fa417d17e570f6339fd8a080c33f36606aebc13f504ed43"
+ },
+ "started_utc": "2026-12-01T02:22:12Z",
+ "rows": {
+  "DIV": {
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "d(B_x, x) + d(B_y, y) + d(B_z, z)",
+     "result": "zero",
+     "terms": 0,
+     "digest": "068ba53caf4bb89bc84341e5e0a9e860e078799a9e9f3cd8f2b19c3fc4cec936",
+     "seconds": 0.002
+    }
+   ]
+  },
+  "EQ": {
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "J_y*B_z - J_z*B_y - d(p, x)",
+     "result": "zero",
+     "terms": 0,
+     "digest": "8e14b348dbfc3dc47279b00f14b4f0cfa02281f60209c8e29bcc15ef5e14c951",
+     "seconds": 0.004
+    },
+    {
+     "expr": "J_z*B_x - J_x*B_z - d(p, y)",
+     "result": "zero",
+     "terms": 0,
+     "digest": "8e14b348dbfc3dc47279b00f14b4f0cfa02281f60209c8e29bcc15ef5e14c951",
+     "seconds": 0.003
+    },
+    {
+     "expr": "J_x*B_y - J_y*B_x - d(p, z)",
+     "result": "zero",
+     "terms": 0,
+     "digest": "d979fad1c8a290c38cf2ddfc86bffe897ff1f56e785b1bc6cafebff7579a242e",
+     "seconds": 0.002
+    }
+   ]
+  },
+  "FL": {
+   "all_zero": true,
+   "exprs": [
+    {
+     "expr": "B_x*d(psi, x) + B_y*d(psi, y) + B_z*d(psi, z)",
+     "result": "zero",
+     "terms": 0,
+     "digest": "1512d645007c061bdf543c94206e4ce157d1f5a3c5c95617c34a2bc341fb921c",
+     "seconds": 0.0
+    }
+   ]
+  }
+ },
+ "plant_edit": {
+  "field": "B0 (2.6)",
+  "pressure": "pa - 2*Psi0"
+ },
+ "sabotage": null,
+ "context_seconds": 0.005,
+ "generators": [
+  {
+   "name": "sqrt#0",
+   "kind": "sqrt"
+  }
+ ],
+ "denominator_factors": 2,
+ "peak_rss_mb": 14.9,
+ "seconds": 0.017,
+ "finished_utc": "2026-12-01T02:22:12Z"
+}

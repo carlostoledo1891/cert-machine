@@ -1,0 +1,106 @@
+{
+ "decider": "D1",
+ "inputs_sha256": {
+  "instruments/grad/d1_params.py": "31375c836e375f85c44a70b9965db7134c52358f47d3cf7f1d78c975c4f3b21f",
+  "instruments/grad/witness.py": "696dd2cad3a8879511ad73c174c30b6f3b742afeb48687ca08415cec9d67d729"
+ },
+ "started_utc": "2026-12-01T02:22:13Z",
+ "rows": {
+  "L2-SM-param": {
+   "eps=1/4": {
+    "delta": "1/64",
+    "bound": "9/64",
+    "holds": true
+   },
+   "eps=1/2": {
+    "delta": "1/64",
+    "bound": "1/16",
+    "holds": true
+   },
+   "eps=7/10": {
+    "delta": "1/64",
+    "bound": "9/400",
+    "holds": true
+   },
+   "P6: eps=1/2, delta=(1-eps)^2/4+1/100": {
+    "delta": "29/400",
+    "bound": "1/16",
+    "holds": false
+   }
+  },
+  "I2-SM-param": {
+   "tau0=1/2": {
+    "bound": "25/256",
+    "holds": true
+   },
+   "tau0=-1/2": {
+    "bound": "25/256",
+    "holds": true
+   },
+   "tau0=0": {
+    "bound": "1/16",
+    "holds": true
+   }
+  },
+  "LS-SM-param": {
+   "A": {
+    "kb^2": "49/100",
+    "S_above_pi/2": true,
+    "sinS_lo": 0.1411200080598672,
+    "holds": true
+   },
+   "B": {
+    "kb^2": "49/100",
+    "S_above_pi/2": true,
+    "sinS_lo": -0.35078322768961984,
+    "holds": true
+   },
+   "C": {
+    "kb^2": "16/25",
+    "S_above_pi/2": true,
+    "sinS_lo": -0.7568024953079282,
+    "holds": true
+   },
+   "D": {
+    "kb^2": "1/100",
+    "S_above_pi/2": false,
+    "sinS_lo": 0.8414709848078965,
+    "holds": true
+   }
+  },
+  "IS-SM-param": {
+   "S<pi/2": true,
+   "half_sin2_lo": 0.4855555851671645,
+   "delta": "7/50",
+   "holds": true
+  },
+  "L2-AX-nonplanar": {
+   "eps=1/4": {
+    "det": "-15/16",
+    "nonplanar": true,
+    "Bsq_on_axis_constant": false
+   },
+   "eps=1/2": {
+    "det": "-3/2",
+    "nonplanar": true,
+    "Bsq_on_axis_constant": false
+   },
+   "eps=7/10": {
+    "det": "-357/250",
+    "nonplanar": true,
+    "Bsq_on_axis_constant": false
+   },
+   "P8: eps=0": {
+    "det": "0",
+    "nonplanar": false,
+    "Bsq_on_axis_constant": true
+   }
+  },
+  "L2-NI-invariant": {
+   "eps=1/4": "16/15",
+   "eps=1/2": "4/3",
+   "eps=7/10": "100/51"
+  }
+ },
+ "finished_utc": "2026-12-01T02:22:13Z"
+}

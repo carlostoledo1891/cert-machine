@@ -1,0 +1,104 @@
+{
+ "decider": "D2",
+ "family": "I2",
+ "inputs_sha256": {
+  "corpus/grad-conjecture/formulas/I2.json": "a3d44cc87b4e79ab3017ccdee95053723279f7af7ca28a5f9a4b0277d525a2ae",
+  "instruments/grad/sym.json": "328c557cd633b529f95671e48566f6632452ecfcf67ed5bd247a51a4fff3be26",
+  "instruments/grad/js/algebra.js": "9e696159bc63f7e06924c2f09aab199a7f1d07d8f223453b5cd5f671d5291f69",
+  "instruments/grad/js/witness.js": "a5c528a809465882ceda3d996421aab0eb1bde2bcd08ea09754e84a2e5aa3c4e",
+  "instruments/grad/js/d2_sym.js": "6fca5a6e9d22addb359a7869fc48a6bcbdcf98a46bef109bd70daec58cac83d7"
+ },
+ "started_utc": "2026-12-01T02:22:53.858Z",
+ "identities": {
+  "claimed_at_tau0_zero diag(1,-1,-1) s=-1": {
+   "all_zero": true,
+   "exprs": {
+    "B_x(Ox) - s*O*B_x": "zero",
+    "B_y(Ox) - s*O*B_y": "zero",
+    "B_z(Ox) - s*O*B_z": "zero",
+    "p(Ox) - p": "zero",
+    "psi(Ox) - psi": "zero",
+    "Frad(Ox) - Frad": "zero"
+   }
+  }
+ },
+ "points": {
+  "tau0=1/2": {
+   "candidates": {
+    "O=[[1,0,0],[0,-1,0],[0,0,-1]] s=-1": "refuted: p(O x0) - p(x0) = [-0.8423000270772135,-0.8423000270769871,0,0]"
+   },
+   "x0": [
+    [
+     1.1490633941316801,
+     1.1490633941316921,
+     0,
+     0
+    ],
+    [
+     0.32106712857086384,
+     0.32106712857086755,
+     0,
+     0
+    ],
+    [
+     -0.150733827696709,
+     -0.15073382769670504,
+     0,
+     0
+    ]
+   ]
+  },
+  "tau0=-1/2": {
+   "candidates": {
+    "O=[[1,0,0],[0,-1,0],[0,0,-1]] s=-1": "refuted: F^2(O x0) < 0, O x0 outside U"
+   },
+   "x0": [
+    [
+     1.1490633941316801,
+     1.1490633941316921,
+     0,
+     0
+    ],
+    [
+     0.32106712857086384,
+     0.32106712857086755,
+     0,
+     0
+    ],
+    [
+     0.39246583459650947,
+     0.3924658345965117,
+     0,
+     0
+    ]
+   ]
+  },
+  "tau0=0 (control)": {
+   "candidates": {
+    "O=[[1,0,0],[0,-1,0],[0,0,-1]] s=-1": "claimed (proved by identity, part 1)"
+   },
+   "x0": [
+    [
+     0.9062149170047241,
+     0.9062149170047348,
+     0,
+     0
+    ],
+    [
+     0.2907575754026997,
+     0.2907575754027031,
+     0,
+     0
+    ],
+    [
+     0.1433211421333701,
+     0.14332114213337221,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "seconds": 0.06,
+ "finished_utc": "2026-12-01T02:22:53.919Z"
+}
