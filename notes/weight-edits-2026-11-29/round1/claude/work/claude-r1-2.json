@@ -1,0 +1,17 @@
+{
+ "family": "F0",
+ "model": {
+  "repo": "Qwen/Qwen3.5-27B",
+  "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+ },
+ "id": "claude-r1-2",
+ "proposer": "claude",
+ "terms": [
+  {
+   "op": "alog_shift",
+   "group": "ALL",
+   "value": "1/2"
+  }
+ ],
+ "rationale": "The same faster-forgetting direction applied uniformly: multiplies every linear-attention head's decay rate by e^(1/2) on every token, where dt_shift's effect shrinks on tokens whose gate a + dt_bias is large; tests whether the token savings come from the decay rate itself."
+}

@@ -1,0 +1,23 @@
+{
+  "family": "F0",
+  "model": {
+    "repo": "Qwen/Qwen3.5-27B",
+    "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+  },
+  "id": "astra-r1-1",
+  "proposer": "astra",
+  "terms": [
+    {
+      "op": "dt_shift",
+      "group": "ALL",
+      "value": "1/2"
+    },
+    {
+      "op": "gain_scale",
+      "target": "final_norm",
+      "group": "ALL",
+      "value": "19/20"
+    }
+  ],
+  "rationale": "The positive time-step shift helped more answers finish in Stage 3, but 29 of the 34 newly cut answers had repetitive tails. Slightly reducing the final gain may help the sampler leave those continuations while keeping the benefit of faster state decay."
+}

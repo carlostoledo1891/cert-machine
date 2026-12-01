@@ -1,0 +1,18 @@
+{
+ "family": "F0",
+ "model": {
+  "repo": "Qwen/Qwen3.5-27B",
+  "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+ },
+ "id": "claude-r1-5",
+ "proposer": "claude",
+ "terms": [
+  {
+   "op": "gain_scale",
+   "target": "final_norm",
+   "group": "ALL",
+   "value": "11/10"
+  }
+ ],
+ "rationale": "A pure cooling of the output distribution (logits x 11/10: temperature about 0.91, presence penalty relatively 1.36); in Stage 3 the cooler, unpenalised T 0.6 arm used about 5% fewer tokens than the card's sampling on problems both solved, so a mild cooling aims at a small token saving with no accuracy cost."
+}

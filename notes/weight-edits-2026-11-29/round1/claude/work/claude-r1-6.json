@@ -1,0 +1,24 @@
+{
+ "family": "F0",
+ "model": {
+  "repo": "Qwen/Qwen3.5-27B",
+  "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+ },
+ "id": "claude-r1-6",
+ "proposer": "claude",
+ "terms": [
+  {
+   "op": "gain_scale",
+   "target": "self_attn.q_norm",
+   "group": "ALL",
+   "value": "21/20"
+  },
+  {
+   "op": "gain_scale",
+   "target": "self_attn.k_norm",
+   "group": "ALL",
+   "value": "21/20"
+  }
+ ],
+ "rationale": "Sharper attention in the 16 full-attention layers (every query-key logit x 441/400): q and k are RMS-normed, so their gains are the only temperature of exact attention, and sharper recall over traces of 10k-80k tokens may cut re-derivation and lost threads."
+}

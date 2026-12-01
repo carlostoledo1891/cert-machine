@@ -1,0 +1,18 @@
+{
+  "family": "F0",
+  "model": {
+    "repo": "Qwen/Qwen3.5-27B",
+    "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+  },
+  "id": "astra-r1-5",
+  "proposer": "astra",
+  "terms": [
+    {
+      "op": "gain_scale",
+      "target": "final_norm",
+      "group": "ALL",
+      "value": "19/20"
+    }
+  ],
+  "rationale": "A five percent reduction in final gain flattens raw logit gaps and increases the fixed presence penalty relative to those gaps. This may help a different continuation, including the first thinking close, win earlier during repeated checks."
+}

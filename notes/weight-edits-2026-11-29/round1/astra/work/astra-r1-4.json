@@ -1,0 +1,22 @@
+{
+  "family": "F0",
+  "model": {
+    "repo": "Qwen/Qwen3.5-27B",
+    "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+  },
+  "id": "astra-r1-4",
+  "proposer": "astra",
+  "terms": [
+    {
+      "op": "alog_shift",
+      "group": "ALL",
+      "value": "1/2"
+    },
+    {
+      "op": "dt_shift",
+      "group": "ALL",
+      "value": "-1/2"
+    }
+  ],
+  "rationale": "These opposing shifts preserve the decay rate asymptotically at very negative time-step inputs while increasing it at moderate and positive inputs. I expect faster clearing when the learned gate calls for it, with useful information still available across many slow updates."
+}

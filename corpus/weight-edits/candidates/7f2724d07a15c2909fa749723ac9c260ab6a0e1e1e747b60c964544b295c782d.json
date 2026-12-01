@@ -1,0 +1,27 @@
+{
+ "family": "F0",
+ "model": {
+  "repo": "Qwen/Qwen3.5-27B",
+  "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+ },
+ "id": "claude-r1-3",
+ "proposer": "claude",
+ "terms": [
+  {
+   "op": "dt_shift",
+   "group": "ALL",
+   "value": "1/2"
+  },
+  {
+   "op": "gain_scale",
+   "target": "final_norm",
+   "group": "ALL",
+   "value": "21/20"
+  }
+ ],
+ "rationale": "The paper's dt shift plus a 5% gain on the final norm, which scales every logit by 21/20 (temperature about 0.95, presence penalty relatively 1.43): cooling should add a few points of token saving and guard accuracy at temperature 1.0 if R0 alone falls just short of the token bar.",
+ "arm": "agent",
+ "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+ "effect_key": "2da14df4557fc6cfcc63ec3a684ae97a7a7e4681a2b324ed5d13644175582f8e",
+ "bytes_key": "927bfcc18f2c8dd29952144bd5f482da50cc431c2a2fe6ad6fbea24b2a2a12a8"
+}

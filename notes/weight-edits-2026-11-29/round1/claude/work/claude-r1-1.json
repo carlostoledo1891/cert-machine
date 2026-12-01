@@ -1,0 +1,17 @@
+{
+ "family": "F0",
+ "model": {
+  "repo": "Qwen/Qwen3.5-27B",
+  "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+ },
+ "id": "claude-r1-1",
+ "proposer": "claude",
+ "terms": [
+  {
+   "op": "dt_shift",
+   "group": "ALL",
+   "value": "3/4"
+  }
+ ],
+ "rationale": "Half again the paper's dose of faster linear-attention decay: at T 0.6, +1/2 cut tokens by 7.9% on problems both arms solved (sign p = 0.0007) with no loss of finished accuracy; +3/4 aims to clear the 10% token bar at the card's settings and to trim the long unfinished tail that dominates tokens at 81,920."
+}

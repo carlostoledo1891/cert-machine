@@ -1,0 +1,20 @@
+Allowed moves (family F0; listed in alphabetical order; nothing else can be applied):
+
+- alog_shift: add a value v to every entry of A_log, in the 48 linear-attention layers (layer l with l mod 4 != 3). (per head: the state decay is exp(-exp(A_log) * softplus(a + dt_bias)) per token.) v is one of: -1, -7/8, -3/4, -5/8, -1/2, -3/8, -1/4, -1/8, 1/8, 1/4, 3/8, 1/2, 5/8, 3/4, 7/8, 1.
+- dt_shift: add a value v to every entry of dt_bias, in the 48 linear-attention layers (layer l with l mod 4 != 3). (per head: the time step is softplus(a + dt_bias), a computed from the token.) v is one of: -1, -7/8, -3/4, -5/8, -1/2, -3/8, -1/4, -1/8, 1/8, 1/4, 3/8, 1/2, 5/8, 3/4, 7/8, 1.
+- gain_scale: multiply the effective gain of a norm by a factor s. s is one of: 9/10, 19/20, 49/50, 51/50, 21/20, 11/10. The target is one of:
+    - final_norm, in one tensor. (the gain of the last RMS norm before the output head: x * (1 + w).)
+    - input_layernorm, in all 64 layers. (the gain of the RMS norm before the layer's attention: x * (1 + w).)
+    - linear_attn.norm, in the 48 linear-attention layers (layer l with l mod 4 != 3). (the gain of the gated RMS norm on the linear-attention output: x * w.)
+    - post_attention_layernorm, in all 64 layers. (the gain of the RMS norm before the layer's MLP: x * (1 + w).)
+    - self_attn.k_norm, in the 16 full-attention layers (l mod 4 = 3). (the gain of the RMS norm of each key head (full-attention layers): x * (1 + w).)
+    - self_attn.q_norm, in the 16 full-attention layers (l mod 4 = 3). (the gain of the RMS norm of each query head (full-attention layers): x * (1 + w).)
+
+Layer groups: ALL, H1, H2, Q1, Q2, Q3, Q4, or a single layer L0 ... L63. ALL = layers 0-63, H1 = 0-31, H2 = 32-63, Q1 = 0-15, Q2 = 16-31, Q3 = 32-47, Q4 = 48-63. A term touches only the layers of its group that hold its target. final_norm takes ALL only.
+An edit is a list of 1 to 6 terms. No two terms may touch the same tensor. Every entry of a touched tensor gets the same value. The result is rounded once to the stored precision; a value outside its range is refused.
+
+Syntax. An edit is {"terms": [<term>, ...]} with 1 to 6 terms. Each term is one of:
+  {"op": "alog_shift", "group": "<group>", "value": "<v>"}
+  {"op": "dt_shift", "group": "<group>", "value": "<v>"}
+  {"op": "gain_scale", "target": "<target>", "group": "<group>", "value": "<s>"}
+Terms may be of any ops, in any order and mix. Values are written as fractions or decimals, exactly from the lists above.

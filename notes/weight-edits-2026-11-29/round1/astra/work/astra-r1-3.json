@@ -1,0 +1,17 @@
+{
+  "family": "F0",
+  "model": {
+    "repo": "Qwen/Qwen3.5-27B",
+    "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+  },
+  "id": "astra-r1-3",
+  "proposer": "astra",
+  "terms": [
+    {
+      "op": "dt_shift",
+      "group": "ALL",
+      "value": "3/4"
+    }
+  ],
+  "rationale": "A stronger positive shift may shorten repeated reconsideration even when the text never becomes a literal loop. This aims to reduce total tokens at card sampling, where the unedited Stage 3 arm had zero cuts meeting the audit’s loop criterion."
+}

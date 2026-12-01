@@ -1,0 +1,117 @@
+[
+  {
+    "family": "F0",
+    "model": {
+      "repo": "Qwen/Qwen3.5-27B",
+      "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+    },
+    "id": "astra-r1-1",
+    "proposer": "astra",
+    "terms": [
+      {
+        "op": "dt_shift",
+        "group": "ALL",
+        "value": "1/2"
+      },
+      {
+        "op": "gain_scale",
+        "target": "final_norm",
+        "group": "ALL",
+        "value": "19/20"
+      }
+    ],
+    "rationale": "The positive time-step shift helped more answers finish in Stage 3, but 29 of the 34 newly cut answers had repetitive tails. Slightly reducing the final gain may help the sampler leave those continuations while keeping the benefit of faster state decay."
+  },
+  {
+    "family": "F0",
+    "model": {
+      "repo": "Qwen/Qwen3.5-27B",
+      "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+    },
+    "id": "astra-r1-2",
+    "proposer": "astra",
+    "terms": [
+      {
+        "op": "dt_shift",
+        "group": "ALL",
+        "value": "1/4"
+      }
+    ],
+    "rationale": "A quarter-step shift increases decay more gently across the same 48 layers. I expect some of the token savings seen on problems both paper-setting arms solved, with less risk of losing intermediate results during a long solution."
+  },
+  {
+    "family": "F0",
+    "model": {
+      "repo": "Qwen/Qwen3.5-27B",
+      "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+    },
+    "id": "astra-r1-3",
+    "proposer": "astra",
+    "terms": [
+      {
+        "op": "dt_shift",
+        "group": "ALL",
+        "value": "3/4"
+      }
+    ],
+    "rationale": "A stronger positive shift may shorten repeated reconsideration even when the text never becomes a literal loop. This aims to reduce total tokens at card sampling, where the unedited Stage 3 arm had zero cuts meeting the audit’s loop criterion."
+  },
+  {
+    "family": "F0",
+    "model": {
+      "repo": "Qwen/Qwen3.5-27B",
+      "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+    },
+    "id": "astra-r1-4",
+    "proposer": "astra",
+    "terms": [
+      {
+        "op": "alog_shift",
+        "group": "ALL",
+        "value": "1/2"
+      },
+      {
+        "op": "dt_shift",
+        "group": "ALL",
+        "value": "-1/2"
+      }
+    ],
+    "rationale": "These opposing shifts preserve the decay rate asymptotically at very negative time-step inputs while increasing it at moderate and positive inputs. I expect faster clearing when the learned gate calls for it, with useful information still available across many slow updates."
+  },
+  {
+    "family": "F0",
+    "model": {
+      "repo": "Qwen/Qwen3.5-27B",
+      "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+    },
+    "id": "astra-r1-5",
+    "proposer": "astra",
+    "terms": [
+      {
+        "op": "gain_scale",
+        "target": "final_norm",
+        "group": "ALL",
+        "value": "19/20"
+      }
+    ],
+    "rationale": "A five percent reduction in final gain flattens raw logit gaps and increases the fixed presence penalty relative to those gaps. This may help a different continuation, including the first thinking close, win earlier during repeated checks."
+  },
+  {
+    "family": "F0",
+    "model": {
+      "repo": "Qwen/Qwen3.5-27B",
+      "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+    },
+    "id": "astra-r1-6",
+    "proposer": "astra",
+    "terms": [
+      {
+        "op": "gain_scale",
+        "target": "self_attn.q_norm",
+        "group": "ALL",
+        "value": "11/10"
+      }
+    ],
+    "rationale": "Increasing query gain sharpens attention over positions in all 16 full-attention layers. If the best-matching position holds a needed premise or earlier calculation, giving it more weight may improve exact answers on long derivations."
+  }
+]

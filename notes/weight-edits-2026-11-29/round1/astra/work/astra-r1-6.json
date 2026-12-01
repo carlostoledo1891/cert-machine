@@ -1,0 +1,18 @@
+{
+  "family": "F0",
+  "model": {
+    "repo": "Qwen/Qwen3.5-27B",
+    "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+  },
+  "id": "astra-r1-6",
+  "proposer": "astra",
+  "terms": [
+    {
+      "op": "gain_scale",
+      "target": "self_attn.q_norm",
+      "group": "ALL",
+      "value": "11/10"
+    }
+  ],
+  "rationale": "Increasing query gain sharpens attention over positions in all 16 full-attention layers. If the best-matching position holds a needed premise or earlier calculation, giving it more weight may improve exact answers on long derivations."
+}
