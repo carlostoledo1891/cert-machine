@@ -1,0 +1,76 @@
+{
+  "family": "LS",
+  "title": "Landreman, sheared rotational transform family",
+  "source": {"paper": "arXiv:2609.26742v2", "sha256": "3465595b0aa0e954e1885f94c898b6cb76c87220e446b5c1b11b087cef0f18d4", "section": "3", "pages": "7-12"},
+  "transcribed": "by hand from page images rendered at 110 dpi (pdftoppm) of the pinned PDF, 2026-12-01 ~01:15 UTC; the claimant's notebooks were not used as a source",
+  "parameters": {
+    "eps": {"range": "eps > 0 (no restriction eps < 1 in this family)", "where": "p. 7, sec. 3.1 and after (3.3)"},
+    "S": {"range": "S > 0", "where": "p. 7, sec. 3.1"},
+    "lam": {"range": "lam > 0", "where": "p. 7, sec. 3.1 (λ)"},
+    "pa": {"range": "real, arbitrary", "where": "p. 7, after (3.3)"},
+    "delta": {"range": "kb = sqrt(2*delta) < 1, delta > 0, arcsin(kb) < S", "where": "p. 9, (3.15)"}
+  },
+  "variables": ["x", "y", "z"],
+  "defs": [
+    {"name": "omega", "expr": "x + I*y", "printed": "ω = x + iy", "where": "p. 7, (3.1)"},
+    {"name": "omegabar", "expr": "x - I*y", "printed": "ω̄ (complex conjugate)", "where": "p. 7, after (3.1)"},
+    {"name": "K", "expr": "omegabar*sqrt(1 + eps/omegabar^2)", "printed": "K = ω̄ √(1 + ϵ/ω̄²), the square root chosen to have positive real part", "where": "p. 7, (3.1)"},
+    {"name": "Xi", "expr": "omega*K + pi/2 - S", "printed": "Ξ = ωK + π/2 − S", "where": "p. 7, (3.1)"},
+    {"name": "W", "expr": "I*sin(Xi)/(2*K)", "printed": "W = (i sin Ξ)/(2K)", "where": "p. 7, after (3.4)"},
+    {"name": "B", "expr": ["Re(I*exp(-I*lam*z)*sin(Xi)/(2*K))", "Im(I*exp(-I*lam*z)*sin(Xi)/(2*K))", "(1/lam)*Re(exp(-I*lam*z)*cos(Xi))"], "printed": "B_x = Re(ie^{−iλz} sin Ξ/(2K)), B_y = Im(ie^{−iλz} sin Ξ/(2K)), B_z = (1/λ) Re(e^{−iλz} cos Ξ)", "where": "p. 7, (3.2)"},
+    {"name": "psi", "expr": "(sin(lam*z)^2 + Re(exp(-I*lam*z)*cos(Xi))^2)/2", "printed": "ψ = ½[sin²(λz) + {Re(e^{−iλz} cos Ξ)}²]", "where": "p. 7, (3.3)"},
+    {"name": "p", "expr": "pa - psi/lam^2", "printed": "p = p_a − ψ/λ²", "where": "p. 7, (3.3)"},
+    {"name": "Q", "expr": "-(W*conj(W))/2 + sin(lam*z)^2/(2*lam^2)", "printed": "Q = −|W|²/2 + sin²(λz)/(2λ²)", "where": "p. 8, (3.7)"},
+    {"name": "B2", "expr": "B_x^2 + B_y^2 + B_z^2", "printed": "|B|²", "where": "p. 8, (3.7)"},
+    {"name": "H", "expr": "Q + B2/2", "printed": "H = Q + |B|²/2 = ψ/λ²", "where": "p. 8, (3.7)"}
+  ],
+  "claims": [
+    {"id": "HORIZ", "kind": "identity", "statement": "B_x + I*B_y = exp(-I*lam*z)*W", "where": "p. 7, after (3.4)"},
+    {"id": "DIV", "kind": "identity", "statement": "div B = 0", "where": "p. 7, after (3.4)"},
+    {"id": "TENSION", "kind": "identity", "statement": "(B . grad) B = - grad Q", "where": "p. 8, (3.7)"},
+    {"id": "HPSI", "kind": "identity", "statement": "H = psi/lam^2", "where": "p. 8, (3.7)"},
+    {"id": "EQ", "kind": "identity", "statement": "cross(curl B, B) = grad p", "where": "p. 8, after (3.7)"},
+    {"id": "FL", "kind": "identity", "statement": "B . grad psi = 0", "where": "p. 8, after (3.7)"},
+    {"id": "W6", "kind": "identity", "statement": "d_omega^2 W = -K^2*W; d_omega d_omegabar W = -|omega|^2*W; W*d_omega^2 W - (d_omega W)^2 = 1/4 (Wirtinger derivatives, (3.4))", "where": "p. 7, (3.6)"},
+    {"id": "SMOOTH", "kind": "property", "statement": "smooth provided (x, y) avoids the segment x = 0, |y| <= sqrt(eps); K = 0 at (0, +-sqrt(eps))", "where": "p. 8, after (3.7)"},
+    {"id": "XY", "kind": "identity", "statement": "X = lam*B_z, Y = -sin(lam*z), psi = (X^2 + Y^2)/2", "where": "p. 8, (3.8)"}
+  ],
+  "elliptic_coordinates": {
+    "variables": ["sigma", "zeta", "X", "Y"],
+    "defs": [
+      {"name": "h", "expr": "sqrt(4*sigma^2 + eps^2)", "printed": "h(σ) = √(4σ² + ϵ²)", "where": "p. 9, (3.9)"},
+      {"name": "ac", "expr": "sqrt((h - eps)/2)", "printed": "a_c(σ) = √((h(σ) − ϵ)/2)", "where": "p. 9, (3.9)"},
+      {"name": "bc", "expr": "sqrt((h + eps)/2)", "printed": "b_c(σ) = √((h(σ) + ϵ)/2)", "where": "p. 9, (3.9)"},
+      {"name": "nu", "expr": "(eps/2)*sin(2*zeta)", "printed": "ν(ζ) = (ϵ/2) sin 2ζ", "where": "p. 9, (3.10)"},
+      {"name": "sigma_of", "expr": "S + arctan(tanh(nu)*Y/sqrt(1 - Y^2)) - arcsin(X/sqrt(cosh(nu)^2 - Y^2))", "printed": "σ = S + arctan(tanh ν Y/√(1 − Y²)) − arcsin(X/√(cosh²ν − Y²))", "where": "p. 9, (3.12)"},
+      {"name": "r", "expr": ["ac*cos(zeta)", "bc*sin(zeta)", "-arcsin(Y)/lam"], "printed": "r(X, Y, ζ) = (a_c(σ) cos ζ, b_c(σ) sin ζ, −arcsin Y/λ), σ = σ(X, Y, ν(ζ))", "where": "p. 9, (3.13)"},
+      {"name": "G", "expr": "(h + eps*cos(2*zeta))/2", "printed": "G(σ, ζ) = |K|² = b_c² cos²ζ + a_c² sin²ζ = (h(σ) + ϵ cos 2ζ)/2", "where": "p. 9, (3.16)"},
+      {"name": "T", "expr": "sqrt(cosh(nu)^2 - X^2 - Y^2)", "printed": "T = √(cosh²ν − X² − Y²)", "where": "p. 9, (3.17)"}
+    ],
+    "claims": [
+      {"id": "ELL", "kind": "identity", "statement": "ac*bc = sigma; bc^2 - ac^2 = eps (sigma > 0)", "where": "p. 9, after (3.9)"},
+      {"id": "KELL", "kind": "identity", "statement": "at x = ac*cos(zeta), y = bc*sin(zeta): K = bc*cos(zeta) - I*ac*sin(zeta); omega*K = sigma + I*nu", "where": "p. 9, (3.10)"},
+      {"id": "XELL", "kind": "identity", "statement": "with xi = sigma - S, tau = -lam*z: X = -sin(xi)*cosh(nu)*cos(tau) + cos(xi)*sinh(nu)*sin(tau), Y = sin(tau)", "where": "p. 9, (3.11)"},
+      {"id": "INV", "kind": "identity on a domain", "statement": "(3.12)-(3.13) invert (3.11) for |tau| < pi/2, X^2 + Y^2 < 1, inverse trig values in (-pi/2, pi/2)", "where": "p. 9, (3.12)-(3.13)"},
+      {"id": "PSI2", "kind": "identity", "statement": "2*psi = sin(xi)^2 + (cos(xi)*cosh(nu)*sin(tau) - sin(xi)*sinh(nu)*cos(tau))^2", "where": "p. 9, (3.14)"},
+      {"id": "DOMAIN", "kind": "property", "statement": "(3.15) ensures |sigma - S| <= arcsin(kb) < S and |lam*z| <= arcsin(kb) < pi/2; Omega_delta = {X^2 + Y^2 <= kb^2, full period of zeta}", "where": "p. 9, (3.15)"},
+      {"id": "HJAC", "kind": "identity", "statement": "det d(x,y)/d(sigma,zeta) = G/h", "where": "p. 9, after (3.16)"},
+      {"id": "DSDX", "kind": "identity", "statement": "(d sigma/d X)_{Y,zeta} = -1/T", "where": "p. 9, (3.17)"},
+      {"id": "JAC", "kind": "identity+sign", "statement": "det d(x,y,z)/d(X,Y,zeta) = -G/(lam*h*T*sqrt(1 - Y^2)) < 0", "where": "p. 9, (3.18)"},
+      {"id": "COVER", "kind": "property", "statement": "the coordinates cover Omega_delta once; circles in the X-Y plane are nested smooth tori", "where": "p. 9-10, after (3.18)"},
+      {"id": "AXIS", "kind": "identity", "statement": "grad psi = 0 only at X = Y = 0, i.e. sigma = S, z = 0: gamma(zeta) = (ac(S)*cos(zeta), bc(S)*sin(zeta), 0)", "where": "p. 10, (3.20)"},
+      {"id": "BCHI", "kind": "identity", "statement": "with X = -k*cos(chi), Y = k*sin(chi): B . grad chi = sqrt(1 - k^2*sin(chi)^2)", "where": "p. 10, (3.19), (3.21)"},
+      {"id": "GZETA", "kind": "identity", "statement": "grad zeta = (-ac*sin(zeta), bc*cos(zeta), 0)/G", "where": "p. 10, (3.22)"},
+      {"id": "NV", "kind": "identity+sign", "statement": "B . grad zeta = sqrt(cosh(nu)^2 - k^2)/(2*G) > 0", "where": "p. 10, (3.23)"}
+    ]
+  },
+  "numbers": [
+    {"id": "IOTA0", "statement": "iota(0) = h0*Hcal(eps), Hcal(eps) = (1/(2*pi))*integral_0^(2*pi) sech(nu(zeta)) dzeta, h0 = h(S)", "where": "p. 10, (3.25)-(3.26)"},
+    {"id": "IOTANUM", "statement": "eps = 2, S = 1, kb = 1/10, delta = 1/200: iota(0) ~ 2.28690 and iota(delta) ~ 2.2878 (decimals as printed)", "where": "p. 11, (3.27)"}
+  ],
+  "symmetry_claims": [
+    {"id": "SS", "statement": "stellarator-symmetric (rotation by pi about the x axis), two field periods", "where": "p. 8, 'The fields in this family are stellarator-symmetric, with two field periods'"},
+    {"id": "NOREFL", "statement": "the solutions do not possess plane-reflection symmetry", "where": "p. 2, sec. 1"},
+    {"id": "AXILIM", "statement": "eps -> 0 corresponds to axisymmetry (K -> omegabar, Xi -> R^2 + pi/2 - S)", "where": "p. 8"}
+  ]
+}

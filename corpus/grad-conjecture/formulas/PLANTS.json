@@ -1,0 +1,15 @@
+{
+  "what": "The planted controls of PREREG §7, written as exact edits of the T0 transcriptions. Each must be refused by the named row, by both deciders. Written before any decider exists.",
+  "plants": [
+    {"id": "P1", "family": "L2", "row": "L2-EQ", "edit": {"def": "B", "component": "y", "from": "(2*z*y + (b/a)*F*x)/s", "to": "(2*z*y + (a/b)*F*x)/s"}, "expect": "EQ refused (non-zero normal form, and a two-decider witness)"},
+    {"id": "P2", "family": "L2", "row": "L2-EQ", "edit": {"def": "p", "from": "pa - 2*psi", "to": "pa - psi"}, "expect": "EQ refused"},
+    {"id": "P3", "family": "I2", "row": "I2-EQ", "edit": {"def": "F", "from": "sqrt(1 - (1 - s)^2 - 4*z^2 - 4*tau0*s*z)", "to": "sqrt(1 - (1 - s)^2 - 4*z^2)"}, "expect": "EQ refused for tau0 != 0 (the parameter left symbolic, or at tau0 = 1/2)"},
+    {"id": "P4", "family": "LS", "row": "LS-EQ", "edit": {"def": "K", "from": "omegabar*sqrt(1 + eps/omegabar^2)", "to": "omegabar*sqrt(1 + eps/omega^2)"}, "expect": "EQ (and DIV) refused"},
+    {"id": "P5", "family": "L2", "row": "L2-AX", "edit": {"def": "psi_alt", "from": "(x^2 + y^2 + 4*z^2 + B2 - 2 + eps^2)/4", "to": "(x^2 + y^2 + 4*z^2 + B2 - 2 - eps^2)/4", "used_as": "psi"}, "expect": "'psi = 0 on the axis (2.19)' refused; the identity rows still pass (a constant offset), which is also checked"},
+    {"id": "P6", "family": "L2", "row": "L2-SM", "edit": {"parameter": "delta", "to": "(1 - eps)^2/4 + 1/100", "at": "eps = 1/2"}, "expect": "SM refused (a point of Omega_delta outside U_eps, or F not > 0)"},
+    {"id": "P7", "family": "I2 and IS", "row": "I2-SS, IS-SS", "edit": {"claim": "stellarator-symmetric (eq. 3) at tau0 = 1/2 and at tau1 = 2/5"}, "expect": "REFUTED with a witness at tau != 0; PROVED by an exact identity at tau = 0 (positive control)"},
+    {"id": "P8", "family": "L2", "row": "L2-SYM(a)", "edit": {"parameter": "eps", "to": "0"}, "expect": "SYM(a) 'no continuous Euclidean symmetry' NOT certified (the axis is a round circle; |B|^2 constant on it)"},
+    {"id": "P9", "family": "L2", "row": "L2-EQ", "edit": {"decider": "D1 with the chain-rule term of the square root F dropped; D2 with the sign of the x component of curl flipped"}, "expect": "each sabotaged decider turns a true EQ row red, or disagrees with the other decider"},
+    {"id": "P10", "family": "L2 axisymmetric limit", "row": "EQ (positive and negative)", "edit": {"field": "B0 of L2.json axisymmetric_limit.cartesian_expr", "pressure_wrong": "pa - Psi0", "pressure_right": "pa - 2*Psi0"}, "expect": "wrong pressure refused; right pressure passes"}
+  ]
+}

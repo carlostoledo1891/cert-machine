@@ -1,0 +1,261 @@
+{
+  "family": "I2",
+  "title": "Issan-Citrin-Landreman-Tracey, stretched asymmetric Solov'ev family (iota = 2, parameter tau0)",
+  "source": {
+    "paper": "arXiv:2610.07304v1",
+    "sha256": "8684a59d6826ba20953deeb560d84d40018dba0c4e321ef747c972cc3237dcc9",
+    "section": "2",
+    "pages": "2-5"
+  },
+  "transcribed": "by hand from page images of the pinned PDF rendered with pdftoppm: pp. 2-3 at 110 dpi, the eq. (4)-(5) block also at 220 dpi, pp. 4-5 at 100 dpi; 2026-12-01 ~01:17 UTC",
+  "T0_ambiguity_resolved": "eq. (7) was ambiguous in text extraction (pdftotext); the 110-dpi page image of p. 2 reads unambiguously psi = (Omega^2/2)*(Q + (1/2)*|B|^2 - 1 + tau0^2/(2*Omega^2) + Omega^2*eps^2/2), p = pa - 2*psi/Omega^2. One reading only; no alternative reading is decided.",
+  "parameters": {
+    "eps": {
+      "range": "0 < eps < 1",
+      "where": "p. 2, sec. 2"
+    },
+    "tau0": {
+      "range": "-1 < tau0 < 1",
+      "where": "p. 2, sec. 2"
+    },
+    "pa": {
+      "range": "real (pressure on the magnetic axis)",
+      "where": "p. 2, after (7)"
+    },
+    "delta": {
+      "range": "0 < delta < (1 - Omega^2*eps)^2/4",
+      "where": "p. 3, sec. 2.2"
+    }
+  },
+  "variables": [
+    "x",
+    "y",
+    "z"
+  ],
+  "defs": [
+    {
+      "name": "a",
+      "expr": "sqrt(1 + eps)",
+      "printed": "a := √(1+ϵ)",
+      "where": "p. 2, (4)"
+    },
+    {
+      "name": "b",
+      "expr": "sqrt(1 - eps)",
+      "printed": "b := √(1−ϵ)",
+      "where": "p. 2, (4)"
+    },
+    {
+      "name": "s",
+      "expr": "x^2/a^2 + y^2/b^2",
+      "printed": "s := x²/a² + y²/b²",
+      "where": "p. 2, (4)"
+    },
+    {
+      "name": "F",
+      "expr": "sqrt(1 - (1 - s)^2 - 4*z^2 - 4*tau0*s*z)",
+      "printed": "F := √(1 − (1 − s)² − 4z² − 4τ₀sz) > 0",
+      "where": "p. 2, (4)"
+    },
+    {
+      "name": "B",
+      "expr": [
+        "((2*z + tau0*s)*x - a*F*y/b)/s",
+        "((2*z + tau0*s)*y + b*F*x/a)/s",
+        "1 - s - 2*tau0*z"
+      ],
+      "printed": "B_x = ((2z + τ₀s)x − aFy/b)/s, B_y = ((2z + τ₀s)y + bFx/a)/s, B_z = 1 − s − 2τ₀z",
+      "where": "p. 2, (5)"
+    },
+    {
+      "name": "Omega",
+      "expr": "sqrt(1 - tau0^2)",
+      "printed": "Ω := √(1 − τ₀²)",
+      "where": "p. 2, before (6)"
+    },
+    {
+      "name": "Q",
+      "expr": "(Omega^2/2)*(x^2 + y^2 + 4*z^2) + 2*tau0*z",
+      "printed": "Q = (Ω²/2)(x² + y² + 4z²) + 2τ₀z",
+      "where": "p. 2, (6)"
+    },
+    {
+      "name": "B2",
+      "expr": "B_x^2 + B_y^2 + B_z^2",
+      "printed": "|B|²",
+      "where": "p. 2, (7)"
+    },
+    {
+      "name": "psi",
+      "expr": "(Omega^2/2)*(Q + B2/2 - 1 + tau0^2/(2*Omega^2) + Omega^2*eps^2/2)",
+      "printed": "ψ = (Ω²/2)(Q + ½|B|² − 1 + τ₀²/(2Ω²) + Ω²ϵ²/2)",
+      "where": "p. 2, (7)"
+    },
+    {
+      "name": "p",
+      "expr": "pa - 2*psi/Omega^2",
+      "printed": "p = p_a − 2ψ/Ω²",
+      "where": "p. 2, (7)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "DIV",
+      "kind": "identity",
+      "statement": "div B = 0",
+      "where": "p. 2, (1) with (5)"
+    },
+    {
+      "id": "TENSION",
+      "kind": "identity",
+      "statement": "(B . grad) B = - grad Q",
+      "where": "p. 1-2, (2) and (6)"
+    },
+    {
+      "id": "EQ",
+      "kind": "identity",
+      "statement": "cross(curl B, B) = grad p",
+      "where": "p. 1, (1); p. 2, (7)"
+    },
+    {
+      "id": "FL",
+      "kind": "identity",
+      "statement": "B . grad psi = 0",
+      "where": "p. 1, (1)"
+    },
+    {
+      "id": "RED",
+      "kind": "identity",
+      "statement": "tau0 = 0 in (4)-(7) recovers Landreman's stellarator-symmetric equilibrium (L2.json)",
+      "where": "p. 2, after (7)"
+    }
+  ],
+  "field_line_coordinates": {
+    "variables": [
+      "u",
+      "v",
+      "zeta"
+    ],
+    "defs": [
+      {
+        "name": "zc",
+        "expr": "-tau0/(2*Omega^2)",
+        "printed": "z_c := −τ₀/(2Ω²)",
+        "where": "p. 3, (9)"
+      },
+      {
+        "name": "gam",
+        "expr": "arcsin(tau0)",
+        "printed": "γ := arcsin(τ₀)",
+        "where": "p. 3, (10)"
+      },
+      {
+        "name": "L",
+        "expr": "sqrt((1 + sqrt(1 - 4*(u^2 + v^2)))/2)",
+        "printed": "L := √((1 + √(1 − 4(u² + v²)))/2)",
+        "where": "p. 3, (10)"
+      },
+      {
+        "name": "r",
+        "expr": [
+          "(a/Omega)*(L*cos(zeta) + (u*cos(zeta) + v*sin(zeta))/L)",
+          "(b/Omega)*(L*sin(zeta) + (v*cos(zeta) - u*sin(zeta))/L)",
+          "zc + (v*cos(2*zeta + gam) - u*sin(2*zeta + gam))/Omega^2"
+        ],
+        "printed": "x = (a/Ω)(L cos ζ + (u cos ζ + v sin ζ)/L), y = (b/Ω)(L sin ζ + (v cos ζ − u sin ζ)/L), z = z_c + (v cos(2ζ + γ) − u sin(2ζ + γ))/Ω²",
+        "where": "p. 3, (10)"
+      },
+      {
+        "name": "ua",
+        "expr": "-Omega^2*eps/2",
+        "printed": "u_a := −Ω²ϵ/2",
+        "where": "p. 3, sec. 2.2"
+      },
+      {
+        "name": "Ax",
+        "expr": "sqrt((1 + eps)*(1 - Omega^2*eps))/Omega",
+        "printed": "A_x := √((1+ϵ)(1−Ω²ϵ))/Ω",
+        "where": "p. 3, after (12)"
+      },
+      {
+        "name": "Ay",
+        "expr": "sqrt((1 - eps)*(1 + Omega^2*eps))/Omega",
+        "printed": "A_y := √((1−ϵ)(1+Ω²ϵ))/Ω",
+        "where": "p. 3, after (12)"
+      }
+    ],
+    "claims": [
+      {
+        "id": "FLOW",
+        "kind": "identity",
+        "statement": "Omega * d r/d zeta = B(r)",
+        "where": "p. 3, (8)"
+      },
+      {
+        "id": "OSC",
+        "kind": "identity",
+        "statement": "d^2x/dzeta^2 = -x, d^2y/dzeta^2 = -y, d^2z/dzeta^2 = -4*(z - zc)",
+        "where": "p. 3, (9)"
+      },
+      {
+        "id": "JAC",
+        "kind": "identity",
+        "statement": "det d(x,y,z)/d(u,v,zeta) = -a*b/Omega^3 < 0",
+        "where": "p. 3, (11)"
+      },
+      {
+        "id": "PSIUV",
+        "kind": "identity",
+        "statement": "psi(r) = (u - ua)^2 + v^2",
+        "where": "p. 3, sec. 2.2"
+      },
+      {
+        "id": "NEST",
+        "kind": "property",
+        "statement": "constant-psi surfaces map to smooth nested tori for 0 < delta < (1 - Omega^2*eps)^2/4",
+        "where": "p. 3, sec. 2.2"
+      },
+      {
+        "id": "AXIS",
+        "kind": "identity",
+        "statement": "r(ua, 0, zeta) = (Ax*cos(zeta), Ay*sin(zeta), zc + (eps/2)*sin(2*zeta + gam))",
+        "where": "p. 3, (12)"
+      },
+      {
+        "id": "HAMADA",
+        "kind": "identity",
+        "statement": "dl/|B| = dzeta/Omega; closed-loop integral = 2*pi/Omega on every closed field line",
+        "where": "p. 4, sec. 2.3"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "id": "VOL",
+      "statement": "V(psi) = 2*pi^2*sqrt(1 - eps^2)*psi/Omega^3",
+      "where": "p. 4-5, (13)"
+    },
+    {
+      "id": "BETA",
+      "statement": "beta_V = 2*(pb + delta/Omega^2)/(1 - Omega^2*eps^2/2 + delta/Omega^2), pb = pa - 2*delta/Omega^2",
+      "where": "p. 5, sec. 2.3"
+    }
+  ],
+  "symmetry_claims": [
+    {
+      "id": "SSDEF",
+      "statement": "stellarator symmetry: B(Sx) = -S B(x), psi(Sx) = psi(x), S := diag(1, -1, -1)",
+      "where": "p. 2, (3)"
+    },
+    {
+      "id": "SSBROKEN",
+      "statement": "for tau0 in (-1, 1) minus {0}, the equilibrium breaks stellarator symmetry (3): B_z(Sx) = 1 - s + 2*tau0*z != B_z(x)",
+      "where": "p. 5, sec. 2.4"
+    },
+    {
+      "id": "CROSS",
+      "statement": "nonzero tau0 breaks both cross-section symmetries of (14)",
+      "where": "p. 6, Fig. 4 caption"
+    }
+  ]
+}

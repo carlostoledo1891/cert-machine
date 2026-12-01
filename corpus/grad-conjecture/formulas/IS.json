@@ -1,0 +1,251 @@
+{
+  "family": "IS",
+  "title": "Issan-Citrin-Landreman-Tracey, complex-phase sheared family (parameter tau1)",
+  "source": {
+    "paper": "arXiv:2610.07304v1",
+    "sha256": "8684a59d6826ba20953deeb560d84d40018dba0c4e321ef747c972cc3237dcc9",
+    "section": "3",
+    "pages": "6-9"
+  },
+  "transcribed": "by hand from page images of the pinned PDF rendered with pdftoppm: pp. 6-7 at 110 dpi, pp. 8-9 at 100 dpi; 2026-12-01 ~01:18 UTC",
+  "parameters": {
+    "eps": {
+      "range": "eps > 0",
+      "where": "p. 6, sec. 3"
+    },
+    "S": {
+      "range": "S > 0",
+      "where": "p. 6, sec. 3"
+    },
+    "lam": {
+      "range": "lam > 0",
+      "where": "p. 6, sec. 3 (λ)"
+    },
+    "tau1": {
+      "range": "real",
+      "where": "p. 6, sec. 3"
+    },
+    "pa": {
+      "range": "real",
+      "where": "p. 6, (17)"
+    },
+    "delta": {
+      "range": "0 < delta < (1/2)*sin(min(S, pi/2))^2",
+      "where": "p. 7, sec. 3.1"
+    }
+  },
+  "variables": [
+    "x",
+    "y",
+    "z"
+  ],
+  "defs": [
+    {
+      "name": "omega",
+      "expr": "x + I*y",
+      "printed": "ω := x + iy",
+      "where": "p. 6, (15)"
+    },
+    {
+      "name": "omegabar",
+      "expr": "x - I*y",
+      "printed": "ω̄ := x − iy",
+      "where": "p. 6, after (15)"
+    },
+    {
+      "name": "K",
+      "expr": "omegabar*sqrt(1 + eps/omegabar^2)",
+      "printed": "K := ω̄ √(1 + ϵ/ω̄²), the square root chosen to have positive real part",
+      "where": "p. 6, (15)"
+    },
+    {
+      "name": "Xi",
+      "expr": "omega*K + pi/2 - S + I*tau1",
+      "printed": "Ξ := ωK + π/2 − S + iτ₁",
+      "where": "p. 6, (15)"
+    },
+    {
+      "name": "W",
+      "expr": "I*sin(Xi)/(2*K)",
+      "printed": "W := i sin(Ξ)/(2K)",
+      "where": "p. 6, (15)"
+    },
+    {
+      "name": "B",
+      "expr": [
+        "Re(exp(-I*lam*z)*W)",
+        "Im(exp(-I*lam*z)*W)",
+        "(1/lam)*Re(exp(-I*lam*z)*cos(Xi))"
+      ],
+      "printed": "B_x + iB_y = e^{−iλz} W, B_z = (1/λ) Re(e^{−iλz} cos(Ξ))",
+      "where": "p. 6, (16)"
+    },
+    {
+      "name": "Q",
+      "expr": "-(W*conj(W))/2 + sin(lam*z)^2/(2*lam^2)",
+      "printed": "Q = −|W|²/2 + sin²(λz)/(2λ²)",
+      "where": "p. 6, (17)"
+    },
+    {
+      "name": "psi",
+      "expr": "(sin(lam*z)^2 + lam^2*B_z^2)/2",
+      "printed": "ψ = (sin²(λz) + λ²B_z²)/2",
+      "where": "p. 6, (17)"
+    },
+    {
+      "name": "p",
+      "expr": "pa - psi/lam^2",
+      "printed": "p = p_a − ψ/λ²",
+      "where": "p. 6, (17)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "DIV",
+      "kind": "identity",
+      "statement": "div B = 0",
+      "where": "p. 6, (1) with (16)"
+    },
+    {
+      "id": "TENSION",
+      "kind": "identity",
+      "statement": "(B . grad) B = - grad Q",
+      "where": "p. 6, (2) and (17)"
+    },
+    {
+      "id": "EQ",
+      "kind": "identity",
+      "statement": "cross(curl B, B) = grad p",
+      "where": "p. 6, (1) and (17)"
+    },
+    {
+      "id": "FL",
+      "kind": "identity",
+      "statement": "B . grad psi = 0",
+      "where": "p. 6, (1)"
+    },
+    {
+      "id": "RED",
+      "kind": "identity",
+      "statement": "tau1 = 0 in (15) recovers Landreman's stellarator-symmetric sheared equilibrium (LS.json)",
+      "where": "p. 6, after (17)"
+    }
+  ],
+  "elliptic_coordinates": {
+    "variables": [
+      "sigma",
+      "zeta"
+    ],
+    "defs": [
+      {
+        "name": "h",
+        "expr": "sqrt(4*sigma^2 + eps^2)",
+        "printed": "h := √(4σ² + ϵ²)",
+        "where": "p. 7, (18)"
+      },
+      {
+        "name": "ac",
+        "expr": "sqrt((h - eps)/2)",
+        "printed": "a_c := √((h − ϵ)/2)",
+        "where": "p. 7, (18)"
+      },
+      {
+        "name": "bc",
+        "expr": "sqrt((h + eps)/2)",
+        "printed": "b_c := √((h + ϵ)/2)",
+        "where": "p. 7, (18)"
+      },
+      {
+        "name": "nut",
+        "expr": "eps*sin(2*zeta)/2 + tau1",
+        "printed": "ν̃ := ϵ sin(2ζ)/2 + τ₁",
+        "where": "p. 7, after (19)"
+      },
+      {
+        "name": "X",
+        "expr": "-sin(sigma - S)*cosh(nut)*cos(lam*z) - cos(sigma - S)*sinh(nut)*sin(lam*z)",
+        "printed": "X := λB_z = −sin(σ − S) cosh(ν̃) cos(λz) − cos(σ − S) sinh(ν̃) sin(λz)",
+        "where": "p. 7, (19)"
+      },
+      {
+        "name": "Y",
+        "expr": "-sin(lam*z)",
+        "printed": "Y := −sin(λz)",
+        "where": "p. 7, (19)"
+      }
+    ],
+    "claims": [
+      {
+        "id": "XBZ",
+        "kind": "identity",
+        "statement": "at x = ac*cos(zeta), y = bc*sin(zeta): lam*B_z = X as printed in (19)",
+        "where": "p. 7, (19)"
+      },
+      {
+        "id": "JAC",
+        "kind": "identity+sign",
+        "statement": "det d(x,y,z)/d(X,Y,zeta) = -|K|^2/(lam*h*sqrt((cosh(nut)^2 - 2*psi)*(1 - Y^2))) < 0",
+        "where": "p. 7, unnumbered display after (19)"
+      },
+      {
+        "id": "INVERT",
+        "kind": "property",
+        "statement": "(19) with (18) defines a smooth, invertible coordinate map (X, Y, zeta) -> (x, y, z)",
+        "where": "p. 7, after (19)"
+      },
+      {
+        "id": "NEST",
+        "kind": "property",
+        "statement": "constant-psi surfaces map to smooth nested tori for 0 < delta < (1/2)*sin(min(S, pi/2))^2",
+        "where": "p. 7"
+      },
+      {
+        "id": "AXIS",
+        "kind": "identity",
+        "statement": "psi = 0 (X = Y = 0) forces sigma = S, z = 0 for every tau1: x_axis(zeta) = (ac(S)*cos(zeta), bc(S)*sin(zeta), 0), ac(S) = sqrt((sqrt(4*S^2 + eps^2) - eps)/2), bc(S) = sqrt((sqrt(4*S^2 + eps^2) + eps)/2)",
+        "where": "p. 7, (20)"
+      },
+      {
+        "id": "AREA",
+        "kind": "identity",
+        "statement": "pi*ac*bc = pi*S; foci (0, +-sqrt(eps))",
+        "where": "p. 7, after (20)"
+      },
+      {
+        "id": "IOTAODE",
+        "kind": "identity",
+        "statement": "dchi/dzeta = (B . grad chi)/(B . grad zeta) = (h + eps*cos(2*zeta))*sqrt((1 - 2*psi*sin(chi)^2)/(cosh(nut)^2 - 2*psi)), with (X, Y) = sqrt(2*psi)*(-cos(chi), sin(chi))",
+        "where": "p. 7, (21)"
+      },
+      {
+        "id": "BCHI",
+        "kind": "identity",
+        "statement": "B . grad chi = sqrt(1 - 2*psi*sin(chi)^2)",
+        "where": "p. 8, sec. 3.2"
+      },
+      {
+        "id": "HAMADA",
+        "kind": "identity",
+        "statement": "on a surface iota = m/n the closed-line integral of dl/|B| = m * integral_0^(2*pi) dchi/sqrt(1 - 2*psi*sin(chi)^2)",
+        "where": "p. 8, sec. 3.2"
+      }
+    ]
+  },
+  "symmetry_claims": [
+    {
+      "id": "SSDEF",
+      "statement": "stellarator symmetry as in I2.json SSDEF, eq. (3)",
+      "where": "p. 2, (3)"
+    },
+    {
+      "id": "SSBROKEN",
+      "statement": "for tau1 != 0 the equilibrium breaks stellarator symmetry (3); under Sx = (x, -y, -z): (sigma, zeta, z) -> (sigma, -zeta, -z) and lam*B_z(Sx) = -sin(sigma - S)*cosh(nut - 2*tau1)*cos(lam*z) - cos(sigma - S)*sinh(nut - 2*tau1)*sin(lam*z)",
+      "where": "p. 9, sec. 3.4"
+    },
+    {
+      "id": "NFP",
+      "statement": "nut is invariant under zeta -> zeta + pi, so the equilibrium retains Nfp = 2 discrete rotational symmetry for all tau1",
+      "where": "p. 9, sec. 3.4"
+    }
+  ]
+}

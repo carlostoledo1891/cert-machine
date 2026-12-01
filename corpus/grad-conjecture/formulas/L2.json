@@ -1,0 +1,79 @@
+{
+  "family": "L2",
+  "title": "Landreman, integer rotational transform (iota = 2) family",
+  "source": {"paper": "arXiv:2609.26742v2", "sha256": "3465595b0aa0e954e1885f94c898b6cb76c87220e446b5c1b11b087cef0f18d4", "section": "2", "pages": "2-7"},
+  "transcribed": "by hand from page images rendered at 110 dpi (pdftoppm) of the pinned PDF, 2026-12-01 ~01:13 UTC; the claimant's notebooks were not used as a source",
+  "parameters": {
+    "eps": {"range": "0 < eps < 1", "where": "p. 2, sec. 2.1 'Choose 0 < eps < 1'"},
+    "pa": {"range": "real, arbitrary", "where": "p. 3, after (2.4)"},
+    "delta": {"range": "0 < delta < (1 - eps)^2/4", "where": "p. 5, (2.17)"}
+  },
+  "variables": ["x", "y", "z"],
+  "defs": [
+    {"name": "a", "expr": "sqrt(1 + eps)", "printed": "a = √(1+ϵ)", "where": "p. 2, sec. 2.1"},
+    {"name": "b", "expr": "sqrt(1 - eps)", "printed": "b = √(1−ϵ)", "where": "p. 2, sec. 2.1"},
+    {"name": "s", "expr": "x^2/a^2 + y^2/b^2", "printed": "s = x²/a² + y²/b²", "where": "p. 2, (2.2)"},
+    {"name": "F", "expr": "sqrt(1 - (1 - s)^2 - 4*z^2)", "printed": "F = √(1 − (1 − s)² − 4z²) > 0", "where": "p. 2, (2.2)"},
+    {"name": "B", "expr": ["(2*z*x - (a/b)*F*y)/s", "(2*z*y + (b/a)*F*x)/s", "1 - s"], "printed": "B = ( (2zx − (a/b)Fy)/s , (2zy + (b/a)Fx)/s , 1 − s )", "where": "p. 2, (2.1)"},
+    {"name": "Q", "expr": "(x^2 + y^2 + 4*z^2)/2", "printed": "Q = (x² + y² + 4z²)/2", "where": "p. 2, (2.3)"},
+    {"name": "B2", "expr": "B_x^2 + B_y^2 + B_z^2", "printed": "|B|²", "where": "p. 2, (2.3)"},
+    {"name": "H", "expr": "Q + B2/2", "printed": "H = Q + |B|²/2", "where": "p. 2, (2.3)"},
+    {"name": "psi", "expr": "(H - 1 + eps^2/2)/2", "printed": "ψ = (H − 1 + ϵ²/2)/2", "where": "p. 3, (2.4), first form"},
+    {"name": "psi_alt", "expr": "(x^2 + y^2 + 4*z^2 + B2 - 2 + eps^2)/4", "printed": "ψ = (x² + y² + 4z² + |B|² − 2 + ϵ²)/4", "where": "p. 3, (2.4), second form"},
+    {"name": "p", "expr": "pa - 2*psi", "printed": "p = p_a − 2ψ", "where": "p. 3, (2.4)"}
+  ],
+  "notation": "B_x, B_y, B_z are the components of the vector def B.",
+  "domains": [
+    {"name": "U_eps", "printed": "U_ϵ = {x : 1 − (1 − s)² − 4z² > 0}", "where": "p. 2, after (2.2)", "claim": "in this domain s > 0, so the field is smooth"},
+    {"name": "Omega_delta", "printed": "Ω_δ = {x ∈ U_ϵ : 0 ⩽ ψ ⩽ δ}", "where": "p. 5, (2.18)", "claim": "a solid torus, bounded by a ψ surface"}
+  ],
+  "claims": [
+    {"id": "PSI2", "kind": "identity", "statement": "psi = psi_alt", "where": "p. 3, (2.4): the two printed forms are equal"},
+    {"id": "DIV", "kind": "identity", "statement": "div B = 0", "where": "p. 3, after (2.4); p. 4, after (2.9)"},
+    {"id": "TENSION", "kind": "identity", "statement": "(B . grad) B = - grad Q", "where": "p. 3, after (2.4)"},
+    {"id": "EQ", "kind": "identity", "statement": "cross(curl B, B) = grad p", "printed": "(∇ × B) × B = B·∇B − ∇|B|²/2 = −∇H = ∇p", "where": "p. 3, (2.5)"},
+    {"id": "FL", "kind": "identity", "statement": "B . grad psi = 0", "where": "p. 3, after (2.5)"},
+    {"id": "NV", "kind": "identity+sign", "statement": "B . grad phi = a*b*F/(x^2 + y^2) > 0, phi the azimuth (B . grad phi = (x*B_y - y*B_x)/(x^2+y^2))", "printed": "B·∇ϕ = abF/(x² + y²) > 0", "where": "p. 6, (2.22)"}
+  ],
+  "field_line_coordinates": {
+    "variables": ["u", "v", "zeta"],
+    "defs": [
+      {"name": "q2", "expr": "u^2 + v^2", "printed": "q² = u² + v²", "where": "p. 4, (2.12)"},
+      {"name": "L", "expr": "sqrt((1 + sqrt(1 - 4*q2))/2)", "printed": "L = ((1 + √(1 − 4q²))/2)^{1/2}", "where": "p. 4, (2.12)"},
+      {"name": "r", "expr": ["a*(L*cos(zeta) + (u*cos(zeta) + v*sin(zeta))/L)", "b*(L*sin(zeta) + (v*cos(zeta) - u*sin(zeta))/L)", "v*cos(2*zeta) - u*sin(2*zeta)"], "printed": "x = a[L cos ζ + (u cos ζ + v sin ζ)/L], y = b[L sin ζ + (v cos ζ − u sin ζ)/L], z = v cos 2ζ − u sin 2ζ", "where": "p. 4, (2.11)"}
+    ],
+    "parameter_domain": "u^2 + v^2 < 1/4, zeta in [0, 2*pi)",
+    "claims": [
+      {"id": "LQ", "kind": "identity", "statement": "L^2 + q2/L^2 = 1", "where": "p. 4, (2.12)"},
+      {"id": "FLOW", "kind": "identity", "statement": "B(r(u,v,zeta)) = d r / d zeta", "where": "p. 4, after (2.12)"},
+      {"id": "JAC", "kind": "identity", "statement": "det d(x,y,z)/d(u,v,zeta) = -a*b", "where": "p. 4, (2.13)"},
+      {"id": "COVER", "kind": "unproved-in-paper", "statement": "for u^2 + v^2 < 1/4 the coordinates (2.11) cover U_eps exactly once for a 2*pi period of zeta", "where": "p. 4-5, 'It can be shown that'"},
+      {"id": "ENERGY", "kind": "identity", "statement": "x^2 + B_x^2 = a^2*(1 + 2*u); y^2 + B_y^2 = b^2*(1 - 2*u); 4*z^2 + B_z^2 = 4*(u^2 + v^2), at x = r(u,v,zeta)", "where": "p. 5, (2.14)"},
+      {"id": "HUV", "kind": "identity", "statement": "H(r) = 1 + 2*eps*u + 2*(u^2 + v^2); psi(r) = (u + eps/2)^2 + v^2", "where": "p. 5, (2.15)"},
+      {"id": "QSQ", "kind": "identity", "statement": "q2 = z^2 + (s - 1)^2/4 at x = r(u,v,zeta)", "where": "p. 5, before (2.17)"},
+      {"id": "SURF", "kind": "parametrisation", "statement": "flux surface psi: r(-eps/2 + sqrt(psi)*cos(alpha), sqrt(psi)*sin(alpha), zeta), (alpha, zeta) in S^1 x S^1", "where": "p. 5, (2.16)"},
+      {"id": "AXIS", "kind": "identity", "statement": "r(-eps/2, 0, zeta) = (sqrt(1 - eps^2)*cos(zeta), sqrt(1 - eps^2)*sin(zeta), (eps/2)*sin(2*zeta))", "printed": "γ(ζ) = (√(1−ϵ²) cos ζ, √(1−ϵ²) sin ζ, (ϵ/2) sin 2ζ)", "where": "p. 5, (2.19)"},
+      {"id": "NONPLANAR", "kind": "property", "statement": "for eps != 0 the axis is nonplanar", "where": "p. 5, after (2.19)"}
+    ]
+  },
+  "numbers": [
+    {"id": "VOL", "statement": "V(psi) = 2*pi^2*a*b*psi", "where": "p. 5, (2.20)"},
+    {"id": "FLUX", "statement": "Phi_t(psi) = pi*a*b*psi", "where": "p. 5, (2.21)"},
+    {"id": "B2AVG", "statement": "(1/(2*pi)) * integral_0^(2*pi) |B(r(u,v,zeta))|^2 dzeta = 1 - eps^2/2 + 2*psi", "where": "p. 6, (2.26)"},
+    {"id": "PAVG", "statement": "<p>_V = pa - delta; <|B|^2>_V = 1 - eps^2/2 + delta", "where": "p. 6, (2.27)"},
+    {"id": "BETA", "statement": "beta_V = 2*delta/(1 - eps^2/2 + delta) for pa = 2*delta; = 2/57 at eps = 1/2, delta = 1/64", "where": "p. 7, (2.29) and the line after it"},
+    {"id": "IOTA", "statement": "iota = 2 on every surface in Omega_delta", "where": "p. 6, (2.25)"}
+  ],
+  "symmetry_claims": [
+    {"id": "SS", "statement": "stellarator-symmetric: rotation by pi about the x axis", "where": "p. 2, sec. 1"},
+    {"id": "NFP", "statement": "two field periods: rotation by pi about the z axis", "where": "p. 2, sec. 1"},
+    {"id": "NOREFL", "statement": "the solutions do not possess plane-reflection symmetry", "where": "p. 2, sec. 1"},
+    {"id": "AXILIM", "statement": "eps -> 0 is axisymmetric (2.6)", "where": "p. 3-4"}
+  ],
+  "axisymmetric_limit": {
+    "where": "p. 4, (2.6)-(2.7)",
+    "printed": "B0 = (2Z/R) e_R + (I(Ψ0)/R) e_ϕ + (1 − R²) e_Z, Ψ0 = (R² − 1)²/4 + Z², I(Ψ0) = √(1 − 4Ψ0), Ψ0 < 1/4; p0 = p_a − 2Ψ0",
+    "cartesian_expr": {"B0": ["(2*z*x - sqrt(1 - 4*Psi0)*y)/(x^2 + y^2)", "(2*z*y + sqrt(1 - 4*Psi0)*x)/(x^2 + y^2)", "1 - (x^2 + y^2)"], "Psi0": "((x^2 + y^2) - 1)^2/4 + z^2"},
+    "note": "the Cartesian form is our rewriting of (2.6) with e_R = (x, y, 0)/R, e_phi = (-y, x, 0)/R; it is used only by plant P10 and is itself checked against (2.1) at eps = 0 (a = b = 1: then 1 - (1-s)^2 - 4z^2 = 1 - 4*Psi0 with s = R^2)"
+  }
+}
