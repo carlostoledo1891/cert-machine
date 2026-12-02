@@ -14,26 +14,26 @@
   "linear_attention_layers": 48
  },
  "sealed_on": "2026-12-01",
- "newest_event_utc": "2026-12-02T21:46:19Z",
- "as_of": "2026-12-02T21:46:19Z",
+ "newest_event_utc": "2026-12-02T22:13:26Z",
+ "as_of": "2026-12-02T22:18:12Z",
  "now": {
   "stage": "screen-1b",
   "n": 5,
   "title": "Practice run 1b",
-  "state": "waiting",
-  "waits_on": "the agents’ second round of proposals, then its rented machine",
-  "runs_on": null
+  "state": "running",
+  "waits_on": null,
+  "runs_on": "one rented GPU, started at 22:13 UTC on 2 December 2026; it stops itself by 04:33 UTC on 3 December 2026 at the latest. Nothing it produces is graded until the session has ended"
  },
  "counts": {
   "stages": 10,
   "done": 4,
-  "running": 0,
-  "waiting": 1,
+  "running": 1,
+  "waiting": 0,
   "not_started": 5,
   "not_needed": 0,
   "sessions": 5,
   "sessions_recorded": 1,
-  "sessions_running": 0
+  "sessions_running": 1
  },
  "sealed": [
   {
@@ -41,7 +41,7 @@
    "state": "sealed",
    "what": "The rules as sealed",
    "title": "The rules as sealed on 1 December 2026 by a public commit: timestamp submitted on 1 December 2026; Bitcoin confirmation pending",
-   "note": "Kept byte for byte in a file of their own, and the rules file of today still begins with the same bytes; two dated amendments follow them there. Its OpenTimestamps proof was submitted to three calendar servers at 20:38 UTC on 1 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending. The file states that, at sealing, no edit beyond the paper’s existed, no test set was drawn and no machine had been rented.",
+   "note": "Kept byte for byte in a file of their own, and the rules file of today still begins with the same bytes; three dated amendments follow them there. Its OpenTimestamps proof was submitted to three calendar servers at 20:38 UTC on 1 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending. The file states that, at sealing, no edit beyond the paper’s existed, no test set was drawn and no machine had been rented.",
    "file": "notes/weight-edits-2026-11-29/PREREG-sealed-2026-12-01.md",
    "sha256": "bed8c1eb1208442bf327c5af0a8d3784b1973f767603902c9823fff8e3a244b7",
    "stamp": {
@@ -83,15 +83,15 @@
    }
   },
   {
-   "id": "rules-current",
+   "id": "rules-with-A2",
    "state": "stamped",
-   "what": "The rules as they stand",
-   "title": "The rules as they stand today, with amendments A1 and A2: timestamp submitted on 2 December 2026; Bitcoin confirmation pending",
-   "note": "The rules file as it stands hashes to the digest in its OpenTimestamps proof. The proof was submitted to three calendar servers at 18:03 UTC on 2 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending.",
-   "file": "notes/weight-edits-2026-11-29/PREREG-draft.md",
+   "what": "The rules with amendments A1 and A2",
+   "title": "The rules with amendments A1 and A2: timestamp submitted on 2 December 2026; Bitcoin confirmation pending",
+   "note": "This proof stamps the rules file up to the end of amendment A2: the sealed rules followed by amendments A1 and A2. No separate copy of those bytes is kept; the head of today’s rules file that ends there hashes to the proof’s digest. The proof was submitted to three calendar servers at 18:03 UTC on 2 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending.",
+   "file": "notes/weight-edits-2026-11-29/PREREG-with-A2-2026-12-02.md.ots",
    "sha256": "6b5b9a473988d51efd5688bf7924cd1551bf07f8fb12210edfd1e8f60bd80107",
    "stamp": {
-    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md.ots",
+    "file": "notes/weight-edits-2026-11-29/PREREG-with-A2-2026-12-02.md.ots",
     "digest": "6b5b9a473988d51efd5688bf7924cd1551bf07f8fb12210edfd1e8f60bd80107",
     "stamps_file_as_it_stands": true,
     "state": "pending",
@@ -103,6 +103,29 @@
     ],
     "calendars_n": 3,
     "submitted_utc": "2026-12-02T18:03:19Z"
+   }
+  },
+  {
+   "id": "rules-current",
+   "state": "stamped",
+   "what": "The rules as they stand",
+   "title": "The rules as they stand today, with amendments A1, A2 and A3: timestamp submitted on 2 December 2026; Bitcoin confirmation pending",
+   "note": "The rules file as it stands hashes to the digest in its OpenTimestamps proof. The proof was submitted to three calendar servers at 22:12 UTC on 2 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending.",
+   "file": "notes/weight-edits-2026-11-29/PREREG-draft.md",
+   "sha256": "680db73d01f1c136eaa571b015885b08d91677302600dedc0bdea63ddfdad880",
+   "stamp": {
+    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md.ots",
+    "digest": "680db73d01f1c136eaa571b015885b08d91677302600dedc0bdea63ddfdad880",
+    "stamps_file_as_it_stands": true,
+    "state": "pending",
+    "bitcoin_block": null,
+    "calendars": [
+     "bob.btc.calendar.opentimestamps.org",
+     "btc.calendar.catallaxy.com",
+     "finney.calendar.eternitywall.com"
+    ],
+    "calendars_n": 3,
+    "submitted_utc": "2026-12-02T22:12:48Z"
    }
   },
   {
@@ -185,9 +208,9 @@
   }
  ],
  "sealed_counts": {
-  "all": 8,
+  "all": 9,
   "sealed": 6,
-  "stamped": 2,
+  "stamped": 3,
   "not_drawn": 0,
   "changed": 0
  },
@@ -365,9 +388,9 @@
    "plain": "The agents read round 1’s practice results and propose again; four more edits are queued. Those run on the same 245 problems, and the best three agent edits run on the other 245.",
    "kind": "computed",
    "kind_why": "practice numbers are computed and decide nothing",
-   "state": "waiting",
-   "waits_on": "the agents’ second round of proposals, then its rented machine",
-   "runs_on": null,
+   "state": "running",
+   "waits_on": null,
+   "runs_on": "one rented GPU, started at 22:13 UTC on 2 December 2026; it stops itself by 04:33 UTC on 3 December 2026 at the latest. Nothing it produces is graded until the session has ended",
    "evidence": [
     "certs/weight-edits-dev.json"
    ]
@@ -666,7 +689,7 @@
    "hours": "5.98",
    "estimate_usd": "31.65",
    "ceiling_usd": 35,
-   "state": "not run",
+   "state": "running",
    "spent_usd": null
   },
   {
@@ -802,6 +825,86 @@
    "problems": 1960,
    "answers": 1960,
    "arms_counted": 7
+  },
+  {
+   "id": "1b",
+   "state": "running",
+   "manifest": "corpus/weight-edits/sessions/1b.json",
+   "ceiling_usd": 35,
+   "price_usd_per_hour": 5.32,
+   "started_utc": "2026-12-02T22:13:26Z",
+   "deadline_utc": "2026-12-03T04:33:10Z",
+   "read_utc": "2026-12-02T22:18:12Z",
+   "phase": "arm claude-r2-1: starting the server",
+   "phase_words": "loading the model for the run of the edit claude-r2-1",
+   "current": "claude-r2-1",
+   "arms": [
+    {
+     "id": "claude-r2-1",
+     "name": "the edit claude-r2-1",
+     "sets": [
+      "dev-A"
+     ],
+     "settings": "S32",
+     "problems": 245,
+     "state": "loading",
+     "state_words": "loading the model",
+     "answers": null
+    },
+    {
+     "id": "astra-r2-1",
+     "name": "the edit astra-r2-1",
+     "sets": [
+      "dev-A"
+     ],
+     "settings": "S32",
+     "problems": 245,
+     "state": "queued",
+     "state_words": "queued",
+     "answers": null
+    },
+    {
+     "id": "claude-r2-2",
+     "name": "the edit claude-r2-2",
+     "sets": [
+      "dev-A"
+     ],
+     "settings": "S32",
+     "problems": 245,
+     "state": "queued",
+     "state_words": "queued",
+     "answers": null
+    },
+    {
+     "id": "astra-r2-3",
+     "name": "the edit astra-r2-3",
+     "sets": [
+      "dev-A"
+     ],
+     "settings": "S32",
+     "problems": 245,
+     "state": "queued",
+     "state_words": "queued",
+     "answers": null
+    },
+    {
+     "id": "base",
+     "name": "the unedited model",
+     "sets": [
+      "dev-B"
+     ],
+     "settings": "S82",
+     "problems": 245,
+     "state": "queued",
+     "state_words": "queued",
+     "answers": null
+    }
+   ],
+   "arms_n": 5,
+   "arms_finished": 0,
+   "problems": 1225,
+   "answers": 0,
+   "arms_counted": 0
   }
  ],
  "budget": {
@@ -812,9 +915,9 @@
   "spent_usd": 19.33,
   "machines_recorded": 1,
   "spend_file": "corpus/weight-edits/spend.json",
-  "runs_recorded": 1,
-  "running": 0,
-  "spend_note": "the sum of the billed charges in corpus/weight-edits/spend.json"
+  "runs_recorded": 2,
+  "running": 1,
+  "spend_note": "the sum of the billed charges in corpus/weight-edits/spend.json; a rented machine is running, and its charge is recorded when it is deleted"
  },
  "words": {
   "w1_label": "passes our bar",
@@ -944,6 +1047,22 @@
    ],
    "stamp_words": "The rules with this amendment were stamped again: the calendar servers received their hash at 18:03:19 UTC on 2 December 2026, by their own clocks, before the recorded start of session 1a’s machine (18:03:54 UTC). Bitcoin confirmation: pending.",
    "stamped_before": true,
+   "stamp_file": "notes/weight-edits-2026-11-29/PREREG-with-A2-2026-12-02.md.ots",
+   "file": "notes/weight-edits-2026-11-29/PREREG-draft.md"
+  },
+  {
+   "id": "A3",
+   "at_utc": "2026-12-02T22:12:00Z",
+   "title": "How a slot is filled when both agents propose the same edit, and the hourly price",
+   "parts": [
+    "In round 2 both agents ranked the same edit. The rule’s sentence on filling slots can be read two ways at that point: slots 1 to 3 are the same either way, and slot 4 differs.",
+    "The reading applied keeps the slots alternating between the two agents: a duplicate’s slot goes to the same agent’s next edit, which gives each agent two slots. The desk that applies the rule is itself a Claude, and of the two readings it took the one that does not favour Claude’s list. It decided this after both agents had reported and before any second-round edit was evaluated.",
+    "The provider bills the machine’s disk beside the listed GPU price, so a deadline computed from the listed price could let the bill pass a ceiling by about 0.4%. From session 1b on, the deadline is computed from the listed price plus the disk’s hourly charge. The ceilings are unchanged and now hold in billed dollars.",
+    "Session 1b’s list of earlier proposals is empty for the reason given for session 1a: an edit proposed in round 1 and not screened may be proposed again. Its list of screened edits holds the six of session 1a, and a duplicate of one of those is refused.",
+    "Before the machine was rented, session 1b’s list of runs ran at the desk from start to seal against the same stand-ins, at no cost. The stand-in’s answers are not the model’s, so this says nothing about any edit."
+   ],
+   "stamp_words": "The rules with this amendment were stamped again: the calendar servers received their hash at 22:12:48 UTC on 2 December 2026, by their own clocks, before the recorded start of session 1b’s machine (22:13:26 UTC). Bitcoin confirmation: pending.",
+   "stamped_before": true,
    "stamp_file": "notes/weight-edits-2026-11-29/PREREG-draft.md.ots",
    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md"
   }
@@ -962,12 +1081,16 @@
    "sha256_12": "b24d35709ce1"
   },
   {
+   "file": "notes/weight-edits-2026-11-29/PREREG-with-A2-2026-12-02.md.ots",
+   "sha256_12": "79fa541f3dc1"
+  },
+  {
    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md",
-   "sha256_12": "6b5b9a473988"
+   "sha256_12": "680db73d01f1"
   },
   {
    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md.ots",
-   "sha256_12": "79fa541f3dc1"
+   "sha256_12": "fd93794b792c"
   },
   {
    "file": "corpus/weight-edits/CODE.sha256",
@@ -1016,6 +1139,10 @@
   {
    "file": "corpus/weight-edits/sessions/1a.json",
    "sha256_12": "363ca9e00fb4"
+  },
+  {
+   "file": "corpus/weight-edits/sessions/1b.json",
+   "sha256_12": "6bb7e54b95ae"
   }
  ]
 }

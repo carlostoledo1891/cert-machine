@@ -674,6 +674,17 @@ function build() {
         'the desk reads the RunPod balance at every pull, every 5 minutes', 'holds no RunPod credential', 'when the arm in the pod\'s phase changes, and at least every 30 minutes', 'The threshold is unchanged', 'and so is the pod\'s own deadline, which holds the ceiling whatever the desk does'],
       ['Before the machine was rented, the session’s own script ran at the desk from start to seal on the session’s real list of runs, against stand-ins and at no cost. That says nothing about the engine or the host, which run only on the rented machine.',
         'ran at the desk from start to seal on session 1a\'s real manifest, against stand-ins', 'What was checked before the create, at US$0', 'This proves nothing about the engine, torch or the host']] },
+    A3: { title: 'How a slot is filled when both agents propose the same edit, and the hourly price', parts: [
+      ['In round 2 both agents ranked the same edit. The rule’s sentence on filling slots can be read two ways at that point: slots 1 to 3 are the same either way, and slot 4 differs.',
+        'In round 2 both proposers ranked the same edit', 'The sentence admits two readings at that point', 'Slots 1 to 3 are the same; slot 4 differs'],
+      ['The reading applied keeps the slots alternating between the two agents: a duplicate’s slot goes to the same agent’s next edit, which gives each agent two slots. The desk that applies the rule is itself a Claude, and of the two readings it took the one that does not favour Claude’s list. It decided this after both agents had reported and before any second-round edit was evaluated.',
+        'the slots alternate between the two proposers', 'two slots for each proposer', 'the desk that applies the rule is itself a Claude: of two readings it takes the one that does not favour Claude\'s list', 'after both proposers had reported and before any round-2 candidate was evaluated'],
+      ['The provider bills the machine’s disk beside the listed GPU price, so a deadline computed from the listed price could let the bill pass a ceiling by about 0.4%. From session 1b on, the deadline is computed from the listed price plus the disk’s hourly charge. The ceilings are unchanged and now hold in billed dollars.',
+        'RunPod bills the pod\'s 160 GB of container disk beside the catalog\'s GPU price', 'by about 0.4%', 'PRICE_PER_HOUR is the catalog price plus the disk\'s hourly charge', 'are unchanged and now hold in billed dollars'],
+      ['Session 1b’s list of earlier proposals is empty for the reason given for session 1a: an edit proposed in round 1 and not screened may be proposed again. Its list of screened edits holds the six of session 1a, and a duplicate of one of those is refused.',
+        'Session 1b\'s manifest names no earlier proposal', 'and not screened may be proposed again in round 2', 'holds the six candidates of session 1a', 'duplicates of those are refused'],
+      ['Before the machine was rented, session 1b’s list of runs ran at the desk from start to seal against the same stand-ins, at no cost. The stand-in’s answers are not the model’s, so this says nothing about any edit.',
+        'Session 1b\'s manifest ran at the desk from start to seal', 'answers are not the model\'s', 'this says nothing about any edit']] },
   };
   const hms = (iso) => { const d = new Date(iso); return [d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()].map((x) => String(x).padStart(2, '0')).join(':') + ' UTC'; };
   const amendments = AM.map((a) => {
