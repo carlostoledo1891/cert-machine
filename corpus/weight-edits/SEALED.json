@@ -1,0 +1,53 @@
+{
+ "what": "the two sealed test sets of the weight-edits lane: hashes and counts only (no class mix, no id, no salt); each set and its salt form one package, encrypted with its own passphrase",
+ "sealed_utc": "2026-12-02T17:31:50Z",
+ "dry_run": false,
+ "cipher": "openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -salt (OpenSSL 3.6.5 29 Sep 2026 (Library: OpenSSL 3.6.5 29 Sep 2026)); the passphrase typed at openssl's own prompt",
+ "passphrase_rule": "at least 7 EFF diceware words per package, one passphrase per package, used for nothing else",
+ "plaintext_on_disk": "none: the sets and salts were made in memory and piped into openssl; checked by decrypting into memory",
+ "rule": "draw_sets.py (TEST_SALT, the Stage 3 key rule, E1-E5); test-1 excludes draw-490 and dev; test-2 excludes draw-490, dev and test-1",
+ "dev_json_sha256": "d95d80b59bc4a2d29c5b50bc416f91dd9685129a3ac64c3f418ade8b4156edbb",
+ "script_sha256": "0c6dab3d9a1d2b091c215abddec3a91b01671eb4ef3c5905e04cdd79b2e463d8",
+ "packages": {
+  "test-1": {
+   "ciphertext": "test-1.tar.enc",
+   "ciphertext_sha256": "bc97807f52e71ecff104b71750a26efa095d53030c79965282fb868ca654937c",
+   "bundle_sha256": "41bc5d32245766df82c2def592180355e2bfdd3e6de10865d0f9610488d8ffae",
+   "members_sha256": {
+    "test-1.jsonl": "78523d21c3370c887e9bbfa2a1984922d4113fbc8d97e6e6771a53800d523286",
+    "S1.hex": "18ee7d528be81b12b27d1e38cd356d2264b09fa8648615e08e8f953149b4d963"
+   },
+   "n": 1000,
+   "file": "test-1.jsonl",
+   "file_sha256": "78523d21c3370c887e9bbfa2a1984922d4113fbc8d97e6e6771a53800d523286",
+   "ids_sha256": "1e7185a9482834bc600f76d8fcbc9a4a98a04ee48957ebbf46a526f7b2cd5d92",
+   "gen_file": "test-1-gen.jsonl",
+   "gen_file_sha256": "a11d2e26d7fbb78b062712e1758ed0d8dbbb1a7f8713e08dbd65403173bdabe0",
+   "seeds_sha256": "8b2c1cf4615974f9b45507fa3f66b09361d1de13c8fb9d9b0c8281b685d026ad",
+   "salt_file": "S1.hex",
+   "salt_file_sha256": "18ee7d528be81b12b27d1e38cd356d2264b09fa8648615e08e8f953149b4d963",
+   "salt_bytes_sha256": "b3d36c69fd4113411dbeb516726962bb59b841e58b29867851abfac40a8f3359",
+   "salt_rule": "weight-edits-test-1|<64 lowercase hex of the 32 salt bytes>|"
+  },
+  "test-2": {
+   "ciphertext": "test-2.tar.enc",
+   "ciphertext_sha256": "b59b164f309f754ebe2b55b5c59a6a56258876d0be3a4dec03f0ab65ff3a58f1",
+   "bundle_sha256": "ff9dce5757deb09a0f1c004d89b915e758fe6b6b288f081c681adc4e7a76cfde",
+   "members_sha256": {
+    "test-2.jsonl": "e6caefbf68649ef2ba27e5eca0f76864caf77d7f94dd7d9363e4fe846afbf211",
+    "S2.hex": "d8497dec50764e7ebee73345b72dcea2660b64814dcb3bfb812610541525ad88"
+   },
+   "n": 1000,
+   "file": "test-2.jsonl",
+   "file_sha256": "e6caefbf68649ef2ba27e5eca0f76864caf77d7f94dd7d9363e4fe846afbf211",
+   "ids_sha256": "66843d34f1ea140130a31a2b0bee6c4b040d94ce5a043c4902312fe7244db730",
+   "gen_file": "test-2-gen.jsonl",
+   "gen_file_sha256": "872e3cbb13c500e00ee2c41283b5a7ae7f15bb2a09bcd1f54949297cf49d4acc",
+   "seeds_sha256": "4c68e6dece87a317d3ca7cc447b95761d1788e0c648b727cf703b0e79c00f2f8",
+   "salt_file": "S2.hex",
+   "salt_file_sha256": "d8497dec50764e7ebee73345b72dcea2660b64814dcb3bfb812610541525ad88",
+   "salt_bytes_sha256": "146448c4ac9bef1a4536d3ca45a5e5a0218ccb4019369928e842387708b7a7b9",
+   "salt_rule": "weight-edits-test-2|<64 lowercase hex of the 32 salt bytes>|"
+  }
+ }
+}

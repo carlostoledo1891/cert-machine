@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-02 ~17:25 UTC.
+Updated 2026-12-02 ~17:35 UTC.
 
 ## In hand
 
@@ -29,12 +29,12 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
   session 1a, project the rest from its measured cost and tell him before session 2.
 - **THE ONLY FOCUS** (his word, 2 Dec: "Weights Lane focused only. We must run and deliver this project as soon as
   possible"). Next, in order:
-  1. **His, now:** the sealed draw — every agent session closed (this one, any Codex or ChatGPT session), then in a
-     plain Terminal `cd ~/Projects/cert-machine && bash instruments/weight-edits/sealed-draw.sh` (two packages, two
-     passphrases of seven or more words, kept apart, in his password manager). Then a new session: "draw done".
-  2. Desk, at once: verify and commit `corpus/weight-edits/SEALED.json`, `test-1.tar.enc`, `test-2.tar.enc` (explicit
-     files), stamp, push. Read the balance and the H200 price; create session 1a (ceiling US$32, inside the approved
-     budget: no further go needed). The desk's pull-and-balance loop and `spend.json` are not built yet; `run.sh`,
+  1. Done 2 Dec 17:31 UTC: his sealed draw. `corpus/weight-edits/SEALED.json` (hashes and counts only), `test-1.tar.enc`
+     and `test-2.tar.enc` are committed with the OpenTimestamps proof `SEALED.json.ots` (pending until `ots upgrade`).
+     The desk checked what it can without a passphrase: both ciphertexts hash to the record, the draw script is the
+     sealed `draw_sets.py` (0c6dab3d…), the dev pin is `dev.json`'s, and the draw is after amendment A1.
+  2. Desk, in hand: read the balance and the H200 price; write and commit session 1a's manifest; create session 1a
+     (ceiling US$32, inside the approved budget: no further go needed). The desk's pull-and-balance loop and `spend.json` are not built yet; `run.sh`,
      `setup.sh` and the torch reader have never run on a pod — expect first-run faults and fix them in the same turn.
   3. While the pod runs: finish the lane page `/weight-edits/` (live but UNLISTED, his choice). Work in progress is
      uncommitted in the tree: `tools/weight-edits-live-records.js`, `tools/build-weight-edits-live.js`, a first
