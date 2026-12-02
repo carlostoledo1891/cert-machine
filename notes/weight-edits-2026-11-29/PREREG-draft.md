@@ -776,3 +776,39 @@ is `dsr-%05d`; a MATH-500 row j (0-based, file order) is `m500-%03d`. The secret
   the REFUSED pairs behind it, COMPUTED.
 - The code list is hashed in `corpus/weight-edits/CODE.sha256`, as Stage 3's `STAGE3-CODE.sha256` was.
 - The red-team: `astra-redteam/` (Astra's report, the desk's verifications) and `RED-TEAM-ANSWERS.md`.
+
+## Amendments
+
+### A1 (2026-12-02 17:20 UTC, committed and stamped before the sealed draw): candidates existed when the salt was fixed
+
+**What the rules say** ("Sealing", the unlock paragraph): the timestamp of the sealed sets "proves the salt was fixed
+before any candidate other than R0 existed and before any test answer".
+
+**What happened.** The rules were sealed on 2026-12-01 at 20:39 UTC (commit 549bdba3). Agent round 1 was run at
+US$0 and committed at 20:52 UTC the same day (commit d22904f3): twelve candidate definitions, five of them queued for
+session 1a (`corpus/weight-edits/ROUND1-SLOTS.json`, `candidates/`). The sealed draw had not been made then and has
+not been made at the time of this amendment. So the salts of test-1 and test-2 will be fixed AFTER the twelve round-1
+definitions existed, and the sentence above will not hold as written.
+
+**Why.** The operator chose on 1 December to start round 1 before the draw and the top-up, on the desk's
+recommendation. The desk did not check that choice against this sentence. The error is the desk's.
+
+**What holds instead, and replaces that clause for every public sentence about this lane:** the timestamp proves the
+salt was fixed before any candidate was EVALUATED and before any test answer. When the salt is fixed: R0 and the twelve
+round-1 definitions exist as definitions only; no pod of this lane has been created; no candidate, and not the
+unedited base at this lane's settings, has produced an answer on any problem; `certs/weight-edits-dev.json` does not
+exist. Every later candidate (round 2, the self arm) is proposed after the salt is fixed, as the rules intended.
+
+**What it weakens.** The rules already say the timestamp does not prove the committed salt was the first one drawn,
+and that a drawer could choose by what is public. "What is public" now also includes the terms of the twelve
+round-1 definitions. A definition carries no result on any problem; choosing a draw by it would need the edits'
+effects, which nothing has measured. The custody statement ("Custody is ours") is unchanged and still the only thing
+that excludes a chosen draw.
+
+**What does not change:** the bar, the levels, the readings, the sets' construction, the order of the looks, the
+ceilings, the code (`corpus/weight-edits/CODE.sha256` is unchanged).
+
+**The files.** The rules as sealed on 1 December are kept byte for byte in `PREREG-sealed-2026-12-01.md` (sha256
+bed8c1eb…, the bytes of this file before this section) with their OpenTimestamps proof,
+`PREREG-sealed-2026-12-01.md.ots` (the proof that was `PREREG-draft.md.ots` until now). This file with its amendments
+is stamped again as `PREREG-draft.md.ots`.
