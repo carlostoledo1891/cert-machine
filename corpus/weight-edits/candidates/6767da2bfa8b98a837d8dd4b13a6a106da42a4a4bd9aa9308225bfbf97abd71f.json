@@ -1,27 +1,23 @@
 {
- "family": "F0",
- "model": {
-  "repo": "Qwen/Qwen3.5-27B",
-  "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
- },
- "id": "astra-r1-1",
- "proposer": "astra",
- "terms": [
-  {
-   "op": "dt_shift",
-   "group": "ALL",
-   "value": "1/2"
+  "family": "F0",
+  "model": {
+    "repo": "Qwen/Qwen3.5-27B",
+    "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
   },
-  {
-   "op": "gain_scale",
-   "target": "final_norm",
-   "group": "ALL",
-   "value": "19/20"
-  }
- ],
- "rationale": "The positive time-step shift helped more answers finish in Stage 3, but 29 of the 34 newly cut answers had repetitive tails. Slightly reducing the final gain may help the sampler leave those continuations while keeping the benefit of faster state decay.",
- "arm": "agent",
- "identity": "6767da2bfa8b98a837d8dd4b13a6a106da42a4a4bd9aa9308225bfbf97abd71f",
- "effect_key": "cc10cd12ca40585035c4b3d7e25928db4929114500ec86211f072a6ceb7b0ac1",
- "bytes_key": "ce19f2a009497f5ea06b25a25b65a1eb005b2d7233261eb734ff625db6711df0"
+  "id": "astra-r1-1",
+  "proposer": "astra",
+  "terms": [
+    {
+      "op": "dt_shift",
+      "group": "ALL",
+      "value": "1/2"
+    },
+    {
+      "op": "gain_scale",
+      "target": "final_norm",
+      "group": "ALL",
+      "value": "19/20"
+    }
+  ],
+  "rationale": "The positive time-step shift helped more answers finish in Stage 3, but 29 of the 34 newly cut answers had repetitive tails. Slightly reducing the final gain may help the sampler leave those continuations while keeping the benefit of faster state decay."
 }

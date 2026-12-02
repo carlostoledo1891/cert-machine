@@ -812,3 +812,57 @@ ceilings, the code (`corpus/weight-edits/CODE.sha256` is unchanged).
 bed8c1eb…, the bytes of this file before this section) with their OpenTimestamps proof,
 `PREREG-sealed-2026-12-01.md.ots` (the proof that was `PREREG-draft.md.ots` until now). This file with its amendments
 is stamped again as `PREREG-draft.md.ots`.
+
+### A2 (2026-12-02 18:03 UTC, committed and stamped before session 1a's pod is created): the candidate files as the pod reads them, and where the balance is read
+
+**1. The candidate files.**
+
+*What the rules say* (row P2; "Identity and duplicates"): `family.py` ADMITS the spec, and anything it does not admit
+is REFUSED.
+
+*What happened.* On 1 December the desk wrote the six files of session 1a's queue,
+`corpus/weight-edits/candidates/<identity>.json` (commit d22904f3). Beside each proposer's spec it added four fields of
+its own: `arm`, `identity`, `effect_key`, `bytes_key`. `family.py` refuses a spec with an unknown field. The pod would
+have refused all six candidates at the build, and the session would have stopped after the second (the P2 stop rule),
+with the base arm paid for and nothing screened. The desk found it on 2 December, before any pod, by running each file
+through `apply_family.py keys` while it wrote the session's manifest. The error is the desk's: the files were never
+run through the admission they exist for.
+
+*What changes.* Each of the five slots' files is now the proposer's own file, byte for byte: its sha256 is the
+`file_sha256` that `corpus/weight-edits/ROUND1-SLOTS.json` recorded on 1 December. R0's file is the 1 December file
+without the four fields (R0 has no proposer file). The manifest `corpus/weight-edits/sessions/1a.json` pins all six by
+sha256.
+
+*What does not change:* every candidate's terms, identity, effect key and bytes key (re-derived from the new files and
+equal to ROUND1-SLOTS.json), the queue and its order, and every file of the code list (`CODE.sha256` is unchanged). The
+files as written on 1 December stay in the history at d22904f3.
+
+**2. Session 1a's manifest names no earlier proposal.** Its `screened` and `proposals` lists are empty. Nothing was
+screened before 1a. The slot rule already left out round 1's equal-effect proposal (astra-r1-3 = claude-r1-1); listing
+the twelve proposals would make the planner refuse claude-r1-1 as a duplicate of a proposal that is not in the queue.
+The committed proposals enter the duplicate list in session 1c, for the self arm, as the rules say.
+
+**3. Where the balance is read.**
+
+*What the rules say* ("Stop rules"): the desk reads the RunPod balance at every pull, every 5 minutes.
+
+*What happens.* The desk's pull loop (`tools/weight-edits-watch.py`, around Stage 3's `pull.py`) holds no RunPod
+credential. The balance is read by the control session each time the loop hands back: when the arm in the pod's phase
+changes, and at least every 30 minutes. The threshold is unchanged (US$2 above the session's remaining projection),
+and so is the pod's own deadline, which holds the ceiling whatever the desk does. The balance read before 1a's create
+is US$160.09 against a ceiling of US$32.
+
+**What was checked before the create, at US$0.** The committed `run.sh` ran at the desk from start to seal on session
+1a's real manifest, against stand-ins: no GPU, no model, an answering stub in place of the engine, a stand-in shard 11
+that holds the real bytes of the 305 F0 tensors and zeros elsewhere, the second reader on its pure backend. In the
+desk's copy the two paths were redirected, the setup step was replaced by a copy of the tree the pod fetches (built
+from the committed blobs, every sha256 as pinned), the runner's check against its own bytes was left out, and one line
+was adapted to the desk's bash 3.2 (it refuses an empty array under `set -u`; bash 4.4 and later accept it, and the
+pod's bash version is read at the start of the session). All seven arms finished, the six candidates were built from
+the real base bytes with the keys ROUND1-SLOTS.json records, and the final seal re-hashed clean (96 files). This proves
+nothing about the engine, torch or the host: `setup.sh` and the torch reader still run for the first time on the pod.
+
+**The files.** The rules with A1 (sha256 53a30ccc…, this file's bytes at commit f7a720b7) keep their OpenTimestamps
+proof as `PREREG-with-A1-2026-12-02.md.ots` (the proof that was `PREREG-draft.md.ots` until now; it verifies against
+`git show f7a720b7:notes/weight-edits-2026-11-29/PREREG-draft.md`). This file with A2 is stamped again as
+`PREREG-draft.md.ots`.

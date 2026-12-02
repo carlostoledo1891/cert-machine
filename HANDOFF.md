@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-02 ~17:35 UTC.
+Updated 2026-12-02 ~18:03 UTC.
 
 ## In hand
 
@@ -33,9 +33,13 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
      and `test-2.tar.enc` are committed with the OpenTimestamps proof `SEALED.json.ots` (pending until `ots upgrade`).
      The desk checked what it can without a passphrase: both ciphertexts hash to the record, the draw script is the
      sealed `draw_sets.py` (0c6dab3d…), the dev pin is `dev.json`'s, and the draw is after amendment A1.
-  2. Desk, in hand: read the balance and the H200 price; write and commit session 1a's manifest; create session 1a
-     (ceiling US$32, inside the approved budget: no further go needed). The desk's pull-and-balance loop and `spend.json` are not built yet; `run.sh`,
-     `setup.sh` and the torch reader have never run on a pod — expect first-run faults and fix them in the same turn.
+  2. Desk, in hand: session 1a (ceiling US$32, inside the approved budget). Its manifest is
+     `corpus/weight-edits/sessions/1a.json`. Amendment A2 (2 Dec 18:03 UTC, before the create): the six candidate files
+     of 1 Dec carried four desk fields that `family.py` refuses, so the pod would have refused every candidate; they are
+     now the proposers' own bytes (identities and keys unchanged). The balance is read at each hand-back of the desk
+     loop `tools/weight-edits-watch.py`, not at every pull. `run.sh` was rehearsed at the desk against stand-ins
+     (US$0, seal clean); `setup.sh`, the engine and the torch reader still run for the first time on the pod: fix a
+     fault in the same turn. `spend.json` is written when the pod is deleted.
   3. While the pod runs: finish the lane page `/weight-edits/` (live but UNLISTED, his choice). Work in progress is
      uncommitted in the tree: `tools/weight-edits-live-records.js`, `tools/build-weight-edits-live.js`, a first
      ungated build in `site/weight-edits/`, one-line edits to the sync script and `tools/check-wiring.js`. The brief,

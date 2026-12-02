@@ -1,21 +1,17 @@
 {
- "family": "F0",
- "model": {
-  "repo": "Qwen/Qwen3.5-27B",
-  "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
- },
- "id": "astra-r1-2",
- "proposer": "astra",
- "terms": [
-  {
-   "op": "dt_shift",
-   "group": "ALL",
-   "value": "1/4"
-  }
- ],
- "rationale": "A quarter-step shift increases decay more gently across the same 48 layers. I expect some of the token savings seen on problems both paper-setting arms solved, with less risk of losing intermediate results during a long solution.",
- "arm": "agent",
- "identity": "172bd9598c607b8a7eb87e1ab70d7c3ba8063afddf7aefb109328220ff15d32a",
- "effect_key": "f36b43dfd55ced908580cdb2ee20c9ff76e26775c4d004256221703c53654348",
- "bytes_key": "185d1ac04fcf4640d360e09b8a8145bb7d568f35bb4bd83161aac3b6e97c967c"
+  "family": "F0",
+  "model": {
+    "repo": "Qwen/Qwen3.5-27B",
+    "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+  },
+  "id": "astra-r1-2",
+  "proposer": "astra",
+  "terms": [
+    {
+      "op": "dt_shift",
+      "group": "ALL",
+      "value": "1/4"
+    }
+  ],
+  "rationale": "A quarter-step shift increases decay more gently across the same 48 layers. I expect some of the token savings seen on problems both paper-setting arms solved, with less risk of losing intermediate results during a long solution."
 }
