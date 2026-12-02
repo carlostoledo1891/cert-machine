@@ -2,8 +2,8 @@
  "what": "The self-audit of cert-machine, Phase 1 — the inventory: per register row and per record, what exists before anything is measured (the re-derive command, the standard-library verifier, the second implementation, the rerun kit's measured seconds, the per-row timing field, and whether the row is mutable under the pre-registration's class table or why not). Every field derived from the register, the kit, the kit's run record and the records; the class table is the pre-registration's. Written by tools/run-selfaudit-inventory.js.",
  "name": "selfaudit",
  "phase": 1,
- "generated": "2026-11-17T07:32:41.341Z",
- "git": "7b4b0e34",
+ "generated": "2026-12-02T14:58:47.348Z",
+ "git": "3da4ef5c",
  "preregistration": {
   "path": "notes/selfaudit-preregistration-2026-10-20.md",
   "sha256": "42cb1d13ad334e63d3f2bcb5c85c54b5f92aad4df4b42d495fa590bb0e707ae2"
@@ -20,7 +20,7 @@
   },
   "kit": {
    "path": "corpus/rerun-kit.json",
-   "sha256": "4e6970575715f889f7ffedc176ad4e838912beb808f07244967c1d53114fe50e",
+   "sha256": "485095e900baa15bdb492bd92b724bee7d329f8ef3dc77fab84e85d45dccf343",
    "entries": 35
   },
   "run": {
@@ -1242,7 +1242,7 @@
    "rederive": "python3 -I tools/wsp-baseline.py --check",
    "verifier": null,
    "second": "node tools/wsp-grade-second.js --check",
-   "needs": "python3 standard library; the cached generations under corpus/wsp/.cache/baseline-runs; node for the second grader",
+   "needs": "python3 standard library; the MATH-500 answer file, which every run grades against (its source, place and sha256 in corpus/wsp/PINS.json), and the cached generations (pinned in corpus/wsp/baseline-runs/), neither in the repository; without the generations, the pins and the grader are checked; node for the second grader",
    "timed": {
     "rederive": {
      "seconds": 3,
