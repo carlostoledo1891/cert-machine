@@ -23,7 +23,9 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
 - Next, in order:
   1. **His:** the sealed draw — every agent session closed, then `bash instruments/weight-edits/sealed-draw.sh`
      (two packages, two passphrases of seven or more words, kept apart).
-  2. **His:** the RunPod top-up (balance US$10.09 on 1 Dec; session 1a needs US$37 or more at create).
+  2. DONE 2 Dec: the RunPod top-up. Balance US$160.09 (read 17:2x UTC, no pod). His word: try to fit the whole
+     program inside it; he tops up again if needed. The sealed ceilings add to US$262 (dev 95, session 2 110,
+     session 3 57): they are maxima. After session 1a, project the rest from its measured cost and tell him.
   3. Desk: verify and commit `corpus/weight-edits/SEALED.json` and the two `.tar.enc` packages (explicit files), stamp,
      push; read the balance and the H200 price; create session 1a (ceiling US$32). The desk's pull-and-balance loop and
      `spend.json` are not built yet; `run.sh`, `setup.sh` and the torch reader have never run on a pod.
