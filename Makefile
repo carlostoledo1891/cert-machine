@@ -203,19 +203,19 @@ test:
 	@printf "%-30s " "ETH Hawkley statement checks"; $(NODE) tools/eth-hawkley-gates.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
 	@printf "%-30s " "ETH Hawkley record"; $(NODE) tools/record-eth-hawkley.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
 	@printf "%-30s " "ETH Hawkley heavy link"; $(NODE) tools/record-eth-hawkley-heavy.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
-	@printf "%-30s " "ZQ lane 1 recount"; $(NODE) tools/zq-recount.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
-	@printf "%-30s " "ZQ lane 2 towers"; $(NODE) tools/zq-tower.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
-	@printf "%-30s " "ZQ lane 3 finite suites"; $(NODE) tools/zq-finite.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
-	@printf "%-30s " "ZQ lane 3 v2 (Issue 3 note)"; $(NODE) tools/zq-finite-v2.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
+	@printf "%-30s " "ZQ lane 1 recount"; if tools/lib/absent.js tools/zq-recount.js >/dev/null; then echo "SKIP (clone absent)"; else $(NODE) tools/zq-recount.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }; fi
+	@printf "%-30s " "ZQ lane 2 towers"; if tools/lib/absent.js tools/zq-tower.js >/dev/null; then echo "SKIP (clone absent)"; else $(NODE) tools/zq-tower.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }; fi
+	@printf "%-30s " "ZQ lane 3 finite suites"; if tools/lib/absent.js tools/zq-finite.js >/dev/null; then echo "SKIP (clone absent)"; else $(NODE) tools/zq-finite.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }; fi
+	@printf "%-30s " "ZQ lane 3 v2 (Issue 3 note)"; if tools/lib/absent.js tools/zq-finite-v2.js >/dev/null; then echo "SKIP (clone absent)"; else $(NODE) tools/zq-finite-v2.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }; fi
 	@printf "%-30s " "C51 replay (PR #184)"; $(NODE) tools/c51-replay.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
 	@printf "%-30s " "claims intake #3-#6"; $(NODE) tools/record-claims-intake.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
 	@printf "%-30s " "claims intake #7"; $(NODE) tools/record-claims-intake-7.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
-	@printf "%-30s " "ZQ H2 attempt"; $(NODE) tools/zq-h2.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
-	@printf "%-30s " "ZQ lane 4 Lean replay"; $(NODE) tools/record-zq-lean-replay.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
-	@printf "%-30s " "ZQ Track B decision"; $(NODE) tools/record-zq-trackb.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
-	@printf "%-30s " "ZQ Version 4 quartic"; $(NODE) tools/zq-v4.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
-	@printf "%-30s " "ZQ Freer stack (finite)"; $(NODE) tools/zq-freer.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
-	@printf "%-30s " "ZQ Freer rows (sum of squares)"; $(NODE) tools/zq-freer-rows.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
+	@printf "%-30s " "ZQ H2 attempt"; if tools/lib/absent.js tools/zq-h2.js >/dev/null; then echo "SKIP (clone absent)"; else $(NODE) tools/zq-h2.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }; fi
+	@printf "%-30s " "ZQ lane 4 Lean replay"; if tools/lib/absent.js tools/record-zq-lean-replay.js >/dev/null; then echo "SKIP (clone absent)"; else $(NODE) tools/record-zq-lean-replay.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }; fi
+	@printf "%-30s " "ZQ Track B decision"; if tools/lib/absent.js tools/record-zq-trackb.js >/dev/null; then echo "SKIP (clone absent)"; else $(NODE) tools/record-zq-trackb.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }; fi
+	@printf "%-30s " "ZQ Version 4 quartic"; if tools/lib/absent.js tools/zq-v4.js >/dev/null; then echo "SKIP (clone absent)"; else $(NODE) tools/zq-v4.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }; fi
+	@printf "%-30s " "ZQ Freer stack (finite)"; if tools/lib/absent.js tools/zq-freer.js >/dev/null; then echo "SKIP (clone absent)"; else $(NODE) tools/zq-freer.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }; fi
+	@printf "%-30s " "ZQ Freer rows (sum of squares)"; if tools/lib/absent.js tools/zq-freer-rows.js >/dev/null; then echo "SKIP (clone absent)"; else $(NODE) tools/zq-freer-rows.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }; fi
 	@printf "%-30s " "Erdős #488 certification"; $(NODE) tools/record-erdos488.js --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
 	@printf "%-30s " "Lean intake: the spec format"; $(NODE) tools/check-intake-specs.js >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }
 	@printf "%-30s " "Lean intake: Erdős #488"; $(NODE) tools/lean-intake.js record erdos-488 --check >/dev/null 2>&1 && echo PASS || { echo FAIL; touch .test-failed; }

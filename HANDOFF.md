@@ -89,7 +89,26 @@ K2, C5 and KR), the bridge waiter p3 and the con-leche waiter p4. The clean pod 
 
 **RUNNING POD (2026-11-20 22:04 UTC): phden71h9yeked** (alpoge-grh-build-2026-11-20, cpu3m 32 vCPU / 256 GB, US$1.76/h, EU-RO-1) — the build of Alpöge's Lean release (notes/alpoge-grh-preregistration-2026-11-20.md, amendments A1–A11). B1 PASSED 16:55 UTC 11-21 (exit 0, 183,903 jobs, 175,188 oleans, no sorry); phase 2 restarted 17:01 under amendment A13 (challenge gate on the compiled files; log part 1 kept as _phase.log.part1); the bridge (p3) and con-leche (p4) waiters restarted with it. DELETE it when the build and the checks are pulled home; after a session restart, list pods first. Release (his answers, current): public channels only, each text on his word — one post on the Lean Zulip thread Tao's 11-20 post names, a comment on Tao's post, one X post; no Alpöge heads-up, no Palomar; announce our work with full credits, never "a replication" (A8); ceiling US$150. The page is LIVE and LISTED as a draft since 2026-11-21 03:39 UTC (e03c61a5, his word: "Listed now", no posts until final, refresh at milestones): tools/build-report-alpoge-grh.js → /reports/alpoge-grh.html; each milestone = pull, check-alpoge-grh.py --write, a dated line in corpus/alpoge-grh/page-log.json (the builder refuses if its count differs), make page R=alpoge-grh, commit, push; FINAL=1 refuses pending rows. STAGE 2 (his word 2026-11-21 ~03:20 UTC: "Two stages and let's wait for the full verifications to discuss again"): after the verification release, discuss — nothing before — the extension that organises and fills the gaps of the three 2026 claims (Alpöge, Masullo, Nielsen–Semita) as a report + paper + repo, with claimbox (its own session), the Lean intake and cert-machine; candidate items: ζ/L-function definition fidelity in Lean, con-leche as a third kernel on our export, a closure-only rebuild of the proof, a universe-level census, the Nielsen–Semita Lean intake (57ea6117), adopting instruments/rh-comparison/ (untracked, built by another session 11-21 ~03:00 UTC on Lean 4.35.0 — port to the release pin + our judges + an Astra red-team before any citation); pre-register it as A12 before anything runs.
 
-## TASKS BACKLOG — the standing menu (updated 2026-12-01 ~20:45 UTC)
+## TASKS BACKLOG — the standing menu (updated 2026-12-02 ~15:02 UTC)
+
+UPDATE 2026-12-02 ~15:02 UTC — HOUSEKEEPING, Phase 0 of five (operator: "a cleanup and housekeeping session"; the plan and its evidence
+  are in the private note notes/housekeeping-plan-2026-12-02.md; he approved Phase 0 only, and two directions):
+  MEASURED: `make test` serial = 42 min, 251 lines, 16 RED on main (10 ZQ rows whose claimant clones were no longer on the
+    disk; 3 self-audit rows, stale since a one-line prose edit to corpus/rerun-kit.json on 23 Nov; wiring; measure; grammar).
+  DONE: 8 local refs/codex snapshot refs deleted + gc (.git 2.8 → 1.1 GB; nothing on origin pointed at them) · 39 empty
+    .lock.* files, .census-high.log, COLD-START.md and 10 tools referenced nowhere removed · `**/.lock.*` and astra.log
+    ignored · the ZQ rows are SKIPPED when their clone is absent (ONE rule, tools/lib/absent.js, asked by
+    tools/run-batteries.js and by make test; the ZQ tools are untouched because each record pins its tool's sha256) ·
+    the self-audit re-pinned (run-selfaudit.js --repin now moves the kit digest too; no measurement touched) ·
+    instruments/delta3/strict.js registered in build-control (it ran in make test only) · the pill radius on
+    /delta3-hol4/ takes its token.
+  KNOWN RED, left for Phase 2 by his decision ("page-quality checks become reports that never block"): measure
+    (/swell/ @390 reads 6 or 7 spines depending on the network, a flake) and grammar (unstanding 38, baseline 36).
+  NEXT (each waits for his go): Phase 1 rules as guides (short CLAUDE.md, guide files, this file as a NOW page, the
+    memory index) · Phase 2 fast edit loop (no git hash in footers, gates only on pages that moved, one battery list,
+    one page registry, page-quality checks as reports) · Phase 3 records that do not cascade (stamps outside pinned
+    bytes, one pin module, a battery result cache) · Phase 4 growth (a lane is one folder with a manifest; big run
+    outputs as release assets with a sha256 manifest). No history rewrite in any phase.
 
 UPDATE 2026-12-01 ~20:45 UTC — WEIGHT-EDIT LANE, the session's only focus (operator: "Full focus on Weight-edit lane"):
   RULES SEALED (notes/weight-edits-2026-11-29/PREREG-draft.md + .ots; code CODE.sha256 899da25c…; template 41a05dea…;

@@ -28,6 +28,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const cp = require('child_process');
+const ABSENT = require('./lib/absent');
 const ROOT = path.resolve(__dirname, '..');
 const TIMES = path.join(ROOT, '.battery-times.json');
 
@@ -42,6 +43,10 @@ const clock = (b) => (past[b.n] ? Math.max(180, 5 * past[b.n]) : 1800);
 
 function run(b, cap) {
   return new Promise((resolve) => {
+    /* inputs that live outside this repository and are not on this machine (tools/lib/absent.js): the row is not run,
+       ok is null — neither green nor red — and it is never run again alone */
+    const gone = ABSENT.missing(b.argv[0]);
+    if (gone.length) return resolve({ ok: null, status: 'skipped', tail: 'SKIPPED, not re-derived on this machine: absent ' + gone.join(', '), secs: 0 });
     const t = Date.now();
     /* detached: the battery leads its own process group, so a kill reaches the children it is waiting on */
     const ch = cp.spawn(b.py ? 'python3' : process.execPath, b.argv, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
@@ -71,13 +76,13 @@ async function pool(idx, jobs) {
   const all = list.map((_, i) => i);
   const alone = all.filter((i) => drivesChrome(list[i]));
   const res = await pool(all.filter((i) => !alone.includes(i)), JOBS);
-  for (const i of Object.keys(res).map(Number).filter((i) => !res[i].ok)) {   /* rule 2: a red is re-run alone */
+  for (const i of Object.keys(res).map(Number).filter((i) => res[i].ok === false)) {   /* rule 2: a red is re-run alone */
     const solo = await run(list[i], 2 * clock(list[i]));
     res[i] = Object.assign(solo, { solo: true, raced: solo.ok });
   }
   for (const i of alone) {   /* rule 2 for the Chrome gates too: a red is run once more, and the second run is the verdict */
     let r = await run(list[i], 2 * clock(list[i]));
-    if (!r.ok) { const again = await run(list[i], 2 * clock(list[i])); r = Object.assign(again, { raced: again.ok }); }
+    if (r.ok === false) { const again = await run(list[i], 2 * clock(list[i])); r = Object.assign(again, { raced: again.ok }); }
     res[i] = Object.assign(r, { solo: true });
   }
   const times = Object.assign({}, past);

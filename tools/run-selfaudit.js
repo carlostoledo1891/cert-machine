@@ -175,13 +175,17 @@ if (REPIN) {
   if (!fs.existsSync(recPath)) die('no run record on disk to repin: ' + recPath);
   if (stale.length) die('an input is not at the inventory\'s pin (regenerate the inventory first): ' + stale.join(', '));
   const have = JSON.parse(fs.readFileSync(recPath, 'utf8'));
-  const before = { preregistration: have.preregistration.sha256, inventory: have.inventory.sha256, recordPins: have.inputs.recordPins };
+  const before = { preregistration: have.preregistration.sha256, inventory: have.inventory.sha256, kit: have.inputs.kit.sha256, recordPins: have.inputs.recordPins };
   have.preregistration = { path: NOTE, sha256: pins.note };
   have.inventory = { path: INV, sha256: sha(INV) };
   have.inputs.register = { path: REGISTER, sha256: pins.register, rows: R.rows.length };
+  /* the kit digest moves too (2026-12-02): a kit edited in prose only (a `needs` line) left this record unpinnable, since
+     --append refuses commands that already have their pairs. --check's rule is what keeps this honest and is unchanged:
+     every command of the kit as it is now must have its measured pairs in this record. The old digest is kept below. */
+  have.inputs.kit = { path: KITPATH, sha256: pins.kit, entries: KIT.entries.length };
   have.inputs.recordPins = pins.records;
   const movedRecords = Object.keys(pins.records).filter((k) => before.recordPins[k] !== pins.records[k]);
-  have.repinned = (have.repinned || []).concat([{ at: new Date().toISOString(), git, why, before: { preregistration: before.preregistration, inventory: before.inventory, recordsMoved: movedRecords.map((k) => ({ record: k, from: before.recordPins[k], to: pins.records[k] })) }, after: { preregistration: pins.note, inventory: sha(INV) } }]);
+  have.repinned = (have.repinned || []).concat([{ at: new Date().toISOString(), git, why, before: { preregistration: before.preregistration, inventory: before.inventory, kit: before.kit, recordsMoved: movedRecords.map((k) => ({ record: k, from: before.recordPins[k], to: pins.records[k] })) }, after: { preregistration: pins.note, inventory: sha(INV) } }]);
   fs.writeFileSync(recPath, JSON.stringify(have, null, 1) + '\n');
   log('repinned ' + recPath + ': the note ' + before.preregistration.slice(0, 12) + '… → ' + pins.note.slice(0, 12) + '…, the inventory ' + before.inventory.slice(0, 12) + '… → ' + sha(INV).slice(0, 12) + '…, records moved: ' + (movedRecords.join(', ') || 'none') + '; no measurement touched');
   process.exit(0);

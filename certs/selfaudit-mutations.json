@@ -17,7 +17,7 @@
  },
  "inventory": {
   "path": "certs/selfaudit-inventory.json",
-  "sha256": "918a6b9b360e678b285f7670971341b6c53dea617a6daabb21d7b62a3156b1de"
+  "sha256": "46a5471572c0e37aa40488f1860945d55a8e71e9ff063c7149732228d7fe1013"
  },
  "inputs": {
   "register": {
@@ -29897,6 +29897,20 @@
    "after": {
     "preregistration": "42cb1d13ad334e63d3f2bcb5c85c54b5f92aad4df4b42d495fa590bb0e707ae2",
     "inventory": "918a6b9b360e678b285f7670971341b6c53dea617a6daabb21d7b62a3156b1de"
+   }
+  },
+  {
+   "at": "2026-12-02T14:58:47.519Z",
+   "git": "3da4ef5c",
+   "why": "corpus/rerun-kit.json changed on 2026-11-23 in one line of prose: the 'needs' text of the WSP record, corrected after an outside re-run of the kit. No row, verdict, command, measurement or mutant changed. The inventory was re-derived on 2026-12-02 and the pins moved to it (housekeeping: the three self-audit checks had been red since that edit).",
+   "before": {
+    "preregistration": "42cb1d13ad334e63d3f2bcb5c85c54b5f92aad4df4b42d495fa590bb0e707ae2",
+    "inventory": "918a6b9b360e678b285f7670971341b6c53dea617a6daabb21d7b62a3156b1de",
+    "recordsMoved": []
+   },
+   "after": {
+    "preregistration": "42cb1d13ad334e63d3f2bcb5c85c54b5f92aad4df4b42d495fa590bb0e707ae2",
+    "inventory": "46a5471572c0e37aa40488f1860945d55a8e71e9ff063c7149732228d7fe1013"
    }
   }
  ],
