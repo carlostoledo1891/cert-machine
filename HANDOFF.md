@@ -11,15 +11,9 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-02 ~19:04 UTC.
+Updated 2026-12-02 ~21:47 UTC.
 
-**A POD IS BILLING: `v2vs98piksq7e2`** (weight-edits session 1a; one H200 SXM, secure, US-NC-1, US$5.29/h; created
-2 Dec 18:04:03 UTC; AUDIT_SHA bffa366e; ceiling US$32). It stops itself at its deadline, epoch 1796255510
-(2 Dec 23:51:50 UTC), and deletes itself 840 s later; the desk deletes it when the phase is `complete`, or at the
-deadline + 900 s. Pull: `python3 tools/weight-edits-watch.py v2vs98piksq7e2 corpus/weight-edits/runs/1a --deadline
-1796255510` (one pull per 5 minutes; it exits when the desk has something to do; read the RunPod balance at each
-exit). After the last pull: delete the pod, confirm with `get-pod` (404), read the billing, write
-`corpus/weight-edits/spend.json` (`{ "pods": [{ "usd", "session", "pod" }] }`), then `record.py dev`.
+No pod is alive (session 1a's was deleted on 2 Dec at 21:44:50 UTC, confirmed 404).
 
 ## In hand
 
@@ -41,13 +35,15 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
      and `test-2.tar.enc` are committed with the OpenTimestamps proof `SEALED.json.ots` (pending until `ots upgrade`).
      The desk checked what it can without a passphrase: both ciphertexts hash to the record, the draw script is the
      sealed `draw_sets.py` (0c6dab3d…), the dev pin is `dev.json`'s, and the draw is after amendment A1.
-  2. Desk, in hand: session 1a (ceiling US$32, inside the approved budget). Its manifest is
-     `corpus/weight-edits/sessions/1a.json`. Amendment A2 (2 Dec 18:03 UTC, before the create): the six candidate files
-     of 1 Dec carried four desk fields that `family.py` refuses, so the pod would have refused every candidate; they are
-     now the proposers' own bytes (identities and keys unchanged). The balance is read at each hand-back of the desk
-     loop `tools/weight-edits-watch.py`, not at every pull. `run.sh` was rehearsed at the desk against stand-ins
-     (US$0, seal clean); `setup.sh`, the engine and the torch reader still run for the first time on the pod: fix a
-     fault in the same turn. `spend.json` is written when the pod is deleted.
+  2. Session 1a is DONE (2 Dec, 18:04 → 21:44 UTC): seven arms complete (the base 490 answers, R0 and the five
+     round-1 slots 245 each), no arm refused, P2 and K6 passed for all six, the seal re-hashed clean at the desk
+     (128 files). Run folder `corpus/weight-edits/runs/1a/`; billed US$19.33 of the US$32 ceiling
+     (`corpus/weight-edits/spend.json`; RunPod's billing read lagged at the delete: read it again and correct the row
+     if it differs). The hourly bill is US$5.314 with the 160 GB disk, not the catalog's 5.29: use 5.32 for the next
+     create. Amendment A2 (before the create) is in the rules. Next, the desk: `record.py dev` →
+     `certs/weight-edits-dev.json` (with its shelf row), the dev-A packets, the page refresh; then agent round 2
+     (one Claude subagent, one Astra, four slots, no pod alive); then session 1b (his picks, 2 Dec: 1b before 1c, and
+     1b starts the same night). After 1b's S82 calibration: the projection for session 2, to him, before any create.
   3. The lane page `/weight-edits/` is live but UNLISTED (his go, 2 Dec 19:04 UTC): not in the sitemap, the reports
      index or any hub. Refresh it when the lane's state moves: `node tools/weight-edits-live-records.js` (add
      `--log "…"` only when a stage, a count, a seal or the billed total changed), `node tools/build-weight-edits-live.js`,

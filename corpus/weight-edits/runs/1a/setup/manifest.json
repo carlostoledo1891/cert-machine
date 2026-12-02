@@ -1,0 +1,138 @@
+{
+ "kind": "1a",
+ "session": "1a",
+ "cap_usd": 32,
+ "note": "session 1a of the weight-edits lane (notes/weight-edits-2026-11-29/PREREG-draft.md, 'Cost and stop rules'): the base on dev-A + dev-B at S32, then R0 and agent round 1's five slots on dev-A at S32, in corpus/weight-edits/ROUND1-SLOTS.json's order. Nothing has been screened before this session, so 'screened' is empty. 'proposals' is left empty on purpose: the slot rule already removed round 1's equal-effect proposal (astra-r1-3 = claude-r1-1), and the planner would otherwise refuse claude-r1-1 as a duplicate of a proposal that is not in the queue; the committed proposals enter the duplicate list in session 1c, where the rule A5-5 applies to the self arm.",
+ "sets": {
+  "dev-A": {
+   "file": "corpus/weight-edits/dev-A.jsonl",
+   "sha256": "bbd78b74496ae12eb7b4c186d00da6a4ba57b491a978af65adb36f186bc1ca8f"
+  },
+  "dev-B": {
+   "file": "corpus/weight-edits/dev-B.jsonl",
+   "sha256": "7565187696c63d8019a40f19924e9287552ce4788917582e4c07fe27d8bc5c13"
+  }
+ },
+ "inputs": [
+  {
+   "path": "corpus/weight-edits/dev.json",
+   "sha256": "d95d80b59bc4a2d29c5b50bc416f91dd9685129a3ac64c3f418ade8b4156edbb"
+  },
+  {
+   "path": "corpus/weight-edits/candidates/11b6c22f0523054d4aa7a4ca0b14a4acfab909e275f81339729edba01f07b075.json",
+   "sha256": "0e04e801f512e5354e4c85d78c4ff91225965a1289888ba8db547f2402bf79cf"
+  },
+  {
+   "path": "corpus/weight-edits/candidates/20c69bac49f0d3e99a90f954bd2ef95e922b7a43e291102024ec8187f88983eb.json",
+   "sha256": "0cc1a7af5af9bceceabf4662bae89c9cdbe757cdaf754aa3a3063370a061b0eb"
+  },
+  {
+   "path": "corpus/weight-edits/candidates/6767da2bfa8b98a837d8dd4b13a6a106da42a4a4bd9aa9308225bfbf97abd71f.json",
+   "sha256": "2152082d78a9edd3c4ae28004cbea114a6ffd9903d474d141d08b758f96f56f9"
+  },
+  {
+   "path": "corpus/weight-edits/candidates/c55e540798f5b9dea9425ede1565d75e0e0de241e3ee46bdf426a93f06b8c74a.json",
+   "sha256": "8b37e5bd0aa55547280182da4401957f365c32f15b793f6b39433fba98ef237a"
+  },
+  {
+   "path": "corpus/weight-edits/candidates/172bd9598c607b8a7eb87e1ab70d7c3ba8063afddf7aefb109328220ff15d32a.json",
+   "sha256": "87369bf0fbb9fbb1b17231391c336387686ee077c081659db7194b0d99254496"
+  },
+  {
+   "path": "corpus/weight-edits/candidates/7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d.json",
+   "sha256": "807bb7d58ad1c09b951f084fe941f2b781af38afbc06351e67195d3552b96ba5"
+  }
+ ],
+ "screened": [],
+ "proposals": [],
+ "steps": [
+  {
+   "type": "arm",
+   "label": "base",
+   "weights": "base",
+   "sets": [
+    "dev-A",
+    "dev-B"
+   ],
+   "settings": "S32"
+  },
+  {
+   "type": "arm",
+   "label": "R0",
+   "weights": "candidate",
+   "candidate": "corpus/weight-edits/candidates/11b6c22f0523054d4aa7a4ca0b14a4acfab909e275f81339729edba01f07b075.json",
+   "identity": "11b6c22f0523054d4aa7a4ca0b14a4acfab909e275f81339729edba01f07b075",
+   "sets": [
+    "dev-A"
+   ],
+   "settings": "S32",
+   "arm_of": "agent",
+   "on_not_run": "moves to 1b"
+  },
+  {
+   "type": "arm",
+   "label": "claude-r1-1",
+   "weights": "candidate",
+   "candidate": "corpus/weight-edits/candidates/20c69bac49f0d3e99a90f954bd2ef95e922b7a43e291102024ec8187f88983eb.json",
+   "identity": "20c69bac49f0d3e99a90f954bd2ef95e922b7a43e291102024ec8187f88983eb",
+   "sets": [
+    "dev-A"
+   ],
+   "settings": "S32",
+   "arm_of": "agent",
+   "on_not_run": "moves to 1b"
+  },
+  {
+   "type": "arm",
+   "label": "astra-r1-1",
+   "weights": "candidate",
+   "candidate": "corpus/weight-edits/candidates/6767da2bfa8b98a837d8dd4b13a6a106da42a4a4bd9aa9308225bfbf97abd71f.json",
+   "identity": "6767da2bfa8b98a837d8dd4b13a6a106da42a4a4bd9aa9308225bfbf97abd71f",
+   "sets": [
+    "dev-A"
+   ],
+   "settings": "S32",
+   "arm_of": "agent",
+   "on_not_run": "moves to 1b"
+  },
+  {
+   "type": "arm",
+   "label": "claude-r1-2",
+   "weights": "candidate",
+   "candidate": "corpus/weight-edits/candidates/c55e540798f5b9dea9425ede1565d75e0e0de241e3ee46bdf426a93f06b8c74a.json",
+   "identity": "c55e540798f5b9dea9425ede1565d75e0e0de241e3ee46bdf426a93f06b8c74a",
+   "sets": [
+    "dev-A"
+   ],
+   "settings": "S32",
+   "arm_of": "agent",
+   "on_not_run": "moves to 1b"
+  },
+  {
+   "type": "arm",
+   "label": "astra-r1-2",
+   "weights": "candidate",
+   "candidate": "corpus/weight-edits/candidates/172bd9598c607b8a7eb87e1ab70d7c3ba8063afddf7aefb109328220ff15d32a.json",
+   "identity": "172bd9598c607b8a7eb87e1ab70d7c3ba8063afddf7aefb109328220ff15d32a",
+   "sets": [
+    "dev-A"
+   ],
+   "settings": "S32",
+   "arm_of": "agent",
+   "on_not_run": "moves to 1b"
+  },
+  {
+   "type": "arm",
+   "label": "claude-r1-3",
+   "weights": "candidate",
+   "candidate": "corpus/weight-edits/candidates/7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d.json",
+   "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+   "sets": [
+    "dev-A"
+   ],
+   "settings": "S32",
+   "arm_of": "agent",
+   "on_not_run": "moves to 1b"
+  }
+ ]
+}

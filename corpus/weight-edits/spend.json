@@ -1,0 +1,25 @@
+{
+ "what": "what RunPod charged for the weight-edits lane, one row per pod, create to confirmed delete (notes/weight-edits-2026-11-29/PREREG-draft.md, 'Cost and stop rules')",
+ "pods": [
+  {
+   "session": "1a",
+   "pod": "v2vs98piksq7e2",
+   "usd": 19.33,
+   "usd_source": "the account balance read just before the create (US$160.0929864155) minus the balance read just after the confirmed delete (US$140.7667024115); no other resource was alive on the account between the two reads",
+   "gpu": "NVIDIA H200 (H200 SXM), secure cloud, US-NC-1",
+   "catalog_usd_per_hour": 5.29,
+   "billed_usd_per_full_hour": 5.3139,
+   "billed_note": "RunPod's billing read for the one full hour 19:00-20:00 UTC: GPU 5.2917 + 160 GB of container disk 0.0222; the disk is billed beside the catalog GPU price",
+   "created_utc": "2026-12-02T18:04:03Z",
+   "deleted_utc": "2026-12-02T21:44:50Z",
+   "deleted_note": "the delete call answered 204 between 21:44:47Z and 21:44:55Z by the desk's clock; get-pod answered 404 after it",
+   "ceiling_usd": 32,
+   "phase_at_delete": "complete",
+   "billing_read": {
+    "read_utc": "2026-12-02T21:45:39Z",
+    "total_usd_so_far": 14.451554021681659,
+    "note": "RunPod's per-pod billing read lags the delete (its last bucket then ended at 21:00 UTC); it is read again and this row's usd is replaced by its settled total if the two differ"
+   }
+  }
+ ]
+}
