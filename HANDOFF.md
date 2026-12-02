@@ -11,7 +11,15 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-02 ~18:03 UTC.
+Updated 2026-12-02 ~18:06 UTC.
+
+**A POD IS BILLING: `v2vs98piksq7e2`** (weight-edits session 1a; one H200 SXM, secure, US-NC-1, US$5.29/h; created
+2 Dec 18:04:03 UTC; AUDIT_SHA bffa366e; ceiling US$32). It stops itself at its deadline, epoch 1796255510
+(2 Dec 23:51:50 UTC), and deletes itself 840 s later; the desk deletes it when the phase is `complete`, or at the
+deadline + 900 s. Pull: `python3 tools/weight-edits-watch.py v2vs98piksq7e2 corpus/weight-edits/runs/1a --deadline
+1796255510` (one pull per 5 minutes; it exits when the desk has something to do; read the RunPod balance at each
+exit). After the last pull: delete the pod, confirm with `get-pod` (404), read the billing, write
+`corpus/weight-edits/spend.json` (`{ "pods": [{ "usd", "session", "pod" }] }`), then `record.py dev`.
 
 ## In hand
 
