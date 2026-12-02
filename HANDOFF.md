@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-02 ~17:10 UTC.
+Updated 2026-12-02 ~17:35 UTC.
 
 ## In hand
 
@@ -20,18 +20,30 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
 - Sealed 1 Dec: the rules (`notes/weight-edits-2026-11-29/PREREG-draft.md` + `.ots`), the code
   (`corpus/weight-edits/CODE.sha256`), the public dev draw. Agent round 1 done at US$0 (d22904f31): session 1a's queue
   is base, R0 and five slots (`corpus/weight-edits/ROUND1-SLOTS.json`).
-- Next, in order:
-  1. **His:** the sealed draw — every agent session closed, then `bash instruments/weight-edits/sealed-draw.sh`
-     (two packages, two passphrases of seven or more words, kept apart).
-  2. DONE 2 Dec: the RunPod top-up. Balance US$160.09 (read 17:2x UTC, no pod). His word: try to fit the whole
-     program inside it; he tops up again if needed. The sealed ceilings add to US$262 (dev 95, session 2 110,
-     session 3 57): they are maxima. After session 1a, project the rest from its measured cost and tell him.
-  3. Desk: verify and commit `corpus/weight-edits/SEALED.json` and the two `.tar.enc` packages (explicit files), stamp,
-     push; read the balance and the H200 price; create session 1a (ceiling US$32). The desk's pull-and-balance loop and
-     `spend.json` are not built yet; `run.sh`, `setup.sh` and the torch reader have never run on a pod.
+- Amendment A1 (2 Dec, f7a720b7, before the draw): the rules said the sealed sets' timestamp proves the salt was fixed
+  before any candidate other than R0 existed; round 1's twelve definitions were committed before the draw (the desk's
+  error). What holds: the salt is fixed before any candidate is EVALUATED and before any test answer. The rules as
+  sealed are kept byte for byte in `PREREG-sealed-2026-12-01.md` with their proof; the amended file is stamped again.
+- Money: RunPod balance US$160.09 (2 Dec, no pod). His word: try to fit the whole program inside it; he tops up
+  again if needed. The sealed ceilings add to US$262 (dev 95, session 2 110, session 3 57) and are maxima: after
+  session 1a, project the rest from its measured cost and tell him before session 2.
+- **THE ONLY FOCUS** (his word, 2 Dec: "Weights Lane focused only. We must run and deliver this project as soon as
+  possible"). Next, in order:
+  1. **His, now:** the sealed draw — every agent session closed (this one, any Codex or ChatGPT session), then in a
+     plain Terminal `cd ~/Projects/cert-machine && bash instruments/weight-edits/sealed-draw.sh` (two packages, two
+     passphrases of seven or more words, kept apart, in his password manager). Then a new session: "draw done".
+  2. Desk, at once: verify and commit `corpus/weight-edits/SEALED.json`, `test-1.tar.enc`, `test-2.tar.enc` (explicit
+     files), stamp, push. Read the balance and the H200 price; create session 1a (ceiling US$32, inside the approved
+     budget: no further go needed). The desk's pull-and-balance loop and `spend.json` are not built yet; `run.sh`,
+     `setup.sh` and the torch reader have never run on a pod — expect first-run faults and fix them in the same turn.
+  3. While the pod runs: finish the lane page `/weight-edits/` (live but UNLISTED, his choice). Work in progress is
+     uncommitted in the tree: `tools/weight-edits-live-records.js`, `tools/build-weight-edits-live.js`, a first
+     ungated build in `site/weight-edits/`, one-line edits to the sync script and `tools/check-wiring.js`. The brief,
+     the A1 corrections it still needs and its exact state: the private note
+     `notes/weight-edits-page-brief-2026-12-02.md`. Show him screenshots before the push. On the day the page is
+     LISTED, a heads-up e-mail to the paper's first author (draft here, he sends).
   4. Round 2 (four slots) → sessions 1b (US$35) and 1c (US$28) → freeze `FINALISTS.json` (the second model reads it)
-     → session 2 (US$110, a second top-up) → session 3 (US$57) if anything passes → the outside-replay invitation.
-     The paper's first author is told after a first result (his send).
+     → session 2 (US$110) → session 3 (US$57) if anything passes → the outside-replay invitation.
 
 **Housekeeping** (plan and evidence in the private note `notes/housekeeping-plan-2026-12-02.md`).
 - Phase 0 done 2 Dec (4ab6297e, 10e69e92, 957fd0d0): `.git` 2.8 → 1.1 GB, dead files out, the battery honest
