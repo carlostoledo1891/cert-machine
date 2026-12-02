@@ -32,8 +32,15 @@ const ABSENT = require('./lib/absent');
 const ROOT = path.resolve(__dirname, '..');
 const TIMES = path.join(ROOT, '.battery-times.json');
 
-const list = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
-const JOBS = Math.max(1, Number(process.env.CONTROL_JOBS) || os.cpus().length - 2);
+/* two callers: the control build hands a JSON file of rows and reads JSON back; `make test` runs
+   `node tools/run-batteries.js --test [--only word] [--serial]`, which takes the rows from tools/batteries.js (THE list)
+   and prints one line per battery. --only keeps the rows whose name or script contains the word. */
+const TEST = process.argv.includes('--test');
+const ONLY = (() => { const i = process.argv.indexOf('--only'); return i > 0 ? String(process.argv[i + 1] || '').toLowerCase() : ''; })();
+const list = TEST
+  ? require('./batteries').rows.filter((b) => !ONLY || (b.n + ' ' + b.argv.join(' ')).toLowerCase().includes(ONLY))
+  : JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const JOBS = process.argv.includes('--serial') ? 1 : Math.max(1, Number(process.env.CONTROL_JOBS) || os.cpus().length - 2);
 const past = (() => { try { return JSON.parse(fs.readFileSync(TIMES, 'utf8')); } catch (e) { return {}; } })();
 
 const fileOf = (b) => b.argv.find((a) => /\.(m?js|py)$/.test(a)) || '';
@@ -49,7 +56,7 @@ function run(b, cap) {
     if (gone.length) return resolve({ ok: null, status: 'skipped', tail: 'SKIPPED, not re-derived on this machine: absent ' + gone.join(', '), secs: 0 });
     const t = Date.now();
     /* detached: the battery leads its own process group, so a kill reaches the children it is waiting on */
-    const ch = cp.spawn(b.py ? 'python3' : process.execPath, b.argv, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+    const ch = cp.spawn(b.bin ? path.join(ROOT, b.bin) : b.py ? 'python3' : process.execPath, b.argv, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
     let out = '', hung = false;
     const keep = (d) => { out += d; if (out.length > 65536) out = out.slice(-32768); };
     ch.stdout.on('data', keep); ch.stderr.on('data', keep);
@@ -57,7 +64,10 @@ function run(b, cap) {
     const kill = setTimeout(() => { hung = true; try { process.kill(-ch.pid, 'SIGKILL'); } catch (e) { ch.kill('SIGKILL'); } }, cap * 1000);
     ch.on('close', (status) => {
       clearTimeout(kill);
-      resolve({ ok: !hung && status === 0, status: hung ? 'killed after ' + cap.toFixed(0) + ' s' : status,
+      /* the verdict is the exit status (tools/lib/verdict.js): 0 green; 3 = no fact failed and a page-quality measure
+         moved — still green, flagged `moved` so the caller prints the report; 77 = the tool skipped itself; else red */
+      const okv = hung ? false : status === 0 || status === 3 ? true : status === 77 ? null : false;
+      resolve({ ok: okv, moved: !hung && status === 3, status: hung ? 'killed after ' + cap.toFixed(0) + ' s' : status,
         tail: out.trim().split('\n').slice(-8).join('\n      '), secs: (Date.now() - t) / 1000 });
     });
   });
@@ -88,5 +98,17 @@ async function pool(idx, jobs) {
   const times = Object.assign({}, past);
   for (const i of all) if (res[i].ok) times[list[i].n] = +res[i].secs.toFixed(1);   /* a red's clock is not its time */
   try { fs.writeFileSync(TIMES, JSON.stringify(times, null, 1) + '\n'); } catch (e) { /* a clock, not a record */ }
-  process.stdout.write(JSON.stringify(all.map((i) => res[i])));
+  if (!TEST) { process.stdout.write(JSON.stringify(all.map((i) => res[i]))); return; }
+  /* --test: one line per battery in the list's order, the reason under every red, moved measure or skip, then the count */
+  const word = (r) => (r.ok === null ? 'SKIP' : r.ok === false ? 'FAIL' : r.moved ? 'NOTE' : r.raced ? 'PASS (red once, green alone)' : 'PASS');
+  for (const i of all) {
+    const r = res[i];
+    console.log(list[i].n.padEnd(58).slice(0, 58) + ' ' + word(r));
+    if (r.ok !== true || r.moved) console.log('      ' + (r.ok === null ? String(r.tail).split('\n').pop().trim() : r.tail));
+  }
+  const count = (f) => all.filter((i) => f(res[i])).length;
+  const red = count((r) => r.ok === false);
+  console.log('\nmake test: ' + all.length + ' batteries · ' + count((r) => r.ok === true) + ' green (' + count((r) => r.moved) + ' with a measure moved: a report, not a failure) · '
+    + count((r) => r.ok === null) + ' skipped · ' + red + ' RED' + (red ? '; exit 1' : ''));
+  process.exit(red ? 1 : 0);
 })();

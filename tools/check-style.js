@@ -63,7 +63,13 @@
    WHAT IT DOES NOT MEASURE. SVG presentation attributes (font-size="12",
    stroke-width="1.5") are the mark's own geometry, read by the render gate,
    not styles. Vendored stylesheets (the apps' vendor folders) are somebody else's.
-   A hairline (1px) is a mark, not spacing; 0 is not a literal.            */
+   A hairline (1px) is a mark, not spacing; 0 is not a literal.
+
+   FACTS AND MEASURES (2026-12-02, tools/lib/verdict.js; the operator's decision: page-quality checks report, real
+   faults block). FACT, exit 1: a page gained an UNRESOLVED var(--x) — a custom property used and defined nowhere,
+   on a recorded page (more names than its row allows) or on a page with no row at all — and a red control that does
+   not fire. MEASURE, exit 3, printed as `note`: every other ratchet — attrs, decls, fallbacks, blocks, literals —
+   and a page missing from, or a row extra in, the baseline. `--accept`, `--accept-worse` and `--report` are as before. */
 'use strict';
 
 const fs = require('fs');
@@ -74,14 +80,18 @@ const SITE = path.join(ROOT, 'site');
 const { skipDir } = require(path.join(ROOT, 'design', 'zones.js'));   /* site/machinidae/ and any other foreign zone: never measured */
 const BASELINE = path.join(ROOT, 'design', 'style-baseline.json');
 const METRICS = ['attrs', 'decls', 'unresolved', 'fallbacks', 'blocks', 'literals'];
+const V = require('./lib/verdict');
+const FACT_METRIC = 'unresolved';   /* the one ratchet that is a fact: the property silently takes its initial value */
 
 const argv = process.argv.slice(2);
 const MODE = argv.includes('--accept') ? 'accept' : argv.includes('--report') ? 'report' : 'gate';
 const ACCEPT_WORSE = argv.includes('--accept-worse');
 
-let checks = 0, fails = 0, reds = 0, redTotal = 0;
+let checks = 0, fails = 0, moved = 0, reds = 0, redTotal = 0;
 const ok = (name, detail) => { checks++; console.log('  ok  ' + String(checks).padStart(2) + '  ' + name + (detail ? '   ' + detail : '')); };
 const bad = (name, detail) => { checks++; fails++; console.log('  FAIL ' + String(checks).padStart(2) + '  ' + name + '\n        ' + detail); };
+/* a measure off its baseline: the same line, the word `note` where a fact prints FAIL; it never blocks */
+const note = (name, detail) => { checks++; moved++; console.log('  note ' + String(checks).padStart(2) + '  ' + name + '\n        ' + detail); };
 const red = (name, fired) => {
   redTotal++;
   if (fired) { reds++; console.log('       RED ok    ' + name); }
@@ -190,19 +200,23 @@ function literalCount(css) {
 
 /* ------------------------------------------------------------ the ratchet -- */
 function diff(list, now, base) {
-  const worse = [], better = [], missing = [], stale = [];
+  /* `worse` is every number that grew (what --accept refuses, as before). `broken` is its FACT half: an unresolved
+     name gained, where a page or a number with no row is allowed none. `drifted` is the rest, the measures. */
+  const worse = [], better = [], missing = [], stale = [], broken = [], drifted = [];
   for (const rel of list) {
-    if (!base[rel]) { missing.push(rel); continue; }
+    if (!base[rel]) { missing.push(rel); if (now[rel][FACT_METRIC] > 0) broken.push(rel + '  ' + FACT_METRIC + ' (no row) 0 -> ' + now[rel][FACT_METRIC]); continue; }
     for (const m of METRICS) {
       const c = now[rel][m], p = base[rel][m];
-      if (p === undefined) { missing.push(rel + '.' + m); continue; }
-      if (c > p) worse.push(rel + '  ' + m + ' ' + p + ' -> ' + c);
+      if (p === undefined) { missing.push(rel + '.' + m); if (m === FACT_METRIC && c > 0) broken.push(rel + '  ' + m + ' (no number) 0 -> ' + c); continue; }
+      if (c > p) { const line = rel + '  ' + m + ' ' + p + ' -> ' + c; worse.push(line); (m === FACT_METRIC ? broken : drifted).push(line); }
       else if (c < p) better.push(rel + '  ' + m + ' ' + p + ' -> ' + c);
     }
   }
   for (const rel of Object.keys(base)) if (!list.includes(rel)) stale.push(rel);
-  return { worse, better, missing, stale };
+  return { worse, better, missing, stale, broken, drifted };
 }
+/* the exit status of a ratchet reading alone (tools/lib/verdict.js): 1 when a fact failed, 3 when only measures moved */
+const ratchetStatus = (d) => V.status(d.broken.length, d.drifted.length + d.missing.length + d.stale.length);
 
 /* every built page, found rather than listed; vendored sheets are not pages */
 function pages() {
@@ -261,8 +275,17 @@ function redControls() {
   red('a number that grew is caught', diff(['a.html'], grew, clean).worse.length === METRICS.length);
   red('a built page missing from the baseline is caught', diff(['a.html', 'b.html'], { 'a.html': clean['a.html'], 'b.html': clean['a.html'] }, clean).missing.length === 1);
   red('a baseline row with no page behind it is caught', diff([], {}, clean).stale.length === 1);
+  /* 2026-12-02: which of those is a fact and which a measure */
+  const one = (m) => ({ 'a.html': Object.assign({}, clean['a.html'], { [m]: 4 }) });
+  red('an unresolved token gained is a FACT (the ratchet reads exit 1)', ratchetStatus(diff(['a.html'], one('unresolved'), clean)) === V.FAILED);
+  red('an unresolved token on a page with no row is a FACT', ratchetStatus(diff(['a.html', 'b.html'], { 'a.html': clean['a.html'], 'b.html': clean['a.html'] }, clean)) === V.FAILED);
+  red('an inline style, a fallback, a stylesheet or a literal gained is a MEASURE alone (exit 3, not 1)',
+    METRICS.filter((m) => m !== FACT_METRIC).every((m) => ratchetStatus(diff(['a.html'], one(m), clean)) === V.MOVED));
+  const zero = { 'b.html': Object.fromEntries(METRICS.map((m) => [m, 0])) };
+  red('a page missing from the baseline with nothing unresolved, and a row with no page, are MEASURES alone',
+    ratchetStatus(diff(['a.html', 'b.html'], Object.assign({}, clean, zero), clean)) === V.MOVED && ratchetStatus(diff([], {}, clean)) === V.MOVED);
   const same = diff(['a.html'], clean, clean);
-  if (!same.worse.length && !same.missing.length && !same.stale.length) ok('an unchanged page passes the ratchet');
+  if (!same.worse.length && !same.missing.length && !same.stale.length && ratchetStatus(same) === V.OK) ok('an unchanged page passes the ratchet');
   else bad('an unchanged page passes the ratchet', JSON.stringify(same));
 }
 
@@ -293,7 +316,7 @@ function main() {
   }
 
   const base = fs.existsSync(BASELINE) ? JSON.parse(fs.readFileSync(BASELINE, 'utf8')) : { pages: {} };
-  const { worse, better, missing, stale } = diff(list, now, base.pages || {});
+  const { worse, better, missing, stale, broken, drifted } = diff(list, now, base.pages || {});
 
   if (MODE === 'accept') {
     if (worse.length && !ACCEPT_WORSE) {
@@ -317,22 +340,27 @@ function main() {
   }
 
   console.log('-- the ratchet');
-  if (missing.length) bad('every built page is in the baseline',
+  if (missing.length) note('every built page is in the baseline',
     missing.length + ' unrecorded: ' + missing.slice(0, 6).join(', ') + (missing.length > 6 ? ' …' : '')
     + '\n        run: node tools/check-style.js --accept');
   else ok('every built page is in the baseline', '[' + list.length + ' pages]');
-  if (stale.length) bad('every baseline row has a page behind it', stale.length + ' with no page: ' + stale.slice(0, 6).join(', '));
+  if (stale.length) note('every baseline row has a page behind it', stale.length + ' with no page: ' + stale.slice(0, 6).join(', '));
   else ok('every baseline row has a page behind it');
-  if (worse.length) bad('no page gained an inline style, an unresolved token, a fallback, a stylesheet or a literal',
-    worse.length + ' regression(s):\n        ' + worse.slice(0, 12).join('\n        ') + (worse.length > 12 ? '\n        …' : ''));
-  else ok('no page gained an inline style, an unresolved token, a fallback, a stylesheet or a literal',
-    '[' + (list.length * METRICS.length) + ' numbers]');
+  /* the fact first: a var(--x) defined nowhere */
+  if (broken.length) bad('no page gained an unresolved token',
+    broken.length + ' regression(s):\n        ' + broken.slice(0, 12).map((l) => l + '   ' + (detail[l.split('  ')[0]] || { unresolved: [] }).unresolved.join(' ')).join('\n        ') + (broken.length > 12 ? '\n        …' : ''));
+  else ok('no page gained an unresolved token', '[' + list.length + ' numbers]');
+  if (drifted.length) note('no page gained an inline style, a fallback, a stylesheet or a literal',
+    drifted.length + ' regression(s):\n        ' + drifted.slice(0, 12).join('\n        ') + (drifted.length > 12 ? '\n        …' : ''));
+  else ok('no page gained an inline style, a fallback, a stylesheet or a literal',
+    '[' + (list.length * (METRICS.length - 1)) + ' numbers]');
   if (better.length) console.log('       ' + better.length + ' number(s) IMPROVED — `--accept` to lock them in:\n         '
     + better.slice(0, 8).join('\n         ') + (better.length > 8 ? '\n         …' : ''));
 
   console.log('\n  outstanding debt   ' + METRICS.map((m) => m + ' ' + totals[m]).join(' · '));
-  console.log('  ' + checks + ' checks, ' + fails + ' failed · ' + reds + '/' + redTotal + ' red controls fired');
-  process.exit(fails === 0 ? 0 : 1);
+  console.log('  ' + checks + ' checks, ' + fails + ' failed, ' + moved + ' measure' + (moved === 1 ? '' : 's') + ' moved'
+    + (moved && !fails ? ' (a report: exit ' + V.MOVED + ')' : '') + ' · ' + reds + '/' + redTotal + ' red controls fired');
+  V.exit(fails, moved);
 }
 
 main();

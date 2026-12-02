@@ -27,6 +27,8 @@ const NEEDS = {
   'tools/zq-v4.js': () => [V4()],
   'tools/zq-freer.js': () => [path.join(process.env.ZQ_FREER_DIR || scout('freer-2026-11-08'), 'zq.git')],
   'tools/zq-freer-rows.js': () => [process.env.ZQ_FREER_ROWS_DIR || scout('freer-rows-2026-11-11')],
+  /* not a clone but the same rule: the print kit's own venv (`make warrant-mpl-venv` builds it) */
+  'kits/warrant-mpl/tests/test_kit.py': () => [path.join(__dirname, '..', '..', 'kits', 'warrant-mpl', '.venv', 'bin', 'python')],
 };
 /* the outside inputs of a battery that are not on this machine; [] when it has none or all are present */
 const missing = (script) => (NEEDS[script] ? NEEDS[script]() : []).filter((p) => !fs.existsSync(p));

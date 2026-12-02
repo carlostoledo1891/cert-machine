@@ -35,6 +35,12 @@ const T = require(path.join(ROOT, 'design', 'tokens.js'));
 let checks = 0, fails = 0, reds = 0, redTotal = 0;
 const ok = (name, detail) => { checks++; console.log('  ok  ' + String(checks).padStart(2) + '  ' + name + (detail ? '   ' + detail : '')); };
 const bad = (name, detail) => { checks++; fails++; console.log('  FAIL ' + String(checks).padStart(2) + '  ' + name + '\n        ' + detail); };
+/* FACTS AND MEASURES (2026-12-02, tools/lib/verdict.js). The registries, the working tree and the archive are facts:
+   `bad` fails them and the run exits 1. The type system, the palette, the shape scale and the grammar's page rules
+   (legend, reasons, heroes, Tier 1) are page-quality measures: `note` prints them the same way and the run exits 3,
+   a report the build does not stop for. A red control that does not fire is always a failure. */
+let moved = 0;
+const note = (name, detail) => { checks++; moved++; console.log('  note ' + String(checks).padStart(2) + '  ' + name + '\n        ' + detail); };
 const red = (name, fired) => {
   redTotal++;
   if (fired) { reds++; console.log('       RED ok    ' + name); }
@@ -61,14 +67,16 @@ console.log('wiring battery');
    read that size. If one does not, nothing else here is believed, and
    `make materialize` is the fix (reading through the tree pulls it back). */
 {
+  /* BY THE FLAG, NOT BY READING (2026-12-02). This used to read every tracked file whole — 24,350 files, 1.47 GB — on
+     every run, and it ran inside every site sync. The repository left iCloud on 2026-09-06 (it is under ~/Projects),
+     and APFS marks an evicted file with a flag that one `stat` reads without touching its bytes; the ignored corpora
+     below have been checked that way since September. A tree that comes back under a file provider is still caught. */
   const list = cp.execSync('git ls-files -z', { cwd: ROOT, maxBuffer: 1 << 26 }).toString().split('\0').filter(Boolean);
   const evicted = [];
-  for (const f of list) {
-    const p = path.join(ROOT, f);
-    let st; try { st = fs.statSync(p); } catch (e) { continue; }
-    if (!st.isFile() || st.size === 0) continue;
-    if (fs.readFileSync(p).length !== st.size) evicted.push(f);
-  }
+  try {
+    const flags = cp.execSync('xargs -0 stat -f "%f %N"', { cwd: ROOT, input: list.join('\0') + '\0', maxBuffer: 1 << 27, stdio: ['pipe', 'pipe', 'ignore'] }).toString().split('\n');
+    for (const line of flags) { const m = /^(\d+) (.*)$/.exec(line); if (m && (Number(m[1]) & 0x40000000)) evicted.push(m[2]); }
+  } catch (e) { /* a tracked path missing from the working tree makes stat exit non-zero: git status says that, not this check */ }
   /* AND THE IGNORED CORPORA (later the same day): apps/skyaudit/data holds
      2 GB of gitignored day files that its battery reads, and one of them was
      evicted an hour after the tracked tree had been pulled back — 'sp union
@@ -116,85 +124,23 @@ red('a builder missing from `make reports` is caught',
   ['tools/build-report-planted.js'].filter((b) => !reportsTarget.includes(b)).length === 1);
 
 /* ---------------------------------------------------------------- 2 -----
-   The two battery registries agree. `make test` and build-control each hold
-   their own list; the control build prints a green count over ITS list, so a
-   battery present in one and absent from the other makes that count a claim
-   about a set the reader does not have.                                   */
-/* EVERY SCRIPT, NOT ONLY THE ONES NAMED battery (2026-09-05). The pattern used
-   to match files named battery/selftest/test-engine and nothing else, so the
-   cert-unit suite (test.mjs, reds.mjs, editor.test.mjs, replay.mjs), one
-   interval test and two Python verifiers ran in `make test` and never on the
-   control page while this check printed "the same batteries" — and the one
-   row that WAS registered on both sides, concord.mjs, sat in build-control's
-   Python list and was handed to python3, which nothing here could see either.
-   Now: every $(NODE)/$(PY)/python3 script in the Makefile's test target (for-
-   loops expanded, `cd dir && pytest file` resolved) against every script path
-   in build-control's two registries. */
-const batteriesIn = (text) => {
-  const out = new Set();
-  /* one-level for-loop expansion: `for t in a b c; do ... $$t ... done` */
-  let expanded = text;
-  const loop = /for (\w+) in ([^;]+); do([\s\S]*?)done/g;
-  let l;
-  while ((l = loop.exec(text))) for (const it of l[2].trim().split(/\s+/)) expanded += '\n' + l[3].split('$$' + l[1]).join(it);
-  const add = (p) => { if (p && !p.includes('$$')) out.add(p.replace(/^\.\//, '')); };
-  let m;
-  /* `cd dir && python3 -m pytest file` names the file relative to dir: resolve
-     it first, and take the form out of the text so it is not read twice */
-  expanded = expanded.replace(/cd\s+([A-Za-z0-9/_.-]+)\s*&&\s*python3\s+-m\s+pytest\s+([A-Za-z0-9/_.-]+\.py)/g,
-    (_, d, f) => { add(d + '/' + f); return ''; });
-  const run = /(?:\$\((?:NODE|PY)\)|(?<![\w/])python3|(?<![\w/])node)\s+(?:-m\s+pytest\s+)?([A-Za-z0-9/_.$-]+\.(?:m?js|py))/g;
-  while ((m = run.exec(expanded))) add(m[1]);
-  return out;
-};
-/* build-control's registries: the script path inside each entry's argv array,
-   and nothing from its note — a note that says "node test.mjs" is prose */
-const controlScripts = (text) => {
-  const out = new Set();
-  const entry = /\[\s*'(?:[^'\\]|\\.)*',\s*\[([^\]]*)\]/g;   /* the name may carry an escaped quote */
-  let e;
-  while ((e = entry.exec(text))) {
-    const m = /'((?:[A-Za-z0-9_./-]+\/)?[A-Za-z0-9_.-]+\.(?:m?js|py))'/.exec(e[1]);
-    if (m) out.add(m[1].replace(/^\.\//, ''));
-  }
-  return out;
-};
-const testTarget = (() => { const i = MAKE.indexOf('\ntest:'); const rest = MAKE.slice(i + 1); const j = rest.search(/\n[a-z-]+:/); return j < 0 ? rest : rest.slice(0, j); })();
-const registries = (() => { const a = CONTROL.indexOf('const BATTERIES'); const b = CONTROL.indexOf('function bat('); return CONTROL.slice(a, b); })();
-const inMake = batteriesIn(testTarget), inControl = controlScripts(registries);
-const onlyMake = [...inMake].filter((b) => !inControl.has(b)).sort();
-const onlyControl = [...inControl].filter((b) => !inMake.has(b)).sort();
-if (onlyMake.length || onlyControl.length) {
-  bad('`make test` and build-control run the same batteries',
-    (onlyMake.length ? 'in make test only: ' + onlyMake.join(', ') : '')
-    + (onlyMake.length && onlyControl.length ? '\n        ' : '')
-    + (onlyControl.length ? 'in build-control only: ' + onlyControl.join(', ') : ''));
-} else ok('`make test` and build-control run the same batteries', '[' + inMake.size + ' each]');
+   ONE LIST (2026-12-02). `make test` and the control build each held their own list of batteries, and this check
+   existed to keep the two equal (it found instruments/delta3/strict.js in one only, nine days late). Both now read
+   tools/batteries.js, so there is nothing to compare. What is left to measure is whether the list is COMPLETE:
+   every gate in tools/ (check-*.js, found on disk, not written down) is a row of it, and so is every file named
+   battery.* under the instrument trees — a battery nobody runs is the defect this file was written to prevent.     */
+const BATS = require('./batteries').rows;
+const inList = new Set(BATS.map((b) => (b.argv.find((x) => /\.(m?js|py)$/.test(x)) || '').replace(/^\.\//, '')));
+const gates = fs.readdirSync(path.join(ROOT, 'tools')).filter((f) => /^check-.*\.js$/.test(f)).sort();
+const onDisk = cp.execSync('git ls-files -z -- instruments environments labs apps playground machine design', { cwd: ROOT, maxBuffer: 1 << 26 })
+  .toString().split('\0').filter((f) => /(^|\/)battery\.(m?js|py)$/.test(f));
+const NOT_RUN = require('./batteries').NOT_RUN;   /* declared there, each with its reason */
+const unlisted = gates.map((g) => 'tools/' + g).concat(onDisk).filter((f) => !inList.has(f) && !NOT_RUN[f]).sort();
+if (unlisted.length) bad('every gate and every battery file is a row of tools/batteries.js', unlisted.length + ' not run by anything: ' + unlisted.join(', '));
+else ok('every gate and every battery file is a row of tools/batteries.js', '[' + gates.length + ' gates, ' + onDisk.length + ' battery files, ' + BATS.length + ' rows; ' + Object.keys(NOT_RUN).length + ' declared not run]');
 
-red('a battery in one registry and not the other is caught',
-  [...batteriesIn('$(NODE) instruments/planted/battery.js')].filter((b) => !inControl.has(b)).length === 1);
-
-/* ---------------------------------------------------------------- 3 -----
-   This file is itself registered in both places. A wiring check that nothing
-   runs is the defect it was written to prevent.
-
-   GENERALISED 2026-09-04. Checking only THIS file left a hole the size of the
-   defect: check 2's pattern matches files named battery/selftest/test-engine,
-   and the gates in tools/ are named check-*.js, so tools/check-stale-claims.js
-   ran in `make test` and nowhere else — build-control printed a green count
-   over a set that did not include it. The rule is now the same rule check 2
-   applies to batteries: every gate in tools/ is registered in BOTH places, and
-   the list is FOUND on disk rather than written down.                       */
-const gates = fs.readdirSync(path.join(ROOT, 'tools'))
-  .filter((f) => /^check-.*\.js$/.test(f)).sort();
-const unregistered = gates.filter((g) => !(MAKE.includes(g) && CONTROL.includes(g)));
-if (unregistered.length) bad('every tools/check-*.js gate is in both `make test` and build-control',
-  unregistered.map((g) => g + ' — make test: ' + (MAKE.includes(g) ? 'yes' : 'NO')
-    + ' · build-control: ' + (CONTROL.includes(g) ? 'yes' : 'NO')).join('\n        '));
-else ok('every tools/check-*.js gate is in both `make test` and build-control', '[' + gates.length + ' gates]');
-
-red('a gate registered in only one place is caught',
-  ['check-planted.js'].filter((g) => !(MAKE.includes(g) && CONTROL.includes(g))).length === 1);
+red('a gate or battery outside the list is caught',
+  ['tools/check-planted.js', 'instruments/planted/battery.js'].filter((f) => !inList.has(f)).length === 2);
 
 /* ---------------------------------------------------------------- 4 -----
    No built page declares a literal font stack outside the :root block.
@@ -271,7 +217,7 @@ walk('site/instruments');
 
 const offences = [];
 for (const p of pages) offences.push(...fontOffences(read(p), p));
-if (offences.length) bad('no built page declares a font outside the token block',
+if (offences.length) note('no built page declares a font outside the token block',
   offences.length + ' literal stack(s):\n        ' + offences.slice(0, 6).join('\n        '));
 else ok('no built page declares a font outside the token block', '[' + pages.length + ' pages]');
 
@@ -340,7 +286,7 @@ function colourOffences(html, label) {
 const paint = [];
 for (const p of pages) paint.push(...colourOffences(read(p), p));
 const uniq = [...new Set(paint)];
-if (paint.length) bad('no built page paints with a colour outside the palette',
+if (paint.length) note('no built page paints with a colour outside the palette',
   paint.length + ' use(s) of ' + uniq.length + ' colour(s):\n        ' + uniq.slice(0, 8).join('\n        '));
 else ok('no built page paints with a colour outside the palette', '[' + pages.length + ' pages]');
 
@@ -372,7 +318,7 @@ const radiusOffences = (body, label) => {
 const shape = [];
 for (const p of pages) { if (!/\/vendor\//.test(p)) shape.push(...radiusOffences(read(p), p)); }
 const shapeUniq = [...new Set(shape)];
-if (shape.length) bad('no built page sets a container radius outside the shape scale',
+if (shape.length) note('no built page sets a container radius outside the shape scale',
   shape.length + ' use(s):\n        ' + shapeUniq.slice(0, 8).join('\n        ')
   + '\n        the scale is design/tokens.js SHAPE; at or below '
   + MARK_RADIUS_MAX + 'px is a mark and keeps its literal');
@@ -414,7 +360,7 @@ function grammarOffences(html, label) {
 const undeclared = [];
 for (const p of pages) undeclared.push(...grammarOffences(read(p), p));
 const drawing = pages.filter((p) => MARK.test(read(p)));
-if (undeclared.length) bad('every page that draws the grammar prints its legend',
+if (undeclared.length) note('every page that draws the grammar prints its legend',
   undeclared.length + ' draw it silently:\n        ' + undeclared.join('\n        '));
 else ok('every page that draws the grammar prints its legend',
   '[' + drawing.length + ' of ' + pages.length + ' pages draw it]');
@@ -451,7 +397,7 @@ for (const d of ['tools', 'apps', 'playground', 'design']) (function w(dir) {
   }
 })(d);
 const legendBad = srcExcludes.map((f) => f + ': an exclude: list').concat(pages.flatMap((p) => legendOffences(read(p), p)));
-if (legendBad.length) bad('every legend is derived: no exclude list, and no item for a standing its page does not draw',
+if (legendBad.length) note('every legend is derived: no exclude list, and no item for a standing its page does not draw',
   legendBad.length + ':\n        ' + legendBad.slice(0, 8).join('\n        '));
 else ok('every legend is derived: no exclude list, and no item for a standing its page does not draw', '[' + pages.length + ' pages, the builders]');
 red('a legend item for a standing the page does not draw is caught',
@@ -472,7 +418,7 @@ function reasonOffences(html, label) {
   return out;
 }
 const reasonBad = pages.flatMap((p) => reasonOffences(read(p), p));
-if (reasonBad.length) bad('no value keeps its reason only in a tooltip', reasonBad.length + ':\n        ' + reasonBad.slice(0, 6).join('\n        '));
+if (reasonBad.length) note('no value keeps its reason only in a tooltip', reasonBad.length + ':\n        ' + reasonBad.slice(0, 6).join('\n        '));
 else ok('no value keeps its reason only in a tooltip', '[' + pages.length + ' pages]');
 red('a value whose reason is only its tooltip is caught', reasonOffences('<section><span class="w-val w-computed" title="computed — measured on one machine">3</span></section>', 'planted').length === 1);
 red('the reasons pass says it in words', reasonOffences(RS.deriveReasons('<section><span class="w-val w-computed" title="computed — measured on one machine">3</span></section>'), 'planted').length === 0);
@@ -506,7 +452,7 @@ function heroOffences(html, label) {
 const heroBad = [];
 for (const p of pages) heroBad.push(...heroOffences(read(p), p));
 const heroed = pages.filter((p) => /<[a-z]+\s[^>]*\bdata-hero[\s>]/.test(read(p)));
-if (heroBad.length) bad('one hero per page, and its × is the first a reader meets', heroBad.join('\n        '));
+if (heroBad.length) note('one hero per page, and its × is the first a reader meets', heroBad.join('\n        '));
 else ok('one hero per page, and its × is the first a reader meets', '[' + heroed.length + ' pages declare a hero]');
 
 const HFIG = (inner) => '<div class="wide hero" data-hero><figure><div class="figbox"><svg>' + inner + '</svg></div><figcaption>c</figcaption></figure></div>';
@@ -560,7 +506,7 @@ function tierOffences(names, reg, htmlOf, appOf) {
   const htmlOf = (k) => { const p = k.startsWith('reports/') ? k : 'site/' + k; return fs.existsSync(path.join(ROOT, p)) ? read(p) : null; };
   const tierBad = tierOffences(t1, HEROES, htmlOf, isApp);
   const count = (k) => Object.values(HEROES.pages).filter((r) => r[k] !== undefined).length;
-  if (tierBad.length) bad('every Tier 1 page declares a hero, or the registry says why not', tierBad.join('\n        '));
+  if (tierBad.length) note('every Tier 1 page declares a hero, or the registry says why not', tierBad.join('\n        '));
   else ok('every Tier 1 page declares a hero, or the registry says why not', '[' + t1.length + ' Tier 1 pages: '
     + count('hero') + ' heroes, ' + count('none') + ' with none and a reason, ' + count('pending') + ' apps pending]');
 
@@ -641,6 +587,6 @@ red('a paraphrase of the one description is caught',
 
 /* ------------------------------------------------------------------------ */
 console.log('    every falsifier turned its target red   [' + reds + '/' + redTotal + ']');
-console.log('\n' + (fails === 0 ? 'ALL PASS' : fails + ' FAILED')
-  + '   (' + checks + ' checks, ' + reds + '/' + redTotal + ' falsifiers)');
-process.exit(fails === 0 ? 0 : 1);
+console.log('\n' + (fails === 0 ? (moved ? 'NO FACT FAILED' : 'ALL PASS') : fails + ' FAILED')
+  + '   (' + checks + ' checks, ' + (moved ? moved + ' measure(s) moved: a report, exit 3; ' : '') + reds + '/' + redTotal + ' falsifiers)');
+require('./lib/verdict').exit(fails, moved);

@@ -32,6 +32,14 @@ const SITE = path.join(ROOT, 'site');
 const GATED = path.join(ROOT, '.gated-pages.json');
 const GATES = ['tools/check-render.js', 'tools/check-measure.js', 'design/render-baseline.json', 'design/measure-baseline.json', 'design/cdp.js'];
 const { skipDir } = require(path.join(ROOT, 'design', 'zones.js'));
+/* THE ONE-PAGE GATES RUN WHEN THEIR PAGE MOVED (2026-12-02). Each of these drives a single page in Chrome; they ran on
+   every loop whatever was edited — about 45 s for pages nobody had touched. Now each runs when its page is among the
+   pages the change reached, when its own file changed, or when there is no green record. ALL=1 runs them all. */
+const ONE_PAGE = [
+  { label: 'home (plain marketing, three lines a block)', file: 'tools/check-home.js', page: 'site/index.html', tail: 3 },
+  { label: 'textbook machine (no layout shift under any control)', file: 'tools/check-textbook-machine.js', page: 'site/instruments/textbook-machine/index.html', tail: 2 },
+  { label: 'claims page (the tab\'s words against Node, no layout shift)', file: 'tools/check-textbook-claims.js', page: 'site/instruments/textbook-machine/claims/index.html', tail: 3 },
+];
 
 const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 function hashes() {
@@ -43,7 +51,7 @@ function hashes() {
       else out[path.relative(ROOT, p)] = sha(p);
     }
   })(SITE);
-  for (const g of GATES) out[g] = sha(path.join(ROOT, g));
+  for (const g of GATES.concat(ONE_PAGE.map((x) => x.file))) out[g] = sha(path.join(ROOT, g));
   return out;
 }
 /* the pages a change can reach: its own page, the pages beside a changed asset, the pages that name it; null = all */
@@ -72,6 +80,8 @@ function step(label, file, args = [], tail = 2, env = {}) {
   const t = Date.now();
   const r = cp.spawnSync(process.execPath, [file, ...args], { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env: Object.assign({}, process.env, env) });
   const out = ((r.stdout || '') + (r.stderr || '')).trim().split('\n');
+  /* exit 3 (tools/lib/verdict.js): no fact failed and a page-quality measure moved — a report, printed, and the loop goes on */
+  if (r.status === 3) { console.log('  note ' + label + '  (' + secs(t) + ') — a measure moved: a report, not a failure\n       ' + out.slice(-14).join('\n       ')); return; }
   if (r.status !== 0) {
     console.error('  RED  ' + label + '  (exit ' + r.status + ', ' + secs(t) + ')\n      ' + out.slice(-30).join('\n      '));
     if (/check-(measure|render|style)/.test(file)) console.error('  a new page? accept its baselines in this order: check-measure, check-render, check-style (each --accept)');
@@ -85,10 +95,6 @@ step('sync site/', 'tools/build-site.js', [], 1);
 step('copy census', 'tools/check-copy.js', [], 1);
 step('style', 'tools/check-style.js', [], 1);
 step('marks (pointed numbers re-read)', 'tools/check-marks.js', [], 1);
-/* the home page holds its shape (2026-12-01): plain marketing, four parts, three lines a block */
-step('home (plain marketing, three lines a block)', 'tools/check-home.js', [], 3);
-step('textbook machine (no layout shift under any control)', 'tools/check-textbook-machine.js', [], 2);
-step('claims page (the tab\'s words against Node, no layout shift)', 'tools/check-textbook-claims.js', [], 3);
 const now = hashes();
 const last = (() => { try { return JSON.parse(fs.readFileSync(GATED, 'utf8')); } catch (e) { return null; } })();
 const scope = process.env.ALL === '1' ? null : reached(last, now);
@@ -96,10 +102,16 @@ const env = scope ? { GATE_PAGES: scope.join(' ') } : {};
 console.log('       ' + (!scope ? 'every page driven' + (process.env.ALL === '1' ? ' (ALL=1)' : ' (no green record, or a gate or baseline moved)')
   : scope.length ? scope.length + ' page(s) moved since the last green gates: ' + scope.slice(0, 6).map((p) => p.replace(/^site\//, '')).join(', ') + (scope.length > 6 ? ' …' : '')
   : 'no page moved since the last green gates'));
+for (const g of ONE_PAGE) {
+  if (!scope || scope.includes(g.page) || !last || last[g.file] !== now[g.file]) step(g.label, g.file, [], g.tail);
+  else console.log('  --   ' + g.label.split(' (')[0] + ': its page did not move, not run');
+}
 if (scope && !scope.length) console.log('  --   render and measure not run');
 else {
   step('render', 'tools/check-render.js', [], 1, env);
-  if (process.env.MEASURE !== '0') { step('measure (the ruler)', 'tools/check-measure.js', [], 1, env); fs.writeFileSync(GATED, JSON.stringify(now) + '\n'); }
+  if (process.env.MEASURE !== '0') step('measure (the ruler)', 'tools/check-measure.js', [], 1, env);
   else console.log('  --   measure skipped (MEASURE=0) — run it before the commit that ships the page');
 }
+/* the record of what was gated: written when every gate that applies ran (not under MEASURE=0 with pages still to measure) */
+if (process.env.MEASURE !== '0' || (scope && !scope.length)) fs.writeFileSync(GATED, JSON.stringify(now) + '\n');
 console.log('make page: ' + (names.length ? names.join(' ') : 'sync only') + ' — green in ' + secs(t0) + '; no battery ran (make test / make site run them)');

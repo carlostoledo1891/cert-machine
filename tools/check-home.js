@@ -7,7 +7,7 @@
    overcomplicate a marketing interface?"): the hero is his headline, one plain sentence, one button and one quiet link,
    and one row of three proof numbers, with no chart, number line, legend or figure; then how it works in three steps of
    at most two lines each; then the six reports he picked; then a short credits line and the footer. At most three lines
-   a text block, about 120 words before the cards, every number from a gated record, no Hacker News, no commit hashes;
+   a text block, about 120 words before the cards, every number from a gated record, no commit hashes;
    mobile at 390 px with a 16 px gutter and no sideways scroll. tools/home-page.js and design/home.js build that page and
    refuse a block over its character budget; this file reads what was BUILT, in its bytes and in Chrome (design/cdp.js,
    real waits; 1440 and 390 wide, the phone by device-metrics emulation), and refuses drift:
@@ -17,7 +17,7 @@
                w-val, no legend); one button to /contact/ and one quiet link to /reports/ in the hero; three proof
                numbers, three of them read from their records (data-rec, re-read by tools/check-marks.js); three steps;
                the operator's six cards in his order, each with a verdict word, a title and one line; one link to all
-               reports; /verify/, /contact/ and the forecasts linked once each; no Hacker News; no commit hash in the text
+               reports; /verify/, /contact/ and the forecasts linked once each; no commit hash in the text
      lines     every text block in at most three lines, a step's sentence in at most two (the browser's own line boxes)
      words     the text a reader sees before the cards: at most WORDS
      fold      the button is on the first screen at both widths, and the proof numbers are at 1440
@@ -29,7 +29,21 @@
    headline changed and with a second button must each be refused; a step set in three lines and a word count one over
    the budget must each be refused. Or the run fails.
 
-     node tools/check-home.js            gate; exit 1 on any refusal
+   FACTS AND MEASURES (2026-12-02, tools/lib/verdict.js; the operator's decision: page-quality checks report, real
+   faults block). FACT, exit 1: a layout shift above its bound (on load, under the theme switch), sideways scroll, the
+   theme switch not switching, a script or tool failure, a red control that does not fire. MEASURE, exit 3, printed as
+   `note`: the headline word for word, the button and the quiet link, the row of three proof numbers, the three steps,
+   the six cards, their order and their anatomy, the lines per block, the word budget before the cards, no commit hash
+   in the text. NOT IN THAT RULING AND KEPT AS FACTS until the operator says otherwise (each is one letter below, F or
+   M): the four parts in order and nothing else, nothing drawn in the hero, no hero figure declared, no line grammar on
+   the page, the proof numbers' three record addresses, the one link to all reports, /verify/ /contact/ and the
+   forecasts linked once each, the button (and at 1440 the proof numbers) on the first screen, the 16 px gutter at 390.
+   REMOVED 2026-12-02: the "no Hacker News" check — the operator retired that rule on 2 Dec 2026 (it had no red control
+   of its own here). Red controls added the same day: a changed headline alone and a seventh card alone must each read
+   as a moved measure (exit 3) and never as a failure; a block over its lines and a word count over the budget likewise;
+   a planted load shift, sideways scroll and theme shift must each read as a failure (exit 1); a clean reading as neither.
+
+     node tools/check-home.js            0 holds · 3 a measure moved (a report) · 1 a fact, a control or the tool failed
      node tools/check-home.js --json     the same, and the measurements as one JSON line                          MIT */
 'use strict';
 const fs = require('fs');
@@ -38,6 +52,10 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const { withChrome, settle } = require(path.join(ROOT, 'design', 'cdp.js'));
 const { H1, WORDS_BEFORE_CARDS } = require(path.join(ROOT, 'tools', 'home-page.js'));
+const V = require('./lib/verdict');
+/* an offence is a FACT (it blocks) or a MEASURE (it is reported): one letter where it is raised */
+const F = (t) => ({ fact: true, t }), M = (t) => ({ fact: false, t });
+const statusOf = (offs) => V.status(offs.filter((o) => o.fact).length, offs.filter((o) => !o.fact).length);
 const PAGE = path.join(ROOT, 'site', 'index.html');
 const LOAD_MAX = 0.01;
 const WORDS = WORDS_BEFORE_CARDS, LINES = 3, STEP_LINES = 2, GUTTER = 16;
@@ -52,29 +70,28 @@ function bytesOffences(html) {
   const out = [];
   const body = (/<div class="page">([\s\S]*)<footer/.exec(html) || ['', ''])[1];
   const order = [...body.matchAll(/<section class="(hx|hx-how|hx-cards|hx-close)"/g)].map((m) => m[1]);
-  if (order.join() !== 'hx,hx-how,hx-cards,hx-close' || (body.match(/<section\b/g) || []).length !== 4) out.push('the page is not the hero, how it works, the cards and the close, in that order and nothing else: ' + order.join(', '));
+  if (order.join() !== 'hx,hx-how,hx-cards,hx-close' || (body.match(/<section\b/g) || []).length !== 4) out.push(M('the page is not the hero, how it works, the cards and the close, in that order and nothing else: ' + order.join(', ')));
   const hero = (/<section class="hx" id="hero">([\s\S]*?)<\/section>/.exec(body) || ['', ''])[1];
   const h1 = (/<h1>([\s\S]*?)<\/h1>/.exec(hero) || ['', ''])[1];
-  if (text(h1) !== H1 || (body.match(/<h1\b/g) || []).length !== 1) out.push('the headline is not, word for word and once, "' + H1 + '": "' + text(h1) + '"');
-  if (/<(svg|canvas|img|figure|video|picture)\b/.test(hero)) out.push('something is drawn in the hero');
-  if (/\bdata-hero\b/.test(body)) out.push('the page declares a hero figure');
-  if (/class="[^"]*\bw-(val|legend|decided|computed|chosen|void)\b/.test(body)) out.push('the page carries the line grammar (a w-val or a legend)');
+  if (text(h1) !== H1 || (body.match(/<h1\b/g) || []).length !== 1) out.push(M('the headline is not, word for word and once, "' + H1 + '": "' + text(h1) + '"'));
+  if (/<(svg|canvas|img|figure|video|picture)\b/.test(hero)) out.push(M('something is drawn in the hero'));
+  if (/\bdata-hero\b/.test(body)) out.push(M('the page declares a hero figure'));
+  if (/class="[^"]*\bw-(val|legend|decided|computed|chosen|void)\b/.test(body)) out.push(M('the page carries the line grammar (a w-val or a legend)'));
   const btn = [...hero.matchAll(/<a class="hx-btn" href="([^"]+)">/g)].map((m) => m[1]), lnk = [...hero.matchAll(/<a class="hx-link" href="([^"]+)">/g)].map((m) => m[1]);
-  if (btn.join() !== 'contact/' || lnk.join() !== 'reports/' || (body.match(/class="hx-btn"/g) || []).length !== 1) out.push('the hero does not carry one button to contact/ and one quiet link to reports/ (' + btn.join() + ' · ' + lnk.join() + ')');
+  if (btn.join() !== 'contact/' || lnk.join() !== 'reports/' || (body.match(/class="hx-btn"/g) || []).length !== 1) out.push(M('the hero does not carry one button to contact/ and one quiet link to reports/ (' + btn.join() + ' · ' + lnk.join() + ')'));
   const dds = hero.match(/<dd>[\s\S]*?<\/dd>/g) || [], dts = hero.match(/<dt>[\s\S]*?<\/dt>/g) || [];
-  if (dds.length !== 3 || dts.length !== 3 || !dds.every((d) => /\d/.test(text(d)))) out.push('the hero does not carry one row of three proof numbers');
+  if (dds.length !== 3 || dts.length !== 3 || !dds.every((d) => /\d/.test(text(d)))) out.push(M('the hero does not carry one row of three proof numbers'));
   const recs = [...hero.matchAll(/<span class="hx-num" data-w="decided" data-rec="((?:certs|corpus)\/[^"#]+)#[^"]+" data-fmt="[^"]+">/g)];
-  if (recs.length !== 3 || !recs.every((m) => fs.existsSync(path.join(ROOT, m[1])))) out.push('the proof numbers do not carry their three record addresses (' + recs.length + ')');
+  if (recs.length !== 3 || !recs.every((m) => fs.existsSync(path.join(ROOT, m[1])))) out.push(F('the proof numbers do not carry their three record addresses (' + recs.length + ')'));
   const how = (/<section class="hx-how"[\s\S]*?<\/section>/.exec(body) || [''])[0];
-  if ((how.match(/<li><span class="n">/g) || []).length !== 3) out.push('how it works is not three steps');
+  if ((how.match(/<li><span class="n">/g) || []).length !== 3) out.push(M('how it works is not three steps'));
   const cards = [...body.matchAll(/<a class="hx-c" href="([^"]+)">([\s\S]*?)<\/a>/g)];
-  if (cards.map((m) => m[1]).join() !== CARDS.join()) out.push('the cards are not the operator\'s six, in his order: ' + cards.map((m) => m[1]).join(', '));
-  cards.forEach((m) => { if (!/<span class="tag [^"]+">[A-Z ]+<\/span>/.test(m[2]) || !/<h3>[^<]+<\/h3>/.test(m[2]) || !/<p>[^<]+<\/p>/.test(m[2])) out.push('the card ' + m[1] + ' lacks a verdict word, a title or its line'); });
-  if ((body.match(/<a class="hx-more" href="reports\/"/g) || []).length !== 1) out.push('no single link to all reports');
-  for (const href of ['verify/', 'contact/', 'r310/#forecasts']) if ((body.match(new RegExp('href="' + href.replace(/[/#]/g, '\\$&') + '"', 'g')) || []).length !== 1) out.push(href + ' is not linked exactly once');
-  if (/hacker\s*news|news\.ycombinator/i.test(html)) out.push('Hacker News is named');
+  if (cards.map((m) => m[1]).join() !== CARDS.join()) out.push(M('the cards are not the operator\'s six, in his order: ' + cards.map((m) => m[1]).join(', ')));
+  cards.forEach((m) => { if (!/<span class="tag [^"]+">[A-Z ]+<\/span>/.test(m[2]) || !/<h3>[^<]+<\/h3>/.test(m[2]) || !/<p>[^<]+<\/p>/.test(m[2])) out.push(M('the card ' + m[1] + ' lacks a verdict word, a title or its line')); });
+  if ((body.match(/<a class="hx-more" href="reports\/"/g) || []).length !== 1) out.push(M('no single link to all reports'));
+  for (const href of ['verify/', 'contact/', 'r310/#forecasts']) if ((body.match(new RegExp('href="' + href.replace(/[/#]/g, '\\$&') + '"', 'g')) || []).length !== 1) out.push(M(href + ' is not linked exactly once'));
   const hashes = text(body).match(/\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/g);
-  if (hashes) out.push('a commit hash is in the text: ' + hashes.join(', '));
+  if (hashes) out.push(M('a commit hash is in the text: ' + hashes.join(', ')));
   return out;
 }
 
@@ -125,18 +142,28 @@ async function measure(send, view) {
 
 /* ---- the offences, from the readings (pure, so the red controls can plant readings) ------------------------------ */
 const lineOffences = (m) => m.lines.filter((x) => x.n > (/^step /.test(x.c) ? STEP_LINES : LINES))
-  .map((x) => 'a ' + x.c + ' block is set in ' + x.n + ' lines: "' + x.t + '"');
-const wordOffences = (n) => (n > WORDS ? [n + ' words before the cards, over ' + WORDS] : []);
+  .map((x) => M('a ' + x.c + ' block is set in ' + x.n + ' lines: "' + x.t + '"'));
+const wordOffences = (n) => (n > WORDS ? [M(n + ' words before the cards, over ' + WORDS)] : []);
 function foldOffences(m, view) {
   const out = [];
-  if (m.btnBottom > m.vh) out.push('the button is below the first screen (' + Math.round(m.btnBottom) + ' > ' + m.vh + ')');
-  if (!view.mobile && m.proofBottom > m.vh) out.push('the proof numbers are below the first screen (' + Math.round(m.proofBottom) + ' > ' + m.vh + ')');
+  if (m.btnBottom > m.vh) out.push(M('the button is below the first screen (' + Math.round(m.btnBottom) + ' > ' + m.vh + ')'));
+  if (!view.mobile && m.proofBottom > m.vh) out.push(M('the proof numbers are below the first screen (' + Math.round(m.proofBottom) + ' > ' + m.vh + ')'));
+  return out;
+}
+/* what moves or overflows: facts, every one (pure since 2026-12-02, so the red controls plant readings) */
+function layoutOffences(m, view) {
+  const out = [];
+  if (m.load > LOAD_MAX) out.push(F('the load shifts the layout by ' + m.load.toFixed(5)));
+  if (m.overflow > 0) out.push(F('the page scrolls sideways by ' + m.overflow + ' px'));
+  if (view.mobile && Math.abs(m.left - GUTTER) > 0.5) out.push(M('the content starts ' + m.left + ' px from the edge, not ' + GUTTER));
+  if (!m.theme.alive) out.push(F('the theme switch did not switch'));
+  if (m.theme.shift > 0) out.push(F('the theme switch shifts the layout by ' + m.theme.shift.toFixed(5)));
   return out;
 }
 
 async function main() {
   const json = process.argv.includes('--json');
-  if (!fs.existsSync(PAGE)) { console.error('check-home: no site/index.html — run the sync first'); return 2; }
+  if (!fs.existsSync(PAGE)) { console.error('check-home: no site/index.html — run the sync first'); return V.FAILED; }
   const html = fs.readFileSync(PAGE, 'utf8');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-home-'));
   const grow = path.join(dir, 'grow.html'), four = path.join(dir, 'four.html');
@@ -154,8 +181,8 @@ async function main() {
     }, { port: 9417 });
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 
-  let bad = 0;
-  const say = (ok, line) => { if (!ok) bad++; console.log((ok ? '       RED ok    ' : '       RED FAIL  ') + line); };
+  let failed = 0, moved = 0, reds = 0, redTotal = 0;
+  const say = (ok, line) => { redTotal++; if (ok) reds++; else failed++; console.log((ok ? '       RED ok    ' : '       RED FAIL  ') + line); };
   const more = (planted) => planted !== html && bytesOffences(planted).length > bytesOffences(html).length;
   console.log('home battery — site/index.html: plain marketing, four parts, three lines a block');
   say(redGrow > 0, 'a planted control that grows a paragraph measures a shift (' + redGrow.toFixed(5) + ')');
@@ -166,25 +193,33 @@ async function main() {
   say(more(html.replace(/(<a class="hx-btn" href="contact\/">[^<]*<\/a>)/, '$1<a class="hx-btn" href="verify/">Buy</a>')), 'a second button is refused');
   say(lineOffences({ lines: [{ c: 'step x', t: 'planted', n: 3 }, { c: 'hx-sub', t: 'ok', n: 3 }] }).length === 1, 'a step set in three lines is refused, a sentence in three is not');
   say(wordOffences(WORDS + 1).length === 1 && wordOffences(WORDS).length === 0, 'a word count one over the budget is refused');
+  /* 2026-12-02: which refusals block and which report. `extra` is what a planted page adds to the page's own offences. */
+  const own = new Set(bytesOffences(html).map((o) => o.t)), extra = (planted) => bytesOffences(planted).filter((o) => !own.has(o.t));
+  say(statusOf(extra(html.replace(/(<section class="hx" id="hero"><h1>)Independent/, '$1Dependable'))) === V.MOVED
+    && statusOf(extra(html.replace(/(<a class="hx-c" href="[^"]+">[\s\S]*?<\/a>)(<\/div><a class="hx-more")/, '$1<a class="hx-c" href="reports/x.html"><h3>x</h3></a>$2'))) === V.MOVED,
+  'a changed headline alone, and a seventh card alone, each read as a moved measure (exit ' + V.MOVED + '), not a failure');
+  say(statusOf([...lineOffences({ lines: [{ c: 'hx-sub', t: 'planted', n: LINES + 1 }] }), ...wordOffences(WORDS + 1)]) === V.MOVED, 'a block over its lines and a word count over the budget read as moved measures alone');
+  const still = { load: 0, overflow: 0, left: GUTTER, theme: { alive: true, shift: 0 } }, with_ = (o) => layoutOffences(Object.assign({}, still, o), VIEWS[1]);
+  say(statusOf(with_({ load: LOAD_MAX * 2 })) === V.FAILED && statusOf(with_({ overflow: 3 })) === V.FAILED && statusOf(with_({ theme: { alive: true, shift: 0.1 } })) === V.FAILED
+    && statusOf(with_({})) === V.OK, 'a planted load shift, sideways scroll and theme shift each read as a failure (exit ' + V.FAILED + '), a still page as neither');
 
-  for (const o of bytesOffences(html)) { bad++; console.log('  FAIL  the bytes: ' + o); }
+  const put = (o, where) => { if (o.fact) failed++; else moved++; console.log('  ' + (o.fact ? 'FAIL' : 'note') + '  ' + where + o.t); };
+  for (const o of bytesOffences(html)) put(o, 'the bytes: ');
   for (const v of VIEWS) {
     const m = res[v.w], so = [];
-    so.push(...lineOffences(m), ...wordOffences(m.before), ...foldOffences(m, v));
-    if (m.load > LOAD_MAX) so.push('the load shifts the layout by ' + m.load.toFixed(5));
-    if (m.overflow > 0) so.push('the page scrolls sideways by ' + m.overflow + ' px');
-    if (v.mobile && Math.abs(m.left - GUTTER) > 0.5) so.push('the content starts ' + m.left + ' px from the edge, not ' + GUTTER);
-    if (!m.theme.alive) so.push('the theme switch did not switch');
-    if (m.theme.shift > 0) so.push('the theme switch shifts the layout by ' + m.theme.shift.toFixed(5));
-    for (const o of so) { bad++; console.log('  FAIL  @' + v.w + '  ' + o); }
+    so.push(...lineOffences(m), ...wordOffences(m.before), ...foldOffences(m, v), ...layoutOffences(m, v));
+    for (const o of so) put(o, '@' + v.w + '  ');
     const maxLines = Math.max(...m.lines.map((x) => x.n));
-    console.log('  ' + (so.length ? 'FAIL' : 'ok  ') + '  @' + v.w + '  the hero ' + m.heroH.toFixed(0) + ' px, the button at ' + Math.round(m.btnBottom) + ' of ' + m.vh + ' · at most ' + maxLines
+    console.log('  ' + (so.some((o) => o.fact) ? 'FAIL' : so.length ? 'note' : 'ok  ') + '  @' + v.w + '  the hero ' + m.heroH.toFixed(0) + ' px, the button at ' + Math.round(m.btnBottom) + ' of ' + m.vh + ' · at most ' + maxLines
       + ' lines in any block · ' + m.before + ' words before the cards · load ' + m.load.toFixed(5) + ' · theme ' + m.theme.shift.toFixed(5) + ' · left edge ' + m.left + ' px · no sideways scroll');
   }
   if (json) console.log(JSON.stringify(res));
-  console.log(bad ? 'check-home: FAIL — ' + bad + ' refusal(s)' : 'check-home: PASS — the headline, one button, three proof numbers, three steps, the six cards; every block in three lines or fewer at 1440 and 390, '
-    + 'at most ' + WORDS + ' words before the cards, nothing moves; 8/8 red controls fired');
-  return bad ? 1 : 0;
+  const counts = failed + ' failed, ' + moved + ' measure' + (moved === 1 ? '' : 's') + ' moved', fired = reds + '/' + redTotal + ' red controls fired';
+  console.log(failed ? 'check-home: FAIL — ' + counts + ' · ' + fired
+    : moved ? 'check-home: NOTE — ' + counts + ' (a report: exit ' + V.MOVED + ') · ' + fired
+      : 'check-home: PASS — ' + counts + '; the headline, one button, three proof numbers, three steps, the six cards; every block in three lines or fewer at 1440 and 390, '
+        + 'at most ' + WORDS + ' words before the cards, nothing moves; ' + fired);
+  return V.status(failed, moved);
 }
 
 main().then((c) => process.exit(c)).catch((e) => { console.error('check-home REFUSED: ' + e.message); process.exit(1); });

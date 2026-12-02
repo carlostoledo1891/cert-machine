@@ -60,7 +60,16 @@
    overriding device metrics and re-measuring. Chrome fires resize, so CSS
    relayouts correctly; a page whose JavaScript reads the viewport once at load
    and never listens would be measured at its load-time layout. No page here
-   does that today, and if one ever does, this comment is where to look.       */
+   does that today, and if one ever does, this comment is where to look.
+
+   FACTS AND MEASURES (2026-12-02, the operator's decision: page-quality checks are reports that never block; real
+   faults still block; the convention is tools/lib/verdict.js). FACTS, exit 1: `pageOverflow` grew (the page scrolls
+   sideways more than its record says), `escapes` grew or appeared, either of the two above zero on a page or cell
+   with NO record behind it, a red control that does not fire, a fixture the probe cannot pass, a Chrome or tool
+   failure, and both refusals of --accept. MEASURES, printed `note`, exit 3 when no fact failed: `spines` grew,
+   `clipped` grew, a built page missing from the baseline, a baseline row with no page behind it, numbers that
+   improved and wait for --accept. /swell/ at 390 px reads 6 or 7 spines with the network: a moved measure, never a
+   failure. Everything still runs and still prints; --accept refuses a worse number of EITHER kind, as before.      */
 'use strict';
 
 const fs = require('fs');
@@ -71,6 +80,7 @@ const SITE = path.join(ROOT, 'site');
 const { skipDir } = require(path.join(ROOT, 'design', 'zones.js'));   /* site/machinidae/ and any other foreign zone: never measured */
 const BASELINE = path.join(ROOT, 'design', 'measure-baseline.json');
 const { withChrome, settle } = require(path.join(ROOT, 'design', 'cdp.js'));
+const V = require('./lib/verdict');
 
 /* 768 ADDED 2026-09-05, and it earned its place the same day. The ruler drove
    1440 and 390 and nothing between, so the whole tablet range was unmeasured —
@@ -80,6 +90,9 @@ const { withChrome, settle } = require(path.join(ROOT, 'design', 'cdp.js'));
    the relation. Two widths do not bracket a layout; they bracket its ends. */
 const VIEWPORTS = [1440, 768, 390];
 const METRICS = ['spines', 'pageOverflow', 'escapes', 'clipped'];
+/* the two a reader cannot work around: a page to drag sideways, content outside the viewport. When one of these
+   grows the run FAILS; the other two (spines, clipped) are page quality and move as a report (2026-12-02) */
+const FACTS = ['pageOverflow', 'escapes'];
 /* THE HERO (D12). From 2026-10-29 the declared hero drew past the container and its width ratcheted UP here; on
    2026-10-30 the operator ruled the bleed out ("It must have the same default width of the content below"), and a
    check that only defends a size nobody wants refuses a direction, so the width ratchet is gone. The probe still
@@ -94,9 +107,11 @@ const ACCEPT_BETTER = process.argv.includes('--accept-better');
 const crypto = require('crypto');
 const shaOf = (rel) => crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex');
 
-let checks = 0, fails = 0, reds = 0, redTotal = 0;
+let checks = 0, fails = 0, moved = 0, reds = 0, redTotal = 0;
 const ok = (name, detail) => { checks++; console.log('  ok  ' + String(checks).padStart(2) + '  ' + name + (detail ? '   ' + detail : '')); };
 const bad = (name, detail) => { checks++; fails++; console.log('  FAIL ' + String(checks).padStart(2) + '  ' + name + '\n        ' + detail); };
+/* a MEASURE off its baseline: the same line as a FAIL with the word `note`, counted apart, never a failure */
+const note = (name, detail) => { checks++; moved++; console.log('  note ' + String(checks).padStart(2) + '  ' + name + '\n        ' + detail); };
 const red = (name, fired) => {
   redTotal++;
   if (fired) { reds++; console.log('       RED ok    ' + name); }
@@ -230,23 +245,38 @@ const FIXTURES = {
    grows and nobody looks, a new page is never recorded, and a recorded page
    quietly disappears. All three are decided here.                           */
 function diff(list, now, base) {
-  const worse = [], better = [], missing = [], stale = [];
+  /* `worse` is every number that grew, as --accept reads it; worseFact and worseMeasure are the same rows split by
+     kind (2026-12-02). `unrecorded` is a FACT metric above zero with no record behind it: a page nobody accepted has
+     no licence to scroll sideways, so a new page that does still fails, as it did when a missing row failed. */
+  const worse = [], worseFact = [], worseMeasure = [], unrecorded = [], better = [], missing = [], stale = [];
+  const bare = (rel, vw, m) => { const c = now[rel][vw][m]; if (FACTS.includes(m) && c > 0) unrecorded.push(rel + ' @' + vw + '  ' + m + ' (no record) -> ' + c); };
   for (const rel of list) {
-    if (!base[rel]) { missing.push(rel); continue; }
+    if (!base[rel]) { missing.push(rel); for (const vw of VIEWPORTS) for (const m of FACTS) bare(rel, vw, m); continue; }
     for (const vw of VIEWPORTS) {
       const b = base[rel][vw] || {};
       for (const m of METRICS.concat(UP)) {
         const c = now[rel][vw][m], p = cellOf(b, m);
-        if (p === undefined) { missing.push(rel + ' @' + vw + '.' + m); continue; }
+        if (p === undefined) { missing.push(rel + ' @' + vw + '.' + m); bare(rel, vw, m); continue; }
         const up = UP.includes(m);
-        if (up ? c < p : c > p) worse.push(rel + ' @' + vw + '  ' + m + ' ' + p + ' -> ' + c);
-        else if (up ? c > p : c < p) better.push(rel + ' @' + vw + '  ' + m + ' ' + p + ' -> ' + c);
+        const row = rel + ' @' + vw + '  ' + m + ' ' + p + ' -> ' + c;
+        if (up ? c < p : c > p) { worse.push(row); (FACTS.includes(m) ? worseFact : worseMeasure).push(row); }
+        else if (up ? c > p : c < p) better.push(row);
       }
     }
   }
   for (const rel of Object.keys(base)) if (!list.includes(rel)) stale.push(rel);
-  return { worse, better, missing, stale };
+  return { worse, worseFact, worseMeasure, unrecorded, better, missing, stale };
 }
+
+/* WHICH FINDINGS BLOCK (2026-12-02). One definition, read by the gate below and by its red controls: the facts are
+   the rows that fail the run, the measures are the rows that only move it. */
+function classify(d) {
+  return {
+    facts: d.worseFact.concat(d.unrecorded),
+    measures: d.worseMeasure.concat(d.missing, d.stale, d.better),
+  };
+}
+const verdictOf = (d) => { const c = classify(d); return V.status(c.facts.length, c.measures.length); };
 
 /* THE RATCHET'S BLIND SPOT, 2026-09-07/08: a page measured half-laid-out
    reads BETTER — fewer spines, nothing clipped — and --accept locked such a
@@ -286,8 +316,24 @@ function redRatchet() {
   red('a baseline row with no page behind it is caught',
     diff([], {}, clean).stale.length === 1);
   const same = diff(['a.html'], { 'a.html': page(3) }, clean);
-  if (!same.worse.length && !same.missing.length && !same.stale.length) ok('an unchanged page passes the ratchet');
+  if (!same.worse.length && !same.missing.length && !same.stale.length && verdictOf(same) === V.OK) ok('an unchanged page passes the ratchet');
   else bad('an unchanged page passes the ratchet', JSON.stringify(same));
+  /* facts and measures (2026-12-02): which kind of number grew decides whether the run fails or only moves */
+  const grown = (m) => { const p = page(3); for (const w of VIEWPORTS) p[w][m] = 4; return diff(['a.html'], { 'a.html': p }, clean); };
+  red('a page that scrolls sideways more than its record FAILS (a fact)', verdictOf(grown('pageOverflow')) === V.FAILED);
+  red('a viewport escape that grew FAILS (a fact)', verdictOf(grown('escapes')) === V.FAILED);
+  red('spines that grew, alone, are a moved measure, not a failure', verdictOf(grown('spines')) === V.MOVED);
+  red('a clipped count that grew, alone, is a moved measure, not a failure', verdictOf(grown('clipped')) === V.MOVED);
+  const zero = Object.fromEntries(VIEWPORTS.map((w) => [w, { spines: 3, pageOverflow: 0, escapes: 0, clipped: 0 }]));
+  red('a clean page missing from the baseline is a moved measure, not a failure',
+    verdictOf(diff(['a.html', 'b.html'], { 'a.html': page(3), 'b.html': zero }, clean)) === V.MOVED);
+  red('an unrecorded page that scrolls sideways FAILS (a fact with no record behind it)',
+    verdictOf(diff(['a.html', 'b.html'], { 'a.html': page(3), 'b.html': page(3) }, clean)) === V.FAILED);
+  red('a baseline row with no page behind it is a moved measure, not a failure', verdictOf(diff([], {}, clean)) === V.MOVED);
+  red('a number that improved and waits for --accept is a moved measure, not a failure',
+    verdictOf(diff(['a.html'], { 'a.html': page(2) }, clean)) === V.MOVED);
+  red('a fact that failed beside a moved measure still FAILS',
+    verdictOf(diff(['a.html'], { 'a.html': page(4) }, clean)) === V.FAILED);
   /* the blind spot: a lower number on unchanged bytes is a degraded read, not an improvement */
   const withSha = { 'a.html': Object.assign(page(3), { sha: 'x' }) };
   const r1 = acceptMerge(['a.html'], { 'a.html': page(2) }, withSha, { 'a.html': 'x' }, false);
@@ -359,7 +405,7 @@ async function main() {
 
   const base = fs.existsSync(BASELINE) ? JSON.parse(fs.readFileSync(BASELINE, 'utf8')) : { pages: {} };
   const d = diff(list, now, base.pages);
-  const { worse, better, missing } = d;
+  const { worse, worseFact, worseMeasure, unrecorded, better, missing } = d;
   const stale = scoped ? Object.keys(base.pages).filter((r) => !all.includes(r)) : d.stale;
 
   if (MODE === 'report') {
@@ -437,29 +483,41 @@ async function main() {
   } else if (!base.browser && browser) {
     console.log('  NOTE  the baseline records no browser version; this run is ' + browser + ' (--accept records it)');
   }
-  if (missing.length) bad('every built page is in the baseline',
+  if (missing.length) note('every built page is in the baseline',
     missing.length + ' unrecorded: ' + missing.slice(0, 6).join(', ') + (missing.length > 6 ? ' …' : '')
     + '\n        run: node tools/check-measure.js --accept');
   else ok('every built page is in the baseline', '[' + list.length + ' pages]');
 
-  if (stale.length) bad('every baseline row has a page behind it',
+  if (stale.length) note('every baseline row has a page behind it',
     stale.length + ' with no page: ' + stale.slice(0, 6).join(', '));
   else ok('every baseline row has a page behind it');
 
-  if (worse.length) bad('no page got wider, looser or more clipped',
-    worse.length + ' regression(s):\n        ' + worse.slice(0, 12).join('\n        ')
-    + (worse.length > 12 ? '\n        …' : ''));
-  else ok('no page got wider, looser or more clipped', '[' + (list.length * VIEWPORTS.length * METRICS.length) + ' numbers]');
+  /* the ratchet, in its two kinds (2026-12-02). The fact: a page to drag sideways, content outside the viewport. */
+  const wider = worseFact.concat(unrecorded);
+  const cells = list.length * VIEWPORTS.length;
+  if (wider.length) bad('no page scrolls sideways or leaves the viewport more than its record',
+    wider.length + ' regression(s):\n        ' + wider.slice(0, 12).join('\n        ')
+    + (wider.length > 12 ? '\n        …' : ''));
+  else ok('no page scrolls sideways or leaves the viewport more than its record', '[' + (cells * FACTS.length) + ' numbers]');
 
-  if (better.length) console.log('       ' + better.length + ' number(s) IMPROVED — `--accept` to lock them in:\n         '
-    + better.slice(0, 8).join('\n         ') + (better.length > 8 ? '\n         …' : ''));
+  /* the measure: columns and clipped boxes. It moves, the author looks, nothing stops. */
+  if (worseMeasure.length) note('no page got looser or more clipped',
+    worseMeasure.length + ' moved:\n        ' + worseMeasure.slice(0, 12).join('\n        ')
+    + (worseMeasure.length > 12 ? '\n        …' : ''));
+  else ok('no page got looser or more clipped', '[' + (cells * (METRICS.length - FACTS.length)) + ' numbers]');
+
+  if (better.length) note('no improved number waits for --accept',
+    better.length + ' number(s) IMPROVED — `--accept` to lock them in:\n        '
+    + better.slice(0, 8).join('\n        ') + (better.length > 8 ? '\n        …' : ''));
+  else ok('no improved number waits for --accept');
 
   const debt = (m, vw) => list.reduce((s, r) => s + now[r][vw][m], 0);
   console.log('\n  outstanding debt   @1440 spines ' + debt('spines', 1440)
     + ' · escapes ' + debt('escapes', 1440) + ' · clipped ' + debt('clipped', 1440)
     + '   @390 page-overflow ' + debt('pageOverflow', 390) + 'px');
-  console.log('  ' + checks + ' checks, ' + fails + ' failed · ' + reds + '/' + redTotal + ' red controls fired');
-  if (fails) process.exit(1);
+  console.log('  ' + checks + ' checks, ' + fails + ' failed, ' + moved + (moved === 1 ? ' measure' : ' measures') + ' moved'
+    + (moved && !fails ? ' (a report: exit ' + V.MOVED + ')' : '') + ' · ' + reds + '/' + redTotal + ' red controls fired');
+  V.exit(fails, moved);
 }
 
 main().catch((e) => { console.error('MEASURE REFUSED: ' + e.message); process.exit(1); });

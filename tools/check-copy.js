@@ -9,7 +9,12 @@
    the first 120 words of every report, and compares with design/copy-baseline.json, which only turns down — the
    dash-census pattern. It measures a fact; it refuses DRIFT, never a direction (CLAUDE.md).
 
-   usage: node tools/check-copy.js            count, compare, exit 1 on a rise
+   FACTS AND MEASURES (2026-12-02, tools/lib/verdict.js; the operator's decision: page-quality checks report, real
+   faults block). Every count here is a MEASURE: a rise on a hub or a report lead prints as `note` and exits 3.
+   The only FACTS, exit 1, are a red control that does not fire (a planted hub must count, a kept word must not, a
+   rise must register, and a rise alone must read "moved", never "failed") and the tool failing (no baseline, a throw).
+
+   usage: node tools/check-copy.js            count, compare; 0 holds · 3 a count rose (a report) · 1 the tool or a control failed
           node tools/check-copy.js --accept   record the current counts as the baseline (after a human looked)   */
 'use strict';
 const fs = require('fs');
@@ -17,6 +22,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = path.join(ROOT, 'site');
 const BASE = path.join(ROOT, 'design', 'copy-baseline.json');
+const V = require('./lib/verdict');
 
 /* the words that leave the hubs (design/COPY.md). `battery` and `register` stay: they are the paper's. `gate`
    and `family` are NOT counted: both have mathematical readings on these pages (a circuit gate by gate, a family
@@ -49,13 +55,16 @@ function census() {
   return out;
 }
 
-/* red controls: a planted hub with a banned word must count; a rise must refuse */
+/* red controls: a planted hub with a banned word must count; a rise must register, and as a moved measure, not a failure */
+const REDS = 4;
 function red() {
   const t = text('<div class="page"><p>the ledger sits on the shelf and the operator reads the control page</p></div><footer></footer>');
   if (WORDS.reduce((a, w) => a + count(t, w), 0) !== 3) throw new Error('RED CONTROL FAILED: the planted hub did not count shelf + operator + control page');
   if (WORDS.reduce((a, w) => a + count('a battery of tests against the register', w), 0) !== 0) throw new Error('RED CONTROL FAILED: a word that stays must not be counted');
   const prev = { 'x.html': 1 }, now = { 'x.html': 2 };
   if (!rises(prev, now).length) throw new Error('RED CONTROL FAILED: a rise did not register');
+  /* 2026-12-02: a rise alone is a report (exit 3), never a failure (exit 1); no rise is neither */
+  if (V.status(0, rises(prev, now).length) !== V.MOVED || V.status(0, rises(now, prev).length) !== V.OK) throw new Error('RED CONTROL FAILED: a rise alone did not read as a moved measure');
 }
 const rises = (prev, now) => Object.keys(now).filter((k) => (prev[k] === undefined ? now[k] > 0 : now[k] > prev[k])).map((k) => k + ' ' + (prev[k] === undefined ? 0 : prev[k]) + ' -> ' + now[k]);
 
@@ -74,5 +83,9 @@ const down = Object.keys(now).filter((k) => prev[k] !== undefined && now[k] < pr
 console.log('copy census: ' + Object.keys(now).length + ' pages · ' + total + ' occurrences of ' + WORDS.length + ' words · hubs: '
   + HUBS.filter((h) => now[h] !== undefined).map((h) => h + ' ' + now[h]).join(', '));
 if (down.length) console.log('  ' + down.length + ' page(s) IMPROVED — `--accept` to lock them in:\n    ' + down.join('\n    '));
-if (up.length) { console.error('  FAIL — internal vocabulary rose on ' + up.length + ' page(s):\n    ' + up.join('\n    ')); process.exit(1); }
-console.log('  ok — no page got more internal');
+const counts = '0 failed, ' + up.length + ' measure' + (up.length === 1 ? '' : 's') + ' moved';
+if (up.length) {
+  console.log('  note — internal vocabulary rose on ' + up.length + ' page(s):\n    ' + up.join('\n    '));
+  console.log('  copy census: ' + counts + ' (a report: exit ' + V.MOVED + ') · ' + REDS + '/' + REDS + ' red controls fired');
+} else console.log('  ok — no page got more internal (' + counts + ' · ' + REDS + '/' + REDS + ' red controls fired)');
+V.exit(0, up.length);

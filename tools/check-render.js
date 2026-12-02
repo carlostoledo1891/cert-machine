@@ -59,6 +59,13 @@
    now asks whether the paint RESOLVES and whether it can be SEEN, and two red
    controls plant a dangling paint server in a real browser to prove it fires.
 
+   FACTS AND MEASURES (2026-12-02, the operator's decision: page-quality checks are reports that never block; real
+   faults still block; the convention is tools/lib/verdict.js). FACTS, exit 1: check 1 (every builder-leak marker),
+   check 2 (a mark with no paint, or pointing at a paint server that is not on the page), check 5 (a script error
+   while the page loads), a red control that does not fire, a Chrome or tool failure. MEASURES, printed `note`,
+   exit 3 when no fact failed: check 3 (the faint-mark count grew), check 4 (a figure got thinner than its ink
+   record) and a figure missing from the ink baseline. Everything still runs and still prints.
+
    run: node tools/check-render.js            gate
         node tools/check-render.js --accept   record
         node tools/check-render.js --report   print, gate nothing              */
@@ -73,13 +80,16 @@ const SITE = path.join(ROOT, 'site');
 const { skipDir } = require(path.join(ROOT, 'design', 'zones.js'));   /* site/machinidae/ and any other foreign zone: never measured */
 const BASELINE = path.join(ROOT, 'design', 'render-baseline.json');
 const { withChrome, settle } = require(path.join(ROOT, 'design', 'cdp.js'));
+const V = require('./lib/verdict');
 
 const MODE = process.argv.includes('--accept') ? 'accept'
   : process.argv.includes('--report') ? 'report' : 'gate';
 
-let checks = 0, fails = 0, reds = 0, redTotal = 0;
+let checks = 0, fails = 0, moved = 0, reds = 0, redTotal = 0;
 const ok = (n, d) => { checks++; console.log('  ok  ' + String(checks).padStart(2) + '  ' + n + (d ? '   ' + d : '')); };
 const bad = (n, d) => { checks++; fails++; console.log('  FAIL ' + String(checks).padStart(2) + '  ' + n + '\n        ' + d); };
+/* a MEASURE off its baseline: the same line as a FAIL with the word `note`, counted apart, never a failure */
+const note = (n, d) => { checks++; moved++; console.log('  note ' + String(checks).padStart(2) + '  ' + n + '\n        ' + d); };
 const red = (n, fired) => {
   redTotal++;
   if (fired) { reds++; console.log('       RED ok    ' + n); }
@@ -209,6 +219,19 @@ const INVISIBLE = 'JSON.stringify((function(){var out=[];'
   + '});'
   + 'var t={}; out.forEach(function(k){t[k]=(t[k]||0)+1;}); return t;})())';
 
+/* THE TWO RATCHETS, pure, so that what they find can be red-controlled without a browser (2026-12-02). Both are
+   MEASURES: the faint list may not grow, and a figure may not get thinner than its record or be absent from it. */
+const faintGrown = (faint, fbase) => (fbase !== null && faint.length > fbase.length ? faint.filter((r) => !fbase.includes(r)) : null);
+function inkRatchet(rows, figures) {
+  const thinner = [], missing = [];
+  for (const [k, v] of rows) {
+    const p = figures[k];
+    if (p === undefined) { missing.push(k); continue; }
+    if (v < p - 0.25) thinner.push(k.replace('site/', '') + '  ' + p + '% -> ' + v + '%');
+  }
+  return { thinner, missing };
+}
+
 function pages() {
   const out = [];
   (function walk(d) {
@@ -247,6 +270,17 @@ async function main() {
     isDead('w-void <rect> — paint server #wvoid does not exist') === true);
   red('a quiet-but-painted mark is FAINT, not dead',
     isDead('cs-grid <line> — 1.12:1 against its ground') === false);
+  /* facts and measures (2026-12-02): a ratchet that moves, alone, is a report (exit 3); beside a fact it is exit 1 */
+  const thin = inkRatchet([['site/p.html :: f', 1], ['site/p.html :: g', 2]], { 'site/p.html :: f': 5 });
+  const grew = faintGrown(['p.html: 1 × a', 'p.html: 1 × b'], ['p.html: 1 × a']);
+  red('a figure that got thinner and a figure missing from the baseline are each found',
+    thin.thinner.length === 1 && thin.missing.length === 1);
+  red('a faint list that grew is found, one that did not is not',
+    grew !== null && grew.length === 1 && faintGrown(['p.html: 1 × a'], ['p.html: 1 × a']) === null);
+  red('the ratchets that moved, alone, are a moved measure, not a failure',
+    V.status(0, thin.thinner.length + thin.missing.length + grew.length) === V.MOVED);
+  red('a builder leak beside them still FAILS',
+    V.status(markerOffences('<td>NaN</td>', 'x').length, thin.thinner.length) === V.FAILED);
 
   const now = {};
   const unmeasured = [];
@@ -344,9 +378,9 @@ async function main() {
     for (const r of faint) console.log('     ' + r);
   }
   if (fbase === null) ok('faint marks are ratcheted', '[no baseline yet — run --accept]');
-  else if (faint.length > fbase.length) bad('faint marks are ratcheted',
+  else if (faintGrown(faint, fbase)) note('faint marks are ratcheted',
     'was ' + fbase.length + ' kind(s), now ' + faint.length + ':\n        '
-    + faint.filter((r) => !fbase.includes(r)).slice(0, 8).join('\n        '));
+    + faintGrown(faint, fbase).slice(0, 8).join('\n        '));
   else ok('faint marks are ratcheted', faint.length + ' kind(s), baseline ' + fbase.length);
 
   const base = fs.existsSync(BASELINE) ? JSON.parse(fs.readFileSync(BASELINE, 'utf8')) : { figures: {} };
@@ -378,22 +412,18 @@ async function main() {
   if (unmeasured.length) console.log('       NOTE  ' + unmeasured.length
     + ' figure(s) could not be captured (blank clip below the fold) and are not gated:\n             '
     + unmeasured.slice(0, 4).join('\n             '));
-  const thinner = [], missing = [];
-  for (const [k, v] of rows) {
-    const p = base.figures[k];
-    if (p === undefined) { missing.push(k); continue; }
-    if (v < p - 0.25) thinner.push(k.replace('site/', '') + '  ' + p + '% -> ' + v + '%');
-  }
-  if (missing.length) bad('every figure is in the ink baseline',
+  const { thinner, missing } = inkRatchet(rows, base.figures);
+  if (missing.length) note('every figure is in the ink baseline',
     missing.length + ' unrecorded: ' + missing.slice(0, 4).map((x) => x.replace('site/', '')).join(', ')
     + '\n        run: node tools/check-render.js --accept');
   else ok('every figure is in the ink baseline', '[' + rows.length + ' figures]');
-  if (thinner.length) bad('no figure got thinner',
+  if (thinner.length) note('no figure got thinner',
     thinner.length + ':\n        ' + thinner.slice(0, 8).join('\n        '));
   else ok('no figure got thinner');
 
-  console.log('\n  ' + checks + ' checks, ' + fails + ' failed · ' + reds + '/' + redTotal + ' red controls fired');
-  if (fails) process.exit(1);
+  console.log('\n  ' + checks + ' checks, ' + fails + ' failed, ' + moved + (moved === 1 ? ' measure' : ' measures') + ' moved'
+    + (moved && !fails ? ' (a report: exit ' + V.MOVED + ')' : '') + ' · ' + reds + '/' + redTotal + ' red controls fired');
+  V.exit(fails, moved);
 }
 
 main().catch((e) => { console.error('RENDER REFUSED: ' + e.message); process.exit(1); });

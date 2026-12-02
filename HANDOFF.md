@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-02 ~16:10 UTC.
+Updated 2026-12-02 ~17:10 UTC.
 
 ## In hand
 
@@ -34,12 +34,21 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
 **Housekeeping** (plan and evidence in the private note `notes/housekeeping-plan-2026-12-02.md`).
 - Phase 0 done 2 Dec (4ab6297e, 10e69e92, 957fd0d0): `.git` 2.8 → 1.1 GB, dead files out, the battery honest
   (ZQ rows skip when their clone is absent; the self-audit and dReal re-pinned).
-- Phase 1 done 2 Dec: this page, a short `CLAUDE.md`, the guides and a trimmed memory index.
-- Waiting for his go, one at a time: Phase 2 fast edit loop (no git hash in footers; gates only on pages that moved;
-  one battery list; one page registry; page-quality checks become reports that never block) · Phase 3 records that do
-  not cascade (stamps outside pinned bytes; one pin module; a battery result cache) · Phase 4 growth (a lane is one
-  folder with a manifest; big run outputs as release assets with a sha256 manifest). No history rewrite in any phase.
-- Known red until Phase 2: `grammar` (unstanding 38, baseline 36); `measure` flakes on `/swell/` at 390 px.
+- Phase 1 done 2 Dec (108c76b8): this page, a short `CLAUDE.md`, eight private guides, a 29-line memory index.
+- Phase 2, first round, done 2 Dec: ONE battery list (`tools/batteries.js`, read by `make test` and the control build;
+  `make test` runs side by side: 257 rows in 21 min, was 42; `ONLY=word` runs a subset) · checks exit 1 for a fact and
+  3 for a page-quality measure that moved, a report that never blocks (`tools/lib/verdict.js`; measure, render, style,
+  grammar, copy, home, wiring) · the one-page Chrome gates run only when their page moved (`make page` with nothing to
+  build: 14 s, was about 90) · no commit hash in hub footers (the build stamp is `/machine/log.html`) · the eviction
+  check reads a flag instead of every tracked file · the completeness check found four battery files nothing ran (two
+  are rows now, two are declared not run in `tools/batteries.js`).
+- Parked on his word (2 Dec: finish, then the weight-edit lane), each for a later go: the rest of Phase 2 (one page
+  registry so a new report is one entry; frozen and unlisted pages pinned by sha256 instead of re-measured; report
+  birth dates stored; no gates inside the /grammar/ build) · Phase 3 records that do not cascade (stamps outside
+  pinned bytes; one pin module; a battery result cache) · Phase 4 growth (a lane is one folder with a manifest; big run
+  outputs as release assets with a sha256 manifest). No history rewrite in any phase.
+- Standing notes from the battery, not failures: `grammar` (unstanding 38, baseline 36); `measure` (three improved
+  numbers on pages whose bytes did not change wait for `--accept-better` after a look).
 
 ## Next, when there is room
 

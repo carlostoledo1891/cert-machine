@@ -28,7 +28,14 @@
    baseline's `exempt` block WITH A REASON, one line each. An undeclared
    exemption is drift.
 
-     node tools/check-grammar.js            gate; non-zero on new drift
+   FACTS AND MEASURES (2026-12-02, tools/lib/verdict.js; the operator's decision: page-quality checks report, real
+   faults block). Everything this gate ratchets is a MEASURE, printed as `note`, exit 3: a dash pattern outside the
+   permitted set, a recorded pattern used more than its count, and the six marks counts (unstanding, dashedBorders,
+   chipClash, unpointed, figNoRecord, figNoStop). The only FACTS, exit 1, are the tool failing (an unreadable
+   baseline, a thrown error) and its red control not firing: a planted new pattern, a planted grown count and a
+   planted mark over its ratchet must each read "moved", never "failed", and a clean planted census must read neither.
+
+     node tools/check-grammar.js            gate; 0 holds · 3 a measure moved (a report) · 1 the tool or its control failed
      node tools/check-grammar.js --report   the full census, no exit code
      node tools/check-grammar.js --bless    rewrite the baseline from reality
 */
@@ -37,6 +44,7 @@
 const fs = require('fs');
 const path = require('path');
 const G = require(path.join(__dirname, '..', 'design', 'grammar.js'));
+const V = require('./lib/verdict');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = path.join(ROOT, 'site');
@@ -152,10 +160,10 @@ function loadBaseline() {
   return JSON.parse(fs.readFileSync(BASELINE, 'utf8'));
 }
 
-function main() {
-  const mode = process.argv[2] || '';
-  const seen = census();
-  const base = loadBaseline();
+/* THE TWO READINGS, PURE (2026-12-02), so the red control plants a census and a baseline and the site goes through
+   the same definitions: the dash patterns against the permitted set, the exemptions and the recorded drift; and the
+   marks counts against their ratchet. */
+function driftOf(seen, base) {
   const permitted = new Set(G.PERMITTED.map(norm));
   const exempt = new Set(Object.keys(base.exempt || {}).map(norm));
 
@@ -171,6 +179,31 @@ function main() {
     if (allowed === undefined) news.push([p, e]);
     else if (e.count > allowed) grown.push([p, e, allowed]);
   }
+  return { permitted, exempt, rows, news, grown, okCount, driftCount };
+}
+const MARKS = ['unstanding', 'dashedBorders', 'chipClash', 'unpointed', 'figNoRecord', 'figNoStop'];
+/* the marks ratchet: each count may only shrink; a count with no recorded number is allowed none */
+const marksOver = (mc, rat) => MARKS.map((k) => [k, rat[k] === undefined ? 0 : rat[k]]).filter(([k, allowed]) => mc[k] > allowed);
+
+/* THE RED CONTROL (2026-12-02): every reading of this gate is a measure, so a planted one must come out as "moved"
+   (exit 3) and never as "failed" (exit 1), and a clean planted census as neither. Returns what did not hold. */
+function redControl() {
+  const plant = (p, n) => new Map([[norm(p), { count: n, files: new Set(['planted.html']) }]]);
+  const moved = (seen, base, mc) => { const d = driftOf(seen, base); return d.news.length + d.grown.length + marksOver(mc, base.ratchet || {}).length; };
+  const none = Object.fromEntries(MARKS.map((k) => [k, 0]));
+  const out = [];
+  if (V.status(0, moved(plant('7 7 1', 1), { drift: {} }, none)) !== V.MOVED) out.push('a planted new dash pattern did not read as a moved measure');
+  if (V.status(0, moved(plant('7 7 1', 3), { drift: { '7 7 1': 2 } }, none)) !== V.MOVED) out.push('a planted pattern used more than its recorded count did not read as a moved measure');
+  if (V.status(0, moved(new Map(), { ratchet: { unstanding: 2 } }, Object.assign({}, none, { unstanding: 3 }))) !== V.MOVED) out.push('a planted mark over its ratchet did not read as a moved measure');
+  if (V.status(0, moved(plant(G.PERMITTED[0], 9), { drift: { '7 7 1': 2 }, ratchet: { unstanding: 2 } }, Object.assign({}, none, { unstanding: 2 }))) !== V.OK) out.push('a clean planted census did not hold');
+  return out;
+}
+
+function main() {
+  const mode = process.argv[2] || '';
+  const seen = census();
+  const base = loadBaseline();
+  const { permitted, exempt, rows, news, grown, okCount, driftCount } = driftOf(seen, base);
 
   if (mode === '--bless') {
     const drift = {};
@@ -212,34 +245,33 @@ function main() {
     return 0;
   }
 
-  /* gate */
+  /* gate: the red control is the one fact; every reading below it is a measure, printed as a note */
+  const unfired = redControl();
+  for (const u of unfired) console.log(`  FAIL  red control: ${u} — the gate cannot tell a report from a failure`);
   for (const [p, e] of news) {
-    console.log(`  FAIL  new dash pattern ${JSON.stringify(p)} (${e.count}x) — not in design/grammar.js`);
+    console.log(`  note  new dash pattern ${JSON.stringify(p)} (${e.count}x) — not in design/grammar.js`);
     console.log(`        ${[...e.files].slice(0, 4).join(', ')}`);
   }
   for (const [p, e, allowed] of grown) {
-    console.log(`  FAIL  ${JSON.stringify(p)} used ${e.count}x, baseline allows ${allowed}`);
+    console.log(`  note  ${JSON.stringify(p)} used ${e.count}x, baseline allows ${allowed}`);
   }
   /* the marks ratchet: each count may only shrink */
   const mc = marksCensus(), rat = base.ratchet || {};
-  let marksBad = 0;
-  for (const k of ['unstanding', 'dashedBorders', 'chipClash', 'unpointed', 'figNoRecord', 'figNoStop']) {
-    const allowed = rat[k] === undefined ? 0 : rat[k];
-    if (mc[k] > allowed) {
-      marksBad++;
-      const per = mc.where[k];
-      console.log(`  FAIL  ${k}: ${mc[k]}, baseline allows ${allowed}  ${Array.isArray(per) ? per.slice(0, 4).join('; ') : Object.entries(per).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([f, n]) => f + ' ' + n).join(', ')}`);
-    }
+  const over = marksOver(mc, rat);
+  for (const [k, allowed] of over) {
+    const per = mc.where[k];
+    console.log(`  note  ${k}: ${mc[k]}, baseline allows ${allowed}  ${Array.isArray(per) ? per.slice(0, 4).join('; ') : Object.entries(per).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([f, n]) => f + ' ' + n).join(', ')}`);
   }
-  const bad = news.length + grown.length + marksBad;
+  const failed = unfired.length, moved = news.length + grown.length + over.length;
+  const counts = `${failed} failed, ${moved} measure${moved === 1 ? '' : 's'} moved`;
   const recorded = Object.keys(base.drift || {}).length;
-  if (bad === 0) {
+  if (failed + moved === 0) {
     console.log(`marks: ${mc.unstanding} dashed without a standing · ${mc.dashedBorders} dashed border(s) · ${mc.chipClash} chip clash(es) · ${mc.unpointed} value(s) without a record pointer (baseline ${JSON.stringify(rat)})`);
-    console.log(`grammar gate: ${rows.length} pattern(s) · ${okCount} conforming · ${driftCount} declared drift across ${recorded} pattern(s) — the ratchet holds`);
-    return 0;
+    console.log(`grammar gate: ${rows.length} pattern(s) · ${okCount} conforming · ${driftCount} declared drift across ${recorded} pattern(s) — the ratchet holds (${counts} · 1/1 red control fired)`);
+    return V.OK;
   }
-  console.log(`grammar gate: ${bad} violation(s). The permitted set is design/grammar.js; widen it there deliberately or fix the call site.`);
-  return 1;
+  console.log(`grammar gate: ${counts}${failed ? '' : ' (a report: exit ' + V.MOVED + ')'} · ${failed ? 0 : 1}/1 red control fired. The permitted set is design/grammar.js; widen it there deliberately or fix the call site.`);
+  return V.status(failed, moved);
 }
 
 /* THE CENSUS'S TWO PIECES ARE EXPORTED (2026-10-29) so design/print/check-svg.js reads a print figure with the same
