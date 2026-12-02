@@ -1,0 +1,22 @@
+{
+ "family": "F0",
+ "model": {
+  "repo": "Qwen/Qwen3.5-27B",
+  "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+ },
+ "id": "claude-r2-2",
+ "proposer": "claude",
+ "terms": [
+  {
+   "op": "dt_shift",
+   "group": "ALL",
+   "value": "1"
+  },
+  {
+   "op": "alog_shift",
+   "group": "ALL",
+   "value": "1/2"
+  }
+ ],
+ "rationale": "The same direction past the edge of the dt grid: alog +1/2 alone cut tokens about as much as dt +1/2 (0.908 against 0.921), and both act only on the decay rate exp(A_log)*softplus(a+dt_bias) of a state whose read-out is RMS-normalised, so they stack to at most e^1.5 times the base's rate. Aims at W2 (extrapolated ratio about 0.77) and shows where accuracy starts to pay for the saving; wrong if it loses problems that dt +1 alone keeps."
+}

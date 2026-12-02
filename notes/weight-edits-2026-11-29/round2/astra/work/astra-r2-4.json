@@ -1,0 +1,23 @@
+{
+  "family": "F0",
+  "model": {
+    "repo": "Qwen/Qwen3.5-27B",
+    "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+  },
+  "id": "astra-r2-4",
+  "proposer": "astra",
+  "terms": [
+    {
+      "op": "dt_shift",
+      "group": "ALL",
+      "value": "1/2"
+    },
+    {
+      "op": "gain_scale",
+      "target": "final_norm",
+      "group": "ALL",
+      "value": "11/10"
+    }
+  ],
+  "rationale": "At the paper's 1/2 shift, raising the final gain from 1 to 21/20 saved 429 mean tokens per practice answer and changed the number correct from 182 to 181. A gain of 11/10 tests whether sharpening the model's preferred next token shortens successful solutions further."
+}

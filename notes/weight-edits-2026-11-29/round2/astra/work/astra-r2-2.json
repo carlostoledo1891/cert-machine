@@ -1,0 +1,17 @@
+{
+  "family": "F0",
+  "model": {
+    "repo": "Qwen/Qwen3.5-27B",
+    "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+  },
+  "id": "astra-r2-2",
+  "proposer": "astra",
+  "terms": [
+    {
+      "op": "dt_shift",
+      "group": "ALL",
+      "value": "1"
+    }
+  ],
+  "rationale": "Uniform shifts of 1/4, 1/2 and 3/4 saved 4.9%, 7.9% and 12.4% of mean tokens on dev-A, with savings even on problems every arm solved. A shift of 1 tests whether faster recurrent decay can extend that trend at comparable exact accuracy."
+}

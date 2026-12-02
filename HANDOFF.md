@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-02 ~21:48 UTC.
+Updated 2026-12-02 ~22:12 UTC.
 
 No pod is alive (session 1a's was deleted on 2 Dec at 21:44:50 UTC, confirmed 404).
 
@@ -42,9 +42,14 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
      if it differs). The hourly bill is US$5.314 with the 160 GB disk, not the catalog's 5.29: use 5.32 for the next
      create. Amendment A2 (before the create) is in the rules. Recorded: `certs/weight-edits-dev.json` (COMPUTED
      only; G0, G2, P1, P2, K6, the seal and the declared settings pass for every arm), the six dev-A packets in
-     `corpus/weight-edits/packets/`, the page refreshed. Next, the desk: agent round 2
-     (one Claude subagent, one Astra, four slots, no pod alive); then session 1b (his picks, 2 Dec: 1b before 1c, and
-     1b starts the same night). After 1b's S82 calibration: the projection for session 2, to him, before any create.
+     `corpus/weight-edits/packets/`, the page refreshed.
+     Agent round 2 is DONE (2 Dec ~21:50–22:00 UTC, no pod alive): four proposals each, all admitted; slots
+     claude-r2-1, astra-r2-1, claude-r2-2, astra-r2-3 (`corpus/weight-edits/ROUND2-SLOTS.json`, stamped). Amendment A3
+     (before 1b's create): the slot rule's reading when a duplicate is met (slots alternate between the proposers;
+     the other reading would have put claude-r2-3 in slot 4), PRICE_PER_HOUR = catalog + disk (5.32), and why 1b's
+     manifest names no earlier proposal. Session 1b's manifest: `corpus/weight-edits/sessions/1b.json` (ceiling US$35;
+     his picks, 2 Dec: 1b before 1c, started the same night). After 1b's S82 calibration: the projection for
+     session 2, to him, before any further create.
   3. The lane page `/weight-edits/` is live but UNLISTED (his go, 2 Dec 19:04 UTC): not in the sitemap, the reports
      index or any hub. Refresh it when the lane's state moves: `node tools/weight-edits-live-records.js` (add
      `--log "…"` only when a stage, a count, a seal or the billed total changed), `node tools/build-weight-edits-live.js`,

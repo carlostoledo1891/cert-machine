@@ -1,0 +1,87 @@
+[
+  {
+    "family": "F0",
+    "model": {
+      "repo": "Qwen/Qwen3.5-27B",
+      "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+    },
+    "id": "astra-r2-1",
+    "proposer": "astra",
+    "terms": [
+      {
+        "op": "dt_shift",
+        "group": "ALL",
+        "value": "5/8"
+      },
+      {
+        "op": "gain_scale",
+        "target": "final_norm",
+        "group": "ALL",
+        "value": "21/20"
+      }
+    ],
+    "rationale": "At a 1/2 time-step shift, a 21/20 final gain gave 181 correct on dev-A and used 11.4% fewer tokens than the base. Moving the shift halfway toward 3/4 should shorten deliberation further while retaining enough checks to deliver the correct box."
+  },
+  {
+    "family": "F0",
+    "model": {
+      "repo": "Qwen/Qwen3.5-27B",
+      "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+    },
+    "id": "astra-r2-2",
+    "proposer": "astra",
+    "terms": [
+      {
+        "op": "dt_shift",
+        "group": "ALL",
+        "value": "1"
+      }
+    ],
+    "rationale": "Uniform shifts of 1/4, 1/2 and 3/4 saved 4.9%, 7.9% and 12.4% of mean tokens on dev-A, with savings even on problems every arm solved. A shift of 1 tests whether faster recurrent decay can extend that trend at comparable exact accuracy."
+  },
+  {
+    "family": "F0",
+    "model": {
+      "repo": "Qwen/Qwen3.5-27B",
+      "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+    },
+    "id": "astra-r2-3",
+    "proposer": "astra",
+    "terms": [
+      {
+        "op": "dt_shift",
+        "group": "ALL",
+        "value": "7/8"
+      },
+      {
+        "op": "alog_shift",
+        "group": "ALL",
+        "value": "-1/8"
+      }
+    ],
+    "rationale": "For very negative gate inputs this combination accelerates decay about as much as a 3/4 time-step shift, while near zero it gives a smaller increase. I expect shorter answers from the first effect and fewer lost intermediate results from the second."
+  },
+  {
+    "family": "F0",
+    "model": {
+      "repo": "Qwen/Qwen3.5-27B",
+      "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+    },
+    "id": "astra-r2-4",
+    "proposer": "astra",
+    "terms": [
+      {
+        "op": "dt_shift",
+        "group": "ALL",
+        "value": "1/2"
+      },
+      {
+        "op": "gain_scale",
+        "target": "final_norm",
+        "group": "ALL",
+        "value": "11/10"
+      }
+    ],
+    "rationale": "At the paper's 1/2 shift, raising the final gain from 1 to 21/20 saved 429 mean tokens per practice answer and changed the number correct from 182 to 181. A gain of 11/10 tests whether sharpening the model's preferred next token shortens successful solutions further."
+  }
+]

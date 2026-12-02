@@ -866,3 +866,59 @@ nothing about the engine, torch or the host: `setup.sh` and the torch reader sti
 proof as `PREREG-with-A1-2026-12-02.md.ots` (the proof that was `PREREG-draft.md.ots` until now; it verifies against
 `git show f7a720b7:notes/weight-edits-2026-11-29/PREREG-draft.md`). This file with A2 is stamped again as
 `PREREG-draft.md.ots`.
+
+### A3 (2026-12-02 22:12 UTC, committed and stamped before session 1b's pod is created): a reading of the slot rule, the hourly price, and 1b's manifest
+
+**1. The slot rule when a duplicate is met.**
+
+*What the rules say* ("The agent arm", "Rounds"): "Slots are filled alternately (Claude #1, Astra #1, Claude #2, …),
+skipping duplicates", and for round 2, "Slots are filled alternately until 4 are filled".
+
+*What happened.* In round 2 both proposers ranked the same edit, `dt_shift ALL 1`: Claude first (claude-r2-1), Astra
+second (astra-r2-2). The sentence admits two readings at that point. Read as one interleaved list with the duplicate
+left out, the slots are claude-r2-1, astra-r2-1, claude-r2-2, claude-r2-3. Read as slots that alternate between the
+proposers, a duplicate's slot going to the same proposer's next candidate, they are claude-r2-1, astra-r2-1,
+claude-r2-2, astra-r2-3. Slots 1 to 3 are the same; slot 4 differs. Round 1's slots are the same under both readings.
+
+*The reading applied, from round 2 on:* the slots alternate between the two proposers; on its turn a proposer's slot
+takes its next admitted candidate that is not a duplicate; if one proposer's list is exhausted, the other's continues.
+Slot 4 of round 2 is astra-r2-3 (`dt_shift ALL 7/8; alog_shift ALL -1/8`). claude-r2-3
+(`dt_shift ALL 3/4; gain_scale final_norm ALL 11/10`) is not screened in session 1b.
+
+*Why this reading.* It keeps the alternation the sentence names, two slots for each proposer. It is the principle the
+rules state for the two arms ("its slot passes to that arm's next admitted candidate"). And the desk that applies the
+rule is itself a Claude: of two readings it takes the one that does not favour Claude's list. The desk decided it, on
+2 December, after both proposers had reported and before any round-2 candidate was evaluated; the operator was told
+in the same hour. Both readings and their slots are in `corpus/weight-edits/ROUND2-SLOTS.json`.
+
+**2. The hourly price.**
+
+*What the rules say* ("Stop rules"; the runner's header): PRICE_PER_HOUR is the price read from the RunPod catalog at
+the create.
+
+*What session 1a showed.* RunPod bills the pod's 160 GB of container disk beside the catalog's GPU price: a full hour
+cost US$5.3139 (GPU 5.2917, disk 0.0222) against the catalog's US$5.29. A deadline computed from 5.29 lets the billed
+charge pass the ceiling by about 0.4% if a session runs to its last second.
+
+*What changes, from session 1b on:* PRICE_PER_HOUR is the catalog price plus the disk's hourly charge, rounded up to
+the cent (US$5.32 at today's catalog price). The only effect is an earlier deadline (134 s earlier for 1b); the ceilings
+are unchanged and now hold in billed dollars. Session 1a was billed US$19.33 of its US$32
+(`corpus/weight-edits/spend.json`), so the difference did not matter there.
+
+**3. Session 1b's manifest names no earlier proposal**, for the reason A2 gives for 1a. An edit proposed in round 1
+and not screened may be proposed again in round 2 ("A candidate is screened once"): claude-r2-1 is round 1's unscreened
+claude-r1-4. Listing the committed proposals would make the planner refuse it as a duplicate of its own earlier
+proposal. The manifest's `screened` list holds the six candidates of session 1a, with the keys the dev record gives
+them; duplicates of those are refused, as the rules say. The committed proposals enter the duplicate list in session
+1c, for the self arm.
+
+**What was checked before the create, at US$0.** Session 1b's manifest ran at the desk from start to seal against
+the same stand-ins as before (A2): the base's fingerprint, the four screens, the confirmation choice computed on the
+"pod" from session 1a's real answers (it chose R0, claude-r1-3 and astra-r1-1, as the desk's recorder does), the three
+confirmation arms, the base at S82, the second fingerprint, the seal (109 files, re-hashed clean). The stand-in's
+answers are not the model's, so this says nothing about any edit, the engine at 81,920 tokens or the host.
+
+**The files.** The rules with A1 and A2 (sha256 6b5b9a47…, this file's bytes at commit bffa366e) keep their
+OpenTimestamps proof as `PREREG-with-A2-2026-12-02.md.ots` (it verifies against
+`git show bffa366e:notes/weight-edits-2026-11-29/PREREG-draft.md`). This file with A3 is stamped again as
+`PREREG-draft.md.ots`.

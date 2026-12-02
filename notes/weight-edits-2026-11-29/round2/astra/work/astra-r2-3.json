@@ -1,0 +1,22 @@
+{
+  "family": "F0",
+  "model": {
+    "repo": "Qwen/Qwen3.5-27B",
+    "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+  },
+  "id": "astra-r2-3",
+  "proposer": "astra",
+  "terms": [
+    {
+      "op": "dt_shift",
+      "group": "ALL",
+      "value": "7/8"
+    },
+    {
+      "op": "alog_shift",
+      "group": "ALL",
+      "value": "-1/8"
+    }
+  ],
+  "rationale": "For very negative gate inputs this combination accelerates decay about as much as a 3/4 time-step shift, while near zero it gives a smaller increase. I expect shorter answers from the first effect and fewer lost intermediate results from the second."
+}

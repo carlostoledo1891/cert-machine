@@ -1,0 +1,213 @@
+{
+ "round": "agent round 2",
+ "rule": "PREREG 'The agent arm': slots are filled alternately (claude, astra, claude, astra); on a proposer's turn the slot takes that proposer's next admitted candidate that is not a duplicate, by effect key or bytes key, of a screened candidate (R0 and round 1's five) or of an earlier slot of this round; until 4 are filled",
+ "reading": "the rule's words ('filled alternately ..., skipping duplicates') admit two readings when a duplicate is met; the one applied keeps the slots alternating between the proposers (amendment A3 of the rules). The other reading (one interleaved list claude #1, astra #1, claude #2, ..., a duplicate simply left out) gives the same slots 1 to 3 and claude-r2-3 in slot 4 instead of astra-r2-3",
+ "utc": "2026-12-02T22:01:34Z",
+ "briefs_sha256": {
+  "claude": "2b151657558a4541dc227d83c58ce05ee2c21a19f888b9453efd41e8c9769b52",
+  "astra": "af457f92950e4c377aa88cc0ff1f03da20fa90982b0eb358417486b29881df83"
+ },
+ "slots": [
+  {
+   "slot": 1,
+   "id": "claude-r2-1",
+   "proposer": "claude",
+   "rank": 1,
+   "terms": [
+    {
+     "op": "dt_shift",
+     "group": "ALL",
+     "value": "1"
+    }
+   ],
+   "identity": "ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d",
+   "effect_key": "2e4feed3a56756baff0226424e96a21c07e6dafad847301c8cffc93b50a2b4e9",
+   "bytes_key": "940f292de2364e74c30509fd4d2b6465e12fbcee3a386733d51f174d04f9ccb2",
+   "file": "notes/weight-edits-2026-11-29/round2/claude/work/claude-r2-1.json",
+   "file_sha256": "aa358c165caa964cedf1535a96b26de84635401c47991abfd3a860566d9be39b"
+  },
+  {
+   "slot": 2,
+   "id": "astra-r2-1",
+   "proposer": "astra",
+   "rank": 1,
+   "terms": [
+    {
+     "op": "dt_shift",
+     "group": "ALL",
+     "value": "5/8"
+    },
+    {
+     "op": "gain_scale",
+     "target": "final_norm",
+     "group": "ALL",
+     "value": "21/20"
+    }
+   ],
+   "identity": "b9a31550d8d699e43e6ce42efa6988b5ef4659dac009e2b78ad32fa3f14a0d6a",
+   "effect_key": "1af4f2ebd905a1c067705ddda7b6c2988337c1f7fffa409fd0eb506e64f0a379",
+   "bytes_key": "5321652f8dca0c74d7a7d63201e98337e10a627e4ad03d62a692cbdb9658b577",
+   "file": "notes/weight-edits-2026-11-29/round2/astra/work/astra-r2-1.json",
+   "file_sha256": "691fd088a89d801f22ac926712fb5dce6eb55b9653846d4d1928222feef4cc26"
+  },
+  {
+   "slot": 3,
+   "id": "claude-r2-2",
+   "proposer": "claude",
+   "rank": 2,
+   "terms": [
+    {
+     "op": "dt_shift",
+     "group": "ALL",
+     "value": "1"
+    },
+    {
+     "op": "alog_shift",
+     "group": "ALL",
+     "value": "1/2"
+    }
+   ],
+   "identity": "2111bc47c0a4dad2338e2ca0768f2bd9857d84dbd786a8f2d570b528c39629a3",
+   "effect_key": "c0c14585103deeedfd7b04e2c897ed970b0478c94cd8f5b3e231bffae2d25b1b",
+   "bytes_key": "7132218f8388476b9ba24e5b9449798e2d8def54112ef43be4c7767f263c0a92",
+   "file": "notes/weight-edits-2026-11-29/round2/claude/work/claude-r2-2.json",
+   "file_sha256": "d07085de96a7b2a46e711f4a7b83d463f71c597acde5e091e73a483a3ddc8acd"
+  },
+  {
+   "slot": 4,
+   "id": "astra-r2-3",
+   "proposer": "astra",
+   "rank": 3,
+   "terms": [
+    {
+     "op": "dt_shift",
+     "group": "ALL",
+     "value": "7/8"
+    },
+    {
+     "op": "alog_shift",
+     "group": "ALL",
+     "value": "-1/8"
+    }
+   ],
+   "identity": "8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e",
+   "effect_key": "83690a715cdc94461e5d22f09c6b41f1e39edf6272df38a25392ecfd709cf838",
+   "bytes_key": "21831ff0e77b0dc45bf7f899ee19c8c7a000fccc70f274c0df11a702b72f8546",
+   "file": "notes/weight-edits-2026-11-29/round2/astra/work/astra-r2-3.json",
+   "file_sha256": "92751853e751d17f9f811bf34f81c2c1c975db4c2012f6ba7fef1ae21e4ccb56"
+  }
+ ],
+ "skipped": [
+  {
+   "id": "astra-r2-2",
+   "why": "a duplicate of claude-r2-1 (effect key)"
+  }
+ ],
+ "proposals": {
+  "claude": [
+   {
+    "id": "claude-r2-1",
+    "proposer": "claude",
+    "rank": 1,
+    "identity": "ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d",
+    "effect_key": "2e4feed3a56756baff0226424e96a21c07e6dafad847301c8cffc93b50a2b4e9",
+    "bytes_key": "940f292de2364e74c30509fd4d2b6465e12fbcee3a386733d51f174d04f9ccb2",
+    "file": "notes/weight-edits-2026-11-29/round2/claude/work/claude-r2-1.json",
+    "file_sha256": "aa358c165caa964cedf1535a96b26de84635401c47991abfd3a860566d9be39b",
+    "verdict": "ADMITTED"
+   },
+   {
+    "id": "claude-r2-2",
+    "proposer": "claude",
+    "rank": 2,
+    "identity": "2111bc47c0a4dad2338e2ca0768f2bd9857d84dbd786a8f2d570b528c39629a3",
+    "effect_key": "c0c14585103deeedfd7b04e2c897ed970b0478c94cd8f5b3e231bffae2d25b1b",
+    "bytes_key": "7132218f8388476b9ba24e5b9449798e2d8def54112ef43be4c7767f263c0a92",
+    "file": "notes/weight-edits-2026-11-29/round2/claude/work/claude-r2-2.json",
+    "file_sha256": "d07085de96a7b2a46e711f4a7b83d463f71c597acde5e091e73a483a3ddc8acd",
+    "verdict": "ADMITTED"
+   },
+   {
+    "id": "claude-r2-3",
+    "proposer": "claude",
+    "rank": 3,
+    "identity": "61bd91396e0d83f4e6b6ff25a73d1994e54fc1bee2dcaa1df6f064ab4432f9a6",
+    "effect_key": "d03d92a0b8c921105311e711cfed0a0b04fb6a8f49d57212ab59f4d84b8d9296",
+    "bytes_key": "dd8be1343aebef5672e0f4949aad27bbab72f346ba4a9c4e14ac8b05b5a98ce1",
+    "file": "notes/weight-edits-2026-11-29/round2/claude/work/claude-r2-3.json",
+    "file_sha256": "3b6f645f54801fb7793e7c796b939600487c56a2d6daf927fdff99e936200695",
+    "verdict": "ADMITTED"
+   },
+   {
+    "id": "claude-r2-4",
+    "proposer": "claude",
+    "rank": 4,
+    "identity": "e7c95a10aa65efec84869f7484361c52209cf2e51d28a73e4756191e62c4de23",
+    "effect_key": "1ad3ae169ee02738627c22ace63957b134ec0173bcc851feaae612136e7f0a6c",
+    "bytes_key": "7c8b41816aa6fcc6095656b48f882b2b4958f43ede661748280d2380b6c6df46",
+    "file": "notes/weight-edits-2026-11-29/round2/claude/work/claude-r2-4.json",
+    "file_sha256": "f0843b14d83c3486069072c7d2124549809f3c7b6d0c40d4e364d6282f1f2de1",
+    "verdict": "ADMITTED"
+   }
+  ],
+  "astra": [
+   {
+    "id": "astra-r2-1",
+    "proposer": "astra",
+    "rank": 1,
+    "identity": "b9a31550d8d699e43e6ce42efa6988b5ef4659dac009e2b78ad32fa3f14a0d6a",
+    "effect_key": "1af4f2ebd905a1c067705ddda7b6c2988337c1f7fffa409fd0eb506e64f0a379",
+    "bytes_key": "5321652f8dca0c74d7a7d63201e98337e10a627e4ad03d62a692cbdb9658b577",
+    "file": "notes/weight-edits-2026-11-29/round2/astra/work/astra-r2-1.json",
+    "file_sha256": "691fd088a89d801f22ac926712fb5dce6eb55b9653846d4d1928222feef4cc26",
+    "verdict": "ADMITTED"
+   },
+   {
+    "id": "astra-r2-2",
+    "proposer": "astra",
+    "rank": 2,
+    "identity": "ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d",
+    "effect_key": "2e4feed3a56756baff0226424e96a21c07e6dafad847301c8cffc93b50a2b4e9",
+    "bytes_key": "940f292de2364e74c30509fd4d2b6465e12fbcee3a386733d51f174d04f9ccb2",
+    "file": "notes/weight-edits-2026-11-29/round2/astra/work/astra-r2-2.json",
+    "file_sha256": "7b7f5d60fe22183fe2aa695a37c31436e5f5a814bd9e8309640df0007dbe5ad1",
+    "verdict": "ADMITTED"
+   },
+   {
+    "id": "astra-r2-3",
+    "proposer": "astra",
+    "rank": 3,
+    "identity": "8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e",
+    "effect_key": "83690a715cdc94461e5d22f09c6b41f1e39edf6272df38a25392ecfd709cf838",
+    "bytes_key": "21831ff0e77b0dc45bf7f899ee19c8c7a000fccc70f274c0df11a702b72f8546",
+    "file": "notes/weight-edits-2026-11-29/round2/astra/work/astra-r2-3.json",
+    "file_sha256": "92751853e751d17f9f811bf34f81c2c1c975db4c2012f6ba7fef1ae21e4ccb56",
+    "verdict": "ADMITTED"
+   },
+   {
+    "id": "astra-r2-4",
+    "proposer": "astra",
+    "rank": 4,
+    "identity": "76720c7c9a822a15fef556930a8d0304cc7deb040d369e49cbe4ce81425cce35",
+    "effect_key": "a84d463f6d076585a5f6d0f76a56ebc73f3f52d120f5482a0bd58313f5c1bbcc",
+    "bytes_key": "e908045f2a50ab598ccc0a235cd8193f6b34a5a99faf7efd75114a4899ed0789",
+    "file": "notes/weight-edits-2026-11-29/round2/astra/work/astra-r2-4.json",
+    "file_sha256": "99ce505ab58c774ae11031fd84b708af0f42dc7ba7d934c81b7ba3183b25b63e",
+    "verdict": "ADMITTED"
+   }
+  ]
+ },
+ "proposals_sha256": {
+  "claude": "edfe8bafcdd226825e90b951d23767dd16e25ec70a897411b972b6c3a0116309",
+  "astra": "afa7d3b3ef8c962899263a303a1224cc629c937ed4bfbc8d1465cd3ad4b95680"
+ },
+ "session_1b_queue": [
+  "the base's fingerprint",
+  "claude-r2-1",
+  "astra-r2-1",
+  "claude-r2-2",
+  "astra-r2-3",
+  "the three confirmations on dev-B, chosen on the pod by the fixed rule",
+  "the base on dev-B at S82 (the calibration)"
+ ]
+}

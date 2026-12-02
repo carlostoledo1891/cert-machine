@@ -1,0 +1,23 @@
+{
+ "family": "F0",
+ "model": {
+  "repo": "Qwen/Qwen3.5-27B",
+  "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+ },
+ "id": "claude-r2-3",
+ "proposer": "claude",
+ "terms": [
+  {
+   "op": "dt_shift",
+   "group": "ALL",
+   "value": "3/4"
+  },
+  {
+   "op": "gain_scale",
+   "target": "final_norm",
+   "group": "ALL",
+   "value": "11/10"
+  }
+ ],
+ "rationale": "A second lever on the strongest dose already screened: the final-norm gain is an exact logit scale (temperature 1/s, presence penalty 1.5/s), and at dt +1/2 the gain 21/20 used about 3% fewer tokens than the gain 19/20 (a weak signal: its interval includes zero on the token total), with 8 problems gained on the base and 1 lost. Aims at W2 and hedges the case where dt +1 is too strong; wrong if its tokens are not below dt +3/4's, or if looping answers appear."
+}
