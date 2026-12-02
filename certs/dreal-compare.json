@@ -1,22 +1,22 @@
 {
  "what": "cert-machine and dReal 4 (delta-complete; Gao, Avigad, Clarke) on the same claims: the Contraprova flow-line gate's nine receipts (every check as a claim, the printed enclosures, the bracket of Colebrook's root) and the self-audit's entropy family (4 originals, 12 mutants), each put to dReal at two deltas. dReal's unsat is a proof; delta-sat is not a witness — each delta-sat box of a flow-line query has its midpoint re-decided by the gate. Agreement means dReal's unsat matches our CERTIFIED/REFUTED and a split refusal of ours shows delta-sat on both sides; disagreements are reported as they fell. Written by tools/dreal-compare.js --record; --check re-derives every word, agreement and total from the stored run and refuses on drift.",
  "name": "dreal-compare",
- "generated": "2026-11-17T07:36:12.301Z",
- "git": "81e4f474",
+ "generated": "2026-12-02T15:10:16.559Z",
+ "git": "10e69e92",
  "run": {
-  "id": 44039593999,
-  "url": "https://github.com/carlostoledo1891/cert-machine/actions/runs/44039593999",
-  "headSha": "81e4f474f9ec97d25380335944c8bca277696023",
+  "id": 46910598933,
+  "url": "https://github.com/carlostoledo1891/cert-machine/actions/runs/46910598933",
+  "headSha": "10e69e920bfeb5ae351d6999c3109ff9725995dc",
   "event": "workflow_dispatch",
   "conclusion": "success",
-  "createdAt": "2026-11-17T07:33:14Z",
-  "dir": "corpus/dreal-compare/run-44039593999",
+  "createdAt": "2026-12-02T15:06:46Z",
+  "dir": "corpus/dreal-compare/run-46910598933",
   "files": {
-   "dreal.json": "72630852b7613621077516819326d3d09a14239895577f1ca16fa790d5ec0b9d",
-   "dreal.log": "a7d5c9c58ebc2fe4eca8ad2ed02518b4f38becd756fbaada18b335c89772f0d8",
+   "dreal.json": "8017041d90f1374a560e2cf034bc4170ebbbd730b2aefbb7b4e599f3e84db9e9",
+   "dreal.log": "1482e45907272cdd148d3ad5d51ecc1e16c69f9e3a2405c9d8e1725635319dff",
    "ibex-version.txt": "b4ed3e3aef6923782ad6a5cb202ab65c09fe386db40f8b60d7a9aa40d3ee144b",
-   "ours-runner.json": "14fe633e771880d92bae01098a29faf3ae235862066f865531a64c3e30203421",
-   "run.json": "04deb0a621075d616770d928707735e0a09e9e9e68897e53bc0d8928e94b2039"
+   "ours-runner.json": "543eb6961972f0439cc794e90a599bb47d26dde6d8e6af6d4efc2da4add2696a",
+   "run.json": "1b4dc4ec24472c32d1a146d826a4aa9ff854c5e9e19f91a35fd2e31bae6f3b28"
   }
  },
  "dreal": {
@@ -32,8 +32,8 @@
   },
   "host": {
    "python": "3.10.22",
-   "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.35",
-   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
    "cpus": 4
   },
   "systemLibraries": [
@@ -41,8 +41,8 @@
    "libibex-dev 2.7.4.20220710184652.git352eeeb2345fb2b7a7ec248b44770d8cdc4a5d67~22.04",
    "libnlopt-cxx-dev 2.7.1-3build1"
   ],
-  "started": "2026-11-17T07:34:29Z",
-  "finished": "2026-11-17T07:35:27Z"
+  "started": "2026-12-02T15:08:32Z",
+  "finished": "2026-12-02T15:09:44Z"
  },
  "deltas": [
   "0.001",
@@ -51,13 +51,13 @@
  "timeoutSeconds": 900,
  "claimsFile": {
   "path": "corpus/dreal-compare/claims.json",
-  "sha256": "899d5b1fe0d08f5aef89eede7b37ecb933a946e6c0a47e65a7853fcaf3aa9d45"
+  "sha256": "3e4a19e9585cc00c64995178a4ef72feb81884eb3e497d37a2fedc1cdfbdab9b"
  },
  "sources": {
   "apps/contraprova/gate/scenarios.json": "199bb6f8170f6353b2d6348c3bf60d4488cd3691b15f346a5c8fab35f443b934",
   "apps/contraprova/gate/flowline.js": "e64151a67ae8ab98619cd661623ac2e14fba7a367c730a8218c77495bbeee8c7",
   "apps/contraprova/data/gate-ledger.json": "b124ffe573e014c1740a8cabb66fa817a6b65e62c2443d70818fe49b911b7d07",
-  "certs/selfaudit-mutations.json": "7e0de4dba372ba804e8d55a48161ed310346d0262956d4e05e9c395053f18051",
+  "certs/selfaudit-mutations.json": "096afd8125005fdce4c038384a9e4c734513329029738aa6b8b0ef3b1d33734b",
   "certs/claims-ledger.json": "a256385796aff1601cff783aa2a44a00e092743c7bca26f23a5624efa66b1071",
   "certs/sumdiff-ledger.json": "bf8857db9f64b6508da042b5f0d4e4b30fe452f47fb14a64b701482e7ab94ac4",
   "certs/fei-ledger.json": "ad853dabf838029896747144ee765fd418830311dc7c4b133575119d08bcf59e",
@@ -76,9 +76,9 @@
     "cpus": 8,
     "node": "v24.14.1",
     "loadAverage": [
-     1.51,
-     2.19,
-     4.64
+     4.2,
+     3.53,
+     3.6
     ]
    },
    "unit": "milliseconds, median of 9 runs (a tiny check repeated 1000 times per run)"
@@ -86,14 +86,14 @@
   "runner": {
    "machine": {
     "platform": "linux-x64",
-    "os": "6.8.0-1070-azure",
-    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "os": "6.8.0-1073-azure",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
     "cpus": 4,
     "node": "v20.20.2",
     "loadAverage": [
-     0.93,
-     0.4,
-     0.15
+     0.9,
+     0.47,
+     0.2
     ]
    },
    "unit": "milliseconds, median of 9 runs (a tiny check repeated 1000 times per run)"
@@ -417,8 +417,8 @@
     }
    ],
    "oursMs": {
-    "local": 10.615375,
-    "runner": 12.927221
+    "local": 10.934583,
+    "runner": 18.885673
    }
   },
   {
@@ -460,8 +460,8 @@
     }
    ],
    "oursMs": {
-    "local": 3.51875,
-    "runner": 4.322187
+    "local": 3.642584,
+    "runner": 6.374286
    }
   },
   {
@@ -503,8 +503,8 @@
     }
    ],
    "oursMs": {
-    "local": 3.536042,
-    "runner": 4.323038
+    "local": 3.642375,
+    "runner": 6.293154
    }
   },
   {
@@ -551,8 +551,8 @@
     }
    ],
    "oursMs": {
-    "local": 3.563625,
-    "runner": 4.428977
+    "local": 3.708416,
+    "runner": 6.483129
    }
   },
   {
@@ -599,8 +599,8 @@
     }
    ],
    "oursMs": {
-    "local": 3.498666,
-    "runner": 4.324059
+    "local": 3.61025,
+    "runner": 6.317489
    }
   },
   {
@@ -642,8 +642,8 @@
     }
    ],
    "oursMs": {
-    "local": 3.43975,
-    "runner": 4.288847
+    "local": 3.593417,
+    "runner": 6.301499
    }
   },
   {
@@ -685,8 +685,8 @@
     }
    ],
    "oursMs": {
-    "local": 3.428375,
-    "runner": 4.286904
+    "local": 3.593375,
+    "runner": 6.299626
    }
   },
   {
@@ -733,8 +733,8 @@
     }
    ],
    "oursMs": {
-    "local": 3.423375,
-    "runner": 4.297049
+    "local": 3.657625,
+    "runner": 6.292012
    }
   },
   {
@@ -776,8 +776,8 @@
     }
    ],
    "oursMs": {
-    "local": 0.007083,
-    "runner": 0.005708
+    "local": 0.006875,
+    "runner": 0.007986
    }
   }
  ],
@@ -791,13 +791,13 @@
    "dreal": {
     "0.001": {
      "word": "CONSISTENT",
-     "seconds": 0.0004813010000077611,
+     "seconds": 0.0005111069999941265,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0004813010000077611,
-       "buildSeconds": 0.001036602999988645,
-       "wallSeconds": 0.0049430660000098214,
+       "solveSeconds": 0.0005111069999941265,
+       "buildSeconds": 0.0011782240000002275,
+       "wallSeconds": 0.005760135999992144,
        "box": {
         "rho": [
          "1024.9995",
@@ -830,13 +830,13 @@
     },
     "1e-9": {
      "word": "CONSISTENT",
-     "seconds": 0.0003636349999851518,
+     "seconds": 0.00041495699997540214,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0003636349999851518,
-       "buildSeconds": 0.0009538490000124966,
-       "wallSeconds": 0.00378963800000065,
+       "solveSeconds": 0.00041495699997540214,
+       "buildSeconds": 0.0011326190000033876,
+       "wallSeconds": 0.0044046499999979005,
        "box": {
         "rho": [
          "1024.9999999995",
@@ -873,8 +873,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.000152084,
-    "runner": 0.000149174
+    "local": 0.000123875,
+    "runner": 0.000433511
    }
   },
   {
@@ -886,19 +886,19 @@
    "dreal": {
     "0.001": {
      "word": "CERTIFIED",
-     "seconds": 0.0008881509999980608,
+     "seconds": 0.0010130450000076507,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.0004905650000068817,
-       "buildSeconds": 0.0010125979999884294,
-       "wallSeconds": 0.003916959000008546
+       "solveSeconds": 0.0005532149999964986,
+       "buildSeconds": 0.0012162049999915325,
+       "wallSeconds": 0.00446159699998816
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.00039758599999117905,
-       "buildSeconds": 0.0009866780000038489,
-       "wallSeconds": 0.0037646410000036212,
+       "solveSeconds": 0.00045983000001115215,
+       "buildSeconds": 0.0012688239999931739,
+       "wallSeconds": 0.004422413999975561,
        "box": {
         "rho": [
          "1024.9995",
@@ -935,19 +935,19 @@
     },
     "1e-9": {
      "word": "CERTIFIED",
-     "seconds": 0.000879317999988416,
+     "seconds": 0.001079736999997749,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.00045057500000211803,
-       "buildSeconds": 0.000986729000004516,
-       "wallSeconds": 0.00391688900000986
+       "solveSeconds": 0.0005672510000067632,
+       "buildSeconds": 0.0012179089999904136,
+       "wallSeconds": 0.0044284340000046996
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.00042874299998629795,
-       "buildSeconds": 0.0010489210000059757,
-       "wallSeconds": 0.004013623999981064,
+       "solveSeconds": 0.0005124859999909859,
+       "buildSeconds": 0.0012172369999916555,
+       "wallSeconds": 0.004551475999988952,
        "box": {
         "rho": [
          "1024.9999999995",
@@ -989,7 +989,7 @@
    },
    "oursMs": {
     "local": 0.000142625,
-    "runner": 0.000319789
+    "runner": 0.000445995
    }
   },
   {
@@ -1001,19 +1001,19 @@
    "dreal": {
     "0.001": {
      "word": "CERTIFIED",
-     "seconds": 0.0007749510000110149,
+     "seconds": 0.0009013970000069094,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.0004124680000074932,
-       "buildSeconds": 0.0009051360000000841,
-       "wallSeconds": 0.0036733439999920847
+       "solveSeconds": 0.0004843160000120861,
+       "buildSeconds": 0.0010494929999822489,
+       "wallSeconds": 0.004210806999992656
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.00036248300000352174,
-       "buildSeconds": 0.0008850760000029823,
-       "wallSeconds": 0.00375792100001604,
+       "solveSeconds": 0.0004170809999948233,
+       "buildSeconds": 0.001046406999989813,
+       "wallSeconds": 0.004198635000022932,
        "box": {
         "D": [
          "0.152",
@@ -1042,19 +1042,19 @@
     },
     "1e-9": {
      "word": "CERTIFIED",
-     "seconds": 0.0007865889999720821,
+     "seconds": 0.0009073260000036498,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.0004095639999945888,
-       "buildSeconds": 0.0008905950000155372,
-       "wallSeconds": 0.0035768900000050508
+       "solveSeconds": 0.0004937430000211407,
+       "buildSeconds": 0.001029977000001736,
+       "wallSeconds": 0.004160823999995955
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0003770249999774933,
-       "buildSeconds": 0.0008370140000124593,
-       "wallSeconds": 0.0034359979999862844,
+       "solveSeconds": 0.00041358299998250914,
+       "buildSeconds": 0.0010288850000108596,
+       "wallSeconds": 0.004109768999995822,
        "box": {
         "D": [
          "0.1523999995",
@@ -1087,8 +1087,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.00014387500000000001,
-    "runner": 0.000175112
+    "local": 0.00014424999999999998,
+    "runner": 0.000215624
    }
   },
   {
@@ -1100,13 +1100,13 @@
    "dreal": {
     "0.001": {
      "word": "CONSISTENT",
-     "seconds": 0.0024302410000132113,
+     "seconds": 0.0029411719999927755,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0024302410000132113,
-       "buildSeconds": 0.0015225309999777892,
-       "wallSeconds": 0.006283496000008881,
+       "solveSeconds": 0.0029411719999927755,
+       "buildSeconds": 0.0020492440000055012,
+       "wallSeconds": 0.007804020000008904,
        "box": {
         "f": [
          "0.016305263062722477",
@@ -1158,13 +1158,13 @@
     },
     "1e-9": {
      "word": "CONSISTENT",
-     "seconds": 0.003832872999993242,
+     "seconds": 0.004559921000009126,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.003832872999993242,
-       "buildSeconds": 0.0015844140000069729,
-       "wallSeconds": 0.007764654999988352,
+       "solveSeconds": 0.004559921000009126,
+       "buildSeconds": 0.002015510999996195,
+       "wallSeconds": 0.009393965000015214,
        "box": {
         "f": [
          "0.01630554219720848",
@@ -1220,8 +1220,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 2.397291,
-    "runner": 2.979865
+    "local": 2.408,
+    "runner": 4.30812
    }
   },
   {
@@ -1233,37 +1233,37 @@
    "dreal": {
     "0.001": {
      "word": "CERTIFIED",
-     "seconds": 0.002695940000023711,
+     "seconds": 0.0033154940000201805,
      "queries": {
       "below": {
        "answer": "unsat",
-       "solveSeconds": 0.001359988000018575,
-       "buildSeconds": 0.0015528060000065125,
-       "wallSeconds": 0.005209505999999919
+       "solveSeconds": 0.0016712370000107057,
+       "buildSeconds": 0.002014958999978944,
+       "wallSeconds": 0.0064165540000260535
       },
       "above": {
        "answer": "unsat",
-       "solveSeconds": 0.0013359520000051361,
-       "buildSeconds": 0.0015310240000019348,
-       "wallSeconds": 0.0051717689999861705
+       "solveSeconds": 0.0016442570000094747,
+       "buildSeconds": 0.002072937999997748,
+       "wallSeconds": 0.0066894349999984115
       }
      }
     },
     "1e-9": {
      "word": "CERTIFIED",
-     "seconds": 0.0026954989999978807,
+     "seconds": 0.0033317540000155077,
      "queries": {
       "below": {
        "answer": "unsat",
-       "solveSeconds": 0.0013676289999864366,
-       "buildSeconds": 0.0015136780000091221,
-       "wallSeconds": 0.005183727000002136
+       "solveSeconds": 0.001643053999998756,
+       "buildSeconds": 0.002049274000000878,
+       "wallSeconds": 0.006543002000000797
       },
       "above": {
        "answer": "unsat",
-       "solveSeconds": 0.001327870000011444,
-       "buildSeconds": 0.0015149289999953908,
-       "wallSeconds": 0.005106982000000926
+       "solveSeconds": 0.0016887000000167518,
+       "buildSeconds": 0.002005381000003581,
+       "wallSeconds": 0.0065168819999996686
       }
      }
     }
@@ -1273,8 +1273,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 2.417667,
-    "runner": 2.949289
+    "local": 2.456209,
+    "runner": 4.364164
    }
   },
   {
@@ -1286,13 +1286,13 @@
    "dreal": {
     "0.001": {
      "word": "REFUSED",
-     "seconds": 0.0043184600000074624,
+     "seconds": 0.005302090000014914,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.002186706000003369,
-       "buildSeconds": 0.0015571229999977731,
-       "wallSeconds": 0.006106969999990497,
+       "solveSeconds": 0.0027014940000071874,
+       "buildSeconds": 0.002138881999997011,
+       "wallSeconds": 0.008082510999997794,
        "box": {
         "f": [
          "0.014503831164485777",
@@ -1343,9 +1343,9 @@
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0021317540000040935,
-       "buildSeconds": 0.0015105029999915587,
-       "wallSeconds": 0.006015754000003426,
+       "solveSeconds": 0.0026005960000077266,
+       "buildSeconds": 0.0021002789999897686,
+       "wallSeconds": 0.007938241000005064,
        "box": {
         "f": [
          "0.014767816449526548",
@@ -1398,13 +1398,13 @@
     },
     "1e-9": {
      "word": "REFUSED",
-     "seconds": 0.006435324000023002,
+     "seconds": 0.007744478999995863,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.003232343999997056,
-       "buildSeconds": 0.0015342190000069422,
-       "wallSeconds": 0.007080990000019938,
+       "solveSeconds": 0.0038690990000134207,
+       "buildSeconds": 0.002012814999972079,
+       "wallSeconds": 0.008969170000000304,
        "box": {
         "f": [
          "0.014504256795273989",
@@ -1455,9 +1455,9 @@
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0032029800000259456,
-       "buildSeconds": 0.0015134869999826606,
-       "wallSeconds": 0.0070866590000093765,
+       "solveSeconds": 0.0038753799999824423,
+       "buildSeconds": 0.0020357890000184398,
+       "wallSeconds": 0.00879514400000403,
        "box": {
         "f": [
          "0.014768575284205155",
@@ -1514,8 +1514,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 1.011458,
-    "runner": 1.251676
+    "local": 1.047834,
+    "runner": 1.891569
    }
   },
   {
@@ -1527,13 +1527,13 @@
    "dreal": {
     "0.001": {
      "word": "CONSISTENT",
-     "seconds": 0.000342804000013075,
+     "seconds": 0.0004069910000055188,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.000342804000013075,
-       "buildSeconds": 0.0008589169999879687,
-       "wallSeconds": 0.0034486769999944045,
+       "solveSeconds": 0.0004069910000055188,
+       "buildSeconds": 0.0010906709999858322,
+       "wallSeconds": 0.0042503919999887785,
        "box": {
         "rho": [
          "1024.9995",
@@ -1566,13 +1566,13 @@
     },
     "1e-9": {
      "word": "CONSISTENT",
-     "seconds": 0.0003432940000038798,
+     "seconds": 0.00040061000001401226,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0003432940000038798,
-       "buildSeconds": 0.0008667489999822919,
-       "wallSeconds": 0.0034904199999914454,
+       "solveSeconds": 0.00040061000001401226,
+       "buildSeconds": 0.0010671059999936006,
+       "wallSeconds": 0.0042124309999849174,
        "box": {
         "rho": [
          "1024.9999999995",
@@ -1609,8 +1609,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.000132,
-    "runner": 0.000264026
+    "local": 0.00012279199999999999,
+    "runner": 0.000193852
    }
   },
   {
@@ -1622,13 +1622,13 @@
    "dreal": {
     "0.001": {
      "word": "CONSISTENT",
-     "seconds": 0.0024272770000095534,
+     "seconds": 0.0029007969999952365,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0024272770000095534,
-       "buildSeconds": 0.001507398999990528,
-       "wallSeconds": 0.006269102999993947,
+       "solveSeconds": 0.0029007969999952365,
+       "buildSeconds": 0.0019636840000032407,
+       "wallSeconds": 0.0076576869999769315,
        "box": {
         "f": [
          "0.016305263062722477",
@@ -1680,13 +1680,13 @@
     },
     "1e-9": {
      "word": "CONSISTENT",
-     "seconds": 0.003922998999996707,
+     "seconds": 0.0046865380000156165,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.003922998999996707,
-       "buildSeconds": 0.0014954499999930704,
-       "wallSeconds": 0.007774239000013949,
+       "solveSeconds": 0.0046865380000156165,
+       "buildSeconds": 0.002117738999999119,
+       "wallSeconds": 0.009624076000022797,
        "box": {
         "f": [
          "0.01630554219720848",
@@ -1742,8 +1742,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 2.386917,
-    "runner": 2.962259
+    "local": 2.478625,
+    "runner": 4.401735
    }
   },
   {
@@ -1755,37 +1755,37 @@
    "dreal": {
     "0.001": {
      "word": "CERTIFIED",
-     "seconds": 0.0027182029999721635,
+     "seconds": 0.0040607769999780885,
      "queries": {
       "below": {
        "answer": "unsat",
-       "solveSeconds": 0.0013817509999967115,
-       "buildSeconds": 0.0015287809999904312,
-       "wallSeconds": 0.0051929210000025705
+       "solveSeconds": 0.0024352060000012443,
+       "buildSeconds": 0.002258915999988176,
+       "wallSeconds": 0.0075345570000138196
       },
       "above": {
        "answer": "unsat",
-       "solveSeconds": 0.001336451999975452,
-       "buildSeconds": 0.001501500000017586,
-       "wallSeconds": 0.005096276000017497
+       "solveSeconds": 0.0016255709999768442,
+       "buildSeconds": 0.0021018019999985427,
+       "wallSeconds": 0.006800032000001011
       }
      }
     },
     "1e-9": {
      "word": "CERTIFIED",
-     "seconds": 0.0027349679999986165,
+     "seconds": 0.0032865979999883166,
      "queries": {
       "below": {
        "answer": "unsat",
-       "solveSeconds": 0.0013663969999981873,
-       "buildSeconds": 0.0015310539999973116,
-       "wallSeconds": 0.005174793999998428
+       "solveSeconds": 0.0016617779999990034,
+       "buildSeconds": 0.002066536999990376,
+       "wallSeconds": 0.006523595000004434
       },
       "above": {
        "answer": "unsat",
-       "solveSeconds": 0.0013685710000004292,
-       "buildSeconds": 0.0015421610000032615,
-       "wallSeconds": 0.005216786999994838
+       "solveSeconds": 0.0016248199999893131,
+       "buildSeconds": 0.0019842220000043653,
+       "wallSeconds": 0.006458452999993369
       }
      }
     }
@@ -1795,8 +1795,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 2.391917,
-    "runner": 2.975689
+    "local": 2.414541,
+    "runner": 4.341863
    }
   },
   {
@@ -1808,19 +1808,19 @@
    "dreal": {
     "0.001": {
      "word": "CERTIFIED",
-     "seconds": 0.003068498000004638,
+     "seconds": 0.0037289069999815183,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.0013992570000027627,
-       "buildSeconds": 0.001526627000004055,
-       "wallSeconds": 0.0052429859999847395
+       "solveSeconds": 0.0016835699999830922,
+       "buildSeconds": 0.0019937499999969077,
+       "wallSeconds": 0.006468350999995209
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0016692410000018754,
-       "buildSeconds": 0.001525164999975459,
-       "wallSeconds": 0.005506050000008145,
+       "solveSeconds": 0.002045336999998426,
+       "buildSeconds": 0.0019870369999921422,
+       "wallSeconds": 0.0069109690000175306,
        "box": {
         "f": [
          "0.01741816675716177",
@@ -1873,19 +1873,19 @@
     },
     "1e-9": {
      "word": "CERTIFIED",
-     "seconds": 0.004099602999986018,
+     "seconds": 0.004975719999976036,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.0013961719999997513,
-       "buildSeconds": 0.0015253260000065438,
-       "wallSeconds": 0.005175875999981372
+       "solveSeconds": 0.001690854000003128,
+       "buildSeconds": 0.0019920969999986937,
+       "wallSeconds": 0.006481175999994093
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.002703430999986267,
-       "buildSeconds": 0.001536181000005854,
-       "wallSeconds": 0.006537236000013991,
+       "solveSeconds": 0.003284865999972908,
+       "buildSeconds": 0.0019965850000005503,
+       "wallSeconds": 0.00812244600001577,
        "box": {
         "f": [
          "0.01741816675716177",
@@ -1942,8 +1942,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 1.017166,
-    "runner": 1.275251
+    "local": 1.067583,
+    "runner": 1.892961
    }
   },
   {
@@ -1955,13 +1955,13 @@
    "dreal": {
     "0.001": {
      "word": "CONSISTENT",
-     "seconds": 0.0003474199999971006,
+     "seconds": 0.0004388510000126189,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0003474199999971006,
-       "buildSeconds": 0.0008984970000085468,
-       "wallSeconds": 0.0034937650000017584,
+       "solveSeconds": 0.0004388510000126189,
+       "buildSeconds": 0.001070422999987386,
+       "wallSeconds": 0.004252917000002299,
        "box": {
         "rho": [
          "1024.9995",
@@ -1994,13 +1994,13 @@
     },
     "1e-9": {
      "word": "CONSISTENT",
-     "seconds": 0.0003710459999979321,
+     "seconds": 0.0004607219999854806,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0003710459999979321,
-       "buildSeconds": 0.0009299130000215428,
-       "wallSeconds": 0.00371461599999634,
+       "solveSeconds": 0.0004607219999854806,
+       "buildSeconds": 0.0010841879999929915,
+       "wallSeconds": 0.00430281999999238,
        "box": {
         "rho": [
          "1024.9999999995",
@@ -2037,8 +2037,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.00011774999999999999,
-    "runner": 0.000085268
+    "local": 0.000107958,
+    "runner": 0.000105939
    }
   },
   {
@@ -2050,19 +2050,19 @@
    "dreal": {
     "0.001": {
      "word": "CERTIFIED",
-     "seconds": 0.0009163639999769657,
+     "seconds": 0.0010390239999935602,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.0004937599999834674,
-       "buildSeconds": 0.0011224420000246482,
-       "wallSeconds": 0.004009628000005705
+       "solveSeconds": 0.0005454909999969004,
+       "buildSeconds": 0.0012306120000005194,
+       "wallSeconds": 0.004513654999982464
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0004226039999934983,
-       "buildSeconds": 0.0010049649999928079,
-       "wallSeconds": 0.003852421999994249,
+       "solveSeconds": 0.0004935329999966598,
+       "buildSeconds": 0.0013266619999967588,
+       "wallSeconds": 0.004694653000001381,
        "box": {
         "rho": [
          "1024.9995",
@@ -2099,19 +2099,19 @@
     },
     "1e-9": {
      "word": "CERTIFIED",
-     "seconds": 0.0008914560000050642,
+     "seconds": 0.0010229629999969347,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.00047030499999323183,
-       "buildSeconds": 0.0009705340000039087,
-       "wallSeconds": 0.0038163879999899564
+       "solveSeconds": 0.0005324560000019574,
+       "buildSeconds": 0.0012280269999962456,
+       "wallSeconds": 0.004510409000005211
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.00042115100001183237,
-       "buildSeconds": 0.001011735999981056,
-       "wallSeconds": 0.0037926329999891095,
+       "solveSeconds": 0.0004905069999949774,
+       "buildSeconds": 0.0012010769999903914,
+       "wallSeconds": 0.004456257000015285,
        "box": {
         "rho": [
          "1024.9999999995",
@@ -2152,8 +2152,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.000145,
-    "runner": 0.000151858
+    "local": 0.000148875,
+    "runner": 0.00019384199999999998
    }
   },
   {
@@ -2165,19 +2165,19 @@
    "dreal": {
     "0.001": {
      "word": "CERTIFIED",
-     "seconds": 0.0007599990000244361,
+     "seconds": 0.0009407310000142388,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.0004046770000059041,
-       "buildSeconds": 0.0008622320000029049,
-       "wallSeconds": 0.0035390130000223508
+       "solveSeconds": 0.00047115200001712765,
+       "buildSeconds": 0.0010370800000032432,
+       "wallSeconds": 0.004221457999989298
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.000355322000018532,
-       "buildSeconds": 0.0008515659999943637,
-       "wallSeconds": 0.0035054120000097555,
+       "solveSeconds": 0.00046957899999711117,
+       "buildSeconds": 0.0010298870000156057,
+       "wallSeconds": 0.004279225999994196,
        "box": {
         "D": [
          "0.152",
@@ -2206,19 +2206,19 @@
     },
     "1e-9": {
      "word": "CERTIFIED",
-     "seconds": 0.0007685609999725784,
+     "seconds": 0.0008811670000170579,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.0004158129999893845,
-       "buildSeconds": 0.0008481810000091627,
-       "wallSeconds": 0.0035072249999927863
+       "solveSeconds": 0.00046872600000824605,
+       "buildSeconds": 0.0010424609999972745,
+       "wallSeconds": 0.004241746000019475
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.00035274799998319395,
-       "buildSeconds": 0.0008524580000255355,
-       "wallSeconds": 0.0034996040000123685,
+       "solveSeconds": 0.0004124410000088119,
+       "buildSeconds": 0.0010375709999834726,
+       "wallSeconds": 0.00419882599999255,
        "box": {
         "D": [
          "0.1523999995",
@@ -2251,8 +2251,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.000142166,
-    "runner": 0.00015213799999999999
+    "local": 0.000142917,
+    "runner": 0.00019227
    }
   },
   {
@@ -2264,25 +2264,25 @@
    "dreal": {
     "0.001": {
      "word": "REFUTED",
-     "seconds": 0.001376501999999391,
+     "seconds": 0.001700943000003008,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.001376501999999391,
-       "buildSeconds": 0.001529942999979994,
-       "wallSeconds": 0.005184167999999545
+       "solveSeconds": 0.001700943000003008,
+       "buildSeconds": 0.0020272829999896658,
+       "wallSeconds": 0.006479151000007732
       }
      }
     },
     "1e-9": {
      "word": "REFUTED",
-     "seconds": 0.0013738379999779227,
+     "seconds": 0.0017064230000016778,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.0013738379999779227,
-       "buildSeconds": 0.0015331080000180464,
-       "wallSeconds": 0.005218568999993067
+       "solveSeconds": 0.0017064230000016778,
+       "buildSeconds": 0.0020394649999957437,
+       "wallSeconds": 0.0065665060000128506
       }
      }
     }
@@ -2292,8 +2292,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 2.387333,
-    "runner": 2.967236
+    "local": 2.465875,
+    "runner": 4.30809
    }
   },
   {
@@ -2305,37 +2305,37 @@
    "dreal": {
     "0.001": {
      "word": "CERTIFIED",
-     "seconds": 0.0027175209999938943,
+     "seconds": 0.003340590000021848,
      "queries": {
       "below": {
        "answer": "unsat",
-       "solveSeconds": 0.0013949799999863899,
-       "buildSeconds": 0.0015377340000100048,
-       "wallSeconds": 0.005219801000009738
+       "solveSeconds": 0.0016766070000073796,
+       "buildSeconds": 0.0020191280000005918,
+       "wallSeconds": 0.006505970999995725
       },
       "above": {
        "answer": "unsat",
-       "solveSeconds": 0.0013225410000075044,
-       "buildSeconds": 0.0015137989999800538,
-       "wallSeconds": 0.005223802000017486
+       "solveSeconds": 0.0016639830000144684,
+       "buildSeconds": 0.0019725199999811593,
+       "wallSeconds": 0.006427003999988301
       }
      }
     },
     "1e-9": {
      "word": "CERTIFIED",
-     "seconds": 0.002721739000008938,
+     "seconds": 0.003288210999983221,
      "queries": {
       "below": {
        "answer": "unsat",
-       "solveSeconds": 0.001382551999995485,
-       "buildSeconds": 0.0015610389999949348,
-       "wallSeconds": 0.005415585000008605
+       "solveSeconds": 0.0016417809999893507,
+       "buildSeconds": 0.001981486999994786,
+       "wallSeconds": 0.006439678000020876
       },
       "above": {
        "answer": "unsat",
-       "solveSeconds": 0.0013391870000134531,
-       "buildSeconds": 0.0015671280000049137,
-       "wallSeconds": 0.00534698199999184
+       "solveSeconds": 0.0016464299999938703,
+       "buildSeconds": 0.00198111700001391,
+       "wallSeconds": 0.006434337000001733
       }
      }
     }
@@ -2345,8 +2345,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 2.377958,
-    "runner": 3.781316
+    "local": 2.472625,
+    "runner": 4.32438
    }
   },
   {
@@ -2358,19 +2358,19 @@
    "dreal": {
     "0.001": {
      "word": "CERTIFIED",
-     "seconds": 0.0030925039999942783,
+     "seconds": 0.003803355000002284,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.001398965999982238,
-       "buildSeconds": 0.001545145000022785,
-       "wallSeconds": 0.005389215000008107
+       "solveSeconds": 0.0017220309999856909,
+       "buildSeconds": 0.0020307190000039554,
+       "wallSeconds": 0.006591371000013169
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0016935380000120404,
-       "buildSeconds": 0.0015742989999978363,
-       "wallSeconds": 0.005884597999994412,
+       "solveSeconds": 0.0020813240000165933,
+       "buildSeconds": 0.0020536419999928057,
+       "wallSeconds": 0.007055771000011646,
        "box": {
         "f": [
          "0.01757020379394675",
@@ -2423,19 +2423,19 @@
     },
     "1e-9": {
      "word": "CERTIFIED",
-     "seconds": 0.0041130540000153815,
+     "seconds": 0.005041131000012911,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.0014071490000162612,
-       "buildSeconds": 0.001543822999991562,
-       "wallSeconds": 0.005419571000004453
+       "solveSeconds": 0.0017895680000208358,
+       "buildSeconds": 0.0019691739999814217,
+       "wallSeconds": 0.006588627000013503
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0027059049999991203,
-       "buildSeconds": 0.001558625000001257,
-       "wallSeconds": 0.006759348000002774,
+       "solveSeconds": 0.0032515629999920748,
+       "buildSeconds": 0.0019917669999927057,
+       "wallSeconds": 0.008152472000006128,
        "box": {
         "f": [
          "0.01757020379394675",
@@ -2492,8 +2492,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 1.026167,
-    "runner": 1.268651
+    "local": 1.086625,
+    "runner": 1.892571
    }
   },
   {
@@ -2505,25 +2505,25 @@
    "dreal": {
     "0.001": {
      "word": "REFUTED",
-     "seconds": 0.00035703499997907784,
+     "seconds": 0.0004175100000054499,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.00035703499997907784,
-       "buildSeconds": 0.0007661780000205454,
-       "wallSeconds": 0.0034914219999961915
+       "solveSeconds": 0.0004175100000054499,
+       "buildSeconds": 0.000885898000007046,
+       "wallSeconds": 0.004095081000002665
       }
      }
     },
     "1e-9": {
      "word": "REFUTED",
-     "seconds": 0.00037169699999139993,
+     "seconds": 0.0003986160000124528,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.00037169699999139993,
-       "buildSeconds": 0.0007104240000046502,
-       "wallSeconds": 0.0034645910000108415
+       "solveSeconds": 0.0003986160000124528,
+       "buildSeconds": 0.0008923990000084814,
+       "wallSeconds": 0.004039538000000675
       }
      }
     }
@@ -2533,8 +2533,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.000727583,
-    "runner": 0.0011685410000000002
+    "local": 0.000764417,
+    "runner": 0.00151807
    }
   },
   {
@@ -2546,13 +2546,13 @@
    "dreal": {
     "0.001": {
      "word": "CONSISTENT",
-     "seconds": 0.00037968899999896166,
+     "seconds": 0.0004387109999868244,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.00037968899999896166,
-       "buildSeconds": 0.0009269690000053288,
-       "wallSeconds": 0.003645030999990695,
+       "solveSeconds": 0.0004387109999868244,
+       "buildSeconds": 0.0010699210000097992,
+       "wallSeconds": 0.004232277999989265,
        "box": {
         "rho": [
          "1024.9995",
@@ -2585,13 +2585,13 @@
     },
     "1e-9": {
      "word": "CONSISTENT",
-     "seconds": 0.00034978400000795773,
+     "seconds": 0.0004027740000083213,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.00034978400000795773,
-       "buildSeconds": 0.0008808099999839669,
-       "wallSeconds": 0.003481206000003567,
+       "solveSeconds": 0.0004027740000083213,
+       "buildSeconds": 0.0011118999999837342,
+       "wallSeconds": 0.004283564000019169,
        "box": {
         "rho": [
          "1024.9999999995",
@@ -2628,8 +2628,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.00007233399999999999,
-    "runner": 0.000085167
+    "local": 0.000072208,
+    "runner": 0.000106218
    }
   },
   {
@@ -2641,13 +2641,13 @@
    "dreal": {
     "0.001": {
      "word": "CONSISTENT",
-     "seconds": 0.002454618000001574,
+     "seconds": 0.0029388480000136497,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.002454618000001574,
-       "buildSeconds": 0.001520919000000731,
-       "wallSeconds": 0.0063022329999853355,
+       "solveSeconds": 0.0029388480000136497,
+       "buildSeconds": 0.0020230750000109765,
+       "wallSeconds": 0.007784012000001894,
        "box": {
         "f": [
          "0.01609080328887906",
@@ -2699,13 +2699,13 @@
     },
     "1e-9": {
      "word": "CONSISTENT",
-     "seconds": 0.003851781000008714,
+     "seconds": 0.0046259449999865865,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.003851781000008714,
-       "buildSeconds": 0.001520388999978195,
-       "wallSeconds": 0.00772974200000931,
+       "solveSeconds": 0.0046259449999865865,
+       "buildSeconds": 0.0020033380000086254,
+       "wallSeconds": 0.009473733999982414,
        "box": {
         "f": [
          "0.016091078757130478",
@@ -2761,8 +2761,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 2.400292,
-    "runner": 3.082018
+    "local": 2.45425,
+    "runner": 4.367952
    }
   },
   {
@@ -2774,13 +2774,13 @@
    "dreal": {
     "0.001": {
      "word": "CONSISTENT",
-     "seconds": 0.0003519269999969765,
+     "seconds": 0.00041756100000611696,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0003519269999969765,
-       "buildSeconds": 0.0009227429999896231,
-       "wallSeconds": 0.003572262999995246,
+       "solveSeconds": 0.00041756100000611696,
+       "buildSeconds": 0.00113842999999747,
+       "wallSeconds": 0.004585708999996996,
        "box": {
         "rho": [
          "1024.9995",
@@ -2813,13 +2813,13 @@
     },
     "1e-9": {
      "word": "CONSISTENT",
-     "seconds": 0.0003649270000209981,
+     "seconds": 0.0004332000000033531,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0003649270000209981,
-       "buildSeconds": 0.000855392000005395,
-       "wallSeconds": 0.003509930000006989,
+       "solveSeconds": 0.0004332000000033531,
+       "buildSeconds": 0.0010875050000151987,
+       "wallSeconds": 0.004374724000001606,
        "box": {
         "rho": [
          "1024.9999999995",
@@ -2856,8 +2856,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.000071709,
-    "runner": 0.000085008
+    "local": 0.00007387499999999999,
+    "runner": 0.000105678
    }
   },
   {
@@ -2869,25 +2869,25 @@
    "dreal": {
     "0.001": {
      "word": "REFUTED",
-     "seconds": 0.0006812009999919155,
+     "seconds": 0.0007957789999863962,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.0006812009999919155,
-       "buildSeconds": 0.0012348500000030072,
-       "wallSeconds": 0.004148146000005681
+       "solveSeconds": 0.0007957789999863962,
+       "buildSeconds": 0.0016528620000144656,
+       "wallSeconds": 0.00540554299999485
       }
      }
     },
     "1e-9": {
      "word": "REFUTED",
-     "seconds": 0.0006520370000089315,
+     "seconds": 0.0008044660000052772,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.0006520370000089315,
-       "buildSeconds": 0.0012556320000101096,
-       "wallSeconds": 0.004143628999997873
+       "solveSeconds": 0.0008044660000052772,
+       "buildSeconds": 0.001627323999997543,
+       "wallSeconds": 0.005287162000001899
       }
      }
     }
@@ -2897,8 +2897,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.015171291,
-    "runner": 0.01822528
+    "local": 0.015732583,
+    "runner": 0.027938490000000003
    }
   },
   {
@@ -2910,25 +2910,25 @@
    "dreal": {
     "0.001": {
      "word": "REFUTED",
-     "seconds": 0.0013874489999921025,
+     "seconds": 0.001716731999977128,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.0013874489999921025,
-       "buildSeconds": 0.0015340380000168352,
-       "wallSeconds": 0.005209486000012475
+       "solveSeconds": 0.001716731999977128,
+       "buildSeconds": 0.0020022860000210585,
+       "wallSeconds": 0.006657566000001225
       }
      }
     },
     "1e-9": {
      "word": "REFUTED",
-     "seconds": 0.0013725259999830541,
+     "seconds": 0.0016670990000022812,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.0013725259999830541,
-       "buildSeconds": 0.0015148700000224835,
-       "wallSeconds": 0.005168945000008307
+       "solveSeconds": 0.0016670990000022812,
+       "buildSeconds": 0.002008918999990783,
+       "wallSeconds": 0.006653908999993519
       }
      }
     }
@@ -2938,8 +2938,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 2.388458,
-    "runner": 2.990311
+    "local": 2.425833,
+    "runner": 4.390073
    }
   },
   {
@@ -2951,25 +2951,25 @@
    "dreal": {
     "0.001": {
      "word": "REFUTED",
-     "seconds": 0.0004243660000042837,
+     "seconds": 0.0004699099999925238,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.0004243660000042837,
-       "buildSeconds": 0.0008696729999826402,
-       "wallSeconds": 0.003501466000017217
+       "solveSeconds": 0.0004699099999925238,
+       "buildSeconds": 0.0010958099999811566,
+       "wallSeconds": 0.004492264999981899
       }
      }
     },
     "1e-9": {
      "word": "REFUTED",
-     "seconds": 0.00039891800000191324,
+     "seconds": 0.0005396500000074411,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.00039891800000191324,
-       "buildSeconds": 0.0008777049999935116,
-       "wallSeconds": 0.003486885000000939
+       "solveSeconds": 0.0005396500000074411,
+       "buildSeconds": 0.0013025859999800105,
+       "wallSeconds": 0.004729578000024048
       }
      }
     }
@@ -2979,8 +2979,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.00007229099999999999,
-    "runner": 0.000085268
+    "local": 0.00007162499999999999,
+    "runner": 0.00010645
    }
   },
   {
@@ -2992,25 +2992,25 @@
    "dreal": {
     "0.001": {
      "word": "REFUTED",
-     "seconds": 0.0011914360000275792,
+     "seconds": 0.0014445420000015474,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.0011914360000275792,
-       "buildSeconds": 0.0015022209999813185,
-       "wallSeconds": 0.004933571999998776
+       "solveSeconds": 0.0014445420000015474,
+       "buildSeconds": 0.002044224999991684,
+       "wallSeconds": 0.006420031000004656
       }
      }
     },
     "1e-9": {
      "word": "REFUTED",
-     "seconds": 0.0011514960000056362,
+     "seconds": 0.0014274910000153795,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.0011514960000056362,
-       "buildSeconds": 0.0015370630000006713,
-       "wallSeconds": 0.004932339999982105
+       "solveSeconds": 0.0014274910000153795,
+       "buildSeconds": 0.0020332739999844307,
+       "wallSeconds": 0.006377942000000303
       }
      }
     }
@@ -3020,8 +3020,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 2.381792,
-    "runner": 2.954648
+    "local": 2.426875,
+    "runner": 4.38322
    }
   },
   {
@@ -3033,25 +3033,25 @@
    "dreal": {
     "0.001": {
      "word": "REFUTED",
-     "seconds": 0.000397556000024224,
+     "seconds": 0.0005169070000192733,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.000397556000024224,
-       "buildSeconds": 0.0008812410000018644,
-       "wallSeconds": 0.0035176800000158437
+       "solveSeconds": 0.0005169070000192733,
+       "buildSeconds": 0.0010956099999930302,
+       "wallSeconds": 0.004498334999993858
       }
      }
     },
     "1e-9": {
      "word": "REFUTED",
-     "seconds": 0.0004251370000076804,
+     "seconds": 0.0004761710000025232,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.0004251370000076804,
-       "buildSeconds": 0.0008865490000005138,
-       "wallSeconds": 0.003510280000000421
+       "solveSeconds": 0.0004761710000025232,
+       "buildSeconds": 0.0011708010000006652,
+       "wallSeconds": 0.0043909150000160935
       }
      }
     }
@@ -3061,8 +3061,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.000071875,
-    "runner": 0.000087541
+    "local": 0.00007925,
+    "runner": 0.00010687000000000001
    }
   },
   {
@@ -3074,25 +3074,25 @@
    "dreal": {
     "0.001": {
      "word": "REFUTED",
-     "seconds": 0.0011776639999823146,
+     "seconds": 0.0014678959999798735,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.0011776639999823146,
-       "buildSeconds": 0.0015393670000207749,
-       "wallSeconds": 0.004971568999991405
+       "solveSeconds": 0.0014678959999798735,
+       "buildSeconds": 0.001979173000023593,
+       "wallSeconds": 0.006167898999990484
       }
      }
     },
     "1e-9": {
      "word": "REFUTED",
-     "seconds": 0.0011530170000071394,
+     "seconds": 0.0014594009999768787,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.0011530170000071394,
-       "buildSeconds": 0.0015241039999978057,
-       "wallSeconds": 0.0050251600000024155
+       "solveSeconds": 0.0014594009999768787,
+       "buildSeconds": 0.0019807660000026317,
+       "wallSeconds": 0.0061536019999834934
       }
      }
     }
@@ -3102,8 +3102,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 2.39125,
-    "runner": 2.951223
+    "local": 2.42075,
+    "runner": 4.384122
    }
   },
   {
@@ -3115,25 +3115,25 @@
    "dreal": {
     "0.001": {
      "word": "REFUTED",
-     "seconds": 0.0004090329999826281,
+     "seconds": 0.0004682960000081948,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.0004090329999826281,
-       "buildSeconds": 0.0008669790000226385,
-       "wallSeconds": 0.0034910409999895364
+       "solveSeconds": 0.0004682960000081948,
+       "buildSeconds": 0.0010393050000061521,
+       "wallSeconds": 0.004139653999999382
       }
      }
     },
     "1e-9": {
      "word": "REFUTED",
-     "seconds": 0.0004003899999815985,
+     "seconds": 0.0005014879999976074,
      "queries": {
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.0004003899999815985,
-       "buildSeconds": 0.0008646660000124484,
-       "wallSeconds": 0.003523568999980853
+       "solveSeconds": 0.0005014879999976074,
+       "buildSeconds": 0.0010799300000030598,
+       "wallSeconds": 0.004282521999982691
       }
      }
     }
@@ -3143,8 +3143,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.000142375,
-    "runner": 0.00015306
+    "local": 0.00014299999999999998,
+    "runner": 0.000193942
    }
   },
   {
@@ -3156,13 +3156,13 @@
    "dreal": {
     "0.001": {
      "word": "CONSISTENT",
-     "seconds": 0.0004427540000051522,
+     "seconds": 0.000508582000009028,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0004427540000051522,
-       "buildSeconds": 0.0008738090000122156,
-       "wallSeconds": 0.00358612300001937,
+       "solveSeconds": 0.000508582000009028,
+       "buildSeconds": 0.0010895179999863558,
+       "wallSeconds": 0.0042852670000002036,
        "box": {
         "rho": [
          "1024.573178294242",
@@ -3195,13 +3195,13 @@
     },
     "1e-9": {
      "word": "CONSISTENT",
-     "seconds": 0.0005651660000012271,
+     "seconds": 0.0006922149999866178,
      "queries": {
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0005651660000012271,
-       "buildSeconds": 0.0008779260000153499,
-       "wallSeconds": 0.003710079999990512,
+       "solveSeconds": 0.0006922149999866178,
+       "buildSeconds": 0.0010945280000100865,
+       "wallSeconds": 0.004468309000003501,
        "box": {
         "rho": [
          "1024.572004469395",
@@ -3238,8 +3238,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.000071916,
-    "runner": 0.000087891
+    "local": 0.00007183299999999999,
+    "runner": 0.00010716000000000001
    }
   },
   {
@@ -3251,13 +3251,13 @@
    "dreal": {
     "0.001": {
      "word": "REFUTED",
-     "seconds": 0.0008379260000310751,
+     "seconds": 0.001007826000005707,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0003855780000208142,
-       "buildSeconds": 0.0009720759999822803,
-       "wallSeconds": 0.0036041099999977178,
+       "solveSeconds": 0.00046369800000434225,
+       "buildSeconds": 0.0012458310000056372,
+       "wallSeconds": 0.004354567000007137,
        "box": {
         "rho": [
          "1024.9995",
@@ -3292,21 +3292,21 @@
       },
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.0004523480000102609,
-       "buildSeconds": 0.0010027719999925466,
-       "wallSeconds": 0.0036978910000016185
+       "solveSeconds": 0.0005441280000013649,
+       "buildSeconds": 0.0012023700000156623,
+       "wallSeconds": 0.004426942000009149
       }
      }
     },
     "1e-9": {
      "word": "REFUTED",
-     "seconds": 0.0008970439999984592,
+     "seconds": 0.0009924459999979263,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0004215820000013082,
-       "buildSeconds": 0.0009482009999999264,
-       "wallSeconds": 0.003613935000004176,
+       "solveSeconds": 0.00044878899998934685,
+       "buildSeconds": 0.0012168670000107795,
+       "wallSeconds": 0.004362310999994179,
        "box": {
         "rho": [
          "1024.9999999995",
@@ -3341,9 +3341,9 @@
       },
       "phi": {
        "answer": "unsat",
-       "solveSeconds": 0.000475461999997151,
-       "buildSeconds": 0.0009784260000174072,
-       "wallSeconds": 0.003675886999985778
+       "solveSeconds": 0.0005436570000085794,
+       "buildSeconds": 0.0012086609999926168,
+       "wallSeconds": 0.0044385740000052465
       }
      }
     }
@@ -3353,8 +3353,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.000145708,
-    "runner": 0.000151788
+    "local": 0.000146291,
+    "runner": 0.00019318099999999998
    }
   },
   {
@@ -3366,19 +3366,19 @@
    "dreal": {
     "0.001": {
      "word": "CERTIFIED",
-     "seconds": 0.0007855369999845152,
+     "seconds": 0.0009462099999666407,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.0003993979999847852,
-       "buildSeconds": 0.0008413810000149624,
-       "wallSeconds": 0.003465572999999722
+       "solveSeconds": 0.0004771829999867805,
+       "buildSeconds": 0.0010343350000141527,
+       "wallSeconds": 0.004181664000014962
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.00038613899999973,
-       "buildSeconds": 0.0008360920000143324,
-       "wallSeconds": 0.003459093000003577,
+       "solveSeconds": 0.0004690269999798602,
+       "buildSeconds": 0.0010690400000044065,
+       "wallSeconds": 0.004322416999997358,
        "box": {
         "D": [
          "0.152",
@@ -3407,19 +3407,19 @@
     },
     "1e-9": {
      "word": "CERTIFIED",
-     "seconds": 0.000767761000020073,
+     "seconds": 0.0009434149999947294,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.00041042500001253757,
-       "buildSeconds": 0.0008419309999965208,
-       "wallSeconds": 0.0034758479999936753
+       "solveSeconds": 0.0004803090000109478,
+       "buildSeconds": 0.0010739389999798732,
+       "wallSeconds": 0.004345849999992879
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0003573360000075354,
-       "buildSeconds": 0.0008711549999986801,
-       "wallSeconds": 0.0034788229999946907,
+       "solveSeconds": 0.00046310599998378166,
+       "buildSeconds": 0.0010718050000093626,
+       "wallSeconds": 0.004266572999995333,
        "box": {
         "D": [
          "0.1523999995",
@@ -3452,8 +3452,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.000143209,
-    "runner": 0.000151738
+    "local": 0.000144041,
+    "runner": 0.000194864
    }
   },
   {
@@ -3465,37 +3465,37 @@
    "dreal": {
     "0.001": {
      "word": "HOLDS",
-     "seconds": 0.0012419209999734449,
+     "seconds": 0.001482103000000734,
      "queries": {
       "low": {
        "answer": "unsat",
-       "solveSeconds": 0.0006044359999748394,
-       "buildSeconds": 0.0013252350000243496,
-       "wallSeconds": 0.004288907000017161
+       "solveSeconds": 0.0007351060000075904,
+       "buildSeconds": 0.0016434739999908743,
+       "wallSeconds": 0.0050449189999994815
       },
       "high": {
        "answer": "unsat",
-       "solveSeconds": 0.0006374849999986054,
-       "buildSeconds": 0.0012316659999953572,
-       "wallSeconds": 0.004120543999988513
+       "solveSeconds": 0.0007469969999931436,
+       "buildSeconds": 0.001618046999993794,
+       "wallSeconds": 0.005164822000011782
       }
      }
     },
     "1e-9": {
      "word": "HOLDS",
-     "seconds": 0.0012016600000208655,
+     "seconds": 0.0014133339999773398,
      "queries": {
       "low": {
        "answer": "unsat",
-       "solveSeconds": 0.000606908999998268,
-       "buildSeconds": 0.0012406390000023748,
-       "wallSeconds": 0.004065882999981341
+       "solveSeconds": 0.0007129139999904055,
+       "buildSeconds": 0.0015998530000160827,
+       "wallSeconds": 0.005063222999979189
       },
       "high": {
        "answer": "unsat",
-       "solveSeconds": 0.0005947510000225975,
-       "buildSeconds": 0.0012435229999994135,
-       "wallSeconds": 0.004100644999994074
+       "solveSeconds": 0.0007004199999869343,
+       "buildSeconds": 0.0015566620000129205,
+       "wallSeconds": 0.004930925000024899
       }
      }
     }
@@ -3505,8 +3505,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.02357775,
-    "runner": 0.028167487999999997
+    "local": 0.024292791999999997,
+    "runner": 0.043063077
    }
   },
   {
@@ -3518,37 +3518,37 @@
    "dreal": {
     "0.001": {
      "word": "HOLDS",
-     "seconds": 0.0012051660000054198,
+     "seconds": 0.0014539409999940744,
      "queries": {
       "low": {
        "answer": "unsat",
-       "solveSeconds": 0.0005918669999971371,
-       "buildSeconds": 0.0012432929999874887,
-       "wallSeconds": 0.004077279000000544
+       "solveSeconds": 0.000730957999991233,
+       "buildSeconds": 0.001567843000003677,
+       "wallSeconds": 0.00501349999998979
       },
       "high": {
        "answer": "unsat",
-       "solveSeconds": 0.0006132990000082827,
-       "buildSeconds": 0.0012602479999941352,
-       "wallSeconds": 0.0041366279999977
+       "solveSeconds": 0.0007229830000028414,
+       "buildSeconds": 0.0016093510000132483,
+       "wallSeconds": 0.00505827399999248
       }
      }
     },
     "1e-9": {
      "word": "HOLDS",
-     "seconds": 0.001271885999983624,
+     "seconds": 0.0014701599999966675,
      "queries": {
       "low": {
        "answer": "unsat",
-       "solveSeconds": 0.0006324880000079247,
-       "buildSeconds": 0.0012175340000055712,
-       "wallSeconds": 0.004064891000012949
+       "solveSeconds": 0.0007490110000105688,
+       "buildSeconds": 0.0015473349999979291,
+       "wallSeconds": 0.00497770300000866
       },
       "high": {
        "answer": "unsat",
-       "solveSeconds": 0.0006393979999756993,
-       "buildSeconds": 0.0012308840000230248,
-       "wallSeconds": 0.0041718809999906625
+       "solveSeconds": 0.0007211489999860987,
+       "buildSeconds": 0.001554729000019961,
+       "wallSeconds": 0.004924063000004253
       }
      }
     }
@@ -3558,8 +3558,8 @@
     "1e-9": "agree"
    },
    "oursMs": {
-    "local": 0.023093625,
-    "runner": 0.028076201000000002
+    "local": 0.023672625,
+    "runner": 0.043035055
    }
   },
   {
@@ -3571,38 +3571,38 @@
    "dreal": {
     "0.001": {
      "word": "CERTIFIED",
-     "seconds": 0.01022855699997649,
+     "seconds": 0.012595003999990695,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.005463536999997132,
-       "buildSeconds": 0.0023374019999948814,
-       "wallSeconds": 0.010152742999991915
+       "solveSeconds": 0.0066662719999897035,
+       "buildSeconds": 0.0031747289999941586,
+       "wallSeconds": 0.01258455299998218
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0047650199999793585,
-       "buildSeconds": 0.002299266000022726,
-       "wallSeconds": 0.00944753600001036,
+       "solveSeconds": 0.005928732000000991,
+       "buildSeconds": 0.0031653009999956794,
+       "wallSeconds": 0.011846012000006567,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "CERTIFIED",
-     "seconds": 0.010210910000012063,
+     "seconds": 0.012626199999999699,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.005491067999997767,
-       "buildSeconds": 0.0022762010000008104,
-       "wallSeconds": 0.010101946999981237
+       "solveSeconds": 0.006738095000002886,
+       "buildSeconds": 0.0032457730000032825,
+       "wallSeconds": 0.012779868999984956
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.004719842000014296,
-       "buildSeconds": 0.0023348189999978786,
-       "wallSeconds": 0.009457521000001634,
+       "solveSeconds": 0.005888104999996813,
+       "buildSeconds": 0.0034591219999811074,
+       "wallSeconds": 0.012180387999990216,
        "box": {}
       }
      }
@@ -3632,40 +3632,40 @@
    "dreal": {
     "0.001": {
      "word": "REFUSED",
-     "seconds": 0.009425443000026235,
+     "seconds": 0.011855009999976573,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.004706001000016613,
-       "buildSeconds": 0.0022847740000031536,
-       "wallSeconds": 0.00937080099998866,
+       "solveSeconds": 0.005910497999991549,
+       "buildSeconds": 0.003240712999996731,
+       "wallSeconds": 0.012165019000008215,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0047194420000096216,
-       "buildSeconds": 0.0022833509999884427,
-       "wallSeconds": 0.009413504999997713,
+       "solveSeconds": 0.005944511999985025,
+       "buildSeconds": 0.003375896000022749,
+       "wallSeconds": 0.012375802999997632,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "REFUSED",
-     "seconds": 0.009474196000013535,
+     "seconds": 0.011969703000005438,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.004751859999998942,
-       "buildSeconds": 0.0022888689999831513,
-       "wallSeconds": 0.009362307999992936,
+       "solveSeconds": 0.005975148000004538,
+       "buildSeconds": 0.003354596000008314,
+       "wallSeconds": 0.01242698899997663,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.004722336000014593,
-       "buildSeconds": 0.0022849239999800375,
-       "wallSeconds": 0.009347086000019544,
+       "solveSeconds": 0.005994555000000901,
+       "buildSeconds": 0.0033203920000062226,
+       "wallSeconds": 0.012273081999978785,
        "box": {}
       }
      }
@@ -3695,38 +3695,38 @@
    "dreal": {
     "0.001": {
      "word": "CERTIFIED",
-     "seconds": 0.010272471999968502,
+     "seconds": 0.01273374300001251,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.005427331999982243,
-       "buildSeconds": 0.002266046000016786,
-       "wallSeconds": 0.010037369999992052
+       "solveSeconds": 0.006777510000006259,
+       "buildSeconds": 0.003301445999994712,
+       "wallSeconds": 0.013067698000014616
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.004845139999986259,
-       "buildSeconds": 0.0022690800000191302,
-       "wallSeconds": 0.009500595999980987,
+       "solveSeconds": 0.00595623300000625,
+       "buildSeconds": 0.003347363000017367,
+       "wallSeconds": 0.01244657499998425,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "CERTIFIED",
-     "seconds": 0.010109057999983406,
+     "seconds": 0.012773226999996723,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.005440402000004951,
-       "buildSeconds": 0.00231370700001321,
-       "wallSeconds": 0.010269417999978714
+       "solveSeconds": 0.00679100499999663,
+       "buildSeconds": 0.00330141699998876,
+       "wallSeconds": 0.01337860000001001
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.004668655999978455,
-       "buildSeconds": 0.002301208000005772,
-       "wallSeconds": 0.009391422999982524,
+       "solveSeconds": 0.0059822220000000925,
+       "buildSeconds": 0.0033619090000058804,
+       "wallSeconds": 0.012559417000005624,
        "box": {}
       }
      }
@@ -3756,38 +3756,38 @@
    "dreal": {
     "0.001": {
      "word": "CERTIFIED",
-     "seconds": 0.010129978999998457,
+     "seconds": 0.012664685000004283,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.005424036999983173,
-       "buildSeconds": 0.0023043230000041603,
-       "wallSeconds": 0.010084320000004254
+       "solveSeconds": 0.006749578000011525,
+       "buildSeconds": 0.0033225660000084645,
+       "wallSeconds": 0.0132438880000052
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.004705942000015284,
-       "buildSeconds": 0.0022888089999923977,
-       "wallSeconds": 0.00934180799998785,
+       "solveSeconds": 0.005915106999992759,
+       "buildSeconds": 0.003381036000007498,
+       "wallSeconds": 0.012283720999988645,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "CERTIFIED",
-     "seconds": 0.010149186999996118,
+     "seconds": 0.01294940600001837,
      "queries": {
       "notphi": {
        "answer": "unsat",
-       "solveSeconds": 0.005438569000006055,
-       "buildSeconds": 0.0022637319999887495,
-       "wallSeconds": 0.01006309800001759
+       "solveSeconds": 0.007016867000004368,
+       "buildSeconds": 0.003270658999980469,
+       "wallSeconds": 0.013389590000002727
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.004710617999990063,
-       "buildSeconds": 0.002282330000014099,
-       "wallSeconds": 0.009328127000003406,
+       "solveSeconds": 0.005932539000014003,
+       "buildSeconds": 0.003413045999991482,
+       "wallSeconds": 0.012342270999994298,
        "box": {}
       }
      }
@@ -3817,40 +3817,40 @@
    "dreal": {
     "0.001": {
      "word": "REFUSED",
-     "seconds": 5.231452964999988,
+     "seconds": 6.515835592999991,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.6064221059999966,
-       "buildSeconds": 0.027718383000006952,
-       "wallSeconds": 2.637646031999992,
+       "solveSeconds": 3.2573271910000017,
+       "buildSeconds": 0.036455914000015355,
+       "wallSeconds": 3.2979582359999995,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.625030858999992,
-       "buildSeconds": 0.028870288999996774,
-       "wallSeconds": 2.6576881430000014,
+       "solveSeconds": 3.2585084019999897,
+       "buildSeconds": 0.036523340000002236,
+       "wallSeconds": 3.299365678000015,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "REFUSED",
-     "seconds": 5.204673622000001,
+     "seconds": 6.510390905000008,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.605630198,
-       "buildSeconds": 0.028398863000006713,
-       "wallSeconds": 2.637739210999996,
+       "solveSeconds": 3.2570306730000027,
+       "buildSeconds": 0.03683424199999763,
+       "wallSeconds": 3.2981114879999893,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.5990434240000013,
-       "buildSeconds": 0.028555686999993668,
-       "wallSeconds": 2.631436189999988,
+       "solveSeconds": 3.2533602320000057,
+       "buildSeconds": 0.036883553999985,
+       "wallSeconds": 3.2944282660000113,
        "box": {}
       }
      }
@@ -3880,40 +3880,40 @@
    "dreal": {
     "0.001": {
      "word": "REFUSED",
-     "seconds": 5.202909201000011,
+     "seconds": 6.545281745999972,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.6076344459999916,
-       "buildSeconds": 0.028287965999993503,
-       "wallSeconds": 2.639721925999993,
+       "solveSeconds": 3.2526934379999943,
+       "buildSeconds": 0.03658909300000346,
+       "wallSeconds": 3.293532111000019,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.5952747550000197,
-       "buildSeconds": 0.028489476999993713,
-       "wallSeconds": 2.627621593000015,
+       "solveSeconds": 3.292588307999978,
+       "buildSeconds": 0.037294571000018095,
+       "wallSeconds": 3.334074911000016,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "REFUSED",
-     "seconds": 5.228838192999973,
+     "seconds": 6.517412554000003,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.6169419169999912,
-       "buildSeconds": 0.028260246999991523,
-       "wallSeconds": 2.649034876999991,
+       "solveSeconds": 3.2603815649999888,
+       "buildSeconds": 0.03704487300001347,
+       "wallSeconds": 3.301696176000007,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.6118962759999818,
-       "buildSeconds": 0.028182581000010032,
-       "wallSeconds": 2.6439649399999894,
+       "solveSeconds": 3.2570309890000146,
+       "buildSeconds": 0.03693219499999145,
+       "wallSeconds": 3.298329171000006,
        "box": {}
       }
      }
@@ -3943,40 +3943,40 @@
    "dreal": {
     "0.001": {
      "word": "REFUSED",
-     "seconds": 5.203976060999992,
+     "seconds": 6.538923272999995,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.6043681249999793,
-       "buildSeconds": 0.028432015000021238,
-       "wallSeconds": 2.636697669,
+       "solveSeconds": 3.2806842520000146,
+       "buildSeconds": 0.037006082999994305,
+       "wallSeconds": 3.322047875999999,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.5996079360000124,
-       "buildSeconds": 0.028501858999987917,
-       "wallSeconds": 2.631963288999998,
+       "solveSeconds": 3.25823902099998,
+       "buildSeconds": 0.036896561000020256,
+       "wallSeconds": 3.2993884299999934,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "REFUSED",
-     "seconds": 5.226287292999984,
+     "seconds": 6.520985570999983,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.610399586999989,
-       "buildSeconds": 0.028406996000001072,
-       "wallSeconds": 2.6425689600000055,
+       "solveSeconds": 3.2607498689999943,
+       "buildSeconds": 0.03682646000001455,
+       "wallSeconds": 3.301852820999983,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.615887705999995,
-       "buildSeconds": 0.028344172000004164,
-       "wallSeconds": 2.6482223980000015,
+       "solveSeconds": 3.2602357019999886,
+       "buildSeconds": 0.03672937800001819,
+       "wallSeconds": 3.3012994200000207,
        "box": {}
       }
      }
@@ -4006,40 +4006,40 @@
    "dreal": {
     "0.001": {
      "word": "REFUSED",
-     "seconds": 5.208395992000021,
+     "seconds": 6.521286731999993,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.605675028999997,
-       "buildSeconds": 0.028511193000014146,
-       "wallSeconds": 2.638400967000024,
+       "solveSeconds": 3.25884001899999,
+       "buildSeconds": 0.03718783499999745,
+       "wallSeconds": 3.3002598009999815,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.6027209630000243,
-       "buildSeconds": 0.028351773999986563,
-       "wallSeconds": 2.635033821999997,
+       "solveSeconds": 3.2624467130000028,
+       "buildSeconds": 0.036668732999999065,
+       "wallSeconds": 3.3034053709999966,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "REFUSED",
-     "seconds": 5.207652421999995,
+     "seconds": 6.517386653000017,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.608802832000009,
-       "buildSeconds": 0.028602389999974775,
-       "wallSeconds": 2.6414542480000023,
+       "solveSeconds": 3.2524347830000124,
+       "buildSeconds": 0.03712238200000684,
+       "wallSeconds": 3.293691936999977,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 2.598849589999986,
-       "buildSeconds": 0.028399987000000237,
-       "wallSeconds": 2.631212704999996,
+       "solveSeconds": 3.2649518700000044,
+       "buildSeconds": 0.03686855699999114,
+       "wallSeconds": 3.306237267,
        "box": {}
       }
      }
@@ -4069,40 +4069,40 @@
    "dreal": {
     "0.001": {
      "word": "REFUSED",
-     "seconds": 1.818893461999977,
+     "seconds": 2.2694024250000098,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.9108857919999878,
-       "buildSeconds": 0.017182307000012997,
-       "wallSeconds": 0.9318245689999856,
+       "solveSeconds": 1.133975472000003,
+       "buildSeconds": 0.022400158000010606,
+       "wallSeconds": 1.160408985999993,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.9080076699999893,
-       "buildSeconds": 0.017050299999993968,
-       "wallSeconds": 0.928647739000013,
+       "solveSeconds": 1.1354269530000067,
+       "buildSeconds": 0.022466516000008596,
+       "wallSeconds": 1.1619762779999974,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "REFUSED",
-     "seconds": 1.8183306909999999,
+     "seconds": 2.2723677080000186,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.9106351080000081,
-       "buildSeconds": 0.01700751499998887,
-       "wallSeconds": 0.9315395820000276,
+       "solveSeconds": 1.133553126999999,
+       "buildSeconds": 0.022529082000005474,
+       "wallSeconds": 1.1601016500000014,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.9076955829999918,
-       "buildSeconds": 0.016967915999998695,
-       "wallSeconds": 0.9282782749999967,
+       "solveSeconds": 1.1388145810000196,
+       "buildSeconds": 0.022591428999987784,
+       "wallSeconds": 1.1655424799999992,
        "box": {}
       }
      }
@@ -4132,40 +4132,40 @@
    "dreal": {
     "0.001": {
      "word": "REFUSED",
-     "seconds": 1.816616099999976,
+     "seconds": 2.269308556999988,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.9081755639999756,
-       "buildSeconds": 0.016988916999991943,
-       "wallSeconds": 0.92869319899998,
+       "solveSeconds": 1.1329416039999956,
+       "buildSeconds": 0.023367430000007516,
+       "wallSeconds": 1.1602978970000208,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.9084405360000005,
-       "buildSeconds": 0.01704218600002605,
-       "wallSeconds": 0.9291234379999764,
+       "solveSeconds": 1.1363669529999925,
+       "buildSeconds": 0.02236547600000449,
+       "wallSeconds": 1.162646101000007,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "REFUSED",
-     "seconds": 1.8147749649999696,
+     "seconds": 2.270100284999984,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.9050036659999705,
-       "buildSeconds": 0.01701089900001307,
-       "wallSeconds": 0.9255779249999705,
+       "solveSeconds": 1.1346387789999994,
+       "buildSeconds": 0.022417122999996764,
+       "wallSeconds": 1.1612439369999947,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.9097712989999991,
-       "buildSeconds": 0.01695930200003204,
-       "wallSeconds": 0.9303999599999884,
+       "solveSeconds": 1.1354615059999844,
+       "buildSeconds": 0.022529673999997613,
+       "wallSeconds": 1.1619488259999855,
        "box": {}
       }
      }
@@ -4195,40 +4195,40 @@
    "dreal": {
     "0.001": {
      "word": "REFUSED",
-     "seconds": 1.8166076409999619,
+     "seconds": 2.2686110440000107,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.9071971119999489,
-       "buildSeconds": 0.022731812000017726,
-       "wallSeconds": 0.9334811069999773,
+       "solveSeconds": 1.1339832890000139,
+       "buildSeconds": 0.022512164999994866,
+       "wallSeconds": 1.1605760199999793,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.909410529000013,
-       "buildSeconds": 0.017052362000015364,
-       "wallSeconds": 0.9300101160000054,
+       "solveSeconds": 1.1346277549999968,
+       "buildSeconds": 0.022833515999991505,
+       "wallSeconds": 1.1617536429999973,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "REFUSED",
-     "seconds": 1.817513038999948,
+     "seconds": 2.271693083000031,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.905435142999977,
-       "buildSeconds": 0.018052730000022166,
-       "wallSeconds": 0.9270022990000371,
+       "solveSeconds": 1.135429787000021,
+       "buildSeconds": 0.022434790999994902,
+       "wallSeconds": 1.1618201380000244,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.9120778959999711,
-       "buildSeconds": 0.0169826669999793,
-       "wallSeconds": 0.9326717540000118,
+       "solveSeconds": 1.1362632960000099,
+       "buildSeconds": 0.022607222999994292,
+       "wallSeconds": 1.1629378890000055,
        "box": {}
       }
      }
@@ -4258,40 +4258,40 @@
    "dreal": {
     "0.001": {
      "word": "REFUSED",
-     "seconds": 1.8170002129999716,
+     "seconds": 2.266592717000009,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.9069661259999862,
-       "buildSeconds": 0.01697247200002039,
-       "wallSeconds": 0.9275413770000114,
+       "solveSeconds": 1.1336571690000028,
+       "buildSeconds": 0.022686200999999073,
+       "wallSeconds": 1.1603855339999996,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.9100340869999854,
-       "buildSeconds": 0.016867375000003904,
-       "wallSeconds": 0.9304316519999816,
+       "solveSeconds": 1.132935548000006,
+       "buildSeconds": 0.02251569199998471,
+       "wallSeconds": 1.1595063280000204,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "REFUSED",
-     "seconds": 1.8526638679999223,
+     "seconds": 2.278875210999985,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.9331378679999602,
-       "buildSeconds": 0.01693278300001566,
-       "wallSeconds": 0.9539372149999963,
+       "solveSeconds": 1.1344570850000082,
+       "buildSeconds": 0.022664851000001818,
+       "wallSeconds": 1.1612765399999887,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.9195259999999621,
-       "buildSeconds": 0.017159223000021484,
-       "wallSeconds": 0.9403057889999786,
+       "solveSeconds": 1.1444181259999766,
+       "buildSeconds": 0.022760433000001967,
+       "wallSeconds": 1.1712436939999975,
        "box": {}
       }
      }
@@ -4321,40 +4321,40 @@
    "dreal": {
     "0.001": {
      "word": "REFUSED",
-     "seconds": 0.0021719439999969836,
+     "seconds": 0.0026764209999896593,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0011222420000081001,
-       "buildSeconds": 0.0016507439999600138,
-       "wallSeconds": 0.005419892000020354,
+       "solveSeconds": 0.0013725350000015624,
+       "buildSeconds": 0.0020200489999808724,
+       "wallSeconds": 0.006683146000000306,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0010497019999888835,
-       "buildSeconds": 0.0015015910000215626,
-       "wallSeconds": 0.004919361000020217,
+       "solveSeconds": 0.001303885999988097,
+       "buildSeconds": 0.0018492990000140708,
+       "wallSeconds": 0.006105270999995582,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "REFUSED",
-     "seconds": 0.0020906429999740794,
+     "seconds": 0.0025625659999946038,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0010491319999914595,
-       "buildSeconds": 0.0014689710000084233,
-       "wallSeconds": 0.004838521000010587,
+       "solveSeconds": 0.0012904999999818756,
+       "buildSeconds": 0.0018577450000236695,
+       "wallSeconds": 0.005933760000004895,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.00104151099998262,
-       "buildSeconds": 0.0014696719999847119,
-       "wallSeconds": 0.0048064229999909,
+       "solveSeconds": 0.0012720660000127282,
+       "buildSeconds": 0.0018428570000139644,
+       "wallSeconds": 0.0059247730000038246,
        "box": {}
       }
      }
@@ -4384,40 +4384,40 @@
    "dreal": {
     "0.001": {
      "word": "REFUSED",
-     "seconds": 0.002094048999936149,
+     "seconds": 0.002584038000009059,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0010321969999722569,
-       "buildSeconds": 0.0014613490000101592,
-       "wallSeconds": 0.004852992999985872,
+       "solveSeconds": 0.0012700830000085261,
+       "buildSeconds": 0.0018496189999837043,
+       "wallSeconds": 0.005893114000002697,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.001061851999963892,
-       "buildSeconds": 0.001451695000014297,
-       "wallSeconds": 0.004798771000025681,
+       "solveSeconds": 0.0013139550000005329,
+       "buildSeconds": 0.0018595380000192563,
+       "wallSeconds": 0.005974937000019054,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "REFUSED",
-     "seconds": 0.002110752999954002,
+     "seconds": 0.00256433000001266,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0010489519999623553,
-       "buildSeconds": 0.0014764330000502923,
-       "wallSeconds": 0.004834565000010116,
+       "solveSeconds": 0.0012713950000033947,
+       "buildSeconds": 0.0018797859999892808,
+       "wallSeconds": 0.005903001999996604,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0010618009999916467,
-       "buildSeconds": 0.0015202380000118865,
-       "wallSeconds": 0.004940994000037335,
+       "solveSeconds": 0.0012929350000092654,
+       "buildSeconds": 0.0018784039999957258,
+       "wallSeconds": 0.006043665999982295,
        "box": {}
       }
      }
@@ -4447,40 +4447,40 @@
    "dreal": {
     "0.001": {
      "word": "REFUSED",
-     "seconds": 0.002097453000033056,
+     "seconds": 0.0025670350000268627,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0010569540000346933,
-       "buildSeconds": 0.0014743090000024495,
-       "wallSeconds": 0.004805621999992127,
+       "solveSeconds": 0.0012694510000130776,
+       "buildSeconds": 0.0018484269999987646,
+       "wallSeconds": 0.005893834999994851,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0010404989999983627,
-       "buildSeconds": 0.0014571629999977631,
-       "wallSeconds": 0.004789866999999504,
+       "solveSeconds": 0.001297584000013785,
+       "buildSeconds": 0.0018132709999747476,
+       "wallSeconds": 0.005874509000022954,
        "box": {}
       }
      }
     },
     "1e-9": {
      "word": "REFUSED",
-     "seconds": 0.0020836720000261266,
+     "seconds": 0.002602842000015926,
      "queries": {
       "notphi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0010376449999967008,
-       "buildSeconds": 0.00142236099998172,
-       "wallSeconds": 0.004773893999981738,
+       "solveSeconds": 0.0012856110000143417,
+       "buildSeconds": 0.0018324170000028062,
+       "wallSeconds": 0.005888686000020016,
        "box": {}
       },
       "phi": {
        "answer": "delta-sat",
-       "solveSeconds": 0.0010460270000294258,
-       "buildSeconds": 0.0014358219999621724,
-       "wallSeconds": 0.004788905999987492,
+       "solveSeconds": 0.001317231000001584,
+       "buildSeconds": 0.0019031500000039614,
+       "wallSeconds": 0.006085835999982692,
        "box": {}
       }
      }
