@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-02 ~21:47 UTC.
+Updated 2026-12-02 ~21:48 UTC.
 
 No pod is alive (session 1a's was deleted on 2 Dec at 21:44:50 UTC, confirmed 404).
 
@@ -40,8 +40,9 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
      (128 files). Run folder `corpus/weight-edits/runs/1a/`; billed US$19.33 of the US$32 ceiling
      (`corpus/weight-edits/spend.json`; RunPod's billing read lagged at the delete: read it again and correct the row
      if it differs). The hourly bill is US$5.314 with the 160 GB disk, not the catalog's 5.29: use 5.32 for the next
-     create. Amendment A2 (before the create) is in the rules. Next, the desk: `record.py dev` →
-     `certs/weight-edits-dev.json` (with its shelf row), the dev-A packets, the page refresh; then agent round 2
+     create. Amendment A2 (before the create) is in the rules. Recorded: `certs/weight-edits-dev.json` (COMPUTED
+     only; G0, G2, P1, P2, K6, the seal and the declared settings pass for every arm), the six dev-A packets in
+     `corpus/weight-edits/packets/`, the page refreshed. Next, the desk: agent round 2
      (one Claude subagent, one Astra, four slots, no pod alive); then session 1b (his picks, 2 Dec: 1b before 1c, and
      1b starts the same night). After 1b's S82 calibration: the projection for session 2, to him, before any create.
   3. The lane page `/weight-edits/` is live but UNLISTED (his go, 2 Dec 19:04 UTC): not in the sitemap, the reports

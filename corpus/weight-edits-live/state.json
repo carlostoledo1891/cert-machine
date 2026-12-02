@@ -14,26 +14,26 @@
   "linear_attention_layers": 48
  },
  "sealed_on": "2026-12-01",
- "newest_event_utc": "2026-12-02T18:03:54Z",
- "as_of": "2026-12-02T19:00:04Z",
+ "newest_event_utc": "2026-12-02T21:46:19Z",
+ "as_of": "2026-12-02T21:46:19Z",
  "now": {
-  "stage": "screen-1a",
-  "n": 4,
-  "title": "Practice run 1a",
-  "state": "running",
-  "waits_on": null,
-  "runs_on": "one rented GPU, started at 18:03 UTC on 2 December 2026; it stops itself by 23:51 UTC on 2 December 2026 at the latest. Nothing it produces is graded until the session has ended"
+  "stage": "screen-1b",
+  "n": 5,
+  "title": "Practice run 1b",
+  "state": "waiting",
+  "waits_on": "the agents’ second round of proposals, then its rented machine",
+  "runs_on": null
  },
  "counts": {
   "stages": 10,
-  "done": 3,
-  "running": 1,
-  "waiting": 0,
-  "not_started": 6,
+  "done": 4,
+  "running": 0,
+  "waiting": 1,
+  "not_started": 5,
   "not_needed": 0,
   "sessions": 5,
-  "sessions_recorded": 0,
-  "sessions_running": 1
+  "sessions_recorded": 1,
+  "sessions_running": 0
  },
  "sealed": [
   {
@@ -348,9 +348,9 @@
    "plain": "The queue runs on 245 public practice problems, on one rented GPU; the unedited model answers all 490. Practice numbers only choose which edits go on; none of them is ever reported as a gain.",
    "kind": "computed",
    "kind_why": "practice numbers are computed and decide nothing",
-   "state": "running",
+   "state": "done",
    "waits_on": null,
-   "runs_on": "one rented GPU, started at 18:03 UTC on 2 December 2026; it stops itself by 23:51 UTC on 2 December 2026 at the latest. Nothing it produces is graded until the session has ended",
+   "runs_on": null,
    "evidence": [
     "certs/weight-edits-dev.json"
    ]
@@ -365,8 +365,8 @@
    "plain": "The agents read round 1’s practice results and propose again; four more edits are queued. Those run on the same 245 problems, and the best three agent edits run on the other 245.",
    "kind": "computed",
    "kind_why": "practice numbers are computed and decide nothing",
-   "state": "not started",
-   "waits_on": null,
+   "state": "waiting",
+   "waits_on": "the agents’ second round of proposals, then its rented machine",
    "runs_on": null,
    "evidence": [
     "certs/weight-edits-dev.json"
@@ -657,8 +657,8 @@
    "hours": "5.29",
    "estimate_usd": "28.00",
    "ceiling_usd": 32,
-   "state": "running",
-   "spent_usd": null
+   "state": "recorded",
+   "spent_usd": 19.33
   },
   {
    "id": "1b",
@@ -700,16 +700,16 @@
  "runs": [
   {
    "id": "1a",
-   "state": "running",
+   "state": "ended",
    "manifest": "corpus/weight-edits/sessions/1a.json",
    "ceiling_usd": 32,
    "price_usd_per_hour": 5.29,
    "started_utc": "2026-12-02T18:03:54Z",
    "deadline_utc": "2026-12-02T23:51:50Z",
-   "read_utc": "2026-12-02T19:00:04Z",
-   "phase": "arm base: generating",
-   "phase_words": "the unedited model is generating answers",
-   "current": "base",
+   "read_utc": "2026-12-02T21:44:32Z",
+   "phase": "complete",
+   "phase_words": "the session ran to its end",
+   "current": null,
    "arms": [
     {
      "id": "base",
@@ -720,9 +720,9 @@
      ],
      "settings": "S32",
      "problems": 490,
-     "state": "generating",
-     "state_words": "generating answers",
-     "answers": 288
+     "state": "finished",
+     "state_words": "finished generating",
+     "answers": 490
     },
     {
      "id": "R0",
@@ -732,9 +732,9 @@
      ],
      "settings": "S32",
      "problems": 245,
-     "state": "queued",
-     "state_words": "queued",
-     "answers": null
+     "state": "finished",
+     "state_words": "finished generating",
+     "answers": 245
     },
     {
      "id": "claude-r1-1",
@@ -744,9 +744,9 @@
      ],
      "settings": "S32",
      "problems": 245,
-     "state": "queued",
-     "state_words": "queued",
-     "answers": null
+     "state": "finished",
+     "state_words": "finished generating",
+     "answers": 245
     },
     {
      "id": "astra-r1-1",
@@ -756,9 +756,9 @@
      ],
      "settings": "S32",
      "problems": 245,
-     "state": "queued",
-     "state_words": "queued",
-     "answers": null
+     "state": "finished",
+     "state_words": "finished generating",
+     "answers": 245
     },
     {
      "id": "claude-r1-2",
@@ -768,9 +768,9 @@
      ],
      "settings": "S32",
      "problems": 245,
-     "state": "queued",
-     "state_words": "queued",
-     "answers": null
+     "state": "finished",
+     "state_words": "finished generating",
+     "answers": 245
     },
     {
      "id": "astra-r1-2",
@@ -780,9 +780,9 @@
      ],
      "settings": "S32",
      "problems": 245,
-     "state": "queued",
-     "state_words": "queued",
-     "answers": null
+     "state": "finished",
+     "state_words": "finished generating",
+     "answers": 245
     },
     {
      "id": "claude-r1-3",
@@ -792,16 +792,16 @@
      ],
      "settings": "S32",
      "problems": 245,
-     "state": "queued",
-     "state_words": "queued",
-     "answers": null
+     "state": "finished",
+     "state_words": "finished generating",
+     "answers": 245
     }
    ],
    "arms_n": 7,
-   "arms_finished": 0,
+   "arms_finished": 7,
    "problems": 1960,
-   "answers": 288,
-   "arms_counted": 1
+   "answers": 1960,
+   "arms_counted": 7
   }
  ],
  "budget": {
@@ -809,12 +809,12 @@
   "program_ceiling_usd": 262,
   "program_all_five_usd": 370,
   "per_further_finalist_usd": 27,
-  "spent_usd": 0,
-  "machines_recorded": 0,
-  "spend_file": null,
+  "spent_usd": 19.33,
+  "machines_recorded": 1,
+  "spend_file": "corpus/weight-edits/spend.json",
   "runs_recorded": 1,
-  "running": 1,
-  "spend_note": "no charge has been billed yet; a rented machine is running, and its charge is recorded when it is deleted"
+  "running": 0,
+  "spend_note": "the sum of the billed charges in corpus/weight-edits/spend.json"
  },
  "words": {
   "w1_label": "passes our bar",
@@ -1004,6 +1004,14 @@
   {
    "file": "corpus/weight-edits/SEALED.json.ots",
    "sha256_12": "f11661751acf"
+  },
+  {
+   "file": "certs/weight-edits-dev.json",
+   "sha256_12": "b006d4613f21"
+  },
+  {
+   "file": "corpus/weight-edits/spend.json",
+   "sha256_12": "1d0860f6f95e"
   },
   {
    "file": "corpus/weight-edits/sessions/1a.json",
