@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-02 ~18:06 UTC.
+Updated 2026-12-02 ~19:04 UTC.
 
 **A POD IS BILLING: `v2vs98piksq7e2`** (weight-edits session 1a; one H200 SXM, secure, US-NC-1, US$5.29/h; created
 2 Dec 18:04:03 UTC; AUDIT_SHA bffa366e; ceiling US$32). It stops itself at its deadline, epoch 1796255510
@@ -48,12 +48,12 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
      loop `tools/weight-edits-watch.py`, not at every pull. `run.sh` was rehearsed at the desk against stand-ins
      (US$0, seal clean); `setup.sh`, the engine and the torch reader still run for the first time on the pod: fix a
      fault in the same turn. `spend.json` is written when the pod is deleted.
-  3. While the pod runs: finish the lane page `/weight-edits/` (live but UNLISTED, his choice). Work in progress is
-     uncommitted in the tree: `tools/weight-edits-live-records.js`, `tools/build-weight-edits-live.js`, a first
-     ungated build in `site/weight-edits/`, one-line edits to the sync script and `tools/check-wiring.js`. The brief,
-     the A1 corrections it still needs and its exact state: the private note
-     `notes/weight-edits-page-brief-2026-12-02.md`. Show him screenshots before the push. On the day the page is
-     LISTED, a heads-up e-mail to the paper's first author (draft here, he sends).
+  3. The lane page `/weight-edits/` is live but UNLISTED (his go, 2 Dec 19:04 UTC): not in the sitemap, the reports
+     index or any hub. Refresh it when the lane's state moves: `node tools/weight-edits-live-records.js` (add
+     `--log "…"` only when a stage, a count, a seal or the billed total changed), `node tools/build-weight-edits-live.js`,
+     `make page`. It shows no practice result and no account balance, and it does not link the candidate files (two
+     proposers' rationales quote numbers of the unannounced audit). On the day the page is LISTED, a heads-up e-mail to
+     the paper's first author (draft here, he sends).
   4. Round 2 (four slots) → sessions 1b (US$35) and 1c (US$28) → freeze `FINALISTS.json` (the second model reads it)
      → session 2 (US$110) → session 3 (US$57) if anything passes → the outside-replay invitation.
 

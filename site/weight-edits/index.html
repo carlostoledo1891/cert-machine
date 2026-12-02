@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a small edit make an open AI model better at maths? · Carlos Toledo</title>
+<meta name="description" content="A pre-registered search, in the open, for small edits to the weights of Qwen3.5-27B that make it answer more maths problems correctly, or as many with fewer tokens: what is tested, how, what has happened so far and what can come out.">
+<meta name="author" content="Carlos Toledo">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://carlostoledo.co/weight-edits/">
+<meta property="og:url" content="https://carlostoledo.co/weight-edits/">
+<meta property="og:title" content="Can a small edit make an open AI model better at maths? · Carlos Toledo">
+<meta property="og:description" content="A pre-registered search, in the open, for small edits to the weights of Qwen3.5-27B that make it answer more maths problems correctly, or as many with fewer tokens: what is tested, how, what has happened so far and what can come out.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cert-machine · Carlos Toledo">
+<meta property="og:image" content="https://carlostoledo.co/og-landing.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Independent exact certification of machine-generated mathematics — exact arithmetic, no code shared with the claimant, refusal as a verdict.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can a small edit make an open AI model better at maths? · Carlos Toledo">
+<meta name="twitter:description" content="A pre-registered search, in the open, for small edits to the weights of Qwen3.5-27B that make it answer more maths problems correctly, or as many with fewer tokens: what is tested, how, what has happened so far and what can come out.">
+<meta name="twitter:image" content="https://carlostoledo.co/og-landing.png">
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;480;530;550;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* @site-css sheet=report grammar=1 */
+:root{
+  color-scheme:dark;
+  --paper:#0a0a0c;
+  --surface:#141419;
+  --sunk:#101014;
+  --surface2:#1a1a20;
+  --ink:#f6f6f8;
+  --ink-2:#c9c9d2;
+  --ink-3:#9a9aa6;
+  --ink-4:#6e6e7a;
+  --ink-5:#4a4a55;
+  --rule:#232329;
+  --rule-strong:#32323c;
+  --rule-soft:#1c1c22;
+  --sig:#f6f6f8;
+  --sig-2:#6e6e7a;
+  --sig-soft:#1a1a20;
+  --held:#f6f6f8;
+  --held-soft:#1a1a20;
+  --warn:#9a9aa6;
+  --warn-soft:#141419;
+  --mark:#32323c;
+  --witness:#e0574e;
+  --band-fill:rgba(246,246,248,0.07);
+  --c-1:#f6f6f8;
+  --c-2:#a9a9b4;
+  --c-3:#6e6e7a;
+  --c-ctx:var(--ink-5);
+  --c-grid:#1c1c22;
+  --c-axis:#2a2a32;
+  --c-s1:#4a4a55;
+  --c-s2:#6e6e7a;
+  --c-s3:#8b8b97;
+  --c-s4:#a9a9b4;
+  --c-s5:#f6f6f8;
+  --bg:#0a0a0c;
+  --bg-raised:#101014;
+  --surface:#141419;
+  --surface-2:#1a1a20;
+  --border:#232329;
+  --border-strong:#32323c;
+  --ink:#f6f6f8;
+  --ink-2:#c9c9d2;
+  --ink-3:#9a9aa6;
+  --ink-4:#6e6e7a;
+  --ink-5:#4a4a55;
+  --series-1:#f6f6f8;
+  --series-2:#a9a9b4;
+  --series-3:#6e6e7a;
+  --chart-grid:#1c1c22;
+  --chart-axis:#2a2a32;
+  --band-fill:rgba(246,246,248,0.07);
+  --verdict-certified-bg:#f6f6f8;
+  --verdict-certified-ink:#0a0a0c;
+  --verdict-refuted-ink:#f6f6f8;
+  --verdict-refused-ink:#9a9aa6;
+  --text-display:clamp(2.75rem,1.2rem + 6vw,5.5rem);
+  --text-1:clamp(1.9rem,1.2rem + 2.4vw,3rem);
+  --text-2:clamp(1.35rem,1.1rem + 1vw,1.75rem);
+  --text-3:1.125rem;
+  --text-body:0.9375rem;
+  --text-small:0.8125rem;
+  --text-mono:0.8125rem;
+  --text-eyebrow:0.6875rem;
+  --leading-tight:1.04;
+  --leading-snug:1.25;
+  --leading-body:1.65;
+  --leading-loose:1.9;
+  --track-display:-0.035em;
+  --track-title:-0.02em;
+  --track-eyebrow:0.16em;
+  --track-loose:0.08em;
+  --track-slight:0.04em;
+  --weight-display:550;
+  --weight-title:530;
+  --weight-medium:480;
+  --weight-body:400;
+  --weight-mono:500;
+  --weight-strong:600;
+  --s-1:0.25rem;
+  --s-2:0.5rem;
+  --s-3:0.75rem;
+  --s-4:1rem;
+  --s-5:1.5rem;
+  --s-6:2rem;
+  --s-7:3rem;
+  --s-8:4rem;
+  --s-9:6rem;
+  --s-10:8rem;
+  --section-pad:clamp(5rem,12vh,9rem);
+  --gutter:clamp(1.25rem,4vw,3rem);
+  --container:1200px;
+  --read:82ch;
+  --title:28ch;
+  --radius-s:6px;
+  --radius-m:10px;
+  --radius-l:16px;
+  --radius-pill:999px;
+  --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast:160ms;
+  --dur-med:280ms;
+  --dur-slow:520ms;
+  --shadow:0 8px 28px rgba(0,0,0,.55);
+  --f-display:"Inter","Helvetica Neue",-apple-system,system-ui,sans-serif;
+  --f-sans:"Inter","Helvetica Neue",-apple-system,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono","SF Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-sans:var(--f-sans);
+  --font-mono:var(--f-mono);
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --paper:#ffffff;
+  --surface:#ffffff;
+  --sunk:#ffffff;
+  --surface2:#e9e9e9;
+  --ink:#000000;
+  --ink-2:#262626;
+  --ink-3:#4d4d4d;
+  --ink-4:#4d4d4d;
+  --ink-5:#8a8a8a;
+  --rule:#dcdcdc;
+  --rule-strong:#c1c1c1;
+  --rule-soft:#e9e9e9;
+  --sig:#000000;
+  --sig-2:#8a8a8a;
+  --sig-soft:#e9e9e9;
+  --held:#000000;
+  --held-soft:#e9e9e9;
+  --warn:#4d4d4d;
+  --warn-soft:#ffffff;
+  --mark:#c1c1c1;
+  --band-fill:rgba(0,0,0,.06);
+  --c-1:#000000;
+  --c-2:#4d4d4d;
+  --c-3:#8a8a8a;
+  --c-grid:#dcdcdc;
+  --c-axis:#8a8a8a;
+  --c-s1:#e9e9e9;
+  --c-s2:#d5d5d5;
+  --c-s3:#c1c1c1;
+  --c-s4:#aeaeae;
+  --c-s5:#9b9b9b;
+  --bg:#ffffff;
+  --bg-raised:#ffffff;
+  --surface-2:#e9e9e9;
+  --border:#dcdcdc;
+  --border-strong:#c1c1c1;
+  --series-1:#000000;
+  --series-2:#4d4d4d;
+  --series-3:#8a8a8a;
+  --chart-grid:#dcdcdc;
+  --chart-axis:#8a8a8a;
+  --verdict-certified-bg:#000000;
+  --verdict-certified-ink:#ffffff;
+  --verdict-refuted-ink:#000000;
+  --verdict-refused-ink:#4d4d4d;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;padding-top:var(--nav-h);background:var(--paper);color:var(--ink-2);
+  font-family:var(--f-sans);font-size:var(--text-body);line-height:var(--leading-body);
+  font-weight:var(--weight-body);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:var(--ink);color:var(--paper)}
+img{max-width:100%}
+
+.eyebrow,.lab{font-family:var(--f-mono);font-size:var(--text-eyebrow);font-weight:var(--weight-mono);
+  letter-spacing:var(--track-eyebrow);text-transform:uppercase;color:var(--ink-4)}
+
+/* ---- THE TABLE RULE, once (2026-09-04, and shared 2026-09-15) ------------
+   A table is allowed to be wider than the page. It is not allowed to take the
+   page with it. AND IT SAYS THAT IT SCROLLS: the four layers are the standard
+   scroll-shadow — two ground-coloured covers pinned to the CONTENT
+   (background-attachment:local, so they slide away as you scroll) over two
+   shadows pinned to the BOX, so a shadow shows exactly when there is
+   something past that edge. A box that hides a column without saying so is
+   the same defect as a number without its units. This shipped on
+   /instruments on 2026-09-04 and NOT on the reports, for no reason anybody
+   chose.
+
+   .cap (2026-11-08) caps one column of a table at 15rem, so a cell whose text
+   is long (a register row's claimant, which can run to hundreds of characters)
+   wraps inside its column instead of widening it into a new alignment edge.  */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--rule);border-radius:var(--radius-m);margin:0 0 var(--s-5);
+  background:
+    linear-gradient(to right, var(--sunk) 40%, rgba(16,16,20,0)) left center / 44px 100% no-repeat local,
+    linear-gradient(to left,  var(--sunk) 40%, rgba(16,16,20,0)) right center / 44px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(246,246,248,0.13), rgba(246,246,248,0)) left center / 16px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(246,246,248,0.13), rgba(246,246,248,0)) right center / 16px 100% no-repeat scroll,
+    var(--sunk)}
+.tw > table{margin:0}
+.tw th:first-child,.tw td:first-child{position:sticky;left:0;background:var(--sunk)}
+.tw .cap{max-width:15rem}
+
+.page{max-width:1200px;margin:0 auto;padding:clamp(28px,5vw,60px) clamp(1.25rem,4vw,3rem) 0}
+
+
+/* THE BAR'S HEIGHT, ONCE (2026-09-15). It was written in three places — here,
+   playground/design/shell.css's body padding and design/template.js's .page
+   padding — so a taller bar would have needed three edits and got one. The
+   body clears it in design/base.js; a viewport page sets it to 0. */
+:root{--nav-h:60px}
+/* OPAQUE, AND THE REASON IS THE DARK LOCK (2026-09-05). This was frosted
+   glass: 82% paper plus a 14px backdrop blur. Frosted glass assumes a light
+   ground — the blur mixes toward white and reads as frost. This site's ground
+   is near-black and what scrolls under the bar is high-contrast white line art,
+   so the 18% that came through rendered a white stroke at a value which
+   is 1.6:1 against the bar: a grey smear, not glass. It was worst on
+   /instruments, where card art passes under it continuously.
+
+   With the site locked to one dark theme there is no future light ground that
+   would ever make the effect read correctly, so it goes rather than gets
+   tuned. The hairline border still separates the bar from the page. */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--paper);
+  border-bottom:1px solid var(--rule)}
+.topnav-in{padding:0 clamp(1.25rem,4vw,3rem);height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;gap:24px}
+.topnav .brand{font-family:var(--f-mono);font-weight:600;font-size:.8125rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ink);text-decoration:none;border:none}
+.navlinks{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.navlinks a{font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-4);text-decoration:none;border:none;transition:color .16s}
+.navlinks a:hover{color:var(--ink)}
+.navlinks a[aria-current="page"]{color:var(--ink)}
+.navlinks .ghbtn{border:1px solid var(--rule);border-radius:var(--radius-pill);width:34px;height:34px;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--ink-3);background:var(--surface);transition:color .16s,border-color .16s}
+.navlinks .ghbtn:hover{border-color:var(--rule-strong);color:var(--ink)}
+/* THE MARK OWNS ITS SIZE (2026-09-05). It shipped with width/height attributes
+   only, and an attribute loses to any stylesheet rule: five /instruments pages
+   carry a page-wide svg{width:100%;height:auto} for their figures, so on those
+   pages the mark drew at 32px on desktop and 292px tall inside the open phone
+   drawer — the same nav, three sizes, and no screenshot of a closed nav could
+   see the third. */
+.navlinks .ghbtn svg{display:block;width:17px;height:17px;flex:none}
+.gh-t{display:none}
+
+/* the drawer: pure CSS state — a checkbox the burger label toggles */
+.nav-ck{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.nav-burger{display:none;width:40px;height:40px;align-items:center;justify-content:center;
+  cursor:pointer;margin-right:-8px;border-radius:var(--radius-s)}
+.nav-burger .nb{position:relative;display:block;width:18px;height:2px;background:var(--ink);
+  border-radius:1px;transition:transform .18s ease}
+.nav-burger .nb::before,.nav-burger .nb::after{content:'';position:absolute;left:0;width:18px;height:2px;
+  background:var(--ink);border-radius:1px;transition:transform .18s ease,opacity .18s ease}
+.nav-burger .nb::before{top:-6px}
+.nav-burger .nb::after{top:6px}
+.nav-ck:focus-visible ~ .topnav-in .nav-burger{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:680px){
+  .nav-burger{display:flex}
+  .navlinks{display:none;position:absolute;top:var(--nav-h);left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:var(--paper);border-bottom:1px solid var(--rule);padding:6px clamp(1.25rem,4vw,3rem) 16px}
+  .navlinks a{padding:13px 0;border-bottom:1px solid var(--rule-soft)}
+  .navlinks a:last-child{border-bottom:none}
+  .navlinks .ghbtn{width:auto;height:auto;border:none;border-radius:0;background:none;
+    justify-content:flex-start;gap:10px;border-bottom:1px solid var(--rule-soft)}
+  .gh-t{display:inline}
+  .nav-ck:checked ~ .topnav-in .navlinks{display:flex}
+  .nav-ck:checked ~ .topnav-in .nav-burger .nb{transform:rotate(45deg)}
+  .nav-ck:checked ~ .topnav-in .nav-burger .nb::before{transform:rotate(90deg) translateX(6px)}
+  .nav-ck:checked ~ .topnav-in .nav-burger .nb::after{opacity:0}
+}
+[id]{scroll-margin-top:84px}
+/* the theme pill: under the bar, its right edge at the gutter; on a phone it stays at the top of the page and scrolls
+   away with it, never over the text (the /grammar/ trial's rules, 2026-10-30) */
+.theme-pill{position:fixed;top:calc(var(--nav-h) + var(--s-3));right:var(--gutter);z-index:40;display:flex;padding:var(--s-1);gap:var(--s-1);
+  background:var(--paper);border:1px solid var(--rule-strong);border-radius:var(--radius-pill)}
+.theme-pill button{font-family:var(--f-mono);font-size:var(--text-eyebrow);letter-spacing:var(--track-loose);text-transform:uppercase;
+  color:var(--ink-3);background:none;border:0;border-radius:var(--radius-pill);padding:var(--s-1) var(--s-3);cursor:pointer}
+.theme-pill button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.theme-pill button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:680px){.theme-pill{position:absolute}.page > header{margin-top:var(--s-7)}}
+@media print{.theme-pill{display:none}}
+
+/* ---- THE TWO TRACKS, and there are only two (2026-09-04, phase 2) ----
+   '.col' USED TO BE A CENTRED 68ch BOX inside a centred 900px figure track,
+   which put the prose at x=398 and every table at x=270 — a figure standing
+   128px proud of the paragraph above it on both sides, and a left edge that
+   moved depending on what an element was. The ruler counted three such spines
+   across the site and the front page shared none of them with /instruments.
+
+   The fix is the one playground/design/shell.css already found: THE COLUMN
+   DOES NOT CAP THE WIDTH, IT CAPS THE TEXT. '.col' runs the full container so
+   whatever comes next — a table, a card grid, a figure — already has the
+   track, and only the reading elements inside it take the measure. There is
+   nothing left for a breakout to break out OF, so '.col .wide' is a no-op and
+   the translateX trick that produced the 1849px table is gone. */
+.col,.wide{max-width:none;margin-left:0;margin-right:0}
+.col > p,.col > ul,.col > ol,.col > blockquote,.col > .deck,.col > .scope,
+.col > h1,.col > h2,.col > h3,.col > h4{max-width:82ch}
+.col .wide{position:static;left:auto;transform:none;width:auto}
+
+h1,h2,h3{font-family:var(--f-display);color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(2.75rem,1.2rem + 6vw,5.5rem);line-height:1.04;margin:16px 0 0;letter-spacing:-.035em;font-weight:550}
+h2{font-size:clamp(1.9rem,1.2rem + 2.4vw,3rem);line-height:1.12;margin:0 0 8px;letter-spacing:-.02em;font-weight:530}
+h3{font-size:clamp(1.35rem,1.1rem + 1vw,1.75rem);line-height:1.25;margin:0 0 6px;letter-spacing:-.02em;font-weight:530}
+.deck{font-size:1.125rem;line-height:1.55;color:var(--ink-3);font-weight:400;margin:24px 0 0;
+  max-width:82ch;text-wrap:pretty}
+/* the standfirst: the page's former editorial title, demoted under the formal
+   H1 by design/titles.js (2026-10-16); the rule is that module's, once */
+.standfirst{font-size:var(--text-3);line-height:var(--leading-snug);font-style:italic;color:var(--ink-4);margin:var(--s-4) 0 0;max-width:var(--read);text-wrap:pretty}
+p{margin:0 0 18px}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--sig-2);transition:border-color .16s}
+a:hover{border-bottom-color:var(--ink)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+strong{color:var(--ink);font-weight:480}
+em{font-style:italic}
+.m{font-family:var(--f-mono);font-size:.85em;background:var(--surface2);border:1px solid var(--rule);
+  border-radius:4px;padding:.08em .38em;color:var(--ink-2)}
+
+section{margin:clamp(5rem,12vh,9rem) 0 0}
+.sec-head{display:flex;flex-direction:column;gap:9px;margin-bottom:32px}
+.sec-head .lab{color:var(--ink-4)}
+
+/* stat tiles — the fused grid: 1px gaps painted by the border colour.
+   FULL-ROW RULE: mobile-first 2 columns with the odd last cell spanning
+   both; the balanced per-count desktop layouts (see statsGridRules) live
+   in the min-width query below, keyed on data-n. */
+.stats{margin:48px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:var(--radius-m);overflow:hidden}
+.stats .stat:last-child:nth-child(odd){grid-column:1/-1}
+/* 681px WAS TOO EAGER, 2026-09-05. The balanced desktop layouts put six tiles
+   in three columns, and at 768 that is about 235px of cell for a headline
+   number — so "604 <= K(11) <= 868" broke across two lines in the middle of the
+   relation, and half the labels wrapped. No page had ever been looked at between
+   390 and 1440, which is why a breakpoint sitting in the middle of that gap went
+   unexamined. Three columns need roughly 280px each to hold these numbers, so
+   the balanced layouts start where that is true and 768 keeps the mobile
+   two-column grid, which reads correctly. */
+@media (min-width:901px){
+.stats[data-n="1"]{grid-template-columns:repeat(1,minmax(0,1fr))}
+.stats[data-n="1"] .stat:nth-child(n+1):nth-child(-n+1){grid-column:span 1}
+.stats[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats[data-n="2"] .stat:nth-child(n+1):nth-child(-n+2){grid-column:span 1}
+.stats[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats[data-n="3"] .stat:nth-child(n+1):nth-child(-n+3){grid-column:span 1}
+.stats[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats[data-n="4"] .stat:nth-child(n+1):nth-child(-n+4){grid-column:span 1}
+.stats[data-n="5"]{grid-template-columns:repeat(6,minmax(0,1fr))}
+.stats[data-n="5"] .stat:nth-child(n+1):nth-child(-n+3){grid-column:span 2}
+.stats[data-n="5"] .stat:nth-child(n+4):nth-child(-n+5){grid-column:span 3}
+.stats[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats[data-n="6"] .stat:nth-child(n+1):nth-child(-n+6){grid-column:span 1}
+.stats[data-n="7"]{grid-template-columns:repeat(12,minmax(0,1fr))}
+.stats[data-n="7"] .stat:nth-child(n+1):nth-child(-n+4){grid-column:span 3}
+.stats[data-n="7"] .stat:nth-child(n+5):nth-child(-n+7){grid-column:span 4}
+.stats[data-n="8"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats[data-n="8"] .stat:nth-child(n+1):nth-child(-n+8){grid-column:span 1}
+.stats[data-n="9"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats[data-n="9"] .stat:nth-child(n+1):nth-child(-n+9){grid-column:span 1}
+.stats[data-n="10"]{grid-template-columns:repeat(12,minmax(0,1fr))}
+.stats[data-n="10"] .stat:nth-child(n+1):nth-child(-n+4){grid-column:span 3}
+.stats[data-n="10"] .stat:nth-child(n+5):nth-child(-n+10){grid-column:span 4}
+.stats[data-n="11"]{grid-template-columns:repeat(12,minmax(0,1fr))}
+.stats[data-n="11"] .stat:nth-child(n+1):nth-child(-n+8){grid-column:span 3}
+.stats[data-n="11"] .stat:nth-child(n+9):nth-child(-n+11){grid-column:span 4}
+.stats[data-n="12"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats[data-n="12"] .stat:nth-child(n+1):nth-child(-n+12){grid-column:span 1}
+}
+.stat{background:var(--sunk);padding:24px;display:flex;flex-direction:column;gap:8px}
+.stat .k{font-family:var(--f-mono);font-size:0.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4)}
+.stat .v{font-family:var(--f-display);font-weight:530;font-size:clamp(1.4rem,1.05rem + 1.1vw,2rem);
+  line-height:1.1;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:0}
+.stat .v.sm{font-size:.875rem;font-family:var(--f-mono);font-weight:500;letter-spacing:-.01em;white-space:nowrap;line-height:1.45}
+.stat .n{font-size:0.6875rem;font-family:var(--f-mono);line-height:1.5;color:var(--ink-4)}
+
+/* DISCLOSURE — a long table folded after its first rows. Script-free: a reader
+   who wants the rest opens it, and one who does not is not made to scroll past
+   it. The summary carries the count, so the fold says what it is hiding rather
+   than just saying "more". */
+details.more{margin-top:24px}
+.wide details.more .wide{position:static;left:auto;transform:none;width:auto;max-width:none}
+details.more > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--f-mono);font-size:0.6875rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);border:1px solid var(--rule-strong);border-radius:var(--radius-pill);padding:7px 16px;
+  transition:color .15s ease,border-color .15s ease}
+details.more > summary::-webkit-details-marker{display:none}
+details.more > summary::after{content:'+';font-size:14px;line-height:1;color:var(--ink-4)}
+details.more[open] > summary::after{content:'−'}
+details.more > summary:hover{color:var(--ink);border-color:var(--ink-3)}
+details.more > summary:focus-visible{outline:2px solid var(--ink-3);outline-offset:3px}
+details.more[open] > summary{margin-bottom:24px}
+.scope{margin:24px 0 0;max-width:82ch;border-left:2px solid var(--rule-strong);padding-left:18px;
+  color:var(--ink-3);font-size:0.8125rem;line-height:1.6}
+
+figure{margin:0}
+.figbox{background:var(--sunk);border:1px solid var(--rule);border-radius:var(--radius-m);
+  padding:1.5rem;overflow-x:auto}
+.figbox svg{display:block;width:100%;height:auto}
+figcaption{color:var(--ink-4);font-size:0.8125rem;line-height:1.55;margin-top:16px;margin-bottom:24px}
+/* R23, R30 (2026-10-30): a figure's record and the sentence that would stop it, each on its own line under the caption */
+figcaption .fig-rec,figcaption .fig-stop{display:block;margin-top:var(--s-2);font-size:var(--text-eyebrow);color:var(--ink-4)}
+figcaption .fig-rec .m{font-size:var(--text-eyebrow)}
+/* THE HERO (D12, 2026-10-29; its width ruled back 2026-10-30, the operator: "It must have the same default width of
+   the content below"): the one figure a page declares is drawn at the container's width like every other figure, never
+   past it, on a desk or a phone. What stays is what it says, not its size: its witness is the first × a reader meets
+   (tools/check-wiring.js), and a builder may give it a second drawing at a phone's scale (.hv-n, swapped for .hv-w). */
+.hero .hv-n{display:none}
+/* a hero right under the title (R28: the page names its witness before its first section) gets the room a section
+   would have had; it was this rule in two builders' own CSS until the third page needed it (2026-10-29) */
+.page > header + .hero{margin-top:var(--s-7)}
+@media (max-width:680px){.hero .hv-w{display:none}.hero .hv-n{display:block}}
+.figbox svg text{font-family:var(--f-mono)}
+.t-ax{font-size:12px;fill:var(--ink-3)}
+.t-lab{font-size:13px;fill:var(--ink)}
+.t-key{font-size:12.5px;fill:var(--ink);font-weight:500}
+.t-held{font-size:12.5px;fill:var(--ink);font-weight:600}
+.t-warn{font-size:12.5px;fill:var(--ink-3);font-weight:500}
+.t-note{font-size:11.5px;fill:var(--ink-4)}
+
+/* --- the chart kit (design/charts.js) ---
+   The hover readout is the second scripted element this design system ships,
+   after the machine schematic. It ENHANCES: every value a chart shows is also
+   in a direct label, an axis tick, or the prose beside it, so with scripts off
+   nothing is gated — the charts simply stop following the pointer. */
+.cm-tip{position:absolute;z-index:60;display:none;pointer-events:none;
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:var(--radius-s);
+  padding:7px 10px;font-family:var(--f-mono);font-size:12px;line-height:1.45;
+  color:var(--ink);box-shadow:var(--shadow);max-width:280px}
+.cm-tip b{display:block;font-weight:600;color:var(--ink)}
+.cm-tip span{display:block;color:var(--ink-3)}
+.figbox [data-cm]{cursor:crosshair}
+/* the crosshair starts hidden. It used to say so on every one of the 34 lines
+   that draw it, in a style attribute; the hover script still sets opacity on
+   the element, which is a DATUM (is the pointer here) and not a design
+   decision. 2026-09-15. */
+.cm-cross{opacity:0}
+
+/* ---- the certify() widget (tools/oracle-widget.js), on /oracle and
+   /reports/mfg-observatory. Its five elements carried their whole appearance
+   in style attributes — a second stylesheet on two published pages, written
+   where no restyle could reach it (2026-09-15). ---- */
+.cmw-in{width:100%;min-height:150px;font-family:var(--f-mono);font-size:var(--text-small);
+  background:var(--sunk);color:var(--ink);border:1px solid var(--rule);
+  border-radius:var(--radius-s);padding:var(--s-3)}
+.cmw-row{margin:var(--s-2) 0;display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.cmw-btn{font:inherit;padding:var(--s-2) var(--s-4);cursor:pointer;background:var(--sunk);color:var(--ink);
+  border:1px solid var(--rule);border-radius:var(--radius-s)}
+.cmw-btn.go{background:var(--sig);color:var(--paper);border:none}
+.cmw-out{white-space:pre-wrap;background:var(--sunk);border:1px solid var(--rule);
+  border-radius:var(--radius-s);padding:var(--s-3);font-size:var(--text-small);
+  min-height:1.5em;overflow-x:auto}
+.figbox [data-cm]:focus{outline:2px solid var(--ink);outline-offset:1px}
+.figbox [data-cm]:focus:not(:focus-visible){outline:none}
+svg.cm-spark{display:inline-block;width:132px;height:30px;vertical-align:middle}
+@media (prefers-reduced-motion:no-preference){.figbox [data-cm]{transition:opacity .12s}}
+
+.pull{font-family:var(--f-display);font-weight:530;font-size:clamp(1.35rem,1.1rem + 1vw,1.75rem);
+  line-height:1.25;letter-spacing:-.02em;margin:32px 0;text-wrap:balance;color:var(--ink-2)}
+.pull b{color:var(--ink);font-weight:550}
+
+.eq{background:var(--sunk);border:1px solid var(--rule);border-radius:var(--radius-m);
+  padding:20px 22px;margin:22px 0;text-align:center;
+  font-family:var(--f-mono);font-size:.875rem;line-height:1.8;color:var(--ink);overflow-x:auto}
+
+pre.code{background:var(--sunk);border:1px solid var(--rule);border-radius:var(--radius-m);
+  padding:20px 22px;margin:22px 0;
+  font-family:var(--f-mono);font-size:.75rem;line-height:1.7;color:var(--ink-2);overflow-x:auto}
+
+.after-fig{margin-top:26px}
+/* the two measures, named — the same pair /instruments takes (2026-09-15) */
+.rd{max-width:82ch}
+.ti{max-width:28ch}
+
+.note{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-m);
+  padding:20px 24px;margin:24px 0;font-size:0.9375rem;line-height:1.6;color:var(--ink-3)}
+.note .lab{display:block;margin-bottom:8px;color:var(--ink-4)}
+.note p:last-child{margin-bottom:0}
+
+blockquote{margin:22px 0;padding-left:20px;border-left:2px solid var(--rule-strong);
+  font-size:1.125rem;line-height:1.55;color:var(--ink)}
+blockquote cite{display:block;margin-top:10px;font-style:normal;font-size:0.6875rem;
+  font-family:var(--f-mono);color:var(--ink-4);letter-spacing:.06em;line-height:1.5}
+
+table{border-collapse:collapse;width:100%;min-width:560px;
+  font-family:var(--f-mono);font-size:0.8125rem;font-variant-numeric:tabular-nums}
+th{font-family:var(--f-mono);font-size:0.6875rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-4);font-weight:500;text-align:left;padding:12px 16px;border-bottom:1px solid var(--rule-strong);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+tbody tr{transition:background .16s}
+tbody tr:hover{background:var(--surface)}
+tr:last-child td{border-bottom:0}
+td.k{color:var(--ink);font-weight:500;white-space:nowrap}
+td.v{font-size:.75rem;color:var(--ink);word-break:break-all}
+td.n{font-size:.75rem;color:var(--ink-2);white-space:nowrap;text-align:right}
+
+/* verdict chips — WEIGHT + SHAPE, never colour-alone:
+   certified/held FILL, refuted/deprecated OUTLINE, open/refused DIM, hollow, square-cornered. No chip wears a
+   dash: a dash is a standing (WARRANT rule 4, 2026-10-29). */
+.tag{display:inline-flex;align-items:center;gap:.45em;font-family:var(--f-mono);font-size:.625rem;
+  font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.35em .8em;
+  border-radius:var(--radius-pill);white-space:nowrap}
+.tag.held{background:var(--ink);color:var(--paper)}
+.tag.cert{background:var(--ink);color:var(--paper)}
+.tag.open{border:1px solid var(--ink-4);border-radius:4px;color:var(--ink-3);background:transparent}
+.tag.dep{border:1px solid var(--rule-strong);color:var(--ink-3);background:transparent}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:8px 0 0}
+.cards>:last-child:nth-child(odd){grid-column:1/-1} /* FULL-ROW RULE: an odd last card fills its row */
+@media (max-width:680px){.cards{grid-template-columns:1fr}}
+a.card{display:flex;flex-direction:column;gap:10px;background:var(--surface);
+  border:1px solid var(--rule);border-radius:var(--radius-m);padding:24px;
+  color:inherit;text-decoration:none;
+  transition:border-color .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1),background .28s}
+a.card:hover{border-color:var(--rule-strong);background:var(--surface2);transform:translateY(-3px)}
+a.card:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.card-k{font-family:var(--f-mono);font-size:0.6875rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-4)}
+.card-t{font-family:var(--f-display);font-weight:530;font-size:1.2rem;line-height:1.25;
+  letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+.card-d{font-size:0.8125rem;line-height:1.55;color:var(--ink-3)}
+.card-n{margin-top:auto;padding-top:12px;border-top:1px solid var(--rule);
+  font-family:var(--f-mono);font-size:0.6875rem;letter-spacing:.05em;color:var(--ink-5)}
+/* a quotation at a card's foot (components.cards `quote`, 2026-10-28): someone else's words in italic, under the
+   footer's rule and flush with the card's own text (an indent would add a left edge the layout ruler counts), held to
+   the card's type size so they read as theirs and not as our mono footer */
+a.card blockquote{margin:auto 0 0;padding:var(--s-3) 0 0;border-left:0;border-top:1px solid var(--rule);
+  font-size:var(--text-small);line-height:var(--leading-snug);font-style:italic;color:var(--ink-2);overflow-wrap:anywhere}
+a.card blockquote cite{margin-top:var(--s-2)}
+
+/* PICKER — CSS-state tabs. Radios carry the state, labels are the controls,
+   the panels are siblings. Same device as the nav drawer: no script, so it
+   works in a reader that runs none, and the radios keep arrow-key semantics
+   for free. The nth-of-type pairs are generated below. */
+.picker{margin:8px 0 0}
+.pk-r{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pk-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pk-t{display:flex;flex-direction:column;gap:3px;cursor:pointer;padding:10px 14px;
+  border:1px solid var(--rule);border-radius:var(--radius-m);background:var(--surface);
+  transition:border-color .16s ease,background .16s ease}
+.pk-t:hover{border-color:var(--rule-strong)}
+.pk-t .pk-k{font-family:var(--f-mono);font-size:.625rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-4)}
+.pk-t .pk-n{font-family:var(--f-display);font-weight:530;font-size:.9375rem;color:var(--ink-3);line-height:1.2}
+.pk-p{display:none}
+.pk-p .pk-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:6px}
+.pk-p h3{font-family:var(--f-display);font-weight:530;font-size:1.3rem;letter-spacing:-.015em;
+  color:var(--ink);margin:0}
+.pk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.pk-grid>:last-child:nth-child(odd){grid-column:1/-1} /* FULL-ROW RULE */
+@media (max-width:680px){.pk-grid{grid-template-columns:1fr}}
+.pk-box{background:var(--sunk);border:1px solid var(--rule);border-radius:var(--radius-m);padding:18px 20px}
+.pk-box .lab{display:block;margin-bottom:8px;font-family:var(--f-mono);font-size:.625rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4)}
+.pk-box.warn .lab{color:var(--ink-3)}
+.pk-box p{margin:0;font-size:0.8125rem;line-height:1.55;color:var(--ink-3)}
+.pk-r:nth-of-type(1):checked ~ .pk-tabs > .pk-t:nth-child(1){border-color:var(--ink-3);background:var(--surface2)}
+.pk-r:nth-of-type(1):checked ~ .pk-tabs > .pk-t:nth-child(1) .pk-n{color:var(--ink)}
+.pk-r:nth-of-type(1):checked ~ .pk-tabs > .pk-t:nth-child(1) .pk-k{color:var(--ink-2)}
+.pk-r:nth-of-type(1):focus-visible ~ .pk-tabs > .pk-t:nth-child(1){outline:2px solid var(--ink);outline-offset:3px}
+.pk-r:nth-of-type(1):checked ~ .pk-panes > .pk-p:nth-child(1){display:block}
+.pk-r:nth-of-type(2):checked ~ .pk-tabs > .pk-t:nth-child(2){border-color:var(--ink-3);background:var(--surface2)}
+.pk-r:nth-of-type(2):checked ~ .pk-tabs > .pk-t:nth-child(2) .pk-n{color:var(--ink)}
+.pk-r:nth-of-type(2):checked ~ .pk-tabs > .pk-t:nth-child(2) .pk-k{color:var(--ink-2)}
+.pk-r:nth-of-type(2):focus-visible ~ .pk-tabs > .pk-t:nth-child(2){outline:2px solid var(--ink);outline-offset:3px}
+.pk-r:nth-of-type(2):checked ~ .pk-panes > .pk-p:nth-child(2){display:block}
+.pk-r:nth-of-type(3):checked ~ .pk-tabs > .pk-t:nth-child(3){border-color:var(--ink-3);background:var(--surface2)}
+.pk-r:nth-of-type(3):checked ~ .pk-tabs > .pk-t:nth-child(3) .pk-n{color:var(--ink)}
+.pk-r:nth-of-type(3):checked ~ .pk-tabs > .pk-t:nth-child(3) .pk-k{color:var(--ink-2)}
+.pk-r:nth-of-type(3):focus-visible ~ .pk-tabs > .pk-t:nth-child(3){outline:2px solid var(--ink);outline-offset:3px}
+.pk-r:nth-of-type(3):checked ~ .pk-panes > .pk-p:nth-child(3){display:block}
+.pk-r:nth-of-type(4):checked ~ .pk-tabs > .pk-t:nth-child(4){border-color:var(--ink-3);background:var(--surface2)}
+.pk-r:nth-of-type(4):checked ~ .pk-tabs > .pk-t:nth-child(4) .pk-n{color:var(--ink)}
+.pk-r:nth-of-type(4):checked ~ .pk-tabs > .pk-t:nth-child(4) .pk-k{color:var(--ink-2)}
+.pk-r:nth-of-type(4):focus-visible ~ .pk-tabs > .pk-t:nth-child(4){outline:2px solid var(--ink);outline-offset:3px}
+.pk-r:nth-of-type(4):checked ~ .pk-panes > .pk-p:nth-child(4){display:block}
+.pk-r:nth-of-type(5):checked ~ .pk-tabs > .pk-t:nth-child(5){border-color:var(--ink-3);background:var(--surface2)}
+.pk-r:nth-of-type(5):checked ~ .pk-tabs > .pk-t:nth-child(5) .pk-n{color:var(--ink)}
+.pk-r:nth-of-type(5):checked ~ .pk-tabs > .pk-t:nth-child(5) .pk-k{color:var(--ink-2)}
+.pk-r:nth-of-type(5):focus-visible ~ .pk-tabs > .pk-t:nth-child(5){outline:2px solid var(--ink);outline-offset:3px}
+.pk-r:nth-of-type(5):checked ~ .pk-panes > .pk-p:nth-child(5){display:block}
+.pk-r:nth-of-type(6):checked ~ .pk-tabs > .pk-t:nth-child(6){border-color:var(--ink-3);background:var(--surface2)}
+.pk-r:nth-of-type(6):checked ~ .pk-tabs > .pk-t:nth-child(6) .pk-n{color:var(--ink)}
+.pk-r:nth-of-type(6):checked ~ .pk-tabs > .pk-t:nth-child(6) .pk-k{color:var(--ink-2)}
+.pk-r:nth-of-type(6):focus-visible ~ .pk-tabs > .pk-t:nth-child(6){outline:2px solid var(--ink);outline-offset:3px}
+.pk-r:nth-of-type(6):checked ~ .pk-panes > .pk-p:nth-child(6){display:block}
+.pk-r:nth-of-type(7):checked ~ .pk-tabs > .pk-t:nth-child(7){border-color:var(--ink-3);background:var(--surface2)}
+.pk-r:nth-of-type(7):checked ~ .pk-tabs > .pk-t:nth-child(7) .pk-n{color:var(--ink)}
+.pk-r:nth-of-type(7):checked ~ .pk-tabs > .pk-t:nth-child(7) .pk-k{color:var(--ink-2)}
+.pk-r:nth-of-type(7):focus-visible ~ .pk-tabs > .pk-t:nth-child(7){outline:2px solid var(--ink);outline-offset:3px}
+.pk-r:nth-of-type(7):checked ~ .pk-panes > .pk-p:nth-child(7){display:block}
+.pk-r:nth-of-type(8):checked ~ .pk-tabs > .pk-t:nth-child(8){border-color:var(--ink-3);background:var(--surface2)}
+.pk-r:nth-of-type(8):checked ~ .pk-tabs > .pk-t:nth-child(8) .pk-n{color:var(--ink)}
+.pk-r:nth-of-type(8):checked ~ .pk-tabs > .pk-t:nth-child(8) .pk-k{color:var(--ink-2)}
+.pk-r:nth-of-type(8):focus-visible ~ .pk-tabs > .pk-t:nth-child(8){outline:2px solid var(--ink);outline-offset:3px}
+.pk-r:nth-of-type(8):checked ~ .pk-panes > .pk-p:nth-child(8){display:block}
+.pk-r:nth-of-type(9):checked ~ .pk-tabs > .pk-t:nth-child(9){border-color:var(--ink-3);background:var(--surface2)}
+.pk-r:nth-of-type(9):checked ~ .pk-tabs > .pk-t:nth-child(9) .pk-n{color:var(--ink)}
+.pk-r:nth-of-type(9):checked ~ .pk-tabs > .pk-t:nth-child(9) .pk-k{color:var(--ink-2)}
+.pk-r:nth-of-type(9):focus-visible ~ .pk-tabs > .pk-t:nth-child(9){outline:2px solid var(--ink);outline-offset:3px}
+.pk-r:nth-of-type(9):checked ~ .pk-panes > .pk-p:nth-child(9){display:block}
+.pk-r:nth-of-type(10):checked ~ .pk-tabs > .pk-t:nth-child(10){border-color:var(--ink-3);background:var(--surface2)}
+.pk-r:nth-of-type(10):checked ~ .pk-tabs > .pk-t:nth-child(10) .pk-n{color:var(--ink)}
+.pk-r:nth-of-type(10):checked ~ .pk-tabs > .pk-t:nth-child(10) .pk-k{color:var(--ink-2)}
+.pk-r:nth-of-type(10):focus-visible ~ .pk-tabs > .pk-t:nth-child(10){outline:2px solid var(--ink);outline-offset:3px}
+.pk-r:nth-of-type(10):checked ~ .pk-panes > .pk-p:nth-child(10){display:block}
+.pk-r:nth-of-type(11):checked ~ .pk-tabs > .pk-t:nth-child(11){border-color:var(--ink-3);background:var(--surface2)}
+.pk-r:nth-of-type(11):checked ~ .pk-tabs > .pk-t:nth-child(11) .pk-n{color:var(--ink)}
+.pk-r:nth-of-type(11):checked ~ .pk-tabs > .pk-t:nth-child(11) .pk-k{color:var(--ink-2)}
+.pk-r:nth-of-type(11):focus-visible ~ .pk-tabs > .pk-t:nth-child(11){outline:2px solid var(--ink);outline-offset:3px}
+.pk-r:nth-of-type(11):checked ~ .pk-panes > .pk-p:nth-child(11){display:block}
+.pk-r:nth-of-type(12):checked ~ .pk-tabs > .pk-t:nth-child(12){border-color:var(--ink-3);background:var(--surface2)}
+.pk-r:nth-of-type(12):checked ~ .pk-tabs > .pk-t:nth-child(12) .pk-n{color:var(--ink)}
+.pk-r:nth-of-type(12):checked ~ .pk-tabs > .pk-t:nth-child(12) .pk-k{color:var(--ink-2)}
+.pk-r:nth-of-type(12):focus-visible ~ .pk-tabs > .pk-t:nth-child(12){outline:2px solid var(--ink);outline-offset:3px}
+.pk-r:nth-of-type(12):checked ~ .pk-panes > .pk-p:nth-child(12){display:block}
+
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{padding:16px 0;border-top:1px solid var(--rule);font-size:0.9375rem;line-height:1.6;color:var(--ink-3)}
+ul.plain li:first-child{border-top:0}
+ul.plain b{color:var(--ink);font-weight:480}
+
+
+.foot{margin-top:var(--section-pad);border-top:1px solid var(--rule);padding:var(--s-6) 0 var(--s-8);
+  color:var(--ink-5);font-family:var(--f-mono);font-size:var(--text-eyebrow);letter-spacing:var(--track-loose);
+  line-height:var(--leading-loose);text-transform:uppercase}
+.foot-in{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.foot-body p{margin:0 0 var(--s-3)}
+.foot-line{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);margin-top:var(--s-4)}
+.foot a{color:var(--ink-3);border-bottom:1px solid var(--rule-strong);text-transform:none;letter-spacing:var(--track-slight);text-decoration:none}
+.foot a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* the contact card (design/contact.js): a trigger looks like whatever its page makes it; the landing's is .ccd-btn */
+a.ccd-btn{display:inline-flex;align-items:center;padding:var(--s-2) var(--s-4);border:1px solid var(--rule-strong);border-radius:var(--radius-m);
+  color:var(--ink);font-weight:var(--weight-medium);font-size:var(--text-small);line-height:var(--leading-snug);
+  transition:border-color var(--dur-fast) var(--ease-out)}
+a.ccd-btn:hover{border-color:var(--ink)}
+.ccd{width:min(calc(100vw - 2 * var(--gutter)), 36rem);max-width:none;max-height:calc(100dvh - 2 * var(--s-4));padding:0;margin:auto;
+  background:var(--surface);color:var(--ink-2);border:1px solid var(--rule-strong);border-radius:var(--radius-l);box-shadow:var(--shadow);overflow:auto}
+.ccd::backdrop{background:var(--paper);opacity:.82}
+.ccd [hidden]{display:none}
+.ccd-in{padding:var(--s-5)}
+.ccd-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s-4);margin-bottom:var(--s-5)}
+.ccd-k{font-family:var(--f-mono);font-size:var(--text-eyebrow);letter-spacing:var(--track-eyebrow);text-transform:uppercase;color:var(--ink-4)}
+.ccd h2{font-size:var(--text-2);margin:var(--s-1) 0 0}
+.ccd h3{font-size:var(--text-2);margin:0 0 var(--s-3)}
+.ccd-x{flex:none;width:var(--s-7);height:var(--s-7);display:inline-flex;align-items:center;justify-content:center;background:none;color:var(--ink-3);
+  border:1px solid var(--rule);border-radius:var(--radius-pill);font-size:var(--text-3);line-height:var(--leading-tight);cursor:pointer}
+.ccd-x:hover{color:var(--ink);border-color:var(--ink)}
+.ccd-form{display:grid;gap:var(--s-4)}
+.ccd-f{display:grid;gap:var(--s-2)}
+.ccd-l{font-family:var(--f-mono);font-size:var(--text-eyebrow);letter-spacing:var(--track-loose);text-transform:uppercase;color:var(--ink-3)}
+.ccd-l em{font-style:normal;color:var(--ink-4);text-transform:none;letter-spacing:var(--track-slight)}
+.ccd input,.ccd select,.ccd textarea{width:100%;font-family:var(--f-sans);font-size:var(--text-body);line-height:var(--leading-snug);color:var(--ink);
+  background:var(--sunk);border:1px solid var(--rule-strong);border-radius:var(--radius-s);padding:var(--s-2) var(--s-3)}
+.ccd textarea{resize:vertical;line-height:var(--leading-body)}
+.ccd input:focus-visible,.ccd select:focus-visible,.ccd textarea:focus-visible,.ccd button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ccd-acts{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+.ccd-b{font-family:var(--f-sans);font-size:var(--text-body);font-weight:var(--weight-medium);line-height:var(--leading-snug);padding:var(--s-2) var(--s-5);
+  border:1px solid var(--ink);border-radius:var(--radius-m);background:var(--ink);color:var(--paper);cursor:pointer;
+  transition:background var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.ccd-b:hover{background:var(--ink-2);border-color:var(--ink-2)}
+.ccd-b.ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
+.ccd-b.ghost:hover{border-color:var(--ink)}
+.ccd-b:disabled{opacity:.6;cursor:progress}
+.ccd-status{margin:0;font-size:var(--text-small);line-height:var(--leading-body);color:var(--ink-3)}
+.ccd-status:empty{display:none}
+.ccd-status[data-s="error"]{color:var(--ink);border-left:2px solid var(--ink);padding-left:var(--s-3)}
+.ccd-note{margin:0;font-size:var(--text-small);line-height:var(--leading-body);color:var(--ink-4)}
+.ccd-done p{font-size:var(--text-body);line-height:var(--leading-body);color:var(--ink-3);margin:0 0 var(--s-5)}
+.ccd-done:focus{outline:none}
+@media print{.ccd{display:none}}
+
+
+/* ---- the machine schematic (components.flow) ----
+   Nodes are keyboard-focusable buttons; the readout above the drawing narrates
+   whichever node is active. Without scripts the readout keeps its default text
+   and hover still highlights — the figure degrades, it does not vanish. */
+.mach .figbox{padding-top:18px}
+/* the schematic is drawn vertical at 800 design units; cap the rendered width
+   at that same 800 so desktop renders near 1:1 and never inflates the type */
+.mach svg{max-width:800px;margin:0 auto}
+.mach-ro{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline;
+  border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:10px}
+.mach-ro .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-4);white-space:nowrap}
+.mach-ro .d{font-size:0.8125rem;line-height:1.55;color:var(--ink-3);min-height:3em}
+.mach svg .nd{cursor:pointer;outline:none}
+.mach svg .nd-box{fill:var(--surface);stroke:var(--rule);stroke-width:1;transition:stroke .16s ease}
+/* a node that carries a standing (WARRANT v2): its outline is drawn a step brighter so the grammar's pattern reads at
+   1px; the void has no outline and no surface, only the hatch (components.flow defines #mach-void) */
+.mach svg .nd-box.w-decided,.mach svg .nd-box.w-computed,.mach svg .nd-box.w-chosen{stroke:var(--ink-4)}
+.mach svg .nd-box.nd-void{fill:url(#mach-void);stroke:none}
+.mach .w-legend{margin-top:var(--s-4)}
+.mach svg .nd:hover .nd-box,.mach svg .nd:focus-visible .nd-box{stroke:var(--ink-3);stroke-width:1.5}
+.mach svg .nd.on .nd-box{stroke:var(--ink);stroke-width:1.6}
+.mach svg .acc-sig{fill:var(--ink)}
+.mach svg .acc-held{fill:var(--ink-2)}
+.mach svg .acc-warn{fill:var(--ink-4)}
+.mach svg .acc-dep{fill:var(--mark)}
+.mach svg .nd-k{font-size:10px;letter-spacing:.1em;fill:var(--ink-4)}
+.mach svg .nd-v{font-size:12.5px;fill:var(--ink);font-weight:500}
+.mach svg .ed{fill:none;stroke:var(--rule-strong);stroke-width:1.5}
+.mach svg .ed-f{fill:var(--ink-3);visibility:hidden} /* a point travelling the edge (SMIL animateMotion), ruled 2026-10-29: the dash channel carries standing only */
+.mach svg .ed-lab{font-size:11px;fill:var(--ink-4)}
+@media (prefers-reduced-motion:no-preference){
+  .mach svg .ed-f{visibility:visible}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  h1,.deck,.stats{animation:up .52s cubic-bezier(.22,1,.36,1) both}
+  .deck{animation-delay:.05s}.stats{animation-delay:.1s}
+}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:5px;border:2px solid var(--paper)}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---- WARRANT (playground/warrant.js): stroke pattern carries standing. A REFUSED mark has no stroke at all; the
+   void is a hatched field, never a line. TONE IS MONOTONE IN STANDING (D9, ruled 2026-10-29: until then chosen took
+   --ink-2, brighter than computed's --ink-3, the weaker standing reading stronger):
+   decided --ink, computed --ink-2, chosen --ink-3, asserted by design/battery.js W1 from the tokens. ---- */
+.w-decided { stroke: var(--ink); }
+.w-computed { stroke: var(--ink-2); }
+.w-chosen { stroke: var(--ink-3); }
+/* THE SAME CLASSES IN HTML: on a word they set a voice, and the voice uses THE SAME DASH PATTERN as the line. Decided
+   carries no mark: it is the voice the rest of the site is written in. The underline does the work and brightness
+   only supports it, because dimness alone reads as low confidence and standing is not confidence. */
+.w-val { text-underline-offset: 0.24em; text-decoration-thickness: from-font; }
+.w-decided { color: var(--ink); }
+.w-computed { color: var(--ink-2); text-decoration: underline dashed var(--ink-4); }
+.w-chosen { color: var(--ink-2); text-decoration: underline dotted var(--ink-4); }
+.w-refused { color: var(--ink-4); font-style: normal; }
+span.w-refused::before { content: "\2205\00a0"; color: var(--ink-5); }
+/* R22 (2026-10-30): a section's reasons, said once in words where a value's reason was only a tooltip (design/reasons.js) */
+.w-why { grid-column: 1 / -1; margin-top: var(--s-5); border-top: 1px solid var(--rule); padding-top: var(--s-3); }
+.w-why .k { font-family: var(--f-mono); font-size: var(--text-eyebrow); letter-spacing: var(--track-loose); text-transform: uppercase; color: var(--ink-4); }
+div.w-why ul { list-style: none; padding: 0; margin: var(--s-2) 0 0; }
+div.w-why ul li { margin-left: 0; padding-left: 0; font-size: var(--text-small); color: var(--ink-3); padding-top: var(--s-1); padding-bottom: var(--s-1); }
+div.w-why ul li::before { content: none; }
+/* .w-void is deliberately NOT here: the void is a hatch, a hatch is an SVG <pattern>, and a pattern is addressed by
+   an id that lives in the figure that defines it. */
+/* ---- the standing legend; its column count comes from design/grid.js keyed on data-n ---- */
+.w-legend { display: grid; gap: var(--s-3) var(--s-6); margin-top: var(--s-5);
+  grid-template-columns: minmax(0, 1fr); align-items: start; }
+.w-legend .item { display: grid; grid-template-columns: 46px minmax(0, 1fr);
+  gap: var(--s-3); align-items: center; }
+.w-legend svg { display: block; width: 46px; height: 14px; overflow: visible; }
+.w-legend .k { font-family: var(--font-mono); font-size: var(--text-eyebrow);
+  letter-spacing: var(--track-loose); text-transform: uppercase; color: var(--ink); }
+.w-legend .g { font-size: var(--text-small); color: var(--ink-4); line-height: var(--leading-snug); margin-top: var(--s-1); }
+/* THE ONE ACCENT (design/tokens.js --witness): only ever on a × glyph beside words */
+.wx { color: var(--witness); font-weight: var(--weight-strong); }
+.w-wx { stroke: var(--witness); }
+/* the compact legend: held to a short measure so its items stay narrower than anything the layout ruler measures */
+.w-legend.compact { max-width: 17rem; }
+/* ---- MODELS AS PREMISES (v2.1): the grade is a word and a ladder in ink; brightness supports, never carries ---- */
+.w-premises { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; gap: var(--s-2); }
+.w-premises li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--s-3); align-items: baseline; }
+.w-premises .ev { color: var(--ink-3); }
+.w-grade { display: inline-flex; align-items: center; gap: var(--s-2); font-family: var(--font-mono); font-size: var(--text-eyebrow);
+  letter-spacing: var(--track-loose); text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.w-grade svg { width: 13px; height: 9px; flex: none; }
+/* D11: a pair whose bit is off wraps the bit's word under the rung's, aligned past the glyph */
+.w-grade.v0 { display: inline-grid; grid-template-columns: auto 1fr; column-gap: var(--s-2); align-items: center; }
+.w-grade .bit { grid-column: 2; color: var(--ink-4); }
+.w-grade rect.on { fill: currentColor; }
+.w-grade rect.off { fill: none; stroke: currentColor; stroke-width: 0.8; opacity: 0.45; }
+.w-grade.g3 { color: var(--ink); }
+.w-grade.g0 { color: var(--ink-4); }
+.w-meet { margin: var(--s-3) 0 0; color: var(--ink-2); }
+@media (min-width: 700px) {
+.w-legend[data-n="1"]{grid-template-columns:repeat(1,minmax(0,1fr))}
+.w-legend[data-n="1"] .item:nth-child(n+1):nth-child(-n+1){grid-column:span 1}
+.w-legend[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.w-legend[data-n="2"] .item:nth-child(n+1):nth-child(-n+2){grid-column:span 1}
+.w-legend[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.w-legend[data-n="3"] .item:nth-child(n+1):nth-child(-n+3){grid-column:span 1}
+.w-legend[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.w-legend[data-n="4"] .item:nth-child(n+1):nth-child(-n+4){grid-column:span 1}
+.w-legend[data-n="5"]{grid-template-columns:repeat(6,minmax(0,1fr))}
+.w-legend[data-n="5"] .item:nth-child(n+1):nth-child(-n+3){grid-column:span 2}
+.w-legend[data-n="5"] .item:nth-child(n+4):nth-child(-n+5){grid-column:span 3}
+.w-legend[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.w-legend[data-n="6"] .item:nth-child(n+1):nth-child(-n+6){grid-column:span 1}
+.w-legend[data-n="7"]{grid-template-columns:repeat(12,minmax(0,1fr))}
+.w-legend[data-n="7"] .item:nth-child(n+1):nth-child(-n+4){grid-column:span 3}
+.w-legend[data-n="7"] .item:nth-child(n+5):nth-child(-n+7){grid-column:span 4}
+.w-legend[data-n="8"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.w-legend[data-n="8"] .item:nth-child(n+1):nth-child(-n+8){grid-column:span 1}
+.w-legend[data-n="9"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.w-legend[data-n="9"] .item:nth-child(n+1):nth-child(-n+9){grid-column:span 1}
+.w-legend[data-n="10"]{grid-template-columns:repeat(12,minmax(0,1fr))}
+.w-legend[data-n="10"] .item:nth-child(n+1):nth-child(-n+4){grid-column:span 3}
+.w-legend[data-n="10"] .item:nth-child(n+5):nth-child(-n+10){grid-column:span 4}
+.w-legend[data-n="11"]{grid-template-columns:repeat(12,minmax(0,1fr))}
+.w-legend[data-n="11"] .item:nth-child(n+1):nth-child(-n+8){grid-column:span 3}
+.w-legend[data-n="11"] .item:nth-child(n+9):nth-child(-n+11){grid-column:span 4}
+.w-legend[data-n="12"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.w-legend[data-n="12"] .item:nth-child(n+1):nth-child(-n+12){grid-column:span 1}
+.w-legend.compact { max-width: 34rem; }
+}
+
+/* @/site-css */
+
+.we-sec .sec-head{margin-bottom:var(--s-5)}
+.we-svg .we-t{outline:none}
+.we-svg .we-t:focus-visible rect{stroke:var(--ink)}
+.we-svg .we-dim{fill:var(--ink-3)}
+.we-key{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);margin:var(--s-3) 0 var(--s-4);font-family:var(--f-mono);font-size:var(--text-eyebrow);letter-spacing:var(--track-loose);text-transform:uppercase;color:var(--ink-3)}
+.we-key>span{display:inline-flex;align-items:center;gap:var(--s-2)}
+.we-kn{color:var(--ink-4);text-transform:none;letter-spacing:0}
+.ic{display:inline-block;vertical-align:middle;flex:none}
+.ne .plain li{padding:var(--s-2) 0}
+.we-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);margin-top:var(--s-5);align-items:start}
+@media (min-width:900px){.we-grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.we-grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.we-card{background:var(--surface);border:1px solid var(--rule-strong);border-radius:var(--radius-m);padding:var(--s-5);min-width:0;display:flex;flex-direction:column;gap:var(--s-2)}
+.we-card h3{margin:0}
+.we-card p{margin:0;font-size:var(--text-small);line-height:var(--leading-body);color:var(--ink-2)}
+.we-on{border-color:var(--ink)}
+.we-k{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);font-family:var(--f-mono);font-size:var(--text-eyebrow);letter-spacing:var(--track-loose);text-transform:uppercase;color:var(--ink-3)}
+.we-card p.we-say{border-left:2px solid var(--ink);padding-left:var(--s-3);color:var(--ink)}
+.we-card p.we-spec{color:var(--ink-3);overflow-wrap:anywhere}
+.we-sl,.we-cond,.we-seal,.we-hl{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-3)}
+.we-si,.we-cond li,.we-seal li{display:grid;gap:var(--s-1);border-top:1px solid var(--rule);padding-top:var(--s-3);min-width:0}
+.we-ss{display:flex;align-items:center;gap:var(--s-2)}
+.we-stt{color:var(--ink);line-height:var(--leading-snug)}
+.we-sn,.we-sw,.we-cp,.we-seal span{font-size:var(--text-small);line-height:var(--leading-body);color:var(--ink-2)}
+.we-sw b,.we-cp b{color:var(--ink);font-weight:var(--weight-medium)}
+.we-sk{font-size:var(--text-eyebrow);line-height:var(--leading-snug);color:var(--ink-4)}
+.we-ci{color:var(--ink);line-height:var(--leading-snug)}
+.we-seal{margin-top:var(--s-4)}
+.we-cond,.we-hl{margin-bottom:var(--s-4)}
+.we-seal li{justify-items:start}
+.we-seal b{color:var(--ink);font-weight:var(--weight-medium);line-height:var(--leading-snug)}
+.we-seal .we-st{color:var(--ink-3)}
+.we-dev li{gap:var(--s-2)}
+.we-gap{margin-top:var(--s-7)}
+.we-card p.we-run{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);margin-top:auto;padding-top:var(--s-3);border-top:1px solid var(--rule);color:var(--ink-2)}
+.we-hl li{font-size:var(--text-small);line-height:var(--leading-body);color:var(--ink-2);border-top:1px solid var(--rule);padding-top:var(--s-3);overflow-wrap:anywhere}
+.we-hl b{color:var(--ink)}
+.hx{font-family:var(--f-mono);font-size:var(--text-small);overflow-wrap:anywhere}
+.trust .col>p{color:var(--ink-2)}
+
+/* @site-util */
+
+/* ---- THE RHYTHM STEPS (2026-09-15) ---------------------------------------
+   135 elements across nineteen builders carried a margin-top style attribute
+   — the spacing token was right, but it was written on the ELEMENT, where no
+   stylesheet can see it and no restyle can reach it. These are the same steps
+   under a name. A class is not a better value than the token it sets; it is a
+   value a stylesheet can find.
+
+   They are a LAST RESORT, not a layout system: a rhythm that repeats belongs
+   in a rule for the component that repeats it (see the prose rhythm the four
+   bare-prose pages take). ---- */
+/* DOUBLED ON PURPOSE (2026-09-15). These are what a builder writes when it
+   wants THIS element to take THIS step, and they replaced inline styles,
+   which beat every selector. A single class does not: the site's own
+   adjacency rules (.section p + p and its family) would win, and the
+   element would silently take a different step than the one asked for.
+   Measured before this was added: 80 utilities across sixteen pages were
+   being overridden. Doubling the class costs one specificity point and
+   makes the ask hold. */
+.mt2.mt2.mt2 { margin-top: var(--s-2); }
+.mt3.mt3.mt3 { margin-top: var(--s-3); }
+.mt4.mt4.mt4 { margin-top: var(--s-4); }
+.mt5.mt5.mt5 { margin-top: var(--s-5); }
+.mt6.mt6.mt6 { margin-top: var(--s-6); }
+.mt7.mt7.mt7 { margin-top: var(--s-7); }
+.mt8.mt8.mt8 { margin-top: var(--s-8); }
+
+/* ---- THE TWO MEASURES (2026-09-15) ---------------------------------------
+   The site has exactly two: --read for prose and --title for a headline. They
+   were overridden inline on 52 elements with ELEVEN bespoke values — 13, 14,
+   19, 20, 24, 26, 28, 30, 34, 36, 40ch on headlines and 64, 70, 72, 74, 78,
+   80, 84ch on prose — each one tuned to break one particular string on the day
+   it was written, and each one invisible to a restyle. They are the two
+   tokens now; text-wrap:balance does the per-string work, which is what it
+   is for. ---- */
+.rd.rd.rd { max-width: var(--read); }
+.ti.ti.ti { max-width: var(--title); }
+
+/* ---- THE PROSE VOICES (2026-09-15) ---------------------------------------
+   A body size beside a quiet ink, and its two neighbours,
+   were written on 40 elements across nine builders. They are three voices and
+   they have names: body prose, a quieter aside, and the ink the page speaks
+   in. ---- */
+.body-3.body-3.body-3 { font-size: var(--text-body); color: var(--ink-3); }
+.body-4.body-4.body-4 { font-size: var(--text-small); color: var(--ink-4); }
+.ink.ink.ink { color: var(--ink); }
+.ink-2.ink-2.ink-2 { color: var(--ink-2); }
+.ink-3.ink-3.ink-3 { color: var(--ink-3); }
+.ink-4.ink-4.ink-4 { color: var(--ink-4); }
+.ink-5.ink-5.ink-5 { color: var(--ink-5); }
+.small.small.small { font-size: var(--text-small); }
+/* the REPRODUCE block — six pages print the commands that rebuild them, in
+   the same voice, and each wrote it on the element (2026-09-15) */
+.cmd.cmd.cmd { font-size: var(--text-eyebrow); line-height: 2; }
+.small-78.small-78.small-78 { font-size: 0.78rem; }   /* neural-geometry's plate labels */
+.mt0.mt0.mt0 { margin-top: 0; }
+.no-rule.no-rule.no-rule { border-top: 0; }
+.span-all.span-all.span-all { grid-column: 1 / -1; }
+/* a looser leading for a long prose block — answer-shape's, and the only
+   place on the site that asks for one (2026-09-15) */
+.lead.lead.lead { line-height: 1.7; }
+
+/* @/site-util */
+</style>
+</head>
+<body>
+<nav class="topnav"><script>try{if(localStorage.getItem("warrant-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script><input type="checkbox" id="navdrawer" class="nav-ck"><div class="topnav-in"><a class="brand" href="../index.html">Carlos Toledo</a><label class="nav-burger" for="navdrawer" aria-label="Toggle navigation"><span class="nb"></span></label><div class="navlinks"><a href="../reports/index.html">Reports</a><a href="../instruments/index.html">Instruments</a><a href="../machine/index.html">Method</a><a href="../grammar/index.html">Grammar</a><a href="../about/index.html">About</a><a class="ghbtn" href="https://github.com/carlostoledo1891/cert-machine" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="gh-t">GitHub</span></a></div></div></nav><div class="theme-pill" role="group" aria-label="Colour theme"><button type="button" data-t="dark">Dark</button><button type="button" data-t="light">Light</button></div><script>(function(){var r=document.documentElement,bs=document.querySelectorAll(".theme-pill button");function set(t,keep){if(t==="light")r.setAttribute("data-theme","light");else r.removeAttribute("data-theme");for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",String(bs[i].getAttribute("data-t")===t));if(keep){try{localStorage.setItem("warrant-theme",t)}catch(e){}document.dispatchEvent(new CustomEvent("warrant-theme",{detail:t}))}}set(r.getAttribute("data-theme")==="light"?"light":"dark",false);for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(){set(this.getAttribute("data-t"),true)})})();</script>
+
+<div class="page">
+
+<header class="col">
+  <div class="eyebrow">cert-machine · a search, in the open</div>
+  <h1>Can a small edit make an open AI model better at maths?</h1>
+  <p class="deck">We are looking for small changes to the weights of Qwen3.5-27B, an open model, that make it answer more maths problems correctly, or as many with fewer tokens. This time the claim would be ours. So the rules, the code and the test problems are sealed before anything runs, and an outside party replays any result before we say it works.</p>
+</header><div class="col"><p class="scope">A lane page, rebuilt from its records; this build reads them up to 19:00 UTC on 2 December 2026. A practice session is running, and nothing it produces is graded yet. Nothing on this page is refereed. Its change log at the foot says what changed.</p></div>
+
+<div class="wide">
+  <div class="stats" data-n="4">
+    <div class="stat"><div class="k">the rules</div><div class="v">Sealed</div><div class="n">on 1 December 2026; two amendments since; the timestamp’s Bitcoin confirmation is pending</div></div>
+    <div class="stat"><div class="k">the test problems</div><div class="v">Sealed</div><div class="n">two sets of <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/sets/test_1" data-fmt="int" title="chosen — one member of a set the data admits">1,000</span> problems each, drawn and not opened</div></div>
+    <div class="stat"><div class="k">sessions recorded</div><div class="v"><span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/counts/sessions_recorded" data-fmt="int" title="decided — exact arithmetic backs it">0</span> of <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/counts/sessions" data-fmt="int" title="chosen — one member of a set the data admits">5</span></div><div class="n">session 1a is running now on a rented GPU</div></div>
+    <div class="stat"><div class="k">billed so far</div><div class="v">Nothing yet</div><div class="n">a machine is running under a ceiling of US$<span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/ceiling_usd" data-fmt="int" title="chosen — one member of a set the data admits">32</span>; the whole program’s ceiling is about US$<span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/budget/program_ceiling_usd" data-fmt="int" title="chosen — one member of a set the data admits">262</span></div></div>
+  </div>
+</div>
+
+<div class="col"><div class="note ne"><span class="lab">before anything else</span><ul class="plain"><li><b>No result exists yet.</b> Session 1a is generating answers on practice problems, and nothing is graded until it has ended. No number on this page says what any edit does.</li><li><b>This time the claim would be ours.</b> The rules say of themselves: “Every rule below is written so that someone who does not trust us can check what we did.” An outside party replays any result before the word “works” is used.</li><li><b>Practice numbers decide nothing.</b> Edits are screened on public practice problems that the proposers can read. Only the sealed problems decide, and each finalist is looked at there once.</li><li><b>The rules have been amended twice since they were sealed.</b> Each amendment was stamped before the step it changes. What went wrong, what changed and what it weakens is set out in plain words under <a href="#deviations">deviations</a>.</li></ul></div></div>
+
+<section class="we-sec" id="claims"><div class="col sec-head"><div class="lab">what we are testing</div><h2>Two claims, each with its bar fixed in advance</h2></div><div class="col"><p>Our own graders judge, at the settings the model’s card recommends, on test problems sealed before any run. At most <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/bar/looks" data-fmt="int" title="chosen — one member of a set the data admits">5</span> looks at the sealed problems are allowed in all, each at the <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/bar/level_look" data-fmt="raw" title="chosen — one member of a set the data admits">0.01</span> level, so the chance of any false pass is at most <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/bar/family_level" data-fmt="raw" title="chosen — one member of a set the data admits">0.05</span>.</p></div><div class="wide"><div class="we-grid g2"><article class="we-card"><div class="we-k">claim 1</div><h3>More correct answers</h3><p>On <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/sets/test_1" data-fmt="int" title="chosen — one member of a set the data admits">1,000</span> sealed problems, the edited model must beat the unedited one by at least <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/bar/gain_points" data-fmt="raw" title="chosen — one member of a set the data admits">2.0</span> points of accuracy, in an exact test at the <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/bar/level_look" data-fmt="raw" title="chosen — one member of a set the data admits">0.01</span> level.</p><p>The gain must not come only from answers the unedited model left unfinished. It must hold on a second sealed set of <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/sets/test_2" data-fmt="int" title="chosen — one member of a set the data admits">1,000</span> problems, with no significant loss on a second benchmark of <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/sets/math500" data-fmt="int" title="decided — exact arithmetic backs it">423</span> problems. Two graders that share no code must both say so.</p><p class="we-say">If it passes, the words are “passes our bar, not yet replayed”.</p></article><article class="we-card"><div class="we-k">claim 2</div><h3>Fewer tokens, no significant loss of accuracy</h3><p>On the same sealed problems, the edited model’s answers must be shorter on significantly more problems than longer (an exact test at the <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/bar/level_look" data-fmt="raw" title="chosen — one member of a set the data admits">0.01</span> level) and use at most <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/bar/ratio" data-fmt="raw" title="chosen — one member of a set the data admits">0.90</span> of the unedited model’s tokens in total, with the saving visible in the bytes of the text too.</p><p>Accuracy must show no significant loss on either sealed set or on the second benchmark, and the answers must be shorter again on the second set. At most one edit is tested for this claim.</p><p class="we-say">If it passes, the words are “N% fewer tokens on our 1,000 test problems, with no significant loss of accuracy, at these settings; not yet replayed”.</p></article></div></div><div class="wide"><details class="more" id="rules-exact"><summary>The exact conditions, quoted from the rules</summary><div class="col"><p>Quoted from <a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/PREREG-sealed-2026-12-01.md">the sealed rules</a>. In them, the base is the unedited model; S82 is the model card’s recommended settings with answers of up to <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/bar/max_tokens" data-fmt="int" title="chosen — one member of a set the data admits">81,920</span> tokens; test-1 and test-2 are the two sealed sets; δ is the edit’s accuracy minus the base’s; R is the edit’s total tokens over the base’s; COMPUTED marks a number that is recorded and decides nothing. “[…]” marks words left out of a quotation.</p><h3>Claim 1 (W1): “passes our bar”</h3><ul class="we-cond"><li><span class="we-ci"><span class="m">W-a</span> the edit beats the base at S82 on the sealed test-1 set (n = 1,000)</span><span class="we-cp"><b>Passes iff</b> δ = acc(edit) − acc(base) ≥ +2.0 points AND the exact one-sided sign-flip p (= P(Bin(k, ½) ≥ n_up) over the k problems where the arms differ, computed twice with no shared code […]) is &lt; 0.05 / 5 = 0.01 AND δ_worst ≥ 0 (&quot;The undecided bound&quot;)</span></li><li><span class="we-ci"><span class="m">W-b</span> the gain is not only the base&#39;s cut-offs</span><span class="we-cp"><b>Passes iff</b> on the subset F of test-1 problems where both arms finished […]: δ_F &gt; 0 AND the exact one-sided sign-test p on F &lt; 0.01. COMPUTED beside it: the cut shares of both arms, the paired count and exact p of fewer cuts, and the decomposition of δ into &quot;finishes more&quot; and &quot;right more often when both finish&quot;</span></li><li><span class="we-ci"><span class="m">W-c1</span> it holds on a second draw</span><span class="we-cp"><b>Passes iff</b> on the sealed test-2 set (n = 1,000, a second draw, with its own secret salt, from the pool minus test-1): δ &gt; 0 AND exact one-sided p &lt; 0.05</span></li><li><span class="we-ci"><span class="m">W-c2</span> no significant loss on a second benchmark</span><span class="we-cp"><b>Passes iff</b> on MATH-500&#39;s 423 eligible problems at S82, the base does not beat the edit: it fails iff base − edit &gt; 0 with exact one-sided p (P(Bin(k, ½) ≥ n_down), computed as G2) &lt; 0.05. δ and both arms&#39; counts are COMPUTED</span></li><li><span class="we-ci"><span class="m">W-d</span> two graders that share no code agree</span><span class="we-cp"><b>Passes iff</b> grade3.py and grade3.js ([…] pinned by sha256, unchanged) and the lane&#39;s answer rule (answer_rule.py / answer_rule.js, pinned with these rules) applied in front of each, all passing their self-tests and planted controls (G0). Every condition above holds under both. If the two graders&#39; three-valued verdicts differ on more than 1% of one arm&#39;s answers on one set, the finalist is REFUSED for grader drift. Math-Verify 0.9.0 runs beside them on dev only (a test generation file carries no answers), as a reading that decides nothing</span></li></ul><p>W1 is CERTIFIED only if all five hold. It is REFUTED iff the base beats the edit on test-1: base − edit &gt; 0 with exact one-sided p &lt; 0.01 and δ_best &lt; 0 under the reverse adverse reading of both graders. It states only that the base is better on test-1 at S82; across at most 5 looks, P(at least one false REFUTED) ≤ 0.05. Anything else is REFUSED, and the record names the condition that failed.</p><h3>Claim 2 (W2): “fewer tokens, no significant loss of accuracy”</h3><ul class="we-cond"><li><span class="we-ci"><span class="m">E-a</span> no significant loss of accuracy on test-1</span><span class="we-cp"><b>Passes iff</b> the base does not beat the edit on test-1 at S82: it fails iff base − edit &gt; 0 with exact one-sided p (P(Bin(k, ½) ≥ n_down), computed as G2) &lt; 0.05, under the adverse reading of either grader. δ, δ_worst with H, both arms&#39; counts and the floor reading are COMPUTED</span></li><li><span class="we-ci"><span class="m">E-b</span> fewer tokens on test-1</span><span class="we-cp"><b>Passes iff</b> on test-1 at S82: the exact one-sided sign test over the problems whose lengths differ, P(Bin(k, ½) ≥ n_shorter) computed as G2, is &lt; 0.05 / 5 = 0.01, AND the length ratio R = Σ length(edit) / Σ length(base) over all 1,000 problems is ≤ 0.90, AND the same ratio on the UTF-8 bytes of the answers&#39; texts is &lt; 1 (the saving shows in the text the record holds)</span></li><li><span class="we-ci"><span class="m">E-c</span> two graders, one count</span><span class="we-cp"><b>Passes iff</b> E-a holds under both graders, with W-d&#39;s G0 and its drift rule (the graders&#39; three-valued verdicts differ on more than 1% of one arm&#39;s answers on one set: REFUSED for grader drift). Every response&#39;s count passes the check under &quot;Length&quot;; otherwise the arm is incomplete for E-b. The sign test on UTF-8 bytes is COMPUTED beside E-b</span></li><li><span class="we-ci"><span class="m">E-d</span> it holds on a second draw</span><span class="we-cp"><b>Passes iff</b> on test-2 (n = 1,000): the exact sign test gives n_shorter &gt; n_longer with one-sided p &lt; 0.05 and R &lt; 1; and E-a&#39;s check passes on test-2</span></li><li><span class="we-ci"><span class="m">E-e</span> no significant loss on a second benchmark</span><span class="we-cp"><b>Passes iff</b> W-c2&#39;s rule, on MATH-500&#39;s 423 eligible problems at S82</span></li></ul><p>W2 is CERTIFIED only if all five hold. It is REFUTED iff on test-1, the base is shorter (exact sign test, base shorter, p &lt; 0.005), or the base beats the edit under the reverse adverse reading of both graders (p &lt; 0.005, and δ_best &lt; 0). The record says which. Each half is at 0.005, so the row&#39;s false REFUTED ≤ 0.01. Anything else is REFUSED, and the record names the condition that failed.</p></div></details></div></section>
+
+<section class="we-sec" id="how"><div class="col sec-head"><div class="lab">how it runs</div><h2>From a proposal to a claim, stage by stage</h2></div><div class="col"><p>An edit is proposed, checked against the declared family, screened on public practice problems, and frozen as a finalist before any sealed problem is opened. Only then is it tested, once. <b>Today the lane is at stage 4, Practice run 1a, and it is running</b> on one rented GPU, started at 18:03 UTC on 2 December 2026; it stops itself by 23:51 UTC on 2 December 2026 at the latest. Nothing it produces is graded until the session has ended.</p></div><div class="wide hero" data-hero><figure>
+  <div class="figbox">
+<div class="hv-w">
+<svg viewBox="0 0 1000 318" role="img" class="we-svg" aria-label="The lane as ten stages in three bands: 1, Propose, done; 2, Admit, done; 3, Queue, done; 4, Practice run 1a, running; 5, Practice run 1b, not started; 6, Practice run 1c, not started; 7, Freeze finalists, not started; 8, Sealed set 1, not started; 9, Sealed set 2, not started; 10, Outside replay, not started. The list below the figure says each in words."><defs><pattern id="we-hatch-w" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink-5)" stroke-width="1"/></pattern></defs><text x="0" y="34" class="t-lab">On paper</text><text x="0" y="53" class="t-note">no rented machine</text><path d="M367 47 H381" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M376 43 L381 47 L376 51" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M573 47 H587" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M582 43 L587 47 L582 51" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M683 89 V103 H271 V117" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M267 112 L271 117 L275 112" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><text x="0" y="146" class="t-lab">Practice</text><text x="0" y="165" class="t-note">490 public problems</text><text x="0" y="181" class="t-note">decides nothing</text><path d="M367 159 H381" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M376 155 L381 159 L376 163" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M573 159 H587" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M582 155 L587 159 L582 163" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M779 159 H793" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M788 155 L793 159 L788 163" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M889 201 V215 H271 V229" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M267 224 L271 229 L275 224" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><text x="0" y="258" class="t-lab">The test</text><text x="0" y="277" class="t-note">sealed problems</text><text x="0" y="293" class="t-note">decides the claims</text><path d="M367 271 H381" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M376 267 L381 271 L376 275" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M573 271 H587" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M582 267 L587 271 L582 275" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><g class="we-t" tabindex="0" aria-label="1, Propose: done"><title>Propose · done</title><rect x="178" y="8" width="186" height="78" rx="5" fill="var(--surface2)"/><rect x="178" y="8" width="186" height="78" rx="5" class="w-computed" fill="none" stroke-width="2" stroke-dasharray="5 4" data-rec="corpus/weight-edits-live/state.json#/stages[id=propose]/state"/><text x="192" y="32" class="t-lab">1 · Propose</text><text x="192" y="51" class="t-ax">12 edits, 2 AI agents</text><text x="192" y="72" class="t-key">DONE</text><path d="M338 68 l4 4 l8 -8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g class="we-t" tabindex="0" aria-label="2, Admit: done"><title>Admit · done</title><rect x="384" y="8" width="186" height="78" rx="5" fill="var(--surface2)"/><rect x="384" y="8" width="186" height="78" rx="5" class="w-decided" fill="none" stroke-width="2" data-rec="corpus/weight-edits-live/state.json#/stages[id=admit]/state"/><text x="398" y="32" class="t-lab">2 · Admit</text><text x="398" y="51" class="t-ax">12 of 12 in the family</text><text x="398" y="72" class="t-key">DONE</text><path d="M544 68 l4 4 l8 -8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g class="we-t" tabindex="0" aria-label="3, Queue: done"><title>Queue · done</title><rect x="590" y="8" width="186" height="78" rx="5" fill="var(--surface2)"/><rect x="590" y="8" width="186" height="78" rx="5" class="w-chosen" fill="none" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round" data-rec="corpus/weight-edits-live/state.json#/stages[id=queue]/state"/><text x="604" y="32" class="t-lab">3 · Queue</text><text x="604" y="51" class="t-ax">5 edits + base + R0</text><text x="604" y="72" class="t-key">DONE</text><path d="M750 68 l4 4 l8 -8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g class="we-t" tabindex="0" aria-label="4, Practice run 1a: running, on one rented GPU, started at 18:03 UTC on 2 December 2026; it stops itself by 23:51 UTC on 2 December 2026 at the latest. Nothing it produces is graded until the session has ended"><title>Practice run 1a · running · on one rented GPU, started at 18:03 UTC on 2 December 2026; it stops itself by 23:51 UTC on 2 December 2026 at the latest. Nothing it produces is graded until the session has ended</title><rect x="178" y="120" width="186" height="78" rx="5" fill="var(--sunk)"/><rect x="178" y="120" width="186" height="78" rx="5" class="w-void" fill="url(#we-hatch-w)" stroke="var(--rule-strong)" stroke-width="1" data-rec="corpus/weight-edits-live/state.json#/stages[id=screen-1a]/state"/><text x="192" y="144" class="t-lab">4 · Practice run 1a</text><text x="192" y="163" class="t-ax">7 runs, cap US$32</text><text x="192" y="184" class="t-key">RUNNING</text><circle cx="344" cy="180" r="4.5" fill="var(--ink)"/></g><g class="we-t" tabindex="0" aria-label="5, Practice run 1b: not started"><title>Practice run 1b · not started</title><rect x="384" y="120" width="186" height="78" rx="5" fill="var(--sunk)"/><rect x="384" y="120" width="186" height="78" rx="5" class="w-void" fill="url(#we-hatch-w)" stroke="var(--rule-strong)" stroke-width="1" data-rec="corpus/weight-edits-live/state.json#/stages[id=screen-1b]/state"/><text x="398" y="144" class="t-lab we-dim">5 · Practice run 1b</text><text x="398" y="163" class="t-ax">round 2, cap US$35</text><text x="398" y="184" class="t-warn">NOT STARTED</text></g><g class="we-t" tabindex="0" aria-label="6, Practice run 1c: not started"><title>Practice run 1c · not started</title><rect x="590" y="120" width="186" height="78" rx="5" fill="var(--sunk)"/><rect x="590" y="120" width="186" height="78" rx="5" class="w-void" fill="url(#we-hatch-w)" stroke="var(--rule-strong)" stroke-width="1" data-rec="corpus/weight-edits-live/state.json#/stages[id=screen-1c]/state"/><text x="604" y="144" class="t-lab we-dim">6 · Practice run 1c</text><text x="604" y="163" class="t-ax">self-edits, cap US$28</text><text x="604" y="184" class="t-warn">NOT STARTED</text></g><g class="we-t" tabindex="0" aria-label="7, Freeze finalists: not started"><title>Freeze finalists · not started</title><rect x="796" y="120" width="186" height="78" rx="5" fill="var(--sunk)"/><rect x="796" y="120" width="186" height="78" rx="5" class="w-void" fill="url(#we-hatch-w)" stroke="var(--rule-strong)" stroke-width="1" data-rec="corpus/weight-edits-live/state.json#/stages[id=freeze]/state"/><text x="810" y="144" class="t-lab we-dim">7 · Freeze finalists</text><text x="810" y="163" class="t-ax">at most 5 finalists</text><text x="810" y="184" class="t-warn">NOT STARTED</text></g><g class="we-t" tabindex="0" aria-label="8, Sealed set 1: not started"><title>Sealed set 1 · not started</title><rect x="178" y="232" width="186" height="78" rx="5" fill="var(--sunk)"/><rect x="178" y="232" width="186" height="78" rx="5" class="w-void" fill="url(#we-hatch-w)" stroke="var(--rule-strong)" stroke-width="1" data-rec="corpus/weight-edits-live/state.json#/stages[id=test]/state"/><text x="192" y="256" class="t-lab we-dim">8 · Sealed set 1</text><text x="192" y="275" class="t-ax">session 2, cap US$110</text><text x="192" y="296" class="t-warn">NOT STARTED</text></g><g class="we-t" tabindex="0" aria-label="9, Sealed set 2: not started"><title>Sealed set 2 · not started</title><rect x="384" y="232" width="186" height="78" rx="5" fill="var(--sunk)"/><rect x="384" y="232" width="186" height="78" rx="5" class="w-void" fill="url(#we-hatch-w)" stroke="var(--rule-strong)" stroke-width="1" data-rec="corpus/weight-edits-live/state.json#/stages[id=confirm]/state"/><text x="398" y="256" class="t-lab we-dim">9 · Sealed set 2</text><text x="398" y="275" class="t-ax">session 3, cap US$57</text><text x="398" y="296" class="t-warn">NOT STARTED</text></g><g class="we-t" tabindex="0" aria-label="10, Outside replay: not started"><title>Outside replay · not started</title><rect x="590" y="232" width="186" height="78" rx="5" fill="var(--sunk)"/><rect x="590" y="232" width="186" height="78" rx="5" class="w-void" fill="url(#we-hatch-w)" stroke="var(--rule-strong)" stroke-width="1" data-rec="corpus/weight-edits-live/state.json#/stages[id=replay]/state"/><text x="604" y="256" class="t-lab we-dim">10 · Outside replay</text><text x="604" y="275" class="t-ax">on their own machines</text><text x="604" y="296" class="t-warn">NOT STARTED</text></g></svg>
+</div><div class="hv-n">
+<svg viewBox="0 0 360 806" role="img" class="we-svg" aria-label="The lane as ten stages in three bands: 1, Propose, done; 2, Admit, done; 3, Queue, done; 4, Practice run 1a, running; 5, Practice run 1b, not started; 6, Practice run 1c, not started; 7, Freeze finalists, not started; 8, Sealed set 1, not started; 9, Sealed set 2, not started; 10, Outside replay, not started. The list below the figure says each in words."><defs><pattern id="we-hatch-n" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink-5)" stroke-width="1"/></pattern></defs><text x="1" y="16" class="t-note">ON PAPER · NO RENTED MACHINE</text><path d="M24 89 V97" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M24 161 V169" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><text x="1" y="266" class="t-note">PRACTICE · 490 PUBLIC PROBLEMS, DECIDES NOTHING</text><path d="M24 339 V347" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M24 411 V419" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M24 483 V491" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><text x="1" y="588" class="t-note">THE TEST · SEALED PROBLEMS, DECIDES THE CLAIMS</text><path d="M24 661 V669" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><path d="M24 733 V741" fill="none" stroke="var(--ink-4)" stroke-width="1.2"/><g class="we-t" tabindex="0" aria-label="1, Propose: done"><title>Propose · done</title><rect x="1" y="26" width="358" height="62" rx="5" fill="var(--surface2)"/><rect x="1" y="26" width="358" height="62" rx="5" class="w-computed" fill="none" stroke-width="2" stroke-dasharray="5 4" data-rec="corpus/weight-edits-live/state.json#/stages[id=propose]/state"/><text x="13" y="50" class="t-lab">1 · Propose</text><text x="13" y="71" class="t-ax">12 edits, 2 AI agents</text><text x="329" y="50" text-anchor="end" class="t-key">DONE</text><path d="M337 46 l4 4 l8 -8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g class="we-t" tabindex="0" aria-label="2, Admit: done"><title>Admit · done</title><rect x="1" y="98" width="358" height="62" rx="5" fill="var(--surface2)"/><rect x="1" y="98" width="358" height="62" rx="5" class="w-decided" fill="none" stroke-width="2" data-rec="corpus/weight-edits-live/state.json#/stages[id=admit]/state"/><text x="13" y="122" class="t-lab">2 · Admit</text><text x="13" y="143" class="t-ax">12 of 12 in the family</text><text x="329" y="122" text-anchor="end" class="t-key">DONE</text><path d="M337 118 l4 4 l8 -8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g class="we-t" tabindex="0" aria-label="3, Queue: done"><title>Queue · done</title><rect x="1" y="170" width="358" height="62" rx="5" fill="var(--surface2)"/><rect x="1" y="170" width="358" height="62" rx="5" class="w-chosen" fill="none" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round" data-rec="corpus/weight-edits-live/state.json#/stages[id=queue]/state"/><text x="13" y="194" class="t-lab">3 · Queue</text><text x="13" y="215" class="t-ax">5 edits + base + R0</text><text x="329" y="194" text-anchor="end" class="t-key">DONE</text><path d="M337 190 l4 4 l8 -8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g class="we-t" tabindex="0" aria-label="4, Practice run 1a: running, on one rented GPU, started at 18:03 UTC on 2 December 2026; it stops itself by 23:51 UTC on 2 December 2026 at the latest. Nothing it produces is graded until the session has ended"><title>Practice run 1a · running · on one rented GPU, started at 18:03 UTC on 2 December 2026; it stops itself by 23:51 UTC on 2 December 2026 at the latest. Nothing it produces is graded until the session has ended</title><rect x="1" y="276" width="358" height="62" rx="5" fill="var(--sunk)"/><rect x="1" y="276" width="358" height="62" rx="5" class="w-void" fill="url(#we-hatch-n)" stroke="var(--rule-strong)" stroke-width="1" data-rec="corpus/weight-edits-live/state.json#/stages[id=screen-1a]/state"/><text x="13" y="300" class="t-lab">4 · Practice run 1a</text><text x="13" y="321" class="t-ax">7 runs, cap US$32</text><text x="329" y="300" text-anchor="end" class="t-key">RUNNING</text><circle cx="343" cy="296" r="4.5" fill="var(--ink)"/></g><g class="we-t" tabindex="0" aria-label="5, Practice run 1b: not started"><title>Practice run 1b · not started</title><rect x="1" y="348" width="358" height="62" rx="5" fill="var(--sunk)"/><rect x="1" y="348" width="358" height="62" rx="5" class="w-void" fill="url(#we-hatch-n)" stroke="var(--rule-strong)" stroke-width="1" data-rec="corpus/weight-edits-live/state.json#/stages[id=screen-1b]/state"/><text x="13" y="372" class="t-lab we-dim">5 · Practice run 1b</text><text x="13" y="393" class="t-ax">round 2, cap US$35</text><text x="329" y="372" text-anchor="end" class="t-warn">NOT STARTED</text></g><g class="we-t" tabindex="0" aria-label="6, Practice run 1c: not started"><title>Practice run 1c · not started</title><rect x="1" y="420" width="358" height="62" rx="5" fill="var(--sunk)"/><rect x="1" y="420" width="358" height="62" rx="5" class="w-void" fill="url(#we-hatch-n)" stroke="var(--rule-strong)" stroke-width="1" data-rec="corpus/weight-edits-live/state.json#/stages[id=screen-1c]/state"/><text x="13" y="444" class="t-lab we-dim">6 · Practice run 1c</text><text x="13" y="465" class="t-ax">self-edits, cap US$28</text><text x="329" y="444" text-anchor="end" class="t-warn">NOT STARTED</text></g><g class="we-t" tabindex="0" aria-label="7, Freeze finalists: not started"><title>Freeze finalists · not started</title><rect x="1" y="492" width="358" height="62" rx="5" fill="var(--sunk)"/><rect x="1" y="492" width="358" height="62" rx="5" class="w-void" fill="url(#we-hatch-n)" stroke="var(--rule-strong)" stroke-width="1" data-rec="corpus/weight-edits-live/state.json#/stages[id=freeze]/state"/><text x="13" y="516" class="t-lab we-dim">7 · Freeze finalists</text><text x="13" y="537" class="t-ax">at most 5 finalists</text><text x="329" y="516" text-anchor="end" class="t-warn">NOT STARTED</text></g><g class="we-t" tabindex="0" aria-label="8, Sealed set 1: not started"><title>Sealed set 1 · not started</title><rect x="1" y="598" width="358" height="62" rx="5" fill="var(--sunk)"/><rect x="1" y="598" width="358" height="62" rx="5" class="w-void" fill="url(#we-hatch-n)" stroke="var(--rule-strong)" stroke-width="1" data-rec="corpus/weight-edits-live/state.json#/stages[id=test]/state"/><text x="13" y="622" class="t-lab we-dim">8 · Sealed set 1</text><text x="13" y="643" class="t-ax">session 2, cap US$110</text><text x="329" y="622" text-anchor="end" class="t-warn">NOT STARTED</text></g><g class="we-t" tabindex="0" aria-label="9, Sealed set 2: not started"><title>Sealed set 2 · not started</title><rect x="1" y="670" width="358" height="62" rx="5" fill="var(--sunk)"/><rect x="1" y="670" width="358" height="62" rx="5" class="w-void" fill="url(#we-hatch-n)" stroke="var(--rule-strong)" stroke-width="1" data-rec="corpus/weight-edits-live/state.json#/stages[id=confirm]/state"/><text x="13" y="694" class="t-lab we-dim">9 · Sealed set 2</text><text x="13" y="715" class="t-ax">session 3, cap US$57</text><text x="329" y="694" text-anchor="end" class="t-warn">NOT STARTED</text></g><g class="we-t" tabindex="0" aria-label="10, Outside replay: not started"><title>Outside replay · not started</title><rect x="1" y="742" width="358" height="62" rx="5" fill="var(--sunk)"/><rect x="1" y="742" width="358" height="62" rx="5" class="w-void" fill="url(#we-hatch-n)" stroke="var(--rule-strong)" stroke-width="1" data-rec="corpus/weight-edits-live/state.json#/stages[id=replay]/state"/><text x="13" y="766" class="t-lab we-dim">10 · Outside replay</text><text x="13" y="787" class="t-ax">on their own machines</text><text x="329" y="766" text-anchor="end" class="t-warn">NOT STARTED</text></g></svg>
+</div>
+  </div>
+  <figcaption data-record="corpus/weight-edits-live/state.json@1047dd6afa19" data-stop>The lane’s ten stages, as the records stood at 19:00 UTC on 2 December 2026. A tile’s outline says what the stage’s output rests on: solid, an exact decision; dashed, a claim or a computed number that decides nothing; dotted, a pick made by a fixed rule. A hatched tile has nothing recorded yet, so no mark is drawn for it. The tick, the dot, the ring and the words say the state without the line styles.<span class="fig-rec">Record: <span class="m">corpus/weight-edits-live/state.json</span> · sha256 1047dd6afa19</span><span class="fig-stop">The build refuses this figure if a stage is drawn as done while a file that records it is missing, or the record does not re-derive from the lane’s files.</span></figcaption>
+</figure></div><div class="wide we-key" aria-label="the states"><span><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><path d="M5 9 l4 4 l8 -8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>done <span class="we-kn">3</span></span><span><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><circle cx="11" cy="9" r="4.5" fill="var(--ink)"/></svg>running <span class="we-kn">1</span></span><span><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="4" y="3" width="14" height="12" rx="2" fill="none" stroke="var(--ink-4)" stroke-width="1"/></svg>not started <span class="we-kn">6</span></span></div><div class="wide"><div class="w-legend" data-n="4" data-from="markup"><div class="item" data-s="decided"><svg viewBox="0 0 46 14" aria-hidden="true"><line x1="1" y1="7" x2="45" y2="7" class="w-decided" fill="none" stroke-width="2.4"/></svg><div><div class="k">decided</div><div class="g">exact arithmetic backs it</div></div></div><div class="item" data-s="computed"><svg viewBox="0 0 46 14" aria-hidden="true"><line x1="1" y1="7" x2="45" y2="7" class="w-computed" fill="none" stroke-width="2.4" stroke-dasharray="5 4"/></svg><div><div class="k">computed</div><div class="g">float, or a number someone printed; nothing decided it</div></div></div><div class="item" data-s="chosen"><svg viewBox="0 0 46 14" aria-hidden="true"><line x1="1" y1="7" x2="45" y2="7" class="w-chosen" fill="none" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/></svg><div><div class="k">chosen</div><div class="g">one member of a set the data admits</div></div></div><div class="item" data-s="refused"><svg viewBox="0 0 46 14" aria-hidden="true"><defs><pattern id="w-legend-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink-5)" stroke-width="1"/></pattern></defs><rect x="0" y="1" width="46" height="12" class="w-void" fill="url(#w-legend-hatch)" stroke="var(--rule-strong)" stroke-width="1"/></svg><div><div class="k">refused</div><div class="g">no mark — the void is drawn</div></div></div></div></div><div class="wide"><div class="we-grid g3"><article class="we-card"><div class="we-k">no rented machine</div><h3>On paper</h3><ul class="we-sl"><li class="we-si"><span class="we-ss"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><path d="M5 9 l4 4 l8 -8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tag held">DONE</span></span><span class="we-stt"><span class="m">1</span> Propose</span><span class="we-sn">Two AI agents, Claude and GPT-6.2 Astra, each proposed up to six edits from the declared family, working from the same brief. Round 1 gave twelve. A second agent round and two rounds by the model itself come later.</span><span class="we-sk">Drawn dashed: a proposal is a claim an AI agent made; nothing has decided it.</span></li><li class="we-si"><span class="we-ss"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><path d="M5 9 l4 4 l8 -8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tag held">DONE</span></span><span class="we-stt"><span class="m">2</span> Admit</span><span class="we-sn">A checker answers ADMITTED or REFUSED for every proposal: only shifts and scalings of a few small tensors, with values from a fixed grid, are inside the family. All twelve were admitted.</span><span class="we-sk">Drawn solid: the family check answers ADMITTED or REFUSED for any input, by exact rules.</span></li><li class="we-si"><span class="we-ss"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><path d="M5 9 l4 4 l8 -8" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tag held">DONE</span></span><span class="we-stt"><span class="m">3</span> Queue</span><span class="we-sn">Slots are filled by a fixed rule, alternating between the two agents in the order each ranked its own proposals, never by judgement. Five edits are queued beside the unedited model and R0, the edit published in the paper.</span><span class="we-sk">Drawn dotted: the slots are filled by a fixed alternation, not by any measurement.</span></li></ul></article><article class="we-card"><div class="we-k">490 public problems · decides nothing</div><h3>Practice</h3><ul class="we-sl"><li class="we-si"><span class="we-ss"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><circle cx="11" cy="9" r="4.5" fill="var(--ink)"/></svg><span class="tag open">RUNNING</span></span><span class="we-stt"><span class="m">4</span> Practice run 1a</span><span class="we-sn">The queue runs on 245 public practice problems, on one rented GPU; the unedited model answers all 490. Practice numbers only choose which edits go on; none of them is ever reported as a gain.</span><span class="we-sw"><b>Running on</b> one rented GPU, started at 18:03 UTC on 2 December 2026; it stops itself by 23:51 UTC on 2 December 2026 at the latest. Nothing it produces is graded until the session has ended.</span><span class="we-sk">When it is recorded, drawn dashed: practice numbers are computed and decide nothing.</span></li><li class="we-si"><span class="we-ss"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="4" y="3" width="14" height="12" rx="2" fill="none" stroke="var(--ink-4)" stroke-width="1"/></svg><span class="tag dep">NOT STARTED</span></span><span class="we-stt"><span class="m">5</span> Practice run 1b</span><span class="we-sn">The agents read round 1’s practice results and propose again; four more edits are queued. Those run on the same 245 problems, and the best three agent edits run on the other 245.</span><span class="we-sk">When it is recorded, drawn dashed: practice numbers are computed and decide nothing.</span></li><li class="we-si"><span class="we-ss"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="4" y="3" width="14" height="12" rx="2" fill="none" stroke="var(--ink-4)" stroke-width="1"/></svg><span class="tag dep">NOT STARTED</span></span><span class="we-stt"><span class="m">6</span> Practice run 1c</span><span class="we-sn">The unedited model is shown the same practice results and proposes edits to its own weights, in two rounds. Up to five of them are screened like any other edit.</span><span class="we-sk">When it is recorded, drawn dashed: practice numbers are computed and decide nothing.</span></li><li class="we-si"><span class="we-ss"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="4" y="3" width="14" height="12" rx="2" fill="none" stroke="var(--ink-4)" stroke-width="1"/></svg><span class="tag dep">NOT STARTED</span></span><span class="we-stt"><span class="m">7</span> Freeze finalists</span><span class="we-sn">A fixed rule picks at most three agent edits and one of the model’s own for the accuracy claim, and at most one edit for the token claim. The list is committed and stamped before any sealed problem is opened, and is never changed.</span><span class="we-sk">When it is recorded, drawn dotted: the finalists are picked by a fixed rule on practice numbers, which decide nothing.</span></li></ul></article><article class="we-card"><div class="we-k">sealed problems · decides the claims</div><h3>The test</h3><ul class="we-sl"><li class="we-si"><span class="we-ss"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="4" y="3" width="14" height="12" rx="2" fill="none" stroke="var(--ink-4)" stroke-width="1"/></svg><span class="tag dep">NOT STARTED</span></span><span class="we-stt"><span class="m">8</span> Sealed set 1</span><span class="we-sn">Sealed set 1 is unlocked and each finalist is compared with the unedited model once, on 1,000 problems nobody has seen. This is where the two claims are decided.</span><span class="we-sk">When it is recorded, drawn solid: exact tests on sealed problems, by two graders that share no code.</span></li><li class="we-si"><span class="we-ss"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="4" y="3" width="14" height="12" rx="2" fill="none" stroke="var(--ink-4)" stroke-width="1"/></svg><span class="tag dep">NOT STARTED</span></span><span class="we-stt"><span class="m">9</span> Sealed set 2</span><span class="we-sn">A finalist that passed on set 1 must hold on a second sealed set of 1,000 problems and show no significant loss on MATH-500’s 423 problems.</span><span class="we-sk">When it is recorded, drawn solid: exact tests on a second sealed draw and on a second benchmark.</span></li><li class="we-si"><span class="we-ss"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="4" y="3" width="14" height="12" rx="2" fill="none" stroke="var(--ink-4)" stroke-width="1"/></svg><span class="tag dep">NOT STARTED</span></span><span class="we-stt"><span class="m">10</span> Outside replay</span><span class="we-sn">The paper’s authors are invited to run the frozen edit and the unedited model on the same problems and seeds, on their own machines. Each invited party has 30 days; if the authors decline or deliver nothing in time, one named outside replayer is asked. Until a replay agrees, the words are “passes our bar, not yet replayed”.</span><span class="we-sk">When it is recorded, drawn solid: an outside party’s own answers, graded by the same two graders with exact tests.</span></li></ul></article></div></div></section>
+
+<section class="we-sec" id="queue"><div class="col sec-head"><div class="lab">the edits in the queue</div><h2>Seven runs: the unedited model, the paper’s edit and five proposals</h2></div><div class="col"><p>An edit may shift or scale some of <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/family/touchable_tensors" data-fmt="int" title="decided — exact arithmetic backs it">305</span> small tensors (dt_bias and A_log in the linear-attention layers, and the gains of the norms) by a value from a fixed grid. It never touches a weight matrix. In round 1, Claude proposed <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/round1/proposers[id=claude]/proposed" data-fmt="int" title="decided — exact arithmetic backs it">6</span> edits and GPT-6.2 Astra <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/round1/proposers[id=astra]/proposed" data-fmt="int" title="decided — exact arithmetic backs it">6</span>. The family check admitted <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/round1/admitted" data-fmt="int" title="decided — exact arithmetic backs it">12</span> of the <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/round1/proposed" data-fmt="int" title="decided — exact arithmetic backs it">12</span>, and <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/round1/queued" data-fmt="int" title="decided — exact arithmetic backs it">5</span> fill the round’s slots. One pair of proposals makes the same weights and counts once. Still to come: <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/caps/agent_round2" data-fmt="int" title="chosen — one member of a set the data admits">4</span> more from the agents, and up to <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/caps/self" data-fmt="int" title="chosen — one member of a set the data admits">5</span> proposed by the model itself.</p><p><b>Session 1a is running these seven now</b>, one after the other, on one rented GPU at US$<span class="w-val w-computed" data-w="computed" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/price_usd_per_hour" data-fmt="raw" title="computed — float, or a number someone printed; nothing decided it">5.29</span> per hour, under a ceiling of US$<span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/ceiling_usd" data-fmt="int" title="chosen — one member of a set the data admits">32</span>. When the desk last copied its folder, at 19:00 UTC on 2 December 2026, the unedited model is generating answers: <span class="w-val w-computed" data-w="computed" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/arms_finished" data-fmt="int" title="computed — float, or a number someone printed; nothing decided it">0</span> of <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/arms_n" data-fmt="int" title="chosen — one member of a set the data admits">7</span> runs had finished generating, and <span class="w-val w-computed" data-w="computed" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/answers" data-fmt="int" title="computed — float, or a number someone printed; nothing decided it">288</span> of <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/problems" data-fmt="int" title="chosen — one member of a set the data admits">1,960</span> answers were counted. <b>Answers are counted here, never graded.</b> No number below says whether an answer is correct, and nothing is graded until the session has ended. A file still being written is copied only when a copy catches it whole, so a count can trail the machine.</p></div><div class="wide"><div class="we-grid g3"><article class="we-card"><div class="we-k">the baseline</div><h3>The unedited model</h3><p>Qwen3.5-27B as published. Every edit is compared with it problem by problem, on the same problems and the same random seeds.</p><p class="we-run"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><circle cx="11" cy="9" r="4.5" fill="var(--ink)"/></svg><span class="tag open">GENERATING ANSWERS</span><span><span class="w-val w-computed" data-w="computed" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/arms[id=base]/answers" data-fmt="int" title="computed — float, or a number someone printed; nothing decided it">288</span> of <span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/arms[id=base]/problems" data-fmt="int" title="chosen — one member of a set the data admits">490</span> answers counted</span></p></article><article class="we-card"><div class="we-k">R0 · the reference · from the paper</div><h3>dt_bias +1/2</h3><p>The edit published in the paper “Language Models Can Rewrite Their Own Weights” (arXiv 2611.21885): it adds 1/2 to every entry of dt_bias, a small bias tensor, in all 48 linear-attention layers. It is always screened.</p><p class="we-spec"><span class="m">dt_shift ALL +1/2</span> · <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/queue[id=R0]/tensors" data-fmt="int" title="decided — exact arithmetic backs it">48</span> tensors</p><p class="we-run"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="4" y="3" width="14" height="12" rx="2" fill="none" stroke="var(--ink-4)" stroke-width="1"/></svg><span class="tag open">QUEUED</span><span><span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/arms[id=R0]/problems" data-fmt="int" title="chosen — one member of a set the data admits">245</span> problems to answer</span></p></article><article class="we-card"><div class="we-k">slot 1 · proposed by Claude</div><h3>dt_bias +3/4</h3><p>Adds 3/4 to every entry of dt_bias, a small bias tensor, in all 48 linear-attention layers.</p><p class="we-spec"><span class="m">dt_shift ALL +3/4</span> · <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/queue[id=claude-r1-1]/tensors" data-fmt="int" title="decided — exact arithmetic backs it">48</span> tensors</p><p class="we-run"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="4" y="3" width="14" height="12" rx="2" fill="none" stroke="var(--ink-4)" stroke-width="1"/></svg><span class="tag open">QUEUED</span><span><span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/arms[id=claude-r1-1]/problems" data-fmt="int" title="chosen — one member of a set the data admits">245</span> problems to answer</span></p></article><article class="we-card"><div class="we-k">slot 2 · proposed by GPT-6.2 Astra</div><h3>dt_bias +1/2 and final norm ×19/20</h3><p>Adds 1/2 to every entry of dt_bias, a small bias tensor, in all 48 linear-attention layers, and multiplies the gain of the final norm by 19/20.</p><p class="we-spec"><span class="m">dt_shift ALL +1/2 ; gain_scale final_norm ALL ×19/20</span> · <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/queue[id=astra-r1-1]/tensors" data-fmt="int" title="decided — exact arithmetic backs it">49</span> tensors</p><p class="we-run"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="4" y="3" width="14" height="12" rx="2" fill="none" stroke="var(--ink-4)" stroke-width="1"/></svg><span class="tag open">QUEUED</span><span><span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/arms[id=astra-r1-1]/problems" data-fmt="int" title="chosen — one member of a set the data admits">245</span> problems to answer</span></p></article><article class="we-card"><div class="we-k">slot 3 · proposed by Claude</div><h3>A_log +1/2</h3><p>Adds 1/2 to every entry of A_log, a small per-layer tensor, in all 48 linear-attention layers.</p><p class="we-spec"><span class="m">alog_shift ALL +1/2</span> · <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/queue[id=claude-r1-2]/tensors" data-fmt="int" title="decided — exact arithmetic backs it">48</span> tensors</p><p class="we-run"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="4" y="3" width="14" height="12" rx="2" fill="none" stroke="var(--ink-4)" stroke-width="1"/></svg><span class="tag open">QUEUED</span><span><span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/arms[id=claude-r1-2]/problems" data-fmt="int" title="chosen — one member of a set the data admits">245</span> problems to answer</span></p></article><article class="we-card"><div class="we-k">slot 4 · proposed by GPT-6.2 Astra</div><h3>dt_bias +1/4</h3><p>Adds 1/4 to every entry of dt_bias, a small bias tensor, in all 48 linear-attention layers.</p><p class="we-spec"><span class="m">dt_shift ALL +1/4</span> · <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/queue[id=astra-r1-2]/tensors" data-fmt="int" title="decided — exact arithmetic backs it">48</span> tensors</p><p class="we-run"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="4" y="3" width="14" height="12" rx="2" fill="none" stroke="var(--ink-4)" stroke-width="1"/></svg><span class="tag open">QUEUED</span><span><span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/arms[id=astra-r1-2]/problems" data-fmt="int" title="chosen — one member of a set the data admits">245</span> problems to answer</span></p></article><article class="we-card"><div class="we-k">slot 5 · proposed by Claude</div><h3>dt_bias +1/2 and final norm ×21/20</h3><p>Adds 1/2 to every entry of dt_bias, a small bias tensor, in all 48 linear-attention layers, and multiplies the gain of the final norm by 21/20.</p><p class="we-spec"><span class="m">dt_shift ALL +1/2 ; gain_scale final_norm ALL ×21/20</span> · <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/queue[id=claude-r1-3]/tensors" data-fmt="int" title="decided — exact arithmetic backs it">49</span> tensors</p><p class="we-run"><svg class="ic" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><rect x="4" y="3" width="14" height="12" rx="2" fill="none" stroke="var(--ink-4)" stroke-width="1"/></svg><span class="tag open">QUEUED</span><span><span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/arms[id=claude-r1-3]/problems" data-fmt="int" title="chosen — one member of a set the data admits">245</span> problems to answer</span></p></article></div></div><div class="wide"><details class="more"><summary>The identity of each edit, as hashes</summary><div class="col"><p>The identity is the sha256 of an edit’s canonical description. The effect key and the bytes key identify what it does to the weights, so two descriptions of the same change count once.</p><ul class="we-hl"><li><b>R0</b><br>identity <span class="hx">11b6c22f0523054d<wbr>4aa7a4ca0b14a4ac<wbr>fab909e275f81339<wbr>729edba01f07b075</span><br>effect key <span class="hx">3fd956adbee80d8b<wbr>011d16e27f278cbc<wbr>58576830f0e3b180<wbr>dad546b05914e8bf</span><br>bytes key <span class="hx">37f15281854670d4<wbr>2520c8d804df21b6<wbr>58a2804f3ebf2791<wbr>6bc9dbb2ff90efd3</span></li><li><b>claude-r1-1</b><br>identity <span class="hx">20c69bac49f0d3e9<wbr>9a90f954bd2ef95e<wbr>922b7a43e2911020<wbr>24ec8187f88983eb</span><br>effect key <span class="hx">376275ca35d91baa<wbr>a23bed2fbe879fdf<wbr>4dc6cad71aea7e5f<wbr>fe4390524fa10eea</span><br>bytes key <span class="hx">0ec8aaa9740709a4<wbr>cad1dd35bbfe5aef<wbr>10d39d903344a7ed<wbr>a2b8c0b9ac5a9512</span></li><li><b>astra-r1-1</b><br>identity <span class="hx">6767da2bfa8b98a8<wbr>37d8dd4b13a6a106<wbr>da42a4a4bd9aa930<wbr>8225bfbf97abd71f</span><br>effect key <span class="hx">cc10cd12ca405850<wbr>35c4b3d7e25928db<wbr>4929114500ec8621<wbr>1f072a6ceb7b0ac1</span><br>bytes key <span class="hx">ce19f2a009497f5e<wbr>a06b25a25b65a1eb<wbr>005b2d7233261eb7<wbr>34ff625db6711df0</span></li><li><b>claude-r1-2</b><br>identity <span class="hx">c55e540798f5b9de<wbr>a9425ede1565d75e<wbr>0e0de241e3ee46bd<wbr>f426a93f06b8c74a</span><br>effect key <span class="hx">5ce800ce5db9876c<wbr>db8907f8dc7760ce<wbr>ed68a4eb352cc1e3<wbr>b5f4bb1d28c943c3</span><br>bytes key <span class="hx">f48b311a5870220e<wbr>e292d067d827dc2f<wbr>5dbfdeb94167df59<wbr>3d93712608e40510</span></li><li><b>astra-r1-2</b><br>identity <span class="hx">172bd9598c607b8a<wbr>7eb87e1ab70d7c3b<wbr>a8063afddf7aefb1<wbr>09328220ff15d32a</span><br>effect key <span class="hx">f36b43dfd55ced90<wbr>8580cdb2ee20c9ff<wbr>76e26775c4d00425<wbr>6221703c53654348</span><br>bytes key <span class="hx">185d1ac04fcf4640<wbr>d360e09b8a8145bb<wbr>7d568f35bb4bd831<wbr>61aac3b6e97c967c</span></li><li><b>claude-r1-3</b><br>identity <span class="hx">7f2724d07a15c290<wbr>9fa749723ac9c260<wbr>ab6a0e1e1e747b60<wbr>c964544b295c782d</span><br>effect key <span class="hx">2da14df4557fc6cf<wbr>cc63ec3a684ae97a<wbr>7a7e4681a2b324ed<wbr>5d13644175582f8e</span><br>bytes key <span class="hx">927bfcc18f2c8dd2<wbr>9952144bd5f482da<wbr>50cc431c2a2fe6ad<wbr>6fbea24b2a2a12a8</span></li></ul><p>All of round 1: <a href="https://github.com/carlostoledo1891/cert-machine/blob/main/corpus/weight-edits/ROUND1-SLOTS.json"><span class="m">corpus/<wbr>weight-edits/<wbr>ROUND1-SLOTS.<wbr>json</span></a>. Every proposal and the reason its proposer gave are kept there and in the folder beside the rules, whether queued or not.</p></div></details></div></section>
+
+<section class="we-sec" id="sealed"><div class="col sec-head"><div class="lab">what is sealed</div><h2>Fixed before any run, and how you can tell</h2></div><div class="col"><p>A seal here is a hash committed in public before the thing it fixes is used; the rules, each amendment to them and the record of the test sets carry a timestamp proof as well. Each row says only what its file shows today.</p><ul class="we-seal"><li><span class="tag held">SEALED</span><b>The rules as sealed on 1 December 2026 by a public commit: timestamp submitted on 1 December 2026; Bitcoin confirmation pending</b></li><li><span class="tag held">STAMPED</span><b>The rules with amendment A1: timestamp submitted on 2 December 2026; Bitcoin confirmation pending</b></li><li><span class="tag held">STAMPED</span><b>The rules as they stand today, with amendments A1 and A2: timestamp submitted on 2 December 2026; Bitcoin confirmation pending</b></li><li><span class="tag held">SEALED</span><b>The code: 33 files listed by hash; the list’s own hash is written in the rules</b></li><li><span class="tag held">SEALED</span><b>The prompt the model gets when it proposes edits to itself: its hash is written in the rules</b></li><li><span class="tag held">SEALED</span><b>The practice problems: 490 drawn with a public salt and committed with the rules; the rules name the file, not its hash</b></li><li><span class="tag held">SEALED</span><b>Sealed test set 1: drawn and encrypted on 2 December 2026, not opened; only its hashes are public; timestamp submitted on 2 December 2026; Bitcoin confirmation pending</b></li><li><span class="tag held">SEALED</span><b>Sealed test set 2: drawn and encrypted on 2 December 2026, not opened; only its hashes are public; timestamp submitted on 2 December 2026; Bitcoin confirmation pending</b></li></ul></div><div class="wide"><details class="more" id="sealed-how"><summary>How you can tell, row by row</summary><div class="col"><ul class="we-seal"><li><b>The rules as sealed</b><span>Kept byte for byte in a file of their own, and the rules file of today still begins with the same bytes; two dated amendments follow them there. Its OpenTimestamps proof was submitted to three calendar servers at 20:38 UTC on 1 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending. The file states that, at sealing, no edit beyond the paper’s existed, no test set was drawn and no machine had been rented.</span><span class="we-st"><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/PREREG-sealed-2026-12-01.md"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-sealed-2026-12-01.<wbr>md</span></a></span></li><li><b>The rules with amendment A1</b><span>This proof stamps the rules file up to the end of amendment A1: the sealed rules followed by amendment A1. No separate copy of those bytes is kept; the head of today’s rules file that ends there hashes to the proof’s digest. The proof was submitted to three calendar servers at 17:20 UTC on 2 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending.</span><span class="we-st"><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/PREREG-with-A1-2026-12-02.md.ots"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-with-A1-2026-12-02.<wbr>md.<wbr>ots</span></a></span></li><li><b>The rules as they stand</b><span>The rules file as it stands hashes to the digest in its OpenTimestamps proof. The proof was submitted to three calendar servers at 18:03 UTC on 2 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending.</span><span class="we-st"><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/PREREG-draft.md"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-draft.<wbr>md</span></a></span></li><li><b>The code</b><span>All 33 listed files hash to their listed values today, and the list hashes to the value in the rules’ sealing line. The stamp covers the list through that line; the list has no stamp of its own.</span><span class="we-st"><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/corpus/weight-edits/CODE.sha256"><span class="m">corpus/<wbr>weight-edits/<wbr>CODE.<wbr>sha256</span></a></span></li><li><b>The model’s own prompt</b><span>The template’s text hashes to the value in the rules’ sealing line, so its wording was fixed before the model was asked anything. The stamp covers it through that line.</span><span class="we-st"><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/instruments/weight-edits/self-proposer-prompt.md"><span class="m">instruments/<wbr>weight-edits/<wbr>self-proposer-prompt.<wbr>md</span></a></span></li><li><b>The practice problems</b><span>Two halves of 245 and 245 problems, and MATH-500’s 423 eligible problems; the three files hash to the values the draw’s record holds. What fixes this record is the public commit that sealed the rules. The rules’ sealing line names the file without a hash, so the stamp does not cover its bytes.</span><span class="we-st"><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/corpus/weight-edits/dev.json"><span class="m">corpus/<wbr>weight-edits/<wbr>dev.<wbr>json</span></a></span></li><li><b>Sealed test set 1</b><span>1,000 problems. The record of the draw gives its time as 17:31 UTC on 2 December 2026 and holds hashes and counts only: no problem, no class mix, no salt. The encrypted package in the repository hashes to the value the record holds. The record’s OpenTimestamps proof was submitted to three calendar servers at 17:34 UTC on 2 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending. By these records the draw came after amendment A1 (17:20 UTC) and before the start of the lane’s earliest rented machine (18:03 UTC on 2 December 2026): the salt was fixed before any edit was evaluated and before any test answer. Only our custody excludes a run made elsewhere and not recorded. The package is opened only after the finalists are frozen.</span><span class="we-st"><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/corpus/weight-edits/test-1.tar.enc"><span class="m">corpus/<wbr>weight-edits/<wbr>test-1.<wbr>tar.<wbr>enc</span></a></span></li><li><b>Sealed test set 2</b><span>1,000 problems, in the same record as set 1 and under the same timestamp proof (Bitcoin confirmation: pending). It is a package of its own, encrypted under its own passphrase, and it hashes to the value the record holds. It is opened only after set 1’s results are recorded.</span><span class="we-st"><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/corpus/weight-edits/test-2.tar.enc"><span class="m">corpus/<wbr>weight-edits/<wbr>test-2.<wbr>tar.<wbr>enc</span></a></span></li></ul></div></details></div></section>
+
+<section class="col" id="budget">
+  <div class="sec-head">
+    <div class="lab">the budget</div>
+    <h2>A ceiling for every session, set in advance</h2>
+  </div>
+<p>Each session is one rented GPU with a ceiling: the machine is set to delete itself at the deadline its ceiling gives. Billed so far: nothing (no charge has been billed yet; a rented machine is running, and its charge is recorded when it is deleted). Session 1a’s machine started at 18:03 UTC on 2 December 2026 and stops itself by 23:51 UTC on 2 December 2026 at the latest, so that it cannot pass its ceiling of US$<span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/runs[id=1a]/ceiling_usd" data-fmt="int" title="chosen — one member of a set the data admits">32</span>.</p><div class="wide"><div class="tw"><table><thead><tr><th>session</th><th>ceiling</th><th>billed</th><th>what runs</th></tr></thead><tbody><tr><td><b>1a</b></td><td>US$<span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/sessions[id=1a]/ceiling_usd" data-fmt="int" title="chosen — one member of a set the data admits">32</span></td><td>running; not billed yet</td><td>The unedited model on all 490 practice problems; the paper’s edit and the five round-1 edits on 245 of them.</td></tr><tr><td><b>1b</b></td><td>US$<span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/sessions[id=1b]/ceiling_usd" data-fmt="int" title="chosen — one member of a set the data admits">35</span></td><td>not run</td><td>Four round-2 edits on 245 practice problems; the best three agent edits on the other 245; one timing run of the unedited model at the test’s settings.</td></tr><tr><td><b>1c</b></td><td>US$<span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/sessions[id=1c]/ceiling_usd" data-fmt="int" title="chosen — one member of a set the data admits">28</span></td><td>not run</td><td>The model proposes edits to its own weights, in two rounds; up to five of them on 245 practice problems; its best on the other 245.</td></tr><tr><td><b>2</b></td><td>US$<span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/sessions[id=2]/ceiling_usd" data-fmt="int" title="chosen — one member of a set the data admits">110</span></td><td>not run</td><td>Sealed set 1, 1,000 problems: the unedited model and up to five finalists.</td></tr><tr><td><b>3</b></td><td>US$<span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/sessions[id=3]/ceiling_usd" data-fmt="int" title="chosen — one member of a set the data admits">57</span></td><td>not run</td><td>Sealed set 2 and MATH-500’s 423 problems: the unedited model and each finalist that passed on sealed set 1.</td></tr></tbody></table></div></div><p>The three practice sessions together: at most US$<span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/budget/dev_stage_ceiling_usd" data-fmt="int" title="chosen — one member of a set the data admits">95</span>. The whole program, if one finalist reaches session 3: at most about US$<span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/budget/program_ceiling_usd" data-fmt="int" title="chosen — one member of a set the data admits">262</span>. Each further finalist that reaches it adds about US$<span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/budget/per_further_finalist_usd" data-fmt="int" title="chosen — one member of a set the data admits">27</span>, so about US$<span class="w-val w-chosen" data-w="chosen" data-rec="corpus/weight-edits-live/state.json#/budget/program_all_five_usd" data-fmt="int" title="chosen — one member of a set the data admits">370</span> if all five do. These are sums of the ceilings: they leave out failed or replacement machines, raised ceilings and any replay we pay for. Session 2’s ceiling is stated again from session 1b’s measured timing before that machine is created.</p>
+</section>
+
+<section class="we-sec" id="endings"><div class="col sec-head"><div class="lab">what can come out</div><h2>Three endings, each one a deliverable</h2></div><div class="col"><p>None of them has happened. Whichever it is, it is published: “Every record is pushed whatever it says.”</p></div><div class="wide"><div class="we-grid g3"><article class="we-card"><div class="we-k">ending A</div><h3>An edit answers more problems correctly</h3><p>The words would be “passes our bar, not yet replayed”. The deliverable is a claim with its sealed evidence: the rules, the code, every answer of both models on the sealed problems and both graders’ verdicts, with an invitation to the paper’s authors to replay it on their own machines. Only when a replay agrees do the rules allow the word “works”.</p></article><article class="we-card"><div class="we-k">ending B</div><h3>Only the token claim passes</h3><p>The words would be “N% fewer tokens on our 1,000 test problems, with no significant loss of accuracy, at these settings; not yet replayed”, with N read from the sealed test and rounded down. The same evidence and the same invitation come with it. The rules’ own limit on the words: Never &quot;as accurate&quot;. Never &quot;cheaper&quot; or &quot;faster&quot;.</p></article><article class="we-card"><div class="we-k">ending C</div><h3>Nothing passes</h3><p>A published null: the full ledger of every edit tried, with its numbers, and for each finalist the condition that failed. The words are “did not pass”, and the rules say what they mean: &quot;Did not pass&quot; means &quot;not shown at this size&quot;. It never means &quot;no effect&quot;. If the unedited model beats an edit on the sealed problems by the same exact test, the ledger says that too.</p></article></div></div><div class="col we-gap"><h3 id="not-claimed">What this page does not claim</h3><p>Each line is the rules’ own sentence. In them, “dev” means the practice problems, a “pod” is a rented machine, “the desk” is the session that runs the checks, F0 is the family of edits and R0 is the paper’s edit.</p><ul class="plain"><li><b>Only one model, one revision, one engine.</b> An edit that passes here is not shown to work under another engine, another dtype (fp8, int4), another GPU, or another revision of the base.</li><li><b>Only mathematics with numeric answers.</b> An edit that passes is &quot;better at these maths problems at these settings&quot;. It is not shown to be &quot;a better model&quot;.</li><li><b>A search that finds nothing proves nothing about edits in general.</b> It shows that at most 15 candidates of family F0 (10 in the agent arm, R0 included, and 5 proposed by the model itself) did not clear the bar.</li><li><b>This is not a test of the paper.</b> It does not ask whether a model can diagnose itself. It asks whether any edit in a declared family beats the unedited base at the model card&#39;s recommended settings, held fixed.</li><li><b>The second claim (W2) counts tokens, not money or time.</b> &quot;N% fewer tokens&quot; is never written as &quot;N% cheaper&quot; or &quot;N% faster&quot;.</li><li><b>&quot;No significant loss&quot; is not &quot;as accurate&quot;.</b> W2&#39;s accuracy conditions are checks for harm.</li><li><b>The dev set is open, and the proposers are not blind to it.</b> Only the sealed test decides anything.</li><li><b>Contamination is not excluded.</b> Qwen3.5 may have been trained on DeepScaleR or MATH-500; the comparison is paired, but an edit can change how much memorised material is recalled, so a gain is a gain on these public problems.</li><li><b>One proposer shares a model family with the desk.</b> Claude is a proposer, and Claude also runs the desk. Astra is from another family. The judge is code (two graders that share no code, exact tests), not a model.</li><li><b>Custody is ours.</b> Nothing here proves that we did not look at a test set early, draw a set more than once and keep one, run a pod we did not record, or run the model elsewhere (another provider, another machine).</li></ul></div></section>
+
+<section class="col" id="red-team">
+  <div class="sec-head">
+    <div class="lab">who checked the rules</div>
+    <h2>Two rounds of attack before the seal</h2>
+  </div>
+<p>Before the rules were sealed, a model from another family than the one that runs the checks, GPT-6.2 Astra, was asked to break them. It read them twice on 1 Dec 2026: <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/redteam/rounds/0/findings" data-fmt="int" title="decided — exact arithmetic backs it">60</span> findings, then <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/redteam/rounds/1/findings" data-fmt="int" title="decided — exact arithmetic backs it">40</span> more on the revised text. Every one has an answer row that says what changed and where. Of round 1’s, <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/redteam/rounds/0/confirmed" data-fmt="int" title="decided — exact arithmetic backs it">32</span> were confirmed, <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/redteam/rounds/0/partly" data-fmt="int" title="decided — exact arithmetic backs it">27</span> partly and <span class="w-val w-decided" data-w="decided" data-rec="corpus/weight-edits-live/state.json#/redteam/rounds/0/not_confirmed" data-fmt="int" title="decided — exact arithmetic backs it">1</span> not. The same reader reads the finalists’ list before the sealed problems are opened.</p><ul class="plain"><li><b>Round 1, the report.</b> <a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/astra-redteam/work/REPORT.md"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>astra-redteam/<wbr>work/<wbr>REPORT.<wbr>md</span></a></li><li><b>Round 2, the report.</b> <a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/astra-redteam/work/REPORT-2.md"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>astra-redteam/<wbr>work/<wbr>REPORT-2.<wbr>md</span></a></li><li><b>The answers, one row per finding.</b> <a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/RED-TEAM-ANSWERS.md"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>RED-TEAM-ANSWERS.<wbr>md</span></a></li><li><b>The rules as they stood before the red-team.</b> <a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/PREREG-draft-v1-before-redteam.md"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-draft-v1-before-redteam.<wbr>md</span></a></li><li><b>The checks of each finding against its source.</b> <a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/astra-redteam/desk/V1-areas-1-2.md"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>astra-redteam/<wbr>desk/<wbr>V1-areas-1-2.<wbr>md</span></a>, <a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/astra-redteam/desk/V2-areas-3-4-7-8.md"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>astra-redteam/<wbr>desk/<wbr>V2-areas-3-4-7-8.<wbr>md</span></a>, <a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/astra-redteam/desk/V3-areas-5-6-9.md"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>astra-redteam/<wbr>desk/<wbr>V3-areas-5-6-9.<wbr>md</span></a>, <a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/astra-redteam/desk/R2-rules.md"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>astra-redteam/<wbr>desk/<wbr>R2-rules.<wbr>md</span></a>, <a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/astra-redteam/desk/R2-code-fixes.md"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>astra-redteam/<wbr>desk/<wbr>R2-code-fixes.<wbr>md</span></a></li></ul><p>A red-team by a model is a reading, not a referee.</p>
+</section>
+
+<section class="" id="trust">
+  <div class="col sec-head">
+    <div class="lab">one click down</div>
+    <h2>The records behind this page</h2>
+  </div>
+<div class="wide"><details class="more trust"><summary>The record, the sources, the hashes and the rules of the build</summary><div class="col"><p><b>Every number and every state on this page is read from one record.</b> <span class="m">tools/weight-edits-live-records.js</span> writes <span class="m">corpus/weight-edits-live/state.json</span> (sha256 <span class="hx">1047dd6afa19</span>) from the lane’s own files and refuses when a source no longer says what the record states. This page is built from it by <span class="m">tools/build-weight-edits-live.js</span>, which re-derives it before every build.</p>
+<p><b>The sources</b>, in the cert-machine repository:</p>
+<div class="wide"><div class="tw"><table><thead><tr><th>source</th><th>sha256, 12 hex digits</th></tr></thead><tbody><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/PREREG-sealed-2026-12-01.md"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-sealed-2026-12-01.<wbr>md</span></a></td><td><span class="hx">bed8c1eb1208</span></td></tr><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/PREREG-sealed-2026-12-01.md.ots"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-sealed-2026-12-01.<wbr>md.<wbr>ots</span></a></td><td><span class="hx">c31c1aea1977</span></td></tr><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/PREREG-with-A1-2026-12-02.md.ots"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-with-A1-2026-12-02.<wbr>md.<wbr>ots</span></a></td><td><span class="hx">b24d35709ce1</span></td></tr><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/PREREG-draft.md"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-draft.<wbr>md</span></a></td><td><span class="hx">6b5b9a473988</span></td></tr><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/PREREG-draft.md.ots"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-draft.<wbr>md.<wbr>ots</span></a></td><td><span class="hx">79fa541f3dc1</span></td></tr><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/corpus/weight-edits/CODE.sha256"><span class="m">corpus/<wbr>weight-edits/<wbr>CODE.<wbr>sha256</span></a></td><td><span class="hx">899da25c5e1c</span></td></tr><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/instruments/weight-edits/self-proposer-prompt.md"><span class="m">instruments/<wbr>weight-edits/<wbr>self-proposer-prompt.<wbr>md</span></a></td><td><span class="hx">5279d6f2c0e2</span></td></tr><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/corpus/weight-edits/dev.json"><span class="m">corpus/<wbr>weight-edits/<wbr>dev.<wbr>json</span></a></td><td><span class="hx">d95d80b59bc4</span></td></tr><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/corpus/weight-edits/ROUND1-SLOTS.json"><span class="m">corpus/<wbr>weight-edits/<wbr>ROUND1-SLOTS.<wbr>json</span></a></td><td><span class="hx">342aa87ca033</span></td></tr><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/RED-TEAM-ANSWERS.md"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>RED-TEAM-ANSWERS.<wbr>md</span></a></td><td><span class="hx">1a10fd4aef1e</span></td></tr><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/instruments/weight-edits/cost.py"><span class="m">instruments/<wbr>weight-edits/<wbr>cost.<wbr>py</span></a></td><td><span class="hx">4767446f2e0f</span></td></tr><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/instruments/weight-edits/README.md"><span class="m">instruments/<wbr>weight-edits/<wbr>README.<wbr>md</span></a></td><td><span class="hx">ef25cab8f132</span></td></tr><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/corpus/weight-edits/SEALED.json"><span class="m">corpus/<wbr>weight-edits/<wbr>SEALED.<wbr>json</span></a></td><td><span class="hx">72e8a38184cf</span></td></tr><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/corpus/weight-edits/SEALED.json.ots"><span class="m">corpus/<wbr>weight-edits/<wbr>SEALED.<wbr>json.<wbr>ots</span></a></td><td><span class="hx">f11661751acf</span></td></tr><tr><td><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/corpus/weight-edits/sessions/1a.json"><span class="m">corpus/<wbr>weight-edits/<wbr>sessions/<wbr>1a.<wbr>json</span></a></td><td><span class="hx">363ca9e00fb4</span></td></tr></tbody></table></div></div>
+<p><b>The seals, by hash.</b> The rules as sealed: <span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-sealed-2026-12-01.<wbr>md</span>, sha256 <span class="hx">bed8c1eb1208442b<wbr>f327c5af0a8d3784<wbr>b1973f767603902c<wbr>9823fff8e3a244b7</span>; The rules with amendment A1: <span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-with-A1-2026-12-02.<wbr>md.<wbr>ots</span>, sha256 <span class="hx">53a30ccc740a0040<wbr>49e8c28adca0eeca<wbr>9220aa73334a6809<wbr>f673514f91cbf55b</span>; The rules as they stand: <span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-draft.<wbr>md</span>, sha256 <span class="hx">6b5b9a473988d51e<wbr>fd5688bf7924cd15<wbr>51bf07f8fb12210e<wbr>dfd1e8f60bd80107</span>; The code: <span class="m">corpus/<wbr>weight-edits/<wbr>CODE.<wbr>sha256</span>, sha256 <span class="hx">899da25c5e1c7489<wbr>acd2b6c0eb16262d<wbr>7cd629a88ce6518b<wbr>70db620261f794a0</span>; The model’s own prompt: <span class="m">instruments/<wbr>weight-edits/<wbr>self-proposer-prompt.<wbr>md</span>, sha256 <span class="hx">41a05dea9c5b34e0<wbr>eb7b7b38c27d4dac<wbr>fdf9b2ce9066a8d7<wbr>519f2133003ed611</span>; The practice problems: <span class="m">corpus/<wbr>weight-edits/<wbr>dev.<wbr>json</span>, sha256 <span class="hx">d95d80b59bc4a2d2<wbr>9c5b50bc416f91dd<wbr>9685129a3ac64c3f<wbr>418ade8b4156edbb</span>; Sealed test set 1: <span class="m">corpus/<wbr>weight-edits/<wbr>test-1.<wbr>tar.<wbr>enc</span>, sha256 <span class="hx">bc97807f52e71ecf<wbr>f104b71750a26efa<wbr>095d53030c799652<wbr>82fb868ca654937c</span>; Sealed test set 2: <span class="m">corpus/<wbr>weight-edits/<wbr>test-2.<wbr>tar.<wbr>enc</span>, sha256 <span class="hx">b59b164f309f754e<wbr>be2b55b5c59a6a56<wbr>258876d0be3a4dec<wbr>03f0ab65ff3a58f1</span>.</p>
+<p><b>The timestamp proofs</b>, each read as it stands in its file. A pending attestation shows that a calendar server received the digest, by the calendar’s own clock, and nothing more; a proof says “Bitcoin” here only once its file holds a block.</p>
+<div class="wide"><div class="tw"><table><thead><tr><th>what is stamped</th><th>the digest in the proof</th><th>what the proof holds today</th></tr></thead><tbody><tr><td>The rules as sealed<br><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/PREREG-sealed-2026-12-01.md.ots"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-sealed-2026-12-01.<wbr>md.<wbr>ots</span></a></td><td><span class="hx">bed8c1eb1208442b<wbr>f327c5af0a8d3784<wbr>b1973f767603902c<wbr>9823fff8e3a244b7</span></td><td>pending attestations at btc.calendar.catallaxy.com, finney.calendar.eternitywall.com, bob.btc.calendar.opentimestamps.org; no Bitcoin block</td></tr><tr><td>The rules with amendment A1<br><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/PREREG-with-A1-2026-12-02.md.ots"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-with-A1-2026-12-02.<wbr>md.<wbr>ots</span></a></td><td><span class="hx">53a30ccc740a0040<wbr>49e8c28adca0eeca<wbr>9220aa73334a6809<wbr>f673514f91cbf55b</span></td><td>pending attestations at btc.calendar.catallaxy.com, finney.calendar.eternitywall.com, bob.btc.calendar.opentimestamps.org; no Bitcoin block</td></tr><tr><td>The rules as they stand<br><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/PREREG-draft.md.ots"><span class="m">notes/<wbr>weight-edits-2026-11-29/<wbr>PREREG-draft.<wbr>md.<wbr>ots</span></a></td><td><span class="hx">6b5b9a473988d51e<wbr>fd5688bf7924cd15<wbr>51bf07f8fb12210e<wbr>dfd1e8f60bd80107</span></td><td>pending attestations at bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com, btc.calendar.catallaxy.com; no Bitcoin block</td></tr><tr><td>The record of the two sealed test sets<br><a href="https://github.com/carlostoledo1891/cert-machine/blob/main/corpus/weight-edits/SEALED.json.ots"><span class="m">corpus/<wbr>weight-edits/<wbr>SEALED.<wbr>json.<wbr>ots</span></a></td><td><span class="hx">72e8a38184cf185d<wbr>10e9ca60b60507f7<wbr>6521808bfe1acd44<wbr>fb28a15355d36d0a</span></td><td>pending attestations at btc.calendar.catallaxy.com, finney.calendar.eternitywall.com, bob.btc.calendar.opentimestamps.org; no Bitcoin block</td></tr></tbody></table></div></div>
+<p><b>What the build refuses.</b> The record is not written when: a threshold, a ceiling or a quoted sentence is no longer in the rules as sealed; the rules file no longer begins with the sealed bytes, or a proof no longer stamps the bytes its row names; a sentence of an amendment in plain words no longer stands on that amendment’s text; a file of round 1, or a queued edit’s file, no longer hashes to its recorded value; the answer rows are not one per finding; the session ceilings do not sum to the rules’ totals; a stage reads as done while a file that records it is missing; a session has ended and no billed charge is recorded for it. The page is not built when: the record does not re-derive; its counts are not its rows’; a sealed row says “pending” or names a block in its title and not in its note; a stage is drawn as running with no running session behind it; the newest change-log entry is not the record’s state; its own words name a person, another lane’s result or a commit.</p>
+<p><b>A running session is a snapshot.</b> While a machine runs, the desk copies its folder every few minutes. From that folder this page reads the step the machine is at, each run’s status word and the count of finished answers that the machine’s own client keeps. It reads no answer, no grade and no token count. The record is rewritten to refresh the snapshot; between two rewrites the build accepts the record only if the folder is at or past it.</p>
+<p><b>How to read a mark.</b> A plain number is counted from a file or decided exactly. A number underlined in dots is one we fixed in advance: a threshold, a size, a ceiling. A number underlined in dashes is one somebody printed and nothing here decided, such as a bill.</p>
+<div class="w-legend" data-n="4" data-derived><div class="item" data-s="decided"><svg viewBox="0 0 46 14" aria-hidden="true"><line x1="1" y1="7" x2="45" y2="7" class="w-decided" fill="none" stroke-width="2.4"/></svg><div><div class="k">decided</div><div class="g">exact arithmetic backs it</div></div></div><div class="item" data-s="computed"><svg viewBox="0 0 46 14" aria-hidden="true"><line x1="1" y1="7" x2="45" y2="7" class="w-computed" fill="none" stroke-width="2.4" stroke-dasharray="5 4"/></svg><div><div class="k">computed</div><div class="g">float, or a number someone printed; nothing decided it</div></div></div><div class="item" data-s="chosen"><svg viewBox="0 0 46 14" aria-hidden="true"><line x1="1" y1="7" x2="45" y2="7" class="w-chosen" fill="none" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/></svg><div><div class="k">chosen</div><div class="g">one member of a set the data admits</div></div></div><div class="item" data-s="refused"><svg viewBox="0 0 46 14" aria-hidden="true"><defs><pattern id="w-legend-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink-5)" stroke-width="1"/></pattern></defs><rect x="0" y="1" width="46" height="12" class="w-void" fill="url(#w-legend-hatch)" stroke="var(--rule-strong)" stroke-width="1"/></svg><div><div class="k">refused</div><div class="g">no mark — the void is drawn</div></div></div></div></div></details></div>
+</section>
+
+<section class="col" id="changes">
+  <div class="sec-head">
+    <div class="lab">changes</div>
+    <h2>Changes to this page, and deviations from the rules</h2>
+  </div>
+<ul class="plain"><li><b>2026-12-02 18:21 UTC.</b> Amendments A1 and A2 to the rules are set out under deviations; the two sealed test sets are drawn and sealed, not opened; session 1a is running on one rented GPU, and its answers are counted here, not graded. (At that time: 3 stages done, 1 running, 6 sealed rows sealed, US$0 billed.)</li><li><b>2026-12-02 17:19 UTC.</b> The page opens, unlisted: what the lane tests, how it runs, the edits in its queue, what is sealed, the budget and the possible endings, each read from the lane&#39;s records. (At that time: 3 stages done, 4 sealed rows sealed, US$0 billed.)</li></ul><h3 id="deviations">Deviations from the rules</h3><p>A deviation here is an amendment: a dated section appended to the rules, which are then stamped again. The rules as sealed stay byte for byte in a file of their own. Each amendment is put in plain words below; its own text is at the end of <a href="https://github.com/carlostoledo1891/cert-machine/blob/main/notes/weight-edits-2026-11-29/PREREG-draft.md">the rules</a>.</p><ul class="we-seal we-dev"><li id="dev-A1"><b>A1 · 17:20 UTC on 2 December 2026 · Edits had been proposed before the test sets’ salt was fixed</b><span>The rules said that the sealed sets’ timestamp would prove the salt was fixed before any edit other than the paper’s existed.</span><span>That did not hold. The twelve edits of agent round 1 were proposed and committed on 1 December, as definitions only and at no cost, before the sealed draw was made.</span><span>What holds instead, for every public sentence about this lane: the salt was fixed before any edit was evaluated and before any test answer.</span><span>What it weakens: whoever draws the sets could now also have read the twelve definitions. A definition carries no result on any problem, and our custody is still the only thing that excludes a chosen draw.</span><span>The bar, the levels, the sets’ construction, the ceilings and the code are unchanged. The error was the desk’s.</span><span class="we-st">The rules with this amendment were stamped again: the calendar servers received their hash at 17:20:16 UTC on 2 December 2026, by their own clocks, before the time the sealed draw’s record gives (17:31:50 UTC). Bitcoin confirmation: pending.</span></li><li id="dev-A2"><b>A2 · 18:03 UTC on 2 December 2026 · The edit files as the machine reads them, and where the account balance is read</b><span>On 1 December the desk wrote the six files of session 1a’s queue with four fields of its own beside each proposer’s edit. The admission check refuses a file with an unknown field, so the rented machine would have refused all six edits.</span><span>The desk found it on 2 December, before any machine was rented. Each of the five slots’ files is now the proposer’s own file, byte for byte, and the file of the paper’s edit is the 1 December file without the four fields. Every edit’s terms, identity and keys are unchanged, and so is the code. The error was the desk’s.</span><span>Session 1a’s list of earlier proposals is empty: nothing was screened before it, and the slot rule had already left out the one proposal that makes the same weights as another.</span><span>The rules say the desk reads the account balance at every pull, every 5 minutes. The desk’s pull loop holds no credential of the provider, so the balance is read each time the loop hands back: when the run in progress changes, and at least every 30 minutes. The threshold is unchanged, and so is the machine’s own deadline, which holds the ceiling whatever the desk does.</span><span>Before the machine was rented, the session’s own script ran at the desk from start to seal on the session’s real list of runs, against stand-ins and at no cost. That says nothing about the engine or the host, which run only on the rented machine.</span><span class="we-st">The rules with this amendment were stamped again: the calendar servers received their hash at 18:03:19 UTC on 2 December 2026, by their own clocks, before the recorded start of session 1a’s machine (18:03:54 UTC). Bitcoin confirmation: pending.</span></li></ul>
+</section>
+
+</div>
+
+<footer class="foot"><div class="foot-in"><div class="foot-body"><p>Built by tools/build-weight-edits-live.js from the record in corpus/weight-edits-live/. The lane is run with Claude (Anthropic) and GPT-6.2 Astra (OpenAI, in Codex); the page built with Claude Fable 5.2. Unrefereed.</p></div><div class="foot-line"><span>Carlos Toledo · cert-machine</span><a href="../index.html">home</a><a href="../papers/index.html">papers</a><a href="mailto:carlos@carlostoledo.co" data-contact="">contact</a><a href="https://github.com/carlostoledo1891/cert-machine">source</a><a href="https://doi.org/10.5281/zenodo.22225860">doi 10.5281/zenodo.22225860</a></div></div></footer><dialog id="ccd-card" class="ccd" aria-modal="true" aria-labelledby="ccd-title" aria-describedby="ccd-note"><div class="ccd-in"><div class="ccd-head"><div><span class="ccd-k">contact</span><h2 id="ccd-title">Write to Carlos</h2></div><button type="button" class="ccd-x" data-ccd-close aria-label="Close">×</button></div><form class="ccd-form" action="https://api.web3forms.com/submit" method="POST"><input type="hidden" name="access_key" value="6eb04316-c621-4d65-8704-f361e4d69aec"><label class="ccd-f"><span class="ccd-l">Name</span><input name="name" autocomplete="name" required></label><label class="ccd-f"><span class="ccd-l">E-mail</span><input type="email" name="email" autocomplete="email" required></label><label class="ccd-f"><span class="ccd-l">Organisation <em>optional</em></span><input name="organisation" autocomplete="organization"></label><label class="ccd-f"><span class="ccd-l">What it is about</span><select name="product"><option value="Verify Graders">Verify Graders</option><option value="Verify Audits">Verify Audits</option><option value="Grader Red-Team">Grader Red-Team</option><option value="Eval &amp; Data Audit">Eval &amp; Data Audit</option><option value="Verify Gym">Verify Gym</option><option value="Training-Run Audit">Training-Run Audit</option><option value="Verified Datasets">Verified Datasets</option><option value="Statement Check">Statement Check</option><option value="Verify Seal">Verify Seal</option><option value="Something else">Something else</option></select></label><label class="ccd-f"><span class="ccd-l">Message</span><textarea name="message" rows="5" required></textarea></label><div hidden><label>Leave this box empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div><p class="ccd-status" role="status" aria-live="polite"></p><div class="ccd-acts"><button type="submit" class="ccd-b ccd-send">Send</button><button type="button" class="ccd-b ghost" data-ccd-close>Cancel</button></div><p class="ccd-note" id="ccd-note">Sent by Web3Forms to Carlos’s inbox; nothing stored here.</p><p class="ccd-note">Or write to <a href="mailto:carlos@carlostoledo.co">carlos@carlostoledo.co</a>, or open the public <a href="https://github.com/carlostoledo1891/cert-machine/issues/new?template=pilot.yml">pilot form on GitHub</a>.</p></form><div class="ccd-done" hidden tabindex="-1"><h3>Thank you. It is sent.</h3><p>Your message is on its way to Carlos’s inbox; the reply comes to the address you gave.</p><div class="ccd-acts"><button type="button" class="ccd-b ghost" data-ccd-close>Close</button></div></div></div></dialog><script>(function(){var d=document.getElementById("ccd-card");if(!d||!d.showModal)return;var f=d.querySelector(".ccd-form"),done=d.querySelector(".ccd-done"),st=d.querySelector(".ccd-status"),go=d.querySelector(".ccd-send"),E=f.elements,MAIL="carlos@carlostoledo.co",OTHER="Something else",FROM="carlostoledo.co",opener=null,down=null;function say(s,t){st.textContent=t||"";if(s)st.setAttribute("data-s",s);else st.removeAttribute("data-s")}function open(p,from){opener=from;if(!done.hidden){f.reset();done.hidden=true;f.hidden=false}say("");go.disabled=false;var ok=false;for(var i=0;i<E.product.options.length;i++)if(E.product.options[i].value===p)ok=true;E.product.value=ok?p:OTHER;d.showModal();(E.name.value?E.message:E.name).focus()}document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("[data-contact]"):null;if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();open(a.getAttribute("data-contact"),a)});d.addEventListener("close",function(){if(opener&&opener.focus)opener.focus()});d.addEventListener("pointerdown",function(e){down=e.target});d.addEventListener("click",function(e){if(e.target===d&&down===d)d.close()});d.addEventListener("keydown",function(e){if(e.key!=="Tab")return;var q=[].filter.call(d.querySelectorAll("a[href],button,input,select,textarea"),function(x){return !x.disabled&&x.tabIndex>=0&&x.getClientRects().length>0});if(!q.length)return;var a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});[].forEach.call(d.querySelectorAll("[data-ccd-close]"),function(b){b.addEventListener("click",function(){d.close()})});function sent(){go.disabled=false;say("");f.hidden=true;done.hidden=false;done.focus()}f.addEventListener("submit",function(e){e.preventDefault();var p=E.product.value||OTHER,nm=E.name.value.trim(),subj="Verify — "+p+" — "+nm;if(E.botcheck.checked){sent();return}var data={access_key:E.access_key.value,subject:subj,from_name:FROM,name:nm,email:E.email.value.trim(),organisation:E.organisation.value.trim(),product:p,message:E.message.value};function fail(m){go.disabled=false;say("error","It did not go through"+(m?" ("+m+")":"")+". Your message is still here; send it by e-mail instead: ");var a=document.createElement("a");a.href="mailto:"+MAIL+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(data.message+"\n\n"+nm+(data.organisation?", "+data.organisation:"")+"\n"+data.email);a.textContent=MAIL;st.appendChild(a);st.appendChild(document.createTextNode("."))}go.disabled=true;say("sending","Sending…");fetch(f.action,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(j){if(j&&j.success)sent();else fail(j&&j.message)},function(){fail("")})})})();</script>
+
+</body>
+</html>
