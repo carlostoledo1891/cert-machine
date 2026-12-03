@@ -63,16 +63,63 @@ def c1(row):
     return {"verdict": C if v[4] <= f <= v[5] else R, "f": rat(f)}
 
 
+def isqrt_root(f, m1, lower):
+    """k/10^6: the largest k with h(k/10^6) <= 0 (lower) or the smallest with h >= 0 (upper), h(M) = M^3 - f (m1 + M)^2;
+    h is negative at 0, has one positive root and is increasing beyond it, so integer bisection on k is exact"""
+    h = lambda k: Fr(k, 10 ** 6) ** 3 - f * (m1 + Fr(k, 10 ** 6)) ** 2
+    hi = 1
+    while h(hi) < 0:
+        hi *= 2
+    lo = 0                      # h(lo) < 0 or root at 0; h(hi) >= 0
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if h(mid) < 0:
+            lo = mid
+        else:
+            hi = mid
+    if lower:
+        return hi if h(hi) == 0 else lo
+    return hi if h(lo) < 0 else lo
+
+
+def six(k):
+    return "%d.%06d" % (k // 10 ** 6, k % 10 ** 6)
+
+
+def c2_with(row, lo_key, hi_key):
+    flo, fhi, m1lo, m1hi, m2 = (num(row[k]) for k in (lo_key, hi_key, "m1_lower", "m1_upper", "m2"))
+    if None in (flo, fhi, m1lo, m1hi, m2):
+        return {"verdict": U, "sign_low": None, "sign_high": None, "enclosure": None}
+    lo = sign(m2 ** 3 - flo * (m1lo + m2) ** 2)
+    hi = sign(m2 ** 3 - fhi * (m1hi + m2) ** 2)
+    return {"verdict": C if lo >= 0 and hi <= 0 else R, "sign_low": lo, "sign_high": hi,
+            "enclosure": [six(isqrt_root(flo, m1lo, True)), six(isqrt_root(fhi, m1hi, False))]}
+
+
 def c2(row):
     if row["solution_type"] not in ASTRO or row["m2_ref"].strip() != "recomputed":
         return None
-    flo, fhi, m1lo, m1hi, m2 = (num(row[k]) for k in ("mass_function_astro_lower", "mass_function_astro_upper",
-                                                      "m1_lower", "m1_upper", "m2"))
-    if None in (flo, fhi, m1lo, m1hi, m2):
-        return {"verdict": U, "sign_low": None, "sign_high": None}
-    lo = sign(m2 ** 3 - flo * (m1lo + m2) ** 2)
-    hi = sign(m2 ** 3 - fhi * (m1hi + m2) ** 2)
-    return {"verdict": C if lo >= 0 and hi <= 0 else R, "sign_low": lo, "sign_high": hi}
+    return c2_with(row, "mass_function_astro_lower", "mass_function_astro_upper")
+
+
+def c2s(row):
+    if row["solution_type"] != "AstroSpectroSB1" or row["m2_ref"].strip() != "recomputed":
+        return None
+    return c2_with(row, "mass_function_spectro_lower", "mass_function_spectro_upper")
+
+
+def c2x(row):
+    if row["solution_type"] != "AstroSpectroSB1":
+        return None
+    al, au, sl, su = (num(row[k]) for k in ("mass_function_astro_lower", "mass_function_astro_upper",
+                                            "mass_function_spectro_lower", "mass_function_spectro_upper"))
+    if None in (al, au, sl, su):
+        return {"verdict": U, "higher": None}
+    if al > su:
+        return {"verdict": R, "higher": "astro"}
+    if sl > au:
+        return {"verdict": R, "higher": "spectro"}
+    return {"verdict": C, "higher": None}
 
 
 def c3(row):
@@ -135,17 +182,31 @@ def c6(row, orbit, shared):
     return {"verdict": R if d else C, "differ": d}
 
 
+def c6a(row, orbit, shared):
+    if row["special_solution_flag"].strip() != "false":
+        return None
+    o = orbit.get((row["source_id"], row["solution_type"]))
+    if o is None:
+        return {"verdict": U, "differ": [], "only_in_bh": [], "only_in_orbit": []}
+    both = [k for k in shared if row[k].strip() and o[k].strip()]
+    d = sorted(k for k in both if not same(row[k], o[k]))
+    return {"verdict": R if d else C, "differ": d,
+            "only_in_bh": sorted(k for k in shared if row[k].strip() and not o[k].strip()),
+            "only_in_orbit": sorted(k for k in shared if o[k].strip() and not row[k].strip())}
+
+
 def decide(rows, orbit, shared, spur):
-    out = {"C1": {}, "C2": {}, "C3": {}, "C6": {}}
+    out = {"C1": {}, "C2": {}, "C2s": {}, "C2x": {}, "C3": {}, "C6": {}, "C6a": {}}
     for row in rows:
         i = row["gaia_black_hole_candidate_id"]
-        for k, fn in (("C1", c1), ("C2", c2), ("C3", c3)):
+        for k, fn in (("C1", c1), ("C2", c2), ("C2s", c2s), ("C2x", c2x), ("C3", c3)):
             v = fn(row)
             if v is not None:
                 out[k][i] = v
-        v = c6(row, orbit, shared)
-        if v is not None:
-            out["C6"][i] = v
+        for k, fn in (("C6", c6), ("C6a", c6a)):
+            v = fn(row, orbit, shared)
+            if v is not None:
+                out[k][i] = v
     out["C4"], out["C5"] = c4(rows, spur), c5(rows)
     return out
 
@@ -191,13 +252,20 @@ def main():
         flo, fhi, m1lo, m1hi, m2 = (num(r[k]) for k in ("mass_function_astro_lower", "mass_function_astro_upper", "m1_lower", "m1_upper", "m2"))
         m2 = m2 * Fr(6, 5)
         n += 0 if sign(m2 ** 3 - flo * (m1lo + m2) ** 2) >= 0 and sign(m2 ** 3 - fhi * (m1hi + m2) ** 2) <= 0 else 1
-    ctl["red_m2"] = {"refuted": n, "of": len(live)}
+    before = [r for r in live if out["C2"][r["gaia_black_hole_candidate_id"]]["verdict"] == C]
+    flipped = 0
+    for r in before:
+        flo, fhi, m1lo, m1hi, m2 = (num(r[k]) for k in ("mass_function_astro_lower", "mass_function_astro_upper", "m1_lower", "m1_upper", "m2"))
+        m2 = m2 * Fr(6, 5)
+        flipped += 0 if sign(m2 ** 3 - flo * (m1lo + m2) ** 2) >= 0 and sign(m2 ** 3 - fhi * (m1hi + m2) ** 2) <= 0 else 1
+    ctl["red_m2"] = {"refuted": n, "of": len(live), "certified_before": len(before), "flipped": flipped}
     tid = min(r["gaia_black_hole_candidate_id"] for r in rows if r["solution_type"] == "AstroSpectroSB1" and r["confidence_level"].strip() == "1")
     planted = copy.deepcopy(rows)
     for r in planted:
         if r["gaia_black_hole_candidate_id"] == tid:
             r["eccentricity"] = "0.99"
-    ctl["red_e"] = {"id": tid, "R3": c4(planted, spur)["R3"]["verdict"]}
+    r3 = c4(planted, spur)["R3"]
+    ctl["red_e"] = {"id": tid, "R3": r3["verdict"], "planted_id_breaks": tid in r3["breaking"]}
     pid = min(r["gaia_black_hole_candidate_id"] for r in rows if r["special_solution_flag"].strip() == "false")
     planted = copy.deepcopy(rows)
     for r in planted:
@@ -211,6 +279,7 @@ def main():
         fh.write(json.dumps(out, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
     cnt = lambda k, f="verdict": {w: sum(1 for v in out[k].values() if v[f] == w) for w in (C, R, U)}
     print("C1", cnt("C1"), "| C2", cnt("C2"), "| C3 S5", cnt("C3", "S5"), "S2", cnt("C3", "S2"), "| C6", cnt("C6"))
+    print("C2s", cnt("C2s"), "| C2x", cnt("C2x"), {i: v["higher"] for i, v in out["C2x"].items() if v["verdict"] == R}, "| C6a", cnt("C6a"))
     print("C4", {k: (v["verdict"], v["breaking"]) for k, v in out["C4"].items()})
     print("C5", json.dumps(out["C5"]))
     print("controls", json.dumps(ctl))
