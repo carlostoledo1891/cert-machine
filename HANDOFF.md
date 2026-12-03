@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 ~02:29 UTC.
+Updated 2026-12-03 ~02:30 UTC.
 
 No pod is alive (session 1b's was deleted on 3 Dec at about 02:28:57 UTC, confirmed 404).
 
@@ -47,9 +47,19 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
      claude-r2-1, astra-r2-1, claude-r2-2, astra-r2-3 (`corpus/weight-edits/ROUND2-SLOTS.json`, stamped). Amendment A3
      (before 1b's create): the slot rule's reading when a duplicate is met (slots alternate between the proposers;
      the other reading would have put claude-r2-3 in slot 4), PRICE_PER_HOUR = catalog + disk (5.32), and why 1b's
-     manifest names no earlier proposal. Session 1b's manifest: `corpus/weight-edits/sessions/1b.json` (ceiling US$35;
-     his picks, 2 Dec: 1b before 1c, started the same night). After 1b's S82 calibration: the projection for
-     session 2, to him, before any further create.
+     manifest names no earlier proposal.
+     Session 1b is DONE (2 Dec 22:13 → 3 Dec 02:28 UTC): eight arms complete, no arm refused, the seal clean (141
+     files), run folder `corpus/weight-edits/runs/1b/`. Recorded in `certs/weight-edits-dev.json` (both sessions; G0,
+     G2, P1, P2, K6, the seals and the declared settings pass). By the fixed rules: the agent arm's finalists are
+     astra-r2-3 and claude-r1-3 (R0 was confirmed on dev-B and is not a finalist: its dev-B delta is not above 0);
+     the efficiency pick so far is claude-r2-1. Its spend row is owed: write it from the per-pod billing read once
+     that read covers the pod's life (created 22:13:36, deleted 02:28:57; about US$22.6), then refresh the page (the
+     records tool refuses until the row exists). The dev-A packets of round 2 are not written (no proposer reads them:
+     the agent arm's ten are screened); the answers are all in the run folder.
+     Session 1c (his pick, 2 Dec: straight after 1b, overnight): manifest `corpus/weight-edits/sessions/1c.json`
+     (ceiling US$28; rehearsed at the desk at US$0). After 1c: record, `record.py finalists` → `FINALISTS.json`,
+     stamp, push, Astra reads it. Then STOP for him: the projection for session 2 from 1b's S82 calibration (the
+     base on dev-B at S82: 245 answers in 2,985 s) and the top-up it needs, in the popup; and his unlock of test-1.
   3. The lane page `/weight-edits/` is live but UNLISTED (his go, 2 Dec 19:04 UTC): not in the sitemap, the reports
      index or any hub. Refresh it when the lane's state moves: `node tools/weight-edits-live-records.js` (add
      `--log "…"` only when a stage, a count, a seal or the billed total changed), `node tools/build-weight-edits-live.js`,
