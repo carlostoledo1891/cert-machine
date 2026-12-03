@@ -15,7 +15,7 @@
  },
  "sealed_on": "2026-12-01",
  "newest_event_utc": "2026-12-03T12:14:50Z",
- "as_of": "2026-12-03T12:19:44Z",
+ "as_of": "2026-12-03T14:34:51Z",
  "now": {
   "stage": "test",
   "n": 8,
@@ -989,10 +989,10 @@
    "price_usd_per_hour": 5.32,
    "started_utc": "2026-12-03T12:14:50Z",
    "deadline_utc": "2026-12-03T21:35:01Z",
-   "read_utc": "2026-12-03T12:19:44Z",
-   "phase": "arm base: starting the server",
-   "phase_words": "loading the model for the run of the unedited model",
-   "current": "base",
+   "read_utc": "2026-12-03T14:34:51Z",
+   "phase": "arm astra-r2-3: starting the server",
+   "phase_words": "loading the model for the run of the edit astra-r2-3",
+   "current": "astra-r2-3",
    "arms": [
     {
      "id": "base",
@@ -1002,9 +1002,9 @@
      ],
      "settings": "S82",
      "problems": 1000,
-     "state": "loading",
-     "state_words": "loading the model",
-     "answers": null
+     "state": "finished",
+     "state_words": "finished generating",
+     "answers": 1000
     },
     {
      "id": "astra-r2-3",
@@ -1014,8 +1014,8 @@
      ],
      "settings": "S82",
      "problems": 1000,
-     "state": "queued",
-     "state_words": "queued",
+     "state": "loading",
+     "state_words": "loading the model",
      "answers": null
     },
     {
@@ -1044,10 +1044,10 @@
     }
    ],
    "arms_n": 4,
-   "arms_finished": 0,
+   "arms_finished": 1,
    "problems": 4000,
-   "answers": 0,
-   "arms_counted": 0
+   "answers": 1000,
+   "arms_counted": 1
   }
  ],
  "budget": {
