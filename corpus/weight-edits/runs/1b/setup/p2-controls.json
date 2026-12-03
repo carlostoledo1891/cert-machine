@@ -1,0 +1,55 @@
+{
+ "p2": {
+  "backend": "torch",
+  "planted": {
+   "R0": {
+    "verify_passed": true,
+    "desk_equals_applier": true,
+    "reader_equals_applier": true
+   },
+   "gemma": {
+    "verify_passed": true,
+    "desk_equals_applier": true,
+    "reader_equals_applier": true
+   },
+   "plain_norm": {
+    "verify_passed": true,
+    "desk_equals_applier": true,
+    "reader_equals_applier": true
+   },
+   "alog": {
+    "verify_passed": true,
+    "desk_equals_applier": true,
+    "reader_equals_applier": true
+   },
+   "multi": {
+    "verify_passed": true,
+    "desk_equals_applier": true,
+    "reader_equals_applier": true
+   }
+  },
+  "tampers": {
+   "T1_byte_outside_ranges": true,
+   "T2_byte_inside_a_declared_tensor": true,
+   "T3_undeclared_tensor": true,
+   "T4_header_byte": true,
+   "T5_wrong_value": true,
+   "T6_float32_double_rounding": true,
+   "T6_planted_values": 6,
+   "T7_base_against_pins": true,
+   "T8_noop_refused": true
+  },
+  "round2": {
+   "B7_1_duplicated_key_refused": true,
+   "B7_2_saturated_overflow_fails_the_reader": true,
+   "B7_3_minimum_normal_tie_agrees": true
+  },
+  "equivalent_specs": {
+   "identities_distinct": true,
+   "effect_keys_equal": true,
+   "bytes_keys_equal": true
+  },
+  "passed": true
+ },
+ "passed": true
+}

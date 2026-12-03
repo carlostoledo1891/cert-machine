@@ -1,0 +1,35 @@
+{
+ "R1_f32_vs_struct_mismatches": 0,
+ "R2_bf16_vs_f32_bit_path_mismatches": 0,
+ "R3_bf16_roundtrip_mismatches": 0,
+ "R4_hand_cases": [
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "K_refusals_caught": {
+  "K1_off_grid": true,
+  "K2_overlap": true,
+  "K3_no_tensor_in_group": true,
+  "K4_wrong_target": true,
+  "K5_too_many": true,
+  "K6_unknown_op": true,
+  "K7_final_norm_group": true,
+  "K8_scale_as_shift": true,
+  "K9_wrong_model": true,
+  "K10_subnormal_base": true,
+  "K11_list_op": true,
+  "K12_duplicate_key": true,
+  "K13_huge_exponent": true
+ },
+ "I_identity_stable": true,
+ "R0_identity": "11b6c22f0523054d4aa7a4ca0b14a4acfab909e275f81339729edba01f07b075",
+ "R0_tensors": 48,
+ "S_data_start_single": 101400,
+ "S_names_equal": true,
+ "S_ranges_equal": true,
+ "S_all_targets_in_shard11": 305,
+ "passed": true
+}

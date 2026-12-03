@@ -1,0 +1,23 @@
+{
+  "family": "F0",
+  "model": {
+    "repo": "Qwen/Qwen3.5-27B",
+    "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+  },
+  "id": "astra-r2-1",
+  "proposer": "astra",
+  "terms": [
+    {
+      "op": "dt_shift",
+      "group": "ALL",
+      "value": "5/8"
+    },
+    {
+      "op": "gain_scale",
+      "target": "final_norm",
+      "group": "ALL",
+      "value": "21/20"
+    }
+  ],
+  "rationale": "At a 1/2 time-step shift, a 21/20 final gain gave 181 correct on dev-A and used 11.4% fewer tokens than the base. Moving the shift halfway toward 3/4 should shorten deliberation further while retaining enough checks to deliver the correct box."
+}

@@ -1,0 +1,17 @@
+{
+ "family": "F0",
+ "model": {
+  "repo": "Qwen/Qwen3.5-27B",
+  "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+ },
+ "id": "claude-r2-1",
+ "proposer": "claude",
+ "terms": [
+  {
+   "op": "dt_shift",
+   "group": "ALL",
+   "value": "1"
+  }
+ ],
+ "rationale": "The next dose on the one line the practice runs support: total tokens fell to 0.951, 0.921 and 0.876 of the base's at dt +1/4, +1/2 and +3/4, no arm scored below the base's 174 correct, and the saving sits in the re-checking that follows the first appearance of the answer (77% of the base's tokens in finished answers). Aims at W2 (extrapolated ratio about 0.84) with accuracy held; wrong if it solves fewer problems than the base or saves no more than dt +3/4."
+}

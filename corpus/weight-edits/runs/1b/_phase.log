@@ -1,0 +1,51 @@
+2026-12-02T22:13:38Z deadline 1796272390; self-delete from 1796273230 (cap US$35 at US$5.32/h)
+2026-12-02T22:14:39Z next: {"do": "fingerprint_base", "label": null, "projected_s": 180, "fingerprint": "/results/fp/fingerprint_base-0/fingerprint.json", "settings": "S32", "max_model_len": 34816}
+2026-12-02T22:14:39Z serve /w/base (base-fingerprint S32)
+2026-12-02T22:16:50Z server up in 131 s (base-fingerprint S32)
+2026-12-02T22:16:51Z K6 base: {"event": "k6", "k6": "base fingerprint recorded (S32)"}
+2026-12-02T22:16:55Z next: {"do": "arm", "label": "claude-r2-1", "projected_s": 2500, "fingerprint": "/results/arms/claude-r2-1/fingerprint.json", "settings": "S32", "max_model_len": 34816, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5, "repetition_p
+2026-12-02T22:17:06Z serve /w/cand/claude-r2-1 (claude-r2-1 S32)
+2026-12-02T22:19:07Z server up in 121 s (claude-r2-1 S32)
+2026-12-02T22:19:07Z K6 claude-r2-1: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S32 (max_tokens 32768)"}
+2026-12-02T22:42:56Z next: {"do": "arm", "label": "astra-r2-1", "projected_s": 1672, "fingerprint": "/results/arms/astra-r2-1/fingerprint.json", "settings": "S32", "max_model_len": 34816, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5, "repetition_pen
+2026-12-02T22:43:07Z serve /w/cand/astra-r2-1 (astra-r2-1 S32)
+2026-12-02T22:45:08Z server up in 121 s (astra-r2-1 S32)
+2026-12-02T22:45:09Z K6 astra-r2-1: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S32 (max_tokens 32768)"}
+2026-12-02T23:09:43Z next: {"do": "arm", "label": "claude-r2-2", "projected_s": 1695, "fingerprint": "/results/arms/claude-r2-2/fingerprint.json", "settings": "S32", "max_model_len": 34816, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5, "repetition_p
+2026-12-02T23:09:54Z serve /w/cand/claude-r2-2 (claude-r2-2 S32)
+2026-12-02T23:11:55Z server up in 121 s (claude-r2-2 S32)
+2026-12-02T23:11:55Z K6 claude-r2-2: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S32 (max_tokens 32768)"}
+2026-12-02T23:37:04Z next: {"do": "arm", "label": "astra-r2-3", "projected_s": 1715, "fingerprint": "/results/arms/astra-r2-3/fingerprint.json", "settings": "S32", "max_model_len": 34816, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5, "repetition_pen
+2026-12-02T23:37:15Z serve /w/cand/astra-r2-3 (astra-r2-3 S32)
+2026-12-02T23:39:16Z server up in 121 s (astra-r2-3 S32)
+2026-12-02T23:39:17Z K6 astra-r2-3: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S32 (max_tokens 32768)"}
+2026-12-03T00:03:27Z next: {"do": "arm", "label": "astra-r2-3-B", "projected_s": 1709, "fingerprint": "/results/arms/astra-r2-3-B/fingerprint.json", "settings": "S32", "max_model_len": 34816, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5, "repetition
+2026-12-03T00:03:38Z serve /w/cand/astra-r2-3-B (astra-r2-3-B S32)
+2026-12-03T00:05:39Z server up in 121 s (astra-r2-3-B S32)
+2026-12-03T00:05:39Z K6 astra-r2-3-B: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S32 (max_tokens 32768)"}
+2026-12-03T00:32:43Z next: {"do": "arm", "label": "R0-B", "projected_s": 1744, "fingerprint": "/results/arms/R0-B/fingerprint.json", "settings": "S32", "max_model_len": 34816, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5, "repetition_penalty": 1.0, 
+2026-12-03T00:32:54Z serve /w/cand/R0-B (R0-B S32)
+2026-12-03T00:34:55Z server up in 121 s (R0-B S32)
+2026-12-03T00:34:55Z K6 R0-B: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S32 (max_tokens 32768)"}
+2026-12-03T01:03:44Z next: {"do": "arm", "label": "claude-r1-3-B", "projected_s": 1786, "fingerprint": "/results/arms/claude-r1-3-B/fingerprint.json", "settings": "S32", "max_model_len": 34816, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5, "repetiti
+2026-12-03T01:03:55Z serve /w/cand/claude-r1-3-B (claude-r1-3-B S32)
+2026-12-03T01:05:56Z server up in 121 s (claude-r1-3-B S32)
+2026-12-03T01:05:57Z K6 claude-r1-3-B: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S32 (max_tokens 32768)"}
+2026-12-03T01:35:06Z next: {"do": "arm", "label": "base", "projected_s": 4294, "fingerprint": "/results/arms/base/fingerprint.json", "settings": "S82", "max_model_len": 83968, "weights": "base", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5, "repetition_penalty": 1.0, "max_
+2026-12-03T01:35:06Z serve /w/base (base S82)
+2026-12-03T01:37:07Z server up in 121 s (base S82)
+2026-12-03T01:37:07Z K6 base: {"event": "k6", "k6": "base fingerprint recorded (S82)"}
+{"declared": true, "why": "equal to the declared S82 (max_tokens 81920)"}
+2026-12-03T02:27:01Z next: {"do": "refingerprint_base", "label": null, "projected_s": 182, "fingerprint": "/results/fp/refingerprint_base-7/fingerprint.json", "settings": "S32", "max_model_len": 34816}
+2026-12-03T02:27:01Z serve /w/base (base-fingerprint S32)
+2026-12-03T02:28:22Z server up in 81 s (base-fingerprint S32)
+2026-12-03T02:28:22Z K6 base: {"event": "k6", "k6": "the base reproduces its fingerprint"}
+2026-12-03T02:28:27Z next: {"do": "done", "stopped": null}
+2026-12-03T02:28:27Z complete; sealing; the desk pulls, then deletes the pod (or the pod deletes itself at DEADLINE + 840 s)

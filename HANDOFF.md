@@ -11,20 +11,9 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-02 ~22:18 UTC.
+Updated 2026-12-03 ~02:29 UTC.
 
-**A POD IS BILLING: `gerb1v93gu7mss`** (weight-edits session 1b; one H200 SXM, secure, US-NC-1, catalog US$5.29/h,
-about US$5.31 billed with its disk; created 2 Dec 22:13:36 UTC; AUDIT_SHA f1621b54; ceiling US$35). It stops itself at
-its deadline, epoch 1796272390 (3 Dec 04:33:10 UTC), and deletes itself 840 s later; the desk deletes it when the phase
-is `complete`, or at the deadline + 900 s. Pull: `python3 tools/weight-edits-watch.py gerb1v93gu7mss
-corpus/weight-edits/runs/1b --deadline 1796272390` (it exits when the desk has something to do; read the RunPod
-balance at each exit and append it to `corpus/weight-edits/runs/watch-1b.log`). After the last pull: re-hash
-`_SEAL.sha256`, delete the pod, confirm 404, add its row to `corpus/weight-edits/spend.json` from the PER-POD BILLING
-READ once that read has caught up with the pod's lifetime (the balance and the billing both lag a delete by an hour
-or so: session 1a's row says US$19.33 and will settle near US$19.55; correct it and refresh the page), commit the run
-folder BEFORE grading, then `record.py dev corpus/weight-edits/runs/1a corpus/weight-edits/runs/1b`, the packets, the
-page. Then the projection for session 2 from the S82 calibration (`cost.py --bulk82 … --tail82 …`), to him, before
-any create.
+No pod is alive (session 1b's was deleted on 3 Dec at about 02:28:57 UTC, confirmed 404).
 
 ## In hand
 

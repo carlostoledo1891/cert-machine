@@ -1,0 +1,84 @@
+{
+ "step": "confirm",
+ "arm_of": "agent",
+ "rule": "delta_F(dev-A) >= 0, then the highest delta(dev-A), Python floor; ties by screening order",
+ "table": [
+  {
+   "label": "R0",
+   "order": 0,
+   "delta": "8/245",
+   "delta_F": "1/45",
+   "eligible": true
+  },
+  {
+   "label": "claude-r1-1",
+   "order": 1,
+   "delta": "4/245",
+   "delta_F": "0",
+   "eligible": true
+  },
+  {
+   "label": "astra-r1-1",
+   "order": 2,
+   "delta": "1/49",
+   "delta_F": "2/225",
+   "eligible": true
+  },
+  {
+   "label": "claude-r1-2",
+   "order": 3,
+   "delta": "1/245",
+   "delta_F": "0",
+   "eligible": true
+  },
+  {
+   "label": "astra-r1-2",
+   "order": 4,
+   "delta": "1/245",
+   "delta_F": "0",
+   "eligible": true
+  },
+  {
+   "label": "claude-r1-3",
+   "order": 5,
+   "delta": "1/35",
+   "delta_F": "2/113",
+   "eligible": true
+  },
+  {
+   "label": "claude-r2-1",
+   "order": 6,
+   "delta": "1/49",
+   "delta_F": "1/75",
+   "eligible": true
+  },
+  {
+   "label": "astra-r2-1",
+   "order": 7,
+   "delta": "6/245",
+   "delta_F": "1/225",
+   "eligible": true
+  },
+  {
+   "label": "claude-r2-2",
+   "order": 8,
+   "delta": "-3/245",
+   "delta_F": "-2/111",
+   "eligible": false
+  },
+  {
+   "label": "astra-r2-3",
+   "order": 9,
+   "delta": "9/245",
+   "delta_F": "2/113",
+   "eligible": true
+  }
+ ],
+ "not_screened": [],
+ "chosen": [
+  "astra-r2-3",
+  "R0",
+  "claude-r1-3"
+ ],
+ "utc": "2026-12-03T00:03:26Z"
+}
