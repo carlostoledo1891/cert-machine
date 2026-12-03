@@ -11,30 +11,32 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 18:15 UTC.
+Updated 2026-12-03 19:57 UTC.
 
-**A POD IS ALIVE: session 2 of the weight-edit lane, `2q686nmw6ybwe2`** (H200 SXM, US-NC-1, created 3 Dec 12:14:58
-UTC, ceiling US$51, PRICE_PER_HOUR 5.32, POD_START_EPOCH 1796300090, deadline 1796333701 = 3 Dec 21:35:01 UTC; it
-deletes itself from 21:49:01 UTC; the desk deletes it at "complete" or at 21:50:01 UTC). AUDIT_SHA c35598c1.
-- Pull: `python3 tools/weight-edits-watch.py 2q686nmw6ybwe2 corpus/weight-edits/runs/2 --deadline 1796333701
-  --max-wait 1500` (it exits at every arm change and after 25 minutes: read the balance, write the desk line in
-  `corpus/weight-edits/runs/watch-2.log`, start it again). No question to the operator holds this loop.
-- Once the base arm's "next:" line is in `_phase.log`, session 2 is spent whatever happens: NO second pod on test-1.
-- At "complete": last pull, re-hash `_SEAL.sha256` at the desk, delete (204, then get-pod 404), the spend row from
-  the settled per-pod billing read, then both graders' full controls BEFORE any test answer is graded (A5, item 8).
-- THE PACE (18:15 UTC): three arms complete, 1,000 answers each, no error (generation: the base 7,960.8 s,
-  astra-r2-3 6,400.7 s, claude-r1-3 6,300.8 s). THE FOURTH ARM STARTED: claude-r2-1, the only W2 look, was returned
-  at 18:10:22 UTC, 21,332 s after POD_START, with 12,279 s left to the deadline; it should end about 20:00 UTC.
-  Every arm of the queue has started. NOTHING is done to the pod.
-- Done while it ran: the desk's controls before any test answer is graded (A5 item 8), outputs in
-  `corpus/weight-edits/controls-before-test-1/` (e1d6142a); the probe's spend row (US$0.17; the lane's billed total
-  is US$58.29); the lane page refreshed at each arm's end (the records tool reads A4's ceiling; A5 in plain words).
-  At "complete" the next command is `python3 -I instruments/weight-edits/record.py test --finalists
-  corpus/weight-edits/FINALISTS.json --run2 corpus/weight-edits/runs/2 --out certs/weight-edits-test.json`.
-- Safety pulls on GitHub runners: 47103786333 (to about 18:05 UTC) and 47147101869 (to about 21:58 UTC).
-- The Mac is on AC since about 13:40 UTC (it was on battery at the create): AC and an open lid until 22:00 UTC; a `caffeinate` runs until 22:15.
+No pod is alive (session 2's was deleted on 3 Dec at about 19:53:00 UTC: 204, then 404; list-pods empty).
 
-**test-1 IS UNLOCKED** (his, 3 Dec 12:11 UTC) and checked at the desk (step (c) under "In hand").
+**SESSION 2 IS DONE AND RECORDED: NO FINALIST PASSED ON SEALED SET 1.** `certs/weight-edits-test.json` (14821007,
+sha256 6a51a86f…), written after the run folder (37c04351) and the desk's controls (e1d6142a) were committed.
+- The run: four arms, 1,000 answers each, no error, none refused; every integrity row passes (P1, P2, K6, the engine,
+  the seal of 69 files, the code list, the declared settings, G0, G2); the two graders differ on no answer.
+- Correct of 1,000: the unedited model 773, astra-r2-3 765, claude-r1-3 769, claude-r2-1 767.
+- The three looks: W1 astra-r2-3 REFUSED (W-a: 2.30 points behind under the adverse reading, 10 up and 33 down);
+  W1 claude-r1-3 REFUSED (W-a: 1.80 points behind, 12 up and 30 down); W2 claude-r2-1 REFUSED (the harm check E-a:
+  10 up and 27 down, p = 0.0038; its 17% fewer tokens are COMPUTED and carry no claim). Nothing is REFUTED (under the
+  reverse reading no edit is behind). The public words are the rules': "did not pass", with the failed condition.
+- By the rules: nobody qualifies for session 3, so it does not run and test-2 STAYS SEALED (never unlock it for this
+  stage); the paper's authors are invited only for a result that passes the bar, so there is no invitation.
+- OWED NOW: (1) session 2's spend row in `corpus/weight-edits/spend.json` from the SETTLED per-pod billing read
+  (pod 2q686nmw6ybwe2; at 19:57 UTC the read held 12:00 to 19:00 only, US$35.62; expect about US$40.3); (2) then the
+  lane page with the outcome (`node tools/weight-edits-live-records.js --log "…"`, `node
+  tools/build-weight-edits-live.js`, `make page`): the records tool refuses until the spend row exists; READ the page's
+  outcome words before pushing, they are printed for the first time; (3) `ots upgrade` on the pending proofs.
+- HIS, after the page: whether and when the page is listed (the heads-up e-mail to the paper's first author is
+  drafted for that day, he sends), and what the lane does next. A further stage needs new sealed sets and its own
+  error budget, and every sentence about it says how many stages ran before it.
+- For a next run at S82: the calibration's "bulk" read low (5.512 s per answer from 245 problems; the base arm of
+  1,000 measured 6.326 s, the three edits less: the session's mean was 5.25 s). Session 2 cost about US$40 of its
+  US$51 ceiling and every arm started, but the base arm ran 3% over its projection.
 
 ## In hand
 
