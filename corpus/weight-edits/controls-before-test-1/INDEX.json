@@ -1,0 +1,69 @@
+{
+ "what": "the desk's controls before any test-1 answer is graded (amendment A5, item 8): both graders' full controls, both answer rules' controls with the slow case, the recorder's controls and the known G2 vector, with their outputs",
+ "ran_utc": "2026-12-03T17:23Z to 17:25Z",
+ "when": "while session 2's pod was generating its third arm; no test-1 answer had been graded, and no response file of the session had been read by a grader",
+ "code_list_sha256": "899da25c5e1c7489acd2b6c0eb16262d7cd629a88ce6518b70db620261f794a0",
+ "code_files_equal_to_the_list": true,
+ "node": "v24.14.1",
+ "python": "Python 3.9.6",
+ "runs": [
+  {
+   "file": "answer-rule-py-selftest-slow.out",
+   "command": "answer_rule.selftest(slow=True) (python3 -I)",
+   "what": "the answer rule's planted controls in Python, the 10 s timeout case included",
+   "exit": 0,
+   "sha256": "7c285453dad4dd7eea83080472fa470f493baabe7cec082dd1b56d7478bc2895"
+  },
+  {
+   "file": "answer-rule-js-selftest-full.out",
+   "command": "node instruments/weight-edits/answer_rule.js --selftest",
+   "what": "the answer rule's planted controls in JavaScript, in full (no --fast)",
+   "exit": 0,
+   "sha256": "f75ce1b8ea2b78f6908ca5122cd22e818a67301504f06752b9b95b2dfe12767b"
+  },
+  {
+   "file": "grade3-py-selftest.out",
+   "command": "grade3.selftest() (python3 -I, instruments/qwen-self-rewriting/stage3)",
+   "what": "the Python grader's own K3 controls",
+   "exit": 0,
+   "sha256": "3f1e79873e6951559e7d646cdb191f3a5ae7a89d1f6f4e1867b92868f8c13379"
+  },
+  {
+   "file": "grade3-js-selftest.out",
+   "command": "node instruments/qwen-self-rewriting/stage3/grade3.js --selftest",
+   "what": "the JavaScript grader's own K3 controls",
+   "exit": 0,
+   "sha256": "6d5552ce54f7518e010c32b8e1d00055b058cb5b525311139ae5c04eb0448b9c"
+  },
+  {
+   "file": "selftest-rule.out",
+   "command": "python3 -I instruments/weight-edits/selftest.py rule --slow",
+   "what": "both answer rules through the lane's selftest, slow case included",
+   "exit": 0,
+   "sha256": "05dc3704c9a2538bad09198602b03af322f46ab73d9cbd9ad9fc8c1b54e11a37"
+  },
+  {
+   "file": "selftest-record.out",
+   "command": "python3 -I instruments/weight-edits/selftest.py record --slow",
+   "what": "the recorder on planted runs: every verdict row, the integrity table, the looks, the session-3 list",
+   "exit": 0,
+   "sha256": "aa54ff1702dba37012a3e23894d06066722cbfc0a2d6df028160c83e59808e25"
+  },
+  {
+   "file": "record-selftest-g2.out",
+   "command": "python3 -I instruments/weight-edits/record.py selftest-g2",
+   "what": "the known G2 vector through stats3.js",
+   "exit": 0,
+   "sha256": "d20b57cce30ee3d537ce64d63f8e455b27ef0bf21cf10b3dace24cf3a8044ba2"
+  },
+  {
+   "file": "selftest-all-slow.out",
+   "command": "python3 -I instruments/weight-edits/selftest.py all --slow",
+   "what": "REFUSED, as it must after the unlock: its plan part builds a dev session and the planner refuses one after the freeze or test-1's unlock (B3-2). The parts that concern grading were run one by one, above",
+   "exit": 1,
+   "sha256": "bd4ec502ded8e644a62eeb006124acc1fea78a56db7fb95d817141c456640c8d",
+   "note": "its file holds the refusal's own line (stderr) and the exit"
+  }
+ ],
+ "passed": true
+}
