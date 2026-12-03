@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 ~05:34 UTC.
+Updated 2026-12-03 ~07:02 UTC.
 
 No pod is alive (session 1c's was deleted on 3 Dec at about 05:32:31 UTC, confirmed 404).
 
@@ -65,11 +65,12 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
      By the fixed rules: accuracy finalists astra-r2-3 and claude-r1-3 (both agent arm; the self arm has none: its
      confirmed candidate's dev-B delta is not above 0); efficiency finalist claude-r2-1. Session 2's queue: the base,
      astra-r2-3, claude-r1-3, claude-r2-1 (four arms, three looks on test-1).
-     OWED BY THE DESK: 1c's spend row from the settled per-pod billing read (created 02:32:18, deleted 05:32:31;
-     about US$16.0), then the page refresh.
+     Billed: 1c US$15.96 of US$28 (settled read). The practice stage cost US$58.12 of its US$95 ceiling (1a 19.55,
+     1b 22.61, 1c 15.96); balance about US$101 (3 Dec 07:00 UTC, no pod). The page is refreshed (freeze waiting).
      THE FREEZE WAITS FOR HIM: `record.py finalists` leaves `replayer_order: ["the paper's authors", null]` and the
      rules want one NAMED outside replayer ("someone who has independently re-run our kits before") in FINALISTS.json
-     before the commit. Ask him in the popup. Then: `python3 -I instruments/weight-edits/record.py finalists --dev
+     before the commit. Asked in the popup on 3 Dec 06:25 UTC (three names from corpus/recognition.json offered);
+     his answer: "Wait, I will name someone". When he gives the name: `python3 -I instruments/weight-edits/record.py finalists --dev
      certs/weight-edits-dev.json --out corpus/weight-edits/FINALISTS.json`, set the name, `ots stamp`, commit, push;
      Astra reads FINALISTS.json (`notes/astra-cli/run-astra.sh`), its findings published with our answers; a dated
      amendment states session 2's ceiling (the re-costed projection × 1.10: about US$50 for four arms at US$10.74 each

@@ -14,26 +14,26 @@
   "linear_attention_layers": 48
  },
  "sealed_on": "2026-12-01",
- "newest_event_utc": "2026-12-03T02:32:09Z",
- "as_of": "2026-12-03T03:33:33Z",
+ "newest_event_utc": "2026-12-03T05:33:27Z",
+ "as_of": "2026-12-03T05:33:27Z",
  "now": {
-  "stage": "screen-1c",
-  "n": 6,
-  "title": "Practice run 1c",
-  "state": "running",
-  "waits_on": null,
-  "runs_on": "one rented GPU, started at 02:32 UTC on 3 December 2026; it stops itself by 07:32 UTC on 3 December 2026 at the latest. Nothing it produces is graded until the session has ended"
+  "stage": "freeze",
+  "n": 7,
+  "title": "Freeze finalists",
+  "state": "waiting",
+  "waits_on": "the finalists’ list, committed and stamped",
+  "runs_on": null
  },
  "counts": {
   "stages": 10,
-  "done": 5,
-  "running": 1,
-  "waiting": 0,
-  "not_started": 4,
+  "done": 6,
+  "running": 0,
+  "waiting": 1,
+  "not_started": 3,
   "not_needed": 0,
   "sessions": 5,
-  "sessions_recorded": 2,
-  "sessions_running": 1
+  "sessions_recorded": 3,
+  "sessions_running": 0
  },
  "sealed": [
   {
@@ -405,9 +405,9 @@
    "plain": "The unedited model is shown the same practice results and proposes edits to its own weights, in two rounds. Up to five of them are screened like any other edit.",
    "kind": "computed",
    "kind_why": "practice numbers are computed and decide nothing",
-   "state": "running",
+   "state": "done",
    "waits_on": null,
-   "runs_on": "one rented GPU, started at 02:32 UTC on 3 December 2026; it stops itself by 07:32 UTC on 3 December 2026 at the latest. Nothing it produces is graded until the session has ended",
+   "runs_on": null,
    "evidence": [
     "certs/weight-edits-dev.json"
    ]
@@ -422,8 +422,8 @@
    "plain": "A fixed rule picks at most three agent edits and one of the model’s own for the accuracy claim, and at most one edit for the token claim. The list is committed and stamped before any sealed problem is opened, and is never changed.",
    "kind": "chosen",
    "kind_why": "the finalists are picked by a fixed rule on practice numbers, which decide nothing",
-   "state": "not started",
-   "waits_on": null,
+   "state": "waiting",
+   "waits_on": "the finalists’ list, committed and stamped",
    "runs_on": null,
    "evidence": [
     "corpus/weight-edits/FINALISTS.json"
@@ -698,8 +698,8 @@
    "hours": "4.71",
    "estimate_usd": "24.91",
    "ceiling_usd": 28,
-   "state": "running",
-   "spent_usd": null
+   "state": "recorded",
+   "spent_usd": 15.96
   },
   {
    "id": "2",
@@ -908,16 +908,16 @@
   },
   {
    "id": "1c",
-   "state": "running",
+   "state": "ended",
    "manifest": "corpus/weight-edits/sessions/1c.json",
    "ceiling_usd": 28,
    "price_usd_per_hour": 5.32,
    "started_utc": "2026-12-03T02:32:09Z",
    "deadline_utc": "2026-12-03T07:32:56Z",
-   "read_utc": "2026-12-03T03:33:33Z",
-   "phase": "arm self-S1-619ab3bfc340: starting the server",
-   "phase_words": "loading the model for the run of the edit self-S1-619ab3bfc340",
-   "current": "self-S1-619ab3bfc340",
+   "read_utc": "2026-12-03T05:32:26Z",
+   "phase": "complete",
+   "phase_words": "the session ran to its end",
+   "current": null,
    "arms": [],
    "arms_n": 0,
    "arms_finished": 0,
@@ -931,12 +931,12 @@
   "program_ceiling_usd": 262,
   "program_all_five_usd": 370,
   "per_further_finalist_usd": 27,
-  "spent_usd": 42.16,
-  "machines_recorded": 2,
+  "spent_usd": 58.12,
+  "machines_recorded": 3,
   "spend_file": "corpus/weight-edits/spend.json",
   "runs_recorded": 3,
-  "running": 1,
-  "spend_note": "the sum of the billed charges in corpus/weight-edits/spend.json; a rented machine is running, and its charge is recorded when it is deleted"
+  "running": 0,
+  "spend_note": "the sum of the billed charges in corpus/weight-edits/spend.json"
  },
  "words": {
   "w1_label": "passes our bar",
@@ -1149,11 +1149,11 @@
   },
   {
    "file": "certs/weight-edits-dev.json",
-   "sha256_12": "4966b88d89b9"
+   "sha256_12": "6ad1300b9264"
   },
   {
    "file": "corpus/weight-edits/spend.json",
-   "sha256_12": "0a24ddc11239"
+   "sha256_12": "d267545eb6c6"
   },
   {
    "file": "corpus/weight-edits/sessions/1a.json",
