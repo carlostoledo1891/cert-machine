@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 14:36 UTC.
+Updated 2026-12-03 16:29 UTC.
 
 **A POD IS ALIVE: session 2 of the weight-edit lane, `2q686nmw6ybwe2`** (H200 SXM, US-NC-1, created 3 Dec 12:14:58
 UTC, ceiling US$51, PRICE_PER_HOUR 5.32, POD_START_EPOCH 1796300090, deadline 1796333701 = 3 Dec 21:35:01 UTC; it
@@ -19,19 +19,15 @@ deletes itself from 21:49:01 UTC; the desk deletes it at "complete" or at 21:50:
 - Pull: `python3 tools/weight-edits-watch.py 2q686nmw6ybwe2 corpus/weight-edits/runs/2 --deadline 1796333701
   --max-wait 1500` (it exits at every arm change and after 25 minutes: read the balance, write the desk line in
   `corpus/weight-edits/runs/watch-2.log`, start it again). No question to the operator holds this loop.
-- Safety pull on a GitHub runner: run 47103786333 (21,000 s, ends about 18:05 UTC). START A SECOND ONE BEFORE IT
-  ENDS: `gh workflow run weight-edits-pull.yml -f pod=2q686nmw6ybwe2 -f session=2 -f seconds=14500`.
 - Once the base arm's "next:" line is in `_phase.log`, session 2 is spent whatever happens: NO second pod on test-1.
 - At "complete": last pull, re-hash `_SEAL.sha256` at the desk, delete (204, then get-pod 404), the spend row from
   the settled per-pod billing read, then both graders' full controls BEFORE any test answer is graded (A5, item 8).
-- THE PACE (14:35 UTC): the base arm is complete, 1,000 answers, no error, 7,960.8 s of generation (the planner
-  projected 7,848 s for the step and it took 8,101 s). The planner's measured S82 bulk is 6.326 s per answer against
-  the calibration's 5.512 s (1b's 245 problems: its "bulk" divides by answers that finished in the tail, so it reads
-  low for 1,000). The second arm (astra-r2-3) was returned at 14:33:56 UTC, projection 8,814 s. The fourth arm
-  (claude-r2-1, the only W2 look) starts only if arms two and three average about 8,060 s of generation or less: a
-  coin toss. If it does not start it is REFUSED on resources and named, for good ("Once means once"; A5 item 4).
-  NOTHING is done to the pod: after the unlock only a ceiling may change by amendment, and this pod's deadline is
-  fixed in its environment.
+- THE PACE (16:27 UTC): two arms complete, 1,000 answers each, no error: the base in 7,960.8 s of generation,
+  astra-r2-3 in 6,400.7 s. The planner's measured S82 bulk is 5.546 s per answer. The third arm (claude-r1-3) was
+  returned at 16:22:58 UTC, 14,888 s after POD_START. The fourth arm (claude-r2-1, the only W2 look) starts if the
+  third takes about 9,700 s of generation or less; if it does not start it is REFUSED on resources and named, for
+  good. NOTHING is done to the pod.
+- Safety pulls on GitHub runners: 47103786333 (to about 18:05 UTC) and 47147101869 (to about 21:58 UTC).
 - The Mac is on AC since about 13:40 UTC (it was on battery at the create): AC and an open lid until 22:00 UTC; a `caffeinate` runs until 22:15.
 
 **test-1 IS UNLOCKED** (his, 3 Dec 12:11 UTC) and checked at the desk (step (c) under "In hand").
