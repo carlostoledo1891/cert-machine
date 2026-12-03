@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 22:46 UTC.
+Updated 2026-12-03 23:10 UTC.
 
 No pod is alive (session 2's was deleted on 3 Dec at about 19:53:00 UTC: 204, then 404; list-pods empty).
 
@@ -43,18 +43,31 @@ sha256 6a51a86f…), written after the run folder (37c04351) and the desk's cont
 
 ## In hand
 
-**Gaia DR4** (ESA's release of 2 Dec 2026; the operator's go on a scout, 3 Dec). SCOUTED, NOTHING BUILT, waits on his
-go. The scout's note, its archive reader and every table it pulled (pinned by sha256) are in the private folder
-`notes/gaia-dr4-scout-2026-12-03/`; the four rows are in `corpus/targets.json` (`node tools/targets.js gaia`).
-- The plan it returned, in order: (1) the 126 black-hole rows of `gaiadr4.bh_two_body_orbit`, decided row by row
-  (OPEN, 2–3 days, US$0); (2) Gaia's orbits for already-known RV planets, the row's two mass routes against each
-  other (OPEN, 3–4 days; the catalogue paper could not be read and may already say it); (3) the nearby stars'
-  accelerations are OCCUPIED by the release paper (arXiv:2612.03619; AP Col is in its Table 9); (4) asteroid moons
-  wait for their paper.
+**Gaia DR4, the black holes** (ESA's release of 2 Dec 2026; the operator's go on the scout and then "Go on the black
+holes", 3 Dec). IN HAND, about a third built; no pod, US$0.
+- The audit: the 126 rows of `gaiadr4.bh_two_body_orbit`, the paper (arXiv:2612.04279v1) and ESA's story page,
+  decided for agreement of their printed numbers. We do not decide whether anything is a black hole.
+- Done and pushed: the rules before any decider (`corpus/gaia-dr4-bh/PREREG.md`, amendment A1 after the first
+  results and before its rows), the pinned tables (`corpus/gaia-dr4-bh/pulls/`, CC BY-NC 3.0 IGO: non-commercial),
+  two deciders with no shared code (`instruments/gaia-bh/decide.py`; `decide.js` written by a clean-room agent from
+  the rules alone), `compare.py` (649 values equal on C1 to C6).
+- What stands, both deciders: C1 the mass function, 119 of 119; C3 "more than twice the star", 26 of 26, and "more
+  than 5 Suns" 25 with Gaia-BH13 REFUSED (printed 4.93 to 7.57); R3 REFUTED by Gaia-BHOI-027 (e = 0.9895, level 2);
+  K2 REFUTED (archive 26 / 29 / 71, the paper's own numbers 26 / 28 / 72); ESA's "100 candidates" = 29 + 71.
+- One decider so far (A1's rows; the agent is extending decide.js): C2s 8 of 8 (the combined-orbit masses follow the
+  radial velocities); C2x: the two printed mass functions are disjoint in 7 of the 19 combined rows (solid: BH1,
+  BH2, BH12; uncertain: -041, -075, -123; refuted: -078); C6a 120 of 120.
+- NEXT, in order: (1) `python3 -I instruments/gaia-bh/compare.py` once decide.js is extended, commit its output;
+  (2) C7, the paper's Table 1 against the archive (an amendment adds it to SPEC.md first); (3) the record
+  `certs/gaia-dr4-bh.json` with its shelf row and a battery row; (4) the page, born from the template, UNLISTED
+  until he has read it; (5) the targets row. Any post or message to the authors is his.
+- State of the scout (updated 3 Dec 23:10 UTC): the pulled tables and the papers' text are in the private folder
+  `notes/gaia-dr4-scout-2026-12-03/`; the four rows are in `corpus/targets.json`. Known planets (OPEN) is the
+  episode after this one; the nearby stars are OCCUPIED by arXiv:2612.03619; asteroid moons wait for their paper.
 - A first look that did NOT hold, kept so nobody repeats it: 58 known planets read as too heavy from `m2_lower`
   alone; over Gaia's printed 3-sigma inclination box only one stays above 13 MJup (HD 141937, known since 2021).
 - Another session (GPT, the operator's) may be editing this repository: this session claimed `HANDOFF.md`,
-  `corpus/targets.json` and the scout folder; ask him which files the other one holds before touching anything else.
+  `corpus/targets.json`, the scout folder, `corpus/gaia-dr4-bh/` and `instruments/gaia-bh/`; ask him which files the other one holds before touching anything else.
 
 
 **Weight-edit lane** (CLOSED on 3 Dec at "did not pass": the block at the top of this page has the result; what follows is its history). We are the claimant:
