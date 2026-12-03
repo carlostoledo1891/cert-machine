@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 ~05:32 UTC.
+Updated 2026-12-03 ~05:34 UTC.
 
 No pod is alive (session 1c's was deleted on 3 Dec at about 05:32:31 UTC, confirmed 404).
 
@@ -58,10 +58,23 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
      From 1b's S82 calibration (245 answers in 2,985 s, none cut; bulk 5.512 s per answer, tail 1,635 s by cost.py's
      definition): `cost.py --price 5.32 --bulk82 5.512 --tail82 1635` gives US$10.74 per 1,000-problem arm, so session
      2 costs about US$45.6 with four arms or US$56.4 with five (ceilings with the 10% margin: about US$50 and US$62).
-     Session 1c (his pick, 2 Dec: straight after 1b, overnight): manifest `corpus/weight-edits/sessions/1c.json`
-     (ceiling US$28; rehearsed at the desk at US$0). After 1c: record, `record.py finalists` → `FINALISTS.json`,
-     stamp, push, Astra reads it. Then STOP for him: the projection for session 2 from 1b's S82 calibration (the
-     base on dev-B at S82: 245 answers in 2,985 s) and the top-up it needs, in the popup; and his unlock of test-1.
+     Session 1c is DONE (3 Dec 02:32 → 05:32 UTC, the self arm): two self-proposal rounds (3 + 2 slots), five self
+     candidates screened on dev-A, the pod's choice (self-S1-619ab3bfc340) confirmed on dev-B; no arm refused; the seal
+     clean (134 files); run folder `corpus/weight-edits/runs/1c/`. `certs/weight-edits-dev.json` holds all three
+     sessions (integrity rows pass everywhere; the desk's choices equal the pod's). THE PRACTICE STAGE IS OVER.
+     By the fixed rules: accuracy finalists astra-r2-3 and claude-r1-3 (both agent arm; the self arm has none: its
+     confirmed candidate's dev-B delta is not above 0); efficiency finalist claude-r2-1. Session 2's queue: the base,
+     astra-r2-3, claude-r1-3, claude-r2-1 (four arms, three looks on test-1).
+     OWED BY THE DESK: 1c's spend row from the settled per-pod billing read (created 02:32:18, deleted 05:32:31;
+     about US$16.0), then the page refresh.
+     THE FREEZE WAITS FOR HIM: `record.py finalists` leaves `replayer_order: ["the paper's authors", null]` and the
+     rules want one NAMED outside replayer ("someone who has independently re-run our kits before") in FINALISTS.json
+     before the commit. Ask him in the popup. Then: `python3 -I instruments/weight-edits/record.py finalists --dev
+     certs/weight-edits-dev.json --out corpus/weight-edits/FINALISTS.json`, set the name, `ots stamp`, commit, push;
+     Astra reads FINALISTS.json (`notes/astra-cli/run-astra.sh`), its findings published with our answers; a dated
+     amendment states session 2's ceiling (the re-costed projection × 1.10: about US$50 for four arms at US$10.74 each
+     plus the fixed part); then HIS unlock of test-1 (`bash instruments/weight-edits/unseal.sh test-1`, every agent
+     session closed), the desk's checks and commit of test-1, and session 2's create.
   3. The lane page `/weight-edits/` is live but UNLISTED (his go, 2 Dec 19:04 UTC): not in the sitemap, the reports
      index or any hub. Refresh it when the lane's state moves: `node tools/weight-edits-live-records.js` (add
      `--log "…"` only when a stage, a count, a seal or the billed total changed), `node tools/build-weight-edits-live.js`,
