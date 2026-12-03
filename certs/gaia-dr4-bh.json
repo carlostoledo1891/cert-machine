@@ -1,0 +1,839 @@
+{
+ "what": "the Gaia DR4 black-hole audit: the 126 rows of gaiadr4.bh_two_body_orbit, the paper arXiv:2612.04279v1 and ESA's story page, decided for the agreement of their printed numbers. It does not decide whether any object is a black hole.",
+ "generated_utc": "2026-12-03T23:12:36Z",
+ "claim_maker": "Gaia Collaboration (ESA/Gaia/DPAC)",
+ "rules": {
+  "file": "corpus/gaia-dr4-bh/PREREG.md",
+  "sha256": "d5f7352b360b8f22d3072de72be3fbee4c7a1150a38d6e91bcc6c756b6560229",
+  "amendments": [
+   "A1"
+  ]
+ },
+ "inputs": {
+  "tables": {
+   "bh_two_body_orbit": {
+    "rows": 126,
+    "fetched_utc": "2026-12-03T23:00:33Z",
+    "sha256": "6ba3651ddc7bd398faa4b2f440baebd3bec39e28abdf17abfa95f1d2dd9da56d"
+   },
+   "columns": {
+    "rows": 244,
+    "fetched_utc": "2026-12-03T23:01:08Z",
+    "sha256": "8f9f084b271a23021a36dc8480392ba7395c3fc4695600bb5a0547aad9bd0a0b"
+   },
+   "nss_masses": {
+    "rows": 117,
+    "fetched_utc": "2026-12-03T23:00:55Z",
+    "sha256": "dc8b58aa3996b2f10d5e341737bda593e169554058379c310bf6e6c5086ba00b"
+   },
+   "nss_two_body_orbit": {
+    "rows": 133,
+    "fetched_utc": "2026-12-03T23:00:41Z",
+    "sha256": "0342b57edea3c173dacc0f216bc630515689a9ce7d241fdf25eb5d0060b337a7"
+   },
+   "nss_two_body_orbit_supp": {
+    "rows": 1,
+    "fetched_utc": "2026-12-03T23:00:48Z",
+    "sha256": "5fa7bb8bf3842c1f234e80d24496c229e03a191740f1e2ecae537b81bef04f36"
+   },
+   "spurious_signal": {
+    "rows": 126,
+    "fetched_utc": "2026-12-03T23:01:01Z",
+    "sha256": "0eb7f7dff631b02e4d837fb3803c37d619a0a9483fea3a6b7ec41f1110156680"
+   }
+  },
+  "texts": [
+   {
+    "id": "paper",
+    "url": "https://arxiv.org/html/2612.04279v1",
+    "fetched_utc": "2026-12-03T22:58:58Z",
+    "sha256": "6840670a4c787c8ef23a06a3809723118850343c844f58214e0dea79946c07d4"
+   },
+   {
+    "id": "datamodel",
+    "url": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_performance_verification/ssec_dm_bh_two_body_orbit.html",
+    "fetched_utc": "2026-12-03T22:59:01Z",
+    "sha256": "4f2bd913fac4fb8379de881e73d9a468aa1c2c9d37bfa710a7394a6ed1087bd6"
+   },
+   {
+    "id": "esa-story",
+    "url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
+    "fetched_utc": "2026-12-03T22:59:03Z",
+    "sha256": "b6ad9655b70bac0c84dade3fafe8ad4869958d914847e66ea3348b7bce4b91a9"
+   },
+   {
+    "id": "licence",
+    "url": "https://www.cosmos.esa.int/web/gaia-users/license",
+    "fetched_utc": "2026-12-03T23:02:02Z",
+    "sha256": "ce26e60d2c31c6d2da76209d57a6f6352fb2baa33b403038a9ed6fb4a433c383"
+   }
+  ],
+  "licence": "CC BY-NC 3.0 IGO (corpus/gaia-dr4-bh/LICENSE.md)"
+ },
+ "deciders": {
+  "python": {
+   "file": "instruments/gaia-bh/decide.py",
+   "sha256": "1bd3b694ffaeae117d4badd8c32f4f0ef8e1c57884a2816db77e1fd52b68ed98"
+  },
+  "javascript": {
+   "file": "instruments/gaia-bh/decide.js",
+   "sha256": "702b509c8b0f3e4a0e78694d99a68b26ca7783fbb464b22d73bb91d8b55c473a"
+  },
+  "outputs_equal": true,
+  "output_sha256": {
+   "python": "e9019a1319c230e47c328e98ce569cd6ab0997d0ae46cff21cfde84d8e852fdf",
+   "javascript": "e9019a1319c230e47c328e98ce569cd6ab0997d0ae46cff21cfde84d8e852fdf"
+  }
+ },
+ "readings": {
+  "numbers": "the exact decimal printed, as a rational",
+  "year_days": "365.25",
+  "corrected_parallax": "parallax - tentative_parallax_bias",
+  "printed_bounds": "16th and 84th percentiles, as the documentation states"
+ },
+ "rows": {
+  "total": 126,
+  "by_level": {
+   "solid": 26,
+   "uncertain": 29,
+   "refuted_or_unreliable": 71
+  },
+  "by_solution_type": {
+   "AstroSpectroSB1": [
+    8,
+    10,
+    1
+   ],
+   "Orbital": [
+    18,
+    17,
+    65
+   ],
+   "SB1": [
+    0,
+    2,
+    5
+   ]
+  }
+ },
+ "checks": {
+  "C1": {
+   "what": "the printed astrometric mass function against the paper's Eq. 1, (a0 / corrected parallax)^3 / P^2, computed exactly from the row's printed orbit",
+   "counts": {
+    "CERTIFIED": 119,
+    "REFUTED": 0,
+    "REFUSED": 0
+   },
+   "rows_decided": 119,
+   "not_certified": []
+  },
+  "C2": {
+   "what": "the printed mass of the dark companion against the enclosure that the row's astrometric mass function and luminous mass give when the companion emits no light",
+   "counts": {
+    "CERTIFIED": 20,
+    "REFUTED": 6,
+    "REFUSED": 0
+   },
+   "rows_decided": 26,
+   "by_solution_type": {
+    "Orbital": {
+     "CERTIFIED": 18,
+     "REFUTED": 0,
+     "REFUSED": 0
+    },
+    "AstroSpectroSB1": {
+     "CERTIFIED": 2,
+     "REFUTED": 6,
+     "REFUSED": 0
+    }
+   },
+   "not_certified": [
+    {
+     "id": "Gaia-BHOI-001",
+     "name": "Gaia-BH1",
+     "source_id": "4373465352415301632",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "REFUTED",
+     "side": "below",
+     "enclosure": [
+      "8.894179",
+      "9.657487"
+     ],
+     "printed": {
+      "m1": "0.93059355",
+      "m1_lower": "0.8511851",
+      "m1_upper": "1.0113751",
+      "m2": "8.687158",
+      "m2_lower": "8.487028",
+      "m2_upper": "8.888853",
+      "mass_function_astro": "7.6632943",
+      "mass_function_astro_lower": "7.40835",
+      "mass_function_astro_upper": "7.9132733"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-002",
+     "name": "Gaia-BH2",
+     "source_id": "5870569352746779008",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "REFUTED",
+     "side": "above",
+     "enclosure": [
+      "8.018242",
+      "8.683260"
+     ],
+     "printed": {
+      "m1": "0.96510464",
+      "m1_lower": "0.9093477",
+      "m1_upper": "1.020868",
+      "m2": "8.894641",
+      "m2_lower": "8.741115",
+      "m2_upper": "9.048547",
+      "mass_function_astro": "6.653158",
+      "mass_function_astro_lower": "6.467986",
+      "mass_function_astro_upper": "6.9524093"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-003",
+     "name": "Gaia-BH3",
+     "source_id": "4318465066420528000",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "REFUTED",
+     "side": "below",
+     "enclosure": [
+      "31.188158",
+      "32.970253"
+     ],
+     "printed": {
+      "m1": "0.8072391",
+      "m1_lower": "0.75330245",
+      "m1_upper": "0.86197734",
+      "m2": "31.10715",
+      "m2_lower": "30.504982",
+      "m2_upper": "31.726673",
+      "mass_function_astro": "30.039799",
+      "mass_function_astro_lower": "29.734432",
+      "mass_function_astro_upper": "31.311623"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-012",
+     "name": "Gaia-BH12",
+     "source_id": "2898663433685425024",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "REFUTED",
+     "side": "below",
+     "enclosure": [
+      "9.849334",
+      "10.359733"
+     ],
+     "printed": {
+      "m1": "1.1452377",
+      "m1_lower": "1.0567174",
+      "m1_upper": "1.2355285",
+      "m2": "9.395685",
+      "m2_lower": "8.981961",
+      "m2_upper": "9.817055",
+      "mass_function_astro": "8.150253",
+      "mass_function_astro_lower": "8.033144",
+      "mass_function_astro_upper": "8.269601"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-017",
+     "name": "Gaia-BH17",
+     "source_id": "4306674419080509312",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "REFUTED",
+     "side": "below",
+     "enclosure": [
+      "8.700500",
+      "10.323810"
+     ],
+     "printed": {
+      "m1": "2.1755185",
+      "m1_lower": "2.156184",
+      "m1_upper": "2.372732",
+      "m2": "7.8150897",
+      "m2_lower": "6.5231714",
+      "m2_upper": "9.285013",
+      "mass_function_astro": "6.0673285",
+      "mass_function_astro_lower": "5.587767",
+      "mass_function_astro_upper": "6.8257294"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-026",
+     "name": "Gaia-BH26",
+     "source_id": "6905816175086865792",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "REFUTED",
+     "side": "below",
+     "enclosure": [
+      "8.488412",
+      "8.762280"
+     ],
+     "printed": {
+      "m1": "0.8343109",
+      "m1_lower": "0.8127614",
+      "m1_upper": "0.85608613",
+      "m2": "8.129649",
+      "m2_lower": "7.335252",
+      "m2_upper": "8.998153",
+      "mass_function_astro": "7.169593",
+      "mass_function_astro_lower": "7.0697474",
+      "mass_function_astro_upper": "7.2719145"
+     }
+    }
+   ]
+  },
+  "C2s": {
+   "what": "the same, with the row's spectroscopic mass function (inclination taken out) in place of the astrometric one; the combined-orbit rows only (amendment A1)",
+   "counts": {
+    "CERTIFIED": 8,
+    "REFUTED": 0,
+    "REFUSED": 0
+   },
+   "rows_decided": 8,
+   "rows": [
+    {
+     "id": "Gaia-BHOI-001",
+     "name": "Gaia-BH1",
+     "source_id": "4373465352415301632",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "CERTIFIED",
+     "enclosure": [
+      "8.408035",
+      "8.971341"
+     ],
+     "enclosure_astro": [
+      "8.894179",
+      "9.657487"
+     ],
+     "printed": {
+      "m2": "8.687158"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-002",
+     "name": "Gaia-BH2",
+     "source_id": "5870569352746779008",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "CERTIFIED",
+     "enclosure": [
+      "8.681825",
+      "9.109463"
+     ],
+     "enclosure_astro": [
+      "8.018242",
+      "8.683260"
+     ],
+     "printed": {
+      "m2": "8.894641"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-003",
+     "name": "Gaia-BH3",
+     "source_id": "4318465066420528000",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "CERTIFIED",
+     "enclosure": [
+      "30.410061",
+      "31.818500"
+     ],
+     "enclosure_astro": [
+      "31.188158",
+      "32.970253"
+     ],
+     "printed": {
+      "m2": "31.10715"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-004",
+     "name": "Gaia-BH4",
+     "source_id": "6081751760764752640",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "CERTIFIED",
+     "enclosure": [
+      "7.976819",
+      "9.030028"
+     ],
+     "enclosure_astro": [
+      "5.401642",
+      "10.172800"
+     ],
+     "printed": {
+      "m2": "8.290957"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-012",
+     "name": "Gaia-BH12",
+     "source_id": "2898663433685425024",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "CERTIFIED",
+     "enclosure": [
+      "8.875974",
+      "9.925537"
+     ],
+     "enclosure_astro": [
+      "9.849334",
+      "10.359733"
+     ],
+     "printed": {
+      "m2": "9.395685"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-015",
+     "name": "Gaia-BH15",
+     "source_id": "4144158418573343744",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "CERTIFIED",
+     "enclosure": [
+      "35.508593",
+      "39.326443"
+     ],
+     "enclosure_astro": [
+      "33.084409",
+      "46.481369"
+     ],
+     "printed": {
+      "m2": "37.395386"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-017",
+     "name": "Gaia-BH17",
+     "source_id": "4306674419080509312",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "CERTIFIED",
+     "enclosure": [
+      "6.514314",
+      "9.508207"
+     ],
+     "enclosure_astro": [
+      "8.700500",
+      "10.323810"
+     ],
+     "printed": {
+      "m2": "7.8150897"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-026",
+     "name": "Gaia-BH26",
+     "source_id": "6905816175086865792",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "CERTIFIED",
+     "enclosure": [
+      "7.301015",
+      "9.031393"
+     ],
+     "enclosure_astro": [
+      "8.488412",
+      "8.762280"
+     ],
+     "printed": {
+      "m2": "8.129649"
+     }
+    }
+   ]
+  },
+  "C2x": {
+   "what": "the two printed mass functions of a combined-orbit row, which stand for the same quantity when the companion is dark: do their printed 16th-to-84th-percentile intervals share a point (amendment A1)",
+   "counts": {
+    "CERTIFIED": 12,
+    "REFUTED": 7,
+    "REFUSED": 0
+   },
+   "rows_decided": 19,
+   "by_level": {
+    "1": {
+     "CERTIFIED": 5,
+     "REFUTED": 3,
+     "REFUSED": 0
+    },
+    "2": {
+     "CERTIFIED": 7,
+     "REFUTED": 3,
+     "REFUSED": 0
+    },
+    "3": {
+     "CERTIFIED": 0,
+     "REFUTED": 1,
+     "REFUSED": 0
+    }
+   },
+   "not_certified": [
+    {
+     "id": "Gaia-BHOI-001",
+     "name": "Gaia-BH1",
+     "source_id": "4373465352415301632",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "REFUTED",
+     "higher": "astro",
+     "printed": {
+      "mass_function_astro": "7.6632943",
+      "mass_function_astro_lower": "7.40835",
+      "mass_function_astro_upper": "7.9132733",
+      "mass_function_spectro": "7.0873857",
+      "mass_function_spectro_lower": "6.933216",
+      "mass_function_spectro_upper": "7.2456045"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-002",
+     "name": "Gaia-BH2",
+     "source_id": "5870569352746779008",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "REFUTED",
+     "higher": "spectro",
+     "printed": {
+      "mass_function_astro": "6.653158",
+      "mass_function_astro_lower": "6.467986",
+      "mass_function_astro_upper": "6.9524093",
+      "mass_function_spectro": "7.2385874",
+      "mass_function_spectro_lower": "7.113604",
+      "mass_function_spectro_upper": "7.3659887"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-012",
+     "name": "Gaia-BH12",
+     "source_id": "2898663433685425024",
+     "level": 1,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "REFUTED",
+     "higher": "astro",
+     "printed": {
+      "mass_function_astro": "8.150253",
+      "mass_function_astro_lower": "8.033144",
+      "mass_function_astro_upper": "8.269601",
+      "mass_function_spectro": "7.46497",
+      "mass_function_spectro_lower": "7.087845",
+      "mass_function_spectro_upper": "7.8496575"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-041",
+     "name": null,
+     "source_id": "2008602689332951808",
+     "level": 2,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "REFUTED",
+     "higher": "spectro",
+     "printed": {
+      "mass_function_astro": "2.0962596",
+      "mass_function_astro_lower": "1.8673356",
+      "mass_function_astro_upper": "2.358886",
+      "mass_function_spectro": "3.2566283",
+      "mass_function_spectro_lower": "2.801607",
+      "mass_function_spectro_upper": "3.7776334"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-075",
+     "name": null,
+     "source_id": "4156798541685865984",
+     "level": 2,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "REFUTED",
+     "higher": "spectro",
+     "printed": {
+      "mass_function_astro": "2.072563",
+      "mass_function_astro_lower": "1.6817037",
+      "mass_function_astro_upper": "2.5694153",
+      "mass_function_spectro": "7.659838",
+      "mass_function_spectro_lower": "6.2346983",
+      "mass_function_spectro_upper": "9.310072"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-078",
+     "name": null,
+     "source_id": "4205040580748199936",
+     "level": 3,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": "implausibly large eccentricity",
+     "verdict": "REFUTED",
+     "higher": "astro",
+     "printed": {
+      "mass_function_astro": "4.893428",
+      "mass_function_astro_lower": "2.9615283",
+      "mass_function_astro_upper": "8.075976",
+      "mass_function_spectro": "0.06539007",
+      "mass_function_spectro_lower": "0.028240776",
+      "mass_function_spectro_upper": "0.121900834"
+     }
+    },
+    {
+     "id": "Gaia-BHOI-123",
+     "name": null,
+     "source_id": "6907829587034411520",
+     "level": 2,
+     "solution_type": "AstroSpectroSB1",
+     "refute_reason": null,
+     "verdict": "REFUTED",
+     "higher": "astro",
+     "printed": {
+      "mass_function_astro": "2.5600111",
+      "mass_function_astro_lower": "2.0471568",
+      "mass_function_astro_upper": "3.1648927",
+      "mass_function_spectro": "0.074621156",
+      "mass_function_spectro_lower": "0.056943223",
+      "mass_function_spectro_upper": "0.0948088"
+     }
+    }
+   ]
+  },
+  "C3": {
+   "what": "the abstract's sentence on the solid black holes, 'masses higher than 5 Msun and more than twice the mass of the luminous star', over each row's printed bounds",
+   "rows_decided": 26,
+   "S5": {
+    "CERTIFIED": 25,
+    "REFUTED": 0,
+    "REFUSED": 1
+   },
+   "S2": {
+    "CERTIFIED": 26,
+    "REFUTED": 0,
+    "REFUSED": 0
+   },
+   "central_true": {
+    "S5": 26,
+    "S2": 26
+   },
+   "not_certified": [
+    {
+     "id": "Gaia-BHOI-013",
+     "name": "Gaia-BH13",
+     "source_id": "3454703849879783936",
+     "level": 1,
+     "solution_type": "Orbital",
+     "refute_reason": null,
+     "S5": "REFUSED",
+     "S2": "CERTIFIED",
+     "printed": {
+      "m1": "1.4180477",
+      "m1_lower": "1.3360934",
+      "m1_upper": "1.5074524",
+      "m2": "6.029874",
+      "m2_lower": "4.932496",
+      "m2_upper": "7.570602"
+     }
+    }
+   ]
+  },
+  "C4": {
+   "what": "four rules the paper states, against the archive's confidence levels",
+   "rules": {
+    "R1": {
+     "breaking": [],
+     "verdict": "CERTIFIED",
+     "what": "every row with an astrometric mass function prints one above 2 Msun (the paper's selection)"
+    },
+    "R2": {
+     "breaking": [],
+     "verdict": "CERTIFIED",
+     "what": "no solid or uncertain row has a scan-angle signal above 5 together with a period under a year (the paper flags those as unreliable)"
+    },
+    "R3": {
+     "breaking": [
+      "Gaia-BHOI-027"
+     ],
+     "verdict": "REFUTED",
+     "what": "no solid or uncertain combined-orbit row has an eccentricity above 0.98 (the paper: 'The eccentricity of two sources was higher than 0.98, and they were classified as unreliable')",
+     "rows": [
+      {
+       "id": "Gaia-BHOI-027",
+       "name": null,
+       "source_id": "1375023957225438976",
+       "level": 2,
+       "solution_type": "AstroSpectroSB1",
+       "refute_reason": null,
+       "printed": {
+        "eccentricity": "0.9895144200393285",
+        "eccentricity_error": "0.003695536"
+       }
+      }
+     ]
+    },
+    "R4": {
+     "breaking": [],
+     "verdict": "CERTIFIED",
+     "what": "every refuted or unreliable row prints a reason, and no other row does"
+    }
+   }
+  },
+  "C5": {
+   "what": "the counts of the paper and of ESA's story page against the archive",
+   "K1": {
+    "level1": 26,
+    "rows": 126,
+    "verdict": "CERTIFIED",
+    "what": "126 rows, 26 of them solid",
+    "paper": {
+     "rows": 126,
+     "solid": 26
+    }
+   },
+   "K2": {
+    "by_type": {
+     "AstroSpectroSB1": [
+      8,
+      10,
+      1
+     ],
+     "Orbital": [
+      18,
+      17,
+      65
+     ],
+     "SB1": [
+      0,
+      2,
+      5
+     ]
+    },
+    "levels": [
+     26,
+     29,
+     71
+    ],
+    "verdict": "REFUTED",
+    "what": "solid / uncertain / refuted or unreliable",
+    "paper": [
+     26,
+     28,
+     72
+    ],
+    "archive": [
+     26,
+     29,
+     71
+    ],
+    "paper_parts": {
+     "astrometric": {
+      "solid": 21,
+      "uncertain": 17,
+      "refuted_or_unreliable": 65
+     },
+     "radial_velocity": {
+      "solid": 1,
+      "uncertain": 2,
+      "refuted_or_unreliable": 5
+     },
+     "combined": {
+      "solid": 4,
+      "uncertain": 9,
+      "refuted_or_unreliable": 2
+     }
+    }
+   },
+   "K3": {
+    "hundred_equals": "level2+level3",
+    "verdict_23": "CERTIFIED",
+    "what": "ESA's page: 23 new black holes; 100 candidates from binaries",
+    "new_black_holes": {
+     "esa": 23,
+     "archive_solid_minus_three_known": 23
+    },
+    "candidates": {
+     "esa": 100,
+     "archive_uncertain": 29,
+     "archive_refuted_or_unreliable": 71
+    }
+   }
+  },
+  "C6": {
+   "what": "the orbit fields a row shares with the orbit tables, as first written: every shared column",
+   "counts": {
+    "CERTIFIED": 113,
+    "REFUTED": 7,
+    "REFUSED": 0
+   },
+   "rows_decided": 120,
+   "note": "superseded by C6a for the page: the seven REFUTED rows differ only in columns that one of the two tables leaves empty"
+  },
+  "C6a": {
+   "what": "the same, on the columns both tables print (amendment A1)",
+   "counts": {
+    "CERTIFIED": 120,
+    "REFUTED": 0,
+    "REFUSED": 0
+   },
+   "rows_decided": 120,
+   "rows_with_columns_one_table_leaves_empty": 7
+  },
+  "C7": {
+   "what": "the paper's Table 1 against the archive",
+   "state": "not decided yet: the rules name it, the deciders do not implement it"
+  }
+ },
+ "controls": {
+  "green_BH1": "CERTIFIED",
+  "red_a0": {
+   "of": 119,
+   "refuted": 71
+  },
+  "red_e": {
+   "R3": "REFUTED",
+   "id": "Gaia-BHOI-001",
+   "planted_id_breaks": true
+  },
+  "red_m2": {
+   "certified_before": 20,
+   "flipped": 13,
+   "of": 26,
+   "refuted": 18
+  },
+  "red_period": {
+   "C6": "REFUTED",
+   "id": "Gaia-BHOI-005"
+  }
+ },
+ "verdict_words": [
+  "CERTIFIED",
+  "REFUTED",
+  "REFUSED"
+ ]
+}

@@ -54,13 +54,15 @@ holes", 3 Dec). IN HAND, about a third built; no pod, US$0.
 - What stands, both deciders: C1 the mass function, 119 of 119; C3 "more than twice the star", 26 of 26, and "more
   than 5 Suns" 25 with Gaia-BH13 REFUSED (printed 4.93 to 7.57); R3 REFUTED by Gaia-BHOI-027 (e = 0.9895, level 2);
   K2 REFUTED (archive 26 / 29 / 71, the paper's own numbers 26 / 28 / 72); ESA's "100 candidates" = 29 + 71.
-- One decider so far (A1's rows; the agent is extending decide.js): C2s 8 of 8 (the combined-orbit masses follow the
-  radial velocities); C2x: the two printed mass functions are disjoint in 7 of the 19 combined rows (solid: BH1,
-  BH2, BH12; uncertain: -041, -075, -123; refuted: -078); C6a 120 of 120.
-- NEXT, in order: (1) `python3 -I instruments/gaia-bh/compare.py` once decide.js is extended, commit its output;
-  (2) C7, the paper's Table 1 against the archive (an amendment adds it to SPEC.md first); (3) the record
-  `certs/gaia-dr4-bh.json` with its shelf row and a battery row; (4) the page, born from the template, UNLISTED
-  until he has read it; (5) the targets row. Any post or message to the authors is his.
+- A1's rows, both deciders (979 values equal; the two output files are byte-identical): C2s 8 of 8 (the
+  combined-orbit masses follow the radial velocities); C2x: the two printed mass functions are disjoint in 7 of
+  the 19 combined rows (solid: BH1, BH2, BH12; uncertain: -041, -075, -123; refuted: -078); C6a 120 of 120.
+- RECORDED: `certs/gaia-dr4-bh.json` (`instruments/gaia-bh/record.py`, `--check` re-derives it), its shelf row and
+  its battery row (`instruments/gaia-bh/battery.py`: both deciders re-run and must reproduce their outputs).
+- NEXT, in order: (1) the page, born from the template, reading only the record, UNLISTED until he has read it;
+  lead with what does not agree, each item with its printed numbers, and say in the same sentence that the bounds
+  are 16th to 84th percentiles; (2) C7, the paper's Table 1 against the archive (an amendment adds it to SPEC.md
+  first; the record says it is not decided); (3) the targets row. Any post or message to the authors is his.
 - State of the scout (updated 3 Dec 23:10 UTC): the pulled tables and the papers' text are in the private folder
   `notes/gaia-dr4-scout-2026-12-03/`; the four rows are in `corpus/targets.json`. Known planets (OPEN) is the
   episode after this one; the nearby stars are OCCUPIED by arXiv:2612.03619; asteroid moons wait for their paper.
