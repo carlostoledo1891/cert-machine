@@ -335,6 +335,29 @@ function build() {
   const rows = TEST && TEST.rows ? Object.entries(TEST.rows) : [];
   const verdictsOf = (k) => rows.filter(([, r]) => r[k] && r[k].verdict).map(([lab, r]) => ({ label: lab, verdict: r[k].verdict }));
   const qual = TEST && TEST.session_3_qualifies ? TEST.session_3_qualifies.order || [] : null;
+  /* the sealed test's rows as certs/weight-edits-test.json states them, one per look. Nothing is computed here but the
+     percentage of tokens saved, by the rules' own rounding (down); every count must be the same under both graders,
+     or the page states none. A verdict of REFUSED carries the one condition the record names ("did not pass: W-a"). */
+  const TREC = 'certs/weight-edits-test.json';
+  const outcomeRows = rows.map(([lab, r]) => {
+    const claim = r.W1 ? 'W1' : r.W2 ? 'W2' : null, V0 = claim && r[claim], w = r.ways && r.ways['test-1'], c = r.counts && r.counts['test-1'], L = r.lengths && r.lengths['test-1'] && r.lengths['test-1'].tokens;
+    const conds = r.conditions_W2 || r.conditions || {}, drift = (conds['W-d'] || conds['E-c'] || {}).G1_grader_drift;
+    need(V0 && w && c && L && drift && r.integrity && Array.isArray(r.integrity.failed), TREC + ': the row of ' + lab + ' is not the row this file reads');
+    for (const k of ['adverse', 'reverse']) need(['up', 'down', 'delta_points', 'H'].every((f) => w['py_' + k][f] === w['js_' + k][f]), TREC + ': the two graders do not give the same ' + k + ' reading for ' + lab);
+    for (const arm of ['base', 'edit']) need(c[arm].py.verdicts.CORRECT === c[arm].js.verdicts.CORRECT, TREC + ': the two graders do not count the same correct answers for ' + lab + ' (' + arm + ')');
+    const m = /^did not pass: ([A-Z]-[a-z]\d?)$/.exec(V0.why || '');
+    need(V0.verdict !== 'REFUSED' || m, TREC + ': the row of ' + lab + ' is REFUSED for a reason this file has no words for: ' + V0.why);
+    need(Number.isInteger(L.sum_base) && Number.isInteger(L.sum_edit) && L.sum_base > 0 && L.counts_valid === true, TREC + ': the token counts of ' + lab + ' are not the counts this file reads');
+    return { id: lab, claim, verdict: V0.verdict, failed_condition: m ? m[1] : null, integrity_failed: r.integrity.failed.length,
+      correct_base: c.base.py.verdicts.CORRECT, correct_edit: c.edit.py.verdicts.CORRECT,
+      adverse_up: w.py_adverse.up, adverse_down: w.py_adverse.down, adverse_points: w.py_adverse.delta_points,
+      reverse_up: w.py_reverse.up, reverse_down: w.py_reverse.down, reverse_points: w.py_reverse.delta_points, undecided_pairs: w.py_adverse.H,
+      graders_differ: Object.values(drift).reduce((x, d) => x + d.differ, 0),
+      tokens_base: L.sum_base, tokens_edit: L.sum_edit, fewer_tokens_percent: Number((100n * BigInt(L.sum_base - L.sum_edit)) / BigInt(L.sum_base)) };
+  });
+  need(!TEST || (outcomeRows.length > 0 && outcomeRows.every((x) => x.correct_base === outcomeRows[0].correct_base && x.tokens_base === outcomeRows[0].tokens_base)), TREC + ': the looks are not paired with one run of the unedited model');
+  const outcomeChecks = !TEST ? null : { G0: !!(TEST.G0 && TEST.G0.passed), G2: !!(TEST.G2 && TEST.G2.passed), G2_compared: TEST.G2 ? TEST.G2.compared : null,
+    integrity_failed: outcomeRows.reduce((x, r) => x + r.integrity_failed, 0), graders_differ: outcomeRows.reduce((x, r) => x + r.graders_differ, 0) };
   /* a session's run folder is corpus/weight-edits/runs/<session>/ (the desk's pull log lies beside the folders) */
   const runIds = has(CW + 'runs') ? fs.readdirSync(abs(CW + 'runs'), { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith('.')).map((d) => d.name).sort() : [];
   /* what was billed: corpus/weight-edits/spend.json, once the desk writes it ({ pods: [{ usd, session?, pod? }] }) */
@@ -763,7 +786,7 @@ function build() {
       sessions: sessions.length, sessions_recorded: sessions.filter((s) => s.state === 'recorded').length, sessions_running: sessions.filter((s) => s.state === 'running').length },
     sealed, sealed_counts, bar: Object.assign({ W1: { conditions: W, refuted_iff: words.w1_refuted }, W2: { conditions: E, refuted_iff: words.w2_refuted } }, B), caps,
     sets: { practice_a: NA, practice_b: NB, practice: NA + NB, test_1: B.test_n, test_2: B.test_n, math500: NM },
-    stages, round1, queue, sessions, runs, budget, words, outcome: { reached, w1: w1v, w2: w2v }, not_claimed: NC, redteam, amendments,
+    stages, round1, queue, sessions, runs, budget, words, outcome: { reached, w1: w1v, w2: w2v, record: TEST ? TREC : null, recorded_utc: TEST ? TEST.generated_utc : null, n: TEST ? B.test_n : null, correct_base: outcomeRows.length ? outcomeRows[0].correct_base : null, rows: outcomeRows, checks: outcomeChecks, qualifies: qual }, not_claimed: NC, redteam, amendments,
     sources: SOURCES.map((f) => ({ file: f, sha256_12: sha(rd(f)).slice(0, 12) })),
   } };
 }

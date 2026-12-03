@@ -195,7 +195,9 @@ const HOWSEC = '<section class="we-sec" id="how"><div class="col sec-head"><div 
 /* ---------------------------------------------------------------- the header and the status strip */
 const TITLE = 'Can a small edit make an open AI model better at maths?';
 const HEADER = C.header({ eyebrow: 'cert-machine · a search, in the open', title: TITLE,
-  deck: 'We are looking for small changes to the weights of ' + S.model.name + ', an open model, that make it answer more maths problems correctly, or as many with fewer tokens. This time the claim would be ours. So the rules, the code and the test problems are sealed before anything runs, and an outside party replays any result before we say it works.' })
+  deck: S.outcome.reached === 'null'
+    ? 'We looked for small changes to the weights of ' + S.model.name + ', an open model, that make it answer more maths problems correctly, or as many with fewer tokens. The claim would have been ours, so the rules, the code and the test problems were sealed before anything ran. On the sealed test no edit passed.'
+    : 'We are looking for small changes to the weights of ' + S.model.name + ', an open model, that make it answer more maths problems correctly, or as many with fewer tokens. This time the claim would be ours. So the rules, the code and the test problems are sealed before anything runs, and an outside party replays any result before we say it works.' })
   + '<div class="col">' + C.scope('A lane page, rebuilt from its records; this build reads them up to ' + ASOF + '.' + (NOTHING_RAN ? ' Nothing has run on any model yet.' : LIVE.length ? ' A practice session is running, and nothing it produces is graded yet.' : '')
     + ' Nothing on this page is refereed. Its change log at the foot says what changed.') + '</div>';
 need(S.sealed_counts.not_drawn === 0 || S.sealed_counts.not_drawn === 2, 'one test set is drawn and the other is not');
@@ -214,6 +216,8 @@ const NO_RESULT = S.outcome.reached === null;   /* no record of the sealed test 
 const LEAD = '<div class="col"><div class="note ne"><span class="lab">before anything else</span>' + C.plainList([
   NO_RESULT ? { b: 'No result exists yet.', text: (NOTHING_RAN ? 'Nothing has run on any model.' : LIVE.length ? Cap(liveWords) + ' is generating answers on ' + (LIVE.every((r) => /^1/.test(r.id)) ? 'practice problems' : 'the sealed test problems') + ', and nothing is graded until it has ended.'
       : S.counts.sessions_recorded ? 'The practice sessions recorded so far only choose which edits go on. In the rules’ words: “' + S.words.no_dev_gain + '”' : 'A practice session has run and its answers are not graded yet.') + ' No number on this page says what any edit does.' }
+    : S.outcome.reached === 'null' ? { b: 'No edit passed.', raw: 'On the ' + CH('/outcome/n') + ' sealed problems, none of the ' + word(S.outcome.rows.length) + ' frozen edits passed its bar' + (S.outcome.rows.some((r) => r.verdict === 'REFUTED') ? '' : ', and none was refuted')
+        + '. The rules’ words for this are “' + esc(S.words.not_passed) + '”, and they say what the words mean: ' + esc(S.words.null_meaning) + ' The numbers are under <a href="#outcome">what the sealed test showed</a>.' }
     : { b: 'Read the state, not a headline.', text: 'What has run and what it showed is in the stages and the endings below, each read from its record.' },
   { b: 'This time the claim would be ours.', raw: 'The rules say of themselves: “' + esc(S.words.claimant) + '” An outside party replays any result before the word “' + esc(S.words.w1_replayed) + '” is used.' },
   { b: 'Practice numbers decide nothing.', text: 'Edits are screened on public practice problems that the proposers can read. Only the sealed problems decide, and each finalist is looked at there once.' }]
@@ -365,7 +369,37 @@ const CHANGES = C.section({ lab: 'changes', title: 'Changes to this page, and de
       + '<ul class="we-seal we-dev">' + AMS.map(amItem).join('') + '</ul>' : C.pRaw('None. The rules file is byte for byte the one that was sealed.')) });
 
 /* ---------------------------------------------------------------- the page */
-const body = [HEADER, STATS, LEAD, TESTING, HOWSEC, QUEUE, SEALED, BUDGET, OUTCOMES, REDTEAM, TRUST, CHANGES].join('\n\n');
+/* ---------------------------------------------------------------- what the sealed test showed (only once its record exists)
+   Every figure is read from the page's record, which reads certs/weight-edits-test.json: a count of answers both
+   graders call correct, the pairs of the rules' two readings, the verdict and the one condition the record names.
+   The token percentage of an edit whose token claim did not pass is COMPUTED and says so beside the number. */
+const OC = S.outcome, OP = (id, k) => '/outcome/rows[id=' + id + ']/' + k;
+const CLAIM_WORDS = { W1: 'more correct answers', W2: 'fewer tokens, no significant loss of accuracy' };
+const COND_WORDS = { 'W-a': 'the edit must beat the unedited model by at least ' + S.bar.gain_points + ' points on these problems, in an exact test',
+  'W-b': 'the gain must not come only from answers the unedited model left unfinished', 'E-a': 'the unedited model must not beat the edit (the check for harm)', 'E-b': 'the answers must be shorter on significantly more problems than longer',
+  'E-c': 'the graders’ controls and the token counts must hold' };
+const VERDICT_TAG = { CERTIFIED: ['PASSED', 'held'], REFUTED: ['REFUTED', 'open'], REFUSED: ['DID NOT PASS', 'dep'] };
+const signedList = (k) => listAnd(OC.rows.map((r) => V(OP(r.id, k), W.DECIDED, 'raw')));
+function listAnd(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+const OUTCOME = OC.reached === null ? '' : C.section({ lab: 'the result', title: 'What the sealed test showed', id: 'outcome', wide: true,
+  bodyRaw: '<div class="col">' + C.pRaw('Session 2 ran the unedited model and the ' + word(OC.rows.length) + ' frozen edits on sealed set 1, ' + CH('/outcome/n') + ' problems each, every edit on the same problems and seeds as the unedited model. The unedited model answered '
+      + V('/outcome/correct_base') + ' correctly.' + (OC.checks.integrity_failed === 0 && OC.checks.G0 && OC.checks.G2 ? ' Every integrity check of the session passed' + (OC.checks.graders_differ === 0 ? ', and the two graders, which share no code, gave the same verdict on every answer.' : '.') : ' An integrity check failed: the record says which.')) + '</div>'
+    + C.table({ cols: [{ h: 'edit' }, { h: 'claim' }, { h: 'correct of ' + N(OC.n) }, { h: 'verdict' }, { h: 'pairs won / lost' }, { h: 'tokens' }, { h: 'the condition' }],
+      rows: OC.rows.map((r) => [{ raw: '<b>' + esc(r.id).replace(/-/g, '\u2011') + '</b>' }, CLAIM_WORDS[r.claim], { raw: V(OP(r.id, 'correct_edit')) },
+        { raw: C.tag(VERDICT_TAG[r.verdict][0], VERDICT_TAG[r.verdict][1]) },
+        { raw: V(OP(r.id, 'adverse_up')) + ' / ' + V(OP(r.id, 'adverse_down')) },
+        { raw: V(OP(r.id, 'fewer_tokens_percent'), W.COMPUTED) + '% fewer' },
+        r.failed_condition ? r.failed_condition + ': ' + (COND_WORDS[r.failed_condition] || 'see the rules') : 'every condition on this set']) })
+    + '<div class="col">'
+    + C.pRaw('<b>How the pairs are counted.</b> A pair is one problem answered by the unedited model and by the edit. The rules fix a strict reading in advance: an answer that neither grader can decide counts as wrong for the edit and as right for the unedited model, and a pair where both are undecided is a tie. “Won” counts the pairs where only the edit is right under that reading, “lost” the pairs where only the unedited model is. Under it the edits stand at '
+      + signedList('adverse_points') + ' points against the unedited model. Under the opposite reading, where an undecided answer counts for the edit, they stand at ' + signedList('reverse_points')
+      + ' points' + (OC.rows.some((r) => r.verdict === 'REFUTED') ? '.' : ', so no edit is refuted: the rules call an edit refuted only when the unedited model is ahead under that reading too.'))
+    + C.pRaw('<b>The tokens.</b> Each edit’s answers hold fewer tokens in total than the unedited model’s. For the edit tested on the token claim the check for harm did not pass, so its percentage is a computed figure and carries no claim; the other two were not tested on that claim at all.')
+    + C.pRaw('<b>What follows, by the rules.</b> ' + (OC.qualifies.length ? Cap(listAnd(OC.qualifies.map(esc))) + ' qualif' + (OC.qualifies.length === 1 ? 'ies' : 'y') + ' for session 3.'
+      : 'No edit qualifies for session 3, so it does not run and sealed set 2 stays sealed. The paper’s authors are invited to replay a result that passes the bar; there is none, so no replay is invited.')
+      + ' The record is <code>' + esc(OC.record) + '</code>, written at ' + esc(hm(OC.recorded_utc)) + ' on ' + esc(day(OC.recorded_utc)) + ' after the session’s answers were committed; the answers are in <code>corpus/weight-edits/runs/2/</code>.')
+    + '</div>' });
+const body = [HEADER, STATS, LEAD, OUTCOME, TESTING, HOWSEC, QUEUE, SEALED, BUDGET, OUTCOMES, REDTEAM, TRUST, CHANGES].filter(Boolean).join('\n\n');
 const STYLE = `
 .we-sec .sec-head{margin-bottom:var(--s-5)}
 .we-svg .we-t{outline:none}

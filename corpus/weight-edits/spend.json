@@ -81,6 +81,27 @@
     "time_billed_ms": 112338,
     "note": "settled"
    }
+  },
+  {
+   "session": "2",
+   "pod": "2q686nmw6ybwe2",
+   "usd": 40.55,
+   "usd_source": "RunPod's per-pod billing read once it covered the pod's whole life: total US$40.55269926087931 (GPU 40.382328882813454, disk 0.1703703780658543) for 27,481,358 ms billed",
+   "gpu": "NVIDIA H200 (H200 SXM), secure cloud, US-NC-1",
+   "catalog_usd_per_hour": 5.29,
+   "price_per_hour_in_the_deadline": 5.32,
+   "created_utc": "2026-12-03T12:14:58Z",
+   "deleted_utc": "2026-12-03T19:53:00Z",
+   "deleted_note": "the delete call answered 204 at about 19:53:00Z by the desk's clock (two clock reads sent with it gave 19:52:59Z and 19:53:00Z); get-pod answered 404 after it",
+   "ceiling_usd": 51,
+   "ceiling_note": "amendment A4's ceiling, in place of the sealed US$110",
+   "phase_at_delete": "complete",
+   "billing_read": {
+    "read_utc": "2026-12-03T21:14:05Z",
+    "total_usd": 40.55269926087931,
+    "time_billed_ms": 27481358,
+    "note": "settled: the reads at 19:57Z, 20:12Z and 20:43Z still held US$35.62, US$36.95 and US$39.60"
+   }
   }
  ]
 }

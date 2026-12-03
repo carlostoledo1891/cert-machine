@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 19:57 UTC.
+Updated 2026-12-03 21:17 UTC.
 
 No pod is alive (session 2's was deleted on 3 Dec at about 19:53:00 UTC: 204, then 404; list-pods empty).
 
@@ -26,11 +26,14 @@ sha256 6a51a86f…), written after the run folder (37c04351) and the desk's cont
   reverse reading no edit is behind). The public words are the rules': "did not pass", with the failed condition.
 - By the rules: nobody qualifies for session 3, so it does not run and test-2 STAYS SEALED (never unlock it for this
   stage); the paper's authors are invited only for a result that passes the bar, so there is no invitation.
-- OWED NOW: (1) session 2's spend row in `corpus/weight-edits/spend.json` from the SETTLED per-pod billing read
-  (pod 2q686nmw6ybwe2; at 19:57 UTC the read held 12:00 to 19:00 only, US$35.62; expect about US$40.3); (2) then the
-  lane page with the outcome (`node tools/weight-edits-live-records.js --log "…"`, `node
-  tools/build-weight-edits-live.js`, `make page`): the records tool refuses until the spend row exists; READ the page's
-  outcome words before pushing, they are printed for the first time; (3) `ots upgrade` on the pending proofs.
+- DONE 3 Dec 21:17 UTC: session 2's spend row from the settled billing read (US$40.55 of the US$51 ceiling; the
+  lane's billed total is US$98.84; balance about US$61) and the lane page with the outcome, still UNLISTED: a result
+  section read from the record (each look's count, verdict, pairs and failed condition), the lead and the header in
+  the past tense, ending C marked done. The records tool carries the test record's rows into the page's record.
+  Still owed: `ots upgrade` on the pending proofs; the measure gate reports three moved numbers on the page (a
+  report, not a failure).
+- HIS WORD, 3 Dec (popup): he reads the page before it is listed; the lane CLOSES at this result, no more pods. He
+  then doubted a separate write-up is worth it; the desk's advice was to drop it and let the page stand. Not settled.
 - HIS, after the page: whether and when the page is listed (the heads-up e-mail to the paper's first author is
   drafted for that day, he sends), and what the lane does next. A further stage needs new sealed sets and its own
   error budget, and every sentence about it says how many stages ran before it.

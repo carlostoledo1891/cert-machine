@@ -14,26 +14,26 @@
   "linear_attention_layers": 48
  },
  "sealed_on": "2026-12-01",
- "newest_event_utc": "2026-12-03T12:14:50Z",
- "as_of": "2026-12-03T18:14:36Z",
+ "newest_event_utc": "2026-12-03T19:54:03Z",
+ "as_of": "2026-12-03T19:54:03Z",
  "now": {
-  "stage": "test",
-  "n": 8,
-  "title": "Sealed set 1",
-  "state": "running",
+  "stage": "closed",
+  "n": null,
+  "title": "Every stage is recorded or not needed",
+  "state": "done",
   "waits_on": null,
-  "runs_on": "one rented GPU, started at 12:14 UTC on 3 December 2026; it stops itself by 21:35 UTC on 3 December 2026 at the latest. Nothing it produces is graded until the session has ended"
+  "runs_on": null
  },
  "counts": {
   "stages": 10,
-  "done": 7,
-  "running": 1,
+  "done": 8,
+  "running": 0,
   "waiting": 0,
-  "not_started": 2,
-  "not_needed": 0,
+  "not_started": 0,
+  "not_needed": 2,
   "sessions": 5,
-  "sessions_recorded": 3,
-  "sessions_running": 1
+  "sessions_recorded": 4,
+  "sessions_running": 0
  },
  "sealed": [
   {
@@ -485,9 +485,9 @@
    "plain": "Sealed set 1 is unlocked and each finalist is compared with the unedited model once, on 1,000 problems nobody has seen. This is where the two claims are decided.",
    "kind": "decided",
    "kind_why": "exact tests on sealed problems, by two graders that share no code",
-   "state": "running",
+   "state": "done",
    "waits_on": null,
-   "runs_on": "one rented GPU, started at 12:14 UTC on 3 December 2026; it stops itself by 21:35 UTC on 3 December 2026 at the latest. Nothing it produces is graded until the session has ended",
+   "runs_on": null,
    "evidence": [
     "certs/weight-edits-test.json"
    ]
@@ -502,7 +502,7 @@
    "plain": "A finalist that passed on set 1 must hold on a second sealed set of 1,000 problems and show no significant loss on MATH-500’s 423 problems.",
    "kind": "decided",
    "kind_why": "exact tests on a second sealed draw and on a second benchmark",
-   "state": "not started",
+   "state": "not needed",
    "waits_on": null,
    "runs_on": null,
    "evidence": [
@@ -519,7 +519,7 @@
    "plain": "The paper’s authors are invited to run the frozen edit and the unedited model on the same problems and seeds, on their own machines. Each invited party has 30 days; no other replayer is named in the frozen list, so if the authors decline or deliver nothing in time, no replay exists. Until a replay agrees, the words are “passes our bar, not yet replayed”.",
    "kind": "decided",
    "kind_why": "an outside party’s own answers, graded by the same two graders with exact tests",
-   "state": "not started",
+   "state": "not needed",
    "waits_on": null,
    "runs_on": null,
    "evidence": [
@@ -761,8 +761,8 @@
    "ceiling_usd": 110,
    "ceiling_now_usd": 51,
    "ceiling_restated_by": "A4",
-   "state": "running",
-   "spent_usd": null
+   "state": "recorded",
+   "spent_usd": 40.55
   },
   {
    "id": "3",
@@ -983,16 +983,16 @@
   },
   {
    "id": "2",
-   "state": "running",
+   "state": "ended",
    "manifest": "corpus/weight-edits/sessions/2.json",
    "ceiling_usd": 51,
    "price_usd_per_hour": 5.32,
    "started_utc": "2026-12-03T12:14:50Z",
    "deadline_utc": "2026-12-03T21:35:01Z",
-   "read_utc": "2026-12-03T18:14:36Z",
-   "phase": "arm claude-r2-1: generating",
-   "phase_words": "the edit claude-r2-1 is generating answers",
-   "current": "claude-r2-1",
+   "read_utc": "2026-12-03T19:52:20Z",
+   "phase": "complete",
+   "phase_words": "the session ran to its end",
+   "current": null,
    "arms": [
     {
      "id": "base",
@@ -1038,15 +1038,15 @@
      ],
      "settings": "S82",
      "problems": 1000,
-     "state": "generating",
-     "state_words": "generating answers",
-     "answers": 6
+     "state": "finished",
+     "state_words": "finished generating",
+     "answers": 1000
     }
    ],
    "arms_n": 4,
-   "arms_finished": 3,
+   "arms_finished": 4,
    "problems": 4000,
-   "answers": 3006,
+   "answers": 4000,
    "arms_counted": 4
   }
  ],
@@ -1055,12 +1055,12 @@
   "program_ceiling_usd": 262,
   "program_all_five_usd": 370,
   "per_further_finalist_usd": 27,
-  "spent_usd": 58.29,
-  "machines_recorded": 4,
+  "spent_usd": 98.84,
+  "machines_recorded": 5,
   "spend_file": "corpus/weight-edits/spend.json",
   "runs_recorded": 4,
-  "running": 1,
-  "spend_note": "the sum of the billed charges in corpus/weight-edits/spend.json; a rented machine is running, and its charge is recorded when it is deleted"
+  "running": 0,
+  "spend_note": "the sum of the billed charges in corpus/weight-edits/spend.json"
  },
  "words": {
   "w1_label": "passes our bar",
@@ -1083,9 +1083,97 @@
   "w2_refuted": "on test-1, the base is shorter (exact sign test, base shorter, p < 0.005), or the base beats the edit under the reverse adverse reading of both graders (p < 0.005, and δ_best < 0). The record says which. Each half is at 0.005, so the row's false REFUTED ≤ 0.01"
  },
  "outcome": {
-  "reached": null,
-  "w1": [],
-  "w2": []
+  "reached": "null",
+  "w1": [
+   {
+    "label": "astra-r2-3",
+    "verdict": "REFUSED"
+   },
+   {
+    "label": "claude-r1-3",
+    "verdict": "REFUSED"
+   }
+  ],
+  "w2": [
+   {
+    "label": "claude-r2-1",
+    "verdict": "REFUSED"
+   }
+  ],
+  "record": "certs/weight-edits-test.json",
+  "recorded_utc": "2026-12-03T19:54:03Z",
+  "n": 1000,
+  "correct_base": 773,
+  "rows": [
+   {
+    "id": "astra-r2-3",
+    "claim": "W1",
+    "verdict": "REFUSED",
+    "failed_condition": "W-a",
+    "integrity_failed": 0,
+    "correct_base": 773,
+    "correct_edit": 765,
+    "adverse_up": 10,
+    "adverse_down": 33,
+    "adverse_points": "-2.30",
+    "reverse_up": 23,
+    "reverse_down": 14,
+    "reverse_points": "+0.90",
+    "undecided_pairs": 27,
+    "graders_differ": 0,
+    "tokens_base": 13502725,
+    "tokens_edit": 11528746,
+    "fewer_tokens_percent": 14
+   },
+   {
+    "id": "claude-r1-3",
+    "claim": "W1",
+    "verdict": "REFUSED",
+    "failed_condition": "W-a",
+    "integrity_failed": 0,
+    "correct_base": 773,
+    "correct_edit": 769,
+    "adverse_up": 12,
+    "adverse_down": 30,
+    "adverse_points": "-1.80",
+    "reverse_up": 22,
+    "reverse_down": 14,
+    "reverse_points": "+0.80",
+    "undecided_pairs": 31,
+    "graders_differ": 0,
+    "tokens_base": 13502725,
+    "tokens_edit": 11742751,
+    "fewer_tokens_percent": 13
+   },
+   {
+    "id": "claude-r2-1",
+    "claim": "W2",
+    "verdict": "REFUSED",
+    "failed_condition": "E-a",
+    "integrity_failed": 0,
+    "correct_base": 773,
+    "correct_edit": 767,
+    "adverse_up": 10,
+    "adverse_down": 27,
+    "adverse_points": "-1.70",
+    "reverse_up": 19,
+    "reverse_down": 15,
+    "reverse_points": "+0.40",
+    "undecided_pairs": 32,
+    "graders_differ": 0,
+    "tokens_base": 13502725,
+    "tokens_edit": 11176698,
+    "fewer_tokens_percent": 17
+   }
+  ],
+  "checks": {
+   "G0": true,
+   "G2": true,
+   "G2_compared": 59,
+   "integrity_failed": 0,
+   "graders_differ": 0
+  },
+  "qualifies": []
  },
  "not_claimed": [
   {
@@ -1324,8 +1412,12 @@
    "sha256_12": "6ad1300b9264"
   },
   {
+   "file": "certs/weight-edits-test.json",
+   "sha256_12": "6a51a86fb0c4"
+  },
+  {
    "file": "corpus/weight-edits/spend.json",
-   "sha256_12": "ffe482847221"
+   "sha256_12": "38d28dbf1abc"
   },
   {
    "file": "corpus/weight-edits/sessions/1a.json",
