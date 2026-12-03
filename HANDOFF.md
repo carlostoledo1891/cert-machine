@@ -209,7 +209,7 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
 
 ## Waiting on others
 
-- grh-lean issue #8747 (no reply) · HOL4 pull request #2228 (ready for review; his reply posted 1 Dec) ·
+- grh-lean issue #8747 (no reply) · HOL4 pull request #2228: MERGED into `develop` on 3 Dec 2026, 22:47 UTC, by the maintainer (merge commit 9d6f03c1); the theory keeps the name `diagdom`, and a rename is open "if you do follow up". Owed: its row in `corpus/recognition.json` with the pinned snapshot ·
   formal-conjectures #7706 (Palomar link suggested 2 Dec) · OEIS, the Tao registry: nothing owed.
 - Grants sent 29 Nov: AI for Math seed ×2, Anthropic AI for Science, BlueDot Rapid. If both seed grants are funded,
   the first drops to 50% FTE as its Personnel line promises.
