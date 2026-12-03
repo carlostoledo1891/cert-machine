@@ -1,0 +1,49 @@
+# A second copy of a weight-edits pod session's /results, kept off the desk.
+# The pod serves /results read-only on port 8000 and deletes itself after its deadline; the desk (a laptop) pulls it
+# every 5 minutes. If the desk sleeps, the session's answers would be lost with the pod. This job runs the same pull
+# (Stage 3's pull.py, pinned in corpus/weight-edits/CODE.sha256: every file is kept only if it hashes to the pod's
+# index) on a GitHub runner until the pod is gone, then uploads the folder as an artifact. It holds no credential, grades
+# nothing and writes nothing to the repository. The desk's own pull stays the record; this copy is used only if the
+# desk's is incomplete, and then it is checked file by file against the pod's _SEAL.sha256 like any pull.
+name: weight-edits pull (safety copy)
+on:
+  workflow_dispatch:
+    inputs:
+      pod:
+        description: the pod id (alphanumeric)
+        required: true
+      session:
+        description: the session (1a, 1b, 1c, 2, 3)
+        required: true
+      seconds:
+        description: how long to keep pulling (the pod's longest life, deadline + 840 s, plus a margin)
+        required: true
+        default: "19500"
+permissions:
+  contents: read
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: instruments/qwen-self-rewriting/stage3
+          sparse-checkout-cone-mode: true
+      - name: pull until the pod is gone
+        env:
+          POD: ${{ inputs.pod }}
+          SECONDS_TO_PULL: ${{ inputs.seconds }}
+        run: |
+          case "$POD" in *[!a-z0-9]*|"") echo "a pod id is alphanumeric"; exit 2;; esac
+          case "$SECONDS_TO_PULL" in *[!0-9]*|"") echo "seconds is a number"; exit 2;; esac
+          sha256sum instruments/qwen-self-rewriting/stage3/pull.py
+          timeout "$SECONDS_TO_PULL" python3 instruments/qwen-self-rewriting/stage3/pull.py "$POD" out --every 300 || true
+          ls -la out | head -40 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weight-edits-${{ inputs.session }}-${{ inputs.pod }}
+          path: out
+          retention-days: 30
+          include-hidden-files: true
