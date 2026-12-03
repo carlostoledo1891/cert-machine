@@ -11,12 +11,12 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 ~11:44 UTC.
+Updated 2026-12-03 ~12:13 UTC.
 
-No pod is alive (the probe's was deleted on 3 Dec at 11:43:55 UTC, confirmed 404).
+No pod is alive (list-pods empty at 12:12 UTC; balance US$101.81).
 
-**READY FOR HIS UNLOCK of test-1** (3 Dec 11:45 UTC): the freeze, the second reader's findings, the desk's answers,
-amendments A4 and A5 and session 2's manifest are all on origin/main. Steps (b) to (d) under "In hand" are the path.
+**test-1 IS UNLOCKED** (his, 3 Dec 12:11 UTC) and checked at the desk (step (c) under "In hand"). Session 2's create
+is next (step (d)): his go and the US$51 ceiling are given.
 
 ## In hand
 
@@ -85,13 +85,13 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
          STARTED AS SOON AS THE POD'S PLANNER RETURNS IT (its outcome.json exists): after the base arm's "next:" line
          NO SECOND POD EVER RUNS ON test-1, so nothing may be checked-and-deleted after setup; A4 corrected; the
          balance gaps declared; no question to the operator may hold the loop while a test pod runs.
-     (b) HIS: the unlock of test-1, every agent session closed (this one included): in a plain Terminal,
-         `cd ~/Projects/cert-machine && bash instruments/weight-edits/unseal.sh test-1` (the first passphrase).
-         Then a new session: "unlock done".
-     (c) the desk, after the unlock: check every sha256 against SEALED.json; `python3 -I
-         instruments/weight-edits/draw_sets.py --check test-1 --salt corpus/weight-edits/S1.hex --file
-         corpus/weight-edits/test-1.jsonl --sealed corpus/weight-edits/SEALED.json`; commit test-1.jsonl, S1.hex,
-         test-1-gen.jsonl, the prompts, the class mix and test-1-unlock.json; push.
+     (b) DONE (his, 3 Dec 12:11 UTC): the unlock of test-1 (`unseal.sh test-1`, no agent session open).
+     (c) DONE (3 Dec 12:13 UTC): test-1.jsonl, S1.hex and test-1-gen.jsonl hash to SEALED.json's pins (the
+         ciphertext and SEALED.json to their committed bytes); `draw_sets.py --check test-1` with the revealed salt
+         redraws the set byte for byte (redraw_equal, equals_SEALED); 1,000 rows, the three files in the same id
+         order, no id shared with dev-A, dev-B or MATH-500's 423; the generation file's rows hold id, problem and
+         seed only; the class mix (q 877, sqrt 89, pi 28, deg 6) equals test-1-unlock.json's. Committed with the
+         prompts and the unlock record, which is stamped (`test-1-unlock.json.ots`, pending until `ots upgrade`).
      (d) session 2 (his go is given: ceiling US$51, no further question): the manifest is ALREADY committed
          (`corpus/weight-edits/sessions/2.json`, 9906dccb…); re-run `python3 -I tools/weight-edits-session2.py <a
          scratch path>` after the unlock (it refuses unless test-1-gen.jsonl hashes to SEALED.json's pin) and check
