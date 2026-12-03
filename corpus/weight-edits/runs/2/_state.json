@@ -1,0 +1,235 @@
+{
+ "kind": "2",
+ "session": "2",
+ "manifest_sha256": "9906dccbc1ea3be2265127d08f6aeb0a5cb0b09d880cc33eb391e5a4f1a98dd4",
+ "price": 5.32,
+ "pod_start": 1796300090.0,
+ "cap_usd": 51.0,
+ "reserve_s": 900,
+ "deadline": 1796333701.2781954,
+ "self_delete_at": 1796334541.2781954,
+ "repo": "/w/repo",
+ "results": "/results",
+ "sets": {
+  "test-1": {
+   "file": "corpus/weight-edits/test-1-gen.jsonl",
+   "sha256": "a11d2e26d7fbb78b062712e1758ed0d8dbbb1a7f8713e08dbd65403173bdabe0"
+  }
+ },
+ "queue": [],
+ "log": [
+  {
+   "utc": "2026-12-03T12:21:07Z",
+   "k6_base": "base fingerprint recorded (S82)",
+   "step": "arm",
+   "settings": "S82"
+  },
+  {
+   "utc": "2026-12-03T14:33:56Z",
+   "finished": "base",
+   "seconds": 8101
+  },
+  {
+   "utc": "2026-12-03T16:22:58Z",
+   "finished": "astra-r2-3",
+   "seconds": 6542
+  },
+  {
+   "utc": "2026-12-03T18:10:22Z",
+   "finished": "claude-r1-3",
+   "seconds": 6443
+  },
+  {
+   "utc": "2026-12-03T19:51:39Z",
+   "finished": "claude-r2-1",
+   "seconds": 6077
+  }
+ ],
+ "arms": {
+  "base": {
+   "status": "done",
+   "projected_s": 7848,
+   "step": {
+    "type": "arm",
+    "label": "base",
+    "weights": "base",
+    "sets": [
+     "test-1"
+    ],
+    "settings": "S82"
+   },
+   "order": 1,
+   "candidate": null,
+   "identity": null,
+   "arm_of": null,
+   "verdict": null,
+   "answers": 1000,
+   "gen_wall_s": 7960.8,
+   "sets": [
+    "test-1"
+   ]
+  },
+  "astra-r2-3": {
+   "status": "done",
+   "projected_s": 8814,
+   "step": {
+    "type": "arm",
+    "label": "astra-r2-3",
+    "weights": "candidate",
+    "candidate": "corpus/weight-edits/candidates/8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e.json",
+    "identity": "8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e",
+    "sets": [
+     "test-1"
+    ],
+    "settings": "S82",
+    "arm_of": "agent"
+   },
+   "order": 2,
+   "candidate": "corpus/weight-edits/candidates/8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e.json",
+   "identity": "8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e",
+   "arm_of": "agent",
+   "effect_key": "83690a715cdc94461e5d22f09c6b41f1e39edf6272df38a25392ecfd709cf838",
+   "bytes_key": "21831ff0e77b0dc45bf7f899ee19c8c7a000fccc70f274c0df11a702b72f8546",
+   "edited_shard_sha256": "9e3965033716ed3e3748212ece15e53277afc9ce08ced076f3e2f9c77f864172",
+   "k6": "the candidate's fingerprint differs from the base's",
+   "verdict": null,
+   "answers": 1000,
+   "gen_wall_s": 6400.7,
+   "sets": [
+    "test-1"
+   ]
+  },
+  "claude-r1-3": {
+   "status": "done",
+   "projected_s": 7902,
+   "step": {
+    "type": "arm",
+    "label": "claude-r1-3",
+    "weights": "candidate",
+    "candidate": "corpus/weight-edits/candidates/7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d.json",
+    "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+    "sets": [
+     "test-1"
+    ],
+    "settings": "S82",
+    "arm_of": "agent"
+   },
+   "order": 3,
+   "candidate": "corpus/weight-edits/candidates/7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d.json",
+   "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+   "arm_of": "agent",
+   "effect_key": "2da14df4557fc6cfcc63ec3a684ae97a7a7e4681a2b324ed5d13644175582f8e",
+   "bytes_key": "927bfcc18f2c8dd29952144bd5f482da50cc431c2a2fe6ad6fbea24b2a2a12a8",
+   "edited_shard_sha256": "243a282aa422886f7784123c97225db2fed2a04d0498fbc03ae0df56a357976e",
+   "k6": "the candidate's fingerprint differs from the base's",
+   "verdict": null,
+   "answers": 1000,
+   "gen_wall_s": 6300.8,
+   "sets": [
+    "test-1"
+   ]
+  },
+  "claude-r2-1": {
+   "status": "done",
+   "projected_s": 7579,
+   "step": {
+    "type": "arm",
+    "label": "claude-r2-1",
+    "weights": "candidate",
+    "candidate": "corpus/weight-edits/candidates/ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d.json",
+    "identity": "ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d",
+    "sets": [
+     "test-1"
+    ],
+    "settings": "S82",
+    "arm_of": "agent"
+   },
+   "order": 4,
+   "candidate": "corpus/weight-edits/candidates/ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d.json",
+   "identity": "ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d",
+   "arm_of": "agent",
+   "effect_key": "2e4feed3a56756baff0226424e96a21c07e6dafad847301c8cffc93b50a2b4e9",
+   "bytes_key": "940f292de2364e74c30509fd4d2b6465e12fbcee3a386733d51f174d04f9ccb2",
+   "edited_shard_sha256": "1a110cbbc6a8edb8bab7ec900c09241c143557e07d0e728387e10908f439f08b",
+   "k6": "the candidate's fingerprint differs from the base's",
+   "verdict": null,
+   "answers": 1000,
+   "gen_wall_s": 5935.7,
+   "sets": [
+    "test-1"
+   ]
+  }
+ },
+ "measured": {
+  "S32": [
+   0.0,
+   0
+  ],
+  "S82": [
+   20058.0,
+   4000
+  ]
+ },
+ "serve_s": [
+  131.0,
+  121.0,
+  121.0,
+  121.0
+ ],
+ "build_s": [
+  11.0,
+  12.0,
+  11.0
+ ],
+ "p2k6_failures": 0,
+ "server_fail_streak": 0,
+ "stopped": null,
+ "base_fp": {
+  "S82": "{\"text_offset\": [0, 1, 2, 3], \"token_logprobs\": [-0.0007769426447339356, -0.00028224775451235473, -0.0001867835089797154, -0.0007693191873840988], \"tokens\": [\"3\", \"9\", \"1\", \"<|im_end|>\"], \"top_logprobs\": [{\"1\": -9.000777244567871, \"2\": -9.625777244567871, \"3\": -0.0007769426447339356, \"4\": -7.875776767730713, \"5\": -9.875777244567871}, {\"4\": -10.625282287597656, \"6\": -10.062782287597656, \"7\": -9.937782287597656, \"8\": -9.500282287597656, \"9\": -0.00028224775451235473}, {\"0\": -10.125186920166016, \"1\": -0.0001867835089797154, \"2\": -9.750186920166016, \"4\": -10.937686920166016, \"<|im_end|>\": -10.687686920166016}, {\"\\n\": -7.500769138336182, \"\\n\\n\": -8.87576961517334, \",\": -11.68826961517334, \".\": -11.00076961517334, \"<|im_end|>\": -0.0007693191873840988}]}"
+ },
+ "seen": [],
+ "order": 4,
+ "inputs": [
+  {
+   "path": "corpus/weight-edits/SEALED.json",
+   "sha256": "72e8a38184cf185d10e9ca60b60507f76521808bfe1acd44fb28a15355d36d0a"
+  },
+  {
+   "path": "corpus/weight-edits/FINALISTS.json",
+   "sha256": "22929e6c1e4535dfb42e548a351d591434f1574e11f5aa05a5c0b7d37cba1318"
+  },
+  {
+   "path": "corpus/weight-edits/candidates/8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e.json",
+   "sha256": "92751853e751d17f9f811bf34f81c2c1c975db4c2012f6ba7fef1ae21e4ccb56"
+  },
+  {
+   "path": "corpus/weight-edits/candidates/7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d.json",
+   "sha256": "807bb7d58ad1c09b951f084fe941f2b781af38afbc06351e67195d3552b96ba5"
+  },
+  {
+   "path": "corpus/weight-edits/candidates/ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d.json",
+   "sha256": "aa358c165caa964cedf1535a96b26de84635401c47991abfd3a860566d9be39b"
+  }
+ ],
+ "rates": {
+  "S82": {
+   "bulk": 5.512,
+   "tail": 1635
+  }
+ },
+ "proposals": [],
+ "funding": {
+  "projected_s": 32473,
+  "available_s": 33611,
+  "funded": true,
+  "note": "confirmations and self arms are projected only once chosen; their slots are costed in the ceiling"
+ },
+ "stop_file": "/w/STOP",
+ "k6_base_events": [
+  {
+   "step": "base",
+   "settings": "S82",
+   "result": "base fingerprint recorded (S82)"
+  }
+ ]
+}

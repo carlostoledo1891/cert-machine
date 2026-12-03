@@ -1,0 +1,32 @@
+{
+ "arm": "astra-r2-3/test-1",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0,
+  "presence_penalty": 1.5,
+  "repetition_penalty": 1.0,
+  "max_tokens": 81920
+ },
+ "n_problems": 1000,
+ "instruction": "Please reason step by step, and put your final answer within \\boxed{}.",
+ "prompt_form": "problem + '\\n' + instruction, one user turn, add_generation_prompt, enable_thinking=True",
+ "prompts_sha256": "d4ed4b6d884435805fde5261654525518687f51de80d8dbea37a42b318251a3c",
+ "prompts_equal_to_the_hand_built_form": 987,
+ "prompt_example": "<|im_start|>user\nAn architect is building a structure that will place vertical pillars at the vertices of regular hexagon $ABCDEF$, which is lying horizontally on the ground. The six pillars will hold up a flat solar panel that will not be parallel to the ground. The heights of pillars at $A$, $B$, and $C$ are $12$, $9$, and $10$ meters, respectively. What is the height, in meters, of the pillar at $E$?\nPlease reason step by step, and put your final answer within \\boxed{}.<|im_end|>\n<|im_start|>assistant\n<think>\n",
+ "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+ "seeds_sha256": "8b2c1cf4615974f9b45507fa3f66b09361d1de13c8fb9d9b0c8281b685d026ad",
+ "model_dir": "/w/cand/astra-r2-3",
+ "deadline": 1796333701.0,
+ "started": "2026-12-03T14:36:14Z",
+ "t_start": 1796308574.0169473,
+ "finished": "2026-12-03T16:22:54Z",
+ "t_end": 1796314974.764668,
+ "gen_wall_s": 6400.7,
+ "answers": 1000,
+ "errors": 0,
+ "complete": true,
+ "end": "complete",
+ "responses_sha256": "45f39f798a7c46f11c82e1beddf90e5c3db7aeac7cc53a014e4fa619a9c186ef"
+}

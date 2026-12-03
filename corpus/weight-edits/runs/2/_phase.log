@@ -1,0 +1,23 @@
+2026-12-03T12:18:02Z deadline 1796333701; self-delete from 1796334541 (cap US$51 at US$5.32/h)
+2026-12-03T12:18:55Z next: {"do": "arm", "label": "base", "projected_s": 7848, "fingerprint": "/results/arms/base/fingerprint.json", "settings": "S82", "max_model_len": 83968, "weights": "base", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5, "repetition_penalty": 1.0, "max_
+2026-12-03T12:18:55Z serve /w/base (base S82)
+2026-12-03T12:21:06Z server up in 131 s (base S82)
+2026-12-03T12:21:07Z K6 base: {"event": "k6", "k6": "base fingerprint recorded (S82)"}
+{"declared": true, "why": "equal to the declared S82 (max_tokens 81920)"}
+2026-12-03T14:33:56Z next: {"do": "arm", "label": "astra-r2-3", "projected_s": 8814, "fingerprint": "/results/arms/astra-r2-3/fingerprint.json", "settings": "S82", "max_model_len": 83968, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5, "repetition_pen
+2026-12-03T14:34:07Z serve /w/cand/astra-r2-3 (astra-r2-3 S82)
+2026-12-03T14:36:08Z server up in 121 s (astra-r2-3 S82)
+2026-12-03T14:36:09Z K6 astra-r2-3: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S82 (max_tokens 81920)"}
+2026-12-03T16:22:59Z next: {"do": "arm", "label": "claude-r1-3", "projected_s": 7902, "fingerprint": "/results/arms/claude-r1-3/fingerprint.json", "settings": "S82", "max_model_len": 83968, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5, "repetition_p
+2026-12-03T16:23:11Z serve /w/cand/claude-r1-3 (claude-r1-3 S82)
+2026-12-03T16:25:12Z server up in 121 s (claude-r1-3 S82)
+2026-12-03T16:25:12Z K6 claude-r1-3: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S82 (max_tokens 81920)"}
+2026-12-03T18:10:22Z next: {"do": "arm", "label": "claude-r2-1", "projected_s": 7579, "fingerprint": "/results/arms/claude-r2-1/fingerprint.json", "settings": "S82", "max_model_len": 83968, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5, "repetition_p
+2026-12-03T18:10:33Z serve /w/cand/claude-r2-1 (claude-r2-1 S82)
+2026-12-03T18:12:34Z server up in 121 s (claude-r2-1 S82)
+2026-12-03T18:12:35Z K6 claude-r2-1: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S82 (max_tokens 81920)"}
+2026-12-03T19:51:39Z next: {"do": "done", "stopped": null}
+2026-12-03T19:51:39Z complete; sealing; the desk pulls, then deletes the pod (or the pod deletes itself at DEADLINE + 840 s)

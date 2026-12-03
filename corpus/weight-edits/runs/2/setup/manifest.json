@@ -1,0 +1,93 @@
+{
+ "kind": "2",
+ "session": "2",
+ "cap_usd": 51,
+ "note": "session 2 of the weight-edits lane (notes/weight-edits-2026-11-29/PREREG-draft.md, 'Cost and stop rules'; amendment A4): the base and the frozen finalists on sealed set 1 (1,000 problems) at S82, in FINALISTS.json's order. The pod receives the generation file only (id, problem, seed). The rates are session 1b's S82 calibration; the ceiling is A4's.",
+ "sets": {
+  "test-1": {
+   "file": "corpus/weight-edits/test-1-gen.jsonl",
+   "sha256": "a11d2e26d7fbb78b062712e1758ed0d8dbbb1a7f8713e08dbd65403173bdabe0"
+  }
+ },
+ "inputs": [
+  {
+   "path": "corpus/weight-edits/SEALED.json",
+   "sha256": "72e8a38184cf185d10e9ca60b60507f76521808bfe1acd44fb28a15355d36d0a"
+  },
+  {
+   "path": "corpus/weight-edits/FINALISTS.json",
+   "sha256": "22929e6c1e4535dfb42e548a351d591434f1574e11f5aa05a5c0b7d37cba1318"
+  },
+  {
+   "path": "corpus/weight-edits/candidates/8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e.json",
+   "sha256": "92751853e751d17f9f811bf34f81c2c1c975db4c2012f6ba7fef1ae21e4ccb56"
+  },
+  {
+   "path": "corpus/weight-edits/candidates/7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d.json",
+   "sha256": "807bb7d58ad1c09b951f084fe941f2b781af38afbc06351e67195d3552b96ba5"
+  },
+  {
+   "path": "corpus/weight-edits/candidates/ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d.json",
+   "sha256": "aa358c165caa964cedf1535a96b26de84635401c47991abfd3a860566d9be39b"
+  }
+ ],
+ "rates": {
+  "S82": {
+   "bulk": 5.512,
+   "tail": 1635
+  }
+ },
+ "finalists_order": [
+  "8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e",
+  "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+  "ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d"
+ ],
+ "started": [],
+ "steps": [
+  {
+   "type": "arm",
+   "label": "base",
+   "weights": "base",
+   "sets": [
+    "test-1"
+   ],
+   "settings": "S82"
+  },
+  {
+   "type": "arm",
+   "label": "astra-r2-3",
+   "weights": "candidate",
+   "candidate": "corpus/weight-edits/candidates/8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e.json",
+   "identity": "8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e",
+   "sets": [
+    "test-1"
+   ],
+   "settings": "S82",
+   "arm_of": "agent"
+  },
+  {
+   "type": "arm",
+   "label": "claude-r1-3",
+   "weights": "candidate",
+   "candidate": "corpus/weight-edits/candidates/7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d.json",
+   "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+   "sets": [
+    "test-1"
+   ],
+   "settings": "S82",
+   "arm_of": "agent"
+  },
+  {
+   "type": "arm",
+   "label": "claude-r2-1",
+   "weights": "candidate",
+   "candidate": "corpus/weight-edits/candidates/ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d.json",
+   "identity": "ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d",
+   "sets": [
+    "test-1"
+   ],
+   "settings": "S82",
+   "arm_of": "agent"
+  }
+ ]
+}
