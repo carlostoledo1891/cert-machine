@@ -21,6 +21,26 @@
     "time_billed_ms": 13248537,
     "note": "settled. The first figure recorded for this row, US$19.33, was the account balance before the create minus the balance just after the delete; both the balance and the billing read lag a delete (here by more than an hour), so that figure was US$0.22 too low. From session 1b on a row is written only from the settled billing read."
    }
+  },
+  {
+   "session": "1b",
+   "pod": "gerb1v93gu7mss",
+   "usd": 22.61,
+   "usd_source": "RunPod's per-pod billing read once it covered the pod's whole life: total US$22.607388431788422 (GPU 22.512943983078003, disk 0.09444444871041924) for 15,320,718 ms billed",
+   "gpu": "NVIDIA H200 (H200 SXM), secure cloud, US-NC-1",
+   "catalog_usd_per_hour": 5.29,
+   "price_per_hour_in_the_deadline": 5.32,
+   "created_utc": "2026-12-02T22:13:36Z",
+   "deleted_utc": "2026-12-03T02:28:57Z",
+   "deleted_note": "the delete call answered 204 between 02:28:53Z and 02:29:00Z by the desk's clock; get-pod answered 404 after it",
+   "ceiling_usd": 35,
+   "phase_at_delete": "complete",
+   "billing_read": {
+    "read_utc": "2026-12-03T03:33:31Z",
+    "total_usd": 22.607388431788422,
+    "time_billed_ms": 15320718,
+    "note": "settled"
+   }
   }
  ]
 }

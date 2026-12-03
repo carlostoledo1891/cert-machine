@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 ~02:32 UTC.
+Updated 2026-12-03 ~03:34 UTC.
 
 **A POD IS BILLING: `sq9pqifqj2q2e6`** (weight-edits session 1c, the self arm; one H200 SXM, secure, US-NC-1, about
 US$5.31/h billed; created 3 Dec 02:32:18 UTC; AUDIT_SHA ce51d8e5; ceiling US$28). It stops itself at its deadline,
@@ -61,10 +61,12 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
      files), run folder `corpus/weight-edits/runs/1b/`. Recorded in `certs/weight-edits-dev.json` (both sessions; G0,
      G2, P1, P2, K6, the seals and the declared settings pass). By the fixed rules: the agent arm's finalists are
      astra-r2-3 and claude-r1-3 (R0 was confirmed on dev-B and is not a finalist: its dev-B delta is not above 0);
-     the efficiency pick so far is claude-r2-1. Its spend row is owed: write it from the per-pod billing read once
-     that read covers the pod's life (created 22:13:36, deleted 02:28:57; about US$22.6), then refresh the page (the
-     records tool refuses until the row exists). The dev-A packets of round 2 are not written (no proposer reads them:
-     the agent arm's ten are screened); the answers are all in the run folder.
+     the efficiency pick so far is claude-r2-1. Billed US$22.61 of US$35 (the settled per-pod billing read);
+     session 1a's row is corrected to US$19.55; the page is refreshed. The dev-A packets of round 2 are not written
+     (no proposer reads them: the agent arm's ten are screened); the answers are all in the run folder.
+     From 1b's S82 calibration (245 answers in 2,985 s, none cut; bulk 5.512 s per answer, tail 1,635 s by cost.py's
+     definition): `cost.py --price 5.32 --bulk82 5.512 --tail82 1635` gives US$10.74 per 1,000-problem arm, so session
+     2 costs about US$45.6 with four arms or US$56.4 with five (ceilings with the 10% margin: about US$50 and US$62).
      Session 1c (his pick, 2 Dec: straight after 1b, overnight): manifest `corpus/weight-edits/sessions/1c.json`
      (ceiling US$28; rehearsed at the desk at US$0). After 1c: record, `record.py finalists` → `FINALISTS.json`,
      stamp, push, Astra reads it. Then STOP for him: the projection for session 2 from 1b's S82 calibration (the

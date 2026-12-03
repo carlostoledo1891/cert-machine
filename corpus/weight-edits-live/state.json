@@ -14,25 +14,25 @@
   "linear_attention_layers": 48
  },
  "sealed_on": "2026-12-01",
- "newest_event_utc": "2026-12-02T22:13:26Z",
- "as_of": "2026-12-02T22:18:12Z",
+ "newest_event_utc": "2026-12-03T02:32:09Z",
+ "as_of": "2026-12-03T03:33:33Z",
  "now": {
-  "stage": "screen-1b",
-  "n": 5,
-  "title": "Practice run 1b",
+  "stage": "screen-1c",
+  "n": 6,
+  "title": "Practice run 1c",
   "state": "running",
   "waits_on": null,
-  "runs_on": "one rented GPU, started at 22:13 UTC on 2 December 2026; it stops itself by 04:33 UTC on 3 December 2026 at the latest. Nothing it produces is graded until the session has ended"
+  "runs_on": "one rented GPU, started at 02:32 UTC on 3 December 2026; it stops itself by 07:32 UTC on 3 December 2026 at the latest. Nothing it produces is graded until the session has ended"
  },
  "counts": {
   "stages": 10,
-  "done": 4,
+  "done": 5,
   "running": 1,
   "waiting": 0,
-  "not_started": 5,
+  "not_started": 4,
   "not_needed": 0,
   "sessions": 5,
-  "sessions_recorded": 1,
+  "sessions_recorded": 2,
   "sessions_running": 1
  },
  "sealed": [
@@ -388,9 +388,9 @@
    "plain": "The agents read round 1’s practice results and propose again; four more edits are queued. Those run on the same 245 problems, and the best three agent edits run on the other 245.",
    "kind": "computed",
    "kind_why": "practice numbers are computed and decide nothing",
-   "state": "running",
+   "state": "done",
    "waits_on": null,
-   "runs_on": "one rented GPU, started at 22:13 UTC on 2 December 2026; it stops itself by 04:33 UTC on 3 December 2026 at the latest. Nothing it produces is graded until the session has ended",
+   "runs_on": null,
    "evidence": [
     "certs/weight-edits-dev.json"
    ]
@@ -405,9 +405,9 @@
    "plain": "The unedited model is shown the same practice results and proposes edits to its own weights, in two rounds. Up to five of them are screened like any other edit.",
    "kind": "computed",
    "kind_why": "practice numbers are computed and decide nothing",
-   "state": "not started",
+   "state": "running",
    "waits_on": null,
-   "runs_on": null,
+   "runs_on": "one rented GPU, started at 02:32 UTC on 3 December 2026; it stops itself by 07:32 UTC on 3 December 2026 at the latest. Nothing it produces is graded until the session has ended",
    "evidence": [
     "certs/weight-edits-dev.json"
    ]
@@ -681,7 +681,7 @@
    "estimate_usd": "28.00",
    "ceiling_usd": 32,
    "state": "recorded",
-   "spent_usd": 19.33
+   "spent_usd": 19.55
   },
   {
    "id": "1b",
@@ -689,8 +689,8 @@
    "hours": "5.98",
    "estimate_usd": "31.65",
    "ceiling_usd": 35,
-   "state": "running",
-   "spent_usd": null
+   "state": "recorded",
+   "spent_usd": 22.61
   },
   {
    "id": "1c",
@@ -698,7 +698,7 @@
    "hours": "4.71",
    "estimate_usd": "24.91",
    "ceiling_usd": 28,
-   "state": "not run",
+   "state": "running",
    "spent_usd": null
   },
   {
@@ -828,16 +828,16 @@
   },
   {
    "id": "1b",
-   "state": "running",
+   "state": "ended",
    "manifest": "corpus/weight-edits/sessions/1b.json",
    "ceiling_usd": 35,
    "price_usd_per_hour": 5.32,
    "started_utc": "2026-12-02T22:13:26Z",
    "deadline_utc": "2026-12-03T04:33:10Z",
-   "read_utc": "2026-12-02T22:18:12Z",
-   "phase": "arm claude-r2-1: starting the server",
-   "phase_words": "loading the model for the run of the edit claude-r2-1",
-   "current": "claude-r2-1",
+   "read_utc": "2026-12-03T02:28:36Z",
+   "phase": "complete",
+   "phase_words": "the session ran to its end",
+   "current": null,
    "arms": [
     {
      "id": "claude-r2-1",
@@ -847,9 +847,9 @@
      ],
      "settings": "S32",
      "problems": 245,
-     "state": "loading",
-     "state_words": "loading the model",
-     "answers": null
+     "state": "finished",
+     "state_words": "finished generating",
+     "answers": 245
     },
     {
      "id": "astra-r2-1",
@@ -859,9 +859,9 @@
      ],
      "settings": "S32",
      "problems": 245,
-     "state": "queued",
-     "state_words": "queued",
-     "answers": null
+     "state": "finished",
+     "state_words": "finished generating",
+     "answers": 245
     },
     {
      "id": "claude-r2-2",
@@ -871,9 +871,9 @@
      ],
      "settings": "S32",
      "problems": 245,
-     "state": "queued",
-     "state_words": "queued",
-     "answers": null
+     "state": "finished",
+     "state_words": "finished generating",
+     "answers": 245
     },
     {
      "id": "astra-r2-3",
@@ -883,9 +883,9 @@
      ],
      "settings": "S32",
      "problems": 245,
-     "state": "queued",
-     "state_words": "queued",
-     "answers": null
+     "state": "finished",
+     "state_words": "finished generating",
+     "answers": 245
     },
     {
      "id": "base",
@@ -895,14 +895,33 @@
      ],
      "settings": "S82",
      "problems": 245,
-     "state": "queued",
-     "state_words": "queued",
-     "answers": null
+     "state": "finished",
+     "state_words": "finished generating",
+     "answers": 245
     }
    ],
    "arms_n": 5,
-   "arms_finished": 0,
+   "arms_finished": 5,
    "problems": 1225,
+   "answers": 1225,
+   "arms_counted": 5
+  },
+  {
+   "id": "1c",
+   "state": "running",
+   "manifest": "corpus/weight-edits/sessions/1c.json",
+   "ceiling_usd": 28,
+   "price_usd_per_hour": 5.32,
+   "started_utc": "2026-12-03T02:32:09Z",
+   "deadline_utc": "2026-12-03T07:32:56Z",
+   "read_utc": "2026-12-03T03:33:33Z",
+   "phase": "arm self-S1-619ab3bfc340: starting the server",
+   "phase_words": "loading the model for the run of the edit self-S1-619ab3bfc340",
+   "current": "self-S1-619ab3bfc340",
+   "arms": [],
+   "arms_n": 0,
+   "arms_finished": 0,
+   "problems": 0,
    "answers": 0,
    "arms_counted": 0
   }
@@ -912,10 +931,10 @@
   "program_ceiling_usd": 262,
   "program_all_five_usd": 370,
   "per_further_finalist_usd": 27,
-  "spent_usd": 19.33,
-  "machines_recorded": 1,
+  "spent_usd": 42.16,
+  "machines_recorded": 2,
   "spend_file": "corpus/weight-edits/spend.json",
-  "runs_recorded": 2,
+  "runs_recorded": 3,
   "running": 1,
   "spend_note": "the sum of the billed charges in corpus/weight-edits/spend.json; a rented machine is running, and its charge is recorded when it is deleted"
  },
@@ -1130,11 +1149,11 @@
   },
   {
    "file": "certs/weight-edits-dev.json",
-   "sha256_12": "b006d4613f21"
+   "sha256_12": "4966b88d89b9"
   },
   {
    "file": "corpus/weight-edits/spend.json",
-   "sha256_12": "1d0860f6f95e"
+   "sha256_12": "0a24ddc11239"
   },
   {
    "file": "corpus/weight-edits/sessions/1a.json",
@@ -1143,6 +1162,10 @@
   {
    "file": "corpus/weight-edits/sessions/1b.json",
    "sha256_12": "6bb7e54b95ae"
+  },
+  {
+   "file": "corpus/weight-edits/sessions/1c.json",
+   "sha256_12": "17ab93c920aa"
   }
  ]
 }
