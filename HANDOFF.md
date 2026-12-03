@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 ~12:17 UTC.
+Updated 2026-12-03 12:50 UTC.
 
 **A POD IS ALIVE: session 2 of the weight-edit lane, `2q686nmw6ybwe2`** (H200 SXM, US-NC-1, created 3 Dec 12:14:58
 UTC, ceiling US$51, PRICE_PER_HOUR 5.32, POD_START_EPOCH 1796300090, deadline 1796333701 = 3 Dec 21:35:01 UTC; it
@@ -24,6 +24,13 @@ deletes itself from 21:49:01 UTC; the desk deletes it at "complete" or at 21:50:
 - Once the base arm's "next:" line is in `_phase.log`, session 2 is spent whatever happens: NO second pod on test-1.
 - At "complete": last pull, re-hash `_SEAL.sha256` at the desk, delete (204, then get-pod 404), the spend row from
   the settled per-pod billing read, then both graders' full controls BEFORE any test answer is graded (A5, item 8).
+- THE PACE (12:47 UTC): the base arm finished 206 of 1,000 answers in 1,561 s, about 7.6 s per answer in the
+  saturated regime, against the calibration's 5.512 s (1b's 245 problems: its "bulk" divides by answers that finished
+  in the tail, so it reads low for 1,000). The planner projects each later arm from the rate it measures in the
+  session. The fourth arm (claude-r2-1, the only W2 look) starts only if the three arms before it take about 23,900 s
+  of generation together (about 7,980 s each); the base is on pace for 8,500 to 9,500 s. If it does not start it is
+  REFUSED on resources and named, for good ("Once means once"; A5 item 4). NOTHING is done to the pod: after the
+  unlock only a ceiling may change by amendment, and this pod's deadline is fixed in its environment.
 - The Mac was on battery at the create (91%): AC and an open lid until 22:00 UTC; a `caffeinate` runs until 22:15.
 
 **test-1 IS UNLOCKED** (his, 3 Dec 12:11 UTC) and checked at the desk (step (c) under "In hand").
