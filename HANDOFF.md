@@ -11,9 +11,12 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 ~10:55 UTC.
+Updated 2026-12-03 ~11:44 UTC.
 
-No pod is alive (session 1c's was deleted on 3 Dec at about 05:32:31 UTC, confirmed 404).
+No pod is alive (the probe's was deleted on 3 Dec at 11:43:55 UTC, confirmed 404).
+
+**READY FOR HIS UNLOCK of test-1** (3 Dec 11:45 UTC): the freeze, the second reader's findings, the desk's answers,
+amendments A4 and A5 and session 2's manifest are all on origin/main. Steps (b) to (d) under "In hand" are the path.
 
 ## In hand
 
@@ -100,9 +103,12 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
          far); a container's default soft limit can be 1,024. Prefix the pod's start command with
          `ulimit -Sn "$(ulimit -Hn)" 2>/dev/null;` (the start command is outside the sealed code; say so in a dated
          amendment: A5 does). Do NOT plan to check the limit on the session's own pod and delete it: setup takes
-         under a minute and the base arm starts right after (see (a)). Read the limits BEFOREHAND on a short-lived
-         probe pod with the same image and entrypoint, if he approves its few cents (asked 3 Dec), and add its charge
-         to spend.json as a probe.
+         under a minute and the base arm starts right after (see (a)). THE PROBE IS DONE (3 Dec 11:42–11:44 UTC, his
+         go; `corpus/weight-edits/probe-open-files-2026-12-03.json`): the container's soft limit IS 1,024 (hard
+         524,288); under it a client opened 1,021 connections and failed; with the prefix it opened 1,100. So the
+         prefix is REQUIRED, exactly as A5 writes it. OWED: the probe's spend row (pod g6ckl83q62fq9k, session
+         "probe", about US$0.17) from the settled per-pod billing read, and the lane page's refresh (A5 is listed
+         there by number only until the records tool is given its words).
          About 8.6 h; watch with `tools/weight-edits-watch.py`; start the GitHub safety pull
          (`gh workflow run weight-edits-pull.yml -f pod=<id> -f session=2 -f seconds=<life + margin; at most 21000>`;
          a job lasts at most 6 h, so start a second one before the first ends); keep the Mac on AC, lid open.

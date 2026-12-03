@@ -1,0 +1,31 @@
+{
+ "what": "a probe of the container's open-file limits before session 2 of the weight-edits lane (amendment A5, item 4): one short-lived pod with the session's image and entrypoint, serving no model and fetching no set. Session 2's client opens one connection per problem, 1,000 at once.",
+ "pod": "g6ckl83q62fq9k",
+ "gpu": "NVIDIA H200 (H200 SXM), secure cloud",
+ "data_center": "EUR-IS-4",
+ "image": "vllm/vllm-openai:v0.33.0",
+ "entrypoint": [
+  "/bin/bash",
+  "-c"
+ ],
+ "created_utc": "2026-12-03T11:42:03Z",
+ "read_utc": "2026-12-03T11:43:51Z",
+ "deleted_utc": "2026-12-03T11:43:55Z",
+ "deleted_note": "the delete call answered 204 between 11:43:51Z and 11:43:58Z by the desk's clock; get-pod answered 404 after it",
+ "approved_by": "the operator, 3 Dec 2026 (about US$0.30 quoted at US$5.29 per hour)",
+ "output": [
+  "bash 5.2.21(1)-release",
+  "soft before 1024",
+  "hard before 524288",
+  "nr_open 5000000",
+  "default-limit rlimit (1024, 524288) asked 1100 opened 1021 errors 79 first error (1021, '[Errno 24] Too many open files')",
+  "soft after 524288",
+  "hard after 524288",
+  "raised-limit rlimit (524288, 524288) asked 1100 opened 1100 errors 0 first error None",
+  "PROBE-DONE"
+ ],
+ "pid_1_limits": "Max open files            1024                 524288               files",
+ "reading": "the container starts with a soft limit of 1,024 open files and a hard limit of 524,288. Under the default a client process opened 1,021 connections and then failed; session 2's client needs 1,000 connections plus its own files, which leaves no margin. After `ulimit -Sn \"$(ulimit -Hn)\"`, the prefix amendment A5 puts on session 2's start command, the same client opened all 1,100 it asked for.",
+ "limits": "one pod in one data center; session 2's pod may land elsewhere. The prefix raises the soft limit to whatever the hard limit is there. The probe's client and server are plain sockets, not the engine.",
+ "spend": "its charge goes into spend.json as a probe once RunPod's per-pod billing read has settled (112 s at about US$5.31 per hour: about US$0.17)"
+}
