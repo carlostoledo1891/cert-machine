@@ -50,4 +50,29 @@ A rational is printed as `"p/q"` in lowest terms with q > 0 (`"7/1"` for an inte
 }
 ```
 
-C7 (the paper's Table 1) is added to this contract by an amendment once C1 to C6 are recorded.
+## Added by amendment A1 of the rules (the keys above stay as they are)
+
+```
+ "C2":  each row gains  "enclosure": ["<lower>", "<upper>"]   decimal strings with exactly six decimals, or null when
+        the verdict is REFUSED. lower = k/10^6 for the largest integer k ≥ 0 with (k/10^6)³ − f_lower·(m1_lower + k/10^6)² ≤ 0;
+        upper = k/10^6 for the smallest integer k ≥ 0 with (k/10^6)³ − f_upper·(m1_upper + k/10^6)² ≥ 0
+ "C2s": { "<id>": { "verdict": V, "sign_low": …, "sign_high": …, "enclosure": [..] | null } }
+        rows of solution_type AstroSpectroSB1 with m2_ref = "recomputed"; exactly C2 with mass_function_spectro_lower
+        and mass_function_spectro_upper in place of the astrometric bounds
+ "C2x": { "<id>": { "verdict": V, "higher": "astro" | "spectro" | null } }
+        every row of solution_type AstroSpectroSB1. With A = [mass_function_astro_lower, mass_function_astro_upper] and
+        S = [mass_function_spectro_lower, mass_function_spectro_upper]: REFUSED (higher null) if a bound is empty;
+        REFUTED with higher "astro" if A's lower > S's upper; REFUTED with higher "spectro" if S's lower > A's upper;
+        otherwise CERTIFIED (higher null)
+ "C6a": { "<id>": { "verdict": V, "differ": [cols], "only_in_bh": [cols], "only_in_orbit": [cols] } }
+        the rows and columns of C6; a column is compared only if both cells are non-empty after trimming (same
+        comparison as C6); only_in_bh / only_in_orbit list the columns where exactly one cell is non-empty; a column
+        empty in both is in none of the lists; CERTIFIED iff differ is empty, REFUTED otherwise; REFUSED (all lists
+        empty) if the orbit tables have no row for the source and solution type; lists sorted as strings
+ "controls": gains
+   "red_e":  { "id": …, "R3": V, "planted_id_breaks": true | false }
+   "red_m2": { "refuted": n, "of": n, "certified_before": n, "flipped": n }   certified_before = rows C2 certified;
+             flipped = of those, the rows that C2 refutes once m2 is multiplied by 6/5
+```
+
+C7 (the paper's Table 1) is added to this contract by a later amendment.

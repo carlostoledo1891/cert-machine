@@ -109,3 +109,41 @@ That a companion is dark; that an orbit is real (the authors say "some orbital s
 data and is not this audit); anything about the 11 microlensing candidates. A REFUTED here says that two printed
 numbers, or a printed number and a public sentence, do not agree as printed. It is not an error of the science
 until the authors say which one they meant.
+
+## Amendments
+
+### A1 (2026-12-03 23:09 UTC, written after C1 to C6 were recorded by both deciders and before any page): what the first results showed about two checks and two controls
+
+Everything below was written with the recorded verdicts in view (commits 8b8765be and 7451dee9). The recorded
+verdicts stay as they are; this amendment adds rows and corrects two controls. It does not change C1, C3, C4 or C5.
+
+**1. C6 compared cells that one table does not print.** Seven rows of `solution_type` SB1 are REFUTED in C6 for
+the same eleven columns (position, parallax, proper motion, jitter). The orbit table leaves ten of them empty for an
+SB1 solution and the black-hole table fills them; for `astrometric_jitter` it is the other way round. A cell that
+one of the two tables does not print is not a copy. **C6a** is C6 restricted to the columns that both tables print
+for that row; it records beside the verdict the columns only the black-hole table prints (`only_in_bh`) and the
+columns only the orbit table prints (`only_in_orbit`). The page shows C6a and says that C6 as first written
+refuted seven rows for this reason.
+
+**2. In the combined-orbit rows the printed mass follows the radial velocities.** C2 certifies all 18 rows of
+`solution_type` Orbital and refutes 6 of the 8 rows of `solution_type` AstroSpectroSB1. The documentation gives
+two mass functions for an AstroSpectroSB1 row and both stand for the same quantity when the companion is dark:
+the astrometric one, f_a = (a0/ϖ_corr)³·P⁻², and the spectroscopic one with the inclination taken out,
+f_s = κ·K1³·(1 − e²)^(3/2)·P / sin³ i, each equal to M2·(M2/(M1 + M2))². A float look after the verdicts (it decides
+nothing) showed the printed `m2` of these eight rows on the second relation. Two rows are added:
+- **C2s** (rows of `solution_type` AstroSpectroSB1 with `m2_ref` = "recomputed"): C2 with
+  `mass_function_spectro_lower` and `mass_function_spectro_upper` in place of the astrometric bounds.
+- **C2x** (every row of `solution_type` AstroSpectroSB1): the two printed intervals
+  [`mass_function_astro_lower`, `_upper`] and [`mass_function_spectro_lower`, `_upper`]. CERTIFIED iff they
+  share a point; REFUTED iff they are disjoint, with which one is higher; REFUSED iff a bound is empty. The bounds
+  are the 16th and 84th percentiles: two disjoint intervals are a tension between two estimates, each inside its own
+  error, and the page says so in that sentence.
+- COMPUTED beside C2 and C2s: the enclosure of M2 at six decimals, rounded outward. Its lower end is the largest
+  k/10⁶ at which M2³ − f_lower·(m1_lower + M2)² ≤ 0, its upper end the smallest k/10⁶ at which
+  M2³ − f_upper·(m1_upper + M2)² ≥ 0, found by exact bisection on integers k.
+
+**3. Two controls did not show what they were for.**
+- The planted eccentricity: R3 is already REFUTED by a real row, so its verdict under the plant proves nothing. The
+  control now records whether the planted row's id is in R3's breaking list.
+- The planted m2: its count included six rows refuted before the plant. It now counts, over the rows C2 certified,
+  how many the plant turns to REFUTED.
