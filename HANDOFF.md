@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 21:17 UTC.
+Updated 2026-12-03 22:46 UTC.
 
 No pod is alive (session 2's was deleted on 3 Dec at about 19:53:00 UTC: 204, then 404; list-pods empty).
 
@@ -43,7 +43,21 @@ sha256 6a51a86f…), written after the run folder (37c04351) and the desk's cont
 
 ## In hand
 
-**Weight-edit lane** (the operator's focus since 1 Dec; the whole RunPod top-up goes to it). We are the claimant:
+**Gaia DR4** (ESA's release of 2 Dec 2026; the operator's go on a scout, 3 Dec). SCOUTED, NOTHING BUILT, waits on his
+go. The scout's note, its archive reader and every table it pulled (pinned by sha256) are in the private folder
+`notes/gaia-dr4-scout-2026-12-03/`; the four rows are in `corpus/targets.json` (`node tools/targets.js gaia`).
+- The plan it returned, in order: (1) the 126 black-hole rows of `gaiadr4.bh_two_body_orbit`, decided row by row
+  (OPEN, 2–3 days, US$0); (2) Gaia's orbits for already-known RV planets, the row's two mass routes against each
+  other (OPEN, 3–4 days; the catalogue paper could not be read and may already say it); (3) the nearby stars'
+  accelerations are OCCUPIED by the release paper (arXiv:2612.03619; AP Col is in its Table 9); (4) asteroid moons
+  wait for their paper.
+- A first look that did NOT hold, kept so nobody repeats it: 58 known planets read as too heavy from `m2_lower`
+  alone; over Gaia's printed 3-sigma inclination box only one stays above 13 MJup (HD 141937, known since 2021).
+- Another session (GPT, the operator's) may be editing this repository: this session claimed `HANDOFF.md`,
+  `corpus/targets.json` and the scout folder; ask him which files the other one holds before touching anything else.
+
+
+**Weight-edit lane** (CLOSED on 3 Dec at "did not pass": the block at the top of this page has the result; what follows is its history). We are the claimant:
 edits to Qwen3.5-27B from the declared family F0, judged by our graders on sealed test sets.
 - Sealed 1 Dec: the rules (`notes/weight-edits-2026-11-29/PREREG-draft.md` + `.ots`), the code
   (`corpus/weight-edits/CODE.sha256`), the public dev draw. Agent round 1 done at US$0 (d22904f31): session 1a's queue

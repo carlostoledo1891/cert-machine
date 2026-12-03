@@ -2002,10 +2002,46 @@
    "id": "weight-edits-2026-12",
    "name": "Weight edits that work on Qwen3.5-27B: AI agents (Claude, GPT-6.2 Astra) and the model itself propose edits from a declared family F0 (uniform shifts/scales of dt_bias, A_log and norm gains); our graders judge at the model card's settings (81,920 tokens)",
    "scouted": "2026-11-29",
-   "verdict": "OPEN — rules SEALED 2026-12-01 (notes/weight-edits-2026-11-29/PREREG-draft.md) after two red-team rounds by GPT-6.2 Astra (60 + 40 findings, every one verified and answered: RED-TEAM-ANSWERS.md); two claims: W1 more correct answers, W2 fewer tokens with no significant loss of accuracy; nothing run on a GPU",
+   "verdict": "DEAD — ran to its end on 3 Dec 2026: no finalist passed on sealed set 1 (certs/weight-edits-test.json). W1 astra-r2-3 and claude-r1-3 did not pass W-a; W2 claude-r2-1 did not pass the harm check E-a; nothing REFUTED; session 3 not run, test-2 never unlocked, no replay invited. The lane is closed (the operator, 3 Dec)",
    "finding": "Grows out of qwen-self-rewriting-2026-11 Stage 3: the paper's edit beats the base at the paper's settings, but the base at the card's settings beats the edit; its gain looks like termination, not reasoning. Here we are the claimant: sealed test sets (operator's salts and passphrases), finalists frozen before the unlock, an outside replay before the word 'works'.",
-   "next": "The operator's sealed draw (instruments/weight-edits/sealed-draw.sh); agent round 1 (US$0); after the top-up session 1a (ceiling US$32), then 1b, 1c, the freeze, session 2 (ceiling US$110).",
-   "cost": "dev stage ≤ US$95; whole program ≈ US$262 if one finalist passes"
+   "next": "Nothing. A further stage would need new sealed sets and its own error budget. For any run at 81,920 tokens: 1b's 'bulk' of 5.512 s per answer read low for 1,000 problems (the base arm measured 6.326 s).",
+   "cost": "US$98.84 billed in all (dev stage 58.12, session 2 40.55, a probe 0.17)"
+  },
+  {
+   "id": "gaia-dr4-black-holes-2026-12",
+   "name": "Gaia DR4's dormant black holes, row by row: the 126 entries of gaiadr4.bh_two_body_orbit decided from their printed orbits",
+   "scouted": "2026-12-03",
+   "verdict": "OPEN — the release paper (Mazeh, Panuzzo et al., arXiv:2612.04279) gives 26 solid, 29 uncertain and 71 refuted or unreliable and says 'We therefore encourage an independent reanalysis of the orbital solutions'; one third-party repository (vasilybelokurov/dr4_dark_companions, 3 Dec) recomputes minimum masses for 23 of the 26 from nss_two_body_orbit; no row-by-row check of the 126 found",
+   "finding": "First looks, not decided: ESA's public '111 candidates' is 100 from binaries + 11 from microlensing and 100 = 29 + 71 (our arithmetic), so it appears to count rows the authors mark refuted; the paper's per-method counts (28 / 72) differ from the archive's (29 / 71); BH13's m2_lower is 4.93 Msun under a 'more than five Suns' press line; our (a0/parallax)^3/P^2 differs from mass_function_astro by 10–45% on every row (the paper uses a bias-corrected parallax and Monte Carlo: pin the definition first). notes/gaia-dr4-scout-2026-12-03/SCOUT.md (private note; the pulls beside it are pinned by sha256)",
+   "next": "The operator's go. Then: pin the paper's definitions, pre-register, decide the mass function and the two thresholds (5 Msun; twice the luminous star) at the printed bounds, calibrate on Gaia BH1–BH3 and on Belokurov's 23, a planted red row, a page.",
+   "cost": "2–3 days at the desk, US$0"
+  },
+  {
+   "id": "gaia-dr4-known-planets-2026-12",
+   "name": "Gaia DR4's orbits for already-known RV planets (rv_constrained_single_systems 475 stars, rv_constrained_multiple_systems 89, rv_combined_orbital_solutions 163): is the planet range excluded at the printed errors, and do the row's two mass routes agree",
+   "scouted": "2026-12-03",
+   "verdict": "OPEN — DPAC published the tables; the paper on this processing (Pinamonti & Sozzetti) is 'Expected 2027'; no sweep of these tables found. RISK: the catalogue paper (Sozzetti et al.) could not be read and may already list known planets with too-large true masses",
+   "finding": "A naive read finds 58 systems with literature m sin i ≤ 13 MJup and Gaia m2_lower above 13 (9 above 80). It does not survive the printed errors: with true mass = m sin i / sin(i) over Gaia's 3-sigma inclination box only 1 of 328 stays above 13 MJup (HD 141937, 21.4 MJup, already a brown dwarf in Kiefer et al. 2021). The two routes of one row disagree (30 Ari B: m2_lower 40.8 MJup, m sin i / sin i = 14.1). The audit is that disagreement, row by row. notes/gaia-dr4-scout-2026-12-03/SCOUT.md (private note; the pulls beside it are pinned by sha256)",
+   "next": "After the black holes, on the operator's go. Calibrate on the Kiefer 2021 / Xiao 2023 / Piccinini 2026 objects (five are in the table: 30 Ari B, HD 141937, HD 148427, HD 6718, HIP 65891).",
+   "cost": "3–4 days at the desk, US$0"
+  },
+  {
+   "id": "gaia-dr4-nearby-accelerations-2026-12",
+   "name": "Stars within 10 pc whose Gaia DR4 path is curved: which pulls are explained by a known companion",
+   "scouted": "2026-12-03",
+   "verdict": "OCCUPIED — Gaia Collaboration, Kervella et al., arXiv:2612.03619, with the archive table nearest_stars_dynamics (359 sources, three models each) and a Zenodo supplement: 19 single stars with a robust orbital signal, 5 long-period partially constrained (AP Col among them), 5 spurious",
+   "finding": "139 of 359 have accel_tan_snr ≥ 5; 123 are in known multiple systems, 16 have multiplicity 1 and most of those are in the paper's Table 9. Not found anywhere: a per-star table of the companion mass required at each separation, and whether the known companion suffices (method prior art: An & Brandt arXiv:2611.28969 on DR3). notes/gaia-dr4-scout-2026-12-03/SCOUT.md (private note; the pulls beside it are pinned by sha256)",
+   "next": "Only as a later visual (the mass-against-separation envelope); not a discovery lane.",
+   "cost": "2 days at the desk, US$0"
+  },
+  {
+   "id": "gaia-dr4-asteroid-moons-2026-12",
+   "name": "Gaia DR4's 718 candidate binary asteroids (astrometric_satellite_detections, astrometric_satellite_phys_model)",
+   "scouted": "2026-12-03",
+   "verdict": "UNSCOUTED beyond a first look — the release paper is 'Expected 2027', so there is nothing to compare the tables with yet",
+   "finding": "1,200 detections for 718 asteroids, median wobble S/N 1.3; p_value is documented as a fraction and the column runs 0 to 99.6; a spot check found few known binaries in the table. notes/gaia-dr4-scout-2026-12-03/SCOUT.md (private note; the pulls beside it are pinned by sha256)",
+   "next": "Wait for the paper.",
+   "cost": "unknown"
   }
  ]
 }
