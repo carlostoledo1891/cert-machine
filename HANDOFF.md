@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 ~10:28 UTC.
+Updated 2026-12-03 ~10:32 UTC.
 
 No pod is alive (session 1c's was deleted on 3 Dec at about 05:32:31 UTC, confirmed 404).
 
@@ -72,12 +72,31 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
      a outsider review, the work continues"), so only the paper's authors' replay can certify X1/X2; and session 2's
      ceiling is US$51 (four arms at 7,267 s each from the calibration; he approved it and the create after his
      unlock without a further question).
-     NEXT: (a) the desk: Astra reads FINALISTS.json (`notes/astra-cli/run-astra.sh`), its findings published with
-     our answers, BEFORE the unlock; session 2's manifest (kind 2) written and rehearsed at the desk; (b) HIS: the
-     unlock of test-1, every agent session closed: `cd ~/Projects/cert-machine && bash
-     instruments/weight-edits/unseal.sh test-1` (the first passphrase), then a new session: "unlock done"; (c) the
-     desk: check every sha256 against SEALED.json, `draw_sets.py --check test-1`, commit test-1, S1, the class mix and
-     the prompts, push; the planner's funding check; create session 2 (PRICE_PER_HOUR 5.32, CAP_USD 51); about 8.6 h.
+     NEXT, in order:
+     (a) the desk: Astra's reading of FINALISTS.json (brief and run in `notes/weight-edits-2026-11-29/astra-finalists/`,
+         started 3 Dec 10:28 UTC); its findings are published with our answers BEFORE the unlock.
+     (b) HIS: the unlock of test-1, every agent session closed (this one included): in a plain Terminal,
+         `cd ~/Projects/cert-machine && bash instruments/weight-edits/unseal.sh test-1` (the first passphrase).
+         Then a new session: "unlock done".
+     (c) the desk, after the unlock: check every sha256 against SEALED.json; `python3 -I
+         instruments/weight-edits/draw_sets.py --check test-1 --salt corpus/weight-edits/S1.hex --file
+         corpus/weight-edits/test-1.jsonl --sealed corpus/weight-edits/SEALED.json`; commit test-1.jsonl, S1.hex,
+         test-1-gen.jsonl, the prompts, the class mix and test-1-unlock.json; push.
+     (d) session 2 (his go is given: ceiling US$51, no further question): `python3 -I
+         tools/weight-edits-session2.py corpus/weight-edits/sessions/2.json` (it refuses unless test-1-gen.jsonl
+         hashes to SEALED.json's pin), `plan.py check-manifest`, `plan.py fund --price 5.32` (must say funded:
+         32,473 s of 33,611 s in the rehearsal), commit, push, create with PRICE_PER_HOUR 5.32, CAP_USD 51,
+         CODE_LIST_SHA 899da25c… (the one FINALISTS.json froze). Rehearsed at the desk at US$0 on 3 Dec (four arms of
+         1,000, seal clean).
+         THE OPEN-FILE LIMIT: the client opens one connection per problem, 1,000 at once (twice any session so
+         far); a container's default soft limit can be 1,024. Prefix the pod's start command with
+         `ulimit -Sn "$(ulimit -Hn)" 2>/dev/null;` (the start command is outside the sealed code; say so in a dated
+         amendment A5 before the create), and READ the limit on the pod during setup, before the first arm starts
+         (`exec-pod`: `cat /proc/$(pgrep -f 'bash /run.sh' | head -1)/limits | grep 'open files'`); if the soft limit
+         is under 4,096, delete the pod before the base arm generates, fix, and create again.
+         About 8.6 h; watch with `tools/weight-edits-watch.py`; start the GitHub safety pull
+         (`gh workflow run weight-edits-pull.yml -f pod=<id> -f session=2 -f seconds=<life + margin; at most 21000>`;
+         a job lasts at most 6 h, so start a second one before the first ends); keep the Mac on AC, lid open.
   3. The lane page `/weight-edits/` is live but UNLISTED (his go, 2 Dec 19:04 UTC): not in the sitemap, the reports
      index or any hub. Refresh it when the lane's state moves: `node tools/weight-edits-live-records.js` (add
      `--log "…"` only when a stage, a count, a seal or the billed total changed), `node tools/build-weight-edits-live.js`,
