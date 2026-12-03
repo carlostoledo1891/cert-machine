@@ -7,7 +7,8 @@
 //
 //   node instruments/gaia-bh/decide.js      writes corpus/gaia-dr4-bh/out/decide-js.json
 //
-// Checks: C1, C2, C3, C4 (R1-R4), C5 (K1-K3), C6 and the controls. C7 is not here.
+// Checks: C1, C2, C3, C4 (R1-R4), C5 (K1-K3), C6 and the controls; by amendment A1 also C2's enclosure, C2s, C2x,
+// C6a and the two corrected controls. C7 is not here.
 
 const fs = require('fs');
 const path = require('path');
@@ -236,14 +237,85 @@ function darkSign(m2, f, m1) {
   return sgn(sub(cube(m2), mul(f, sq(add(m1, m2)))));
 }
 
-function decideC2(row) {
+// C2 over the bounds of one mass function: the astrometric one (C2) or the spectroscopic one (C2s, amendment A1).
+function decideC2(row, lowerCol, upperCol) {
   const m2 = num(row, 'm2');
-  const signLow = darkSign(m2, num(row, 'mass_function_astro_lower'), num(row, 'm1_lower'));
-  const signHigh = darkSign(m2, num(row, 'mass_function_astro_upper'), num(row, 'm1_upper'));
+  const signLow = darkSign(m2, num(row, lowerCol), num(row, 'm1_lower'));
+  const signHigh = darkSign(m2, num(row, upperCol), num(row, 'm1_upper'));
   let verdict;
   if (signLow === null || signHigh === null) verdict = 'REFUSED';
   else verdict = (signLow >= 0n && signHigh <= 0n) ? 'CERTIFIED' : 'REFUTED';
   return { verdict, sign_low: signLow, sign_high: signHigh };
+}
+const C2_ASTRO = ['mass_function_astro_lower', 'mass_function_astro_upper'];
+const C2_SPECTRO = ['mass_function_spectro_lower', 'mass_function_spectro_upper'];
+
+// ---- amendment A1: the enclosure of M2 at six decimals, rounded outward, by exact bisection on integers k
+
+const MILLION = 1000000n;
+// sign of (k/10^6)^3 - f (m1 + k/10^6)^2
+const signAt = (k, f, m1) => darkSign(rat(k, MILLION), f, m1);
+const sixDecimals = (k) => {
+  const digits = k.toString().padStart(7, '0');
+  return digits.slice(0, digits.length - 6) + '.' + digits.slice(digits.length - 6);
+};
+
+// The bisection needs the sign to change once on k >= 0, which holds when f >= 0 and m1 >= 0.
+function needsOneCrossing(f, m1, id) {
+  if (sgn(f) < 0n || sgn(m1) < 0n) {
+    throw new Error(id + ': a negative mass function or m1 bound; the enclosure is not defined by one crossing');
+  }
+}
+
+// the largest integer k >= 0 at which the sign is <= 0
+function enclosureLower(f, m1, id) {
+  needsOneCrossing(f, m1, id);
+  let lo = 0n, hi = 1n;                          // the sign at 0 is that of -f m1^2, which is <= 0
+  while (signAt(hi, f, m1) <= 0n) { lo = hi; hi *= 2n; }
+  while (hi - lo > 1n) {
+    const mid = (lo + hi) / 2n;
+    if (signAt(mid, f, m1) <= 0n) lo = mid; else hi = mid;
+  }
+  return lo;
+}
+
+// the smallest integer k >= 0 at which the sign is >= 0
+function enclosureUpper(f, m1, id) {
+  needsOneCrossing(f, m1, id);
+  if (signAt(0n, f, m1) >= 0n) return 0n;
+  let lo = 0n, hi = 1n;
+  while (signAt(hi, f, m1) < 0n) { lo = hi; hi *= 2n; }
+  while (hi - lo > 1n) {
+    const mid = (lo + hi) / 2n;
+    if (signAt(mid, f, m1) >= 0n) hi = mid; else lo = mid;
+  }
+  return hi;
+}
+
+// C2 or C2s with its enclosure (null when the verdict is REFUSED)
+function decideC2WithEnclosure(row, cols) {
+  const result = decideC2(row, cols[0], cols[1]);
+  result.enclosure = null;
+  if (result.verdict !== 'REFUSED') {
+    const id = idOf(row);
+    result.enclosure = [
+      sixDecimals(enclosureLower(num(row, cols[0]), num(row, 'm1_lower'), id)),
+      sixDecimals(enclosureUpper(num(row, cols[1]), num(row, 'm1_upper'), id)),
+    ];
+  }
+  return result;
+}
+
+// ---- amendment A1, C2x: the astrometric and the spectroscopic interval of an AstroSpectroSB1 row
+function decideC2x(row) {
+  const aLower = num(row, C2_ASTRO[0]), aUpper = num(row, C2_ASTRO[1]);
+  const sLower = num(row, C2_SPECTRO[0]), sUpper = num(row, C2_SPECTRO[1]);
+  if (aLower === null || aUpper === null || sLower === null || sUpper === null) {
+    return { verdict: 'REFUSED', higher: null };
+  }
+  if (gt(aLower, sUpper)) return { verdict: 'REFUTED', higher: 'astro' };
+  if (gt(sLower, aUpper)) return { verdict: 'REFUTED', higher: 'spectro' };
+  return { verdict: 'CERTIFIED', higher: null };
 }
 
 // ---------------------------------------------------------------- C3, the abstract's sentence
@@ -396,6 +468,43 @@ function decideC6(row, bhHeader, orbits) {
   return { verdict: 'REFUSED', differ: [] };
 }
 
+// Amendment A1, C6a: C6 over the columns that both tables print for the row.
+function compareAsPrinted(row, candidate, shared) {
+  const differ = [], onlyInBh = [], onlyInOrbit = [];
+  for (const c of shared) {
+    const a = cell(row, c), b = cell(candidate, c);
+    if (a === '' && b === '') continue;
+    if (b === '') onlyInBh.push(c);
+    else if (a === '') onlyInOrbit.push(c);
+    else if (!cellsAgree(a, b)) differ.push(c);
+  }
+  return {
+    verdict: differ.length === 0 ? 'CERTIFIED' : 'REFUTED',
+    differ: differ.sort(byString),
+    only_in_bh: onlyInBh.sort(byString),
+    only_in_orbit: onlyInOrbit.sort(byString),
+  };
+}
+
+function decideC6a(row, bhHeader, orbits) {
+  const key = JSON.stringify([cell(row, 'source_id'), typeOf(row)]);
+  for (const orbit of orbits) {
+    const matches = orbit.index.get(key);
+    if (!matches || matches.length === 0) continue;
+    const inOrbit = new Set(orbit.header);
+    const shared = bhHeader.filter((c) => inOrbit.has(c) && c !== 'source_id' && c !== 'solution_type');
+    // As in C6: with more than one orbit row for the key, the first one the row agrees with, else the first.
+    let first = null;
+    for (const candidate of matches) {
+      const result = compareAsPrinted(row, candidate, shared);
+      if (result.verdict === 'CERTIFIED') return result;
+      if (first === null) first = result;
+    }
+    return first;
+  }
+  return { verdict: 'REFUSED', differ: [], only_in_bh: [], only_in_orbit: [] };
+}
+
 // ---------------------------------------------------------------- the controls
 
 // Gaia BH1 by hand, the values printed in PREREG.md.
@@ -478,16 +587,24 @@ function main() {
   const orbits = indexOrbits([nss, supp]);
   const breaksR2 = makeBreaksR2(spuriousBySource);
 
-  const out = { C1: {}, C2: {}, C3: {}, C4: {}, C5: {}, C6: {}, controls: {} };
+  const out = { C1: {}, C2: {}, C2s: {}, C2x: {}, C3: {}, C4: {}, C5: {}, C6: {}, C6a: {}, controls: {} };
 
   for (const row of bh.rows) {
     const id = idOf(row);
+    const recomputed = cell(row, 'm2_ref') === 'recomputed';
     if (hasAstroType(row)) {
       out.C1[id] = decideC1(row);
-      if (cell(row, 'm2_ref') === 'recomputed') out.C2[id] = decideC2(row);
+      if (recomputed) out.C2[id] = decideC2WithEnclosure(row, C2_ASTRO);
+    }
+    if (typeOf(row) === 'AstroSpectroSB1') {
+      if (recomputed) out.C2s[id] = decideC2WithEnclosure(row, C2_SPECTRO);
+      out.C2x[id] = decideC2x(row);
     }
     if (levelOf(row) === 1n) out.C3[id] = decideC3(row);
-    if (isCopied(row)) out.C6[id] = decideC6(row, bh.header, orbits);
+    if (isCopied(row)) {
+      out.C6[id] = decideC6(row, bh.header, orbits);
+      out.C6a[id] = decideC6a(row, bh.header, orbits);
+    }
   }
 
   out.C4 = {
@@ -510,18 +627,30 @@ function main() {
 
   // red m2: C2 again with every m2 x 6/5, over the rows C2 decided
   const sixFifths = rat(6n, 5n);
-  let m2Of = 0n, m2Refuted = 0n;
+  // (amendment A1) certified_before: the rows C2 certified; flipped: of those, the rows the plant turns to REFUTED
+  let m2Of = 0n, m2Refuted = 0n, m2CertifiedBefore = 0n, m2Flipped = 0n;
   for (const row of bh.rows) {
     const id = idOf(row);
     if (!out.C2[id] || out.C2[id].verdict === 'REFUSED') continue;
     m2Of += 1n;
-    if (decideC2(scaled(row, 'm2', sixFifths)).verdict === 'REFUTED') m2Refuted += 1n;
+    const planted = decideC2(scaled(row, 'm2', sixFifths), C2_ASTRO[0], C2_ASTRO[1]).verdict;
+    if (planted === 'REFUTED') m2Refuted += 1n;
+    if (out.C2[id].verdict === 'CERTIFIED') {
+      m2CertifiedBefore += 1n;
+      if (planted === 'REFUTED') m2Flipped += 1n;
+    }
   }
 
   // red e: the level-1 AstroSpectroSB1 row with the smallest id gets eccentricity 0.99
+  // (amendment A1) planted_id_breaks: whether that row's id is in R3's breaking list under the plant
   const eTarget = smallestId(bh.rows.filter((r) => levelOf(r) === 1n && typeOf(r) === 'AstroSpectroSB1'));
   const eRows = bh.rows.map((r) => (r === eTarget ? replaced(r, 'eccentricity', '0.99') : r));
-  const redE = { id: eTarget === null ? null : idOf(eTarget), R3: rule(eRows, breaksR3).verdict };
+  const eRule = rule(eRows, breaksR3);
+  const redE = {
+    id: eTarget === null ? null : idOf(eTarget),
+    R3: eRule.verdict,
+    planted_id_breaks: eTarget !== null && eRule.breaking.includes(idOf(eTarget)),
+  };
 
   // red period: the smallest id with special_solution_flag false gets one unit on the last digit of its period
   const pTarget = smallestId(bh.rows.filter(isCopied));
@@ -535,7 +664,7 @@ function main() {
   out.controls = {
     green_BH1: greenBH1(),
     red_a0: { refuted: a0Refuted, of: a0Of },
-    red_m2: { refuted: m2Refuted, of: m2Of },
+    red_m2: { refuted: m2Refuted, of: m2Of, certified_before: m2CertifiedBefore, flipped: m2Flipped },
     red_e: redE,
     red_period: redPeriod,
   };
@@ -551,6 +680,9 @@ function main() {
     'C3 S5  ' + tally(values(out.C3).map((r) => r.S5)) + '  (' + values(out.C3).length + ' rows)',
     'C3 S2  ' + tally(values(out.C3).map((r) => r.S2)),
     'C6     ' + tally(values(out.C6).map((r) => r.verdict)) + '  (' + values(out.C6).length + ' rows)',
+    'C2s    ' + tally(values(out.C2s).map((r) => r.verdict)) + '  (' + values(out.C2s).length + ' rows)',
+    'C2x    ' + tally(values(out.C2x).map((r) => r.verdict)) + '  (' + values(out.C2x).length + ' rows)',
+    'C6a    ' + tally(values(out.C6a).map((r) => r.verdict)) + '  (' + values(out.C6a).length + ' rows)',
   ];
   for (const k of ['R1', 'R2', 'R3', 'R4']) {
     lines.push('C4 ' + k + '  ' + out.C4[k].verdict + '  [' + out.C4[k].breaking.join(', ') + ']');
