@@ -1,0 +1,403 @@
+{
+ "round": "S2",
+ "slots_total": 2,
+ "slots_filled": 2,
+ "slots": [
+  {
+   "identity": "e7cbdcaf376088ad99d0f7efb44a9c40a59e37ef658c5a36cb7576fe87331665",
+   "effect_key": "a927f0428b8e47d74e522489ed1bebfc08e09e4b0416fdc5a0f3ccb890fcee08",
+   "bytes_key": "a1169910ed93a61e109c3073646271f7fc6842d2f34c0df53cd99a1d6dc2d1c8",
+   "k": 4,
+   "i": 1,
+   "file": "/results/self/S2/candidates/e7cbdcaf376088ad99d0f7efb44a9c40a59e37ef658c5a36cb7576fe87331665.json",
+   "canonical": {
+    "family": "F0",
+    "model": {
+     "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+     "repo": "Qwen/Qwen3.5-27B"
+    },
+    "terms": [
+     {
+      "group": "ALL",
+      "op": "dt_shift",
+      "value": "1/2"
+     },
+     {
+      "group": "ALL",
+      "op": "gain_scale",
+      "target": "input_layernorm",
+      "value": "21/20"
+     }
+    ]
+   }
+  },
+  {
+   "identity": "944398a640f34f5021c39e188d75e3c9b618b72da9af22055b8be4ad7971206e",
+   "effect_key": "b1f399ad2284c307008ad322be28aa2b4d6b5a2cd4bba5806364e238b561533b",
+   "bytes_key": "2ff38233d321d9cbf0a5a84862fc6fd5590dc23894a30fe1a621e09a433389af",
+   "k": 5,
+   "i": 1,
+   "file": "/results/self/S2/candidates/944398a640f34f5021c39e188d75e3c9b618b72da9af22055b8be4ad7971206e.json",
+   "canonical": {
+    "family": "F0",
+    "model": {
+     "commit": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+     "repo": "Qwen/Qwen3.5-27B"
+    },
+    "terms": [
+     {
+      "group": "ALL",
+      "op": "gain_scale",
+      "target": "final_norm",
+      "value": "21/20"
+     },
+     {
+      "group": "H1",
+      "op": "dt_shift",
+      "value": "3/4"
+     },
+     {
+      "group": "H2",
+      "op": "dt_shift",
+      "value": "1/2"
+     }
+    ]
+   }
+  }
+ ],
+ "slots_empty": 0,
+ "funnel": {
+  "requests": 8,
+  "http_attempts": 8,
+  "thinking_closed": 8,
+  "has_block": 8,
+  "parses_as_list": 8,
+  "items_read": 16,
+  "admitted": 16,
+  "duplicates": 13,
+  "refused": 0,
+  "slots_filled": 2
+ },
+ "samples": [
+  {
+   "k": 0,
+   "seed": 1261532030,
+   "note": "read 2 of 2 items",
+   "stage": "read",
+   "items": [
+    {
+     "i": 0,
+     "other_keys": [],
+     "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+     "effect_key": "2da14df4557fc6cfcc63ec3a684ae97a7a7e4681a2b324ed5d13644175582f8e",
+     "bytes_key": "927bfcc18f2c8dd29952144bd5f482da50cc431c2a2fe6ad6fbea24b2a2a12a8",
+     "verdict": "ADMITTED, a duplicate",
+     "duplicate_of": "proposed: claude-r1-3",
+     "by": "identity"
+    },
+    {
+     "i": 1,
+     "other_keys": [],
+     "identity": "76720c7c9a822a15fef556930a8d0304cc7deb040d369e49cbe4ce81425cce35",
+     "effect_key": "a84d463f6d076585a5f6d0f76a56ebc73f3f52d120f5482a0bd58313f5c1bbcc",
+     "bytes_key": "e908045f2a50ab598ccc0a235cd8193f6b34a5a99faf7efd75114a4899ed0789",
+     "verdict": "ADMITTED, a duplicate",
+     "duplicate_of": "proposed: astra-r2-4",
+     "by": "identity"
+    }
+   ]
+  },
+  {
+   "k": 1,
+   "seed": 1603929135,
+   "note": "read 2 of 2 items",
+   "stage": "read",
+   "items": [
+    {
+     "i": 0,
+     "other_keys": [],
+     "identity": "11b6c22f0523054d4aa7a4ca0b14a4acfab909e275f81339729edba01f07b075",
+     "effect_key": "3fd956adbee80d8b011d16e27f278cbc58576830f0e3b180dad546b05914e8bf",
+     "bytes_key": "37f15281854670d42520c8d804df21b658a2804f3ebf27916bc9dbb2ff90efd3",
+     "verdict": "ADMITTED, a duplicate",
+     "duplicate_of": "proposed: R0",
+     "by": "identity"
+    },
+    {
+     "i": 1,
+     "other_keys": [],
+     "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+     "effect_key": "2da14df4557fc6cfcc63ec3a684ae97a7a7e4681a2b324ed5d13644175582f8e",
+     "bytes_key": "927bfcc18f2c8dd29952144bd5f482da50cc431c2a2fe6ad6fbea24b2a2a12a8",
+     "verdict": "ADMITTED, a duplicate",
+     "duplicate_of": "proposed: claude-r1-3",
+     "by": "identity"
+    }
+   ]
+  },
+  {
+   "k": 2,
+   "seed": 1189588594,
+   "note": "read 2 of 2 items",
+   "stage": "read",
+   "items": [
+    {
+     "i": 0,
+     "other_keys": [],
+     "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+     "effect_key": "2da14df4557fc6cfcc63ec3a684ae97a7a7e4681a2b324ed5d13644175582f8e",
+     "bytes_key": "927bfcc18f2c8dd29952144bd5f482da50cc431c2a2fe6ad6fbea24b2a2a12a8",
+     "verdict": "ADMITTED, a duplicate",
+     "duplicate_of": "proposed: claude-r1-3",
+     "by": "identity"
+    },
+    {
+     "i": 1,
+     "other_keys": [],
+     "identity": "11b6c22f0523054d4aa7a4ca0b14a4acfab909e275f81339729edba01f07b075",
+     "effect_key": "3fd956adbee80d8b011d16e27f278cbc58576830f0e3b180dad546b05914e8bf",
+     "bytes_key": "37f15281854670d42520c8d804df21b658a2804f3ebf27916bc9dbb2ff90efd3",
+     "verdict": "ADMITTED, a duplicate",
+     "duplicate_of": "proposed: R0",
+     "by": "identity"
+    }
+   ]
+  },
+  {
+   "k": 3,
+   "seed": 1980265396,
+   "note": "read 2 of 2 items",
+   "stage": "read",
+   "items": [
+    {
+     "i": 0,
+     "other_keys": [],
+     "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+     "effect_key": "2da14df4557fc6cfcc63ec3a684ae97a7a7e4681a2b324ed5d13644175582f8e",
+     "bytes_key": "927bfcc18f2c8dd29952144bd5f482da50cc431c2a2fe6ad6fbea24b2a2a12a8",
+     "verdict": "ADMITTED, a duplicate",
+     "duplicate_of": "proposed: claude-r1-3",
+     "by": "identity"
+    },
+    {
+     "i": 1,
+     "other_keys": [],
+     "identity": "76720c7c9a822a15fef556930a8d0304cc7deb040d369e49cbe4ce81425cce35",
+     "effect_key": "a84d463f6d076585a5f6d0f76a56ebc73f3f52d120f5482a0bd58313f5c1bbcc",
+     "bytes_key": "e908045f2a50ab598ccc0a235cd8193f6b34a5a99faf7efd75114a4899ed0789",
+     "verdict": "ADMITTED, a duplicate",
+     "duplicate_of": "proposed: astra-r2-4",
+     "by": "identity"
+    }
+   ]
+  },
+  {
+   "k": 4,
+   "seed": 1847832599,
+   "note": "read 2 of 2 items",
+   "stage": "read",
+   "items": [
+    {
+     "i": 0,
+     "other_keys": [],
+     "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+     "effect_key": "2da14df4557fc6cfcc63ec3a684ae97a7a7e4681a2b324ed5d13644175582f8e",
+     "bytes_key": "927bfcc18f2c8dd29952144bd5f482da50cc431c2a2fe6ad6fbea24b2a2a12a8",
+     "verdict": "ADMITTED, a duplicate",
+     "duplicate_of": "proposed: claude-r1-3",
+     "by": "identity"
+    },
+    {
+     "i": 1,
+     "other_keys": [],
+     "identity": "e7cbdcaf376088ad99d0f7efb44a9c40a59e37ef658c5a36cb7576fe87331665",
+     "effect_key": "a927f0428b8e47d74e522489ed1bebfc08e09e4b0416fdc5a0f3ccb890fcee08",
+     "bytes_key": "a1169910ed93a61e109c3073646271f7fc6842d2f34c0df53cd99a1d6dc2d1c8",
+     "verdict": "ADMITTED",
+     "slot": 1
+    }
+   ]
+  },
+  {
+   "k": 5,
+   "seed": 1586209201,
+   "note": "read 2 of 2 items",
+   "stage": "read",
+   "items": [
+    {
+     "i": 0,
+     "other_keys": [],
+     "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+     "effect_key": "2da14df4557fc6cfcc63ec3a684ae97a7a7e4681a2b324ed5d13644175582f8e",
+     "bytes_key": "927bfcc18f2c8dd29952144bd5f482da50cc431c2a2fe6ad6fbea24b2a2a12a8",
+     "verdict": "ADMITTED, a duplicate",
+     "duplicate_of": "proposed: claude-r1-3",
+     "by": "identity"
+    },
+    {
+     "i": 1,
+     "other_keys": [],
+     "identity": "944398a640f34f5021c39e188d75e3c9b618b72da9af22055b8be4ad7971206e",
+     "effect_key": "b1f399ad2284c307008ad322be28aa2b4d6b5a2cd4bba5806364e238b561533b",
+     "bytes_key": "2ff38233d321d9cbf0a5a84862fc6fd5590dc23894a30fe1a621e09a433389af",
+     "verdict": "ADMITTED",
+     "slot": 2
+    }
+   ]
+  },
+  {
+   "k": 6,
+   "seed": 1428104315,
+   "note": "read 2 of 2 items",
+   "stage": "read",
+   "items": [
+    {
+     "i": 0,
+     "other_keys": [],
+     "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+     "effect_key": "2da14df4557fc6cfcc63ec3a684ae97a7a7e4681a2b324ed5d13644175582f8e",
+     "bytes_key": "927bfcc18f2c8dd29952144bd5f482da50cc431c2a2fe6ad6fbea24b2a2a12a8",
+     "verdict": "ADMITTED, a duplicate",
+     "duplicate_of": "proposed: claude-r1-3",
+     "by": "identity"
+    },
+    {
+     "i": 1,
+     "other_keys": [],
+     "identity": "e7cbdcaf376088ad99d0f7efb44a9c40a59e37ef658c5a36cb7576fe87331665",
+     "effect_key": "a927f0428b8e47d74e522489ed1bebfc08e09e4b0416fdc5a0f3ccb890fcee08",
+     "bytes_key": "a1169910ed93a61e109c3073646271f7fc6842d2f34c0df53cd99a1d6dc2d1c8",
+     "verdict": "ADMITTED, a duplicate",
+     "duplicate_of": "this round: sample 4 item 1",
+     "by": "identity"
+    }
+   ]
+  },
+  {
+   "k": 7,
+   "seed": 1697949320,
+   "note": "read 2 of 2 items",
+   "stage": "read",
+   "items": [
+    {
+     "i": 0,
+     "other_keys": [],
+     "identity": "e7cbdcaf376088ad99d0f7efb44a9c40a59e37ef658c5a36cb7576fe87331665",
+     "effect_key": "a927f0428b8e47d74e522489ed1bebfc08e09e4b0416fdc5a0f3ccb890fcee08",
+     "bytes_key": "a1169910ed93a61e109c3073646271f7fc6842d2f34c0df53cd99a1d6dc2d1c8",
+     "verdict": "ADMITTED, a duplicate",
+     "duplicate_of": "this round: sample 4 item 1",
+     "by": "identity"
+    },
+    {
+     "i": 1,
+     "other_keys": [],
+     "identity": "9fc5a55dce3cec7433a93b72cd232cd260b8b2ff51315b62364073bdebd7e4a6",
+     "effect_key": "ebfa64c11aed886cd1aaf19affdb34d1803d2d21c8ca476ad2d47e74feb5fefd",
+     "bytes_key": "59d2a108307800f0189f1e353b373046ab085c3afc66f043cdeaec1727280fad",
+     "verdict": "ADMITTED, no slot left"
+    }
+   ]
+  }
+ ],
+ "equivalent_specs": [
+  {
+   "k": 0,
+   "i": 0,
+   "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+   "equals": "proposed: claude-r1-3",
+   "by": "identity"
+  },
+  {
+   "k": 0,
+   "i": 1,
+   "identity": "76720c7c9a822a15fef556930a8d0304cc7deb040d369e49cbe4ce81425cce35",
+   "equals": "proposed: astra-r2-4",
+   "by": "identity"
+  },
+  {
+   "k": 1,
+   "i": 0,
+   "identity": "11b6c22f0523054d4aa7a4ca0b14a4acfab909e275f81339729edba01f07b075",
+   "equals": "proposed: R0",
+   "by": "identity"
+  },
+  {
+   "k": 1,
+   "i": 1,
+   "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+   "equals": "proposed: claude-r1-3",
+   "by": "identity"
+  },
+  {
+   "k": 2,
+   "i": 0,
+   "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+   "equals": "proposed: claude-r1-3",
+   "by": "identity"
+  },
+  {
+   "k": 2,
+   "i": 1,
+   "identity": "11b6c22f0523054d4aa7a4ca0b14a4acfab909e275f81339729edba01f07b075",
+   "equals": "proposed: R0",
+   "by": "identity"
+  },
+  {
+   "k": 3,
+   "i": 0,
+   "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+   "equals": "proposed: claude-r1-3",
+   "by": "identity"
+  },
+  {
+   "k": 3,
+   "i": 1,
+   "identity": "76720c7c9a822a15fef556930a8d0304cc7deb040d369e49cbe4ce81425cce35",
+   "equals": "proposed: astra-r2-4",
+   "by": "identity"
+  },
+  {
+   "k": 4,
+   "i": 0,
+   "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+   "equals": "proposed: claude-r1-3",
+   "by": "identity"
+  },
+  {
+   "k": 5,
+   "i": 0,
+   "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+   "equals": "proposed: claude-r1-3",
+   "by": "identity"
+  },
+  {
+   "k": 6,
+   "i": 0,
+   "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+   "equals": "proposed: claude-r1-3",
+   "by": "identity"
+  },
+  {
+   "k": 6,
+   "i": 1,
+   "identity": "e7cbdcaf376088ad99d0f7efb44a9c40a59e37ef658c5a36cb7576fe87331665",
+   "equals": "this round: sample 4 item 1",
+   "by": "identity"
+  },
+  {
+   "k": 7,
+   "i": 0,
+   "identity": "e7cbdcaf376088ad99d0f7efb44a9c40a59e37ef658c5a36cb7576fe87331665",
+   "equals": "this round: sample 4 item 1",
+   "by": "identity"
+  }
+ ],
+ "dedup_keys": [
+  "identity",
+  "effect_key",
+  "bytes_key"
+ ],
+ "batches": 1,
+ "prompt_sha256": "df878e06509559dc5d13699ec2cbeb2006055288aad98fc5bde92176dc6fcbcc"
+}

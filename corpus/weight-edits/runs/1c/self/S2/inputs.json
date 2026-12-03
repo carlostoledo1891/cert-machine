@@ -1,0 +1,302 @@
+{
+ "round": "S2",
+ "slots": 2,
+ "dev_A": "/w/repo/corpus/weight-edits/dev-A.jsonl",
+ "table": [
+  {
+   "edit": null,
+   "responses": "/w/repo/corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl"
+  },
+  {
+   "edit": "/w/repo/corpus/weight-edits/candidates/11b6c22f0523054d4aa7a4ca0b14a4acfab909e275f81339729edba01f07b075.json",
+   "responses": "/w/repo/corpus/weight-edits/runs/1a/arms/R0/dev-A/responses.jsonl"
+  },
+  {
+   "edit": "/w/repo/corpus/weight-edits/candidates/20c69bac49f0d3e99a90f954bd2ef95e922b7a43e291102024ec8187f88983eb.json",
+   "responses": "/w/repo/corpus/weight-edits/runs/1a/arms/claude-r1-1/dev-A/responses.jsonl"
+  },
+  {
+   "edit": "/w/repo/corpus/weight-edits/candidates/6767da2bfa8b98a837d8dd4b13a6a106da42a4a4bd9aa9308225bfbf97abd71f.json",
+   "responses": "/w/repo/corpus/weight-edits/runs/1a/arms/astra-r1-1/dev-A/responses.jsonl"
+  },
+  {
+   "edit": "/w/repo/corpus/weight-edits/candidates/c55e540798f5b9dea9425ede1565d75e0e0de241e3ee46bdf426a93f06b8c74a.json",
+   "responses": "/w/repo/corpus/weight-edits/runs/1a/arms/claude-r1-2/dev-A/responses.jsonl"
+  },
+  {
+   "edit": "/w/repo/corpus/weight-edits/candidates/172bd9598c607b8a7eb87e1ab70d7c3ba8063afddf7aefb109328220ff15d32a.json",
+   "responses": "/w/repo/corpus/weight-edits/runs/1a/arms/astra-r1-2/dev-A/responses.jsonl"
+  },
+  {
+   "edit": "/w/repo/corpus/weight-edits/candidates/7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d.json",
+   "responses": "/w/repo/corpus/weight-edits/runs/1a/arms/claude-r1-3/dev-A/responses.jsonl"
+  },
+  {
+   "edit": "/results/self/S1/candidates/4fc2c055f84e8fe99bf73ba26803bd5b3bb1a2c1ea11ad6fe32b76e3ce345097.json",
+   "responses": "/results/arms/self-S1-4fc2c055f84e/dev-A/responses.jsonl"
+  },
+  {
+   "edit": "/results/self/S1/candidates/553a3217d8efd3e25d2478a375ee3e81144055a22e415048fbf241fe881672e4.json",
+   "responses": "/results/arms/self-S1-553a3217d8ef/dev-A/responses.jsonl"
+  },
+  {
+   "edit": "/results/self/S1/candidates/619ab3bfc3407da08a5987239f7057bc5d6d57291c02bd53dd654114f762a774.json",
+   "responses": "/results/arms/self-S1-619ab3bfc340/dev-A/responses.jsonl"
+  }
+ ],
+ "seen": [
+  {
+   "label": "R0",
+   "arm": "agent",
+   "identity": "11b6c22f0523054d4aa7a4ca0b14a4acfab909e275f81339729edba01f07b075",
+   "effect_key": "3fd956adbee80d8b011d16e27f278cbc58576830f0e3b180dad546b05914e8bf",
+   "bytes_key": "37f15281854670d42520c8d804df21b658a2804f3ebf27916bc9dbb2ff90efd3",
+   "edited_shard_sha256": "cf7679c7397d9e21f039c3e0c320f32f841e5416dac15d7ab3805ffeaba3ea05"
+  },
+  {
+   "label": "claude-r1-1",
+   "arm": "agent",
+   "identity": "20c69bac49f0d3e99a90f954bd2ef95e922b7a43e291102024ec8187f88983eb",
+   "effect_key": "376275ca35d91baaa23bed2fbe879fdf4dc6cad71aea7e5ffe4390524fa10eea",
+   "bytes_key": "0ec8aaa9740709a4cad1dd35bbfe5aef10d39d903344a7eda2b8c0b9ac5a9512",
+   "edited_shard_sha256": "2bf63e64da5822de712f269fe5da1d3a919950596b12c960bb3b9a767e24d5d8"
+  },
+  {
+   "label": "astra-r1-1",
+   "arm": "agent",
+   "identity": "6767da2bfa8b98a837d8dd4b13a6a106da42a4a4bd9aa9308225bfbf97abd71f",
+   "effect_key": "cc10cd12ca40585035c4b3d7e25928db4929114500ec86211f072a6ceb7b0ac1",
+   "bytes_key": "ce19f2a009497f5ea06b25a25b65a1eb005b2d7233261eb734ff625db6711df0",
+   "edited_shard_sha256": "989f2b1e3cb0fadde4c1d5ec8576d7811bce78061c79df5a88605b520674a004"
+  },
+  {
+   "label": "claude-r1-2",
+   "arm": "agent",
+   "identity": "c55e540798f5b9dea9425ede1565d75e0e0de241e3ee46bdf426a93f06b8c74a",
+   "effect_key": "5ce800ce5db9876cdb8907f8dc7760ceed68a4eb352cc1e3b5f4bb1d28c943c3",
+   "bytes_key": "f48b311a5870220ee292d067d827dc2f5dbfdeb94167df593d93712608e40510",
+   "edited_shard_sha256": "f5a06509a9608902ff9319c8385db94cf7468d0cefd61196af1c9f806ac30363"
+  },
+  {
+   "label": "astra-r1-2",
+   "arm": "agent",
+   "identity": "172bd9598c607b8a7eb87e1ab70d7c3ba8063afddf7aefb109328220ff15d32a",
+   "effect_key": "f36b43dfd55ced908580cdb2ee20c9ff76e26775c4d004256221703c53654348",
+   "bytes_key": "185d1ac04fcf4640d360e09b8a8145bb7d568f35bb4bd83161aac3b6e97c967c",
+   "edited_shard_sha256": "2feb4c12b4a6092460311dd18fd725bd5e9c52e8bf145c79007d1b8cf5f7754d"
+  },
+  {
+   "label": "claude-r1-3",
+   "arm": "agent",
+   "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+   "effect_key": "2da14df4557fc6cfcc63ec3a684ae97a7a7e4681a2b324ed5d13644175582f8e",
+   "bytes_key": "927bfcc18f2c8dd29952144bd5f482da50cc431c2a2fe6ad6fbea24b2a2a12a8",
+   "edited_shard_sha256": "243a282aa422886f7784123c97225db2fed2a04d0498fbc03ae0df56a357976e"
+  },
+  {
+   "label": "claude-r2-1",
+   "arm": "agent",
+   "identity": "ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d",
+   "effect_key": "2e4feed3a56756baff0226424e96a21c07e6dafad847301c8cffc93b50a2b4e9",
+   "bytes_key": "940f292de2364e74c30509fd4d2b6465e12fbcee3a386733d51f174d04f9ccb2",
+   "edited_shard_sha256": "1a110cbbc6a8edb8bab7ec900c09241c143557e07d0e728387e10908f439f08b"
+  },
+  {
+   "label": "astra-r2-1",
+   "arm": "agent",
+   "identity": "b9a31550d8d699e43e6ce42efa6988b5ef4659dac009e2b78ad32fa3f14a0d6a",
+   "effect_key": "1af4f2ebd905a1c067705ddda7b6c2988337c1f7fffa409fd0eb506e64f0a379",
+   "bytes_key": "5321652f8dca0c74d7a7d63201e98337e10a627e4ad03d62a692cbdb9658b577",
+   "edited_shard_sha256": "461855378eb90d890062fe793c836de60863203da27e81a4b0985c2ef9804011"
+  },
+  {
+   "label": "claude-r2-2",
+   "arm": "agent",
+   "identity": "2111bc47c0a4dad2338e2ca0768f2bd9857d84dbd786a8f2d570b528c39629a3",
+   "effect_key": "c0c14585103deeedfd7b04e2c897ed970b0478c94cd8f5b3e231bffae2d25b1b",
+   "bytes_key": "7132218f8388476b9ba24e5b9449798e2d8def54112ef43be4c7767f263c0a92",
+   "edited_shard_sha256": "9b5b8e07f7a4eb95dc1045bb1e1000aedf7382d35037fd177c5a3d04d511477c"
+  },
+  {
+   "label": "astra-r2-3",
+   "arm": "agent",
+   "identity": "8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e",
+   "effect_key": "83690a715cdc94461e5d22f09c6b41f1e39edf6272df38a25392ecfd709cf838",
+   "bytes_key": "21831ff0e77b0dc45bf7f899ee19c8c7a000fccc70f274c0df11a702b72f8546",
+   "edited_shard_sha256": "9e3965033716ed3e3748212ece15e53277afc9ce08ced076f3e2f9c77f864172"
+  },
+  {
+   "label": "R0",
+   "identity": "11b6c22f0523054d4aa7a4ca0b14a4acfab909e275f81339729edba01f07b075",
+   "effect_key": "3fd956adbee80d8b011d16e27f278cbc58576830f0e3b180dad546b05914e8bf",
+   "bytes_key": "37f15281854670d42520c8d804df21b658a2804f3ebf27916bc9dbb2ff90efd3",
+   "proposed_only": true
+  },
+  {
+   "label": "claude-r1-1",
+   "identity": "20c69bac49f0d3e99a90f954bd2ef95e922b7a43e291102024ec8187f88983eb",
+   "effect_key": "376275ca35d91baaa23bed2fbe879fdf4dc6cad71aea7e5ffe4390524fa10eea",
+   "bytes_key": "0ec8aaa9740709a4cad1dd35bbfe5aef10d39d903344a7eda2b8c0b9ac5a9512",
+   "proposed_only": true
+  },
+  {
+   "label": "claude-r1-2",
+   "identity": "c55e540798f5b9dea9425ede1565d75e0e0de241e3ee46bdf426a93f06b8c74a",
+   "effect_key": "5ce800ce5db9876cdb8907f8dc7760ceed68a4eb352cc1e3b5f4bb1d28c943c3",
+   "bytes_key": "f48b311a5870220ee292d067d827dc2f5dbfdeb94167df593d93712608e40510",
+   "proposed_only": true
+  },
+  {
+   "label": "claude-r1-3",
+   "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+   "effect_key": "2da14df4557fc6cfcc63ec3a684ae97a7a7e4681a2b324ed5d13644175582f8e",
+   "bytes_key": "927bfcc18f2c8dd29952144bd5f482da50cc431c2a2fe6ad6fbea24b2a2a12a8",
+   "proposed_only": true
+  },
+  {
+   "label": "claude-r1-4",
+   "identity": "ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d",
+   "effect_key": "2e4feed3a56756baff0226424e96a21c07e6dafad847301c8cffc93b50a2b4e9",
+   "bytes_key": "940f292de2364e74c30509fd4d2b6465e12fbcee3a386733d51f174d04f9ccb2",
+   "proposed_only": true
+  },
+  {
+   "label": "claude-r1-5",
+   "identity": "4476e5d01630c2beeec5adfb4a49cea7e25fdcf748ba41894421e9261937f3a9",
+   "effect_key": "279fe6d7cc25f854a7c73c3253daec96a5cbe4187301b007576147449d02d12f",
+   "bytes_key": "22ed7d1633b72302b4fd70ea7fadab0af38e3a637b856849c99eabde5842031f",
+   "proposed_only": true
+  },
+  {
+   "label": "claude-r1-6",
+   "identity": "31d9c00ca1711a8f54236ba4bc2114045ed39372a621d484f9aee3185a68a142",
+   "effect_key": "dd85d9987ab473cad6e525607187e4604b0c9f656077da764004242f02c6c34e",
+   "bytes_key": "55509076723fdcf40be1e05d3c468498f3dfafe2c7eecd503ab1c811ea749a4a",
+   "proposed_only": true
+  },
+  {
+   "label": "astra-r1-1",
+   "identity": "6767da2bfa8b98a837d8dd4b13a6a106da42a4a4bd9aa9308225bfbf97abd71f",
+   "effect_key": "cc10cd12ca40585035c4b3d7e25928db4929114500ec86211f072a6ceb7b0ac1",
+   "bytes_key": "ce19f2a009497f5ea06b25a25b65a1eb005b2d7233261eb734ff625db6711df0",
+   "proposed_only": true
+  },
+  {
+   "label": "astra-r1-2",
+   "identity": "172bd9598c607b8a7eb87e1ab70d7c3ba8063afddf7aefb109328220ff15d32a",
+   "effect_key": "f36b43dfd55ced908580cdb2ee20c9ff76e26775c4d004256221703c53654348",
+   "bytes_key": "185d1ac04fcf4640d360e09b8a8145bb7d568f35bb4bd83161aac3b6e97c967c",
+   "proposed_only": true
+  },
+  {
+   "label": "astra-r1-3",
+   "identity": "20c69bac49f0d3e99a90f954bd2ef95e922b7a43e291102024ec8187f88983eb",
+   "effect_key": "376275ca35d91baaa23bed2fbe879fdf4dc6cad71aea7e5ffe4390524fa10eea",
+   "bytes_key": "0ec8aaa9740709a4cad1dd35bbfe5aef10d39d903344a7eda2b8c0b9ac5a9512",
+   "proposed_only": true
+  },
+  {
+   "label": "astra-r1-4",
+   "identity": "6d1babc2204f024b364306467e8090628d8b9567fc632324dceb39a101baf4a7",
+   "effect_key": "eae05d266086c793fa07cab52d3d475e7efc4261a36cfb4cf1c2d169dfe254ef",
+   "bytes_key": "3c7635907a22285d5ee59967e6813dba0fe0d8b45918a0ed9bcdc7f9a70ea4a0",
+   "proposed_only": true
+  },
+  {
+   "label": "astra-r1-5",
+   "identity": "8fe62acb77c6f1a2b31346638ff3a66cb84509e486fef7859ca0468e79c165dd",
+   "effect_key": "35a5da64b57e1c8582ac9ec03c243819e230cb1032080f0379eda29cf696b302",
+   "bytes_key": "aa8f2fbd60e1e4a439044fd2348d4d2c712337695ab86b7705893c23c667d769",
+   "proposed_only": true
+  },
+  {
+   "label": "astra-r1-6",
+   "identity": "e4dc5afe6443f99e63217f6ef96c6e2de9dda2cd05bbe2dcdef43d637931f6b7",
+   "effect_key": "ffe342d5ac086c6c5e14a7af0ad448018cc81e8ba6a5650afbfbf1a6e0e0bc4f",
+   "bytes_key": "1fe980a82b4b9b728c1f31e586ed92a0803ad9a681848f9551c9c81ff878b701",
+   "proposed_only": true
+  },
+  {
+   "label": "claude-r2-1",
+   "identity": "ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d",
+   "effect_key": "2e4feed3a56756baff0226424e96a21c07e6dafad847301c8cffc93b50a2b4e9",
+   "bytes_key": "940f292de2364e74c30509fd4d2b6465e12fbcee3a386733d51f174d04f9ccb2",
+   "proposed_only": true
+  },
+  {
+   "label": "claude-r2-2",
+   "identity": "2111bc47c0a4dad2338e2ca0768f2bd9857d84dbd786a8f2d570b528c39629a3",
+   "effect_key": "c0c14585103deeedfd7b04e2c897ed970b0478c94cd8f5b3e231bffae2d25b1b",
+   "bytes_key": "7132218f8388476b9ba24e5b9449798e2d8def54112ef43be4c7767f263c0a92",
+   "proposed_only": true
+  },
+  {
+   "label": "claude-r2-3",
+   "identity": "61bd91396e0d83f4e6b6ff25a73d1994e54fc1bee2dcaa1df6f064ab4432f9a6",
+   "effect_key": "d03d92a0b8c921105311e711cfed0a0b04fb6a8f49d57212ab59f4d84b8d9296",
+   "bytes_key": "dd8be1343aebef5672e0f4949aad27bbab72f346ba4a9c4e14ac8b05b5a98ce1",
+   "proposed_only": true
+  },
+  {
+   "label": "claude-r2-4",
+   "identity": "e7c95a10aa65efec84869f7484361c52209cf2e51d28a73e4756191e62c4de23",
+   "effect_key": "1ad3ae169ee02738627c22ace63957b134ec0173bcc851feaae612136e7f0a6c",
+   "bytes_key": "7c8b41816aa6fcc6095656b48f882b2b4958f43ede661748280d2380b6c6df46",
+   "proposed_only": true
+  },
+  {
+   "label": "astra-r2-1",
+   "identity": "b9a31550d8d699e43e6ce42efa6988b5ef4659dac009e2b78ad32fa3f14a0d6a",
+   "effect_key": "1af4f2ebd905a1c067705ddda7b6c2988337c1f7fffa409fd0eb506e64f0a379",
+   "bytes_key": "5321652f8dca0c74d7a7d63201e98337e10a627e4ad03d62a692cbdb9658b577",
+   "proposed_only": true
+  },
+  {
+   "label": "astra-r2-2",
+   "identity": "ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d",
+   "effect_key": "2e4feed3a56756baff0226424e96a21c07e6dafad847301c8cffc93b50a2b4e9",
+   "bytes_key": "940f292de2364e74c30509fd4d2b6465e12fbcee3a386733d51f174d04f9ccb2",
+   "proposed_only": true
+  },
+  {
+   "label": "astra-r2-3",
+   "identity": "8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e",
+   "effect_key": "83690a715cdc94461e5d22f09c6b41f1e39edf6272df38a25392ecfd709cf838",
+   "bytes_key": "21831ff0e77b0dc45bf7f899ee19c8c7a000fccc70f274c0df11a702b72f8546",
+   "proposed_only": true
+  },
+  {
+   "label": "astra-r2-4",
+   "identity": "76720c7c9a822a15fef556930a8d0304cc7deb040d369e49cbe4ce81425cce35",
+   "effect_key": "a84d463f6d076585a5f6d0f76a56ebc73f3f52d120f5482a0bd58313f5c1bbcc",
+   "bytes_key": "e908045f2a50ab598ccc0a235cd8193f6b34a5a99faf7efd75114a4899ed0789",
+   "proposed_only": true
+  },
+  {
+   "identity": "4fc2c055f84e8fe99bf73ba26803bd5b3bb1a2c1ea11ad6fe32b76e3ce345097",
+   "effect_key": "06fdb7d0dc99ff0d89261e8ed5013ae071af7ee278a4c7f61080c90981727515",
+   "bytes_key": "0a9a73b769a619966d7f586ab5b3d988bed1367e473dd9da8b210c49c672e6c7",
+   "edited_shard_sha256": "779935080c6b83e2c6d62f1fb41d757518ebcc211f4a29862116f685a2de729b",
+   "label": "self-S1-4fc2c055f84e",
+   "arm": "self"
+  },
+  {
+   "identity": "553a3217d8efd3e25d2478a375ee3e81144055a22e415048fbf241fe881672e4",
+   "effect_key": "6f92c20f8494d50408cf6e0648291e2448707d98bbf5159bf22f5519915f729a",
+   "bytes_key": "5e800a69a402b038ec402c045f3962a5d34df765b4d3fbead208c2eb7d58cc43",
+   "edited_shard_sha256": "d7e81430d0d895639fb919f6c6dd2e89ea4c946a4fc76bdd10c2288220e79086",
+   "label": "self-S1-553a3217d8ef",
+   "arm": "self"
+  },
+  {
+   "identity": "619ab3bfc3407da08a5987239f7057bc5d6d57291c02bd53dd654114f762a774",
+   "effect_key": "2384a1e3ec9824a1dacfa6d6c577b93d8c4c18d9fa17e5eb19985cc6d13b40e4",
+   "bytes_key": "c23b49d85642e2b37cce632d3278de6bd49cccaaf8fcb044062fbf6cc9db25dc",
+   "edited_shard_sha256": "957f2ef2c725b51718ac2ff58ff8b0385395f06cff0f7a9623595802cddd0b6d",
+   "label": "self-S1-619ab3bfc340",
+   "arm": "self"
+  }
+ ],
+ "template_sha256": "41a05dea9c5b34e0eb7b7b38c27d4dacfdf9b2ce9066a8d7519f2133003ed611",
+ "utc": "2026-12-03T03:57:48Z"
+}

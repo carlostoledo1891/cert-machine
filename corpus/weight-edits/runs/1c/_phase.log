@@ -1,0 +1,45 @@
+2026-12-03T02:32:20Z deadline 1796283176; self-delete from 1796284016 (cap US$28 at US$5.32/h)
+2026-12-03T02:33:20Z next: {"do": "self_round", "label": null, "projected_s": 848, "fingerprint": "/results/fp/self_round-S1/fingerprint.json", "settings": "S32", "max_model_len": 34816, "round": "S1", "slots": 3, "inputs": "/results/self/S1/inputs.json"}
+2026-12-03T02:33:20Z serve /w/base (base-self-S1 S32)
+2026-12-03T02:35:31Z server up in 131 s (base-self-S1 S32)
+2026-12-03T02:35:32Z K6 base: {"event": "k6", "k6": "base fingerprint recorded (S32)"}
+2026-12-03T02:38:54Z next: {"do": "arm", "label": "self-S1-4fc2c055f84e", "projected_s": 2500, "fingerprint": "/results/arms/self-S1-4fc2c055f84e/fingerprint.json", "settings": "S32", "max_model_len": 34816, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 
+2026-12-03T02:39:05Z serve /w/cand/self-S1-4fc2c055f84e (self-S1-4fc2c055f84e S32)
+2026-12-03T02:41:06Z server up in 121 s (self-S1-4fc2c055f84e S32)
+2026-12-03T02:41:06Z K6 self-S1-4fc2c055f84e: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S32 (max_tokens 32768)"}
+2026-12-03T03:05:35Z next: {"do": "arm", "label": "self-S1-553a3217d8ef", "projected_s": 1716, "fingerprint": "/results/arms/self-S1-553a3217d8ef/fingerprint.json", "settings": "S32", "max_model_len": 34816, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 
+2026-12-03T03:05:46Z serve /w/cand/self-S1-553a3217d8ef (self-S1-553a3217d8ef S32)
+2026-12-03T03:07:37Z server up in 111 s (self-S1-553a3217d8ef S32)
+2026-12-03T03:07:38Z K6 self-S1-553a3217d8ef: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S32 (max_tokens 32768)"}
+2026-12-03T03:32:07Z next: {"do": "arm", "label": "self-S1-619ab3bfc340", "projected_s": 1711, "fingerprint": "/results/arms/self-S1-619ab3bfc340/fingerprint.json", "settings": "S32", "max_model_len": 34816, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 
+2026-12-03T03:32:18Z serve /w/cand/self-S1-619ab3bfc340 (self-S1-619ab3bfc340 S32)
+2026-12-03T03:34:09Z server up in 111 s (self-S1-619ab3bfc340 S32)
+2026-12-03T03:34:09Z K6 self-S1-619ab3bfc340: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S32 (max_tokens 32768)"}
+2026-12-03T03:57:48Z next: {"do": "self_round", "label": null, "projected_s": 847, "fingerprint": "/results/fp/self_round-S2/fingerprint.json", "settings": "S32", "max_model_len": 34816, "round": "S2", "slots": 2, "inputs": "/results/self/S2/inputs.json"}
+2026-12-03T03:57:48Z serve /w/base (base-self-S2 S32)
+2026-12-03T03:59:09Z server up in 81 s (base-self-S2 S32)
+2026-12-03T03:59:10Z K6 base: {"event": "k6", "k6": "the base reproduces its fingerprint"}
+2026-12-03T04:02:09Z next: {"do": "arm", "label": "self-S2-e7cbdcaf3760", "projected_s": 1683, "fingerprint": "/results/arms/self-S2-e7cbdcaf3760/fingerprint.json", "settings": "S32", "max_model_len": 34816, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 
+2026-12-03T04:02:23Z serve /w/cand/self-S2-e7cbdcaf3760 (self-S2-e7cbdcaf3760 S32)
+2026-12-03T04:04:14Z server up in 111 s (self-S2-e7cbdcaf3760 S32)
+2026-12-03T04:04:15Z K6 self-S2-e7cbdcaf3760: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S32 (max_tokens 32768)"}
+2026-12-03T04:32:14Z next: {"do": "arm", "label": "self-S2-944398a640f3", "projected_s": 1746, "fingerprint": "/results/arms/self-S2-944398a640f3/fingerprint.json", "settings": "S32", "max_model_len": 34816, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 
+2026-12-03T04:32:25Z serve /w/cand/self-S2-944398a640f3 (self-S2-944398a640f3 S32)
+2026-12-03T04:34:26Z server up in 121 s (self-S2-944398a640f3 S32)
+2026-12-03T04:34:26Z K6 self-S2-944398a640f3: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S32 (max_tokens 32768)"}
+2026-12-03T04:58:36Z next: {"do": "arm", "label": "self-S1-619ab3bfc340-B", "projected_s": 1734, "fingerprint": "/results/arms/self-S1-619ab3bfc340-B/fingerprint.json", "settings": "S32", "max_model_len": 34816, "weights": "candidate", "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalt
+2026-12-03T04:58:47Z serve /w/cand/self-S1-619ab3bfc340-B (self-S1-619ab3bfc340-B S32)
+2026-12-03T05:00:48Z server up in 121 s (self-S1-619ab3bfc340-B S32)
+2026-12-03T05:00:49Z K6 self-S1-619ab3bfc340-B: {"event": "k6", "k6": "the candidate's fingerprint differs from the base's"}
+{"declared": true, "why": "equal to the declared S32 (max_tokens 32768)"}
+2026-12-03T05:30:23Z next: {"do": "refingerprint_base", "label": null, "projected_s": 174, "fingerprint": "/results/fp/refingerprint_base-3/fingerprint.json", "settings": "S32", "max_model_len": 34816}
+2026-12-03T05:30:23Z serve /w/base (base-fingerprint S32)
+2026-12-03T05:31:43Z server up in 80 s (base-fingerprint S32)
+2026-12-03T05:31:44Z K6 base: {"event": "k6", "k6": "the base reproduces its fingerprint"}
+2026-12-03T05:31:48Z next: {"do": "done", "stopped": null}
+2026-12-03T05:31:48Z complete; sealing; the desk pulls, then deletes the pod (or the pod deletes itself at DEADLINE + 840 s)

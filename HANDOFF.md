@@ -11,18 +11,9 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 ~03:34 UTC.
+Updated 2026-12-03 ~05:32 UTC.
 
-**A POD IS BILLING: `sq9pqifqj2q2e6`** (weight-edits session 1c, the self arm; one H200 SXM, secure, US-NC-1, about
-US$5.31/h billed; created 3 Dec 02:32:18 UTC; AUDIT_SHA ce51d8e5; ceiling US$28). It stops itself at its deadline,
-epoch 1796283176 (3 Dec 07:32:56 UTC), and deletes itself 840 s later; the desk deletes it when the phase is
-`complete`, or at the deadline + 900 s. Pull: `python3 tools/weight-edits-watch.py sq9pqifqj2q2e6
-corpus/weight-edits/runs/1c --deadline 1796283176`. THE DESK WAS ON BATTERY at the create (98%): a second pull runs on
-a GitHub runner (`gh run list --workflow weight-edits-pull.yml`; its artifact `weight-edits-1c-sq9pqifqj2q2e6` holds
-the folder if the desk slept: download it, check it against its own `_SEAL.sha256`, and use it as the pull). After
-the last pull: re-hash the seal, delete the pod, confirm 404, commit the run folder BEFORE grading, `record.py dev`
-on 1a, 1b and 1c, the spend rows of 1b and 1c from the settled per-pod billing reads, the page. Then the freeze
-(`record.py finalists`), stamped and pushed, and Astra's reading of it.
+No pod is alive (session 1c's was deleted on 3 Dec at about 05:32:31 UTC, confirmed 404).
 
 ## In hand
 

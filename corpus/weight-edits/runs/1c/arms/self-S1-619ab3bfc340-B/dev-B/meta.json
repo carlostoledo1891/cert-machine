@@ -1,0 +1,32 @@
+{
+ "arm": "self-S1-619ab3bfc340-B/dev-B",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0,
+  "presence_penalty": 1.5,
+  "repetition_penalty": 1.0,
+  "max_tokens": 32768
+ },
+ "n_problems": 245,
+ "instruction": "Please reason step by step, and put your final answer within \\boxed{}.",
+ "prompt_form": "problem + '\\n' + instruction, one user turn, add_generation_prompt, enable_thinking=True",
+ "prompts_sha256": "5fa0d72c2ff9f99a3fc3905c59e0bcaf05e552eea954c88e84d7a54d64186306",
+ "prompts_equal_to_the_hand_built_form": 241,
+ "prompt_example": "<|im_start|>user\nThe figure below shows line $\\ell$ with a regular, infinite, recurring pattern of squares and line segments.\n\nHow many of the following four kinds of rigid motion transformations of the plane in which this figure is drawn, other than the identity transformation, will transform this figure into itself?\n\nsome rotation around a point of line $\\ell$\nsome translation in the direction parallel to line $\\ell$\nthe reflection across line $\\ell$\nsome reflection across a line perpendicular to line $\\ell$\nPlease reason step by step, and put your final answer within \\boxed{}.<|im_end|>\n<|im_start|>assistant\n<think>\n",
+ "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+ "seeds_sha256": "5097a355b6160a295372951442c13f20b4c1b6deedea5c949f32c48a41bfb0d4",
+ "model_dir": "/w/cand/self-S1-619ab3bfc340-B",
+ "deadline": 1796283176.0,
+ "started": "2026-12-03T05:00:53Z",
+ "t_start": 1796274053.7371132,
+ "finished": "2026-12-03T05:30:18Z",
+ "t_end": 1796275818.889699,
+ "gen_wall_s": 1765.2,
+ "answers": 245,
+ "errors": 0,
+ "complete": true,
+ "end": "complete",
+ "responses_sha256": "91e8d7dbd6e9a26349ac3ebfd99cd75e5e16628e25167d25f7755404ec6497e2"
+}
