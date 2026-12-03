@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 16:29 UTC.
+Updated 2026-12-03 18:15 UTC.
 
 **A POD IS ALIVE: session 2 of the weight-edit lane, `2q686nmw6ybwe2`** (H200 SXM, US-NC-1, created 3 Dec 12:14:58
 UTC, ceiling US$51, PRICE_PER_HOUR 5.32, POD_START_EPOCH 1796300090, deadline 1796333701 = 3 Dec 21:35:01 UTC; it
@@ -22,11 +22,15 @@ deletes itself from 21:49:01 UTC; the desk deletes it at "complete" or at 21:50:
 - Once the base arm's "next:" line is in `_phase.log`, session 2 is spent whatever happens: NO second pod on test-1.
 - At "complete": last pull, re-hash `_SEAL.sha256` at the desk, delete (204, then get-pod 404), the spend row from
   the settled per-pod billing read, then both graders' full controls BEFORE any test answer is graded (A5, item 8).
-- THE PACE (16:27 UTC): two arms complete, 1,000 answers each, no error: the base in 7,960.8 s of generation,
-  astra-r2-3 in 6,400.7 s. The planner's measured S82 bulk is 5.546 s per answer. The third arm (claude-r1-3) was
-  returned at 16:22:58 UTC, 14,888 s after POD_START. The fourth arm (claude-r2-1, the only W2 look) starts if the
-  third takes about 9,700 s of generation or less; if it does not start it is REFUSED on resources and named, for
-  good. NOTHING is done to the pod.
+- THE PACE (18:15 UTC): three arms complete, 1,000 answers each, no error (generation: the base 7,960.8 s,
+  astra-r2-3 6,400.7 s, claude-r1-3 6,300.8 s). THE FOURTH ARM STARTED: claude-r2-1, the only W2 look, was returned
+  at 18:10:22 UTC, 21,332 s after POD_START, with 12,279 s left to the deadline; it should end about 20:00 UTC.
+  Every arm of the queue has started. NOTHING is done to the pod.
+- Done while it ran: the desk's controls before any test answer is graded (A5 item 8), outputs in
+  `corpus/weight-edits/controls-before-test-1/` (e1d6142a); the probe's spend row (US$0.17; the lane's billed total
+  is US$58.29); the lane page refreshed at each arm's end (the records tool reads A4's ceiling; A5 in plain words).
+  At "complete" the next command is `python3 -I instruments/weight-edits/record.py test --finalists
+  corpus/weight-edits/FINALISTS.json --run2 corpus/weight-edits/runs/2 --out certs/weight-edits-test.json`.
 - Safety pulls on GitHub runners: 47103786333 (to about 18:05 UTC) and 47147101869 (to about 21:58 UTC).
 - The Mac is on AC since about 13:40 UTC (it was on battery at the create): AC and an open lid until 22:00 UTC; a `caffeinate` runs until 22:15.
 
