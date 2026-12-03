@@ -922,3 +922,53 @@ answers are not the model's, so this says nothing about any edit, the engine at 
 OpenTimestamps proof as `PREREG-with-A2-2026-12-02.md.ots` (it verifies against
 `git show bffa366e:notes/weight-edits-2026-11-29/PREREG-draft.md`). This file with A3 is stamped again as
 `PREREG-draft.md.ots`.
+
+### A4 (2026-12-03 10:27 UTC, committed and stamped before FINALISTS.json is frozen and before test-1 is unlocked): no outside replayer is named, and session 2's ceiling
+
+**1. No outside replayer is named at the freeze.**
+
+*What the rules say* ("Both arms: the freeze"; "Independence", "The replayer"): FINALISTS.json holds the replayer
+order, "the paper's authors, then one named outside replayer, someone who has independently re-run our kits before",
+fixed before test-1 is unlocked; "A fallback replaces the authors only if the authors decline or deliver nothing in
+time."
+
+*What happens.* The operator decided on 3 December 2026 not to name an outside replayer: the lane does not wait on an
+outside party, and the work continues. FINALISTS.json is frozen with the replayer order "the paper's authors" and no
+second name.
+
+*What it weakens, and it weakens only our own claim.* There is no fallback. Rows X1 and X2 ("replayed") can be
+CERTIFIED only by a replay from the paper's authors, under the same integrity checks. If they decline or deliver
+nothing in their 30 days, no replay exists and the public words stay "passes our bar, not yet replayed" (W1) and the
+corresponding words for W2: the word "works" is not used. Naming a replayer after test-1 is unlocked would be a new
+stage with its own amendment, and such a replay would be labelled as named after the unlock.
+
+*What does not change:* the bar, the levels, the looks, the sets, the graders, the invitation to the paper's authors
+after a first result, the rule that every announced replay is published, and the second model's reading of
+FINALISTS.json before test-1 is unlocked.
+
+**2. Session 2's ceiling.**
+
+*What the rules say* ("Cost and stop rules"): session 2 is re-costed from session 1b's measured S82 calibration before
+it is created, and "its ceiling, the projection × 1.10 for the base and every finalist, is stated in a dated amendment
+committed before the create".
+
+*The calibration* (session 1b, the base on dev-B at S82, `corpus/weight-edits/runs/1b/arms/base/`): 245 answers in
+2,985.2 s, none cut at 81,920 tokens. By `cost.py`'s definition the tail is the time from the last moment with more
+than 50 sequences in flight to the arm's end, 1,635 s, and the bulk is (2,985.2 − 1,635) / 245 = 5.512 s per answer.
+
+*The queue* (by the fixed rules, from `certs/weight-edits-dev.json`): the base, then the accuracy finalists
+astra-r2-3 and claude-r1-3, then the efficiency finalist claude-r2-1. Four arms, three looks on test-1 (two W1, one
+W2), each at 0.05 / 5 as sealed: the level per look is not moved because fewer looks are used.
+
+*The projection* (`cost.py --price 5.32 --bulk82 5.512 --tail82 1635`): 7,267 s per arm of 1,000 problems, so
+1,800 + 4 × 7,267 = 30,868 s = 8.57 h = US$45.62 at US$5.32 per hour (the catalog's 5.29 plus the disk, amendment
+A3). Times 1.10: US$50.18.
+
+*The ceiling:* **US$51** (the projection × 1.10, rounded up to the dollar), in place of the sealed US$110. The
+operator approved it on 3 December 2026. The planner's own funding check must still pass at the create, with the
+calibration's rates in the manifest.
+
+**The files.** The rules with A1, A2 and A3 (sha256 680db73d…, this file's bytes at commit f1621b54) keep their
+OpenTimestamps proof as `PREREG-with-A3-2026-12-02.md.ots` (it verifies against
+`git show f1621b54:notes/weight-edits-2026-11-29/PREREG-draft.md`). This file with A4 is stamped again as
+`PREREG-draft.md.ots`.
