@@ -14,22 +14,22 @@
   "linear_attention_layers": 48
  },
  "sealed_on": "2026-12-01",
- "newest_event_utc": "2026-12-03T05:33:27Z",
- "as_of": "2026-12-03T05:33:27Z",
+ "newest_event_utc": "2026-12-03T10:27:44Z",
+ "as_of": "2026-12-03T10:27:44Z",
  "now": {
-  "stage": "freeze",
-  "n": 7,
-  "title": "Freeze finalists",
+  "stage": "test",
+  "n": 8,
+  "title": "Sealed set 1",
   "state": "waiting",
-  "waits_on": "the finalists’ list, committed and stamped",
+  "waits_on": "the unlock of sealed set 1, then its rented machine",
   "runs_on": null
  },
  "counts": {
   "stages": 10,
-  "done": 6,
+  "done": 7,
   "running": 0,
   "waiting": 1,
-  "not_started": 3,
+  "not_started": 2,
   "not_needed": 0,
   "sessions": 5,
   "sessions_recorded": 3,
@@ -41,7 +41,7 @@
    "state": "sealed",
    "what": "The rules as sealed",
    "title": "The rules as sealed on 1 December 2026 by a public commit: timestamp submitted on 1 December 2026; Bitcoin confirmation pending",
-   "note": "Kept byte for byte in a file of their own, and the rules file of today still begins with the same bytes; three dated amendments follow them there. Its OpenTimestamps proof was submitted to three calendar servers at 20:38 UTC on 1 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending. The file states that, at sealing, no edit beyond the paper’s existed, no test set was drawn and no machine had been rented.",
+   "note": "Kept byte for byte in a file of their own, and the rules file of today still begins with the same bytes; four dated amendments follow them there. Its OpenTimestamps proof was submitted to three calendar servers at 20:38 UTC on 1 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending. The file states that, at sealing, no edit beyond the paper’s existed, no test set was drawn and no machine had been rented.",
    "file": "notes/weight-edits-2026-11-29/PREREG-sealed-2026-12-01.md",
    "sha256": "bed8c1eb1208442bf327c5af0a8d3784b1973f767603902c9823fff8e3a244b7",
    "stamp": {
@@ -106,15 +106,15 @@
    }
   },
   {
-   "id": "rules-current",
+   "id": "rules-with-A3",
    "state": "stamped",
-   "what": "The rules as they stand",
-   "title": "The rules as they stand today, with amendments A1, A2 and A3: timestamp submitted on 2 December 2026; Bitcoin confirmation pending",
-   "note": "The rules file as it stands hashes to the digest in its OpenTimestamps proof. The proof was submitted to three calendar servers at 22:12 UTC on 2 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending.",
-   "file": "notes/weight-edits-2026-11-29/PREREG-draft.md",
+   "what": "The rules with amendments A1, A2 and A3",
+   "title": "The rules with amendments A1, A2 and A3: timestamp submitted on 2 December 2026; Bitcoin confirmation pending",
+   "note": "This proof stamps the rules file up to the end of amendment A3: the sealed rules followed by amendments A1, A2 and A3. No separate copy of those bytes is kept; the head of today’s rules file that ends there hashes to the proof’s digest. The proof was submitted to three calendar servers at 22:12 UTC on 2 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending.",
+   "file": "notes/weight-edits-2026-11-29/PREREG-with-A3-2026-12-02.md.ots",
    "sha256": "680db73d01f1c136eaa571b015885b08d91677302600dedc0bdea63ddfdad880",
    "stamp": {
-    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md.ots",
+    "file": "notes/weight-edits-2026-11-29/PREREG-with-A3-2026-12-02.md.ots",
     "digest": "680db73d01f1c136eaa571b015885b08d91677302600dedc0bdea63ddfdad880",
     "stamps_file_as_it_stands": true,
     "state": "pending",
@@ -126,6 +126,29 @@
     ],
     "calendars_n": 3,
     "submitted_utc": "2026-12-02T22:12:48Z"
+   }
+  },
+  {
+   "id": "rules-current",
+   "state": "stamped",
+   "what": "The rules as they stand",
+   "title": "The rules as they stand today, with amendments A1, A2, A3 and A4: timestamp submitted on 3 December 2026; Bitcoin confirmation pending",
+   "note": "The rules file as it stands hashes to the digest in its OpenTimestamps proof. The proof was submitted to three calendar servers at 10:27 UTC on 3 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending.",
+   "file": "notes/weight-edits-2026-11-29/PREREG-draft.md",
+   "sha256": "1bf710b820bbe5f649c008e626eb52075efe6d3476be564c7113241175337e0e",
+   "stamp": {
+    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md.ots",
+    "digest": "1bf710b820bbe5f649c008e626eb52075efe6d3476be564c7113241175337e0e",
+    "stamps_file_as_it_stands": true,
+    "state": "pending",
+    "bitcoin_block": null,
+    "calendars": [
+     "bob.btc.calendar.opentimestamps.org",
+     "btc.calendar.catallaxy.com",
+     "finney.calendar.eternitywall.com"
+    ],
+    "calendars_n": 3,
+    "submitted_utc": "2026-12-03T10:27:30Z"
    }
   },
   {
@@ -208,9 +231,9 @@
   }
  ],
  "sealed_counts": {
-  "all": 9,
+  "all": 10,
   "sealed": 6,
-  "stamped": 3,
+  "stamped": 4,
   "not_drawn": 0,
   "changed": 0
  },
@@ -422,8 +445,8 @@
    "plain": "A fixed rule picks at most three agent edits and one of the model’s own for the accuracy claim, and at most one edit for the token claim. The list is committed and stamped before any sealed problem is opened, and is never changed.",
    "kind": "chosen",
    "kind_why": "the finalists are picked by a fixed rule on practice numbers, which decide nothing",
-   "state": "waiting",
-   "waits_on": "the finalists’ list, committed and stamped",
+   "state": "done",
+   "waits_on": null,
    "runs_on": null,
    "evidence": [
     "corpus/weight-edits/FINALISTS.json"
@@ -439,8 +462,8 @@
    "plain": "Sealed set 1 is unlocked and each finalist is compared with the unedited model once, on 1,000 problems nobody has seen. This is where the two claims are decided.",
    "kind": "decided",
    "kind_why": "exact tests on sealed problems, by two graders that share no code",
-   "state": "not started",
-   "waits_on": null,
+   "state": "waiting",
+   "waits_on": "the unlock of sealed set 1, then its rented machine",
    "runs_on": null,
    "evidence": [
     "certs/weight-edits-test.json"
@@ -470,7 +493,7 @@
    "session": null,
    "title": "Outside replay",
    "tile": "on their own machines",
-   "plain": "The paper’s authors are invited to run the frozen edit and the unedited model on the same problems and seeds, on their own machines. Each invited party has 30 days; if the authors decline or deliver nothing in time, one named outside replayer is asked. Until a replay agrees, the words are “passes our bar, not yet replayed”.",
+   "plain": "The paper’s authors are invited to run the frozen edit and the unedited model on the same problems and seeds, on their own machines. Each invited party has 30 days; no other replayer is named in the frozen list, so if the authors decline or deliver nothing in time, no replay exists. Until a replay agrees, the words are “passes our bar, not yet replayed”.",
    "kind": "decided",
    "kind_why": "an outside party’s own answers, graded by the same two graders with exact tests",
    "state": "not started",
@@ -1082,6 +1105,21 @@
    ],
    "stamp_words": "The rules with this amendment were stamped again: the calendar servers received their hash at 22:12:48 UTC on 2 December 2026, by their own clocks, before the recorded start of session 1b’s machine (22:13:26 UTC). Bitcoin confirmation: pending.",
    "stamped_before": true,
+   "stamp_file": "notes/weight-edits-2026-11-29/PREREG-with-A3-2026-12-02.md.ots",
+   "file": "notes/weight-edits-2026-11-29/PREREG-draft.md"
+  },
+  {
+   "id": "A4",
+   "at_utc": "2026-12-03T10:27:00Z",
+   "title": "No outside replayer is named, and session 2’s ceiling",
+   "parts": [
+    "The rules ask for a replayer order fixed before the sealed test is unlocked: the paper’s authors, then one named outside replayer as a fallback. We decided on 3 December not to name an outside replayer; the frozen list carries the paper’s authors and no second name.",
+    "It weakens only our own claim. There is no fallback: a result can be called replayed only on a replay by the paper’s authors. If they decline or deliver nothing in their 30 days, no replay exists, the words stay “passes our bar, not yet replayed”, and the word “works” is not used.",
+    "The rules require the ceiling of session 2, the session that runs sealed set 1, to be re-stated from a measured run before the session is rented. Measured: the unedited model answered 245 practice problems at the judging length in 2,985.2 seconds, with none cut.",
+    "The session holds four runs of 1,000 problems: the unedited model and the three frozen edits, three looks at the sealed problems in all. The level of each look is not moved because fewer looks are used. Its ceiling is US$51, in place of the sealed US$110."
+   ],
+   "stamp_words": "The rules with this amendment were stamped again: the calendar servers received their hash at 10:27:30 UTC on 3 December 2026, by their own clocks. Bitcoin confirmation: pending.",
+   "stamped_before": false,
    "stamp_file": "notes/weight-edits-2026-11-29/PREREG-draft.md.ots",
    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md"
   }
@@ -1104,12 +1142,16 @@
    "sha256_12": "79fa541f3dc1"
   },
   {
+   "file": "notes/weight-edits-2026-11-29/PREREG-with-A3-2026-12-02.md.ots",
+   "sha256_12": "fd93794b792c"
+  },
+  {
    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md",
-   "sha256_12": "680db73d01f1"
+   "sha256_12": "1bf710b820bb"
   },
   {
    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md.ots",
-   "sha256_12": "fd93794b792c"
+   "sha256_12": "fa9dbbe301b0"
   },
   {
    "file": "corpus/weight-edits/CODE.sha256",
@@ -1146,6 +1188,10 @@
   {
    "file": "corpus/weight-edits/SEALED.json.ots",
    "sha256_12": "f11661751acf"
+  },
+  {
+   "file": "corpus/weight-edits/FINALISTS.json",
+   "sha256_12": "22929e6c1e45"
   },
   {
    "file": "certs/weight-edits-dev.json",

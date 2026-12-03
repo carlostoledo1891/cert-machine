@@ -572,7 +572,12 @@ function build() {
       waits: sessWaits('3', 'the unlock of sealed set 2, then its rented machine'), evidence: ['certs/weight-edits-test.json'] },
     { id: 'replay', band: 'test', title: 'Outside replay', kind: 'decided', kind_why: 'an outside party’s own answers, graded by the same two graders with exact tests',
       done: anyX, tile: 'on their own machines',
-      plain: 'The paper’s authors are invited to run the frozen edit and the unedited model on the same problems and seeds, on their own machines. Each invited party has ' + B.replay_days + ' days; if the authors decline or deliver nothing in time, one named outside replayer is asked. Until a replay agrees, the words are “passes our bar, not yet replayed”.',
+      /* the fallback replayer is whoever FINALISTS.json names second; the freeze of 3 Dec names nobody (amendment A4) */
+      plain: 'The paper’s authors are invited to run the frozen edit and the unedited model on the same problems and seeds, on their own machines. Each invited party has ' + B.replay_days + ' days; '
+        + (FIN && !(FIN.replayer_order || []).slice(1).some(Boolean)
+          ? 'no other replayer is named in the frozen list, so if the authors decline or deliver nothing in time, no replay exists. '
+          : 'if the authors decline or deliver nothing in time, one named outside replayer is asked. ')
+        + 'Until a replay agrees, the words are “passes our bar, not yet replayed”.',
       waits: 'an outside party’s own run of the frozen edit', evidence: ['certs/weight-edits-test.json'] },
   ];
   let seenOpen = false;
@@ -685,6 +690,15 @@ function build() {
         'Session 1b\'s manifest names no earlier proposal', 'and not screened may be proposed again in round 2', 'holds the six candidates of session 1a', 'duplicates of those are refused'],
       ['Before the machine was rented, session 1b’s list of runs ran at the desk from start to seal against the same stand-ins, at no cost. The stand-in’s answers are not the model’s, so this says nothing about any edit.',
         'Session 1b\'s manifest ran at the desk from start to seal', 'answers are not the model\'s', 'this says nothing about any edit']] },
+    A4: { title: 'No outside replayer is named, and session 2’s ceiling', parts: [
+      ['The rules ask for a replayer order fixed before the sealed test is unlocked: the paper’s authors, then one named outside replayer as a fallback. We decided on 3 December not to name an outside replayer; the frozen list carries the paper’s authors and no second name.',
+        'the paper\'s authors, then one named outside replayer', 'The operator decided on 3 December 2026 not to name an outside replayer', 'FINALISTS.json is frozen with the replayer order "the paper\'s authors" and no second name'],
+      ['It weakens only our own claim. There is no fallback: a result can be called replayed only on a replay by the paper’s authors. If they decline or deliver nothing in their 30 days, no replay exists, the words stay “passes our bar, not yet replayed”, and the word “works” is not used.',
+        'it weakens only our own claim', 'There is no fallback', 'can be CERTIFIED only by a replay from the paper\'s authors', 'the word "works" is not used'],
+      ['The rules require the ceiling of session 2, the session that runs sealed set 1, to be re-stated from a measured run before the session is rented. Measured: the unedited model answered 245 practice problems at the judging length in 2,985.2 seconds, with none cut.',
+        'session 2 is re-costed from session 1b\'s measured S82 calibration', '245 answers in 2,985.2 s, none cut at 81,920 tokens'],
+      ['The session holds four runs of 1,000 problems: the unedited model and the three frozen edits, three looks at the sealed problems in all. The level of each look is not moved because fewer looks are used. Its ceiling is US$51, in place of the sealed US$110.',
+        'Four arms, three looks on test-1', 'the level per look is not moved because fewer looks are used', 'US$51', 'in place of the sealed US$110']] },
   };
   const hms = (iso) => { const d = new Date(iso); return [d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()].map((x) => String(x).padStart(2, '0')).join(':') + ' UTC'; };
   const amendments = AM.map((a) => {
