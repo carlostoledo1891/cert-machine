@@ -353,6 +353,17 @@ function build() {
     need(m, 'the rules’ session table has no row ' + id);
     return { hours: m[2], estimate_usd: m[3], ceiling_usd: Number(m[4]) };
   };
+  /* a ceiling that an amendment states again: session 2's, which the rules require to be re-costed from session 1b's
+     timing before its machine is created. Amendment A4's own sentence gives it, in place of the sealed figure. The
+     sealed table's figure stays the session's sealed ceiling (ceiling_usd), and the rules' totals are sums of those;
+     the ceiling the machine runs under is ceiling_now_usd, the one its manifest must carry. */
+  const ceilingNow = (id) => {
+    const sealed = sessRow(id).ceiling_usd, a = id === '2' ? AM.find((x) => x.id === 'A4') : null;
+    if (!a) return { usd: sealed, by: null };
+    const m = /The ceiling:\* US\$(\d+) \([^)]*\), in place of the sealed US\$(\d+)\./.exec(flat(unmd(a.body)));
+    need(m && Number(m[2]) === sealed && Number(m[1]) <= sealed, 'amendment ' + a.id + ' does not state session ' + id + '’s ceiling in place of the sealed US$' + sealed);
+    return { usd: Number(m[1]), by: a.id };
+  };
   const SESS_WHAT = {
     '1a': 'The unedited model on all ' + (NA + NB) + ' practice problems; the paper’s edit and the ' + word(caps.agent_round1) + ' round-1 edits on ' + NA + ' of them.',
     '1b': word(caps.agent_round2)[0].toUpperCase() + word(caps.agent_round2).slice(1) + ' round-2 edits on ' + NA + ' practice problems; the best ' + word(caps.confirmed_agent) + ' agent edits on the other ' + NB + '; one timing run of the unedited model at the test’s settings.',
@@ -400,8 +411,8 @@ function build() {
   const runOf = (id) => {
     const dir = CW + 'runs/' + id + '/', manRel = CW + 'sessions/' + id + '.json';
     need(has(manRel), 'a run folder exists for session ' + id + ' and its manifest ' + manRel + ' does not');
-    const MAN = rdj(manRel), sr = sessRow(id);
-    need(MAN.session === id && MAN.cap_usd === sr.ceiling_usd && Array.isArray(MAN.steps), manRel + ': its session, its ceiling (against the rules’ table) or its steps are not what this file reads');
+    const MAN = rdj(manRel), sr = { ceiling_usd: ceilingNow(id).usd };
+    need(MAN.session === id && MAN.cap_usd === sr.ceiling_usd && Array.isArray(MAN.steps), manRel + ': its session, its ceiling (against the rules’ table, or the amendment that states it again) or its steps are not what this file reads');
     const STAT = has(dir + '_status.json') ? rdjLive(dir + '_status.json') : null;
     const STATE = has(dir + '_state.json') ? rdjLive(dir + '_state.json') : null;
     need(!STATE || STATE.manifest_sha256 === sha(rd(manRel)), dir + '_state.json: the machine did not run the manifest ' + manRel + ' as it stands');
@@ -445,7 +456,7 @@ function build() {
   const hasRun = (id) => !!runById[id] || Object.prototype.hasOwnProperty.call(spend.by_session, id);
   for (const id of ['1a', '1b', '1c', '2', '3']) need(!(isRunning(id) && sessDone[id]), 'session ' + id + ' reads as running and as recorded');
   need(runIds.every((id) => ['1a', '1b', '1c', '2', '3'].includes(id)), 'a run folder is named for no session of the rules: ' + runIds.join(', '));
-  const sessions = ['1a', '1b', '1c', '2', '3'].map((id) => Object.assign({ id, what: SESS_WHAT[id] }, sessRow(id),
+  const sessions = ['1a', '1b', '1c', '2', '3'].map((id) => Object.assign({ id, what: SESS_WHAT[id] }, sessRow(id), { ceiling_now_usd: ceilingNow(id).usd, ceiling_restated_by: ceilingNow(id).by },
     { state: sessDone[id] ? 'recorded' : isRunning(id) ? 'running' : hasRun(id) ? 'ran, not recorded yet' : 'not run', spent_usd: Object.prototype.hasOwnProperty.call(spend.by_session, id) ? spend.by_session[id] : null }));
   const ceil = sessions.map((s) => s.ceiling_usd);
   const costSrc = rd(INST + 'cost.py').toString('utf8');
@@ -563,7 +574,7 @@ function build() {
       plain: 'A fixed rule picks at most ' + word(caps.finalists_agent) + ' agent edits and ' + word(caps.finalists_self) + ' of the model’s own for the accuracy claim, and at most ' + word(caps.efficiency) + ' edit for the token claim. The list is committed and stamped before any sealed problem is opened, and is never changed.',
       waits: 'the finalists’ list, committed and stamped', evidence: [CW + 'FINALISTS.json'] },
     { id: 'test', band: 'test', session: '2', title: 'Sealed set 1', kind: 'decided', kind_why: 'exact tests on sealed problems, by two graders that share no code',
-      done: !!TEST, running: isRunning('2'), tile: 'session 2, cap US$' + ceil[3],
+      done: !!TEST, running: isRunning('2'), tile: 'session 2, cap US$' + ceilingNow('2').usd,
       plain: 'Sealed set 1 is unlocked and each finalist is compared with the unedited model once, on ' + B.test_n.toLocaleString('en-US') + ' problems nobody has seen. This is where the two claims are decided.',
       waits: sessWaits('2', unlocked('test-1') ? 'its rented machine and its record: sealed set 1 is unlocked' : 'the unlock of sealed set 1, then its rented machine'), evidence: ['certs/weight-edits-test.json'] },
     { id: 'confirm', band: 'test', session: '3', title: 'Sealed set 2', kind: 'decided', kind_why: 'exact tests on a second sealed draw and on a second benchmark',
@@ -699,6 +710,27 @@ function build() {
         'session 2 is re-costed from session 1b\'s measured S82 calibration', '245 answers in 2,985.2 s, none cut at 81,920 tokens'],
       ['The session holds four runs of 1,000 problems: the unedited model and the three frozen edits, three looks at the sealed problems in all. The level of each look is not moved because fewer looks are used. Its ceiling is US$51, in place of the sealed US$110.',
         'Four arms, three looks on test-1', 'the level per look is not moved because fewer looks are used', 'US$51', 'in place of the sealed US$110']] },
+    A5: { title: 'What the second reader found in the frozen list', parts: [
+      ['Before sealed set 1 was unlocked, a reader from another model family, GPT-6.2 Astra, read the frozen list of finalists, as the rules require. It graded all 5,390 practice answers again with both graders and derived the same finalists, the same order and the same looks. It reported 18 findings, two of them blockers. Each has an answer, and this amendment states what they change. No finalist, order, look, level or set changes.',
+        'A reader from another model family (GPT-6.2 Astra) read FINALISTS.json on 3 December', '18 findings (2 blockers, 6 major, 8 minor, 2 notes)', 'It re-graded all 5,390 practice answers with both graders', 'they are as frozen', 'Nothing here changes a finalist, the order, a look, a level or a set'],
+      ['Two sentences of the rules on session 3 could not both hold, and the session’s planner would have accepted a list holding only some of the edits that passed on sealed set 1. With set 1’s results in hand, the desk could then have chosen how many to fund. From now on session 3 runs every edit that passed on set 1, in the frozen order, with the whole list funded when its machine is rented. If the money is short it waits for money; it never runs a part of the list.',
+        'The two sentences cannot both hold', 'With test-1\'s results in hand the desk could choose how many qualifiers to fund', 'Session 3 is created only with a manifest whose queue is the complete list of test-1\'s qualifiers', 'it never runs a part of the queue'],
+      ['The rules’ rows for a replay call it refuted when the unedited model is ahead at the row’s level. The frozen recorder also asks that the pairs no grader could decide cannot close the gap. The recorder’s rule holds, as the reader recommended. It makes a refuted replay harder to reach, which is in our favour. So whenever only that second condition keeps a replay from being called refuted, the public sentence says so, with the replay’s p-value and the number of undecided pairs.',
+        'It asks δ_best < 0 in X1 and X2 as well', 'the recorder\'s rule, in X1 and X2 as in W1 and W2', 'This makes REFUTED harder to reach, which is in our favour', 'the public sentence says so in words, with the replay\'s p and the number of undecided pairs'],
+      ['The agents of round 2 were given more than the rules list. Both briefs also listed the twelve round-1 proposals, the six that had not been run included, and said one of those could be proposed again; and five of the six result packets carried the proposer’s own reasoning. Both agents then ranked the same round-1 edit that had not been run, and it is the frozen finalist of the token claim. What the extra inputs changed cannot be recovered.',
+        'Both round-2 briefs also listed the twelve round-1 proposals by their ranked ids, the six that were not screened included', 'said an unscreened one could be proposed again', 'five of the six packets carry the proposer\'s own rationale', 'it is claude-r2-1, the efficiency finalist', 'What the extra inputs changed cannot be recovered'],
+      ['Session 2’s launch was fixed before the unlock. Its list of runs was committed, and after the unlock the file of problems the machine receives must hash to the value in the sealed record, or no machine is rented. A run counts as started from the moment the machine’s planner names it as the next action: the earliest moment the records show, and the least favourable to us. The desk may delete the machine only before the unedited model’s run has started in that sense. After it, session 2 is spent whatever happens, and no second machine runs on sealed set 1.',
+        'Its manifest is committed now', 'after the unlock its bytes must hash to SEALED.json\'s pin, or nothing is created', 'when the pod\'s planner has returned it as the next action', 'That is the earliest moment the records show, and the least favourable to us', 'The desk may delete the pod only before the base arm has started in this sense', 'no second pod runs on test-1'],
+      ['The machine’s start command raises its limit of open files before the session’s own script starts. The client opens one connection per problem, 1,000 at once, and a container’s default limit can be 1,024. The start command is outside the sealed code, and nothing the machine runs changes.',
+        'prefixed with ulimit -Sn "$(ulimit -Hn)" 2>/dev/null;', 'opens one connection per problem, 1,000 at once', 'a container\'s default soft limit of open files can be 1,024', 'The start command is outside the sealed code; nothing the pod runs changes'],
+      ['Amendment A4 said that naming no outside replayer weakens only our own claim. That is wrong in one respect: without a fallback there is also no second party whose replay could refute a result if the paper’s authors do not run one. The rest of A4 stands.',
+        'That is wrong in one respect: without a fallback there is also no second party whose replay could refute a result if the authors do not run one', 'The rest of A4 stands'],
+      ['Amendment A2 promised a read of the account balance at least every 30 minutes while a machine runs. The practice sessions’ logs show longer gaps, up to about 41 minutes. No stop was missed, and every session ended under its ceiling. In the test sessions the desk asks nothing that holds its pull loop while a machine runs.',
+        'A2 promised a read at each hand-back and at least every 30 minutes', '38 min 12 s and 40 min 54 s in session 1b', 'No stop was missed', 'every session ended under its ceiling', 'asks the operator nothing that holds the loop while a pod runs'],
+      ['Who passed on sealed set 1 is read from one committed record. It is committed before sealed set 2 is unlocked, session 3’s amendment pins it by its hash, and session 3’s list is that record’s list. If the recorder is run again later, the record as committed is kept beside the later one, and both are published.',
+        'The test-1 record is committed before test-2 is unlocked, and session 3\'s amendment pins it by sha256', 'Session 3\'s queue is that record\'s list', 'the test-1 record as committed is kept beside any later one, and both are published'],
+      ['Smaller corrections, each with its answer in the rules. Amendment A3 called US$19.33 session 1a’s bill; that figure was read while the provider’s billing was settling, and the settled bill is US$19.55. One round of the model’s own proposals held 11 duplicates among its 24 admitted items, not the 10 its record counts; no slot changes. Before any test answer is graded, the desk runs both graders’ full controls and keeps their outputs.',
+        'That was two balance reads while the billing was settling; the settled bill is US$19.55', '11 duplicates among its 24 admitted items, not the 10 its record counts', 'No slot changes', 'Before any test answer is graded, the desk runs both graders\' full controls (the slow case included) and the known G2 vector, and keeps their outputs']] },
   };
   const hms = (iso) => { const d = new Date(iso); return [d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()].map((x) => String(x).padStart(2, '0')).join(':') + ' UTC'; };
   const amendments = AM.map((a) => {

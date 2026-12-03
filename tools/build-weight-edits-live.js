@@ -300,10 +300,15 @@ const BUDGET = C.section({ lab: 'the budget', title: 'A ceiling for every sessio
         + ', so that it cannot pass its ceiling of US$' + CH('/runs[id=' + r.id + ']/ceiling_usd') + '.').join(''))
     /* the ceiling and the bill come before the long cell: on a phone the table scrolls in its own box, and the money stays in view */
     + C.table({ cols: [{ h: 'session' }, { h: 'ceiling' }, { h: 'billed' }, { h: 'what runs' }],
-      rows: S.sessions.map((s) => [{ raw: '<b>' + esc(s.id) + '</b>' }, { raw: 'US$' + CH('/sessions[id=' + s.id + ']/ceiling_usd') },
+      rows: S.sessions.map((s) => [{ raw: '<b>' + esc(s.id) + '</b>' }, { raw: s.ceiling_restated_by
+        ? 'US$' + CH('/sessions[id=' + s.id + ']/ceiling_now_usd') + ', stated again by amendment ' + esc(s.ceiling_restated_by) + '; sealed at US$' + CH('/sessions[id=' + s.id + ']/ceiling_usd')
+        : 'US$' + CH('/sessions[id=' + s.id + ']/ceiling_usd') },
         s.spent_usd === null ? (s.state === 'running' ? 'running; not billed yet' : s.state === 'not run' ? 'not run' : 'not itemised') : { raw: 'US$' + V('/sessions[id=' + s.id + ']/spent_usd', W.COMPUTED, 'raw') }, s.what]) })
     + C.pRaw('The three practice sessions together: at most US$' + CH('/budget/dev_stage_ceiling_usd') + '. The whole program, if one finalist reaches session 3: at most about US$' + CH('/budget/program_ceiling_usd') + '. Each further finalist that reaches it adds about US$' + CH('/budget/per_further_finalist_usd')
-      + ', so about US$' + CH('/budget/program_all_five_usd') + ' if all ' + word(S.bar.looks) + ' do. These are sums of the ceilings: they leave out failed or replacement machines, raised ceilings and any replay we pay for. Session 2’s ceiling is stated again from session 1b’s measured timing before that machine is created.') });
+      + ', so about US$' + CH('/budget/program_all_five_usd') + ' if all ' + word(S.bar.looks) + ' do. These are sums of the ceilings as sealed: they leave out failed or replacement machines, raised ceilings and any replay we pay for. '
+      + (S.sessions.some((s) => s.ceiling_restated_by) ? S.sessions.filter((s) => s.ceiling_restated_by).map((s) => 'Session ' + esc(s.id) + '’s ceiling was stated again from session 1b’s measured timing before its machine was created: US$'
+        + CH('/sessions[id=' + s.id + ']/ceiling_now_usd') + ' in place of US$' + CH('/sessions[id=' + s.id + ']/ceiling_usd') + ' (amendment ' + esc(s.ceiling_restated_by) + ').').join(' ')
+        : 'Session 2’s ceiling is stated again from session 1b’s measured timing before that machine is created.')) });
 
 /* ---------------------------------------------------------------- what can come out */
 const END = [

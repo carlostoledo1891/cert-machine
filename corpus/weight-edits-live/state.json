@@ -14,26 +14,26 @@
   "linear_attention_layers": 48
  },
  "sealed_on": "2026-12-01",
- "newest_event_utc": "2026-12-03T10:27:44Z",
- "as_of": "2026-12-03T10:27:44Z",
+ "newest_event_utc": "2026-12-03T12:14:50Z",
+ "as_of": "2026-12-03T12:19:44Z",
  "now": {
   "stage": "test",
   "n": 8,
   "title": "Sealed set 1",
-  "state": "waiting",
-  "waits_on": "the unlock of sealed set 1, then its rented machine",
-  "runs_on": null
+  "state": "running",
+  "waits_on": null,
+  "runs_on": "one rented GPU, started at 12:14 UTC on 3 December 2026; it stops itself by 21:35 UTC on 3 December 2026 at the latest. Nothing it produces is graded until the session has ended"
  },
  "counts": {
   "stages": 10,
   "done": 7,
-  "running": 0,
-  "waiting": 1,
+  "running": 1,
+  "waiting": 0,
   "not_started": 2,
   "not_needed": 0,
   "sessions": 5,
   "sessions_recorded": 3,
-  "sessions_running": 0
+  "sessions_running": 1
  },
  "sealed": [
   {
@@ -41,7 +41,7 @@
    "state": "sealed",
    "what": "The rules as sealed",
    "title": "The rules as sealed on 1 December 2026 by a public commit: timestamp submitted on 1 December 2026; Bitcoin confirmation pending",
-   "note": "Kept byte for byte in a file of their own, and the rules file of today still begins with the same bytes; four dated amendments follow them there. Its OpenTimestamps proof was submitted to three calendar servers at 20:38 UTC on 1 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending. The file states that, at sealing, no edit beyond the paper’s existed, no test set was drawn and no machine had been rented.",
+   "note": "Kept byte for byte in a file of their own, and the rules file of today still begins with the same bytes; five dated amendments follow them there. Its OpenTimestamps proof was submitted to three calendar servers at 20:38 UTC on 1 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending. The file states that, at sealing, no edit beyond the paper’s existed, no test set was drawn and no machine had been rented.",
    "file": "notes/weight-edits-2026-11-29/PREREG-sealed-2026-12-01.md",
    "sha256": "bed8c1eb1208442bf327c5af0a8d3784b1973f767603902c9823fff8e3a244b7",
    "stamp": {
@@ -129,15 +129,15 @@
    }
   },
   {
-   "id": "rules-current",
+   "id": "rules-with-A4",
    "state": "stamped",
-   "what": "The rules as they stand",
-   "title": "The rules as they stand today, with amendments A1, A2, A3 and A4: timestamp submitted on 3 December 2026; Bitcoin confirmation pending",
-   "note": "The rules file as it stands hashes to the digest in its OpenTimestamps proof. The proof was submitted to three calendar servers at 10:27 UTC on 3 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending.",
-   "file": "notes/weight-edits-2026-11-29/PREREG-draft.md",
+   "what": "The rules with amendments A1, A2, A3 and A4",
+   "title": "The rules with amendments A1, A2, A3 and A4: timestamp submitted on 3 December 2026; Bitcoin confirmation pending",
+   "note": "This proof stamps the rules file up to the end of amendment A4: the sealed rules followed by amendments A1, A2, A3 and A4. No separate copy of those bytes is kept; the head of today’s rules file that ends there hashes to the proof’s digest. The proof was submitted to three calendar servers at 10:27 UTC on 3 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending.",
+   "file": "notes/weight-edits-2026-11-29/PREREG-with-A4-2026-12-03.md.ots",
    "sha256": "1bf710b820bbe5f649c008e626eb52075efe6d3476be564c7113241175337e0e",
    "stamp": {
-    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md.ots",
+    "file": "notes/weight-edits-2026-11-29/PREREG-with-A4-2026-12-03.md.ots",
     "digest": "1bf710b820bbe5f649c008e626eb52075efe6d3476be564c7113241175337e0e",
     "stamps_file_as_it_stands": true,
     "state": "pending",
@@ -149,6 +149,29 @@
     ],
     "calendars_n": 3,
     "submitted_utc": "2026-12-03T10:27:30Z"
+   }
+  },
+  {
+   "id": "rules-current",
+   "state": "stamped",
+   "what": "The rules as they stand",
+   "title": "The rules as they stand today, with amendments A1, A2, A3, A4 and A5: timestamp submitted on 3 December 2026; Bitcoin confirmation pending",
+   "note": "The rules file as it stands hashes to the digest in its OpenTimestamps proof. The proof was submitted to three calendar servers at 10:54 UTC on 3 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending.",
+   "file": "notes/weight-edits-2026-11-29/PREREG-draft.md",
+   "sha256": "430defe3cf8b1dc6f7c9e128695cc6358d3984c077e198d0fb1c111652d61842",
+   "stamp": {
+    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md.ots",
+    "digest": "430defe3cf8b1dc6f7c9e128695cc6358d3984c077e198d0fb1c111652d61842",
+    "stamps_file_as_it_stands": true,
+    "state": "pending",
+    "bitcoin_block": null,
+    "calendars": [
+     "btc.calendar.catallaxy.com",
+     "bob.btc.calendar.opentimestamps.org",
+     "finney.calendar.eternitywall.com"
+    ],
+    "calendars_n": 3,
+    "submitted_utc": "2026-12-03T10:54:42Z"
    }
   },
   {
@@ -185,10 +208,10 @@
   },
   {
    "id": "test-1",
-   "state": "sealed",
+   "state": "unlocked",
    "what": "Sealed test set 1",
-   "title": "Sealed test set 1: drawn and encrypted on 2 December 2026, not opened; only its hashes are public; timestamp submitted on 2 December 2026; Bitcoin confirmation pending",
-   "note": "1,000 problems. The record of the draw gives its time as 17:31 UTC on 2 December 2026 and holds hashes and counts only: no problem, no class mix, no salt. The encrypted package in the repository hashes to the value the record holds. The record’s OpenTimestamps proof was submitted to three calendar servers at 17:34 UTC on 2 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending. By these records the draw came after amendment A1 (17:20 UTC) and before the start of the lane’s earliest rented machine (18:03 UTC on 2 December 2026): the salt was fixed before any edit was evaluated and before any test answer. Only our custody excludes a run made elsewhere and not recorded. The package is opened only after the finalists are frozen.",
+   "title": "Sealed test set 1: drawn, sealed, and now unlocked and public; timestamp submitted on 2 December 2026; Bitcoin confirmation pending",
+   "note": "1,000 problems. The record of the draw gives its time as 17:31 UTC on 2 December 2026 and holds hashes and counts only: no problem, no class mix, no salt. The encrypted package in the repository hashes to the value the record holds. The record’s OpenTimestamps proof was submitted to three calendar servers at 17:34 UTC on 2 December 2026, by the calendars’ own clocks. The proof file holds no Bitcoin block yet, so today it shows only that the calendars received the file’s hash. Bitcoin confirmation: pending. By these records the draw came after amendment A1 (17:20 UTC) and before the start of the lane’s earliest rented machine (18:03 UTC on 2 December 2026): the salt was fixed before any edit was evaluated and before any test answer. Only our custody excludes a run made elsewhere and not recorded. Its unlock record lists every file published at the unlock.",
    "file": "corpus/weight-edits/test-1.tar.enc",
    "sha256": "bc97807f52e71ecff104b71750a26efa095d53030c79965282fb868ca654937c",
    "stamp": {
@@ -231,9 +254,9 @@
   }
  ],
  "sealed_counts": {
-  "all": 10,
+  "all": 11,
   "sealed": 6,
-  "stamped": 4,
+  "stamped": 5,
   "not_drawn": 0,
   "changed": 0
  },
@@ -458,13 +481,13 @@
    "band": "test",
    "session": "2",
    "title": "Sealed set 1",
-   "tile": "session 2, cap US$110",
+   "tile": "session 2, cap US$51",
    "plain": "Sealed set 1 is unlocked and each finalist is compared with the unedited model once, on 1,000 problems nobody has seen. This is where the two claims are decided.",
    "kind": "decided",
    "kind_why": "exact tests on sealed problems, by two graders that share no code",
-   "state": "waiting",
-   "waits_on": "the unlock of sealed set 1, then its rented machine",
-   "runs_on": null,
+   "state": "running",
+   "waits_on": null,
+   "runs_on": "one rented GPU, started at 12:14 UTC on 3 December 2026; it stops itself by 21:35 UTC on 3 December 2026 at the latest. Nothing it produces is graded until the session has ended",
    "evidence": [
     "certs/weight-edits-test.json"
    ]
@@ -703,6 +726,8 @@
    "hours": "5.29",
    "estimate_usd": "28.00",
    "ceiling_usd": 32,
+   "ceiling_now_usd": 32,
+   "ceiling_restated_by": null,
    "state": "recorded",
    "spent_usd": 19.55
   },
@@ -712,6 +737,8 @@
    "hours": "5.98",
    "estimate_usd": "31.65",
    "ceiling_usd": 35,
+   "ceiling_now_usd": 35,
+   "ceiling_restated_by": null,
    "state": "recorded",
    "spent_usd": 22.61
   },
@@ -721,6 +748,8 @@
    "hours": "4.71",
    "estimate_usd": "24.91",
    "ceiling_usd": 28,
+   "ceiling_now_usd": 28,
+   "ceiling_restated_by": null,
    "state": "recorded",
    "spent_usd": 15.96
   },
@@ -730,7 +759,9 @@
    "hours": "18.81",
    "estimate_usd": "99.50",
    "ceiling_usd": 110,
-   "state": "not run",
+   "ceiling_now_usd": 51,
+   "ceiling_restated_by": "A4",
+   "state": "running",
    "spent_usd": null
   },
   {
@@ -739,6 +770,8 @@
    "hours": "9.76",
    "estimate_usd": "51.61",
    "ceiling_usd": 57,
+   "ceiling_now_usd": 57,
+   "ceiling_restated_by": null,
    "state": "not run",
    "spent_usd": null
   }
@@ -947,6 +980,74 @@
    "problems": 0,
    "answers": 0,
    "arms_counted": 0
+  },
+  {
+   "id": "2",
+   "state": "running",
+   "manifest": "corpus/weight-edits/sessions/2.json",
+   "ceiling_usd": 51,
+   "price_usd_per_hour": 5.32,
+   "started_utc": "2026-12-03T12:14:50Z",
+   "deadline_utc": "2026-12-03T21:35:01Z",
+   "read_utc": "2026-12-03T12:19:44Z",
+   "phase": "arm base: starting the server",
+   "phase_words": "loading the model for the run of the unedited model",
+   "current": "base",
+   "arms": [
+    {
+     "id": "base",
+     "name": "the unedited model",
+     "sets": [
+      "test-1"
+     ],
+     "settings": "S82",
+     "problems": 1000,
+     "state": "loading",
+     "state_words": "loading the model",
+     "answers": null
+    },
+    {
+     "id": "astra-r2-3",
+     "name": "the edit astra-r2-3",
+     "sets": [
+      "test-1"
+     ],
+     "settings": "S82",
+     "problems": 1000,
+     "state": "queued",
+     "state_words": "queued",
+     "answers": null
+    },
+    {
+     "id": "claude-r1-3",
+     "name": "the edit claude-r1-3",
+     "sets": [
+      "test-1"
+     ],
+     "settings": "S82",
+     "problems": 1000,
+     "state": "queued",
+     "state_words": "queued",
+     "answers": null
+    },
+    {
+     "id": "claude-r2-1",
+     "name": "the edit claude-r2-1",
+     "sets": [
+      "test-1"
+     ],
+     "settings": "S82",
+     "problems": 1000,
+     "state": "queued",
+     "state_words": "queued",
+     "answers": null
+    }
+   ],
+   "arms_n": 4,
+   "arms_finished": 0,
+   "problems": 4000,
+   "answers": 0,
+   "arms_counted": 0
   }
  ],
  "budget": {
@@ -957,9 +1058,9 @@
   "spent_usd": 58.12,
   "machines_recorded": 3,
   "spend_file": "corpus/weight-edits/spend.json",
-  "runs_recorded": 3,
-  "running": 0,
-  "spend_note": "the sum of the billed charges in corpus/weight-edits/spend.json"
+  "runs_recorded": 4,
+  "running": 1,
+  "spend_note": "the sum of the billed charges in corpus/weight-edits/spend.json; a rented machine is running, and its charge is recorded when it is deleted"
  },
  "words": {
   "w1_label": "passes our bar",
@@ -1120,6 +1221,27 @@
    ],
    "stamp_words": "The rules with this amendment were stamped again: the calendar servers received their hash at 10:27:30 UTC on 3 December 2026, by their own clocks. Bitcoin confirmation: pending.",
    "stamped_before": false,
+   "stamp_file": "notes/weight-edits-2026-11-29/PREREG-with-A4-2026-12-03.md.ots",
+   "file": "notes/weight-edits-2026-11-29/PREREG-draft.md"
+  },
+  {
+   "id": "A5",
+   "at_utc": "2026-12-03T10:54:00Z",
+   "title": "What the second reader found in the frozen list",
+   "parts": [
+    "Before sealed set 1 was unlocked, a reader from another model family, GPT-6.2 Astra, read the frozen list of finalists, as the rules require. It graded all 5,390 practice answers again with both graders and derived the same finalists, the same order and the same looks. It reported 18 findings, two of them blockers. Each has an answer, and this amendment states what they change. No finalist, order, look, level or set changes.",
+    "Two sentences of the rules on session 3 could not both hold, and the session’s planner would have accepted a list holding only some of the edits that passed on sealed set 1. With set 1’s results in hand, the desk could then have chosen how many to fund. From now on session 3 runs every edit that passed on set 1, in the frozen order, with the whole list funded when its machine is rented. If the money is short it waits for money; it never runs a part of the list.",
+    "The rules’ rows for a replay call it refuted when the unedited model is ahead at the row’s level. The frozen recorder also asks that the pairs no grader could decide cannot close the gap. The recorder’s rule holds, as the reader recommended. It makes a refuted replay harder to reach, which is in our favour. So whenever only that second condition keeps a replay from being called refuted, the public sentence says so, with the replay’s p-value and the number of undecided pairs.",
+    "The agents of round 2 were given more than the rules list. Both briefs also listed the twelve round-1 proposals, the six that had not been run included, and said one of those could be proposed again; and five of the six result packets carried the proposer’s own reasoning. Both agents then ranked the same round-1 edit that had not been run, and it is the frozen finalist of the token claim. What the extra inputs changed cannot be recovered.",
+    "Session 2’s launch was fixed before the unlock. Its list of runs was committed, and after the unlock the file of problems the machine receives must hash to the value in the sealed record, or no machine is rented. A run counts as started from the moment the machine’s planner names it as the next action: the earliest moment the records show, and the least favourable to us. The desk may delete the machine only before the unedited model’s run has started in that sense. After it, session 2 is spent whatever happens, and no second machine runs on sealed set 1.",
+    "The machine’s start command raises its limit of open files before the session’s own script starts. The client opens one connection per problem, 1,000 at once, and a container’s default limit can be 1,024. The start command is outside the sealed code, and nothing the machine runs changes.",
+    "Amendment A4 said that naming no outside replayer weakens only our own claim. That is wrong in one respect: without a fallback there is also no second party whose replay could refute a result if the paper’s authors do not run one. The rest of A4 stands.",
+    "Amendment A2 promised a read of the account balance at least every 30 minutes while a machine runs. The practice sessions’ logs show longer gaps, up to about 41 minutes. No stop was missed, and every session ended under its ceiling. In the test sessions the desk asks nothing that holds its pull loop while a machine runs.",
+    "Who passed on sealed set 1 is read from one committed record. It is committed before sealed set 2 is unlocked, session 3’s amendment pins it by its hash, and session 3’s list is that record’s list. If the recorder is run again later, the record as committed is kept beside the later one, and both are published.",
+    "Smaller corrections, each with its answer in the rules. Amendment A3 called US$19.33 session 1a’s bill; that figure was read while the provider’s billing was settling, and the settled bill is US$19.55. One round of the model’s own proposals held 11 duplicates among its 24 admitted items, not the 10 its record counts; no slot changes. Before any test answer is graded, the desk runs both graders’ full controls and keeps their outputs."
+   ],
+   "stamp_words": "The rules with this amendment were stamped again: the calendar servers received their hash at 10:54:42 UTC on 3 December 2026, by their own clocks. Bitcoin confirmation: pending.",
+   "stamped_before": false,
    "stamp_file": "notes/weight-edits-2026-11-29/PREREG-draft.md.ots",
    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md"
   }
@@ -1146,12 +1268,16 @@
    "sha256_12": "fd93794b792c"
   },
   {
+   "file": "notes/weight-edits-2026-11-29/PREREG-with-A4-2026-12-03.md.ots",
+   "sha256_12": "fa9dbbe301b0"
+  },
+  {
    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md",
-   "sha256_12": "1bf710b820bb"
+   "sha256_12": "430defe3cf8b"
   },
   {
    "file": "notes/weight-edits-2026-11-29/PREREG-draft.md.ots",
-   "sha256_12": "fa9dbbe301b0"
+   "sha256_12": "ed710668ad2b"
   },
   {
    "file": "corpus/weight-edits/CODE.sha256",
@@ -1212,6 +1338,10 @@
   {
    "file": "corpus/weight-edits/sessions/1c.json",
    "sha256_12": "17ab93c920aa"
+  },
+  {
+   "file": "corpus/weight-edits/sessions/2.json",
+   "sha256_12": "9906dccbc1ea"
   }
  ]
 }
