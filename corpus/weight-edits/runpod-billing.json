@@ -1,0 +1,66 @@
+{
+ "what": "RunPod's pod billing list for the whole account over the weight-edits lane's window so far (the rules, 'Independence': RunPod's pod and billing list for the lane's window). Read by the control session through RunPod's billing API; transcribed here in full, every record the read returned. It is extended when the lane closes.",
+ "read_utc": "2026-12-03T10:52:58Z",
+ "query": {
+  "bucketSize": "day",
+  "startTime": "2026-11-29T00:00:00Z",
+  "endTime": "2026-12-04T00:00:00Z",
+  "podId": null
+ },
+ "totals": {
+  "cpuAmount": 0,
+  "diskAmount": 0.24444445548579097,
+  "gpuAmount": 57.86998881818727,
+  "totalAmount": 58.11443327367306
+ },
+ "uniquePodCount": 3,
+ "records": [
+  {
+   "podId": "gerb1v93gu7mss",
+   "startTime": "2026-12-02T00:00:00Z",
+   "endTime": "2026-12-03T00:00:00Z",
+   "timeBilledMs": 6218882,
+   "gpuAmount": 9.138301700353622,
+   "diskAmount": 0.038888890645466745,
+   "diskSpaceBilledGb": 160,
+   "totalAmount": 9.17719059099909
+  },
+  {
+   "podId": "v2vs98piksq7e2",
+   "startTime": "2026-12-02T00:00:00Z",
+   "endTime": "2026-12-03T00:00:00Z",
+   "timeBilledMs": 13248537,
+   "gpuAmount": 19.46798910200596,
+   "diskAmount": 0.08148148516193032,
+   "diskSpaceBilledGb": 160,
+   "totalAmount": 19.54947058716789
+  },
+  {
+   "podId": "gerb1v93gu7mss",
+   "startTime": "2026-12-03T00:00:00Z",
+   "endTime": "2026-12-04T00:00:00Z",
+   "timeBilledMs": 9101836,
+   "gpuAmount": 13.37464228272438,
+   "diskAmount": 0.05555555806495249,
+   "diskSpaceBilledGb": 160,
+   "totalAmount": 13.430197840789333
+  },
+  {
+   "podId": "sq9pqifqj2q2e6",
+   "startTime": "2026-12-03T00:00:00Z",
+   "endTime": "2026-12-04T00:00:00Z",
+   "timeBilledMs": 10812968,
+   "gpuAmount": 15.889055733103305,
+   "diskAmount": 0.06851852161344141,
+   "diskSpaceBilledGb": 160,
+   "totalAmount": 15.957574254716747
+  }
+ ],
+ "pods_alive_at_read": 0,
+ "sessions": {
+  "v2vs98piksq7e2": "1a",
+  "gerb1v93gu7mss": "1b",
+  "sq9pqifqj2q2e6": "1c"
+ },
+ "note": "three pods and no other in the window; their totals are the three rows of spend.json (19.55, 22.61, 15.96; the rounded rows sum to 58.12, the read's total is 58.11). The read is the control session's transcription: an outside party cannot re-read the account."
+}

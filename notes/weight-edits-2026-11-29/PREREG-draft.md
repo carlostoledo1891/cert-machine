@@ -972,3 +972,122 @@ calibration's rates in the manifest.
 OpenTimestamps proof as `PREREG-with-A3-2026-12-02.md.ots` (it verifies against
 `git show f1621b54:notes/weight-edits-2026-11-29/PREREG-draft.md`). This file with A4 is stamped again as
 `PREREG-draft.md.ots`.
+
+### A5 (2026-12-03 10:54 UTC, committed and stamped before test-1 is unlocked): what the second reader found in the freeze
+
+A reader from another model family (GPT-6.2 Astra) read FINALISTS.json on 3 December, as the rules require before
+the unlock: 18 findings (2 blockers, 6 major, 8 minor, 2 notes) in `astra-finalists/work/FINDINGS.md`, each answered
+in `astra-finalists/ANSWERS.md`. It re-graded all 5,390 practice answers with both graders and re-derived the
+confirmations, the finalists, the efficiency pick, the queue and the looks: they are as frozen. This amendment states
+what its findings change or make us declare. Nothing here changes a finalist, the order, a look, a level or a set.
+
+**1. Session 3 runs the whole qualified queue, or it does not run** (findings 1 and 8).
+
+*What the rules say.* "A finalist that qualified is never left out for cost: if the money is short, the rest wait for
+the next session in that order." And: "A session whose set already has a started finalist arm is refused; a qualified
+finalist whose arm never started is REFUSED on resources and named."
+
+*What the reader found.* The two sentences cannot both hold, and the planner accepts a manifest that holds only the
+first of the qualifiers. With test-1's results in hand the desk could choose how many qualifiers to fund, and the
+rest would be lost for good.
+
+*What holds from now on.* Session 3 is created only with a manifest whose queue is the complete list of test-1's
+qualifiers, in FINALISTS.json's order, and only when the planner's funding check passes for that whole queue with the
+calibration's rates and the balance holds its ceiling plus US$5. If the money is short, session 3 waits for money;
+it never runs a part of the queue. The sentence "the rest wait for the next session in that order" is withdrawn. A
+resource failure inside the session is what the rules already say: that finalist is REFUSED on resources and named,
+and no later session runs on that set. The planner learns its in-session rate for a two-set arm from the longer of
+the two wall times over the sum of the answers, which is too fast (finding 8); because the whole queue is funded at
+the create from the calibration's rates, an arm the planner starts has the time those rates give it.
+
+**2. A replay is REFUTED only if the undecided pairs cannot close the gap** (finding 2).
+
+*What the rules say.* Rows X1 and X2 call a replay REFUTED when it "gives base − edit > 0 with p < 0.05 under the
+reverse adverse reading of both graders" (X2: p < 0.025 for each half). "The undecided bound" names W1 and W2 for the
+further condition δ_best < 0.
+
+*What the frozen recorder does.* It asks δ_best < 0 in X1 and X2 as well. The reader's case: 1,000 pairs, six where
+only the base is right, none where only the edit is, six where both answers are REFUSED; reverse p = 1/64, δ_best = 0;
+the written rows say REFUTED, the recorder says REFUSED.
+
+*What holds, on the reader's recommendation:* the recorder's rule, in X1 and X2 as in W1 and W2. A replay is REFUTED
+when the base is ahead under the reverse reading of both graders at the row's level AND δ_best < 0. This makes REFUTED
+harder to reach, which is in our favour, so: whenever the first half holds and only the bound keeps the row from
+REFUTED, the public sentence says so in words, with the replay's p and the number of undecided pairs.
+
+**3. What round 2's proposers were given beyond the rules' list** (finding 3). The rules name dev packets (with F0,
+the Stage 3 records, the paper and the engine's code). Both round-2 briefs also listed the twelve round-1 proposals by
+their ranked ids, the six that were not screened included, and said an unscreened one could be proposed again; and five
+of the six packets carry the proposer's own rationale, because since A2 the candidate files are the proposers' bytes.
+Both proposers then ranked round 1's unscreened claude-r1-4 (`dt_shift ALL 1`), Claude first and Astra second; it is
+claude-r2-1, the efficiency finalist. What the extra inputs changed cannot be recovered. The briefs' sentence "a cut
+answer counts as wrong" was also too strong: an answer cut at the cap whose thinking had closed with a correct boxed
+answer would count; none of the cut answers in the six packets did.
+
+**4. Session 2's launch, fixed before the unlock** (finding 4).
+- Its manifest is committed now: `corpus/weight-edits/sessions/2.json`, sha256 9906dccb…, with `started: []`. The
+  generation file it names does not exist yet; after the unlock its bytes must hash to SEALED.json's pin, or nothing
+  is created.
+- **When an arm has started:** when the pod's planner has returned it as the next action (the arm's `outcome.json`
+  exists; the "next:" line in `_phase.log`). That is the earliest moment the records show, and the least favourable
+  to us. The desk may delete the pod only before the base arm has started in this sense (a failed setup). After it,
+  session 2 is spent whatever happens: no second pod runs on test-1.
+- **The start command** is the runner's own, prefixed with `ulimit -Sn "$(ulimit -Hn)" 2>/dev/null;`. The client
+  opens one connection per problem, 1,000 at once, twice what any session has run, and a container's default soft
+  limit of open files can be 1,024. The start command is outside the sealed code; nothing the pod runs changes. The
+  desk may read a container's limits beforehand on a separate short-lived pod with the same image, which serves no
+  model and fetches no set; if it does, the pod's charge goes into `spend.json` as a probe.
+- The create-time price and balance go into the session's watch log, and at every hand-back the balance, the
+  remaining projection and the stop decision (finding 6).
+- Before test-2 is unlocked, the test-1 record states each frozen look's outcome, look by look.
+
+**5. A4 corrected** (finding 5). A4 says naming no outside replayer "weakens only our own claim". That is wrong in one
+respect: without a fallback there is also no second party whose replay could refute a result if the authors do not
+run one. The rest of A4 stands. The replay's conditions are the rules': a public announcement before any answer
+exists, the first announced run that completes decides (an adverse one included), every announced run is published,
+30 days from the invitation. FINALISTS.json's note "the first complete replay" means that. With no eligible delivery,
+X1 and X2 are REFUSED. The desk publishes the invitation's time, the announcements, the order of completion, the
+receipts, the base-shard hashes and the authors' own grader's result if they have one.
+
+**6. Balance reads that missed A2's schedule** (finding 6). A2 promised a read at each hand-back and at least every
+30 minutes. The logs show longer gaps: 38 min 12 s and 40 min 54 s in session 1b (the control session was waiting on
+the operator's answer to a question), gaps over 30 minutes in 1a and 1c, and in 1c no read between 05:00:26 UTC and
+the delete at 05:32:31. No stop was missed: the lowest balance read was US$105.10 and every session ended under its
+ceiling. In the test sessions the control session asks the operator nothing that holds the loop while a pod runs.
+
+**7. Who qualified on test-1 is read from one committed record** (finding 7). The test-1 record is committed before
+test-2 is unlocked, and session 3's amendment pins it by sha256. Session 3's queue is that record's list. If the
+recorder is run again later and a comparison on another set or on a replay fails its second computation, the frozen
+recorder would clear that finalist's rows on every set; the test-1 record as committed is kept beside any later one,
+and both are published.
+
+**8. Smaller corrections** (findings 9 to 18; the answers file has each).
+- A1 says no candidate, "and not the unedited base at this lane's settings, has produced an answer on any problem".
+  Too broad: the base answered Stage 3's 490 problems at the card's sampling and 32,768 tokens on 28 November (arm C),
+  and the proposers were given those answers. What holds: no answer existed on this lane's draws.
+- A3 calls US$19.33 session 1a's bill. That was two balance reads while the billing was settling; the settled bill is
+  US$19.55 (`spend.json`). The practice stage's three pods and no other are in RunPod's account-wide billing list
+  for the window, `corpus/weight-edits/runpod-billing.json` (US$58.11).
+- The dev record's CODE rows say `passed: false` in all three sessions because no frozen code list existed when they
+  were written; the pods' code list equals the desk's, and with FINALISTS.json's pin the same check passes for all
+  three. Its field `paired_across_sessions` is wrong for dev-B: every dev-B pair crosses sessions (the base's answers
+  are session 1a's). FINALISTS.json's `spec_sha256` repeats the identity; the submitted files' own sha256 are in
+  `corpus/weight-edits/packets/INDEX.json`, with every practice arm's spec, keys and answer files (packets were
+  written only for the six candidates round 2 read; the index says how to rebuild any other).
+- Round S1 of the self arm had 11 duplicates among its 24 admitted items, not the 10 its record counts: one edit
+  proposed twice after the last slot was filled was not counted. Of the 10 recorded, 9 repeat a committed agent
+  proposal and 1 repeats an earlier slot of the round. No slot changes.
+- The pods ran the Python grader's and answer rule's controls; no Node was on the pod, so the JavaScript controls ran
+  at the desk only. Before any test answer is graded, the desk runs both graders' full controls (the slow case
+  included) and the known G2 vector, and keeps their outputs.
+- Session 1a has one capture of the base's fingerprint and no repeat within the session; the base's fingerprint is
+  the same in all seven captures of the three sessions. Session 2's manifest holds no repeat either; its record says
+  how many captures it has.
+- Desk tools outside `CODE.sha256`, none of which grades or selects: `tools/weight-edits-watch.py` (the pull loop),
+  `.github/workflows/weight-edits-pull.yml` (a second pull off the desk, used in 1c and not needed),
+  `tools/weight-edits-session2.py` (session 2's manifest), and the lane page's two builders.
+
+**The files.** The rules with A1 to A4 (this file's bytes at commit b788e9c6) keep their OpenTimestamps proof as
+`PREREG-with-A4-2026-12-03.md.ots` (it verifies against
+`git show b788e9c6:notes/weight-edits-2026-11-29/PREREG-draft.md`). This file with A5 is stamped again as
+`PREREG-draft.md.ots`.

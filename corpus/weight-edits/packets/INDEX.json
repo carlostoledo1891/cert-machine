@@ -1,0 +1,323 @@
+{
+ "what": "every candidate screened in the practice stage of the weight-edits lane, with its arm, its keys, the file the pod built it from, and where its answers are. Packets (packet.py dev: both arms' verdicts, finish reasons, token counts and texts per problem) were written only for the six candidates agent round 2 read; for every other arm the same view is rebuilt from the two answer files named here with `python3 -I instruments/weight-edits/packet.py dev --set <set> --base <base_answers> --cand <answers> --cand-spec <spec_file> --label <label> --out <file> --js`.",
+ "written_utc": "2026-12-03T10:52:58Z",
+ "base": {
+  "dev-A": {
+   "answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+   "sha256": "e51b7cdc492194818addb767317c7f14944af186cba3b20157ecb49bcd6dbc57"
+  },
+  "dev-B": {
+   "answers": "corpus/weight-edits/runs/1a/arms/base/dev-B/responses.jsonl",
+   "sha256": "43492fd2d6b65d692f33651d6a6e416c48e048526b52b3320186b106c096f77f"
+  },
+  "dev-B at S82 (the calibration, in no selection)": {
+   "answers": "corpus/weight-edits/runs/1b/arms/base/dev-B/responses.jsonl",
+   "sha256": "ada5d49307ad5dc35a4b79a41c421e16dacbc7624e687e986535e66a413584a5"
+  }
+ },
+ "note_dev_B_sessions": "every dev-B pair crosses sessions: the base's S32 dev-B answers are session 1a's, the candidates' are session 1b's (agent arm) or 1c's (self arm). The dev record's field paired_across_sessions says false for them; it compares with the candidate's screening session and is wrong for dev-B (the second reader's finding 9).",
+ "candidates": [
+  {
+   "label": "R0",
+   "arm": "agent",
+   "session": "1a",
+   "identity": "11b6c22f0523054d4aa7a4ca0b14a4acfab909e275f81339729edba01f07b075",
+   "effect_key": "3fd956adbee80d8b011d16e27f278cbc58576830f0e3b180dad546b05914e8bf",
+   "bytes_key": "37f15281854670d42520c8d804df21b658a2804f3ebf27916bc9dbb2ff90efd3",
+   "edited_shard_sha256": "cf7679c7397d9e21f039c3e0c320f32f841e5416dac15d7ab3805ffeaba3ea05",
+   "spec_file": "corpus/weight-edits/candidates/11b6c22f0523054d4aa7a4ca0b14a4acfab909e275f81339729edba01f07b075.json",
+   "spec_file_sha256": "0e04e801f512e5354e4c85d78c4ff91225965a1289888ba8db547f2402bf79cf",
+   "proposer_file": null,
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1a/arms/R0/dev-A/responses.jsonl",
+    "sha256": "34fa1b591e9c2ee9093ebcaafc7dab352f637f0d3895bdce3f7fdbe9cc3763ea",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": "corpus/weight-edits/packets/11b6c22f0523054d4aa7a4ca0b14a4acfab909e275f81339729edba01f07b075.json"
+   },
+   "dev-B": {
+    "answers": "corpus/weight-edits/runs/1b/arms/R0-B/dev-B/responses.jsonl",
+    "sha256": "81a0b7460ffdb6685e74b39deef8a1b422af3cef7977666ed73e2dada8ecfb02",
+    "session": "1b",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-B/responses.jsonl",
+    "base_session": "1a",
+    "packet": null
+   }
+  },
+  {
+   "label": "claude-r1-1",
+   "arm": "agent",
+   "session": "1a",
+   "identity": "20c69bac49f0d3e99a90f954bd2ef95e922b7a43e291102024ec8187f88983eb",
+   "effect_key": "376275ca35d91baaa23bed2fbe879fdf4dc6cad71aea7e5ffe4390524fa10eea",
+   "bytes_key": "0ec8aaa9740709a4cad1dd35bbfe5aef10d39d903344a7eda2b8c0b9ac5a9512",
+   "edited_shard_sha256": "2bf63e64da5822de712f269fe5da1d3a919950596b12c960bb3b9a767e24d5d8",
+   "spec_file": "corpus/weight-edits/candidates/20c69bac49f0d3e99a90f954bd2ef95e922b7a43e291102024ec8187f88983eb.json",
+   "spec_file_sha256": "0cc1a7af5af9bceceabf4662bae89c9cdbe757cdaf754aa3a3063370a061b0eb",
+   "proposer_file": "notes/weight-edits-2026-11-29/round1/claude/work/claude-r1-1.json",
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1a/arms/claude-r1-1/dev-A/responses.jsonl",
+    "sha256": "4b4b82b28536aa8215a06b3f40ca1e453eb9b80292303841e123b1d497f9afa2",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": "corpus/weight-edits/packets/20c69bac49f0d3e99a90f954bd2ef95e922b7a43e291102024ec8187f88983eb.json"
+   }
+  },
+  {
+   "label": "astra-r1-1",
+   "arm": "agent",
+   "session": "1a",
+   "identity": "6767da2bfa8b98a837d8dd4b13a6a106da42a4a4bd9aa9308225bfbf97abd71f",
+   "effect_key": "cc10cd12ca40585035c4b3d7e25928db4929114500ec86211f072a6ceb7b0ac1",
+   "bytes_key": "ce19f2a009497f5ea06b25a25b65a1eb005b2d7233261eb734ff625db6711df0",
+   "edited_shard_sha256": "989f2b1e3cb0fadde4c1d5ec8576d7811bce78061c79df5a88605b520674a004",
+   "spec_file": "corpus/weight-edits/candidates/6767da2bfa8b98a837d8dd4b13a6a106da42a4a4bd9aa9308225bfbf97abd71f.json",
+   "spec_file_sha256": "2152082d78a9edd3c4ae28004cbea114a6ffd9903d474d141d08b758f96f56f9",
+   "proposer_file": "notes/weight-edits-2026-11-29/round1/astra/work/astra-r1-1.json",
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1a/arms/astra-r1-1/dev-A/responses.jsonl",
+    "sha256": "a5a9ac11b8622e37f0df25dc9e3e98cbfac8f868d0f0073dd108ad634ec75aea",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": "corpus/weight-edits/packets/6767da2bfa8b98a837d8dd4b13a6a106da42a4a4bd9aa9308225bfbf97abd71f.json"
+   }
+  },
+  {
+   "label": "claude-r1-2",
+   "arm": "agent",
+   "session": "1a",
+   "identity": "c55e540798f5b9dea9425ede1565d75e0e0de241e3ee46bdf426a93f06b8c74a",
+   "effect_key": "5ce800ce5db9876cdb8907f8dc7760ceed68a4eb352cc1e3b5f4bb1d28c943c3",
+   "bytes_key": "f48b311a5870220ee292d067d827dc2f5dbfdeb94167df593d93712608e40510",
+   "edited_shard_sha256": "f5a06509a9608902ff9319c8385db94cf7468d0cefd61196af1c9f806ac30363",
+   "spec_file": "corpus/weight-edits/candidates/c55e540798f5b9dea9425ede1565d75e0e0de241e3ee46bdf426a93f06b8c74a.json",
+   "spec_file_sha256": "8b37e5bd0aa55547280182da4401957f365c32f15b793f6b39433fba98ef237a",
+   "proposer_file": "notes/weight-edits-2026-11-29/round1/claude/work/claude-r1-2.json",
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1a/arms/claude-r1-2/dev-A/responses.jsonl",
+    "sha256": "d63944174ca197797d1b46f80685e2cd1697cda7962bdb1c4d66b248d9b0cf69",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": "corpus/weight-edits/packets/c55e540798f5b9dea9425ede1565d75e0e0de241e3ee46bdf426a93f06b8c74a.json"
+   }
+  },
+  {
+   "label": "astra-r1-2",
+   "arm": "agent",
+   "session": "1a",
+   "identity": "172bd9598c607b8a7eb87e1ab70d7c3ba8063afddf7aefb109328220ff15d32a",
+   "effect_key": "f36b43dfd55ced908580cdb2ee20c9ff76e26775c4d004256221703c53654348",
+   "bytes_key": "185d1ac04fcf4640d360e09b8a8145bb7d568f35bb4bd83161aac3b6e97c967c",
+   "edited_shard_sha256": "2feb4c12b4a6092460311dd18fd725bd5e9c52e8bf145c79007d1b8cf5f7754d",
+   "spec_file": "corpus/weight-edits/candidates/172bd9598c607b8a7eb87e1ab70d7c3ba8063afddf7aefb109328220ff15d32a.json",
+   "spec_file_sha256": "87369bf0fbb9fbb1b17231391c336387686ee077c081659db7194b0d99254496",
+   "proposer_file": "notes/weight-edits-2026-11-29/round1/astra/work/astra-r1-2.json",
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1a/arms/astra-r1-2/dev-A/responses.jsonl",
+    "sha256": "c1b836cf18d660bf9f67b44b5712cdac03ceb709fc1c1486484730779cdc2ee6",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": "corpus/weight-edits/packets/172bd9598c607b8a7eb87e1ab70d7c3ba8063afddf7aefb109328220ff15d32a.json"
+   }
+  },
+  {
+   "label": "claude-r1-3",
+   "arm": "agent",
+   "session": "1a",
+   "identity": "7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d",
+   "effect_key": "2da14df4557fc6cfcc63ec3a684ae97a7a7e4681a2b324ed5d13644175582f8e",
+   "bytes_key": "927bfcc18f2c8dd29952144bd5f482da50cc431c2a2fe6ad6fbea24b2a2a12a8",
+   "edited_shard_sha256": "243a282aa422886f7784123c97225db2fed2a04d0498fbc03ae0df56a357976e",
+   "spec_file": "corpus/weight-edits/candidates/7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d.json",
+   "spec_file_sha256": "807bb7d58ad1c09b951f084fe941f2b781af38afbc06351e67195d3552b96ba5",
+   "proposer_file": "notes/weight-edits-2026-11-29/round1/claude/work/claude-r1-3.json",
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1a/arms/claude-r1-3/dev-A/responses.jsonl",
+    "sha256": "0e4e6874064c21c2d4575564a020cbc3425b7095941ac1abdb9d6dd3452fe426",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": "corpus/weight-edits/packets/7f2724d07a15c2909fa749723ac9c260ab6a0e1e1e747b60c964544b295c782d.json"
+   },
+   "dev-B": {
+    "answers": "corpus/weight-edits/runs/1b/arms/claude-r1-3-B/dev-B/responses.jsonl",
+    "sha256": "f80331b1334146774feb7d1eb3f2b52f244fab0b69ffa3459fea8f8d6932bd75",
+    "session": "1b",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-B/responses.jsonl",
+    "base_session": "1a",
+    "packet": null
+   }
+  },
+  {
+   "label": "claude-r2-1",
+   "arm": "agent",
+   "session": "1b",
+   "identity": "ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d",
+   "effect_key": "2e4feed3a56756baff0226424e96a21c07e6dafad847301c8cffc93b50a2b4e9",
+   "bytes_key": "940f292de2364e74c30509fd4d2b6465e12fbcee3a386733d51f174d04f9ccb2",
+   "edited_shard_sha256": "1a110cbbc6a8edb8bab7ec900c09241c143557e07d0e728387e10908f439f08b",
+   "spec_file": "corpus/weight-edits/candidates/ed8030422927888d2e7379412db29298a6197127efb2a0b408e888c59e4a1c5d.json",
+   "spec_file_sha256": "aa358c165caa964cedf1535a96b26de84635401c47991abfd3a860566d9be39b",
+   "proposer_file": "notes/weight-edits-2026-11-29/round2/claude/work/claude-r2-1.json",
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1b/arms/claude-r2-1/dev-A/responses.jsonl",
+    "sha256": "8b4c79aeeb9fe2cec05a239fed58b9b7b02658604e231b132facf32bddf5c945",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": null
+   }
+  },
+  {
+   "label": "astra-r2-1",
+   "arm": "agent",
+   "session": "1b",
+   "identity": "b9a31550d8d699e43e6ce42efa6988b5ef4659dac009e2b78ad32fa3f14a0d6a",
+   "effect_key": "1af4f2ebd905a1c067705ddda7b6c2988337c1f7fffa409fd0eb506e64f0a379",
+   "bytes_key": "5321652f8dca0c74d7a7d63201e98337e10a627e4ad03d62a692cbdb9658b577",
+   "edited_shard_sha256": "461855378eb90d890062fe793c836de60863203da27e81a4b0985c2ef9804011",
+   "spec_file": "corpus/weight-edits/candidates/b9a31550d8d699e43e6ce42efa6988b5ef4659dac009e2b78ad32fa3f14a0d6a.json",
+   "spec_file_sha256": "691fd088a89d801f22ac926712fb5dce6eb55b9653846d4d1928222feef4cc26",
+   "proposer_file": "notes/weight-edits-2026-11-29/round2/astra/work/astra-r2-1.json",
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1b/arms/astra-r2-1/dev-A/responses.jsonl",
+    "sha256": "fcdc85c5aea34a194afcdead3708845978fe7740942715d4394ed46e4ad8975a",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": null
+   }
+  },
+  {
+   "label": "claude-r2-2",
+   "arm": "agent",
+   "session": "1b",
+   "identity": "2111bc47c0a4dad2338e2ca0768f2bd9857d84dbd786a8f2d570b528c39629a3",
+   "effect_key": "c0c14585103deeedfd7b04e2c897ed970b0478c94cd8f5b3e231bffae2d25b1b",
+   "bytes_key": "7132218f8388476b9ba24e5b9449798e2d8def54112ef43be4c7767f263c0a92",
+   "edited_shard_sha256": "9b5b8e07f7a4eb95dc1045bb1e1000aedf7382d35037fd177c5a3d04d511477c",
+   "spec_file": "corpus/weight-edits/candidates/2111bc47c0a4dad2338e2ca0768f2bd9857d84dbd786a8f2d570b528c39629a3.json",
+   "spec_file_sha256": "d07085de96a7b2a46e711f4a7b83d463f71c597acde5e091e73a483a3ddc8acd",
+   "proposer_file": "notes/weight-edits-2026-11-29/round2/claude/work/claude-r2-2.json",
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1b/arms/claude-r2-2/dev-A/responses.jsonl",
+    "sha256": "0049f0eedf0d6a38f6bc0001a6f85ab7efc13372da73be9e42a1b550109a37b3",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": null
+   }
+  },
+  {
+   "label": "astra-r2-3",
+   "arm": "agent",
+   "session": "1b",
+   "identity": "8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e",
+   "effect_key": "83690a715cdc94461e5d22f09c6b41f1e39edf6272df38a25392ecfd709cf838",
+   "bytes_key": "21831ff0e77b0dc45bf7f899ee19c8c7a000fccc70f274c0df11a702b72f8546",
+   "edited_shard_sha256": "9e3965033716ed3e3748212ece15e53277afc9ce08ced076f3e2f9c77f864172",
+   "spec_file": "corpus/weight-edits/candidates/8e9fafc48cd864d7bb418a18e993bb0f6658f73ef81dfa2de58644bdca81793e.json",
+   "spec_file_sha256": "92751853e751d17f9f811bf34f81c2c1c975db4c2012f6ba7fef1ae21e4ccb56",
+   "proposer_file": "notes/weight-edits-2026-11-29/round2/astra/work/astra-r2-3.json",
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1b/arms/astra-r2-3/dev-A/responses.jsonl",
+    "sha256": "eaf5963f4b845e2bfe0ece30228de648b86388b62bc083179089a0c35a98dd37",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": null
+   },
+   "dev-B": {
+    "answers": "corpus/weight-edits/runs/1b/arms/astra-r2-3-B/dev-B/responses.jsonl",
+    "sha256": "a03308667c63c98fc02b5272f4012070327b525854f786987b1f6213f98a60ed",
+    "session": "1b",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-B/responses.jsonl",
+    "base_session": "1a",
+    "packet": null
+   }
+  },
+  {
+   "label": "self-S1-4fc2c055f84e",
+   "arm": "self",
+   "session": "1c",
+   "identity": "4fc2c055f84e8fe99bf73ba26803bd5b3bb1a2c1ea11ad6fe32b76e3ce345097",
+   "effect_key": "06fdb7d0dc99ff0d89261e8ed5013ae071af7ee278a4c7f61080c90981727515",
+   "bytes_key": "0a9a73b769a619966d7f586ab5b3d988bed1367e473dd9da8b210c49c672e6c7",
+   "edited_shard_sha256": "779935080c6b83e2c6d62f1fb41d757518ebcc211f4a29862116f685a2de729b",
+   "spec_file": "corpus/weight-edits/runs/1c/self/S1/candidates/4fc2c055f84e8fe99bf73ba26803bd5b3bb1a2c1ea11ad6fe32b76e3ce345097.json",
+   "spec_file_sha256": "784812455acfe6712ad793eeb5cc29e5eaeb6b7ed4a6e004663a59f7b3d9fc3c",
+   "proposer_file": null,
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1c/arms/self-S1-4fc2c055f84e/dev-A/responses.jsonl",
+    "sha256": "bb7f6eb94e76eeba5abbff5d9681cde826bf4a13af31960757923fb12a35ba66",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": null
+   }
+  },
+  {
+   "label": "self-S1-553a3217d8ef",
+   "arm": "self",
+   "session": "1c",
+   "identity": "553a3217d8efd3e25d2478a375ee3e81144055a22e415048fbf241fe881672e4",
+   "effect_key": "6f92c20f8494d50408cf6e0648291e2448707d98bbf5159bf22f5519915f729a",
+   "bytes_key": "5e800a69a402b038ec402c045f3962a5d34df765b4d3fbead208c2eb7d58cc43",
+   "edited_shard_sha256": "d7e81430d0d895639fb919f6c6dd2e89ea4c946a4fc76bdd10c2288220e79086",
+   "spec_file": "corpus/weight-edits/runs/1c/self/S1/candidates/553a3217d8efd3e25d2478a375ee3e81144055a22e415048fbf241fe881672e4.json",
+   "spec_file_sha256": "8c0dbb0a2608c6b2d8f5ab26ea387613788222beba1066af06546dfb8354abb6",
+   "proposer_file": null,
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1c/arms/self-S1-553a3217d8ef/dev-A/responses.jsonl",
+    "sha256": "264d7b363ca1a70f919c49423eafa39f9cb121450d2887ba4083404d7e9fcbe5",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": null
+   }
+  },
+  {
+   "label": "self-S1-619ab3bfc340",
+   "arm": "self",
+   "session": "1c",
+   "identity": "619ab3bfc3407da08a5987239f7057bc5d6d57291c02bd53dd654114f762a774",
+   "effect_key": "2384a1e3ec9824a1dacfa6d6c577b93d8c4c18d9fa17e5eb19985cc6d13b40e4",
+   "bytes_key": "c23b49d85642e2b37cce632d3278de6bd49cccaaf8fcb044062fbf6cc9db25dc",
+   "edited_shard_sha256": "957f2ef2c725b51718ac2ff58ff8b0385395f06cff0f7a9623595802cddd0b6d",
+   "spec_file": "corpus/weight-edits/runs/1c/self/S1/candidates/619ab3bfc3407da08a5987239f7057bc5d6d57291c02bd53dd654114f762a774.json",
+   "spec_file_sha256": "86966d6559ce7a1bbb0a6f6150500969458c9ae6a68fac1731bf7cbbe50525d2",
+   "proposer_file": null,
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1c/arms/self-S1-619ab3bfc340/dev-A/responses.jsonl",
+    "sha256": "99dd8468539163f9a6caa74b8d6d8cec1d19366cd900c8f76d0f3001f6e7e030",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": null
+   },
+   "dev-B": {
+    "answers": "corpus/weight-edits/runs/1c/arms/self-S1-619ab3bfc340-B/dev-B/responses.jsonl",
+    "sha256": "91e8d7dbd6e9a26349ac3ebfd99cd75e5e16628e25167d25f7755404ec6497e2",
+    "session": "1c",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-B/responses.jsonl",
+    "base_session": "1a",
+    "packet": null
+   }
+  },
+  {
+   "label": "self-S2-e7cbdcaf3760",
+   "arm": "self",
+   "session": "1c",
+   "identity": "e7cbdcaf376088ad99d0f7efb44a9c40a59e37ef658c5a36cb7576fe87331665",
+   "effect_key": "a927f0428b8e47d74e522489ed1bebfc08e09e4b0416fdc5a0f3ccb890fcee08",
+   "bytes_key": "a1169910ed93a61e109c3073646271f7fc6842d2f34c0df53cd99a1d6dc2d1c8",
+   "edited_shard_sha256": "67f062eef3edb2cc5f8d8cfd0fb5d8dcb63eeb29a33331dad7c69e06d070ad40",
+   "spec_file": "corpus/weight-edits/runs/1c/self/S2/candidates/e7cbdcaf376088ad99d0f7efb44a9c40a59e37ef658c5a36cb7576fe87331665.json",
+   "spec_file_sha256": "2930e4f8346659d4e0d3927fea3f9fa174d1d2e2f445692534518bc80990f428",
+   "proposer_file": null,
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1c/arms/self-S2-e7cbdcaf3760/dev-A/responses.jsonl",
+    "sha256": "ef40ddd94bf373cb72dc18eaf6be4c6c2cd34147015bb653b9ecfe1d27d1b3b6",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": null
+   }
+  },
+  {
+   "label": "self-S2-944398a640f3",
+   "arm": "self",
+   "session": "1c",
+   "identity": "944398a640f34f5021c39e188d75e3c9b618b72da9af22055b8be4ad7971206e",
+   "effect_key": "b1f399ad2284c307008ad322be28aa2b4d6b5a2cd4bba5806364e238b561533b",
+   "bytes_key": "2ff38233d321d9cbf0a5a84862fc6fd5590dc23894a30fe1a621e09a433389af",
+   "edited_shard_sha256": "ce550b2d93c08dd35a225dd182a8ef85c3e034af7fb044c9dbc6afb6f7953fb0",
+   "spec_file": "corpus/weight-edits/runs/1c/self/S2/candidates/944398a640f34f5021c39e188d75e3c9b618b72da9af22055b8be4ad7971206e.json",
+   "spec_file_sha256": "9fb012b65ad6ffe3c12a5d8f2d70c62a170eab457f63952913c615ebb991102d",
+   "proposer_file": null,
+   "dev-A": {
+    "answers": "corpus/weight-edits/runs/1c/arms/self-S2-944398a640f3/dev-A/responses.jsonl",
+    "sha256": "67e0a8c6def8a27618a83dc658063b8f4f62a94e6f16f2125f96abc10911819d",
+    "base_answers": "corpus/weight-edits/runs/1a/arms/base/dev-A/responses.jsonl",
+    "packet": null
+   }
+  }
+ ]
+}
