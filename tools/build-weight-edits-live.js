@@ -212,7 +212,7 @@ const STATS = C.stats([
     : { k: 'billed so far', v: LIVE.length ? 'Nothing yet' : 'Nothing', nRaw: (LIVE.length ? 'a machine is running under a ceiling of US$' + CH('/runs[id=' + LIVE[0].id + ']/ceiling_usd') + '; ' : '') + 'the whole program’s ceiling is about US$' + CH('/budget/program_ceiling_usd') }]);
 const NO_RESULT = S.outcome.reached === null;   /* no record of the sealed test exists: practice records decide nothing */
 const LEAD = '<div class="col"><div class="note ne"><span class="lab">before anything else</span>' + C.plainList([
-  NO_RESULT ? { b: 'No result exists yet.', text: (NOTHING_RAN ? 'Nothing has run on any model.' : LIVE.length ? Cap(liveWords) + ' is generating answers on practice problems, and nothing is graded until it has ended.'
+  NO_RESULT ? { b: 'No result exists yet.', text: (NOTHING_RAN ? 'Nothing has run on any model.' : LIVE.length ? Cap(liveWords) + ' is generating answers on ' + (LIVE.every((r) => /^1/.test(r.id)) ? 'practice problems' : 'the sealed test problems') + ', and nothing is graded until it has ended.'
       : S.counts.sessions_recorded ? 'The practice sessions recorded so far only choose which edits go on. In the rules’ words: “' + S.words.no_dev_gain + '”' : 'A practice session has run and its answers are not graded yet.') + ' No number on this page says what any edit does.' }
     : { b: 'Read the state, not a headline.', text: 'What has run and what it showed is in the stages and the endings below, each read from its record.' },
   { b: 'This time the claim would be ours.', raw: 'The rules say of themselves: “' + esc(S.words.claimant) + '” An outside party replays any result before the word “' + esc(S.words.w1_replayed) + '” is used.' },
