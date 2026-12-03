@@ -11,12 +11,22 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 ~12:13 UTC.
+Updated 2026-12-03 ~12:17 UTC.
 
-No pod is alive (list-pods empty at 12:12 UTC; balance US$101.81).
+**A POD IS ALIVE: session 2 of the weight-edit lane, `2q686nmw6ybwe2`** (H200 SXM, US-NC-1, created 3 Dec 12:14:58
+UTC, ceiling US$51, PRICE_PER_HOUR 5.32, POD_START_EPOCH 1796300090, deadline 1796333701 = 3 Dec 21:35:01 UTC; it
+deletes itself from 21:49:01 UTC; the desk deletes it at "complete" or at 21:50:01 UTC). AUDIT_SHA c35598c1.
+- Pull: `python3 tools/weight-edits-watch.py 2q686nmw6ybwe2 corpus/weight-edits/runs/2 --deadline 1796333701
+  --max-wait 1500` (it exits at every arm change and after 25 minutes: read the balance, write the desk line in
+  `corpus/weight-edits/runs/watch-2.log`, start it again). No question to the operator holds this loop.
+- Safety pull on a GitHub runner: run 47103786333 (21,000 s, ends about 18:05 UTC). START A SECOND ONE BEFORE IT
+  ENDS: `gh workflow run weight-edits-pull.yml -f pod=2q686nmw6ybwe2 -f session=2 -f seconds=14500`.
+- Once the base arm's "next:" line is in `_phase.log`, session 2 is spent whatever happens: NO second pod on test-1.
+- At "complete": last pull, re-hash `_SEAL.sha256` at the desk, delete (204, then get-pod 404), the spend row from
+  the settled per-pod billing read, then both graders' full controls BEFORE any test answer is graded (A5, item 8).
+- The Mac was on battery at the create (91%): AC and an open lid until 22:00 UTC; a `caffeinate` runs until 22:15.
 
-**test-1 IS UNLOCKED** (his, 3 Dec 12:11 UTC) and checked at the desk (step (c) under "In hand"). Session 2's create
-is next (step (d)): his go and the US$51 ceiling are given.
+**test-1 IS UNLOCKED** (his, 3 Dec 12:11 UTC) and checked at the desk (step (c) under "In hand").
 
 ## In hand
 
@@ -92,7 +102,12 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
          order, no id shared with dev-A, dev-B or MATH-500's 423; the generation file's rows hold id, problem and
          seed only; the class mix (q 877, sqrt 89, pi 28, deg 6) equals test-1-unlock.json's. Committed with the
          prompts and the unlock record, which is stamped (`test-1-unlock.json.ots`, pending until `ots upgrade`).
-     (d) session 2 (his go is given: ceiling US$51, no further question): the manifest is ALREADY committed
+     (d) CREATED 3 Dec 12:14:58 UTC (the pod and its loop are at the top of this page). Before the create, after the
+         unlock: the manifest rebuilt to a scratch path is byte-equal to the committed one (9906dccb…),
+         `check-manifest` valid, `fund --price 5.32` funded (32,473 s of 33,611 s), the 33 code files at AUDIT_SHA
+         hash to CODE.sha256 (899da25c…), the catalog price read US$5.29, the balance US$101.81. The recipe as it
+         stood before the create:
+         session 2 (his go is given: ceiling US$51, no further question): the manifest is ALREADY committed
          (`corpus/weight-edits/sessions/2.json`, 9906dccb…); re-run `python3 -I tools/weight-edits-session2.py <a
          scratch path>` after the unlock (it refuses unless test-1-gen.jsonl hashes to SEALED.json's pin) and check
          the bytes are equal, `plan.py check-manifest`, `plan.py fund --price 5.32` (must say funded:
