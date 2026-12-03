@@ -204,6 +204,7 @@ reports:
 	@$(NODE) tools/build-report-twelve-blocks.js
 	@$(NODE) tools/build-report-twelve-blocks-exact.js
 	@$(NODE) tools/build-report-blinking-light.js
+	@$(NODE) tools/build-report-interval-recovery.js
 	@$(NODE) tools/build-report-alpoge-grh.js
 	@$(NODE) tools/build-report-lean-intake.js
 	@$(NODE) tools/build-report-rm-audit.js

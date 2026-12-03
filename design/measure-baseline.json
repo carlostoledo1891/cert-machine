@@ -1,7 +1,7 @@
 {
   "note": "Recorded layout geometry per built page, with the page's sha256 at recording. tools/check-measure.js refuses any number that grows, and --accept refuses to LOWER a row whose page bytes did not change (a lower read on unchanged bytes is a page measured before it rendered) unless --accept-better. Lower these by fixing the page, never by editing this file. `browser` is the Chrome that recorded these numbers: a layout ruler is a browser measurement, and a whole-baseline shift after an upgrade is the browser, not the pages.",
-  "recorded": "2026-12-02",
-  "browser": "Chrome/158.0.8127.89",
+  "recorded": "2026-12-03",
+  "browser": "Chrome/158.0.8127.108",
   "viewports": [
     1440,
     768,
@@ -3184,6 +3184,27 @@
         "clipped": 0
       },
       "sha": "84ca2a05981687c97864ea11041e3e7a92320f9d5a2ac8b87540b3af10537aa6"
+    },
+    "site/reports/interval-recovery.html": {
+      "390": {
+        "spines": 5,
+        "pageOverflow": 0,
+        "escapes": 0,
+        "clipped": 1
+      },
+      "768": {
+        "spines": 8,
+        "pageOverflow": 0,
+        "escapes": 0,
+        "clipped": 0
+      },
+      "1440": {
+        "spines": 9,
+        "pageOverflow": 0,
+        "escapes": 0,
+        "clipped": 0
+      },
+      "sha": "f9fae7c877e3f55cd123534fc5ad6eb5f5b9a45bca381cf1cc36f73b5feb8fd5"
     },
     "site/reports/intmul.html": {
       "390": {
