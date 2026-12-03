@@ -1,0 +1,245 @@
+table_name,column_name,datatype,unit,description
+gaiadr4.bh_two_body_orbit,gaia_black_hole_candidate_id,char,,Gaia black-hole candidate identifier including a running number
+gaiadr4.bh_two_body_orbit,gaia_black_hole_name,char,,Gaia black-hole candidate name
+gaiadr4.bh_two_body_orbit,confidence_level,short,,Confidence level for the black-hole nature of the dark component
+gaiadr4.bh_two_body_orbit,refute_reason,char,,Reason for considering a candidate as false (refuted)
+gaiadr4.bh_two_body_orbit,source_id,long,,Source Identifier (DR4)
+gaiadr4.bh_two_body_orbit,special_solution_flag,boolean,,Special improved solution or original NSS solution
+gaiadr4.bh_two_body_orbit,solution_type,char,,NSS model adopted
+gaiadr4.bh_two_body_orbit,subtype,char,,NSS model sub-type
+gaiadr4.bh_two_body_orbit,bit_index,long,,Boolean mask for the fields in the correlation matrix
+gaiadr4.bh_two_body_orbit,obj_func_value,float,,Value of the objective function at the solution
+gaiadr4.bh_two_body_orbit,gof,float,,Goodness of fit in the Hipparcos sense
+gaiadr4.bh_two_body_orbit,significance,float,,The significance of the solution (i.e. how worth keeping a model is)
+gaiadr4.bh_two_body_orbit,correlations,float,,Vector form of the upper triangle of the correlation matrix (column-major ordered)
+gaiadr4.bh_two_body_orbit,ra,double,deg,Right ascension
+gaiadr4.bh_two_body_orbit,ra_error,float,mas,Standard error of right ascension
+gaiadr4.bh_two_body_orbit,dec,double,deg,Declination
+gaiadr4.bh_two_body_orbit,dec_error,float,mas,Standard error of declination
+gaiadr4.bh_two_body_orbit,parallax,double,mas,Parallax
+gaiadr4.bh_two_body_orbit,parallax_error,float,mas,Standard error of parallax
+gaiadr4.bh_two_body_orbit,pmra,double,mas.yr**-1,Proper motion in right ascension direction
+gaiadr4.bh_two_body_orbit,pmra_error,float,mas.yr**-1,Standard error of proper motion in right ascension direction
+gaiadr4.bh_two_body_orbit,pmdec,double,mas.yr**-1,Proper motion in declination direction
+gaiadr4.bh_two_body_orbit,pmdec_error,float,mas.yr**-1,Standard error of proper motion in declination direction
+gaiadr4.bh_two_body_orbit,period,double,d,Orbital Period
+gaiadr4.bh_two_body_orbit,period_error,float,d,Standard error of Orbital Period
+gaiadr4.bh_two_body_orbit,t_periastron,double,d,Periastron epoch
+gaiadr4.bh_two_body_orbit,t_periastron_error,float,d,Standard error of Periastron epoch
+gaiadr4.bh_two_body_orbit,eccentricity,double,,Eccentricity
+gaiadr4.bh_two_body_orbit,eccentricity_error,float,,Standard error of eccentricity
+gaiadr4.bh_two_body_orbit,inclination,double,deg,Orbital inclination
+gaiadr4.bh_two_body_orbit,inclination_error,float,deg,Standard error of Orbital inclination
+gaiadr4.bh_two_body_orbit,arg_periastron,double,deg,Argument of periastron
+gaiadr4.bh_two_body_orbit,arg_periastron_error,float,deg,Standard error of Argument of periastron
+gaiadr4.bh_two_body_orbit,pos_ascending_node,double,deg,Position angle of the ascending node
+gaiadr4.bh_two_body_orbit,pos_ascending_node_error,float,deg,Standard error of the ascending node
+gaiadr4.bh_two_body_orbit,semi_major_axis,double,mas,Angular semi-major axis of the photocentre
+gaiadr4.bh_two_body_orbit,semi_major_axis_error,float,mas,Standard error of angular semi-major axis of the photocentre
+gaiadr4.bh_two_body_orbit,center_of_mass_velocity,double,km.s**-1,The velocity of the centre of mass
+gaiadr4.bh_two_body_orbit,center_of_mass_velocity_error,float,km.s**-1,Standard error of the velocity of the centre of mass
+gaiadr4.bh_two_body_orbit,semi_amplitude_primary,double,km.s**-1,Semi-amplitude of the radial velocity curve for first component
+gaiadr4.bh_two_body_orbit,semi_amplitude_primary_error,float,km.s**-1,Standard error of semi-amplitude of the primary
+gaiadr4.bh_two_body_orbit,astrometric_jitter,float,mas,Astrometric jitter term
+gaiadr4.bh_two_body_orbit,tuwe_uncertainty_rescaled,boolean,,Have the transit-binned uncertainties been multiplied by the TUWE?
+gaiadr4.bh_two_body_orbit,tuwe,float,,Transit unit-weight error
+gaiadr4.bh_two_body_orbit,rv_used,short,,Availability and use of radial velocity
+gaiadr4.bh_two_body_orbit,rv_used_in_astrometry,float,km.s**-1,Assumed radial velocity of the source used in the astrometric solution
+gaiadr4.bh_two_body_orbit,mass_function_astro,float,solMass,The astrometric mass function of the solution
+gaiadr4.bh_two_body_orbit,mass_function_astro_upper,float,solMass,The astrometric mass function of the solution; upper confidence limit
+gaiadr4.bh_two_body_orbit,mass_function_astro_lower,float,solMass,The astrometric mass function of the solution; lower confidence limit
+gaiadr4.bh_two_body_orbit,mass_function_spectro,float,solMass,The spectroscopic mass function of the solution
+gaiadr4.bh_two_body_orbit,mass_function_spectro_upper,float,solMass,The spectroscopic mass function of the solution; upper confidence limit
+gaiadr4.bh_two_body_orbit,mass_function_spectro_lower,float,solMass,The spectroscopic mass function of the solution; lower confidence limit
+gaiadr4.bh_two_body_orbit,m1,float,solMass,Primary mass
+gaiadr4.bh_two_body_orbit,m1_lower,float,solMass,Lower confidence level (16th percentile) of the primary mass
+gaiadr4.bh_two_body_orbit,m1_upper,float,solMass,Upper confidence level (84th percentile) of the primary mass
+gaiadr4.bh_two_body_orbit,m2,float,solMass,Secondary mass
+gaiadr4.bh_two_body_orbit,m2_lower,float,solMass,Lower confidence level (16th percentile) of the secondary mass
+gaiadr4.bh_two_body_orbit,m2_upper,float,solMass,Upper confidence level (84th percentile) of the secondary mass
+gaiadr4.bh_two_body_orbit,fluxratio,float,,Flux ratio of the secondary to the primary in the G-band
+gaiadr4.bh_two_body_orbit,fluxratio_lower,float,,Lower value of the flux ratio
+gaiadr4.bh_two_body_orbit,fluxratio_upper,float,,Upper value of the flux ratio
+gaiadr4.bh_two_body_orbit,combination_method,char,,Combination of NSS solutions used for mass determination
+gaiadr4.bh_two_body_orbit,m1_ref,char,,Reference for the primary mass
+gaiadr4.bh_two_body_orbit,m2_ref,char,,Reference for the secondary mass
+gaiadr4.bh_two_body_orbit,phot_g_mean_mag,float,mag,G-band mean magnitude
+gaiadr4.bh_two_body_orbit,bp_rp,float,mag,BP-RP colour
+gaiadr4.bh_two_body_orbit,ag,float,mag,Extinction in G band
+gaiadr4.bh_two_body_orbit,abp,float,mag,Extinction in the BP band
+gaiadr4.bh_two_body_orbit,arp,float,mag,Extinction in the RP band
+gaiadr4.bh_two_body_orbit,a0_ref,char,,Reference for the extinction
+gaiadr4.bh_two_body_orbit,abs_g_mag,float,mag,Absolute G magnitude (possibly reddened)
+gaiadr4.bh_two_body_orbit,abs_g_mag_dereddened,float,mag,De-reddened absolute G magnitude
+gaiadr4.bh_two_body_orbit,bp_rp_dereddened,float,mag,De-reddened  BP-RP colour
+gaiadr4.bh_two_body_orbit,tentative_parallax_bias,double,mas,Parallax bias correction
+gaiadr4.bh_two_body_orbit,notes,char,,Miscellaneous notes and information
+gaiadr4.nss_masses,solution_id,long,,Solution Identifier
+gaiadr4.nss_masses,source_id,long,,Unique source identifier
+gaiadr4.nss_masses,m1,float,solMass,Primary mass
+gaiadr4.nss_masses,m1_lower,float,solMass,Lower confidence level (16th percentile) of the primary mass
+gaiadr4.nss_masses,m1_upper,float,solMass,Upper confidence level (84th percentile) of the primary mass
+gaiadr4.nss_masses,m2,float,solMass,Secondary mass
+gaiadr4.nss_masses,m2_lower,float,solMass,Lower confidence level (16th percentile) of the secondary mass
+gaiadr4.nss_masses,m2_upper,float,solMass,Upper confidence level (84th percentile) of the secondary mass
+gaiadr4.nss_masses,fluxratio,float,,Flux ratio of the secondary to the primary in the G-band
+gaiadr4.nss_masses,fluxratio_lower,float,,Lower value of the flux ratio
+gaiadr4.nss_masses,fluxratio_upper,float,,Upper value of the flux ratio
+gaiadr4.nss_masses,combination_method,char,,Combination of NSS solutions used
+gaiadr4.nss_masses,m1_ref,char,,Reference for the primary mass
+gaiadr4.nss_masses,flag,char,,Flag
+gaiadr4.nss_masses,exoplanet_candidate_hrd_proba,float,,Exoplanet candidate mass range probability
+gaiadr4.nss_masses,lowmass_candidate_hrd_proba,float,,Brown dwarf candidate mass limit probability
+gaiadr4.nss_masses,correlations,float,,correlations
+gaiadr4.nss_two_body_orbit,solution_id,long,,Solution Identifier
+gaiadr4.nss_two_body_orbit,source_id,long,,Source Identifier
+gaiadr4.nss_two_body_orbit,solution_type,char,,NSS model adopted
+gaiadr4.nss_two_body_orbit,original_solution_types,char,,Original types of the solutions before combination
+gaiadr4.nss_two_body_orbit,subtype,char,,NSS model sub-type
+gaiadr4.nss_two_body_orbit,bit_index,long,,boolean mask for the fields in the correlation matrix
+gaiadr4.nss_two_body_orbit,obj_func_value,float,,value of the objective function at the solution
+gaiadr4.nss_two_body_orbit,gof,float,,goodness of fit in the Hipparcos sense
+gaiadr4.nss_two_body_orbit,significance,float,,The significance of the solution (i.e. how worth keeping a model is)
+gaiadr4.nss_two_body_orbit,efficiency,float,,Efficiency of the solution
+gaiadr4.nss_two_body_orbit,bic,float,,Bayesian Information Criterion
+gaiadr4.nss_two_body_orbit,flags,long,,Quality flag for the achieved NSS solution
+gaiadr4.nss_two_body_orbit,correlations,float,,Vector form of the upper triangle of the correlation matrix (column-major ordered)
+gaiadr4.nss_two_body_orbit,astrometric_n_obs_al,int,,Total astrometric CCD observations in AL considered
+gaiadr4.nss_two_body_orbit,astrometric_n_good_obs_al,int,,Total astrometric CCD observations in AL actually used
+gaiadr4.nss_two_body_orbit,ra,double,deg,Right ascension
+gaiadr4.nss_two_body_orbit,ra_error,float,mas,Standard error of right ascension
+gaiadr4.nss_two_body_orbit,dec,double,deg,Declination
+gaiadr4.nss_two_body_orbit,dec_error,float,mas,Standard error of declination
+gaiadr4.nss_two_body_orbit,parallax,double,mas,Parallax
+gaiadr4.nss_two_body_orbit,parallax_error,float,mas,Standard error of parallax
+gaiadr4.nss_two_body_orbit,pmra,double,mas.yr**-1,Proper motion in right ascension direction
+gaiadr4.nss_two_body_orbit,pmra_error,float,mas.yr**-1,Standard error of proper motion in right ascension direction
+gaiadr4.nss_two_body_orbit,pmdec,double,mas.yr**-1,Proper motion in declination direction
+gaiadr4.nss_two_body_orbit,pmdec_error,float,mas.yr**-1,Standard error of proper motion in declination direction
+gaiadr4.nss_two_body_orbit,period,double,d,Orbital Period
+gaiadr4.nss_two_body_orbit,period_error,float,d,Standard error of Orbital Period
+gaiadr4.nss_two_body_orbit,t_periastron,double,d,Periastron epoch
+gaiadr4.nss_two_body_orbit,t_periastron_error,float,d,Standard error of Periastron epoch
+gaiadr4.nss_two_body_orbit,eccentricity,double,,eccentricity
+gaiadr4.nss_two_body_orbit,eccentricity_error,float,,Standard error of eccentricity
+gaiadr4.nss_two_body_orbit,inclination,double,deg,Orbital inclination
+gaiadr4.nss_two_body_orbit,inclination_error,float,deg,Standard error of Orbital inclination
+gaiadr4.nss_two_body_orbit,arg_periastron,double,deg,Argument of periastron
+gaiadr4.nss_two_body_orbit,arg_periastron_error,float,deg,Standard error of Argument of periastron
+gaiadr4.nss_two_body_orbit,pos_ascending_node,double,deg,Position angle of the ascending node
+gaiadr4.nss_two_body_orbit,pos_ascending_node_error,float,deg,Standard error of the ascending node
+gaiadr4.nss_two_body_orbit,semi_major_axis,double,mas,Angular semi-major axis of the photocentre or of the variable component
+gaiadr4.nss_two_body_orbit,semi_major_axis_error,float,mas,Standard error of Angular semi-major axis of the photocentre or of the variable component
+gaiadr4.nss_two_body_orbit,a_thiele_innes,double,mas,Thiele-Innes element A
+gaiadr4.nss_two_body_orbit,a_thiele_innes_error,float,mas,Standard error of Thiele-Innes element A
+gaiadr4.nss_two_body_orbit,b_thiele_innes,double,mas,Thiele-Innes element B
+gaiadr4.nss_two_body_orbit,b_thiele_innes_error,float,mas,Standard error of Thiele-Innes element B
+gaiadr4.nss_two_body_orbit,f_thiele_innes,double,mas,Thiele-Innes element F
+gaiadr4.nss_two_body_orbit,f_thiele_innes_error,float,mas,Standard error of Thiele-Innes element F
+gaiadr4.nss_two_body_orbit,g_thiele_innes,double,mas,Thiele-Innes element G
+gaiadr4.nss_two_body_orbit,g_thiele_innes_error,float,mas,Standard error of Thiele-Innes element G
+gaiadr4.nss_two_body_orbit,astrometric_jitter,float,mas,Astrometric jitter term
+gaiadr4.nss_two_body_orbit,astrometric_jitter_error,float,mas,Astrometric jitter standard error
+gaiadr4.nss_two_body_orbit,ref_flux_g,float,k'electron'.s**-1,Reference flux in the G band
+gaiadr4.nss_two_body_orbit,flux_factor_cms_vim,double,,Fcms / Fg flux factor
+gaiadr4.nss_two_body_orbit,flux_factor_cms_vim_error,float,,Standard error of reference flux factor
+gaiadr4.nss_two_body_orbit,tuwe_uncertainty_rescaled,boolean,,Have the transit-binned uncertainties been multiplied by the TUWE?
+gaiadr4.nss_two_body_orbit,tuwe,float,,Transit unit-weight error
+gaiadr4.nss_two_body_orbit,rv_used,short,,Availability and use of radial velocity
+gaiadr4.nss_two_body_orbit,rv_used_in_astrometry,float,km.s**-1,Assumed radial velocity of the source used in the astrometric solution
+gaiadr4.nss_two_body_orbit,rv_n_obs_primary,int,,Total number of radial velocities considered for the primary
+gaiadr4.nss_two_body_orbit,rv_n_good_obs_primary,int,,Total number of radial velocities actually used for the primary
+gaiadr4.nss_two_body_orbit,rv_n_obs_secondary,int,,Total number of radial velocities considered for the secondary in the case of SB2
+gaiadr4.nss_two_body_orbit,rv_n_good_obs_secondary,int,,Total number of radial velocities actually used for the secondary in the case of SB2
+gaiadr4.nss_two_body_orbit,center_of_mass_velocity,double,km.s**-1,The velocity of the centre of mass
+gaiadr4.nss_two_body_orbit,center_of_mass_velocity_error,float,km.s**-1,Standard error of the velocity of the centre of mass
+gaiadr4.nss_two_body_orbit,semi_amplitude_primary,double,km.s**-1,Semi-amplitude of the radial velocity curve for first component
+gaiadr4.nss_two_body_orbit,semi_amplitude_primary_error,float,km.s**-1,Standard error of semi-amplitude of the primary
+gaiadr4.nss_two_body_orbit,semi_amplitude_secondary,double,km.s**-1,The semiamplitude of the radial velocity curve for second component
+gaiadr4.nss_two_body_orbit,semi_amplitude_secondary_error,float,km.s**-1,Standard error of The semiamplitude of the radial velocity curve for second component
+gaiadr4.nss_two_body_orbit,velocity_scan_angle_sine1,double,km.s**-1,Fitted sine value of the radial velocity scan angle model
+gaiadr4.nss_two_body_orbit,velocity_scan_angle_sine1_error,float,km.s**-1,Standard error of fitted sine value of the RV scan angle model
+gaiadr4.nss_two_body_orbit,velocity_scan_angle_cosine1,double,km.s**-1,Fitted cosine value of the radial velocity scan angle model
+gaiadr4.nss_two_body_orbit,velocity_scan_angle_cosine1_error,float,km.s**-1,Standard error of fitted cosine value of the RV scan angle model
+gaiadr4.nss_two_body_orbit,velocity_scan_angle_sine2,double,km.s**-1,Fitted sine value of the radial velocity double scan angle model
+gaiadr4.nss_two_body_orbit,velocity_scan_angle_sine2_error,float,km.s**-1,Standard error of fitted sine value of the RV double scan angle model
+gaiadr4.nss_two_body_orbit,velocity_scan_angle_cosine2,double,km.s**-1,Fitted cosine value of the radial velocity double scan angle model
+gaiadr4.nss_two_body_orbit,velocity_scan_angle_cosine2_error,float,km.s**-1,Standard error of fitted cosine value of the RV double scan angle model
+gaiadr4.nss_two_body_orbit,largest_gap_in_phase,double,,The width of the largest gap in the phase
+gaiadr4.nss_two_body_orbit,conf_spectro_period,float,,The probability of the period for not being due to (gaussian white) noise.
+gaiadr4.nss_two_body_orbit,f_statistics,float,,An F-statistic between the solution chi-square and the variance of Vrads
+gaiadr4.nss_two_body_orbit,mass_function,float,solMass,The spectroscopic mass function of the SB1 solution
+gaiadr4.nss_two_body_orbit,sb2_orth_corr_coeff,float,,The orthogonal correlation coefficient V2 vs V1
+gaiadr4.nss_two_body_orbit,n_sucessive_empty_bins,int,,The number of empty bins when splitting RV into bins
+gaiadr4.nss_two_body_orbit,n_edge_observations,int,,The number of observations at the edge
+gaiadr4.nss_two_body_orbit,n_significant_periods,int,,The number of significant peaks in the peridogram
+gaiadr4.nss_two_body_orbit,highest_peaks_ratio,float,,The ratio of two highest significant peaks in the peridogram
+gaiadr4.nss_two_body_orbit,bootstrap_probability,float,,Probability of the period being robust to a bootstrap procedure
+gaiadr4.nss_two_body_orbit,phot_g_n_obs,int,,Total number of G photometry measurements considered
+gaiadr4.nss_two_body_orbit,phot_g_n_good_obs,int,,Total number of G photometry measurements actually used
+gaiadr4.nss_two_body_orbit,esinw,double,,Eccentricity times the sinus of the argument of periastron
+gaiadr4.nss_two_body_orbit,esinw_error,float,,Standard error on esinw
+gaiadr4.nss_two_body_orbit,ecosw,double,,Eccentricity times the cosinus of the argument of periastron
+gaiadr4.nss_two_body_orbit,ecosw_error,float,,Standard error on ecosw
+gaiadr4.nss_two_body_orbit,mass_ratio,double,,Mass ratio
+gaiadr4.nss_two_body_orbit,mass_ratio_error,float,,Standard error of Mass ratio
+gaiadr4.nss_two_body_orbit,fill_factor_primary,double,,Fill factor of primary
+gaiadr4.nss_two_body_orbit,fill_factor_primary_error,float,,Standard error of Fill factor of primary
+gaiadr4.nss_two_body_orbit,fill_factor_secondary,double,,Fill factor of secondary
+gaiadr4.nss_two_body_orbit,fill_factor_secondary_error,float,,Standard error of Fill factor of secondary
+gaiadr4.nss_two_body_orbit,temperature_primary,double,K,Effective temperature of primary
+gaiadr4.nss_two_body_orbit,temperature_primary_error,float,K,Standard error of effective temperature of primary
+gaiadr4.nss_two_body_orbit,temperature_secondary,double,K,Effective temperature of secondary
+gaiadr4.nss_two_body_orbit,temperature_secondary_error,float,K,Standard error of effective temperature of secondary
+gaiadr4.nss_two_body_orbit,temperature_ratio,double,,Ratio of the effective temperatures
+gaiadr4.nss_two_body_orbit,temperature_ratio_error,float,,Standard error of the ratio of the effective temperatures
+gaiadr4.nss_two_body_orbit,temperature_ratio_definition,short,,Code defining which fitting scenario did apply to the effective temperature
+gaiadr4.nss_two_body_orbit,r_pole_sum,double,,Sum of the polar radii of primary and secondary (in units of the semi-major axis)
+gaiadr4.nss_two_body_orbit,r_l1_point_sum,double,,L1-pointing radii of primary and secondary (in units of the semi-major axis)
+gaiadr4.nss_two_body_orbit,r_sphere_sum,double,,Sum of the radii of sphere having the same volume as the primary and secondary (in units of the semi-major axis
+gaiadr4.nss_two_body_orbit,eclipse_time_primary,double,d,Time of mid-eclipse of the primary by the secondary
+gaiadr4.nss_two_body_orbit,eclipse_time_secondary,double,d,Time of mid-eclipse of the secondary by the primary
+gaiadr4.nss_two_body_orbit,eclipse_duration_primary,double,d,Duration of primary eclipse assuming spherical components
+gaiadr4.nss_two_body_orbit,eclipse_duration_secondary,double,d,Duration of secondary eclipse assuming spherical components
+gaiadr4.nss_two_body_orbit,g_luminosity_ratio,float,,Ratio of the G-band luminosity of the secondary over the primary
+gaiadr4.nss_two_body_orbit,g_rank,float,,Rank of the G-band solution
+gaiadr4.nss_two_body_orbit,bp_rank,float,,Rank of the BP-band solution
+gaiadr4.nss_two_body_orbit,rp_rank,float,,Rank of the RP-band solution
+gaiadr4.spurious_signal,solution_id,long,,Solution Identifier
+gaiadr4.spurious_signal,source_id,long,,Unique source identifier
+gaiadr4.spurious_signal,phot_g_n_obs,short,,"Number of selected observations of G FoV transits, used in the photometry frequency fields"
+gaiadr4.spurious_signal,phot_g_freq,float,d**-1,Frequency identified by Generalised Least Squares period search on G FoV timeseries
+gaiadr4.spurious_signal,phot_g_freq_ampl,float,,Normalised amplitude of the frequency identified by Generalised Least Squares period search on G FoV timeseries
+gaiadr4.spurious_signal,phot_g_freq_sde,float,,Signal Detection Efficiency (SDE) of the frequency identified by Generalised Least Squares period search on G FoV timeseries
+gaiadr4.spurious_signal,phot_g_freq_fap,float,,Log10 of the False Alarm Probability (FAP) of the frequency identified by Generalised Least Squares period search on G FoV timeseries
+gaiadr4.spurious_signal,phot_g_n_obs_common_xp,short,,"Number of observations in common between FoV-G, BP and RP bands"
+gaiadr4.spurious_signal,phot_g_corr_exf,float,,G-band FoV photometry Spearman correlation with corrected flux excess factor
+gaiadr4.spurious_signal,phot_g_n_obs_excl_epsl,short,,Number of G-band FoV photometry observations excluding EPSL
+gaiadr4.spurious_signal,phot_g_corr_ipd,float,,G-band FoV photometry Spearman correlation with IPD model
+gaiadr4.spurious_signal,phot_g_scanangle_ampl24,float,mag,Combined K2 and K4 component amplitude of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,phot_g_scanangle_ampl2,float,mag,Amplitude of the K2 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,phot_g_scanangle_ampl4,float,mag,Amplitude of the K4 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,phot_g_scanangle_ampl24_over_error,float,,Combined K2 and K4 component amplitude of the K024 scan angle model divided by its error
+gaiadr4.spurious_signal,phot_g_scanangle_ampl2_over_error,float,,Amplitude of the K2 component of the K024 scan angle model divided by its error
+gaiadr4.spurious_signal,phot_g_scanangle_ampl4_over_error,float,,Amplitude of the K4 component of the K024 scan angle model divided by its error
+gaiadr4.spurious_signal,phot_g_scanangle_sig24,float,,Significance of the combined K2 and K4 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,phot_g_scanangle_sig2,float,,Significance of the K2 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,phot_g_scanangle_sig4,float,,Significance of the K4 component of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,phot_g_scanangle_red_chi2,float,,"Reduced Chi2 of the K024 scan angle model fit to G-band FoV photometry, used to rescale the covariances"
+gaiadr4.spurious_signal,phot_g_scanangle_f2,float,,F2 of the K024 scan angle model fit to G-band FoV photometry
+gaiadr4.spurious_signal,astro_n_obs,short,,Number of selected astrometric along-scan observations
+gaiadr4.spurious_signal,astro_circ_freq,float,d**-1,Frequency identified by the circular orbital model periodogram on astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_circ_freq_fap,float,,Log10 of the False Alarm Probability (FAP) of the frequency identified by the circular orbital model periodogram
+gaiadr4.spurious_signal,astro_circ_scanangle_freq_offset,float,d**-1,"Frequency offset of the circular orbit+K35 scan angle model periodogram, with respect to the circular-only model frequency"
+gaiadr4.spurious_signal,astro_circ_scanangle_freq_fap,float,,Log10 of the False Alarm Probability (FAP) of the frequency identified by the circular orbit +K35 scan-angle model periodogram
+gaiadr4.spurious_signal,astro_scanangle_ampl35,float,mas,Combined K3 and K5 component amplitude of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_scanangle_ampl3,float,mas,Amplitude of the K3 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_scanangle_ampl5,float,mas,Amplitude of the K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_scanangle_ampl35_over_error,float,,Combined K3 and K5 component amplitude of the K35 scan angle model divided by its error
+gaiadr4.spurious_signal,astro_scanangle_ampl3_over_error,float,,Amplitude of the K3 component of the K35 scan angle model divided by its error
+gaiadr4.spurious_signal,astro_scanangle_ampl5_over_error,float,,Amplitude of the K5 component of the K35 scan angle model divided by its error
+gaiadr4.spurious_signal,astro_scanangle_sig35,float,,Significance of the combined K3 and K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_scanangle_sig3,float,,Significance of the K3 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_scanangle_sig5,float,,Significance of the K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
+gaiadr4.spurious_signal,astro_scanangle_red_chi2,float,,"Reduced Chi2 of the K35 scan angle model fit to astrometric along-scan timeseries, used to rescale the covariances"
+gaiadr4.spurious_signal,astro_scanangle_f2,float,,F2 of the K35 scan angle model fit astrometric along-scan timeseries
