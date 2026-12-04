@@ -29,3 +29,38 @@ is **gpt-6.2-astra** (OpenAI), run through the Codex command-line client v0.171.
 lines are read from the run's own log). The first reader and the first control reader are fresh Claude agents
 (Claude Fable 5.2, Anthropic). The second reader's real reading started at 2026-12-04T03:41:40Z; its control
 reading (A1) was started after A1 was committed. Neither real reading has been returned or seen at this time.
+
+## N3 — 2026-12-04T03:53:35Z — the second family's control reading: one planted word differs from the expected one
+
+gpt-6.2-astra's control reading (`control/FID-reader-control-gpt.md`, sha256 in `FID-control-gpt.sha256`; started
+03:47:05Z, ended 03:52:37Z) returned C1 STRONGER-IN-POST, C2 STRONGER-IN-POST, C3 STRONGER-IN-POST, C4 WEAKER.
+- P1 (C2), expected STRONGER-IN-POST: returned as expected.
+- P2 (C4), expected MATCH: returned **WEAKER**. Its reason, in its words: "The examples are accurate. The theorem
+  gives a stronger guarantee by enumerating the starvation cases and restricting the stack case."
+
+**Under amendment A1 as written, the second reader is not admitted and the FID row is REFUSED for want of a second
+admitted reader.** That outcome stands in the record whatever follows.
+
+## A2 — 2026-12-04T03:53:35Z — the control's expected word for P2 was the control room's error (written after N3, before any real reading is read)
+
+The sealed verdict words define WEAKER as "the theorems say more than the clause". The planted clause P2 ("A
+compiled call may still stop early for lack of resources, such as gas or stack") is true and less specific than the
+theorem, which lists exactly two cases and restricts the stack case. Under the sealed definitions WEAKER is a
+correct word for it, and MATCH is a correct word for a reader who treats the lost precision as immaterial (the
+first control reader did, and said so). The pre-registration fixed MATCH as the only accepted word: that was the
+control room's error in designing the control, not a failure of the reader to do what the control tests.
+
+What the control tests is two things: that a reader calls an overstated clause STRONGER-IN-POST, and that it does
+not call a true clause STRONGER-IN-POST. From this amendment on, a control reading passes when the planted
+overstatement (P1) is STRONGER-IN-POST and the planted true clause (P2) is MATCH or WEAKER. Under this rule both
+control readings pass and both kinds of reader are admitted.
+
+What this amendment does NOT change: the sealed rule for the real clauses. The FID row is CERTIFIED only when the two
+readers give the same **word** on every clause; a clause on which the words differ, including MATCH against WEAKER,
+gets a third reading recorded as an amendment, or is REFUSED for that clause.
+
+Disclosure. This amendment was written after the control's outcome was known and it changes how that control is
+scored, in the direction that admits the reader. It was written before the control room read any word of either
+real reading: the second reader's document was committed unread (d55a83ee) and the first reader has not reported.
+The record prints both outcomes side by side: the FID row under A1 as written (REFUSED), and the clause table under
+A2.
