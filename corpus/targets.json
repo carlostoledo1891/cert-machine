@@ -1272,6 +1272,15 @@
    "cost": "~1 session of scouting; ~5–7 sessions to build all phases"
   },
   {
+   "id": "verify-gym-root-choice-2026-12",
+   "name": "Square-root interval recognition under question and option swaps",
+   "scouted": "2026-12-03",
+   "verdict": "BUILT — local model and exact replay",
+   "finding": "The fitted SmolLM2-135M-Instruct readout answered 387 of 768 individual choices correctly but passed 0 of 192 complete held-out pairs. It repeated one letter across all four presentations on 159 pairs. Rounding the dividing boundary to one decimal place passed 135 pairs. Learned verification and joint generation/verification have precedents in Cobbe et al. (2021) and Zhang et al. (ICLR 2025).",
+   "next": "Report and replay in experiments/root-choice/. Each pair tests two radicands and both option orders. The model study uses one fit with a frozen backbone.",
+   "cost": "Local Apple Silicon, US$0 in cloud compute"
+  },
+  {
    "id": "verify-gym-2026-10",
    "name": "Verify Gym: an always-evolving training ground on cert-machine's exact grader, first family group BRACKET A CONSTANT (x^x = N roots, k-th roots, polynomial roots), reward = certified decimals beyond the stated bracket (the operator, 2026-10-31: ground first, then model)",
    "verdict": "v0 GROUND BUILT 2026-10-31 (environments/verify_gym, branch lane-verify-gym); NO MODEL trained or scored; training waits for the operator's word and budget (up to US$500)",

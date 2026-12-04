@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage{certmachine}
+\usepackage{graphicx}
+\input{facts.tex}
+\hypersetup{pdftitle={Can a model tell which interval contains a square root?},pdfauthor={Carlos Toledo}}
+\setlength{\emergencystretch}{1em}
+\title{Can a model tell which interval contains a square root?}
+\author{Carlos Toledo}
+\date{3 December 2026}
+\begin{document}
+\begin{center}
+{\LARGE Can a model tell which interval contains a square root?\par}
+\vspace{6pt}{\normalsize Carlos Toledo \quad 3 December 2026\par}
+\end{center}\vspace{7pt}
+\noindent A trained SmolLM2-135M-Instruct readout answered \TrAcc\% of individual A/B questions correctly. Across \TestPairs{} held-out pairs it never answered both square-root questions correctly in both option orders. On \FixedA{} pairs it returned the same letter on all four presentations. Both the aggregate accuracy and the failure mechanism can be read directly from the saved predictions.
+
+\section*{Two radicands, the same intervals}
+The first held-out pair asks about $\sqrt{\ExN}$ and $\sqrt{\ExM}$. Both questions offer $(\ExLo,\ExMid)$ and $(\ExMid,\ExHi)$. Give the lower interval the label A, then swap the labels. The correct sequence for the smaller and larger root is \texttt{ABBA}. The trained model returned \texttt{\ExAnswer}. It tracked the option order in this example, choosing the lower interval for both roots.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & Correct A/B & All four correct & Both intervals written\\
+\midrule
+\Rows
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The writing column counts pairs out of \TestPairs{}. The model had to supply its own endpoints for each root. Both outputs had to be strictly correct and at most as wide as a choice. The question-hidden control received the original options with the radicand removed.
+
+\begin{center}\includegraphics[width=.94\linewidth]{figure.pdf}\end{center}
+\noindent Rounding the shared boundary to the nearest tenth before squaring it solved \Rounded{} pairs. The approximation failed most often when the roots lay close to the boundary. Exact arithmetic solved all \TestPairs{}.
+
+\newpage
+\section*{What the experiment measures}
+Each pair holds the two candidate intervals fixed and changes the integer under the square root. Every prompt has one correct answer. The two roots sit on opposite sides of a common boundary. Independently comparing each squared endpoint with the radicand determines which interval is valid. The generator partitions entire integer parts between training, development and test. Every radicand appears in just one pair. Presentations sharing a root or boundary are deliberately correlated.
+
+Two separate exact graders agreed on all \Labels{} candidate checks and \WrittenGrades{} distinct generated proposals across the three splits. The interface allows the model to write equal endpoints, reverse them, or enclose the wrong value. The exact grader rejects those answers. The writing task gives the integer part and asks for both fractional endpoints to two decimal places, with punctuation supplied. The choice task shows both complete candidate intervals. A difference between the two scores depends on these interfaces.
+
+\section*{Training and inference}
+The base checkpoint and transformer stayed fixed. We trained one shared nonlinear output layer, with \Params{} adjustable weights, to choose a letter and generate endpoint digits. Each pair contributed equal total loss to each task. We used one training seed and selected the final checkpoint after \Steps{} Adam updates. The student chose greedily on every presentation. Each writing decision conditioned on previously generated digits.
+
+The trained model passed \TrainStrict{} training pairs and \DevStrict{} development pairs on choice. During testing, the trained and base checkpoints both passed zero pairs. The paired difference was zero percentage points. Resampling the \Clusters{} held-out integer parts gives a point interval at zero because every observed difference was zero. This interval provides no estimate of how often either model might pass unseen cases under another training run.
+
+\section*{Writing an interval without changing it}
+The trained model wrote an acceptable interval for \WriteRoots{} of \TotalRoots{} fresh roots and passed \WriteHits{} entire pairs. In a follow-up check after scoring, \SameWrites{} pairs received identical written endpoints for both roots. Both successful pairs were among them. We then selected a fixed interval using only training accuracy. Always writing the fractional endpoints $.\FixedLo$ and $.\FixedHi$ enclosed \FixedRoots{} test roots and passed \FixedPairs{} pairs. A written success can occur even when the answer stays fixed as the question changes.
+
+\section*{Reproduction}
+The PDF attachment contains the protocol, data, weights, predictions and both graders. One CPU command reconstructs the primary scores. The README gives the command for the follow-up diagnostic and the instructions for an independent refit. Learned model verification and joint training for selection and writing have precedents in \href{https://openai.com/index/solving-math-word-problems/}{Cobbe et al.} and \href{https://arxiv.org/abs/2408.15240}{Zhang et al.}
+
+\vfill
+\noindent\footnotesize Carlos Toledo, independent researcher. AI assistance contributed to implementation and exposition. Exact decisions concern the submitted intervals. Statistical summaries describe this benchmark and checkpoint. Machine-derived and not peer-reviewed.
+\end{document}
