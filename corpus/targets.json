@@ -1272,12 +1272,21 @@
    "cost": "~1 session of scouting; ~5–7 sessions to build all phases"
   },
   {
+   "id": "verify-gym-recovered-supervision-2026-12",
+   "name": "Training on verified bounds assembled from two refuted answers",
+   "scouted": "2026-12-03",
+   "verdict": "BUILT — matched local training pilot",
+   "finding": "Recovered labels were available for 113 of 120 problems. On 288 fresh problems at three paired seeds, mixed training earned precision on 4/864 attempts and whole answers on 3/864. Both arms earned precision on 0/360 familiar prompts. The direction of transfer remains unresolved.",
+   "next": "Page, paper and share image on /reports/recovered-supervision.html. Protocol, weights, predictions and CPU replay in experiments/recovered-supervision/.",
+   "cost": "Local Apple Silicon, US$0 in cloud compute"
+  },
+  {
    "id": "verify-gym-root-choice-2026-12",
    "name": "Square-root interval recognition under question and option swaps",
    "scouted": "2026-12-03",
    "verdict": "BUILT — local model and exact replay",
    "finding": "The fitted SmolLM2-135M-Instruct readout answered 387 of 768 individual choices correctly but passed 0 of 192 complete held-out pairs. It repeated one letter across all four presentations on 159 pairs. Rounding the dividing boundary to one decimal place passed 135 pairs. Learned verification and joint generation/verification have precedents in Cobbe et al. (2021) and Zhang et al. (ICLR 2025).",
-   "next": "Report and replay in experiments/root-choice/. Each pair tests two radicands and both option orders. The model study uses one fit with a frozen backbone.",
+   "next": "Page, paper and share image on /reports/root-choice.html. Replay in experiments/root-choice/. Each pair tests two radicands and both option orders. The model study uses one fit with a frozen backbone.",
    "cost": "Local Apple Silicon, US$0 in cloud compute"
   },
   {

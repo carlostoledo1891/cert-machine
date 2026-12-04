@@ -21,16 +21,18 @@ METHODS = [('base','Base model'), ('trained','Trained model'), ('hidden','Questi
 
 def chart(record, work):
     held = record['by_split']['test']
+    register = json.loads((ROOT/'kits/warrant-mpl/warrant_mpl/register.json').read_text())['tokens']
+    ink = {name: entry['hex'] for name,entry in register.items()}
     fig, ax = plt.subplots(figsize=(7.1,3.4))
     fig.subplots_adjust(left=.12,right=.97,top=.76,bottom=.24)
-    fig.text(.055,.95,'When does the choice change with the root?',fontsize=15,weight='bold',va='top')
+    fig.text(.055,.95,'Square-root choices by distance from the boundary',fontsize=15,weight='bold',va='top')
     fig.text(.055,.84,'Share of held-out pairs correct for both roots in both option orders',fontsize=10)
-    colors = ('#24566b','#835525')
+    colors = (ink['ink'],ink['ink-3'])
     for (key,label),color,marker,offset in zip([METHODS[1],METHODS[3]],colors,['o','s'],[-.04,.04]):
         vals=[held[band][key] for band in BANDS]
         x=[i+offset for i in range(3)]
         y=[s['choice_pairs']/s['pairs'] for s in vals]
-        ax.plot(x,y,color=color,marker=marker,lw=2,markersize=7,label=label,clip_on=False)
+        ax.plot(x,y,color=color,marker=marker,linestyle='none',markersize=7,label=label,clip_on=False)
         for i,rate,s in zip(x,y,vals):
             dy=-14 if rate>.88 else 8
             ax.annotate(f"{s['choice_pairs']}/{s['pairs']}",(i,rate),xytext=(0,dy),
@@ -40,9 +42,9 @@ def chart(record, work):
     ax.set_xlabel('Root distance from the dividing boundary',labelpad=5)
     ax.yaxis.set_major_formatter(PercentFormatter(1,decimals=0))
     ax.spines[['left','right','top']].set_visible(False)
-    ax.spines['bottom'].set_color('#a9afb1')
+    ax.spines['bottom'].set_color(ink['guide'])
     ax.tick_params(length=0,pad=5)
-    ax.grid(axis='y',color='#d4dadd',lw=.7)
+    ax.grid(axis='y',color=ink['grid'],lw=.7)
     ax.set_axisbelow(True)
     ax.legend(loc='center left',bbox_to_anchor=(.54,.43),frameon=True,facecolor='white',edgecolor='none',fontsize=9)
     fig.savefig(work/'figure.pdf',metadata={'Title':'Paired square-root recognition by distance'})

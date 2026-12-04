@@ -8,6 +8,7 @@ const T = require('../design/template.js');
 const CH = require('../design/charts.js');
 const OG = require('./build-og-report.js');
 
+const V = require('./lib/verify-gym-reports.js');
 const root = path.resolve(__dirname, '..');
 const record = 'corpus/verify-gym/interval-recovery.json';
 const data = JSON.parse(fs.readFileSync(path.join(root, record)));
@@ -74,10 +75,10 @@ const page = [C.header({ eyebrow: 'cert-machine · evaluation', title,
   C.figure({ hero: true, svgRaw: chart, svgNarrowRaw: recoveries(350, true), record,
     caption: 'Each batch is one model answering the same problem. A verified range earns zero credit when it fails to gain a full digit of precision.',
     stop: 'the counts disagree with the individual batches or a recovery draws both ends from one rejected answer' }),
-  C.scope('This is a retrospective replay of three kinds of root problem. The rule was chosen after inspecting the archive. A fixed arithmetic solver scored higher overall. Learning from the recovered answers remains untested.'),
+  C.scope('This is a retrospective replay of three kinds of root problem. The rule was chosen after inspecting the archive. A fixed arithmetic solver scored higher overall. The follow-up training study tests whether a small model can learn from these bounds.'),
   C.tldr({ findingRaw: 'The recoveries cover ' + a.distinct_recovered + ' distinct problems. Several models missed the same problem.',
     mechanismRaw: 'Keep the highest verified lower bound and the lowest verified upper bound for the same root. Check the resulting range again.',
-    checkRaw: pdf + ' · ' + json })];
+    checkRaw: V.assets('interval-recovery') })];
 
 const dec = q => ratio(q).toFixed(5);
 const span = s => dec(s.lo) + ' to ' + dec(s.hi);
@@ -118,6 +119,7 @@ page.push(C.section({ id: 'evidence', title: 'How far the result travels', bodyR
     link('https://arxiv.org/abs/2110.14168','Training Verifiers') + ' · ' + link('https://aclanthology.org/2023.acl-long.792/','LLM-Blender') + ' · ' +
     link('https://arxiv.org/abs/2606.29938','LatentRevise') + ' · ' + link('https://arxiv.org/abs/2611.19064','Pareto rankings') + '.') +
   '</details>' + C.pRaw(pdf + ' · ' + json + '.') }));
+page.push(V.related('interval-recovery'));
 const html = T.render({ title: title + ' · cert-machine', path: rel,
   desc: finding + ' A replay on root problems compares the result with picking the best whole answer and with exact bisection.',
   og: { image: '/og-interval-recovery.png', alt: OG.alt('interval-recovery') }, bodyRaw: page.join('\n'),

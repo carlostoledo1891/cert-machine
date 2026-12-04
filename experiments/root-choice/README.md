@@ -1,4 +1,6 @@
-# Can a model tell which interval contains a square root?
+# A letter preference in square-root interval choices
+
+[Report page](https://carlostoledo.co/reports/root-choice.html) · [Paper (PDF)](https://carlostoledo.co/reports/root-choice.pdf) · [Share image (PNG)](https://carlostoledo.co/og-root-choice.png)
 
 The trained model answered **387 of 768 individual A/B prompts correctly (50.4%)**. It passed **0 of 192 held-out pairs** when both roots had to be identified in both option orders. On 159 pairs it returned the same letter on every presentation. A small arithmetic baseline that rounded the boundary to one decimal place passed 135 pairs. Exact arithmetic passed all 192.
 

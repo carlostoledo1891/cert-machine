@@ -1,4 +1,6 @@
-# Can a small model learn from two wrong answers?
+# Training on recovered bounds yielded few precise answers
+
+[Report page](https://carlostoledo.co/reports/recovered-supervision.html) · [Paper (PDF)](https://carlostoledo.co/reports/recovered-supervision.pdf) · [Share image (PNG)](https://carlostoledo.co/og-recovered-supervision.png)
 
 A lower bound from one rejected answer and an upper bound from another can form a correct interval. We trained a small model to produce the resulting answers and compared it with an identical model trained entirely on accepted answers. The mixed model earned a digit of precision on 4 of 864 fresh attempts. The whole-answer model did so on 3 of 864. The paired difference was **+0.12 percentage points**, with a descriptive 95% interval from **−0.35 to +0.69 points**. These counts cover 288 distinct problems evaluated once per model at each of three paired seeds.
 

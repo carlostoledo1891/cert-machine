@@ -1,5 +1,7 @@
 # Verified bounds from rejected Verify Gym answers
 
+[Report page](https://carlostoledo.co/reports/interval-recovery.html) · [Paper (PDF)](https://carlostoledo.co/reports/interval-recovery.pdf) · [Share image (PNG)](https://carlostoledo.co/og-interval-recovery.png)
+
 A retrospective replay of 6,720 archived Verify Gym replies. Seven models each attempted the same 120 prompts eight times. Of the 63 model–problem groups with no verified complete answer, 55 yielded positive precision credit from the stated sides of two refuted replies. The four-page report gives the per-model and per-family results, the simple baselines and the uncertainty calculation.
 
 ## Replay

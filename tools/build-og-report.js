@@ -19,7 +19,36 @@ const crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..');
 const MAX = 300 * 1024;
 
+// On the training card both columns begin with the same verified range. In the lower
+// cell a second verified range has two independently sourced ends. The choice card
+// swaps the long and short ranges while the model keeps choosing the left position.
+function intervalStudyCard(key, alt, draw) {
+  const W = require('../playground/warrant.js');
+  const P = require('../design/print/tokens.js');
+  const route = '/reports/' + key + '.html';
+  const title = require('../design/titles.js').entryFor(route).title;
+  const ink = P.hex('--ink'), paper = P.hex('--paper');
+  const style = '--ink:' + ink + ';--ink-2:' + P.hex('--ink-2') + ';--ink-3:' + P.hex('--ink-3') + ';';
+  const range = (x, y, length, standing = W.DECIDED) =>
+    '<path d="M' + x + ' ' + y + 'h' + length + '" ' + W.attrs(standing, { width: 4 }) + '/>' +
+    [x,x+length].map(cx => '<circle cx="' + cx + '" cy="' + y + '" r="9" fill="' + paper + '" stroke="' + ink + '" stroke-width="3"/>').join('');
+  const guide = (x, y, height) => '<path d="M' + x + ' ' + y + 'v' + height + '" fill="none" stroke="' + P.hex('--guide') + '" stroke-dasharray="' + P.GUIDE.dash + '"/>';
+  const pick = (x, y) => '<rect x="' + x + '" y="' + y + '" width="300" height="85" rx="7" fill="none" ' + W.attrs(W.COMPUTED, { width: 3 }) + '/>';
+  return { art: true, theme: 'light', title, path: route, eyebrow: 'Carlos Toledo · Verify Gym', alt,
+    svgRaw: '<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="' + alt + '" style="position:absolute;left:0;top:0;' + style + '">' + draw({ range, guide, pick, W }) + '</svg>' };
+}
+
 const CARDS = {
+  'recovered-supervision': intervalStudyCard('recovered-supervision',
+    'Two columns share the same upper interval. Below, a whole training interval faces a range assembled from two proposed ends.',
+    ({ range, guide, W }) => range(205,218,276) + range(720,218,276) + range(231,398,225) +
+      range(687,320,94,W.COMPUTED) + range(927,320,92,W.COMPUTED) +
+      guide(687,332,56) + guide(1019,332,56) + range(687,398,332)),
+  'root-choice': intervalStudyCard('root-choice',
+    'A long interval and a short interval trade places in the second row. A dashed frame marks the model choosing the left position both times.',
+    ({ range, pick }) => range(250,242,208) + range(780,242,92) + range(308,395,92) +
+      range(722,395,208) + pick(204,199) + pick(204,352)),
+
   'interval-recovery': {
     art: true, theme: 'light', eyebrow: 'Carlos Toledo · Verify Gym',
     title: 'Verified bounds from rejected Verify Gym answers', path: '/reports/interval-recovery.html',

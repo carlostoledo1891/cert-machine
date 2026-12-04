@@ -21,6 +21,7 @@ const SITE = path.join(ROOT, 'site');
 const C = require(path.join(ROOT, 'design', 'components.js'));
 const G = require(path.join(ROOT, 'design', 'grammar.js'));
 const TPL = require(path.join(ROOT, 'design', 'template.js'));
+const TITLES = require(path.join(ROOT, 'design', 'titles.js'));
 
 /* set when the public repo exists; the landing's "code" link points here */
 const GITHUB = 'https://github.com/carlostoledo1891/cert-machine';
@@ -429,6 +430,16 @@ const REPORTS = [
     n: (() => { const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'certs', 'intmul-audit.json'), 'utf8')), g = P.Q1['google-cmu'], c = P.Q1.community;
       if (g.word !== 'CERTIFIED' || c.word !== 'REFUSED' || g.acceptedBy.length !== 3 || c.conLeche.word !== 'STOPPED') fail('the intmul card would misstate its record');
       return g.acceptedBy.length + ' checkers accept one proof · the other REFUSED on memory · ' + P.amendments.count + ' amendments declared'; })() },
+  { g: 'ai', f: 'recovered-supervision.html', k: 'Verify Gym · learning from recovered bounds',
+    title: TITLES.entryFor('/reports/recovered-supervision.html').title,
+    desc: 'A matched training run compares recovered bounds with accepted whole answers, then checks what the model learned on its own training questions.',
+    n: (() => { const { whole, mixed } = require('../experiments/recovered-supervision/results.json').by_arm;
+      return mixed.useful + ' successes with recovered bounds · ' + whole.useful + ' with whole answers · ' + whole.attempts + ' attempts per condition'; })() },
+  { g: 'ai', f: 'root-choice.html', k: 'Verify Gym · choosing a square-root interval',
+    title: TITLES.entryFor('/reports/root-choice.html').title,
+    desc: 'A pair of nearby square roots needs different answers. Swapping the two options reveals when a model keeps returning the same letter.',
+    n: (() => { const { trained, rounded } = require('../experiments/root-choice/results.json').by_split.test.all;
+      return trained.choice_pairs + ' of ' + trained.pairs + ' pairs solved by the model · ' + rounded.choice_pairs + ' by rounded arithmetic'; })() },
   { g: 'ai', f: 'interval-recovery.html', k: 'Verify Gym · verified bounds from rejected answers',
     title: 'Verified bounds from rejected Verify Gym answers',
     desc: 'Two rejected answers to the same root problem can each supply one correct bound. The replay checks how often those bounds give a tighter range.',
@@ -1052,7 +1063,6 @@ const oai = (() => {
    outside; the method in four sentences; who, and an address. Every number is read from the record that decided
    it, and each record gate below refuses the page when a record stops saying what the page says. The previous
    landing (4,550 words, fourteen sections, the engine as the headline) is in git before this date. */
-const TITLES = require(path.join(ROOT, 'design', 'titles.js'));
 const REFRESH = require(path.join(ROOT, 'design', 'refresh.js'));
 const seriesCount = (id) => TITLES.entries().filter((r) => r.series === id).length;
 
@@ -2160,11 +2170,22 @@ put('robots.txt', Buffer.from('User-agent: *\nAllow: /\nSitemap: https://carlost
 put('machine/index.html', Buffer.from(TPL.render({ title: 'Method', bodyRaw: methodBody, footRaw: methodFoot, path: '/machine/',
   desc: 'How a claim becomes a certificate: claims over boxes, the three verdicts and their witnesses, the exact and outward-rounded arithmetic, the certifiers, the verification discipline, the glossary, the errata and the citation.' })));
 put('machine/log.html', Buffer.from(REFRESH.refresh(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), '/machine/log.html')));
-put('reports/interval-recovery.pdf', fs.readFileSync(path.join(ROOT, 'experiments/interval-recovery/interval-recovery.pdf')));
-put('reports/interval-recovery.json', fs.readFileSync(path.join(ROOT, 'corpus/verify-gym/interval-recovery.json')));
+for (const k of require('./lib/verify-gym-reports.js').keys) {
+  const card = fs.readFileSync(path.join(ROOT, 'experiments', k, 'x-figure.png'));
+  const receipt = require('../design/assets/og-' + k + '.json');
+  if (receipt.sha256 !== require('crypto').createHash('sha256').update(card).digest('hex') ||
+      receipt.title !== TITLES.entryFor('/reports/' + k + '.html').title ||
+      !receipt.art || receipt.theme !== 'light' || receipt.width !== 1200 || receipt.height !== 630) {
+    fail('the Verify Gym share image or its receipt disagrees with the report: ' + k);
+  }
+  put('og-' + k + '.png', card);
+  const study = path.join(ROOT, 'experiments', k);
+  put('reports/' + k + '.pdf', fs.readFileSync(path.join(study, k + '.pdf')));
+  put('reports/' + k + '.json', fs.readFileSync(path.join(study, 'results.json')));
+}
 put('og-verify.png', fs.readFileSync(path.join(ROOT, 'design', 'assets', 'og-verify.png')));   /* /verify/'s share card: its hero chart, rendered 2026-10-31 (the operator: "a nice OG, very visually catching") */
 /* the reports' own share cards (tools/build-og-report.js, 2026-11-03: a shared report must not carry the landing's card) */
-for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'interval-recovery', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }
+for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }
 console.log('contact card: ' + (require(path.join(ROOT, 'design', 'contact.js')).enabled() ? 'on (design/contact.js holds a Web3Forms key)'
   : 'off, every trigger a mailto: (no Web3Forms key in design/contact.js)'));
 put('verify/index.html', Buffer.from(TPL.render({ title: 'Verify · Don’t take the AI’s word for it', bodyRaw: verifyBody, footRaw: verifyFoot, cssRaw: verifyCss, path: '/verify/',

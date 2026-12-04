@@ -43,15 +43,11 @@ sha256 6a51a86f…), written after the run folder (37c04351) and the desk's cont
 
 ## In hand
 
-**Verify Gym square-root choice.** The completed local pilot and portable replay are in `experiments/root-choice/`. The trained readout scored 387/768 individual choices and 0/192 complete pairs on held-out integer parts. The rounded-boundary baseline passed 135/192.
-
-**Verify Gym interval recovery** (the other model's session, on his branch `research/interval-recovery`). MERGED into
-main and PUBLISHED on his word, 4 Dec 2026, 00:50 UTC: `/reports/interval-recovery.html` (listed in the reports
-index and the sitemap), with its PDF, its JSON and its share card, all answering 200. `make test` on the merged
-tree: 258 batteries, 248 green, 10 skipped, 0 red. The X post for it is HIS and stays a local draft. The
-"superseded claim" its release check saw on `reports/weight-space-programming.html` was this desk's wrong status
-word in `corpus/targets.json` (fixed: the weight-edit row leads with DONE).
-
+**Verify Gym portfolio.** Three related studies each have a report page, a LaTeX paper with replay, and a light share image. The pages link to one another and to their machine-readable results.
+- [Interval recovery](/reports/interval-recovery.html) recovered precision in 55 of 63 teacher–problem batches with no verified whole answer.
+- [Recovered supervision](/reports/recovered-supervision.html) scored 4/864 for mixed training and 3/864 for whole answers. Each condition scored 0/360 on its own training questions.
+- [Square-root choice](/reports/root-choice.html) scored 387/768 on individual choices and 0/192 on complete pairs. Rounded arithmetic solved 135/192.
+- Sources and replays are in the corresponding `experiments/` folders. The X draft for the first study stays private.
 
 **Gaia DR4, the black holes** (ESA's release of 2 Dec 2026; the operator's go on the scout and then "Go on the black
 holes", 3 Dec). IN HAND, about a third built; no pod, US$0.

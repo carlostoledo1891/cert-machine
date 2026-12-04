@@ -871,10 +871,10 @@ a.ccd-btn:hover{border-color:var(--ink)}
   </div>
   <figcaption data-record="corpus/verify-gym/interval-recovery.json@c1a5d4e01d05" data-stop>Each batch is one model answering the same problem. A verified range earns zero credit when it fails to gain a full digit of precision.<span class="fig-rec">Record: <span class="m">corpus/verify-gym/interval-recovery.json</span> · sha256 c1a5d4e01d05</span><span class="fig-stop">The build refuses this figure if the counts disagree with the individual batches or a recovery draws both ends from one rejected answer.</span></figcaption>
 </figure></div>
-<p class="scope">This is a retrospective replay of three kinds of root problem. The rule was chosen after inspecting the archive. A fixed arithmetic solver scored higher overall. Learning from the recovered answers remains untested.</p>
+<p class="scope">This is a retrospective replay of three kinds of root problem. The rule was chosen after inspecting the archive. A fixed arithmetic solver scored higher overall. The follow-up training study tests whether a small model can learn from these bounds.</p>
 <div class="col"><div class="note">
   <span class="lab">tl;dr</span>
-<ul class="plain"><li><b>The finding.</b> The recoveries cover 45 distinct problems. Several models missed the same problem.</li><li><b>The mechanism.</b> Keep the highest verified lower bound and the lowest verified upper bound for the same root. Check the resulting range again.</li><li><b>Check it.</b> <a href="/reports/interval-recovery.pdf">Technical report and replay instructions (PDF)</a> · <a href="/reports/interval-recovery.json">Results for every model and task (JSON)</a></li></ul>
+<ul class="plain"><li><b>The finding.</b> The recoveries cover 45 distinct problems. Several models missed the same problem.</li><li><b>The mechanism.</b> Keep the highest verified lower bound and the lowest verified upper bound for the same root. Check the resulting range again.</li><li><b>Check it.</b> <a href="/reports/interval-recovery.pdf">Paper and replay (PDF)</a> · <a href="/og-interval-recovery.png">Share image (PNG)</a> · <a href="/reports/interval-recovery.json">Results (JSON)</a></li></ul>
 </div></div>
 <section class="col" id="example">
   <div class="sec-head">
@@ -923,6 +923,12 @@ a.ccd-btn:hover{border-color:var(--ink)}
     <h2>How far the result travels</h2>
   </div>
 <p>With AI assistance, I rechecked 6,720 archived replies from 7 models on the same 120 problems. Python and JavaScript agreed on 7,329 distinct task and endpoint pairs.</p><details class="more"><summary>Task mix, uncertainty and prior work</summary><p>Among the 15 batches where all replies were explicitly refuted, 14 yielded precision credit. Across all misses, the rate was 87.3%. Resampling tasks within each family gave a descriptive 95% interval of 79.7% to 94.8%. All model results for a task stayed together on each draw. The models and replies stayed fixed.</p><p>Earlier work learned to rank whole solutions or fuse several answers. Recent work also uses failures to train a model. Here, two existing bounds suffice when their directions can be checked independently. <a href="https://arxiv.org/abs/2110.14168">Training Verifiers</a> · <a href="https://aclanthology.org/2023.acl-long.792/">LLM-Blender</a> · <a href="https://arxiv.org/abs/2606.29938">LatentRevise</a> · <a href="https://arxiv.org/abs/2611.19064">Pareto rankings</a>.</p></details><p><a href="/reports/interval-recovery.pdf">Technical report and replay instructions (PDF)</a> · <a href="/reports/interval-recovery.json">Results for every model and task (JSON)</a>.</p>
+</section>
+<section class="col" id="related">
+  <div class="sec-head">
+    <h2>Related Verify Gym studies</h2>
+  </div>
+<p><a href="/reports/recovered-supervision.html">Training on recovered bounds yielded few precise answers</a> · <a href="/reports/root-choice.html">A letter preference in square-root interval choices</a></p>
 </section>
 
 </div>
