@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage{certmachine}
+\input{facts.tex}
+\hypersetup{pdftitle={Can a small model learn from two wrong answers?},pdfauthor={Carlos Toledo}}
+\setlength{\emergencystretch}{1em}
+\title{Can a small model learn from two wrong answers?\\[3pt]
+\large A matched-budget training experiment on Verify Gym roots}
+\author{Carlos Toledo}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\noindent One proposed interval can fall below a root and another can sit above it. The lower endpoint from the first and the upper endpoint from the second can still enclose the root. An earlier Verify Gym study recovered such intervals from archived answers. Here we ask whether those intervals help a small model generate a more precise answer on its first try.
+
+\section*{One additional success in \ArmN{} attempts}
+We trained two versions of SmolLM2-135M-Instruct and tested each on the same \FreshN{} new problems at each of \SeedN{} paired random seeds. A success required a verified interval that gained at least one decimal digit of precision over the supplied interval. The mixed training condition succeeded on \MixedHit{} attempts and the whole-answer condition on \WholeHit{}. Their paired difference was $\DeltaPP$ percentage points. The descriptive 95\% interval was $[\LowPP,\,\HighPP]$. The observed difference is consistent with either direction.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Training or reference & Attempts & Contains root & Gains precision\\
+\midrule
+\OutcomeRows
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The models generated one answer without feedback. Bisection used the exact verifier to choose successive bounds, up to a fixed step limit. It earned precision on every fresh problem.
+
+\section*{What a failed answer looked like}
+In the whole-answer arm, \WholeEqual{} fresh outputs gave identical endpoints and \WholeReverse{} put the larger endpoint first. In the mixed arm, the corresponding counts were \MixedEqual{} and \MixedReverse{}. In each arm, another \WholeFalse{} intervals had the endpoints in order but missed the root. Even an interval that contains the root can be too wide to earn a digit.
+
+After scoring, we gave the sealed models their original training questions and decoded them in exactly the same way. Each condition earned precision on \TrainHit{} of \TrainAttempts{} attempts, although every training target earned precision. The learner struggled even on familiar prompts. A stronger student or a different output representation could give a different answer to the research question.
+
+\newpage
+\section*{What the two students actually saw}
+The source archive contains \ArchiveN{} replies from \Teachers{} teachers on \TrainN{} problems. In each epoch, both arms saw the same accepted answer to every problem. We changed the second answer on \Matches{} problems. The whole-answer model received another accepted answer. The mixed model received a new lower and upper pair from two different refuted replies by the same teacher. The replacement was absent from the accepted pool after rounding and earned exactly the same precision credit as the whole answer it replaced. In \NoHit{} cases the contributing teacher had no certified whole answer on that task.
+
+For example, a training problem asked for the seventh root of \ExampleN{} between \StartLo{} and \StartHi{}. The starting interval was divided into \Grid{} equal steps. Both models saw the index pair \texttt{\SharedEx}. For the other exposure, the whole-answer model saw \texttt{\WholeEx} and the mixed model saw \texttt{\MixedEx}. Each of those alternatives earned \ExGain{} digits. Training supplied the same prompt with each target. Two independent graders checked all \Labels{} distinct problem--label pairs.
+
+\section*{Fit and evaluation}
+The transformer was frozen. We trained a rank-\Rank{} update to the ten digit logits with \Params{} adjustable weights. Each fit used \Examples{} examples, \Tokens{} nonpadding tokens, \Digits{} supervised digits and \Steps{} optimizer steps. Within each seed pair we held the prompt order and initialization fixed. Eight digits were generated greedily with a supplied separator. No retry or numerical solver was available to the student.
+
+Mean normalized precision was \WholeScore{} for whole-answer training and \MixedScore{} for mixed training. This score divides the number of verified digits gained by the family cap.\par
+The fresh split included \FamilyN{} new instances of each of three task families. For integer roots, polynomial roots and $x^x=N$, respectively, whole-answer training produced \WholeFamilies{} successes and mixed training produced \MixedFamilies{}. The number of paired attempts won outright was \Wins{} for the mixed model and \Losses{} for the whole-answer model. The remaining \Ties{} pairs tied.
+
+The bootstrap resampled tasks within each family \Draws{} times, keeping every prediction on each sampled task together. The interval conditions on the training seeds. The protocol was frozen locally before training. The raw fresh predictions were saved before grading. The training-prompt check was added after the primary analysis.
+
+\section*{Reproduction}
+The PDF attachment includes the prediction files, fitted weights, both exact graders and the CPU replay. Follow the attached README to recompute the reported scores. The original archive and the base checkpoint are described in the \href{https://carlostoledo.co/reports/interval-recovery.html}{Verify Gym recovery study} and the \href{https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct}{SmolLM2 model card}.
+
+\vfill
+\noindent\footnotesize Carlos Toledo, independent researcher. This study used substantial AI assistance for implementation and exposition. Interval verdicts were checked in Python and JavaScript. The uncertainty interval is a statistical estimate. Machine-derived and not peer-reviewed.
+\end{document}
