@@ -64,3 +64,25 @@ scored, in the direction that admits the reader. It was written before the contr
 real reading: the second reader's document was committed unread (d55a83ee) and the first reader has not reported.
 The record prints both outcomes side by side: the FID row under A1 as written (REFUSED), and the clause table under
 A2.
+
+## N4 — 2026-12-04T03:56:39Z — the two readings compared (both documents were committed first: d55a83ee, 771d794b)
+
+Words, first reader (Claude Fable 5.2) / second reader (gpt-6.2-astra):
+F1 STRONGER-IN-POST / STRONGER-IN-POST · F2 **MATCH / STRONGER-IN-POST** · F3 STRONGER-IN-POST / STRONGER-IN-POST ·
+F4 STRONGER-IN-POST / STRONGER-IN-POST · F5 STRONGER-IN-POST / STRONGER-IN-POST · F6 STRONGER-IN-POST /
+STRONGER-IN-POST · F7 MATCH / MATCH · F8 STRONGER-IN-POST / STRONGER-IN-POST · F9 STRONGER-IN-POST /
+STRONGER-IN-POST · F10 **MATCH / STRONGER-IN-POST** · F11 MATCH / MATCH · F12 MATCH / MATCH · F13 STRONGER-IN-POST /
+STRONGER-IN-POST · F14 STRONGER-IN-POST / STRONGER-IN-POST.
+
+The same word on 12 of the 14 clauses; different words on F2 and F10. By the sealed rule the FID row is not
+CERTIFIED as a whole, and F2 and F10 each need a third reading or are REFUSED.
+
+## A3 — 2026-12-04T03:56:39Z — the third readings for F2 and F10 (written before either reader's reasons on those two clauses were read by the control room for the purpose of choosing a reader)
+
+The sealed rule asks for "a third reading" and names no reader. One third reader of either family would be expected
+to lean with its own family's first reading. So two third readings are taken, one fresh Claude agent (Fable 5.2)
+and one fresh gpt-6.2-astra, each on `third/READER-BRIEF.md` (the sealed brief cut down to clauses F2 and F10 and
+the post's lines [5] and [6]; nothing else changed), neither seeing any earlier reading. A clause takes a word only
+if both third readings give the same word; that word is then the clause's word, with the count of readers on each
+side printed. If the two third readings differ, the clause is REFUSED. This is stricter than the sealed rule, never
+looser.
