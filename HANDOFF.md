@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-04 10:51 UTC.
+Updated 2026-12-04 12:04 UTC.
 
 **START HERE (handoff of 4 Dec, written at the operator's "Handoff to continue next session").** Four answers he gave
 in the popup on 4 Dec, and where each stands:
@@ -108,15 +108,24 @@ holes", 3 Dec). BUILT, RECORDED AND LISTED; no pod, US$0. What is owed is in STA
 **HOL4 lane** (his word, 4 Dec: "build a lane for HOL4 work"). The plan, its order and the scout's pins are the
 private note `notes/hol4-lane-2026-12-04/LANE.md`; six rows are in `corpus/targets.json` (`node tools/targets.js
 hol4`, `… vyper`). Nothing has been pushed or sent to another repository.
-- H0, the follow-up to pull request #2228: OPENED as HOL pull request #2255 (4 Dec 03:37 UTC, on his word "Open it
-  for me now"), head a248d1fd on his fork's branch `real-sigma-double-sums`. Two of the five local double-sum lemmas
-  were instances of `SUM_SWAP_COUNT` and `SUM_RMUL` and are deleted; three are exported from `real_sigma`
-  (`SUM_SUM_LE`, `SUM_SUM_EQ`, `SUM_SUM_DELTA`); the two `diagdom` statements print identically. Built at develop
-  2443bfb09 (`bin/build -F` in `~/Projects/HOL-pr`); selftests not run. CI's four builds were pending and the thread
-  had no comment at 04:10 UTC: read them first next session (`gh pr checks 2255 --repo HOL-Theorem-Prover/HOL`). The
-  texts are in `hol4/delta3/upstream/pr-followup/` (untracked). Any reply on the thread is his.
-- H0b, before anything links to it: `/delta3-hol4/` still says "ready for review" and `certs/delta3-hol4.json` does
-  not exist (both in "Owed").
+- H0, the follow-up to pull request #2228: OPEN as HOL pull request #2255 (4 Dec 03:37 UTC, on his word "Open it
+  for me now"), on his fork's branch `real-sigma-double-sums`. Two of the five local double-sum lemmas were instances
+  of `SUM_SWAP_COUNT` and `SUM_RMUL` and are deleted; three are exported from `real_sigma` (`SUM_SUM_LE`,
+  `SUM_SUM_EQ`, `SUM_SUM_DELTA`); the two `diagdom` statements print identically.
+  - CI failed ONE of four builds on the first commit (a248d1fd): the experimental kernel, at `dd_lower`. Cause: two
+    proof steps named bound variables, and that kernel names one of them `j'`. The fix (3a892c6e0, pushed 4 Dec
+    about 11:45 UTC on his word "Push the fix, no comment") makes both steps name-independent; both full builds
+    passed here first (`bin/build --expk` in `~/Projects/HOL-pr-expk`, `bin/build --stdknl -F` in
+    `~/Projects/HOL-pr`). CI was rerunning, all four pending, at 11:57 UTC: READ IT FIRST next session
+    (`gh pr checks 2255 --repo HOL-Theorem-Prover/HOL`). Not built here: Moscow ML and the logging kernel.
+  - LESSON: build a HOL change under `--expk` as well as the standard kernel before opening anything; a proof
+    that refers to a variable introduced by matching by its name is fragile there.
+  - The texts and both patches are in `hol4/delta3/upstream/pr-followup/` (untracked). Any reply on the thread is
+    his. The second worktree `~/Projects/HOL-pr-expk` (0.6 GB) can be removed once the pull request is merged.
+- H0b: DONE for the page (his pick, 4 Dec). `/delta3-hol4/` says the first pull request was merged on 3 December
+  2026 (the step's text and the change log, each dated; not an event of the day's timeline, which draws by clock
+  time). `tools/delta3-hol4-live-records.js` gained the merged state, read from a dated line of the private work
+  log. STILL OWED: the shelf record `certs/delta3-hol4.json` does not exist.
 - H1 stage A, the Vyper compiler theorem read from outside (his go in the popup, 4 Dec): DONE. The reading is
   recorded and the page `/vyper-compiler-reading/` is LIVE AND UNLISTED on his word (popup, 4 Dec: "Push it live,
   unlisted"): in no sitemap, index or hub (`tools/build-vyper-reading-page.js`, reading only the record; tables
@@ -140,8 +149,9 @@ hol4`, `… vyper`). Nothing has been pushed or sent to another repository.
     the check SKIPS that part on a machine without the clone). Mechanical rows: the post's counts beside 10,557
     script files, 2,982,694 lines, 89,122 Theorem lines, 9,200 Definition lines; 465 fixtures beside 625 `.hex`
     files; the twelve upstream numbers and the five theorem names all exist.
-  - NEXT, all his: read the page; a private note to the proof's authors before it is listed or posted (not
-    drafted, he has not asked; the frame is "your post read against your dossier"); then whether it is listed.
+  - NEXT, all his: read the page; send the private note to the proof's authors before it is listed or posted
+    (DRAFTED on his word, not sent: `outreach/sequent-2026-11/EMAIL-reading-2026-12-04.md`, git-ignored; one date
+    for him to fill; re-read their main branch for the stale comment before sending); then whether it is listed.
     Owed by the desk on the day it is listed: the sitemap and the audits lede, and a share card (it has none).
   - The seals' OpenTimestamps proofs are pending until `ots upgrade`.
 - H1 stage B, a mutation run and a build: NOT STARTED; needs his word on rule 12 (their proof scripts are code) and
@@ -299,7 +309,7 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
 
 ## Waiting on others
 
-- grh-lean issue #8747 (no reply) · HOL4 pull request #2228: MERGED into `develop` on 3 Dec 2026, 22:47 UTC, by the maintainer (merge commit 9d6f03c1); the theory keeps the name `diagdom`, and a rename is open "if you do follow up". Its row is in `corpus/recognition.json` (4 Dec), quoted from the pinned comment; `/delta3-hol4/` still says "ready for review" until its records tool is run. The follow-up is open as pull request #2255, CI pending when last read (the HOL4 lane block) ·
+- grh-lean issue #8747 (no reply) · HOL4 pull request #2228: MERGED into `develop` on 3 Dec 2026, 22:47 UTC, by the maintainer (merge commit 9d6f03c1); the theory keeps the name `diagdom`, and a rename is open "if you do follow up". Its row is in `corpus/recognition.json` (4 Dec), quoted from the pinned comment; the follow-up is open as pull request #2255, CI rerunning on the fix when last read (the HOL4 lane block) ·
   formal-conjectures #7706 (Palomar link suggested 2 Dec) · OEIS, the Tao registry: nothing owed.
 - Grants sent 29 Nov: AI for Math seed ×2, Anthropic AI for Science, BlueDot Rapid. If both seed grants are funded,
   the first drops to 50% FTE as its Personnel line promises.
@@ -320,7 +330,6 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
 ## Owed (small, each checked against the files on 2 Dec unless marked)
 
 - `certs/delta3-hol4.json`: the shelf record for δ₃ in HOL4 does not exist yet.
-- `/delta3-hol4/` still says the pull request is ready for review; it was merged on 3 Dec (seen 4 Dec).
 - `/weight-edits/` is live and unlisted: his read, then his word on listing it (4 Dec).
 - `/eth/` still says "merge pending" for two complexitylib pull requests merged on 6 Nov.
 - Alpöge record: `ots upgrade` on `corpus/alpoge-grh/timestamps/`, then a rebuild so the page says what the chain

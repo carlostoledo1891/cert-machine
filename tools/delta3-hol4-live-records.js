@@ -528,6 +528,11 @@ function build(clock) {
   const nextDay = (hm, label) => { need(/\(26 Nov;/.test(WN) || label !== 'ready', 'a next-day line without its date'); return at(label, Date.parse(DAY + 'T' + hm + ':00Z') + 86400000); };
   const prRAt = prR ? nextDay(prR[1], 'ready') : null;
   if (prR) { need(prRAt > tAt(prO[1], 'the HOL4 pull request'), 'the pull request is marked ready before it was opened'); need(prR[2] === prO[3], 'the pull request marked ready is not the one opened'); }
+  /* the merge came days later (3 Dec 2026), so its work-log line carries its own full time */
+  const prM = prR && /- \d\d:\d\d HOL4 PULL REQUEST #(\d+) MERGED into develop \((\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ);/.exec(WN);
+  const prMAt = prM ? at('merged', Date.parse(prM[2])) : null;
+  if (prM) { need(prMAt > prRAt, 'the pull request is merged before it was marked ready'); need(prM[1] === prO[3], 'the pull request merged is not the one opened'); }
+  const prMDay = prM ? new Date(prMAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : null;
   const RM = norm(txt('assembly/repo/delta3-hol4/README.md'));
   for (const n of ['**The three soundness theorems.** If `slab_check` accepts, the slab polynomial L_θ is at least the claimed bound on the whole region.', 'A GitHub Actions workflow (`.github/workflows/replay.yml`) runs it on every push.',
     '**The model constants are data.**', '**The analytic reduction is not in HOL4.**', '**Each certificate lives on its own grid**']) has(RM, norm(n), 'the repository’s README');
@@ -536,7 +541,7 @@ function build(clock) {
     layer1_at: l1[1], slab_sound_at: sb[1], cleanroom_at: cr[1], repo: { url: 'https://github.com/carlostoledo1891/delta3-hol4', public_at: hm(repoAt), ci_started: ci[1].slice(0, 5),
       ci_green: ciG ? { at: ciG[1], from: ciG[2], to: ciG[3], took: ciG[4] + ' min ' + ciG[5] + ' s', theorem_files: Number(ciG[6]) } : null, cakeml_started: cake ? { at: cake[1], expected_h: Number(cake[2]) } : null,
       cakeml_green: cakeG ? { at: cakeG[1], run: cakeG[2], from: cakeG[3], to: cakeG[4], min: Number(cakeG[5]), inputs: Number(cakeG[6]) } : null,
-      pr: prO ? { url: prO[2], number: Number(prO[3]), opened_at: prO[1], ready_at: prR ? prR[1] : null } : null } };
+      pr: prO ? { url: prO[2], number: Number(prO[3]), opened_at: prO[1], ready_at: prR ? prR[1] : null, merged_at: prM ? prM[2] : null } : null } };
 
   /* ------------------------------------------------------------ how each lemma on the chain was made (assembly/SOURCES.tsv) */
   const ST = txt('assembly/SOURCES.tsv').split('\n').filter((l) => l.trim() && !l.startsWith('#'));
@@ -587,6 +592,8 @@ function build(clock) {
   if (prO) after.push({ at: iso(tAt(prO[1], 'the HOL4 pull request')), title: 'The dominance lemma offered to HOL4', text: 'Pull request #' + prO[3] + ' is opened as a draft, so that HOL4’s build runs on it first.' });
   if (cakeG) after.push({ at: iso(tAt(cakeG[1], 'CakeML green')), title: 'The CakeML job passes on CI', text: 'On GitHub’s own runner, from nothing: CakeML’s basis, the translation, the compile and the ' + cakeG[6] + ' binary runs, in ' + cakeG[5] + ' min (' + cakeG[3] + '–' + cakeG[4] + ' UTC).' });
   if (prR) after.push({ at: iso(prRAt), title: 'The pull request is ready for review', text: 'Its build passed in the fork; pull request #' + prR[2] + ' is marked ready for HOL4’s maintainers.' });
+  /* the merge (3 Dec) is NOT an event of this timeline, which draws the run's day and the hours after it by clock time
+     alone: it is said in the step's text and in the change log, each with its date */
   events.push(...after);
   events.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
 
@@ -611,8 +618,8 @@ function build(clock) {
     ...(cakeG ? [] : [{ title: 'The CakeML job on CI', short: 'CakeML on CI', state: cake ? 'started ' + cake[1] + ' UTC, running' : 'set up, not yet run', text: 'The repository’s replay runs on every push. Its second job, which also builds CakeML’s basis, translates and compiles the checker and runs the binary on all ' + binW.of + ' inputs, runs by hand or weekly. '
       + (cake ? 'It was started by hand at ' + cake[1] + ' UTC and is expected to take about ' + cake[2] + ' h; until it ends, it has not run on a standard CI runner nor in the repository’s own layout.' : 'It has not yet run on a standard CI runner, nor in the repository’s own layout.') }]),
     { title: 'A bridge to Lean, as a plan', short: 'Lean bridge', state: 'a plan; one trial so far', text: 'The plan: decide the certificates in Lean’s own kernel as well, read the data back and refuse the forgeries there, and set the result beside the Lean formalisation of the full statement by Snively. So far one slab has been decided in Lean’s kernel, as a trial before the run, in ' + Math.round(Number(leanT[1])) + ' s (HOL4: ' + slabC.check_s.toFixed(2) + ' s); the other four have no Lean verdict.' },
-    prO ? { title: 'The dominance lemma, offered to HOL4', short: 'HOL4 pull request', state: prR ? 'ready for review' : 'open as a draft', text: 'The lemma that weighted diagonal dominance gives positive (semi)definiteness is offered to the HOL4 repository as pull request #' + prO[3] + ' (' + prO[2] + '). '
-        + (prR ? 'Its build passed in the fork and it is marked ready for review; whether it is merged is the HOL4 maintainers’ decision.' : 'It is open as a draft while HOL4’s build runs on it; it is marked ready for review only if that build is green.') }
+    prO ? { title: prM ? 'The dominance lemma, merged into HOL4' : 'The dominance lemma, offered to HOL4', short: 'HOL4 pull request', state: prM ? 'merged' : prR ? 'ready for review' : 'open as a draft', text: 'The lemma that weighted diagonal dominance gives positive (semi)definiteness is offered to the HOL4 repository as pull request #' + prO[3] + ' (' + prO[2] + '). '
+        + (prM ? 'Its build passed in the fork, it was marked ready for review, and HOL4’s maintainer merged it into the develop branch on ' + prMDay + '.' : prR ? 'Its build passed in the fork and it is marked ready for review; whether it is merged is the HOL4 maintainers’ decision.' : 'It is open as a draft while HOL4’s build runs on it; it is marked ready for review only if that build is green.') }
       : { title: 'The dominance lemma, offered to HOL4', short: 'HOL4 pull request', state: 'prepared, not opened', text: 'The lemma that weighted diagonal dominance gives positive (semi)definiteness is prepared as a pull request to the HOL4 repository. Opening it is Carlos Toledo’s step; nothing has been sent.' }];
 
   /* ------------------------------------------------------------ what went wrong, continued: the protocol's sentence, the audits, the readers */
@@ -636,7 +643,7 @@ function build(clock) {
   /* ------------------------------------------------------------ the clock */
   for (const [label, ms] of times) need(ms <= clock, 'a state is ahead of the clock: ' + label + ' says ' + new Date(ms).toISOString() + ', the clock reads ' + new Date(clock).toISOString());
   const sig = (run_open ? 'open' : 'ended') + ' ' + families.map((f) => f.id + ':' + f.batches.map((b) => b.state[0]).join('')).join(' ') + ' gaps:' + gaps.length + ' events:' + events.length
-    + ' scored:1 layer1:1 lemmas:' + lemmas.length + ' next:' + next.length + ' ci:' + (ciG ? 1 : 0) + ' cake:' + (cakeG ? 2 : cake ? 1 : 0) + ' pr:' + (prR ? 2 : prO ? 1 : 0);
+    + ' scored:1 layer1:1 lemmas:' + lemmas.length + ' next:' + next.length + ' ci:' + (ciG ? 1 : 0) + ' cake:' + (cakeG ? 2 : cake ? 1 : 0) + ' pr:' + (prM ? 3 : prR ? 2 : prO ? 1 : 0);
   const out = {
     what: 'The state of the δ₃-in-HOL4 work and its blind benchmark as the live page /delta3-hol4/ shows it, written by tools/delta3-hol4-live-records.js from the run’s private files in hol4/delta3/ and its notes (read-only, not published): aggregates and dated facts only; no statement’s outcome while the run was open; after scoring, the scorer’s totals, the audits’ set sizes, the Layer-1 read-back and the chain’s sources.',
     as_of: new Date(asOf).toISOString().slice(0, 16) + 'Z', sig, run_open,
@@ -691,9 +698,10 @@ if (last && last.sig !== S.sig) {
   }
   if (last.run_open && !S.run_open) says.push('The run has ended.');
   if (S.proved && S.proved.repo.ci_green && !/ ci:1\b/.test(last.sig) && / scored:1\b/.test(last.sig)) says.push('The repository’s replay passed on CI (' + S.proved.repo.ci_green.from + '–' + S.proved.repo.ci_green.to + ' UTC)' + (S.proved.repo.cakeml_started ? ', and its CakeML job was started by hand at ' + S.proved.repo.cakeml_started.at + ' UTC' : '') + '.');
-  if (S.proved && S.proved.repo.pr && !/ pr:[12]\b/.test(last.sig)) says.push('The dominance lemma is offered to HOL4 as pull request #' + S.proved.repo.pr.number + ', open as a draft while HOL4’s build runs on it.');
+  if (S.proved && S.proved.repo.pr && !/ pr:[123]\b/.test(last.sig)) says.push('The dominance lemma is offered to HOL4 as pull request #' + S.proved.repo.pr.number + ', open as a draft while HOL4’s build runs on it.');
   if (S.proved && S.proved.repo.cakeml_green && !/ cake:2\b/.test(last.sig)) says.push('The repository’s CakeML job passed on CI in ' + S.proved.repo.cakeml_green.min + ' min (' + S.proved.repo.cakeml_green.from + '–' + S.proved.repo.cakeml_green.to + ' UTC).');
-  if (S.proved && S.proved.repo.pr && S.proved.repo.pr.ready_at && !/ pr:2\b/.test(last.sig)) says.push('Pull request #' + S.proved.repo.pr.number + ' is marked ready for review.');
+  if (S.proved && S.proved.repo.pr && S.proved.repo.pr.ready_at && !/ pr:[23]\b/.test(last.sig)) says.push('Pull request #' + S.proved.repo.pr.number + ' is marked ready for review.');
+  if (S.proved && S.proved.repo.pr && S.proved.repo.pr.merged_at && !/ pr:3\b/.test(last.sig)) says.push('Pull request #' + S.proved.repo.pr.number + ' was merged into HOL4’s develop branch on ' + new Date(S.proved.repo.pr.merged_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) + '.');
   if (!/ scored:1\b/.test(last.sig) && S.scored) says.push('The run is scored, Layer 1 holds and the repository is public. The page now says, in this order: what is proved; the run’s results per family and class, with exact intervals; what went wrong and what was done, now with the two blinding audits and the readers’ ruling; how each of the ' + S.lemmas.length + ' lemmas on the chain was made; and what is next.');
   const gw = /gaps:(\d+) events:(\d+)/.exec(last.sig) || [, 0, 0];
   if (S.gaps.length !== Number(gw[1])) says.push('The list of what went wrong now has ' + S.gaps.length + ' items.');

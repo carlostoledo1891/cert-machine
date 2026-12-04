@@ -1,7 +1,7 @@
 {
  "what": "The state of the δ₃-in-HOL4 work and its blind benchmark as the live page /delta3-hol4/ shows it, written by tools/delta3-hol4-live-records.js from the run’s private files in hol4/delta3/ and its notes (read-only, not published): aggregates and dated facts only; no statement’s outcome while the run was open; after scoring, the scorer’s totals, the audits’ set sizes, the Layer-1 read-back and the chain’s sources.",
- "as_of": "2026-11-26T00:43Z",
- "sig": "ended claude:ddddddddd gpt:ddddddddd gaps:7 events:25 scored:1 layer1:1 lemmas:42 next:2 ci:1 cake:2 pr:2",
+ "as_of": "2026-12-04T11:48Z",
+ "sig": "ended claude:ddddddddd gpt:ddddddddd gaps:7 events:25 scored:1 layer1:1 lemmas:42 next:2 ci:1 cake:2 pr:3",
  "run_open": false,
  "run": {
   "start_utc": "2026-11-25T11:02:30Z",
@@ -1477,7 +1477,8 @@
     "url": "https://github.com/HOL-Theorem-Prover/HOL/pull/2228",
     "number": 2228,
     "opened_at": "20:40",
-    "ready_at": "00:43"
+    "ready_at": "00:43",
+    "merged_at": "2026-12-03T22:47:50Z"
    }
   }
  },
@@ -1968,10 +1969,10 @@
    "text": "The plan: decide the certificates in Lean’s own kernel as well, read the data back and refuse the forgeries there, and set the result beside the Lean formalisation of the full statement by Snively. So far one slab has been decided in Lean’s kernel, as a trial before the run, in 807 s (HOL4: 1.15 s); the other four have no Lean verdict."
   },
   {
-   "title": "The dominance lemma, offered to HOL4",
+   "title": "The dominance lemma, merged into HOL4",
    "short": "HOL4 pull request",
-   "state": "ready for review",
-   "text": "The lemma that weighted diagonal dominance gives positive (semi)definiteness is offered to the HOL4 repository as pull request #2228 (https://github.com/HOL-Theorem-Prover/HOL/pull/2228). Its build passed in the fork and it is marked ready for review; whether it is merged is the HOL4 maintainers’ decision."
+   "state": "merged",
+   "text": "The lemma that weighted diagonal dominance gives positive (semi)definiteness is offered to the HOL4 repository as pull request #2228 (https://github.com/HOL-Theorem-Prover/HOL/pull/2228). Its build passed in the fork, it was marked ready for review, and HOL4’s maintainer merged it into the develop branch on 3 December 2026."
   }
  ],
  "sources": [
@@ -2013,7 +2014,7 @@
   },
   {
    "file": "hol4/delta3/WORKLOG.md",
-   "sha256_12": "ae60fe6f419e"
+   "sha256_12": "54636a3b803d"
   },
   {
    "file": "hol4/delta3/README.md",
