@@ -11,7 +11,18 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-04 19:15 UTC.
+Updated 2026-12-04 23:56 UTC.
+
+**Done after that handoff, on his word (4 Dec, evening):** `/reports/tesouro-conferido.html`, PU Verificado told in
+Portuguese for a reader with no technical training, is LIVE AND LISTED (reports index, sitemap, share card). Building
+it found that 52 of the 289 OFF rows of `certs/pu-ledger.json` were the instrument's own fault: the pinned Selic series
+ended on 15 Oct 2026 while the prices ran to 27 Oct, and both deciders used the last factor. Amendment 7 of
+`corpus/pu/preregistration.json` pinned the missing days, made a price past the series NEEDS DATA in both deciders
+(battery checks 20–21 with red controls) and re-ran the ledger: 237 OFF (was 289), 48 of the 52 CONSISTENT and 4
+REPRODUCED, no other row changed. `/reports/pu-verificado.html` was rebuilt from it and gains a link to the Portuguese
+page, the table "Hypotheses: before and after seeing the data" and a contact subject. `make test` on e98f3ef6: 260
+batteries, 249 green, 11 skipped, 0 red. Owed: nothing; the merged agent worktree under `.claude/worktrees/` is locked
+by the harness and goes when it releases it.
 
 **START HERE (handoff of 4 Dec, 19:15 UTC, written at the operator's "We must pause the development … Handoff
 waiting for instructions on the next chat").** THE NEXT SESSION HAS ANOTHER PRIORITY, WHICH HE WILL STATE: wait for his
