@@ -2002,7 +2002,7 @@
    "id": "weight-edits-2026-12",
    "name": "Weight edits that work on Qwen3.5-27B: AI agents (Claude, GPT-6.2 Astra) and the model itself propose edits from a declared family F0 (uniform shifts/scales of dt_bias, A_log and norm gains); our graders judge at the model card's settings (81,920 tokens)",
    "scouted": "2026-11-29",
-   "verdict": "DEAD — ran to its end on 3 Dec 2026: no finalist passed on sealed set 1 (certs/weight-edits-test.json). W1 astra-r2-3 and claude-r1-3 did not pass W-a; W2 claude-r2-1 did not pass the harm check E-a; nothing REFUTED; session 3 not run, test-2 never unlocked, no replay invited. The lane is closed (the operator, 3 Dec)",
+   "verdict": "DONE — ran to its end on 3 Dec 2026: no finalist passed on sealed set 1 (certs/weight-edits-test.json). W1 astra-r2-3 and claude-r1-3 did not pass W-a; W2 claude-r2-1 did not pass the harm check E-a; nothing REFUTED; session 3 not run, test-2 never unlocked, no replay invited. The lane is closed (the operator, 3 Dec)",
    "finding": "Grows out of qwen-self-rewriting-2026-11 Stage 3: the paper's edit beats the base at the paper's settings, but the base at the card's settings beats the edit; its gain looks like termination, not reasoning. Here we are the claimant: sealed test sets (operator's salts and passphrases), finalists frozen before the unlock, an outside replay before the word 'works'.",
    "next": "Nothing. A further stage would need new sealed sets and its own error budget. For any run at 81,920 tokens: 1b's 'bulk' of 5.512 s per answer read low for 1,000 problems (the base arm measured 6.326 s).",
    "cost": "US$98.84 billed in all (dev stage 58.12, session 2 40.55, a probe 0.17)"
