@@ -48,7 +48,7 @@ def main():
     rows = {r["gaia_black_hole_candidate_id"]: r for r in csv.DictReader(open(os.path.join(CORPUS, "pulls", "bh_two_body_orbit.csv"), newline="", encoding="utf-8"))}
     ctl = py["controls"]
     if not (ctl["green_BH1"] == C and ctl["red_e"]["planted_id_breaks"] and ctl["red_period"]["C6"] == R
-            and ctl["red_a0"]["refuted"] > 0 and ctl["red_m2"]["flipped"] > 0):
+            and ctl["red_a0"]["refuted"] > 0 and ctl["red_m2"]["flipped"] > 0 and ctl["red_table1"]["period_central"] == R):
         die("a control did not behave: " + json.dumps(ctl))
 
     def who(i):
@@ -106,12 +106,35 @@ def main():
                "note": "superseded by C6a for the page: the seven REFUTED rows differ only in columns that one of the two tables leaves empty"},
         "C6a": {"what": "the same, on the columns both tables print (amendment A1)", "counts": count(py["C6a"]), "rows_decided": len(py["C6a"]),
                 "rows_with_columns_one_table_leaves_empty": sum(1 for v in py["C6a"].values() if v["only_in_bh"] or v["only_in_orbit"])},
-        "C7": {"what": "the paper's Table 1 against the archive", "state": "not decided yet: the rules name it, the deciders do not implement it"},
     }
+    table1 = {t["name"]: t for t in json.load(open(os.path.join(CORPUS, "table1.json"), encoding="utf-8"))["rows"]}
+    ARCH = {"parallax_corr": ("parallax", "tentative_parallax_bias", "parallax_error"), "period": ("period", "period_error"),
+            "a0": ("semi_major_axis", "semi_major_axis_error"), "eccentricity": ("eccentricity", "eccentricity_error"),
+            "m1": ("m1", "m1_lower", "m1_upper"), "m2": ("m2", "m2_lower", "m2_upper")}
+    c7, tally, misses = py["C7"], {}, []
+    for name in sorted(c7, key=lambda n: int(n[2:])):
+        v = c7[name]
+        for q in ARCH:
+            for k, w in v[q].items():
+                if k == "error_with_7uas":
+                    continue
+                tally.setdefault(k, {C: 0, R: 0, U: 0})[w] += 1
+                if w != C:
+                    misses.append({"name": "Gaia-" + name, "id": v["id"], "quantity": q, "part": k, "verdict": w,
+                                   "table": table1[name]["cells"][q], "archive": printed(v["id"], ARCH[q])})
+    checks["C7"] = {"what": "the paper's Table 1 against the archive, each printed value at the digits the table prints (amendment A2)",
+                    "rows_decided": len(c7), "values_decided": sum(sum(t.values()) for t in tally.values()), "counts": tally,
+                    "not_certified": misses,
+                    "rows_with_a_miss": sorted({m["name"] for m in misses}, key=lambda n: int(n[7:])),
+                    "type": {w: sum(1 for v in c7.values() if v["type"]["verdict"] == w) for w in (C, R, U)},
+                    "names_match": sum(1 for v in c7.values() if v["name_matches"]),
+                    "parallax_error": {"agrees_as_printed": sum(1 for v in c7.values() if v["parallax_corr"]["error"] == C),
+                                       "agrees_with_the_bias_term_added": sum(1 for v in c7.values() if v["parallax_corr"]["error_with_7uas"])},
+                    "tolerance": "half a unit of the last printed digit for a value or a symmetric error; one unit for a lower or upper error"}
     rec = {
-        "what": "the Gaia DR4 black-hole audit: the 126 rows of gaiadr4.bh_two_body_orbit, the paper arXiv:2612.04279v1 and ESA's story page, decided for the agreement of their printed numbers. It does not decide whether any object is a black hole.",
+        "what": "the Gaia DR4 black-hole audit: the 126 rows of gaiadr4.bh_two_body_orbit, the paper arXiv:2612.04279v1 (its rules, counts and Table 1) and ESA's story page, decided for the agreement of their printed numbers. It does not decide whether any object is a black hole.",
         "claim_maker": "Gaia Collaboration (ESA/Gaia/DPAC)",
-        "rules": {"file": rel(os.path.join(CORPUS, "PREREG.md")), "sha256": sha(os.path.join(CORPUS, "PREREG.md")), "amendments": ["A1"]},
+        "rules": {"file": rel(os.path.join(CORPUS, "PREREG.md")), "sha256": sha(os.path.join(CORPUS, "PREREG.md")), "amendments": ["A1", "A2"]},
         "inputs": {"tables": {k: {"rows": v["rows"], "fetched_utc": v["fetched_utc"], "sha256": v["sha256"]} for k, v in sorted(index.items())},
                    "texts": [{k: t[k] for k in ("id", "url", "fetched_utc", "sha256")} for t in pins["texts"]],
                    "licence": "CC BY-NC 3.0 IGO (corpus/gaia-dr4-bh/LICENSE.md)"},

@@ -8,7 +8,8 @@
 //   node instruments/gaia-bh/decide.js      writes corpus/gaia-dr4-bh/out/decide-js.json
 //
 // Checks: C1, C2, C3, C4 (R1-R4), C5 (K1-K3), C6 and the controls; by amendment A1 also C2's enclosure, C2s, C2x,
-// C6a and the two corrected controls. C7 is not here.
+// C6a and the two corrected controls; by amendment A2 also C7 (the paper's Table 1, read from table1.json) and
+// its red control.
 
 const fs = require('fs');
 const path = require('path');
@@ -17,6 +18,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const PULLS = path.join(ROOT, 'corpus', 'gaia-dr4-bh', 'pulls');
 const OUT_DIR = path.join(ROOT, 'corpus', 'gaia-dr4-bh', 'out');
 const OUT_FILE = path.join(OUT_DIR, 'decide-js.json');
+const TABLE1_FILE = path.join(ROOT, 'corpus', 'gaia-dr4-bh', 'table1.json');
 
 // ---------------------------------------------------------------- exact rationals
 
@@ -505,6 +507,132 @@ function decideC6a(row, bhHeader, orbits) {
   return { verdict: 'REFUSED', differ: [], only_in_bh: [], only_in_orbit: [] };
 }
 
+// ---------------------------------------------------------------- C7, the paper's Table 1 (amendment A2)
+
+// A cell with every whitespace character, U+200B, U+2061 and U+2062 deleted and U+2212 read as "-".
+function normaliseCell(text) {
+  if (typeof text !== 'string') return null;
+  return text.replace(/[\s\u001c-\u001f\u0085​⁡⁢]/g, '').replace(/−/g, '-');
+}
+
+const T1_N = '[0-9]+(?:\\.[0-9]+)?';
+const T1_PM = new RegExp('^(' + T1_N + ')\\u00b1(' + T1_N + ')$');
+const T1_BRACKET = new RegExp('^(' + T1_N + ')\\((' + T1_N + ')\\)$');
+const T1_ASYM = new RegExp('^(' + T1_N + ')-(' + T1_N + ')\\+(' + T1_N + ')$');
+
+// A printed number: its exact value and its unit u = 10^(-d), d the digits after its point.
+function printedNumber(text) {
+  const point = text.indexOf('.');
+  const decimals = point < 0 ? 0n : BigInt(text.length - point - 1);   // a count of characters
+  return { text, value: dec(text), unit: rat(1n, 10n ** decimals) };
+}
+
+// One of the three forms, or null: { form, a, b } for A±B and A(B), { form, a, m, p } for A-M+P.
+function parseTableCell(text) {
+  const t = normaliseCell(text);
+  if (t === null) return null;
+  let m = T1_PM.exec(t);
+  if (m) return { form: 'pm', a: printedNumber(m[1]), b: printedNumber(m[2]) };
+  m = T1_BRACKET.exec(t);
+  if (m) {
+    // B counts units of A's last digit: the error is B u(d_A) and has d_A decimals
+    const a = printedNumber(m[1]);
+    return { form: 'bracket', a, b: { text: m[2], value: mul(dec(m[2]), a.unit), unit: a.unit } };
+  }
+  m = T1_ASYM.exec(t);
+  if (m) return { form: 'asym', a: printedNumber(m[1]), m: printedNumber(m[2]), p: printedNumber(m[3]) };
+  return null;
+}
+
+const absDiff = (a, b) => { const d = sub(a, b); return sgn(d) < 0n ? sub(b, a) : d; };
+const HALF = rat(1n, 2n);
+const SEVEN_UAS = rat(7n, 1000n);
+
+// CERTIFIED iff |archive - printed| <= tolerance; REFUSED when either side is missing.
+function withinVerdict(archive, printed, tolerance) {
+  if (archive === null || printed === null) return 'REFUSED';
+  return le(absDiff(archive, printed.value), tolerance) ? 'CERTIFIED' : 'REFUTED';
+}
+
+// The archive's side of each quantity; every reader returns a rational or null.
+function difference(row, a, b) {
+  const x = num(row, a), y = num(row, b);
+  return (x === null || y === null) ? null : sub(x, y);
+}
+const T1_QUANTITIES = [
+  { key: 'parallax_corr', central: (r) => difference(r, 'parallax', 'tentative_parallax_bias'), error: 'parallax_error' },
+  { key: 'period', central: (r) => num(r, 'period'), error: 'period_error' },
+  { key: 'a0', central: (r) => num(r, 'semi_major_axis'), error: 'semi_major_axis_error' },
+  { key: 'eccentricity', central: (r) => num(r, 'eccentricity'), error: 'eccentricity_error' },
+  { key: 'm1', central: (r) => num(r, 'm1'), lower: 'm1_lower', upper: 'm1_upper' },
+  { key: 'm2', central: (r) => num(r, 'm2'), lower: 'm2_lower', upper: 'm2_upper' },
+];
+
+// One quantity of one table row against the archive row (null when the archive has no row for the source).
+function decideT1Quantity(q, cellText, archiveRow) {
+  const parsed = parseTableCell(cellText);
+  const result = {};
+  const central = archiveRow === null ? null : q.central(archiveRow);
+  result.central = parsed === null ? 'REFUSED' : withinVerdict(central, parsed.a, mul(parsed.a.unit, HALF));
+  if (q.error !== undefined) {
+    const symmetric = parsed !== null && (parsed.form === 'pm' || parsed.form === 'bracket');
+    const error = archiveRow === null ? null : num(archiveRow, q.error);
+    result.error = symmetric ? withinVerdict(error, parsed.b, mul(parsed.b.unit, HALF)) : 'REFUSED';
+    if (q.key === 'parallax_corr') {
+      result.error_with_7uas = null;
+      if (result.error !== 'REFUSED') {
+        const h = mul(parsed.b.unit, HALF);
+        let lo = sub(parsed.b.value, h);
+        if (sgn(lo) < 0n) lo = rat(0n);
+        const hi = add(parsed.b.value, h);
+        const combined = add(sq(error), sq(SEVEN_UAS));
+        result.error_with_7uas = le(sq(lo), combined) && le(combined, sq(hi));
+      }
+    }
+  } else {
+    const asym = parsed !== null && parsed.form === 'asym';
+    const minus = archiveRow === null ? null : difference(archiveRow, q.key, q.lower);
+    const plus = archiveRow === null ? null : difference(archiveRow, q.upper, q.key);
+    result.minus = asym ? withinVerdict(minus, parsed.m, parsed.m.unit) : 'REFUSED';
+    result.plus = asym ? withinVerdict(plus, parsed.p, parsed.p.unit) : 'REFUSED';
+  }
+  return result;
+}
+
+const TYPE_LETTERS = { Orbital: 'O', AstroSpectroSB1: 'A', SB1: 'S' };
+const letterOf = (type) => (Object.prototype.hasOwnProperty.call(TYPE_LETTERS, type) ? TYPE_LETTERS[type] : 'X');
+const letterString = (letters) => Array.from(new Set(letters)).sort(byString).join(',');
+
+function decideT1Row(tableRow, bhBySource, orbitTypesBySource) {
+  const source = String(tableRow.source_id).trim();
+  const archiveRow = bhBySource.has(source) ? bhBySource.get(source) : null;
+  const cells = tableRow.cells || {};
+  const entry = {
+    id: archiveRow === null ? null : idOf(archiveRow),
+    name_matches: archiveRow === null ? null : cell(archiveRow, 'gaia_black_hole_name') === 'Gaia-' + tableRow.name,
+  };
+  for (const q of T1_QUANTITIES) entry[q.key] = decideT1Quantity(q, cells[q.key], archiveRow);
+  const tableLetters = letterString(String(tableRow.type).split(',').map((s) => s.trim()).filter((s) => s !== ''));
+  const archiveLetters = letterString((orbitTypesBySource.get(source) || []).map(letterOf));
+  entry.type = {
+    verdict: tableLetters === archiveLetters ? 'CERTIFIED' : 'REFUTED',
+    table: tableLetters,
+    archive: archiveLetters,
+  };
+  return entry;
+}
+
+// A copy of a table row whose cell has one unit added to the last digit of A (never written back).
+function withBumpedA(tableRow, column) {
+  const cells = Object.assign({}, tableRow.cells);
+  const parsed = parseTableCell(cells[column]);
+  if (parsed !== null) {
+    const t = normaliseCell(cells[column]);
+    cells[column] = bumpLastDigit(parsed.a.text) + t.slice(parsed.a.text.length);
+  }
+  return Object.assign({}, tableRow, { cells });
+}
+
 // ---------------------------------------------------------------- the controls
 
 // Gaia BH1 by hand, the values printed in PREREG.md.
@@ -587,7 +715,7 @@ function main() {
   const orbits = indexOrbits([nss, supp]);
   const breaksR2 = makeBreaksR2(spuriousBySource);
 
-  const out = { C1: {}, C2: {}, C2s: {}, C2x: {}, C3: {}, C4: {}, C5: {}, C6: {}, C6a: {}, controls: {} };
+  const out = { C1: {}, C2: {}, C2s: {}, C2x: {}, C3: {}, C4: {}, C5: {}, C6: {}, C6a: {}, C7: {}, controls: {} };
 
   for (const row of bh.rows) {
     const id = idOf(row);
@@ -661,7 +789,41 @@ function main() {
     redPeriod = { id: idOf(pTarget), C6: decideC6(planted, bh.header, orbits).verdict };
   }
 
+  // C7 (amendment A2): the paper's Table 1 against the archive
+  const table1 = JSON.parse(fs.readFileSync(TABLE1_FILE, 'utf8'));
+  const bhBySource = new Map();
+  for (const row of bh.rows) {
+    const source = cell(row, 'source_id');
+    if (bhBySource.has(source)) throw new Error('the source ' + source + ' has two rows in bh_two_body_orbit');
+    bhBySource.set(source, row);
+  }
+  const orbitTypesBySource = new Map();
+  for (const table of [nss, supp]) {
+    for (const row of table.rows) {
+      const source = cell(row, 'source_id');
+      if (!orbitTypesBySource.has(source)) orbitTypesBySource.set(source, []);
+      orbitTypesBySource.get(source).push(cell(row, 'solution_type'));
+    }
+  }
+  out.C7 = {};
+  for (const tableRow of table1.rows) {
+    if (typeof tableRow.name !== 'string' || tableRow.name === '') throw new Error('a row of table1.json has no name');
+    if (Object.prototype.hasOwnProperty.call(out.C7, tableRow.name)) {
+      throw new Error('the name ' + tableRow.name + ' appears twice in table1.json');
+    }
+    out.C7[tableRow.name] = decideT1Row(tableRow, bhBySource, orbitTypesBySource);
+  }
+
+  // red table1: BH1's period cell with one unit added to the last digit of A
+  const t1Target = table1.rows.find((r) => r.name === 'BH1');
+  let redTable1 = { name: 'BH1', period_central: 'REFUSED' };
+  if (t1Target !== undefined) {
+    const planted = decideT1Row(withBumpedA(t1Target, 'period'), bhBySource, orbitTypesBySource);
+    redTable1 = { name: 'BH1', period_central: planted.period.central };
+  }
+
   out.controls = {
+    red_table1: redTable1,
     green_BH1: greenBH1(),
     red_a0: { refuted: a0Refuted, of: a0Of },
     red_m2: { refuted: m2Refuted, of: m2Of, certified_before: m2CertifiedBefore, flipped: m2Flipped },
@@ -687,6 +849,14 @@ function main() {
   for (const k of ['R1', 'R2', 'R3', 'R4']) {
     lines.push('C4 ' + k + '  ' + out.C4[k].verdict + '  [' + out.C4[k].breaking.join(', ') + ']');
   }
+  for (const k of ['central', 'error', 'minus', 'plus']) {
+    const verdicts = [];
+    for (const entry of values(out.C7)) {
+      for (const q of T1_QUANTITIES) if (entry[q.key][k] !== undefined) verdicts.push(entry[q.key][k]);
+    }
+    lines.push('C7 ' + k.padEnd(8) + tally(verdicts) + '  (' + verdicts.length + ' cells)');
+  }
+  lines.push('C7 type    ' + tally(values(out.C7).map((e) => e.type.verdict)) + '  (' + values(out.C7).length + ' rows)');
   process.stdout.write(lines.join('\n') + '\n');
 }
 
