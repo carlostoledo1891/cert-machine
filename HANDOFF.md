@@ -59,9 +59,10 @@ holes", 3 Dec). IN HAND, about a third built; no pod, US$0.
   the 19 combined rows (solid: BH1, BH2, BH12; uncertain: -041, -075, -123; refuted: -078); C6a 120 of 120.
 - RECORDED: `certs/gaia-dr4-bh.json` (`instruments/gaia-bh/record.py`, `--check` re-derives it), its shelf row and
   its battery row (`instruments/gaia-bh/battery.py`: both deciders re-run and must reproduce their outputs).
-- NEXT, in order: (1) the page, born from the template, reading only the record, UNLISTED until he has read it;
-  lead with what does not agree, each item with its printed numbers, and say in the same sentence that the bounds
-  are 16th to 84th percentiles; (2) C7, the paper's Table 1 against the archive (an amendment adds it to SPEC.md
+- THE PAGE IS BUILT, UNLISTED (4 Dec): `/gaia-black-holes/` (`tools/build-gaia-bh-page.js`, reading only the
+  record; headline his pick in the popup, a plain question). It is in no sitemap, hub or series; HE READS IT before
+  it is listed. Tables only so far: a figure of the two mass-function ranges is a new figure type and needs his word.
+- NEXT, in order: (2) C7, the paper's Table 1 against the archive (an amendment adds it to SPEC.md
   first; the record says it is not decided); (3) the targets row. Any post or message to the authors is his.
 - State of the scout (updated 3 Dec 23:10 UTC): the pulled tables and the papers' text are in the private folder
   `notes/gaia-dr4-scout-2026-12-03/`; the four rows are in `corpus/targets.json`. Known planets (OPEN) is the
