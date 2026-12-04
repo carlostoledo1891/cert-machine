@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-04 12:04 UTC.
+Updated 2026-12-04 16:01 UTC.
 
 **START HERE (handoff of 4 Dec, written at the operator's "Handoff to continue next session").** Four answers he gave
 in the popup on 4 Dec, and where each stands:
@@ -116,8 +116,7 @@ hol4`, `… vyper`). Nothing has been pushed or sent to another repository.
     proof steps named bound variables, and that kernel names one of them `j'`. The fix (3a892c6e0, pushed 4 Dec
     about 11:45 UTC on his word "Push the fix, no comment") makes both steps name-independent; both full builds
     passed here first (`bin/build --expk` in `~/Projects/HOL-pr-expk`, `bin/build --stdknl -F` in
-    `~/Projects/HOL-pr`). CI was rerunning, all four pending, at 11:57 UTC: READ IT FIRST next session
-    (`gh pr checks 2255 --repo HOL-Theorem-Prover/HOL`). Not built here: Moscow ML and the logging kernel.
+    `~/Projects/HOL-pr`). CI on the fix: ALL FOUR BUILDS PASS (read 4 Dec 15:55 UTC); no comment or review yet.
   - LESSON: build a HOL change under `--expk` as well as the standard kernel before opening anything; a proof
     that refers to a variable introduced by matching by its name is fragile there.
   - The texts and both patches are in `hol4/delta3/upstream/pr-followup/` (untracked). Any reply on the thread is
@@ -150,16 +149,28 @@ hol4`, `… vyper`). Nothing has been pushed or sent to another repository.
     script files, 2,982,694 lines, 89,122 Theorem lines, 9,200 Definition lines; 465 fixtures beside 625 `.hex`
     files; the twelve upstream numbers and the five theorem names all exist.
   - NEXT, all his: read the page; send the private note to the proof's authors before it is listed or posted
-    (DRAFTED on his word, not sent: `outreach/sequent-2026-11/EMAIL-reading-2026-12-04.md`, git-ignored; one date
-    for him to fill; re-read their main branch for the stale comment before sending); then whether it is listed.
+    (DRAFTED on his word, not sent: `outreach/sequent-2026-11/EMAIL-reading-2026-12-04.md`, git-ignored; his
+    answers of 4 Dec are in it: "not before 11 December", no mention of anything else; re-read their main branch
+    for the stale comment before sending); then whether it is listed.
     Owed by the desk on the day it is listed: the sitemap and the audits lede, and a share card (it has none).
   - The seals' OpenTimestamps proofs are pending until `ots upgrade`.
 - H1 stage B, a mutation run and a build: NOT STARTED; needs his word on rule 12 (their proof scripts are code) and
   a pod ceiling after a build-cost calibration. Leads from the readings are in the private note (a comment about an
   oracle tag; `transaction_sequence_correct` outside the CI check list; `--skip-proof-steps` in CI).
-- H2, HOL issue #2052 (the slow `PMATCH_INTRO_CONV` / `PMATCH_ELIM_CONV`): OPEN, not started, no go. H3, δ₃ as one
-  HOL4 theorem and a certificate tactic: one question to the maintainers first (his send); HOL4 already has
-  `REAL_SOS`. H4, vyper-hol issue #85: a candidate, not scouted further.
+- H2, HOL issue #2052 (the slow `PMATCH_INTRO_CONV` / `PMATCH_ELIM_CONV`): his go (popup, 4 Dec), and the first
+  step, measuring, says the yield is SMALL. On stand-in datatypes with the constructor counts of CakeML's
+  `closLang$op` and `bvl$exp` and CakeML's own pattern shapes, the conversions cost 0.06–0.25 s for the two- and
+  three-row theorems and 0.57 s for the 44-arm one at develop, standard and experimental kernel alike; the October
+  tag is 1.6 to 4 times slower; the syntax step is 0.00 s. CakeML (6bbda319) has 105 uses in 27 files. NOT
+  measured: its two largest theorems (`export`, 78 arms; `FromList_location_eq`, 34 arms, a 43 KB statement), which
+  need a CakeML build. Files: `hol4/pmatch-2052/` (benchmarks, `RESULTS.md`; untracked), CakeML text at
+  `~/Projects/cakeml-scout`. No structural proof was written. A comment with the numbers, asking the reporter for
+  the slow case, is drafted for him: `outreach/hol4-issue-2052-comment-2026-12-04.private.md`. HIS: post it, have
+  the two large theorems measured in a CakeML build (a pod, price to quote), or move H2 to another target.
+- H3, δ₃ as one HOL4 theorem and a certificate tactic: the one question to the maintainers is DRAFTED on his word
+  (`outreach/hol4-tactic-question-2026-12-04.private.md`, a new issue that links #1831); the desk's advice is to
+  post it after #2255 is reviewed. HOL4 already has `REAL_SOS`. H4, vyper-hol issue #85: a candidate, not scouted
+  further.
 - Scouted dead ends, so nobody repeats them: a differential harness against the Python compiler (they run one
   nightly) and the `create_from_blueprint` advisory as a repair (already fixed and proved there).
 - `make test` with the page in place, 4 Dec about 10:50 UTC: 259 batteries, 249 green, 10 skipped, 0 red. The

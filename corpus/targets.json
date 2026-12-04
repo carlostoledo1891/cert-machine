@@ -2092,10 +2092,10 @@
    "id": "hol4-pmatch-conv-speed-2026-12",
    "name": "HOL issue #2052: the speed of PMATCH_INTRO_CONV and PMATCH_ELIM_CONV (src/pattern_matches/patternMatchesLib.sml)",
    "scouted": "2026-12-04",
-   "verdict": "OPEN — the issue is open since 5 Sep 2026 with no pull request, and the code is unchanged at develop",
-   "finding": "At develop 2443bfb09 case_pmatch_eq_prove still proves the equivalence by repeating BasicProvers.TOP_CASE_TAC. The maintainer asked whether the code is much used; the reply names CakeML's pattern-match theorems for the translator, and GitHub code search finds PMATCH_ELIM_CONV in 27 files of CakeML/cakeml (a search count, not a clone). In the last 30 days one bot account opened 97 of the pull requests to HOL, so the issue may be taken at any time.",
-   "next": "Reproduce and profile at develop before any design; then a structural proof of the equivalence with the same interface and failure behaviour.",
-   "cost": "US$0 on the Mac; days"
+   "verdict": "MEASURED — small on every shape reproduced: the conversions cost 0.04 to 0.6 s per use at develop; the two largest CakeML theorems are not measured",
+   "finding": "At develop 2443bfb09 case_pmatch_eq_prove still proves the equivalence by repeating BasicProvers.TOP_CASE_TAC. The maintainer asked whether the code is much used; the reply names CakeML's pattern-match theorems for the translator, and GitHub code search finds PMATCH_ELIM_CONV in 27 files of CakeML/cakeml (a search count, not a clone). In the last 30 days one bot account opened 97 of the pull requests to HOL, so the issue may be taken at any time. Measured 4 Dec 2026 on stand-in datatypes with the constructor counts of CakeML's closLang op and bvl exp and CakeML's own pattern shapes (text at CakeML 6bbda319: 105 uses in 27 files, 96 theorems): 0.06 to 0.25 s for the two- and three-row theorems and 0.57 s for the 44-arm is_pure, standard and experimental kernel alike; the October tag is 1.6 to 4 times slower; the syntax step is 0.00 s, so all the time is the equivalence proof. Not measured: export (78 arms) and FromList_location_eq (34 arms, a 43 KB statement), which need a CakeML build.",
+   "next": "Ask on the issue for the slow case, with these numbers (the operator's send), or measure the two large theorems in a CakeML build. A structural proof is not worth days on the shapes measured.",
+   "cost": "US$0 so far; a CakeML build would be a pod"
   },
   {
    "id": "hol4-certificate-tactic-2026-12",
