@@ -11,7 +11,32 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-04 00:54 UTC.
+Updated 2026-12-04 02:58 UTC.
+
+**START HERE (handoff of 4 Dec, written at the operator's "Handoff to continue next session").** Four answers he gave
+in the popup on 4 Dec, and where each stands:
+1. "List it now": DONE. `/gaia-black-holes/` is in `site/sitemap.xml` and in the audits lede of `/reports/`.
+2. "Facts sheet for the helpdesk": WRITTEN, not sent: `outreach/gaia-helpdesk-facts-2026-12-04.md` (untracked; six
+   items, each a pair of printed numbers and where each is printed). The report to ESA's Gaia helpdesk is his, in his
+   words; before he sends, re-run the battery and read ESA's DR4 known-issues page for items already listed.
+3. "Enrich the page with charts, graphs and schemas if possible": NOT STARTED, and it is the next thing to build. No
+   chart code exists. The plan, every number read from `certs/gaia-dr4-bh.json`: (a) the two printed mass-function
+   ranges of the 19 combined rows on one log axis, the 7 disjoint rows marked; (b) the counts, archive 26 / 29 / 71
+   beside the paper's 26 / 28 / 72, and ESA's 100 = 29 + 71; (c) Table 1's 13 differences by row and column; (d) a
+   schema of the method (archive and paper, two deciders, compare, record, page). House grammar
+   (`design/WARRANT.md`): a number a claimant printed is COMPUTED, so its mark is dashed, taken from
+   `W.attrs`/`W.stroke` in `playground/warrant.js`, never a typed dash pattern; identity by weight or opacity; a
+   legend wherever a w-* mark appears (`W.legendHtml`, `CH.legend`); each figure through `C.figure` with its record
+   line and a stop sentence. The pattern to copy is the custom figure in `tools/build-report-aag.js` (`CH.frame`,
+   `CH.open`, `CH.axes`, `CH.txt`, `CH.legend`, `CH.close`; the page ends with `CH.script()`). Look at screenshots at
+   1440 and 390 before pushing; then the baselines (`--accept`, or `--accept-worse` with the reason in the commit).
+4. "HOL4 follow-up PR": NOT STARTED. The plan is the private note `notes/hol4-followup-pr-plan-2026-12-04.md`. First
+   step: read `src/real/real_sigmaScript.sml` at `develop` for lemmas that already exist under another name. Nothing
+   is opened without his word.
+
+`make test` on 98d7dd95 (the head that carries both sessions' work), 4 Dec about 02:50 UTC: 258 batteries, 248
+green, 10 skipped, 0 red. To rebuild the Gaia page: `node tools/build-gaia-bh-page.js`, then `make page` (its name
+is not a `build-report-*` builder, so `make page R=…` does not find it).
 
 No pod is alive (session 2's was deleted on 3 Dec at about 19:53:00 UTC: 204, then 404; list-pods empty).
 
@@ -50,31 +75,28 @@ sha256 6a51a86f…), written after the run folder (37c04351) and the desk's cont
 - Sources and replays are in the corresponding `experiments/` folders. The X draft for the first study stays private.
 
 **Gaia DR4, the black holes** (ESA's release of 2 Dec 2026; the operator's go on the scout and then "Go on the black
-holes", 3 Dec). IN HAND, about a third built; no pod, US$0.
+holes", 3 Dec). BUILT, RECORDED AND LISTED; no pod, US$0. What is owed is in START HERE above.
 - The audit: the 126 rows of `gaiadr4.bh_two_body_orbit`, the paper (arXiv:2612.04279v1) and ESA's story page,
   decided for agreement of their printed numbers. We do not decide whether anything is a black hole.
-- Done and pushed: the rules before any decider (`corpus/gaia-dr4-bh/PREREG.md`, amendment A1 after the first
-  results and before its rows), the pinned tables (`corpus/gaia-dr4-bh/pulls/`, CC BY-NC 3.0 IGO: non-commercial),
-  two deciders with no shared code (`instruments/gaia-bh/decide.py`; `decide.js` written by a clean-room agent from
-  the rules alone), `compare.py` (649 values equal on C1 to C6).
-- What stands, both deciders: C1 the mass function, 119 of 119; C3 "more than twice the star", 26 of 26, and "more
-  than 5 Suns" 25 with Gaia-BH13 REFUSED (printed 4.93 to 7.57); R3 REFUTED by Gaia-BHOI-027 (e = 0.9895, level 2);
-  K2 REFUTED (archive 26 / 29 / 71, the paper's own numbers 26 / 28 / 72); ESA's "100 candidates" = 29 + 71.
-- A1's rows, both deciders (979 values equal; the two output files are byte-identical): C2s 8 of 8 (the
+- The rules before any decider: `corpus/gaia-dr4-bh/PREREG.md`, amendment A1 (after the first results, before its
+  rows) and A2 (the paper's Table 1 made exact, before C7). Pinned tables in `corpus/gaia-dr4-bh/pulls/` (CC BY-NC
+  3.0 IGO: non-commercial). Two deciders with no shared code (`instruments/gaia-bh/decide.py`; `decide.js` written
+  by a clean-room agent from the rules alone); `compare.py`: 1,501 values equal, the two output files byte-identical.
+- What stands: C1 the mass function, 119 of 119; C3 "more than twice the star", 26 of 26, and "more than 5 Suns" 25
+  with Gaia-BH13 REFUSED (printed 4.93 to 7.57); R3 REFUTED by Gaia-BHOI-027 (e = 0.9895, level 2); K2 REFUTED
+  (archive 26 / 29 / 71, the paper's own numbers 26 / 28 / 72); ESA's "100 candidates" = 29 + 71; C2s 8 of 8 (the
   combined-orbit masses follow the radial velocities); C2x: the two printed mass functions are disjoint in 7 of
   the 19 combined rows (solid: BH1, BH2, BH12; uncertain: -041, -075, -123; refuted: -078); C6a 120 of 120.
-- RECORDED: `certs/gaia-dr4-bh.json` (`instruments/gaia-bh/record.py`, `--check` re-derives it), its shelf row and
+- C7 (4 Dec): of the 364 values the paper's Table 1 prints, 13 differ from the archive at the printed digits, in
+  five rows (Gaia-BH4, BH10, BH13, BH17, BH23). The largest: Gaia-BH4's dark mass is printed 8.89 (−0.28, +0.71)
+  where the archive has 8.290957, and the two errors fit the archive's value. Ten of the thirteen are in the two
+  rows the archive flags as improved orbits.
+- The record: `certs/gaia-dr4-bh.json` (`instruments/gaia-bh/record.py`, `--check` re-derives it), its shelf row and
   its battery row (`instruments/gaia-bh/battery.py`: both deciders re-run and must reproduce their outputs).
-- THE PAGE IS BUILT, UNLISTED (4 Dec): `/gaia-black-holes/` (`tools/build-gaia-bh-page.js`, reading only the
-  record; headline his pick in the popup, a plain question). It is in no sitemap, hub or series; HE READS IT before
-  it is listed. Tables only so far: a figure of the two mass-function ranges is a new figure type and needs his word.
-- C7 IS DECIDED (4 Dec, amendment A2 before it; both deciders equal on 1,501 values): of the 364 values the paper's
-  Table 1 prints, 13 differ from the archive at the printed digits, in five rows (Gaia-BH4, BH10, BH13, BH17, BH23).
-  The largest: Gaia-BH4's dark mass is printed 8.89 (−0.28, +0.71) where the archive has 8.290957, and the two
-  errors fit the archive's value. Ten of the thirteen are in the two rows the archive flags as improved orbits. The
-  page has the section and the lead item; the record and the battery carry it.
-- NEXT: his read of the page. Listing it, any post and any message to the authors are his. A figure of the two
-  mass-function ranges is a new figure type and needs his word.
+- The page: `/gaia-black-holes/` (`tools/build-gaia-bh-page.js`, reading only the record; the headline is his pick,
+  a plain question). LISTED on 4 Dec on his word ("List it now"): the sitemap and the audits lede. Tables only so
+  far; the figures are item 3 of START HERE.
+- Still his: any post, the helpdesk report and any message to the authors.
 - State of the scout (updated 3 Dec 23:10 UTC): the pulled tables and the papers' text are in the private folder
   `notes/gaia-dr4-scout-2026-12-03/`; the four rows are in `corpus/targets.json`. Known planets (OPEN) is the
   episode after this one; the nearby stars are OCCUPIED by arXiv:2612.03619; asteroid moons wait for their paper.
@@ -249,6 +271,8 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
 ## Owed (small, each checked against the files on 2 Dec unless marked)
 
 - `certs/delta3-hol4.json`: the shelf record for δ₃ in HOL4 does not exist yet.
+- `/delta3-hol4/` still says the pull request is ready for review; it was merged on 3 Dec (seen 4 Dec).
+- `/weight-edits/` is live and unlisted: his read, then his word on listing it (4 Dec).
 - `/eth/` still says "merge pending" for two complexitylib pull requests merged on 6 Nov.
 - Alpöge record: `ots upgrade` on `corpus/alpoge-grh/timestamps/`, then a rebuild so the page says what the chain
   confirms (not re-checked).

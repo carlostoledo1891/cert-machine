@@ -11,8 +11,9 @@
    --check) or when the page's own words would claim more than the record: that an object is or is not a black hole,
    that the paper is wrong, or any priority.
 
-   UNLISTED (the operator, 3 Dec 2026: he reads it before it is listed): linked from no page, in no sitemap and no
-   series. The sync keeps its folder (the keep list of the site build) and does not write it.
+   LISTED on 4 Dec 2026 on the operator's word (the popup: "List it now"): in the sitemap and the audits series lede
+   on /reports/. Unlisted until then. The sync keeps its folder (the keep list of the site build) and does not write
+   it.
 
    usage: python3 -I instruments/gaia-bh/record.py && node tools/build-gaia-bh-page.js, then `make page`.        MIT */
 'use strict';
