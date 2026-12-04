@@ -2060,6 +2060,60 @@
    "finding": "1,200 detections for 718 asteroids, median wobble S/N 1.3; p_value is documented as a fraction and the column runs 0 to 99.6; a spot check found few known binaries in the table. notes/gaia-dr4-scout-2026-12-03/SCOUT.md (private note; the pulls beside it are pinned by sha256)",
    "next": "Wait for the paper.",
    "cost": "unknown"
+  },
+  {
+   "id": "vyper-hol-statement-audit-2026-12",
+   "name": "The Vyper compiler theorem in HOL4 (verifereum/vyper-hol, Sequent's announcement of 30 Nov 2026), read from outside: the four headline statements against the announcement, then a mutation run on the compiler definition",
+   "scouted": "2026-12-04",
+   "verdict": "OPEN — no mutation testing of the specification found in the repository (only planted negative controls and a swapped-decoder runner); no outside reading of the statements found",
+   "finding": "vyper-hol main 0e8643b7 (4 Dec 2026): 10,660 .sml files, 2,993,152 lines, GPL-3.0; four headline theorems in lowering/e2eModsDeployedScript.sml for module lists at -O1; outside them: the Python frontend, the JSON-to-AST step, -O2/-O3/-Os, exact gas, reason strings, DELEGATECALL frames, refused contracts. The 2021 lock bug's code (per-key slot allocation) is not in the model, so only an analogous mutant exists. The advisory GHSA-fxg7-4wqg-c8gh (create_from_blueprint, 6 Oct 2026) is already mirrored and proved there (create_blueprint_check_path), so it is a ready mutant, not a repair. Stale lines today: the README says 'in progress' while the dossier says all four are proved; the post says single-module in one paragraph and multi-module in another; the site says 465 fixtures, the repository holds 605 .hex files. notes/hol4-lane-2026-12-04/LANE.md (private note; pins at its end)",
+   "next": "Stage A is a reading (nothing of theirs executed): pre-register, then a findings record. Stage B, the mutation run, needs the operator's word on rule 12 and a pod ceiling after a build-cost calibration.",
+   "cost": "Stage A US$0. Stage B unknown: the cold build time is documented nowhere and their cache is private."
+  },
+  {
+   "id": "vyper-hol-differential-harness-2026-12",
+   "name": "A differential conformance harness between vyper-hol's compiler definition and the Python Vyper compiler",
+   "scouted": "2026-12-04",
+   "verdict": "OCCUPIED — the repository already runs one nightly",
+   "finding": "tools/bytecode_fuzz.py under .github/workflows/bytecode-fuzz.yml ('Random programs compiled natively and by the patched pinned Vyper'); tools/bytecode_state_fuzz.py compares full state; docs/bytecode-fixture-coverage.md lists 506 supported, 795 partial and 184 unsupported rows. Read at main 0e8643b7.",
+   "next": "None.",
+   "cost": "none"
+  },
+  {
+   "id": "vyper-create-from-blueprint-repair-2026-12",
+   "name": "The create_from_blueprint offset check (Vyper advisory GHSA-fxg7-4wqg-c8gh) as a HOL4 proof of the corrected guard",
+   "scouted": "2026-12-04",
+   "verdict": "OCCUPIED — fixed in the pinned compiler and proved in vyper-hol",
+   "finding": "The advisory: published 2026-10-06, low, affected >= 0.3.4, no patched version listed. The compiler pinned by vyper-hol (577d2534) checks runtime offsets unsigned before the subtraction; the model mirrors it (lowering/defs/builtinCreateScript.sml:228) and create_blueprint_check_path (lowering/bodyFullCreateHeldScript.sml:6648) proves the check passes exactly when the offset is below the code length. Literal offsets keep the signed comparison: not examined.",
+   "next": "Used as mutant M1 of vyper-hol-statement-audit-2026-12.",
+   "cost": "none"
+  },
+  {
+   "id": "hol4-pmatch-conv-speed-2026-12",
+   "name": "HOL issue #2052: the speed of PMATCH_INTRO_CONV and PMATCH_ELIM_CONV (src/pattern_matches/patternMatchesLib.sml)",
+   "scouted": "2026-12-04",
+   "verdict": "OPEN — the issue is open since 5 Sep 2026 with no pull request, and the code is unchanged at develop",
+   "finding": "At develop 2443bfb09 case_pmatch_eq_prove still proves the equivalence by repeating BasicProvers.TOP_CASE_TAC. The maintainer asked whether the code is much used; the reply names CakeML's pattern-match theorems for the translator, and GitHub code search finds PMATCH_ELIM_CONV in 27 files of CakeML/cakeml (a search count, not a clone). In the last 30 days one bot account opened 97 of the pull requests to HOL, so the issue may be taken at any time.",
+   "next": "Reproduce and profile at develop before any design; then a structural proof of the equivalence with the same interface and failure behaviour.",
+   "cost": "US$0 on the Mac; days"
+  },
+  {
+   "id": "hol4-certificate-tactic-2026-12",
+   "name": "A reusable certificate tactic in HOL4 for polynomial and real inequalities on a box, grown from the delta3 checker (untrusted hint, the kernel decides)",
+   "scouted": "2026-12-04",
+   "verdict": "OPEN, narrower than proposed — HOL4 already has a general nonlinear real prover",
+   "finding": "src/real/SOSLib (REAL_SOS: sum-of-squares certificates, ported from HOL Light in 2026) and src/real/NLArith exist at develop 2443bfb09. Not found in src/, examples/ or the Manual: an interval or subdivision tactic on a box, or a verified checker run through cv_compute at the size of the delta3 certificates. Its first client would be the part of delta3 = 117/2192 that HOL4 does not prove yet.",
+   "next": "One question to the HOL maintainers first (the operator's send): is such a tactic wanted beside REAL_SOS, and where would it live.",
+   "cost": "weeks"
+  },
+  {
+   "id": "hol4-proof-repair-agent-2026-12",
+   "name": "An agent that repairs HOL4 proofs broken by a dependency change while preserving their statements, built on hol4-mcp",
+   "scouted": "2026-12-04",
+   "verdict": "PARKED — the base tool is deprecated and the field's main team runs this internally at scale",
+   "finding": "HOL-Theorem-Prover/hol4-mcp: last commit 2026-05-09; vyper-hol's agent guide calls its tools deprecated (holbuild replaces them). One bot account made about 28,000 commits to vyper-hol and 97 pull requests to HOL in 30 days. The acceptance side (statement, hypotheses, tags and definitions unchanged) overlaps src/statementdossier, in HOL core since 30 Oct 2026.",
+   "next": "None unless asked. The blind kernel-judged run of 25 Nov 2026 (delta3-hol4) is the standing evidence.",
+   "cost": "none"
   }
  ]
 }
