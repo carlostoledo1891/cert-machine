@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage{certmachine}
+\input{facts.tex}
+\hypersetup{pdftitle={Verified bounds from rejected Verify Gym answers},pdfauthor={Carlos Toledo}}
+\renewcommand{\cmdisclosure}{I used Codex to implement the replay, prepare the figures and draft this report. The analysis is retrospective.}
+\title{Verified bounds from rejected Verify Gym answers}
+\author{\cmauthor}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Across \Replies{} archived replies, \Miss{} batches of \Shots{} attempts contained no verified complete answer. In \Recovered{} of those batches, two rejected replies supplied strict bounds that together earned precision credit. They covered \Distinct{} distinct problems. Keeping verified sides from all eligible replies raised mean precision from \WholeMean{} to \PoolMean{}. Exact bisection on the same prompts averaged \BisectMean{}. This measures how much useful information a whole-answer score discards in a fixed archive of numerical root problems.
+\end{abstract}
+
+\section*{A cube root between two wrong guesses}
+The prompt asks for a smaller interval containing $\sqrt[3]{\ExampleN}$. The starting interval was $(\StartLo,\StartHi)$. For this problem, a proposed lower bound passes if its cube is strictly less than \ExampleN{}. An upper bound must cube to more. Gemma returned the following two intervals among its \Shots{} attempts.
+\begin{center}
+\begin{tabular}{lrrl}\toprule
+Proposal & Lower end & Upper end & Verified side\\\midrule
+Too low & \LowLo & \LowHi & Lower\\
+Too high & \HighLo & \HighHi & Upper\\\midrule
+Combined & \JoinLo & \JoinHi & Both\\\bottomrule
+\end{tabular}
+\end{center}
+Neither original interval contains the root. The two surviving inequalities imply
+\[
+   \JoinLo^3 < \ExampleN < \JoinHi^3 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=0.83cm,y=0.61cm]
+  \foreach \left/\right/\height/\name in
+    {\PlotLoA/\PlotLoB/2/Too low,\PlotHiA/\PlotHiB/1/Too high,0/8/0/Combined} {
+    \node[anchor=east] at (-0.24,\height) {\small \name};
+    \draw (\left,\height) -- (\right,\height);
+    \draw[fill=white] (\left,\height) circle[radius=1.8pt];
+    \draw[fill=white] (\right,\height) circle[radius=1.8pt];
+  }
+  \node[below] at (0,-0.12) {\footnotesize \JoinLo};
+  \node[below] at (8,-0.12) {\footnotesize \JoinHi};
+\end{tikzpicture}
+\end{center}
+The joined interval has width \Width{} and earns \Progress{} digits of precision gain. It uses the endpoints exactly as supplied. The replay selected this example after inspecting the archive.
+
+\newpage
+\section*{Choosing among eight answers}
+Each of \Models{} models answered the same \Tasks{} tasks \Shots{} times. One batch is one model on one task. For each eligible reply the verifier checks both sides separately. Pooling keeps the largest certified lower bound and the smallest certified upper bound across that batch. Both must exist. The checker grades the assembled interval again. A proposed endpoint keeps its original direction. The supplied starting bounds never enter the pool.
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Method & Verified & Positive credit & Mean score\\\midrule
+\Methods
+\bottomrule\end{tabular}
+\end{center}
+Every mean includes all \Groups{} batches. A verified interval can be too wide to earn a digit. The scoring rule counts whole decimal digits gained over the starting interval, caps the gain by family, then divides by that cap. A missing, undecided or refuted range earns zero.
+
+\paragraph{What the comparisons control.}
+The best-whole row reproduces the archived verifier's best-of-\Shots{} result for each model. Pooling accepted replies alone controls for the benefit of intersecting good answers. Adding valid sides from rejected replies improves the score in \Better{} batches over that control. The blind outer range uses the smallest admissible lower endpoint and the largest upper endpoint before checking them. It yields \HullFalse{} false ranges. Rechecking an endpoint in the opposite direction costs a new verifier query and only a strict bound may pass.
+
+\paragraph{A solver that needs no model.}
+Exact bisection starts with the prompt interval and asks which side of each midpoint contains the root. It requests up to 16 adaptive steps, the number of endpoint proposals available in eight complete replies. It stops early at the size limit. Model generation, endpoint checks and adaptive midpoint tests have different costs. This comparison does not establish a speed or compute advantage.
+
+\newpage
+\section*{Which problems supplied the recoveries?}
+A miss is a batch with zero eligible verified whole answers. A recovery requires positive precision from two explicitly refuted replies. A dash denotes a model with no misses. All mean scores include the full set of tasks for that row.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Model & Misses & Recovered & Best whole & Pooled\\\midrule
+\ModelRows
+\bottomrule\end{tabular}
+
+\medskip
+\begin{tabular}{lrrrr}\toprule
+Family & Misses & Recovered & Best whole & Pooled\\\midrule
+\FamilyRows
+\bottomrule\end{tabular}
+\end{center}
+Of the \Miss{} misses, \Recovered{} earned credit, \Zero{} yielded a verified range below the first scoring threshold, and \Missing{} lacked a usable side. The misses cover \DistinctMiss{} distinct prompts and the recoveries cover \Distinct{}. In the stricter subset where all \Shots{} replies were explicitly refuted, \StrictRecovered{} of \StrictTotal{} recovered.
+
+\paragraph{Sensitivity to the task mix.}
+The observed recovery rate among misses was \Rate{} and the share of all batches recovered was \OverallRate{}. A task-clustered percentile bootstrap gave a descriptive 95\% interval of \RateLow{} to \RateHigh{} among misses. The mean gain over best whole was \Gain{} (interval \GainLow{} to \GainHigh{}). Each of \Draws{} draws resampled \PerFamily{} task IDs with replacement within each family and kept every model row for that task together. The intervals describe variation across these problems, with models and generated replies fixed. A new draw of generations could give a different result.
+
+\newpage
+\section*{How the replay was checked}
+The archived scorecard dates the runs \RunDates{}. Sampling used temperature \Temperature{}, top-$p$ \TopP{}, no tools and a \Tokens{}-token limit. Five models ran with thinking off and the two gpt-oss models used low reasoning effort. The eligible replies include \VerifiedReplies{} certified and \RefutedReplies{} refuted proposals. Another \Malformed{} were malformed, \Cut{} were cut off and \Undecided{} had an undecided whole-answer verdict.
+
+Integer power comparisons decide bounds on the integer roots and on $x^x=N$. Polynomial signs decide bounds on an isolated root. For valid width $w$, the integer score starts with $\max(0,\lfloor-\log_{10}(w)\rfloor)$, evaluated by integer comparisons. The cap on digits gained is \XCap{} for $x^x=N$ and \OtherCap{} for both other families. The programs agree on both side labels, verdict, precision and progress for \Pairs{} distinct task and endpoint pairs. Python extracts the strings for both programs, so this comparison exercises the arithmetic after parsing.
+
+\section*{Where this fits in current work}
+Learned verifiers can rank complete solutions, and learned fusers can generate a new answer from several candidates. Recent parallel reasoners also learn pairwise comparisons. This replay can recover an answer absent from the candidate set using two order comparisons and no further generation. The resulting interval can be checked exactly. \href{https://arxiv.org/abs/2110.14168}{Cobbe et al. (2021)}, \href{https://aclanthology.org/2023.acl-long.792/}{Jiang et al. (ACL 2023)}, \href{https://proceedings.mlr.press/v306/singh26b.html}{Singh et al. (ICML 2026)}.
+
+LatentRevise uses a gold answer to revise a failed reasoning prefix and generate training data. Pareto rankings use partial verifier outcomes to train a policy. Here, the unit of reuse is a verified endpoint with a known direction. Whether this can improve a policy on fresh tasks remains open. A prospective test could fix the pooling rule and verifier budget in advance, then compare whole-answer selection, pooling and bisection on fresh prompts. Different tasks and budgets prevent a direct ranking against the published methods. \href{https://arxiv.org/abs/2606.29938}{Guo et al. (2026)}, \href{https://arxiv.org/abs/2611.19064}{Yamashita et al. (2026)}.
+
+\paragraph{Reproduction.}
+The attached \texttt{interval-replay.zip} contains checkout instructions, the analysis script and every batch outcome. The Python and JavaScript replay uses a CPU. It verifies the archived input hashes and compares the regraded record with the attachment. \href{https://github.com/carlostoledo1891/cert-machine/tree/main/corpus/verify-gym/runs}{Original model outputs} and \href{https://github.com/carlostoledo1891/cert-machine/tree/main/environments/verify_gym}{task definitions and checkers}.
+\end{document}

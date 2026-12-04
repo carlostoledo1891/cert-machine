@@ -20,6 +20,26 @@ const ROOT = path.resolve(__dirname, '..');
 const MAX = 300 * 1024;
 
 const CARDS = {
+  'interval-recovery': {
+    art: true, theme: 'light', eyebrow: 'Carlos Toledo · Verify Gym',
+    title: 'Verified bounds from rejected Verify Gym answers', path: '/reports/interval-recovery.html',
+    alt: 'Two short proposed ranges sit apart. The left edge of one and the right edge of the other mark a single verified range below.',
+    svgRaw: (() => {
+      const W = require('../playground/warrant.js');
+      const print = require('../design/print/tokens.js');
+      const palette = ['--ink', '--ink-2'].map(t => t + ':' + print.hex(t))
+        .concat(['--surface:' + print.hex('--paper'), '--guide:' + print.hex(print.GUIDE.token)]).join(';');
+      // Open ends denote strict inequalities. Only the joined span has been verified.
+      const span = (lo, hi, y, standing) =>
+        '<path d="M' + lo + ' ' + y + ' H' + hi + '" ' + W.attrs(standing, { width: 3 }) + '/>'
+        + [lo, hi].map(x => '<circle cx="' + x + '" cy="' + y + '" r="10" fill="var(--surface)" stroke="var('
+          + (standing === W.DECIDED ? '--ink' : '--ink-2') + ')" stroke-width="3"/>').join('');
+      return '<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Two guesses supply the ends of one verified range" style="position:absolute;left:0;top:0;' + palette + '">'
+        + [235, 965].map(x => '<path d="M' + x + ' 246 V385" fill="none" stroke="var(--guide)" stroke-width="1.5" stroke-dasharray="' + print.GUIDE.dash + '"/>').join('')
+        + span(235, 368, 236, W.COMPUTED) + span(832, 965, 236, W.COMPUTED)
+        + span(235, 965, 399, W.DECIDED) + '</svg>';
+    })()
+  },
   /* an ART card (the operator, 2026-11-05: "an abstract representation, on our grammar, to communicate beautifully the subject;
      not every detail; look and feel over message; the hook is in the post text"): no title, no deck — the grammar's marks
      alone (hatched voids for what stays sealed, one solid block for the file shown, one solid line to one anchor), the
