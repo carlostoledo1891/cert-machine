@@ -11,11 +11,35 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-04 16:01 UTC.
+Updated 2026-12-04 19:15 UTC.
 
-**START HERE (handoff of 4 Dec, written at the operator's "Handoff to continue next session").** Four answers he gave
-in the popup on 4 Dec, and where each stands:
-1. "List it now": DONE. `/gaia-black-holes/` is in `site/sitemap.xml` and in the audits lede of `/reports/`.
+**START HERE (handoff of 4 Dec, 19:15 UTC, written at the operator's "We must pause the development … Handoff
+waiting for instructions on the next chat").** THE NEXT SESSION HAS ANOTHER PRIORITY, WHICH HE WILL STATE: wait for his
+instructions and do not resume anything below unless he says so. Nothing is running: no pod, no build, no agent, no
+reader; the tree has no uncommitted tracked change; `main` is pushed.
+
+**The HOL4 lane is PAUSED on his word.** Its full state is the "HOL4 lane" block under "In hand"; the private plan is
+`notes/hol4-lane-2026-12-04/LANE.md`. In one screen:
+- Done and public: HOL pull request #2255 (the follow-up to #2228), green on all four CI builds, waiting for review ·
+  the reading of the Vyper compiler announcement, recorded (`certs/vyper-hol-reading.json`) and live UNLISTED at
+  `/vyper-compiler-reading/` · `/delta3-hol4/` says #2228 merged.
+- His, each drafted and NOT sent (all three git-ignored):
+  (a) the note to the Vyper proof's authors, `outreach/sequent-2026-11/EMAIL-reading-2026-12-04.md` (promises "not
+  listed before 11 December": if he sends later, move the date; re-read their main branch for the stale comment first);
+  (b) a comment with measurements on HOL issue #2052, `outreach/hol4-issue-2052-comment-2026-12-04.private.md`;
+  (c) the question to the HOL maintainers about a certificate tactic, `outreach/hol4-tactic-question-2026-12-04.private.md`
+  (the desk's advice: after #2255 is reviewed).
+- His decisions, not taken (a popup on H2 was closed without an answer; ask again only when he reopens the lane):
+  what to do with H2 after the measurement (post the numbers and ask for the slow case; time CakeML's two large
+  theorems on a pod; another target) · whether and when the reading's page is listed (the desk then owes the sitemap
+  entry, the audits lede and a share card) · a go on H1 stage B (needs his word on rule 12 and a pod ceiling).
+- When the lane reopens, first: `gh pr view 2255 --repo HOL-Theorem-Prover/HOL --comments` and
+  `gh pr checks 2255 --repo HOL-Theorem-Prover/HOL`; then read `info@`'s reply if he sent the note.
+- Owed by the desk in this lane, small: `certs/delta3-hol4.json` (the shelf record) · `ots upgrade` on the reading's
+  seals · remove the worktree `~/Projects/HOL-pr-expk` once #2255 is merged.
+
+**Still open from the handoff before this one (the Gaia DR4 audit):**
+1. `/gaia-black-holes/` is listed (done).
 2. "Facts sheet for the helpdesk": WRITTEN, not sent: `outreach/gaia-helpdesk-facts-2026-12-04.md` (untracked; six
    items, each a pair of printed numbers and where each is printed). The report to ESA's Gaia helpdesk is his, in his
    words; before he sends, re-run the battery and read ESA's DR4 known-issues page for items already listed.
@@ -30,9 +54,6 @@ in the popup on 4 Dec, and where each stands:
    line and a stop sentence. The pattern to copy is the custom figure in `tools/build-report-aag.js` (`CH.frame`,
    `CH.open`, `CH.axes`, `CH.txt`, `CH.legend`, `CH.close`; the page ends with `CH.script()`). Look at screenshots at
    1440 and 390 before pushing; then the baselines (`--accept`, or `--accept-worse` with the reason in the commit).
-4. "HOL4 follow-up PR": OPENED on his word (popup, 4 Dec) as HOL pull request #2255. See the HOL4 lane block under
-   "In hand", which is where this session stopped.
-
 `make test` on 98d7dd95 (the head that carries both sessions' work), 4 Dec about 02:50 UTC: 258 batteries, 248
 green, 10 skipped, 0 red. To rebuild the Gaia page: `node tools/build-gaia-bh-page.js`, then `make page` (its name
 is not a `build-report-*` builder, so `make page R=…` does not find it).
