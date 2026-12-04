@@ -104,6 +104,32 @@ else {
   const near = one('LTN', '2010-07-01', '14,36', 75333n);
   ok('18 two centavos past the rule\'s value, inside the price interval the printed rate\'s half-unit allows, is CONSISTENT and not REPRODUCED', near.verdict === 'CONSISTENT', '[under ' + (near.consistent && near.consistent.under) + ', ' + (near.consistent && near.consistent.puRange.join(' – ')) + ']');
   RED('a price far outside the rate box is OFF, neither REPRODUCED nor CONSISTENT', one('LTN', '2010-07-01', '14,36', 76000n).verdict === 'OFF');
+  /* NEVER PAST THE SELIC SERIES (amendment 7, 2026-12-04). The index used to answer a day after its last pinned day with the
+     last day's factor, and 52 Tesouro Selic prices of 19–27 October 2026 were decided from it and counted OFF. One day past
+     the series there is no index: the row is NEEDS DATA in the row module, and the Python decider returns no price and says
+     why. The last pinned day itself is still decided by both, so the guard refuses the missing day and nothing else. */
+  { const end = IDX.last, past = cal.next(end), mat = (Number(end.slice(0, 4)) + 5) + '-03-01';
+    const jsPast = R.decideRow({ kind: 'LFT', maturity: mat, date: past, taxaC: '0,10', taxaV: '0,11', puC: 2000000n, puV: 1999000n });
+    const jsEnd = R.decideRow({ kind: 'LFT', maturity: mat, date: end, taxaC: '0,10', taxaV: '0,11', puC: 2000000n, puV: 1999000n });
+    const cases = [past, end].map((q) => ({ kind: 'LFT', taxa: '0,10', settle: cal.next(q), maturity: mat, quote: q, k: 1, meta: R.metaAt(q) }));
+    const pyb = cp.spawnSync('python3', ['-I', path.join(__dirname, 'decide.py'), '--batch'], { input: JSON.stringify(cases), encoding: 'utf8' });
+    const pyOut = pyb.status === 0 ? JSON.parse(pyb.stdout) : [{}, {}];
+    const jsNeeds = jsPast.length === 2 && jsPast.every((x) => x.verdict === 'NEEDS DATA' && /no Selic index/.test(x.why)) && IDX.vna6(past) === null && IDX.factorAt(past) === null;
+    const pyNeeds = pyOut[0].pu6 === null && /no Selic index/.test(pyOut[0].needsData || '');
+    console.log('       one day past the pinned Selic series (' + end + ' → ' + past + '): JS ' + jsPast.map((x) => x.side + ' ' + x.verdict + ' (' + x.why + ')').join(' · ') + ' · Python ' + JSON.stringify(pyOut[0]));
+    RED('a Tesouro Selic row one day past the pinned Selic series is NEEDS DATA in both deciders, never decided from the last factor', jsNeeds && pyNeeds);
+    const jsPu = jsEnd[0] && jsEnd[0].hyp && jsEnd[0].hyp.D1 && jsEnd[0].hyp.D1.pu6;
+    ok('20 the last pinned Selic day itself is decided, and to the same digits, by both deciders', !!jsPu && jsEnd.every((x) => x.verdict !== 'NEEDS DATA') && pyOut[1].pu6 === jsPu, '[' + end + ': JS ' + jsPu + ' · Python ' + pyOut[1].pu6 + ']');
+    /* and in the ledger as written: no Tesouro Selic price quoted after the series' last day carries a decided verdict */
+    if (fs.existsSync(LP)) {
+      const L = J('certs/pu-ledger.json');
+      const decidedPast = (L0) => { const lim = L0.lft.selicLast; const i0 = cal.du(L0.atlas.origin, cal.next(lim));
+        const cells = L0.atlas.bonds.filter((b) => b.kind === 'LFT').reduce((a, b) => a + (b.from + b.codes.length > i0 ? b.codes.slice(Math.max(0, i0 - b.from)).replace(/[X.]/g, '').length : 0), 0);
+        return cells + L0.offRows.filter((r) => r.kind === 'LFT' && r.date > lim).length; };
+      ok('21 the ledger decides no Tesouro Selic price quoted after the last pinned Selic day', decidedPast(L) === 0 && L.lft.selicLast === end, '[Selic to ' + L.lft.selicLast + ', prices to ' + L.scope.lastDate + ']');
+      RED('a ledger whose Selic series ends before its last Tesouro Selic quotations is caught', decidedPast(Object.assign({}, L, { lft: Object.assign({}, L.lft, { selicLast: '2026-10-15' }) })) > 0);
+    }
+  }
   const page = path.join(ROOT, 'site', 'instruments', 'pu', 'index.html');
   if (fs.existsSync(page)) ok('19 /instruments/pu inlines rows.js byte for byte (the tab and the ledger run one function)', fs.readFileSync(page, 'utf8').includes(fs.readFileSync(path.join(__dirname, 'rows.js'), 'utf8')));
 }

@@ -186,6 +186,10 @@ def selic_index(series):
         table.append((iso_d, acc))
 
     def vna6(t):
+        # never past the series (amendment 7, 2026-12-04): a day after the last pinned Selic day has no index here.
+        # Until then it was answered with the last day's factor, a frozen index under a price that went on accruing.
+        if not table or t > table[-1][0]:
+            return None
         last = None
         for d, a in table:
             if d >= t:
@@ -239,6 +243,10 @@ def main():
         for c in cases:
             if c['kind'] == 'LFT':
                 v = VNA6(c['quote'])
+                if v is None:
+                    # the quotation is past the pinned Selic series (or before it): the input is missing, nothing is decided
+                    out.append({'pu6': None, 'needsData': 'no Selic index for ' + c['quote']})
+                    continue
                 if c['settle'] != c['quote']:
                     v = vna_projetado(v, c['meta'], int(c['k']))
                 r = {'pu6': None} if v is None else decide_lft(c['taxa'], c['settle'], c['maturity'], cal, v)

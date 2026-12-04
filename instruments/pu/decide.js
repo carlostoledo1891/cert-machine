@@ -212,11 +212,17 @@ function selicIndex(series) {
     a = (num + den / 2n) / den;
     acc.set(r.iso, a); dates.push(r.iso);
   }
-  /* vna(t): the factor accumulated over all days strictly before t */
+  /* vna(t): the factor accumulated over all days strictly before t.
+     NEVER PAST THE SERIES (amendment 7, 2026-12-04). Until then a day after the last pinned Selic day was answered with
+     the factor of that last day: the index stood still while the published price went on accruing, and 52 Tesouro Selic
+     prices quoted 19 to 27 October 2026 (the pin ended on 15 October) were decided from a frozen factor and counted OFF.
+     A day beyond the last pinned day has no index here: null, which the row module reads as NEEDS DATA — the missing
+     input is the instrument's own. */
+  const END = dates[dates.length - 1];
   return {
-    vna6(t) { let last = null; for (const d of dates) { if (d >= t) break; last = d; } if (!last) return null; const f = acc.get(last); return (1000n * f) / 10n ** 10n; },   /* 1000·f/10^16 at 10^-6 → trunc */
-    factorAt(t) { let last = null; for (const d of dates) { if (d >= t) break; last = d; } return last ? acc.get(last) : null; },
-    last: dates[dates.length - 1]
+    vna6(t) { if (!END || t > END) return null; let last = null; for (const d of dates) { if (d >= t) break; last = d; } if (!last) return null; const f = acc.get(last); return (1000n * f) / 10n ** 10n; },   /* 1000·f/10^16 at 10^-6 → trunc */
+    factorAt(t) { if (!END || t > END) return null; let last = null; for (const d of dates) { if (d >= t) break; last = d; } return last ? acc.get(last) : null; },
+    last: END
   };
 }
 /* VNA projetado for a settlement after the quotation: VNA(quote) × (1 + meta/100)^(trunc14(1/252)), truncated at 6;
