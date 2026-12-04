@@ -195,6 +195,98 @@ def c6a(row, orbit, shared):
             "only_in_orbit": sorted(k for k in shared if o[k].strip() and not row[k].strip())}
 
 
+NUMRE = r"[0-9]+(?:\.[0-9]+)?"
+FORMS = (("pm", re.compile(r"^(%s)\u00b1(%s)$" % (NUMRE, NUMRE))),
+         ("paren", re.compile(r"^(%s)\((%s)\)$" % (NUMRE, NUMRE))),
+         ("asym", re.compile(r"^(%s)-(%s)\+(%s)$" % (NUMRE, NUMRE, NUMRE))))
+
+
+def decimals(txt):
+    return len(txt.split(".")[1]) if "." in txt else 0
+
+
+def unit(d):
+    return Fr(1, 10 ** d)
+
+
+def read_cell(text):
+    """a Table 1 cell: (form, parts) with parts the printed number strings, or (None, ())"""
+    t = re.sub(r"[\s\u200b\u2061\u2062]", "", text or "").replace("\u2212", "-")
+    for form, rx in FORMS:
+        m = rx.match(t)
+        if m:
+            return form, m.groups()
+    return None, ()
+
+
+def within(x, printed, tol_units):
+    """|x - printed| <= tol_units * (one unit of the printed number's last digit)"""
+    return abs(x - Fr(printed)) <= tol_units * unit(decimals(printed))
+
+
+def c7_row(trow, arow, types):
+    out = {"id": arow["gaia_black_hole_candidate_id"] if arow else None,
+           "name_matches": (arow["gaia_black_hole_name"].strip() == "Gaia-" + trow["name"]) if arow else None}
+    cells = trow["cells"]
+
+    def sym(key, value, err, with7=False):
+        form, parts = read_cell(cells.get(key))
+        res = {"central": U, "error": U}
+        if with7:
+            res["error_with_7uas"] = None
+        if form is None or value is None:
+            return res
+        a = parts[0]
+        res["central"] = C if within(value, a, Fr(1, 2)) else R
+        if form in ("pm", "paren") and err is not None:
+            if form == "pm":
+                b, db = Fr(parts[1]), decimals(parts[1])
+            else:
+                db = decimals(a)
+                b = Fr(parts[1]) * unit(db)
+            h = unit(db) / 2
+            res["error"] = C if abs(err - b) <= h else R
+            if with7:
+                lo, hi = max(Fr(0), b - h), b + h
+                res["error_with_7uas"] = lo * lo <= err * err + Fr(7, 1000) ** 2 <= hi * hi
+        return res
+
+    def asym(key, m, mlo, mhi):
+        form, parts = read_cell(cells.get(key))
+        res = {"central": U, "minus": U, "plus": U}
+        if form is None or m is None:
+            return res
+        res["central"] = C if within(m, parts[0], Fr(1, 2)) else R
+        if form == "asym":
+            if mlo is not None:
+                res["minus"] = C if within(m - mlo, parts[1], Fr(1)) else R
+            if mhi is not None:
+                res["plus"] = C if within(mhi - m, parts[2], Fr(1)) else R
+        return res
+
+    g = (lambda k: num(arow[k])) if arow else (lambda k: None)
+    plx, bias = g("parallax"), g("tentative_parallax_bias")
+    out["parallax_corr"] = sym("parallax_corr", None if None in (plx, bias) else plx - bias, g("parallax_error"), with7=True)
+    out["period"] = sym("period", g("period"), g("period_error"))
+    out["a0"] = sym("a0", g("semi_major_axis"), g("semi_major_axis_error"))
+    out["eccentricity"] = sym("eccentricity", g("eccentricity"), g("eccentricity_error"))
+    out["m1"] = asym("m1", g("m1"), g("m1_lower"), g("m1_upper"))
+    out["m2"] = asym("m2", g("m2"), g("m2_lower"), g("m2_upper"))
+    letter = {"Orbital": "O", "AstroSpectroSB1": "A", "SB1": "S"}
+    table = ",".join(sorted({x.strip() for x in trow["type"].split(",") if x.strip()}))
+    arch = ",".join(sorted({letter.get(t, "X") for t in types}))
+    out["type"] = {"verdict": C if table == arch else R, "table": table, "archive": arch}
+    return out
+
+
+def c7(table1, rows, nss):
+    by_src = {r["source_id"]: r for r in rows}
+    types = {}
+    for r in nss:
+        types.setdefault(r["source_id"], set()).add(r["solution_type"])
+    return {t["name"]: c7_row(t, by_src.get(t["source_id"]), types.get(t["source_id"], set())) for t in table1}
+
+
 def decide(rows, orbit, shared, spur):
     out = {"C1": {}, "C2": {}, "C2s": {}, "C2x": {}, "C3": {}, "C6": {}, "C6a": {}}
     for row in rows:
@@ -234,6 +326,8 @@ def main():
     shared = [k for k in rows[0] if k in nss[0] and k not in ("source_id", "solution_type")]
     spur = {r["source_id"]: r for r in table("spurious_signal.csv")}
     out = decide(rows, orbit, shared, spur)
+    table1 = json.load(open(os.path.join(ROOT, "corpus", "gaia-dr4-bh", "table1.json"), encoding="utf-8"))["rows"]
+    out["C7"] = c7(table1, rows, nss)
 
     ctl = {}
     f = f_astro(Fr("2.650966648724709"), Fr("2.059665567724631"), Fr("-0.05384551524471551"), Fr("185.4246044954436"))
@@ -272,6 +366,12 @@ def main():
         if r["gaia_black_hole_candidate_id"] == pid:
             r["period"] = bump_last_digit(r["period"])
             ctl["red_period"] = {"id": pid, "C6": c6(r, orbit, shared)["verdict"]}
+    planted = copy.deepcopy(table1)
+    for t in planted:
+        if t["name"] == "BH1":
+            m = re.match(r"^\s*(%s)(.*)$" % NUMRE, t["cells"]["period"], flags=re.S)
+            t["cells"]["period"] = bump_last_digit(m.group(1)) + m.group(2)
+    ctl["red_table1"] = {"name": "BH1", "period_central": c7(planted, rows, nss)["BH1"]["period"]["central"]}
     out["controls"] = ctl
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -280,6 +380,19 @@ def main():
     cnt = lambda k, f="verdict": {w: sum(1 for v in out[k].values() if v[f] == w) for w in (C, R, U)}
     print("C1", cnt("C1"), "| C2", cnt("C2"), "| C3 S5", cnt("C3", "S5"), "S2", cnt("C3", "S2"), "| C6", cnt("C6"))
     print("C2s", cnt("C2s"), "| C2x", cnt("C2x"), {i: v["higher"] for i, v in out["C2x"].items() if v["verdict"] == R}, "| C6a", cnt("C6a"))
+    tally = {}
+    for n, v in out["C7"].items():
+        for q in ("parallax_corr", "period", "a0", "eccentricity", "m1", "m2"):
+            for k, w in v[q].items():
+                if k != "error_with_7uas":
+                    tally.setdefault(k, {C: 0, R: 0, U: 0})[w] += 1
+                    if w != C:
+                        print("  C7 not certified:", n, q, k, w)
+        if v["type"]["verdict"] != C:
+            print("  C7 type:", n, v["type"])
+    print("C7", tally, "| type", {w: sum(1 for v in out["C7"].values() if v["type"]["verdict"] == w) for w in (C, R)},
+          "| names match:", sum(1 for v in out["C7"].values() if v["name_matches"]),
+          "| parallax error with 7 uas:", sum(1 for v in out["C7"].values() if v["parallax_corr"]["error_with_7uas"]))
     print("C4", {k: (v["verdict"], v["breaking"]) for k, v in out["C4"].items()})
     print("C5", json.dumps(out["C5"]))
     print("controls", json.dumps(ctl))
