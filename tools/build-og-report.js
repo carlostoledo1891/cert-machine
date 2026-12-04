@@ -375,6 +375,32 @@ const CARDS = {
       o.push('</svg>');
       return o.join('');
     } },
+  /* an ART card for /reports/tesouro-conferido.html (2026-12-04): the page's one figure without its words — the split bar
+     of the four outcomes at its true proportions, read from certs/pu-ledger.json (a long solid body, an outlined one, and
+     two so small they are a hairline), and under it those two drawn again at the bar's full width, a solid body and a
+     hatched void, joined to the bar's end by two guide lines. LIGHT theme, no number, no label; the words are Portuguese
+     because the page is. */
+  'tesouro-conferido': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · Tesouro Direto, conferido', path: '/reports/tesouro-conferido.html',
+    title: 'Tesouro Direto, conferido',
+    alt: 'Uma barra longa, quase toda preenchida, com um trecho contornado perto do fim. Duas linhas tracejadas abrem a ponta direita numa segunda barra, com um corpo cheio e um trecho hachurado.',
+    get svgRaw() {
+      const W = require('../playground/warrant.js'), G = require('../design/grammar.js');
+      const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'certs', 'pu-ledger.json'), 'utf8'));
+      const V = L.counts.byVerdict, N = L.scope.pairsDecided, rep = V.REPRODUCED || 0, con = V.CONSISTENT || 0, off = V.OFF || 0, nd = V['NEEDS DATA'] || 0;
+      if (rep + con + off + nd + (V.REFUSED || 0) !== N) throw new Error('the PU ledger\'s outcomes do not sum to its prices');
+      const x0 = 140, x1 = 1060, bw = x1 - x0, y = 236, h = 76, yz = 392, f = (v) => v.toFixed(1);
+      const wRep = bw * rep / N, wCon = bw * con / N, wTail = bw * (off + nd) / N, zOff = bw * off / (off + nd);
+      const o = ['<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Uma barra dividida, e sua ponta direita ampliada numa segunda barra" style="position:absolute;left:0;top:0">'];
+      o.push('<defs><pattern id="ogTcHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="var(--ink-3)" stroke-width="1.6"/></pattern></defs>');
+      o.push('<rect x="' + x0 + '" y="' + y + '" width="' + f(wRep) + '" height="' + h + '" fill="var(--ink)"/>');
+      o.push('<rect x="' + f(x0 + wRep + 2) + '" y="' + (y + 2) + '" width="' + f(wCon - 4) + '" height="' + (h - 4) + '" ' + W.extentAttrs(W.DECIDED, { width: 4 }) + '/>');
+      o.push('<rect x="' + f(x1 - wTail) + '" y="' + y + '" width="' + f(wTail) + '" height="' + h + '" fill="var(--ink-3)"/>');
+      for (const [xa, xb] of [[x1 - wTail, x0], [x1, x1]]) o.push('<line x1="' + f(xa) + '" y1="' + (y + h) + '" x2="' + f(xb) + '" y2="' + yz + '" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="' + G.GUIDE + '"/>');
+      o.push('<rect x="' + x0 + '" y="' + yz + '" width="' + f(zOff) + '" height="' + h + '" fill="var(--ink-3)"/>');
+      o.push('<rect x="' + f(x0 + zOff) + '" y="' + yz + '" width="' + f(bw - zOff) + '" height="' + h + '" class="w-void" fill="url(#ogTcHatch)" stroke="var(--ink-3)" stroke-width="2"/>');
+      o.push('</svg>');
+      return o.join('');
+    } },
   /* an ART card for /reports/blinking-light.html (2026-11-19): the page's own figure without its words, read from
      corpus/blinking-light/series.json: the upper bound as a heavy solid step line falling from the top, the lower bound
      as a lighter step line rising from the floor, the two ending close together with a dot; under them a row of small

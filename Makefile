@@ -154,6 +154,7 @@ reports:
 	@$(NODE) tools/build-report-optq.js
 	@$(NODE) tools/run-pu-ledger.js
 	@$(NODE) tools/build-report-pu.js
+	@$(NODE) tools/build-report-tesouro-conferido.js
 	@$(NODE) tools/run-curveseeds-ledger.js
 	@$(NODE) tools/build-report-curveseeds.js
 	@$(NODE) tools/build-report-apn.js

@@ -545,7 +545,7 @@ ${NAV}
 
 ${body}
 
-${footRaw === null ? '' : FOOT.footerHtml({ innerRaw: inner, root })}
+${footRaw === null ? '' : FOOT.footerHtml({ innerRaw: inner, root, path: pagePath })}
 ${scriptRaw}
 </body>
 </html>

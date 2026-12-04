@@ -20,7 +20,7 @@ const CONCEPT_DOI = 'https://doi.org/10.5281/zenodo.22225860';
 
 /* `innerRaw` is markup the builder generated (paragraphs); `root` is the
    relative prefix back to the site root, as for the nav. */
-function footerHtml({ innerRaw = '', root = '' } = {}) {
+function footerHtml({ innerRaw = '', root = '', path: pagePath } = {}) {
   return '<footer class="foot"><div class="foot-in">'
     + (innerRaw ? '<div class="foot-body">' + innerRaw + '</div>' : '')
     + '<div class="foot-line">'
@@ -33,7 +33,9 @@ function footerHtml({ innerRaw = '', root = '' } = {}) {
     + '</div></div></footer>'
     /* the contact card and its script, right after the footer, so the re-bake that renews the footer's line renews it
        (design/refresh.js); empty while design/contact.js holds no key, and then the "contact" link is a plain mailto: */
-    + CT.cardHtml();
+    /* `path` (2026-12-04): the page's own path, for the two page-scoped variants design/contact.js lists; without it,
+       and on every other page, the card is the one it always was */
+    + CT.cardHtml({ path: pagePath });
 }
 
 /* the footer's site line through the end of the footer, and the card after it when there is one: what

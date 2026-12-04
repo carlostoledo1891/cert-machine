@@ -14,15 +14,15 @@
 <meta property="og:description" content="Every Tesouro Direto price without a price index (LTN, NTN-F, LFT) since 2004 re-decided from the Treasury’s own rule table in exact arithmetic: 145,679 prices, 90.98% the rule’s value to the centavo, 289 off with the exact value and the difference, the settlement and rounding conventions measured.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="cert-machine · Carlos Toledo">
-<meta property="og:image" content="https://carlostoledo.co/og.png">
+<meta property="og:image" content="https://carlostoledo.co/og-landing.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="cert-machine — certified mathematics by Carlos Toledo: dark control-room landing page">
+<meta property="og:image:alt" content="Independent exact certification of machine-generated mathematics — exact arithmetic, no code shared with the claimant, refusal as a verdict.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tesouro Direto prices re-decided from the official rule table · Carlos Toledo">
 <meta name="twitter:description" content="Every Tesouro Direto price without a price index (LTN, NTN-F, LFT) since 2004 re-decided from the Treasury’s own rule table in exact arithmetic: 145,679 prices, 90.98% the rule’s value to the centavo, 289 off with the exact value and the difference, the settlement and rounding conventions measured.">
-<meta name="twitter:image" content="https://carlostoledo.co/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Tesouro Direto prices re-decided from the official rule table","description":"Every Tesouro Direto price without a price index (LTN, NTN-F, LFT) since 2004 re-decided from the Treasury’s own rule table in exact arithmetic: 145,679 prices, 90.98% the rule’s value to the centavo, 289 off with the exact value and the difference, the settlement and rounding conventions measured.","url":"https://carlostoledo.co/reports/pu-verificado.html","image":"https://carlostoledo.co/og.png","author":{"@type":"Person","name":"Carlos Toledo","url":"https://carlostoledo.co/about/","sameAs":["https://github.com/carlostoledo1891","https://github.com/carlostoledo1891/cert-machine"]},"isPartOf":{"@type":"WebSite","name":"cert-machine","url":"https://carlostoledo.co"},"isBasedOn":"https://github.com/carlostoledo1891/cert-machine"}</script>
+<meta name="twitter:image" content="https://carlostoledo.co/og-landing.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Tesouro Direto prices re-decided from the official rule table","description":"Every Tesouro Direto price without a price index (LTN, NTN-F, LFT) since 2004 re-decided from the Treasury’s own rule table in exact arithmetic: 145,679 prices, 90.98% the rule’s value to the centavo, 289 off with the exact value and the difference, the settlement and rounding conventions measured.","url":"https://carlostoledo.co/reports/pu-verificado.html","image":"https://carlostoledo.co/og-landing.png","author":{"@type":"Person","name":"Carlos Toledo","url":"https://carlostoledo.co/about/","sameAs":["https://github.com/carlostoledo1891","https://github.com/carlostoledo1891/cert-machine"]},"isPartOf":{"@type":"WebSite","name":"cert-machine","url":"https://carlostoledo.co"},"isBasedOn":"https://github.com/carlostoledo1891/cert-machine"}</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,6 +139,54 @@
   --font-sans:var(--f-sans);
   --font-mono:var(--f-mono);
 }
+:root[data-theme="light"]{
+  color-scheme:light;
+  --paper:#ffffff;
+  --surface:#ffffff;
+  --sunk:#ffffff;
+  --surface2:#e9e9e9;
+  --ink:#000000;
+  --ink-2:#262626;
+  --ink-3:#4d4d4d;
+  --ink-4:#4d4d4d;
+  --ink-5:#8a8a8a;
+  --rule:#dcdcdc;
+  --rule-strong:#c1c1c1;
+  --rule-soft:#e9e9e9;
+  --sig:#000000;
+  --sig-2:#8a8a8a;
+  --sig-soft:#e9e9e9;
+  --held:#000000;
+  --held-soft:#e9e9e9;
+  --warn:#4d4d4d;
+  --warn-soft:#ffffff;
+  --mark:#c1c1c1;
+  --band-fill:rgba(0,0,0,.06);
+  --c-1:#000000;
+  --c-2:#4d4d4d;
+  --c-3:#8a8a8a;
+  --c-grid:#dcdcdc;
+  --c-axis:#8a8a8a;
+  --c-s1:#e9e9e9;
+  --c-s2:#d5d5d5;
+  --c-s3:#c1c1c1;
+  --c-s4:#aeaeae;
+  --c-s5:#9b9b9b;
+  --bg:#ffffff;
+  --bg-raised:#ffffff;
+  --surface-2:#e9e9e9;
+  --border:#dcdcdc;
+  --border-strong:#c1c1c1;
+  --series-1:#000000;
+  --series-2:#4d4d4d;
+  --series-3:#8a8a8a;
+  --chart-grid:#dcdcdc;
+  --chart-axis:#8a8a8a;
+  --verdict-certified-bg:#000000;
+  --verdict-certified-ink:#ffffff;
+  --verdict-refuted-ink:#000000;
+  --verdict-refused-ink:#4d4d4d;
+}
 
 *,*::before,*::after{box-sizing:border-box}
 html{color-scheme:dark;-webkit-text-size-adjust:100%}
@@ -161,7 +209,11 @@ img{max-width:100%}
    something past that edge. A box that hides a column without saying so is
    the same defect as a number without its units. This shipped on
    /instruments on 2026-09-04 and NOT on the reports, for no reason anybody
-   chose.                                                                  */
+   chose.
+
+   .cap (2026-11-08) caps one column of a table at 15rem, so a cell whose text
+   is long (a register row's claimant, which can run to hundreds of characters)
+   wraps inside its column instead of widening it into a new alignment edge.  */
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;
   border:1px solid var(--rule);border-radius:var(--radius-m);margin:0 0 var(--s-5);
   background:
@@ -172,6 +224,7 @@ img{max-width:100%}
     var(--sunk)}
 .tw > table{margin:0}
 .tw th:first-child,.tw td:first-child{position:sticky;left:0;background:var(--sunk)}
+.tw .cap{max-width:15rem}
 
 .page{max-width:1200px;margin:0 auto;padding:clamp(28px,5vw,60px) clamp(1.25rem,4vw,3rem) 0}
 
@@ -243,6 +296,16 @@ img{max-width:100%}
   .nav-ck:checked ~ .topnav-in .nav-burger .nb::after{opacity:0}
 }
 [id]{scroll-margin-top:84px}
+/* the theme pill: under the bar, its right edge at the gutter; on a phone it stays at the top of the page and scrolls
+   away with it, never over the text (the /grammar/ trial's rules, 2026-10-30) */
+.theme-pill{position:fixed;top:calc(var(--nav-h) + var(--s-3));right:var(--gutter);z-index:40;display:flex;padding:var(--s-1);gap:var(--s-1);
+  background:var(--paper);border:1px solid var(--rule-strong);border-radius:var(--radius-pill)}
+.theme-pill button{font-family:var(--f-mono);font-size:var(--text-eyebrow);letter-spacing:var(--track-loose);text-transform:uppercase;
+  color:var(--ink-3);background:none;border:0;border-radius:var(--radius-pill);padding:var(--s-1) var(--s-3);cursor:pointer}
+.theme-pill button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.theme-pill button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:680px){.theme-pill{position:absolute}.page > header{margin-top:var(--s-7)}}
+@media print{.theme-pill{display:none}}
 
 /* ---- THE TWO TRACKS, and there are only two (2026-09-04, phase 2) ----
    '.col' USED TO BE A CENTRED 68ch BOX inside a centred 900px figure track,
@@ -591,6 +654,47 @@ ul.plain b{color:var(--ink);font-weight:480}
 .foot a{color:var(--ink-3);border-bottom:1px solid var(--rule-strong);text-transform:none;letter-spacing:var(--track-slight);text-decoration:none}
 .foot a:hover{color:var(--ink);border-bottom-color:var(--ink)}
 
+/* the contact card (design/contact.js): a trigger looks like whatever its page makes it; the landing's is .ccd-btn */
+a.ccd-btn{display:inline-flex;align-items:center;padding:var(--s-2) var(--s-4);border:1px solid var(--rule-strong);border-radius:var(--radius-m);
+  color:var(--ink);font-weight:var(--weight-medium);font-size:var(--text-small);line-height:var(--leading-snug);
+  transition:border-color var(--dur-fast) var(--ease-out)}
+a.ccd-btn:hover{border-color:var(--ink)}
+.ccd{width:min(calc(100vw - 2 * var(--gutter)), 36rem);max-width:none;max-height:calc(100dvh - 2 * var(--s-4));padding:0;margin:auto;
+  background:var(--surface);color:var(--ink-2);border:1px solid var(--rule-strong);border-radius:var(--radius-l);box-shadow:var(--shadow);overflow:auto}
+.ccd::backdrop{background:var(--paper);opacity:.82}
+.ccd [hidden]{display:none}
+.ccd-in{padding:var(--s-5)}
+.ccd-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s-4);margin-bottom:var(--s-5)}
+.ccd-k{font-family:var(--f-mono);font-size:var(--text-eyebrow);letter-spacing:var(--track-eyebrow);text-transform:uppercase;color:var(--ink-4)}
+.ccd h2{font-size:var(--text-2);margin:var(--s-1) 0 0}
+.ccd h3{font-size:var(--text-2);margin:0 0 var(--s-3)}
+.ccd-x{flex:none;width:var(--s-7);height:var(--s-7);display:inline-flex;align-items:center;justify-content:center;background:none;color:var(--ink-3);
+  border:1px solid var(--rule);border-radius:var(--radius-pill);font-size:var(--text-3);line-height:var(--leading-tight);cursor:pointer}
+.ccd-x:hover{color:var(--ink);border-color:var(--ink)}
+.ccd-form{display:grid;gap:var(--s-4)}
+.ccd-f{display:grid;gap:var(--s-2)}
+.ccd-l{font-family:var(--f-mono);font-size:var(--text-eyebrow);letter-spacing:var(--track-loose);text-transform:uppercase;color:var(--ink-3)}
+.ccd-l em{font-style:normal;color:var(--ink-4);text-transform:none;letter-spacing:var(--track-slight)}
+.ccd input,.ccd select,.ccd textarea{width:100%;font-family:var(--f-sans);font-size:var(--text-body);line-height:var(--leading-snug);color:var(--ink);
+  background:var(--sunk);border:1px solid var(--rule-strong);border-radius:var(--radius-s);padding:var(--s-2) var(--s-3)}
+.ccd textarea{resize:vertical;line-height:var(--leading-body)}
+.ccd input:focus-visible,.ccd select:focus-visible,.ccd textarea:focus-visible,.ccd button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ccd-acts{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+.ccd-b{font-family:var(--f-sans);font-size:var(--text-body);font-weight:var(--weight-medium);line-height:var(--leading-snug);padding:var(--s-2) var(--s-5);
+  border:1px solid var(--ink);border-radius:var(--radius-m);background:var(--ink);color:var(--paper);cursor:pointer;
+  transition:background var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.ccd-b:hover{background:var(--ink-2);border-color:var(--ink-2)}
+.ccd-b.ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
+.ccd-b.ghost:hover{border-color:var(--ink)}
+.ccd-b:disabled{opacity:.6;cursor:progress}
+.ccd-status{margin:0;font-size:var(--text-small);line-height:var(--leading-body);color:var(--ink-3)}
+.ccd-status:empty{display:none}
+.ccd-status[data-s="error"]{color:var(--ink);border-left:2px solid var(--ink);padding-left:var(--s-3)}
+.ccd-note{margin:0;font-size:var(--text-small);line-height:var(--leading-body);color:var(--ink-4)}
+.ccd-done p{font-size:var(--text-body);line-height:var(--leading-body);color:var(--ink-3);margin:0 0 var(--s-5)}
+.ccd-done:focus{outline:none}
+@media print{.ccd{display:none}}
+
 
 /* ---- the machine schematic (components.flow) ----
    Nodes are keyboard-focusable buttons; the readout above the drawing narrates
@@ -653,6 +757,12 @@ ul.plain b{color:var(--ink);font-weight:480}
 .w-chosen { color: var(--ink-2); text-decoration: underline dotted var(--ink-4); }
 .w-refused { color: var(--ink-4); font-style: normal; }
 span.w-refused::before { content: "\2205\00a0"; color: var(--ink-5); }
+/* R22 (2026-10-30): a section's reasons, said once in words where a value's reason was only a tooltip (design/reasons.js) */
+.w-why { grid-column: 1 / -1; margin-top: var(--s-5); border-top: 1px solid var(--rule); padding-top: var(--s-3); }
+.w-why .k { font-family: var(--f-mono); font-size: var(--text-eyebrow); letter-spacing: var(--track-loose); text-transform: uppercase; color: var(--ink-4); }
+div.w-why ul { list-style: none; padding: 0; margin: var(--s-2) 0 0; }
+div.w-why ul li { margin-left: 0; padding-left: 0; font-size: var(--text-small); color: var(--ink-3); padding-top: var(--s-1); padding-bottom: var(--s-1); }
+div.w-why ul li::before { content: none; }
 /* .w-void is deliberately NOT here: the void is a hatch, a hatch is an SVG <pattern>, and a pattern is addressed by
    an id that lives in the figure that defines it. */
 /* ---- the standing legend; its column count comes from design/grid.js keyed on data-n ---- */
@@ -718,6 +828,7 @@ span.w-refused::before { content: "\2205\00a0"; color: var(--ink-5); }
 
 /* @/site-css */
 .pu-atlas .t-lab{font-weight:600}
+.pu-sub{margin-top:var(--s-7)}
 /* @site-util */
 
 /* ---- THE RHYTHM STEPS (2026-09-15) ---------------------------------------
@@ -785,7 +896,7 @@ span.w-refused::before { content: "\2205\00a0"; color: var(--ink-5); }
 </style>
 </head>
 <body>
-<nav class="topnav"><input type="checkbox" id="navdrawer" class="nav-ck"><div class="topnav-in"><a class="brand" href="../index.html">Carlos Toledo</a><label class="nav-burger" for="navdrawer" aria-label="Toggle navigation"><span class="nb"></span></label><div class="navlinks"><a href="../reports/index.html" aria-current="page">Reports</a><a href="../instruments/index.html">Instruments</a><a href="../machine/index.html">Method</a><a href="../grammar/index.html">Grammar</a><a href="../about/index.html">About</a><a class="ghbtn" href="https://github.com/carlostoledo1891/cert-machine" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="gh-t">GitHub</span></a></div></div></nav>
+<nav class="topnav"><script>try{if(localStorage.getItem("warrant-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script><input type="checkbox" id="navdrawer" class="nav-ck"><div class="topnav-in"><a class="brand" href="../index.html">Carlos Toledo</a><label class="nav-burger" for="navdrawer" aria-label="Toggle navigation"><span class="nb"></span></label><div class="navlinks"><a href="../reports/index.html" aria-current="page">Reports</a><a href="../instruments/index.html">Instruments</a><a href="../machine/index.html">Method</a><a href="../grammar/index.html">Grammar</a><a href="../about/index.html">About</a><a class="ghbtn" href="https://github.com/carlostoledo1891/cert-machine" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="gh-t">GitHub</span></a></div></div></nav><div class="theme-pill" role="group" aria-label="Colour theme"><button type="button" data-t="dark">Dark</button><button type="button" data-t="light">Light</button></div><script>(function(){var r=document.documentElement,bs=document.querySelectorAll(".theme-pill button");function set(t,keep){if(t==="light")r.setAttribute("data-theme","light");else r.removeAttribute("data-theme");for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",String(bs[i].getAttribute("data-t")===t));if(keep){try{localStorage.setItem("warrant-theme",t)}catch(e){}document.dispatchEvent(new CustomEvent("warrant-theme",{detail:t}))}}set(r.getAttribute("data-theme")==="light"?"light":"dark",false);for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(){set(this.getAttribute("data-t"),true)})})();</script>
 
 <div class="page">
 
@@ -795,6 +906,8 @@ span.w-refused::before { content: "\2205\00a0"; color: var(--ink-5); }
 <p class="standfirst">PU Verificado</p>
   <p class="deck">Tesouro Direto publishes a price for every federal bond it sells, every business day, and the Treasury publishes the formula that produces it — down to a table saying which intermediate value is truncated and which is rounded, and at how many decimals. So each published price has exactly one value under its own rule. This page re-decides every price of the titles that need no price index — Tesouro Prefixado (LTN), Prefixado com Juros Semestrais (NTN-F) and Tesouro Selic (LFT) — in the public history, 145,679 of them, in exact arithmetic: 132,538 are the rule’s value to the centavo, 12,791 lie inside the interval the published rate’s two decimals allow, 289 are not the rule’s value, 0 could not be decided, and 61 are NEEDS DATA (settlement on or after maturity). The conventions the publisher follows but does not print — which day a purchase settles, whether the centavos are cut or rounded — are measured, not assumed.</p>
 </header>
+
+<div class="col"><p><a href="tesouro-conferido.html" hreflang="pt-BR" lang="pt-BR">Versão em português, para não especialistas</a></p></div>
 
 <p class="scope">The pinned history precotaxatesourodireto.csv (Tesouro Transparente, ODbL; 77,173 rows of Tesouro Prefixado = LTN, Tesouro Prefixado com Juros Semestrais = NTN-F and Tesouro Selic = LFT, 2004-12-31 to 2026-10-27, 83 titles), the ANBIMA national-holiday file to 2099, and the STN methodology of 29/04/2024 whose Tabela 3 is the rule (= ANBIMA 2021 §22), every byte sha256-pinned in corpus/pu/PINS.json. Pre-registered in corpus/pu/preregistration.json, with 6 dated amendments. For the LFT, the Selic daily rate (BCB SGS 11) builds the VNA and the Selic target (SGS 432) the projection, both pinned (6,603 Selic days, 2000-07-03 → 2026-10-15); the settlement days B3 did not trade are derived from B3’s circulars and archived calendar pages (corpus/pu/b3-settlement.json). Both sides of every row (compra, venda) under the pre-registered settlement hypotheses and printed readings. Still out: the IPCA-indexed titles (their daily projection is not public), ANBIMA’s secondary-market prices and B3’s.</p>
 
@@ -2597,17 +2710,17 @@ span.w-refused::before { content: "\2205\00a0"; color: var(--ink-5); }
 <p>The methodology’s own LTN example, re-decided here with every truncation shown. Maturity 01/07/2010, settlement 21/05/2008, rate 14,3600% a.a.</p><ul class="plain"><li><b>du = 532.</b> Business days from settlement (inclusive) to maturity (exclusive) on the pinned ANBIMA calendar.</li><li><b>Exponent T-14.</b> du/252 = 2.111111111111111… truncated at 14 decimals → 2.11111111111111 (the rule truncates; rounding would give the same digits here, and a different number for du = 5).</li><li><b>The irrational step as an enclosure.</b> 1000 / (1.143600)^(2.11111111111111) ∈ [753.315323072994, 753.315323072994] — twelve decimals shown of forty-eight carried; the two ends agree on every digit the rule keeps.</li><li><b>PU T-6.</b> Truncated at 6 decimals: <span class="m">753.315323</span>, the methodology’s printed answer; margin to the nearest truncation boundary 0.000000072994851 / 0.000000927005148.</li></ul><p>And the first OFF row of the ledger: LFT 2028-03-01 quoted 2026-10-27 (buy), rate 0,02%, printed R$ 20175.28.</p><ul class="plain"><li><b>Under D1 (settles 2026-10-28).</b> du = 335; the rule’s value <span class="m">20103.667850</span>; truncated to the centavo it differs from the printed price by 7162 centavos.</li><li><b>Under D0 (settles 2026-10-27).</b> the rule’s value <span class="m">20093.372548</span>.</li><li><b>Under D0/pre (settles 2026-10-27).</b> the rule’s value <span class="m">20093.352449</span>.</li><li><b>Under D1/pre (settles 2026-10-28).</b> the rule’s value <span class="m">20103.647741</span>.</li><li><b>Verdict.</b> <span class="tag open">OFF</span> — the printed price is none of these to the centavo. The nearest hypothesis and the sign of the difference say what convention would produce it; the record carries all of them.</li></ul><div class="col"><p><b>What a verdict rests on.</b> Every verdict above is exact about the rule, the calendar and the settlement it names. In the order a price travels through them, each premise with the rung its checking reached — <b>validated</b> (against the thing itself, held out), <b>compared</b> (against a model that keeps more), <b>verified</b> (the code against an exact solution of its own equations) or <b>assumed</b> (adopted; nothing here checked it):</p><ol class="w-premises"><li><span class="w-grade g0" title="assumed — adopted from a source, chosen, or read; no machine here checked it"><svg viewBox="0 0 13 9" aria-hidden="true"><rect x="0" y="6" width="3" height="3" rx="0.5" class="off"/><rect x="5" y="3" width="3" height="6" rx="0.5" class="off"/><rect x="10" y="0" width="3" height="9" rx="0.5" class="off"/></svg>assumed</span><div><b>The published rate</b> <span class="ev">the two-decimal rate printed beside each price, taken as the input the rule names. Whether it is itself a rounding of an internal rate is not decidable from what is published; for the LFT it is exactly what leaves 12,791 prices CONSISTENT rather than reproduced.</span></div></li><li><span class="w-grade g0" title="assumed — adopted from a source, chosen, or read; no machine here checked it"><svg viewBox="0 0 13 9" aria-hidden="true"><rect x="0" y="6" width="3" height="3" rx="0.5" class="off"/><rect x="5" y="3" width="3" height="6" rx="0.5" class="off"/><rect x="10" y="0" width="3" height="9" rx="0.5" class="off"/></svg>assumed</span><div><b>The calendar</b> <span class="ev">ANBIMA's national-holiday file as served today, sha256-pinned (corpus/<wbr>pu/<wbr>holidays.json), and the same file without 20 November before Lei 14.759 for the calendar as of the quotation. Adopted from the source; the second is read from the law's date.</span></div></li><li><span class="w-grade g0" title="assumed — adopted from a source, chosen, or read; no machine here checked it"><svg viewBox="0 0 13 9" aria-hidden="true"><rect x="0" y="6" width="3" height="3" rx="0.5" class="off"/><rect x="5" y="3" width="3" height="6" rx="0.5" class="off"/><rect x="10" y="0" width="3" height="9" rx="0.5" class="off"/></svg>assumed</span><div><b>The settlement day</b> <span class="ev">the pre-registered hypotheses (D+1, D+0, and the dated amendments: 24/<wbr>31 December skipped, the calendar as of the quotation, B3's own non-trading days). Of the 80 B3 days, 56 are named in a pinned circular or calendar page and 24 follow the rule alone. The census says which hypothesis reproduces each price; the amendments came after the data were seen, so that is a reading of the history, not a held-out test.</span></div></li><li><span class="w-grade g0" title="assumed — adopted from a source, chosen, or read; no machine here checked it"><svg viewBox="0 0 13 9" aria-hidden="true"><rect x="0" y="6" width="3" height="3" rx="0.5" class="off"/><rect x="5" y="3" width="3" height="6" rx="0.5" class="off"/><rect x="10" y="0" width="3" height="9" rx="0.5" class="off"/></svg>assumed</span><div><b>The Selic series (LFT only)</b> <span class="ev">BCB SGS 11 and 432 as pinned (6,603 days, 2000-07-03 → 2026-10-15); adopted as published.</span></div></li><li><span class="w-grade g1" title="verified — the code reproduces an exact solution of its own equations; not measured against the thing itself"><svg viewBox="0 0 13 9" aria-hidden="true"><rect x="0" y="6" width="3" height="3" rx="0.5" class="on"/><rect x="5" y="3" width="3" height="6" rx="0.5" class="off"/><rect x="10" y="0" width="3" height="9" rx="0.5" class="off"/></svg>verified</span><div><b>The rule table, and the code that applies it</b> <span class="ev">the STN methodology's Tabela 3 in exact arithmetic reproduces its own three worked examples digit for digit (LTN 753.315323, NTN-F 903.075616, LFT 3455.211852; instruments/<wbr>pu/<wbr>battery.js, run at this build), and a second decider in Python with no shared code agrees on 1,789 of 1,789 rows, every OFF and REFUSED row among them.</span></div></li></ol><p class="w-meet">The arithmetic is verified; the weakest premise is <b>assumed</b>. REPRODUCED says the printed price is the rule's value <em>for the printed rate, on that calendar, at that settlement</em>; OFF says it is that value under none of the pre-registered settlements — never that the publisher erred.</p></div>
 </section>
 
-<section class="col">
-  <div class="sec-head">
+<section class="">
+  <div class="col sec-head">
     <div class="lab">§5 · what this is, and is not</div>
     <h2>Scope, limits, and what comes next</h2>
   </div>
-<ul class="plain"><li><b>The titles without a price index.</b> LTN and NTN-F need none; the LFT’s VNA is recomputed from the pinned Selic series under the rule (the accumulated factor rounded at 16 decimals each day) and projected to the settlement with the Selic target, as the methodology’s own example does. IPCA+ and IGPM+ need, before the month’s index is published, a projection the publisher used and does not print beside the price; no public archive of it was found, so those titles would be NEEDS DATA by construction — the count of them is the honest headline of that slice, and it is next.</li><li><b>One publisher.</b> Tesouro Direto’s own prices against the Treasury’s own rule. ANBIMA publishes indicative prices for the same titles at 6 decimals and B3 states the same formulas with no truncation rule at all; measuring the three against each other is phase B, pending ANBIMA’s republication terms.</li><li><b>The rate is the publisher’s.</b> The published rate (2 decimals) is taken as the input the rule names; whether that rate is itself a rounding of an internal one is not decidable from what is published.</li><li><b>What a slip is.</b> A printed number differing from its own rule’s value for its own inputs. It is not an error attributed to anyone, and a convention the publisher follows without publishing is named as NEEDS DATA where the record cannot say which it was.</li><li><b>Daily.</b> The history re-decides at every build; the day’s new prices are the next step: one run after the publisher posts, appended to the ledger, with the publication time and the decision time kept apart.</li></ul>
+<div class="col"><ul class="plain"><li><b>The titles without a price index.</b> LTN and NTN-F need none; the LFT’s VNA is recomputed from the pinned Selic series under the rule (the accumulated factor rounded at 16 decimals each day) and projected to the settlement with the Selic target, as the methodology’s own example does. IPCA+ and IGPM+ need, before the month’s index is published, a projection the publisher used and does not print beside the price; no public archive of it was found, so those titles would be NEEDS DATA by construction — the count of them is the honest headline of that slice, and it is next.</li><li><b>One publisher.</b> Tesouro Direto’s own prices against the Treasury’s own rule. ANBIMA publishes indicative prices for the same titles at 6 decimals and B3 states the same formulas with no truncation rule at all; measuring the three against each other is phase B, pending ANBIMA’s republication terms.</li><li><b>The rate is the publisher’s.</b> The published rate (2 decimals) is taken as the input the rule names; whether that rate is itself a rounding of an internal one is not decidable from what is published.</li><li><b>What a slip is.</b> A printed number differing from its own rule’s value for its own inputs. It is not an error attributed to anyone, and a convention the publisher follows without publishing is named as NEEDS DATA where the record cannot say which it was.</li><li><b>Daily.</b> The history re-decides at every build; the day’s new prices are the next step: one run after the publisher posts, appended to the ledger, with the publication time and the decision time kept apart.</li></ul></div><div class="col sec-head pu-sub"><h3>Hypotheses: before and after seeing the data</h3></div><div class="wide"><div class="tw"><table><thead><tr><th>convention</th><th>registered before the run, or added after</th><th>prices it explains</th><th>of which do not reproduce without it</th></tr></thead><tbody><tr><td>Settlement on the quotation day or on the next business day; centavos truncated or rounded</td><td>registered before the run</td><td>112,878</td><td>—</td></tr><tr><td>24 and 31 December are not settlement days</td><td>added after: amendment 1, once the first rows had been decided</td><td>280</td><td>0</td></tr><tr><td>The calendar in force on the quotation day (no 20 November holiday)</td><td>added after: amendment 2, once the first full run had been seen</td><td>18,722</td><td>18,722</td></tr><tr><td>Settlement on the next day B3 traded</td><td>added after: amendment 3, once the first ledger had been seen</td><td>1,110</td><td>804</td></tr><tr><td>How the Tesouro Selic price is projected to the settlement day</td><td>amendment 4: fixed on the methodology’s own worked example, before any Tesouro Selic price was decided</td><td>not counted apart: it applies to every Tesouro Selic price</td><td>—</td></tr><tr><td>The interval of prices the printed two-decimal rate allows (the verdict CONSISTENT)</td><td>added after: amendments 5 and 6, once the first Tesouro Selic runs had been seen</td><td>12,791</td><td>—</td></tr></tbody></table></div></div><div class="col"><p>Read from corpus/pu/preregistration.json and the census of certs/pu-ledger.json. Of the 132,538 REPRODUCED prices, 112,878 reproduce under what was registered before the run and 19,660 only under a convention added after rows had been seen. One price can be explained by more than one convention, so the rows do not add up (146 prices need two of them at once). The 12,791 CONSISTENT prices are a verdict of their own, never counted as reproduced: 12,058 hold under the side’s primary settlement and 733 only under another one (amendment 6). An added convention is a reading of the history, not a held-out test.</p></div>
 </section>
 
 </div>
 
-<footer class="foot"><div class="foot-in"><div class="foot-body"><p>Generated by tools/build-report-pu.js from certs/pu-ledger.json (2026-10-28T12:10:05.250Z); battery 20 checks, 13 red controls; pins corpus/pu/PINS.json; @ git 1eefb31d.</p></div><div class="foot-line"><span>Carlos Toledo · cert-machine</span><a href="../index.html">home</a><a href="../papers/index.html">papers</a><a href="https://github.com/carlostoledo1891/cert-machine">source</a><a href="https://doi.org/10.5281/zenodo.22225860">doi 10.5281/zenodo.22225860</a></div></div></footer>
+<footer class="foot"><div class="foot-in"><div class="foot-body"><p>Generated by tools/build-report-pu.js from certs/pu-ledger.json (2026-10-28T12:10:05.250Z); battery 20 checks, 13 red controls; pins corpus/pu/PINS.json; @ git b181c3b6.</p></div><div class="foot-line"><span>Carlos Toledo · cert-machine</span><a href="../index.html">home</a><a href="../papers/index.html">papers</a><a href="mailto:carlos@carlostoledo.co" data-contact="">contact</a><a href="https://github.com/carlostoledo1891/cert-machine">source</a><a href="https://doi.org/10.5281/zenodo.22225860">doi 10.5281/zenodo.22225860</a></div></div></footer><dialog id="ccd-card" class="ccd" aria-modal="true" aria-labelledby="ccd-title" aria-describedby="ccd-note"><div class="ccd-in"><div class="ccd-head"><div><span class="ccd-k">contact</span><h2 id="ccd-title">Write to Carlos</h2></div><button type="button" class="ccd-x" data-ccd-close aria-label="Close">×</button></div><form class="ccd-form" action="https://api.web3forms.com/submit" method="POST"><input type="hidden" name="access_key" value="6eb04316-c621-4d65-8704-f361e4d69aec"><label class="ccd-f"><span class="ccd-l">Name</span><input name="name" autocomplete="name" required></label><label class="ccd-f"><span class="ccd-l">E-mail</span><input type="email" name="email" autocomplete="email" required></label><label class="ccd-f"><span class="ccd-l">Organisation <em>optional</em></span><input name="organisation" autocomplete="organization"></label><label class="ccd-f"><span class="ccd-l">What it is about</span><select name="product"><option value="Verify Graders">Verify Graders</option><option value="Verify Audits">Verify Audits</option><option value="Grader Red-Team">Grader Red-Team</option><option value="Eval &amp; Data Audit">Eval &amp; Data Audit</option><option value="Verify Gym">Verify Gym</option><option value="Training-Run Audit">Training-Run Audit</option><option value="Verified Datasets">Verified Datasets</option><option value="Statement Check">Statement Check</option><option value="Verify Seal">Verify Seal</option><option value="Financial checks / Checagem financeira">Financial checks / Checagem financeira</option><option value="Something else">Something else</option></select></label><label class="ccd-f"><span class="ccd-l">Message</span><textarea name="message" rows="5" required></textarea></label><div hidden><label>Leave this box empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div><p class="ccd-status" role="status" aria-live="polite"></p><div class="ccd-acts"><button type="submit" class="ccd-b ccd-send">Send</button><button type="button" class="ccd-b ghost" data-ccd-close>Cancel</button></div><p class="ccd-note" id="ccd-note">Sent by Web3Forms to Carlos’s inbox; nothing stored here.</p><p class="ccd-note">Or write to <a href="mailto:carlos@carlostoledo.co">carlos@carlostoledo.co</a>, or open the public <a href="https://github.com/carlostoledo1891/cert-machine/issues/new?template=pilot.yml">pilot form on GitHub</a>.</p></form><div class="ccd-done" hidden tabindex="-1"><h3>Thank you. It is sent.</h3><p>Your message is on its way to Carlos’s inbox; the reply comes to the address you gave.</p><div class="ccd-acts"><button type="button" class="ccd-b ghost" data-ccd-close>Close</button></div></div></div></dialog><script>(function(){var d=document.getElementById("ccd-card");if(!d||!d.showModal)return;var f=d.querySelector(".ccd-form"),done=d.querySelector(".ccd-done"),st=d.querySelector(".ccd-status"),go=d.querySelector(".ccd-send"),E=f.elements,MAIL="carlos@carlostoledo.co",OTHER="Something else",FROM="carlostoledo.co",opener=null,down=null;function say(s,t){st.textContent=t||"";if(s)st.setAttribute("data-s",s);else st.removeAttribute("data-s")}function open(p,from){opener=from;if(!done.hidden){f.reset();done.hidden=true;f.hidden=false}say("");go.disabled=false;var ok=false;for(var i=0;i<E.product.options.length;i++)if(E.product.options[i].value===p)ok=true;E.product.value=ok?p:OTHER;d.showModal();(E.name.value?E.message:E.name).focus()}document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("[data-contact]"):null;if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();open(a.getAttribute("data-contact"),a)});d.addEventListener("close",function(){if(opener&&opener.focus)opener.focus()});d.addEventListener("pointerdown",function(e){down=e.target});d.addEventListener("click",function(e){if(e.target===d&&down===d)d.close()});d.addEventListener("keydown",function(e){if(e.key!=="Tab")return;var q=[].filter.call(d.querySelectorAll("a[href],button,input,select,textarea"),function(x){return !x.disabled&&x.tabIndex>=0&&x.getClientRects().length>0});if(!q.length)return;var a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});[].forEach.call(d.querySelectorAll("[data-ccd-close]"),function(b){b.addEventListener("click",function(){d.close()})});function sent(){go.disabled=false;say("");f.hidden=true;done.hidden=false;done.focus()}f.addEventListener("submit",function(e){e.preventDefault();var p=E.product.value||OTHER,nm=E.name.value.trim(),subj="Verify — "+p+" — "+nm;if(E.botcheck.checked){sent();return}var data={access_key:E.access_key.value,subject:subj,from_name:FROM,name:nm,email:E.email.value.trim(),organisation:E.organisation.value.trim(),product:p,message:E.message.value};function fail(m){go.disabled=false;say("error","It did not go through"+(m?" ("+m+")":"")+". Your message is still here; send it by e-mail instead: ");var a=document.createElement("a");a.href="mailto:"+MAIL+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(data.message+"\n\n"+nm+(data.organisation?", "+data.organisation:"")+"\n"+data.email);a.textContent=MAIL;st.appendChild(a);st.appendChild(document.createTextNode("."))}go.disabled=true;say("sending","Sending…");fetch(f.action,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(j){if(j&&j.success)sent();else fail(j&&j.message)},function(){fail("")})})})();</script>
 
 </body>
 </html>

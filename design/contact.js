@@ -36,6 +36,14 @@ const FROM_NAME = 'carlostoledo.co';
 const PRODUCTS = ['Verify Graders', 'Verify Audits', 'Grader Red-Team', 'Eval & Data Audit', 'Verify Gym',
   'Training-Run Audit', 'Verified Datasets', 'Statement Check', 'Verify Seal'];
 const OTHER = 'Something else';
+/* PAGE-SCOPED VARIANTS (2026-12-04, the operator's instructions for the Tesouro Direto pages). The card is one
+   component and it is emitted per page (design/footer.js passes the page's path), so a variant is a row here and
+   every other page keeps the bytes it had.
+     TOPICS  a page whose card offers one more subject, after the products and before "Something else"
+     SIMPLE  a page whose card is the simple form in Portuguese: name, e-mail, message; no product list (the subject
+             is fixed and sent with the message) */
+const TOPICS = { '/reports/pu-verificado.html': ['Financial checks / Checagem financeira'] };
+const SIMPLE = { '/reports/tesouro-conferido.html': { topic: 'Checagem financeira', subject: 'Tesouro Direto, conferido' } };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escAttr = (s) => esc(s).replace(/"/g, '&quot;');
@@ -53,9 +61,10 @@ function trigger({ raw, product = '', cls = '' }) {
 }
 
 /* the card and its script, or nothing while the key is empty */
-function cardHtml() {
+function cardHtml({ path: pagePath } = {}) {
   if (!enabled()) return '';
-  const opts = PRODUCTS.concat([OTHER]).map((p) => '<option value="' + escAttr(p) + '">' + esc(p) + '</option>').join('');
+  if (SIMPLE[pagePath]) return simpleCardHtml(SIMPLE[pagePath]);
+  const opts = PRODUCTS.concat(TOPICS[pagePath] || [], [OTHER]).map((p) => '<option value="' + escAttr(p) + '">' + esc(p) + '</option>').join('');
   const field = (lab, ctl, opt) => '<label class="ccd-f"><span class="ccd-l">' + lab + (opt ? ' <em>optional</em>' : '') + '</span>' + ctl + '</label>';
   return '<dialog id="ccd-card" class="ccd" aria-modal="true" aria-labelledby="ccd-title" aria-describedby="ccd-note"><div class="ccd-in">'
     + '<div class="ccd-head"><div><span class="ccd-k">contact</span><h2 id="ccd-title">Write to Carlos</h2></div>'
@@ -107,6 +116,38 @@ const SCRIPT = '<script>(function(){var d=document.getElementById("ccd-card");if
   + 'fetch(f.action,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})'
   + '.then(function(r){return r.json()}).then(function(j){if(j&&j.success)sent();else fail(j&&j.message)},function(){fail("")})})})();</script>';
 
+/* THE SIMPLE CARD, IN PORTUGUESE (2026-12-04): the same dialog, the same classes and the same script with four of its
+   strings exchanged — each exchange must hit the script exactly once, or this throws, so a change to SCRIPT cannot
+   leave the variant half translated. The subject is fixed, so the product is a hidden field and the step that picks
+   an option is removed. */
+const swap1 = (s, from, to) => { if (s.split(from).length !== 2) throw new Error('contact.js: the simple card expected exactly one ' + JSON.stringify(from.slice(0, 40)) + ' in the script'); return s.replace(from, () => to); };
+function simpleCardHtml({ topic, subject }) {
+  const field = (lab, ctl) => '<label class="ccd-f"><span class="ccd-l">' + lab + '</span>' + ctl + '</label>';
+  let js = SCRIPT;
+  js = swap1(js, 'var ok=false;for(var i=0;i<E.product.options.length;i++)if(E.product.options[i].value===p)ok=true;E.product.value=ok?p:OTHER;', '');
+  js = swap1(js, 'subj="Verify — "+p+" — "+nm', 'subj=' + JSON.stringify(subject + ' — ') + '+nm');
+  js = swap1(js, '"It did not go through"+(m?" ("+m+")":"")+". Your message is still here; send it by e-mail instead: "', '"A mensagem não foi enviada"+(m?" ("+m+")":"")+". O texto continua aqui; envie por e-mail: "');
+  js = swap1(js, '"Sending…"', '"Enviando…"');
+  return '<dialog id="ccd-card" class="ccd" lang="pt-BR" aria-modal="true" aria-labelledby="ccd-title" aria-describedby="ccd-note"><div class="ccd-in">'
+    + '<div class="ccd-head"><div><span class="ccd-k">contato</span><h2 id="ccd-title">Escreva para o Carlos</h2></div>'
+    + '<button type="button" class="ccd-x" data-ccd-close aria-label="Fechar">×</button></div>'
+    + '<form class="ccd-form" action="' + escAttr(module.exports.ENDPOINT) + '" method="POST">'
+    + '<input type="hidden" name="access_key" value="' + escAttr(key()) + '">'
+    + '<input type="hidden" name="product" value="' + escAttr(topic) + '"><input type="hidden" name="organisation" value="">'
+    + field('Nome', '<input name="name" autocomplete="name" required>')
+    + field('E-mail', '<input type="email" name="email" autocomplete="email" required>')
+    + field('Mensagem', '<textarea name="message" rows="5" required></textarea>')
+    + '<div hidden><label>Deixe esta caixa vazia <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>'
+    + '<p class="ccd-status" role="status" aria-live="polite"></p>'
+    + '<div class="ccd-acts"><button type="submit" class="ccd-b ccd-send">Enviar</button><button type="button" class="ccd-b ghost" data-ccd-close>Cancelar</button></div>'
+    + '<p class="ccd-note" id="ccd-note">Enviado pelo Web3Forms para a caixa de entrada do Carlos; nada fica guardado aqui.</p>'
+    + '<p class="ccd-note">Ou escreva para <a href="mailto:' + MAIL + '">' + MAIL + '</a>.</p>'
+    + '</form>'
+    + '<div class="ccd-done" hidden tabindex="-1"><h3>Obrigado. A mensagem foi enviada.</h3><p>Ela está a caminho da caixa de entrada do Carlos; a resposta vai para o endereço que você informou.</p>'
+    + '<div class="ccd-acts"><button type="button" class="ccd-b ghost" data-ccd-close>Fechar</button></div></div>'
+    + '</div></dialog>' + js;
+}
+
 /* what cardHtml emits, for design/refresh.js to replace in one match after the footer */
 const CARD_RE = /<dialog id="ccd-card"[\s\S]*?<\/dialog><script>[\s\S]*?<\/script>/;
 
@@ -157,4 +198,4 @@ a.ccd-btn:hover{border-color:var(--ink)}
 `;
 }
 
-module.exports = { WEB3FORMS_KEY, ENDPOINT, MAIL, PILOT, PRODUCTS, OTHER, FROM_NAME, enabled, mailto, trigger, cardHtml, cardCss, CARD_RE };
+module.exports = { WEB3FORMS_KEY, ENDPOINT, MAIL, PILOT, PRODUCTS, OTHER, TOPICS, SIMPLE, FROM_NAME, enabled, mailto, trigger, cardHtml, cardCss, CARD_RE };

@@ -32,7 +32,7 @@ function refresh(html, pagePath) {
   out = out.replace(NAVJS.NAV_RE, () => nav);
   /* the footer's site line (byline · home · papers · contact · source · doi) and the contact card after the footer
      (design/contact.js, 2026-11-01); the builder's own paragraphs above it stay */
-  const line = FOOT.footerHtml({ innerRaw: '', root }).replace(/^[\s\S]*?(<div class="foot-line">)/, '$1');
+  const line = FOOT.footerHtml({ innerRaw: '', root, path: pagePath }).replace(/^[\s\S]*?(<div class="foot-line">)/, '$1');
   out = out.replace(FOOT.FOOT_LINE_RE, () => line);
   /* the share card: a page still naming the retired /og.png default takes the site's card (2026-10-30, template.js) */
   out = require('./template.js').recard(out);
