@@ -1,12 +1,13 @@
 {
- "what": "the Gaia DR4 black-hole audit: the 126 rows of gaiadr4.bh_two_body_orbit, the paper arXiv:2612.04279v1 and ESA's story page, decided for the agreement of their printed numbers. It does not decide whether any object is a black hole.",
- "generated_utc": "2026-12-03T23:12:36Z",
+ "what": "the Gaia DR4 black-hole audit: the 126 rows of gaiadr4.bh_two_body_orbit, the paper arXiv:2612.04279v1 (its rules, counts and Table 1) and ESA's story page, decided for the agreement of their printed numbers. It does not decide whether any object is a black hole.",
+ "generated_utc": "2026-12-04T02:23:15Z",
  "claim_maker": "Gaia Collaboration (ESA/Gaia/DPAC)",
  "rules": {
   "file": "corpus/gaia-dr4-bh/PREREG.md",
-  "sha256": "d5f7352b360b8f22d3072de72be3fbee4c7a1150a38d6e91bcc6c756b6560229",
+  "sha256": "2575150f789dba8a867cf9e0f55f2ca08da00807119975034c770748ae56679b",
   "amendments": [
-   "A1"
+   "A1",
+   "A2"
   ]
  },
  "inputs": {
@@ -73,16 +74,16 @@
  "deciders": {
   "python": {
    "file": "instruments/gaia-bh/decide.py",
-   "sha256": "1bd3b694ffaeae117d4badd8c32f4f0ef8e1c57884a2816db77e1fd52b68ed98"
+   "sha256": "3c7d414387138db62de51055a1d72a3d2baf9e52c9980cfa72fda6ca990eef44"
   },
   "javascript": {
    "file": "instruments/gaia-bh/decide.js",
-   "sha256": "702b509c8b0f3e4a0e78694d99a68b26ca7783fbb464b22d73bb91d8b55c473a"
+   "sha256": "2313498efd71c2304dcdf8fa9e80ff15e822f4c53c0787340fea65cc1049d8da"
   },
   "outputs_equal": true,
   "output_sha256": {
-   "python": "e9019a1319c230e47c328e98ce569cd6ab0997d0ae46cff21cfde84d8e852fdf",
-   "javascript": "e9019a1319c230e47c328e98ce569cd6ab0997d0ae46cff21cfde84d8e852fdf"
+   "python": "450825485f52b588928fd493263356ee6a4c13ec98534076a522c284d8dae0a2",
+   "javascript": "450825485f52b588928fd493263356ee6a4c13ec98534076a522c284d8dae0a2"
   }
  },
  "readings": {
@@ -805,8 +806,225 @@
    "rows_with_columns_one_table_leaves_empty": 7
   },
   "C7": {
-   "what": "the paper's Table 1 against the archive",
-   "state": "not decided yet: the rules name it, the deciders do not implement it"
+   "what": "the paper's Table 1 against the archive, each printed value at the digits the table prints (amendment A2)",
+   "rows_decided": 26,
+   "values_decided": 364,
+   "counts": {
+    "central": {
+     "CERTIFIED": 153,
+     "REFUTED": 3,
+     "REFUSED": 0
+    },
+    "error": {
+     "CERTIFIED": 95,
+     "REFUTED": 9,
+     "REFUSED": 0
+    },
+    "minus": {
+     "CERTIFIED": 51,
+     "REFUTED": 1,
+     "REFUSED": 0
+    },
+    "plus": {
+     "CERTIFIED": 52,
+     "REFUTED": 0,
+     "REFUSED": 0
+    }
+   },
+   "not_certified": [
+    {
+     "name": "Gaia-BH4",
+     "id": "Gaia-BHOI-004",
+     "quantity": "parallax_corr",
+     "part": "error",
+     "verdict": "REFUTED",
+     "table": "1.327±0.018",
+     "archive": {
+      "parallax": "1.2642082684405815",
+      "tentative_parallax_bias": "-0.06262083482220125",
+      "parallax_error": "0.011726361"
+     },
+     "improved_orbit": true
+    },
+    {
+     "name": "Gaia-BH4",
+     "id": "Gaia-BHOI-004",
+     "quantity": "period",
+     "part": "central",
+     "verdict": "REFUTED",
+     "table": "1.877802 (12)",
+     "archive": {
+      "period": "1.8777949251220063",
+      "period_error": "1.2610694E-5"
+     },
+     "improved_orbit": true
+    },
+    {
+     "name": "Gaia-BH4",
+     "id": "Gaia-BHOI-004",
+     "quantity": "period",
+     "part": "error",
+     "verdict": "REFUTED",
+     "table": "1.877802 (12)",
+     "archive": {
+      "period": "1.8777949251220063",
+      "period_error": "1.2610694E-5"
+     },
+     "improved_orbit": true
+    },
+    {
+     "name": "Gaia-BH4",
+     "id": "Gaia-BHOI-004",
+     "quantity": "a0",
+     "part": "error",
+     "verdict": "REFUTED",
+     "table": "0.071±0.015",
+     "archive": {
+      "semi_major_axis": "0.0706413286952407",
+      "semi_major_axis_error": "0.009330577"
+     },
+     "improved_orbit": true
+    },
+    {
+     "name": "Gaia-BH4",
+     "id": "Gaia-BHOI-004",
+     "quantity": "m2",
+     "part": "central",
+     "verdict": "REFUTED",
+     "table": "8.89−0.28+0.71",
+     "archive": {
+      "m2": "8.290957",
+      "m2_lower": "8.014464",
+      "m2_upper": "8.996536"
+     },
+     "improved_orbit": true
+    },
+    {
+     "name": "Gaia-BH10",
+     "id": "Gaia-BHOI-010",
+     "quantity": "parallax_corr",
+     "part": "error",
+     "verdict": "REFUTED",
+     "table": "0.439±0.030",
+     "archive": {
+      "parallax": "0.3832309232000926",
+      "tentative_parallax_bias": "-0.05577536368255161",
+      "parallax_error": "0.029499339"
+     },
+     "improved_orbit": false
+    },
+    {
+     "name": "Gaia-BH13",
+     "id": "Gaia-BHOI-013",
+     "quantity": "period",
+     "part": "error",
+     "verdict": "REFUTED",
+     "table": "1147±16",
+     "archive": {
+      "period": "1147.3541687514355",
+      "period_error": "16.6856"
+     },
+     "improved_orbit": false
+    },
+    {
+     "name": "Gaia-BH17",
+     "id": "Gaia-BHOI-017",
+     "quantity": "parallax_corr",
+     "part": "error",
+     "verdict": "REFUTED",
+     "table": "1.281±0.009",
+     "archive": {
+      "parallax": "1.2321732269008032",
+      "tentative_parallax_bias": "-0.0490664807646916",
+      "parallax_error": "0.009677935"
+     },
+     "improved_orbit": true
+    },
+    {
+     "name": "Gaia-BH17",
+     "id": "Gaia-BHOI-017",
+     "quantity": "period",
+     "part": "central",
+     "verdict": "REFUTED",
+     "table": "21.6491217 (28)",
+     "archive": {
+      "period": "21.64912150625777",
+      "period_error": "5.219281E-6"
+     },
+     "improved_orbit": true
+    },
+    {
+     "name": "Gaia-BH17",
+     "id": "Gaia-BHOI-017",
+     "quantity": "period",
+     "part": "error",
+     "verdict": "REFUTED",
+     "table": "21.6491217 (28)",
+     "archive": {
+      "period": "21.64912150625777",
+      "period_error": "5.219281E-6"
+     },
+     "improved_orbit": true
+    },
+    {
+     "name": "Gaia-BH17",
+     "id": "Gaia-BHOI-017",
+     "quantity": "a0",
+     "part": "error",
+     "verdict": "REFUTED",
+     "table": "0.358±0.010",
+     "archive": {
+      "semi_major_axis": "0.3575303539457633",
+      "semi_major_axis_error": "0.012033899"
+     },
+     "improved_orbit": true
+    },
+    {
+     "name": "Gaia-BH17",
+     "id": "Gaia-BHOI-017",
+     "quantity": "eccentricity",
+     "part": "error",
+     "verdict": "REFUTED",
+     "table": "0.002±0.055",
+     "archive": {
+      "eccentricity": "0.0024280156869416",
+      "eccentricity_error": "0.054474164"
+     },
+     "improved_orbit": true
+    },
+    {
+     "name": "Gaia-BH23",
+     "id": "Gaia-BHOI-023",
+     "quantity": "m2",
+     "part": "minus",
+     "verdict": "REFUTED",
+     "table": "7.49−1.78+2.10",
+     "archive": {
+      "m2": "7.4923944",
+      "m2_lower": "5.9523835",
+      "m2_upper": "9.587868"
+     },
+     "improved_orbit": false
+    }
+   ],
+   "rows_with_a_miss": [
+    "Gaia-BH4",
+    "Gaia-BH10",
+    "Gaia-BH13",
+    "Gaia-BH17",
+    "Gaia-BH23"
+   ],
+   "type": {
+    "CERTIFIED": 26,
+    "REFUTED": 0,
+    "REFUSED": 0
+   },
+   "names_match": 26,
+   "parallax_error": {
+    "agrees_as_printed": 23,
+    "agrees_with_the_bias_term_added": 6
+   },
+   "tolerance": "half a unit of the last printed digit for a value or a symmetric error; one unit for a lower or upper error"
   }
  },
  "controls": {
@@ -829,6 +1047,10 @@
   "red_period": {
    "C6": "REFUTED",
    "id": "Gaia-BHOI-005"
+  },
+  "red_table1": {
+   "name": "BH1",
+   "period_central": "REFUTED"
   }
  },
  "verdict_words": [

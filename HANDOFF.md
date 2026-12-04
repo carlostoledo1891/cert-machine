@@ -68,8 +68,13 @@ holes", 3 Dec). IN HAND, about a third built; no pod, US$0.
 - THE PAGE IS BUILT, UNLISTED (4 Dec): `/gaia-black-holes/` (`tools/build-gaia-bh-page.js`, reading only the
   record; headline his pick in the popup, a plain question). It is in no sitemap, hub or series; HE READS IT before
   it is listed. Tables only so far: a figure of the two mass-function ranges is a new figure type and needs his word.
-- NEXT, in order: (2) C7, the paper's Table 1 against the archive (an amendment adds it to SPEC.md
-  first; the record says it is not decided); (3) the targets row. Any post or message to the authors is his.
+- C7 IS DECIDED (4 Dec, amendment A2 before it; both deciders equal on 1,501 values): of the 364 values the paper's
+  Table 1 prints, 13 differ from the archive at the printed digits, in five rows (Gaia-BH4, BH10, BH13, BH17, BH23).
+  The largest: Gaia-BH4's dark mass is printed 8.89 (−0.28, +0.71) where the archive has 8.290957, and the two
+  errors fit the archive's value. Ten of the thirteen are in the two rows the archive flags as improved orbits. The
+  page has the section and the lead item; the record and the battery carry it.
+- NEXT: his read of the page. Listing it, any post and any message to the authors are his. A figure of the two
+  mass-function ranges is a new figure type and needs his word.
 - State of the scout (updated 3 Dec 23:10 UTC): the pulled tables and the papers' text are in the private folder
   `notes/gaia-dr4-scout-2026-12-03/`; the four rows are in `corpus/targets.json`. Known planets (OPEN) is the
   episode after this one; the nearby stars are OCCUPIED by arXiv:2612.03619; asteroid moons wait for their paper.

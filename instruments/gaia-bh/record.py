@@ -121,7 +121,8 @@ def main():
                 tally.setdefault(k, {C: 0, R: 0, U: 0})[w] += 1
                 if w != C:
                     misses.append({"name": "Gaia-" + name, "id": v["id"], "quantity": q, "part": k, "verdict": w,
-                                   "table": table1[name]["cells"][q], "archive": printed(v["id"], ARCH[q])})
+                                   "table": table1[name]["cells"][q], "archive": printed(v["id"], ARCH[q]),
+                                   "improved_orbit": rows[v["id"]]["special_solution_flag"].strip() == "true"})
     checks["C7"] = {"what": "the paper's Table 1 against the archive, each printed value at the digits the table prints (amendment A2)",
                     "rows_decided": len(c7), "values_decided": sum(sum(t.values()) for t in tally.values()), "counts": tally,
                     "not_certified": misses,

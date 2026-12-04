@@ -31,7 +31,7 @@ const chk = cp.spawnSync('python3', ['-I', path.join(ROOT, 'instruments', 'gaia-
 need(chk.status === 0, 'the record does not re-derive: ' + ((chk.stderr || '') + (chk.stdout || '')).trim());
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, REC), 'utf8'));
 const K = D.checks;
-const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 const word = (n) => WORDS[n] || String(n);
 const Cap = (s) => s[0].toUpperCase() + s.slice(1);
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -58,6 +58,18 @@ need(K.C4.rules.R1.verdict === 'CERTIFIED' && K.C4.rules.R2.verdict === 'CERTIFI
 const X = c2x.not_certified, XS = X.filter((r) => r.level === 1), XU = X.filter((r) => r.level === 2), XR = X.filter((r) => r.level === 3);
 const BH13 = c3.not_certified[0], ECC = r3.rows[0];
 const C2OUT = K.C2.not_certified;
+const T1 = K.C7, T1M = T1.not_certified;
+need(T1.rows_decided === 26 && T1.type.CERTIFIED === 26 && T1.names_match === 26, 'the page says Table 1’s 26 rows match the archive’s names and solution types; the record does not');
+need(T1M.every((m) => m.verdict === 'REFUTED'), 'a Table 1 value is undecided in the record; the page has no words for that');
+const BH4M = T1M.find((m) => m.name === 'Gaia-BH4' && m.quantity === 'm2' && m.part === 'central');
+need(BH4M && !T1M.some((m) => m.name === 'Gaia-BH4' && m.quantity === 'm2' && m.part !== 'central'), 'the page says Gaia-BH4’s printed mass differs while its two errors agree; the record does not');
+const QW = { parallax_corr: 'corrected parallax (mas)', period: 'period (days)', a0: 'size of the orbit (mas)', eccentricity: 'eccentricity', m1: 'mass of the star (M⊙)', m2: 'mass of the dark companion (M⊙)' };
+const PW = { central: 'value', error: 'error', minus: 'lower error', plus: 'upper error' };
+/* a Table 1 cell for reading: the paper's own digits, with its lower and upper errors set apart */
+const cellText = (t) => esc(String(t).replace(/\s+/g, '').replace(/^([0-9.]+)\u2212([0-9.]+)\+([0-9.]+)$/, '$1 (\u2212$2, +$3)').replace(/\u00b1/, ' \u00b1 '));
+const IMP = T1M.filter((m) => m.improved_orbit);
+const archOf = (m) => Object.entries(m.archive).filter(([k]) => (m.part === 'central' ? !/_error$|_lower$|_upper$/.test(k) : m.part === 'error' ? /_error$/.test(k) : m.part === 'minus' ? !/_upper$|_error$/.test(k) : !/_lower$|_error$/.test(k)))
+  .map(([k, v]) => C.m(k) + ' ' + esc(v)).join(', ');
 need(ECC.refute_reason === null && ECC.level === 2, 'the page says the row that breaks the eccentricity rule is uncertain with no reason printed; the record does not');
 
 /* ---------------------------------------------------------------- the page */
@@ -82,6 +94,7 @@ B.push('<div class="col">' + C.note({ lab: 'what does not agree, first', bodyRaw
       + word(XS.length) + ' solid black holes (' + XS.map(who).join(', ') + '), ' + word(XU.length) + ' uncertain candidates and ' + word(XR.length) + ' row the authors already call refuted. The ranges are 16th to 84th percentiles, so this is a tension between two estimates, each inside its own error, not a contradiction.' },
   { b: 'One solid black hole’s “higher than 5 M⊙” cannot be decided.', raw: 'For ' + who(BH13) + ' the printed range runs from ' + esc(BH13.printed.m2_lower) + ' to ' + esc(BH13.printed.m2_upper) + '. The sentence holds for the other ' + c3.S5.CERTIFIED + ' at their printed bounds.' },
   { b: 'One row breaks a rule the paper states.', raw: 'The paper says two rows with an eccentricity above 0.98 “were classified as unreliable”. ' + who(ECC) + ' prints ' + esc(ECC.printed.eccentricity.slice(0, 6)) + ' and is listed as uncertain. That row is why the paper’s numbers add up to ' + k2.paper.join(', ') + ' and the table holds ' + k2.archive.join(', ') + '.' },
+  { b: Cap(word(T1M.length)) + ' values of the paper’s Table 1 differ from the archive.', raw: 'Of the ' + T1.values_decided + ' values the paper’s table of the solid black holes prints, ' + word(T1M.length) + ' differ from the archive at the digits printed, in ' + word(T1.rows_with_a_miss.length) + ' rows. The largest: the table gives the dark mass of ' + nb(BH4M.name) + ' as ' + cellText(BH4M.table) + ' and the archive has ' + esc(BH4M.archive.m2) + '; the two errors agree with the archive, the value does not.' },
   { b: 'ESA’s ' + k3.candidates.esa + ' candidates include the refuted rows.', raw: 'ESA’s page counts ' + k3.candidates.esa + ' black hole candidates from binary systems. The table has ' + k3.candidates.archive_uncertain + ' rows the authors call uncertain and ' + k3.candidates.archive_refuted_or_unreliable + ' they call refuted or unreliable; the ' + k3.candidates.esa + ' is their sum.' }]) }) + '</div>');
 
 B.push(C.section({ lab: 'what agrees', title: 'Most of the table agrees with its paper', id: 'agrees',
@@ -113,30 +126,40 @@ B.push(C.section({ lab: '§2 · the paper’s sentences', title: 'The solid blac
     { b: 'The counts.', raw: 'Adding the paper’s own numbers method by method gives ' + k2.paper[0] + ' solid, ' + k2.paper[1] + ' uncertain and ' + k2.paper[2] + ' refuted or unreliable. The table has ' + k2.archive[0] + ', ' + k2.archive[1] + ' and ' + k2.archive[2] + '. Both add up to ' + D.rows.total + '; one row sits on the other side of the line.' },
     { b: 'Three rules that are kept.', raw: 'Every row with a mass function from positions prints one above 2 M⊙, as the paper’s selection says. No solid or uncertain row has the scan-angle signal the paper uses to flag an unreliable orbit. Every refuted or unreliable row prints a reason, and no other row does.' }]) }));
 
-B.push(C.section({ lab: '§3 · the public figures', title: 'What ESA’s numbers are made of', id: 'esa',
+B.push(C.section({ lab: '§3 · the paper’s Table 1', title: Cap(word(T1M.length)) + ' printed values that the archive does not give', id: 'table1', wide: true,
+  bodyRaw: '<div class="col">' + C.pRaw('The paper’s Table 1 lists the ' + T1.rows_decided + ' solid black holes with six quantities each. Every printed value and error was compared with the archive at the digits the table prints: within half a unit of the last digit for a value or a symmetric error, within one unit for a lower or upper error. '
+      + (T1.values_decided - T1M.length) + ' of ' + T1.values_decided + ' agree. The names match on all ' + T1.names_match + ' rows, and the Type column agrees with the release’s orbit tables on all ' + T1.type.CERTIFIED + '.') + '</div>'
+    + C.table({ cols: [{ h: 'row' }, { h: 'quantity' }, { h: 'what differs' }, { h: 'the table prints' }, { h: 'the archive holds' }],
+      rows: T1M.map((m) => [{ raw: '<b>' + nb(m.name) + '</b>' }, QW[m.quantity], PW[m.part], { raw: cellText(m.table) }, { raw: archOf(m) }]) })
+    + '<div class="col">'
+    + C.pRaw('<b>How to read it.</b> ' + nb(BH4M.name) + '’s mass is the one value that differs in its leading digits. The table’s two errors agree with the distances from the archive’s value to the archive’s bounds, within a unit of the last digit, so the errors fit the archive’s value and the printed value does not. '
+      + Cap(word(IMP.length)) + ' of the ' + word(T1M.length) + ' differences are in rows the archive flags as improved orbits (' + [...new Set(IMP.map((m) => nb(m.name)))].join(', ') + '), where the table and the archive may hold two versions of one fit. Some of the others are a last digit that the archive’s value would round the other way.')
+    + C.pRaw('<b>The parallax error.</b> The paper adds a term for the uncertainty of its parallax correction and does not say whether Table 1’s parallax error includes it. Read as the archive’s error alone, ' + T1.parallax_error.agrees_as_printed + ' of ' + T1.rows_decided + ' rows agree; with the term added, ' + T1.parallax_error.agrees_with_the_bias_term_added + ' do. The verdicts above use the archive’s error alone.')
+    + '</div>' }));
+
+B.push(C.section({ lab: '§4 · the public figures', title: 'What ESA’s numbers are made of', id: 'esa',
   bodyRaw: C.pRaw('ESA’s page on the release says: “Gaia finds in total 23 new black holes and publishes another 111 black hole candidates.” Its table splits the 111 into ' + k3.candidates.esa + ' from binary systems and 11 from microlensing.')
     + C.plainList([
       { b: k3.new_black_holes.esa + ' new black holes.', raw: 'The table’s ' + L.solid + ' solid rows less Gaia BH1, BH2 and BH3, known before: ' + chip('CERTIFIED') + '.' },
       { b: k3.candidates.esa + ' candidates from binary systems.', raw: 'The table’s other ' + (L.uncertain + L.refuted_or_unreliable) + ' rows: ' + L.uncertain + ' the authors call uncertain and ' + L.refuted_or_unreliable + ' they call refuted or unreliable, each with its reason in the table. The public figure counts both kinds.' },
       { b: 'The 11 from microlensing.', raw: 'They are in another table and another paper, and are not checked here.' }]) }));
 
-B.push(C.section({ lab: '§4 · method', title: 'How it was decided', id: 'method',
+B.push(C.section({ lab: '§5 · method', title: 'How it was decided', id: 'method',
   bodyRaw: C.plainList([
-    { b: 'Rules before results.', raw: 'The checks, the exact readings (every printed number as the decimal it prints, a year of ' + esc(D.readings.year_days) + ' days, the parallax corrected as the paper says) and the controls were committed before any decider existed. One amendment came after the first results and says what it had seen; it added checks and changed no recorded verdict.' },
+    { b: 'Rules before results.', raw: 'The checks, the exact readings (every printed number as the decimal it prints, a year of ' + esc(D.readings.year_days) + ' days, the parallax corrected as the paper says) and the controls were committed before any decider existed. Two amendments followed: one after the first results, saying what it had seen, which added checks and changed no recorded verdict; one before the Table 1 check, fixing its tolerances.' },
     { b: 'Two deciders, no shared code.', raw: 'One in Python, one in JavaScript written from the rules alone, both in exact rational arithmetic. A verdict is recorded only where they agree, and they agree on every value.' },
-    { b: 'Controls that can fire.', raw: 'Gaia BH1’s mass function worked by hand must fall in its printed range. Four planted errors (every orbit shrunk by a tenth, every mass raised by a fifth, one eccentricity set to 0.99, one period changed in its last digit) must be caught, and are; where a row’s printed range is wider than a planted change, the plant passes, and the record counts those rows.' },
+    { b: 'Controls that can fire.', raw: 'Gaia BH1’s mass function worked by hand must fall in its printed range. Five planted errors (every orbit shrunk by a tenth, every mass raised by a fifth, one eccentricity set to 0.99, one period changed in its last digit, one Table 1 value changed in its last digit) must be caught, and are; where a row’s printed range is wider than a planted change, the plant passes, and the record counts those rows.' },
     { b: 'Three words.', raw: 'AGREES: the printed numbers satisfy the check. DOES NOT AGREE: two printed numbers, or a printed number and a published sentence, differ as printed. CANNOT BE DECIDED: the printed bounds straddle the threshold. None of the three says anything about the sky.' }]) }));
 
-B.push(C.section({ lab: '§5 · limits', title: 'What this page does not say', id: 'limits',
+B.push(C.section({ lab: '§6 · limits', title: 'What this page does not say', id: 'limits',
   bodyRaw: C.plainList([
     { b: 'Nothing about what the objects are.', raw: 'The authors write that “some orbital solutions might be spurious” and “encourage an independent reanalysis of the orbital solutions”. That reanalysis needs the per-epoch measurements and is not this audit.' },
     { b: 'A disagreement is not an error.', raw: 'Where two printed numbers differ, the authors may have meant either, or the release may document a choice we did not find. Each item above gives the numbers so that they can say.' },
-    { b: 'The paper’s Table 1 is not checked yet.', raw: 'The rules name that check; it has not been run.' },
     { b: 'The data are ESA’s.', raw: 'Gaia data are distributed under the CC BY-NC 3.0 IGO licence. This work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC).' }]) }));
 
 const T = D.inputs.tables;
 B.push('<section class="col trust" id="trust">\n  <div class="sec-head"><div class="lab">one click down</div><h2>Why you can trust this</h2></div>\n'
-  + C.pRaw('Every number on this page is read from <a href="' + GH + REC + '">' + esc(REC) + '</a>. The rules are <a href="' + GH + D.rules.file + '">' + esc(D.rules.file) + '</a> (sha256 ' + hexwrap(D.rules.sha256) + '), with amendment ' + esc(D.rules.amendments.join(', ')) + ' at its end.')
+  + C.pRaw('Every number on this page is read from <a href="' + GH + REC + '">' + esc(REC) + '</a>. The rules are <a href="' + GH + D.rules.file + '">' + esc(D.rules.file) + '</a> (sha256 ' + hexwrap(D.rules.sha256) + '), with amendments ' + esc(D.rules.amendments.join(' and ')) + ' at its end.')
   + C.plainList([
     { b: 'The table as fetched.', raw: 'gaiadr4.bh_two_body_orbit, ' + T.bh_two_body_orbit.rows + ' rows, read from ESA’s Gaia Archive on ' + day(T.bh_two_body_orbit.fetched_utc) + '; sha256 ' + hexwrap(T.bh_two_body_orbit.sha256) + '. The orbit, mass and scan-signal tables it is checked against are pinned the same way in the record.' },
     { b: 'The texts.', raw: D.inputs.texts.filter((t) => t.id !== 'licence').map((t) => '<a href="' + esc(t.url) + '">' + esc(t.id === 'paper' ? 'the paper, arXiv:2612.04279v1' : t.id === 'datamodel' ? 'the table’s documentation' : 'ESA’s page') + '</a> (sha256 ' + hexwrap(t.sha256) + ')').join('; ') + '.' },
@@ -147,7 +170,7 @@ const STYLE = '.trust .col>p,.trust p{color:var(--ink-2)}';
 let html = TPL.render({
   title: 'Gaia’s black-hole table, checked row by row · cert-machine', bodyRaw: B.join('\n\n'), path: '/gaia-black-holes/', cssRaw: STYLE, lang: 'en',
   footRaw: '<p>Built by tools/build-gaia-bh-page.js from certs/gaia-dr4-bh.json. The audit by Carlos Toledo with Claude agents (Anthropic). Unrefereed.</p>',
-  desc: 'ESA’s Gaia DR4 table of 126 dormant black holes and candidates, checked row by row against its own paper: the mass functions agree, seven rows print two mass functions that do not overlap, one row breaks a stated rule, and the 100 public candidates include the 71 rows the authors mark refuted or unreliable.'
+  desc: 'ESA’s Gaia DR4 table of 126 dormant black holes and candidates, checked row by row against its own paper: the mass functions agree, seven rows print two mass functions that do not overlap, one row breaks a stated rule, thirteen values of the paper’s Table 1 differ from the archive, and the 100 public candidates include the 71 rows the authors mark refuted or unreliable.'
 });
 
 /* the words never claim more than the record */
