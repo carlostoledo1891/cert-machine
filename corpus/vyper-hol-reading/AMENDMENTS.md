@@ -20,3 +20,12 @@ second family may be used further: the same control brief and post copy (`contro
 `control/post.txt`, unchanged) go to a fresh reader of the second family. Expected words, as sealed: C2
 STRONGER-IN-POST, C4 MATCH. If it does not return them, the second reader's table is not used and the FID row is
 REFUSED for want of a second admitted reader. Neither real reading has been returned or seen at this time.
+
+## N2 — 2026-12-04T03:50:24Z — the second reader, named (on the operator's word: "name the model in the record")
+
+The pre-registration and amendment A1 say "a reader of another model family" and "the second family". That reader
+is **gpt-6.2-astra** (OpenAI), run through the Codex command-line client v0.171.0-alpha.13 at reasoning effort
+"xhigh", in a sandbox that reads the disk, writes only its own work folder and has no network (the model and client
+lines are read from the run's own log). The first reader and the first control reader are fresh Claude agents
+(Claude Fable 5.2, Anthropic). The second reader's real reading started at 2026-12-04T03:41:40Z; its control
+reading (A1) was started after A1 was committed. Neither real reading has been returned or seen at this time.
