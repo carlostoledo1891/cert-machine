@@ -147,3 +147,38 @@ nothing) showed the printed `m2` of these eight rows on the second relation. Two
   control now records whether the planted row's id is in R3's breaking list.
 - The planted m2: its count included six rows refuted before the plant. It now counts, over the rows C2 certified,
   how many the plant turns to REFUTED.
+
+### A2 (2026-12-04 02:19 UTC, before C7 is decided): the paper's Table 1, made exact
+
+The rules name C7 and leave its details open. They are fixed here, before either decider implements it.
+
+**The table.** `table1.json` is Table 1 as the paper prints it, read out of the pinned HTML by
+`instruments/gaia-bh/table1.py` (26 rows; each cell is the rendered text). A printed value has one of three
+forms once spaces are removed and the minus sign U+2212 is read as "-": `A±B`, `A(B)` (B counts units of A's
+last digit) or `A-M+P` (a value with its lower and upper error).
+
+**The archive's side**, from the row of `bh_two_body_orbit` with the same `source_id`: the corrected parallax
+`parallax − tentative_parallax_bias` with `parallax_error`; `period`, `semi_major_axis`, `eccentricity`
+with their `_error` columns; `m1` and `m2` with `m − m_lower` as the lower error and `m_upper − m` as the
+upper one.
+
+**The verdicts.** A printed number with d decimals has the unit u = 10^(−d).
+- A central value: CERTIFIED iff the archive's value is within u/2 of it (a tie counts); REFUTED otherwise.
+- An error given as ±B or (B): CERTIFIED iff the archive's error column is within half a unit of B.
+- A lower or upper error: CERTIFIED iff the archive's difference is within one unit of it. One unit, not half: a
+  difference of two rounded numbers can differ by a unit from the rounded difference, and the paper does not say
+  which it prints.
+- REFUSED where the archive cell is empty or the table cell has none of the three forms.
+- COMPUTED beside the parallax error: whether B agrees with the archive's error combined in quadrature with the
+  0.007 mas the paper adds for the bias (the paper does not say which error Table 1 prints).
+- The Type column ("NSS solution_type in the archive. 'O' = Orbital, 'A' = AstroSpectroSB1, 'S' = SB1"):
+  CERTIFIED iff its letters are exactly the solution types the orbit tables (`nss_two_body_orbit` and its
+  supplement) hold for that source; REFUTED otherwise, with both sets.
+- The name: whether the archive's `gaia_black_hole_name` is "Gaia-" followed by the table's name (recorded).
+
+**Control.** In a copy of the table, BH1's period gets one unit added to its last printed digit: its central
+verdict must be REFUTED.
+
+**Seen before this was written.** While reading the table's markup: that BH1's printed parallax 2.114 is the
+archive's 2.0597 + 0.0538; and that BH1's Type is "O" although its row in `bh_two_body_orbit` is an improved
+AstroSpectroSB1 orbit, which is why the Type check reads the orbit tables. No C7 verdict has been computed.

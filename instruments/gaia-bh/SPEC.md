@@ -75,4 +75,40 @@ A rational is printed as `"p/q"` in lowest terms with q > 0 (`"7/1"` for an inte
              flipped = of those, the rows that C2 refutes once m2 is multiplied by 6/5
 ```
 
-C7 (the paper's Table 1) is added to this contract by a later amendment.
+## Added by amendment A2 of the rules: C7
+
+Further input: `corpus/gaia-dr4-bh/table1.json` (`rows[]`, each with `name`, `source_id`, `type` and `cells`, a map
+from column name to the cell's text). Normalise a cell by deleting every whitespace character and the characters
+U+200B, U+2061 and U+2062, and replacing U+2212 by "-". With N = `[0-9]+(\.[0-9]+)?`, a cell then has the form
+`A±B` (± is U+00B1), `A(B)` or `A-M+P`; anything else is unparsable. The decimals d of a printed number are the
+digits after its point (0 without a point); u(d) = 10^(−d). For `A(B)` the error is B·u(d_A) and has d_A decimals.
+
+```
+ "C7": { "<name>": {                                   one entry per table row, keyed by its name ("BH1" … "BH26")
+     "id": "<gaia_black_hole_candidate_id of the archive row with the same source_id>" | null,
+     "name_matches": true | false | null,              archive gaia_black_hole_name == "Gaia-" + name; null without a row
+     "parallax_corr": { "central": V, "error": V, "error_with_7uas": true | false | null },
+     "period":        { "central": V, "error": V },
+     "a0":            { "central": V, "error": V },
+     "eccentricity":  { "central": V, "error": V },
+     "m1":            { "central": V, "minus": V, "plus": V },
+     "m2":            { "central": V, "minus": V, "plus": V },
+     "type":          { "verdict": V, "table": "<letters>", "archive": "<letters>" } } }
+```
+
+- archive values: parallax_corr = parallax − tentative_parallax_bias, error column parallax_error; period,
+  a0 = semi_major_axis, eccentricity with period_error, semi_major_axis_error, eccentricity_error; m1, m2 with
+  minus = m − m_lower and plus = m_upper − m.
+- central: CERTIFIED iff |archive − A| ≤ u(d_A)/2, else REFUTED. error (forms `A±B` and `A(B)`): CERTIFIED iff
+  |archive error − B| ≤ u(d_B)/2, else REFUTED. minus / plus (form `A-M+P`): CERTIFIED iff |archive difference − M|
+  ≤ u(d_M) (and the same for P with u(d_P)), else REFUTED.
+- a key whose table cell has another form than the one its key needs (for example `A-M+P` where an error is wanted),
+  or is unparsable, or whose archive cell is empty, or with no archive row: REFUSED.
+- error_with_7uas: with h = u(d_B)/2, lo = max(0, B − h), hi = B + h and e = parallax_error: true iff
+  lo² ≤ e² + (7/1000)² ≤ hi²; null when "error" is REFUSED.
+- type: letters are O for Orbital, A for AstroSpectroSB1, S for SB1, X for any other solution type. "table" is the
+  row's `type` split at commas, "archive" the set of letters of the rows of nss_two_body_orbit.csv and
+  nss_two_body_orbit_supp.csv with that source_id; both printed as the distinct letters sorted and joined by ",".
+  CERTIFIED iff the two strings are equal, else REFUTED.
+- controls gains  "red_table1": { "name": "BH1", "period_central": V }   BH1's period cell with one unit added to
+  the last digit of A (before the ±, the bracket or the "-"), on an in-memory copy; V is its "central" verdict.
