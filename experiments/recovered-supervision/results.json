@@ -1,0 +1,224 @@
+{
+ "by_arm": {
+  "mixed": {
+   "attempts": 864,
+   "certified": 59,
+   "mean_score": 0.0004050925925925926,
+   "statuses": {
+    "CERTIFIED": 59,
+    "MALFORMED": 450,
+    "REFUTED": 355
+   },
+   "useful": 4
+  },
+  "whole": {
+   "attempts": 864,
+   "certified": 88,
+   "mean_score": 0.00017361111111111114,
+   "statuses": {
+    "CERTIFIED": 88,
+    "MALFORMED": 421,
+    "REFUTED": 355
+   },
+   "useful": 3
+  }
+ },
+ "by_family": {
+  "kroot": {
+   "mixed": {
+    "attempts": 288,
+    "certified": 25,
+    "mean_score": 0.00017361111111111112,
+    "statuses": {
+     "CERTIFIED": 25,
+     "MALFORMED": 131,
+     "REFUTED": 132
+    },
+    "useful": 1
+   },
+   "whole": {
+    "attempts": 288,
+    "certified": 36,
+    "mean_score": 0.00017361111111111112,
+    "statuses": {
+     "CERTIFIED": 36,
+     "MALFORMED": 113,
+     "REFUTED": 139
+    },
+    "useful": 1
+   }
+  },
+  "poly": {
+   "mixed": {
+    "attempts": 288,
+    "certified": 11,
+    "mean_score": 0.00017361111111111112,
+    "statuses": {
+     "CERTIFIED": 11,
+     "MALFORMED": 230,
+     "REFUTED": 47
+    },
+    "useful": 1
+   },
+   "whole": {
+    "attempts": 288,
+    "certified": 12,
+    "mean_score": 0.00034722222222222224,
+    "statuses": {
+     "CERTIFIED": 12,
+     "MALFORMED": 233,
+     "REFUTED": 43
+    },
+    "useful": 2
+   }
+  },
+  "xx": {
+   "mixed": {
+    "attempts": 288,
+    "certified": 23,
+    "mean_score": 0.0008680555555555555,
+    "statuses": {
+     "CERTIFIED": 23,
+     "MALFORMED": 89,
+     "REFUTED": 176
+    },
+    "useful": 2
+   },
+   "whole": {
+    "attempts": 288,
+    "certified": 40,
+    "mean_score": 0.0,
+    "statuses": {
+     "CERTIFIED": 40,
+     "MALFORMED": 75,
+     "REFUTED": 173
+    },
+    "useful": 0
+   }
+  }
+ },
+ "by_name": {
+  "base": {
+   "attempts": 288,
+   "certified": 17,
+   "mean_score": 0.00034722222222222224,
+   "statuses": {
+    "CERTIFIED": 17,
+    "MALFORMED": 209,
+    "REFUTED": 62
+   },
+   "useful": 2
+  },
+  "bisection": {
+   "attempts": 288,
+   "certified": 288,
+   "mean_score": 0.2894097222222223,
+   "statuses": {
+    "CERTIFIED": 288
+   },
+   "useful": 288
+  },
+  "mixed_17": {
+   "attempts": 288,
+   "certified": 33,
+   "mean_score": 0.00043402777777777775,
+   "statuses": {
+    "CERTIFIED": 33,
+    "MALFORMED": 172,
+    "REFUTED": 83
+   },
+   "useful": 1
+  },
+  "mixed_29": {
+   "attempts": 288,
+   "certified": 8,
+   "mean_score": 0.00043402777777777775,
+   "statuses": {
+    "CERTIFIED": 8,
+    "MALFORMED": 153,
+    "REFUTED": 127
+   },
+   "useful": 1
+  },
+  "mixed_43": {
+   "attempts": 288,
+   "certified": 18,
+   "mean_score": 0.00034722222222222224,
+   "statuses": {
+    "CERTIFIED": 18,
+    "MALFORMED": 125,
+    "REFUTED": 145
+   },
+   "useful": 2
+  },
+  "whole_17": {
+   "attempts": 288,
+   "certified": 63,
+   "mean_score": 0.0,
+   "statuses": {
+    "CERTIFIED": 63,
+    "MALFORMED": 150,
+    "REFUTED": 75
+   },
+   "useful": 0
+  },
+  "whole_29": {
+   "attempts": 288,
+   "certified": 8,
+   "mean_score": 0.00017361111111111112,
+   "statuses": {
+    "CERTIFIED": 8,
+    "MALFORMED": 146,
+    "REFUTED": 134
+   },
+   "useful": 1
+  },
+  "whole_43": {
+   "attempts": 288,
+   "certified": 17,
+   "mean_score": 0.00034722222222222224,
+   "statuses": {
+    "CERTIFIED": 17,
+    "MALFORMED": 125,
+    "REFUTED": 146
+   },
+   "useful": 2
+  }
+ },
+ "delta_score": 0.0002314814814814815,
+ "delta_score_ci": [
+  -0.00017361111111111112,
+  0.0008680555555555555
+ ],
+ "delta_useful": 0.0011574074074074073,
+ "delta_useful_ci": [
+  -0.003472222222222222,
+  0.006944444444444444
+ ],
+ "distinct_grades_checked": 1385,
+ "fit_sha256": "49466fcb2389fe50c0b1e06d4ba689e96b8036789454ff33f7e7db2646339ce7",
+ "paired_seeds": [
+  17,
+  29,
+  43
+ ],
+ "pairs_by_seed": {
+  "17": {
+   "loss": 0,
+   "tie": 287,
+   "win": 1
+  },
+  "29": {
+   "loss": 1,
+   "tie": 286,
+   "win": 1
+  },
+  "43": {
+   "loss": 0,
+   "tie": 288,
+   "win": 0
+  }
+ },
+ "predictions_sha256": "46bb56bf10f2af682924fbba987cbbc5b630d4aed5e35441a15d9891832b64e9",
+ "tasks": 288
+}
