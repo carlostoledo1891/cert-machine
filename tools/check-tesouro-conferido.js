@@ -76,11 +76,26 @@ function expected(L, PRE) {
   if (law) E['law.year'] = law[1];
   const cp = /\(= (\d+)\.(\d{2})(\d)\d*\)/.exec(PRE.rules['NTN-F']);
   if (cp) E.coupon = reais(BigInt(cp[1]) * 100n + BigInt(cp[2]) + (Number(cp[3]) >= 5 ? 1n : 0n));
-  /* the OFF rows: those of the Tesouro Selic quoted after the last day of the Selic series the ledger had, and the rest */
+  /* amendment 7: no decided Tesouro Selic price may be dated after the Selic series the ledger had; what the amendment
+     repaired is read from its recorded result, and its worked example from its text */
   const sel = L.lft.selicLast;
-  const stale = L.offRows.filter((r) => r.kind === 'LFT' && r.date > sel), rest = L.offRows.filter((r) => !(r.kind === 'LFT' && r.date > sel));
-  E.stale = int(stale.length); E.rest = int(rest.length); E['selic.last'] = dmy(sel);
-  if (stale.length) { const ds = stale.map((r) => r.date).sort(); E['stale.first'] = dmy(ds[0]); E['stale.last'] = dmy(ds[ds.length - 1]); }
+  if (L.offRows.some((r) => r.kind === 'LFT' && r.date > sel) || L.scope.lastDate > sel) throw new Error('the ledger decides Tesouro Selic prices past its Selic series (' + sel + ')');
+  const rest = L.offRows;
+  const A7 = PRE.amendments[6] || {};
+  const moved = /The ([\d,]+) rows left OFF: ([\d,]+) CONSISTENT, ([\d,]+) REPRODUCED/.exec(A7.result || ''), was = /([\d,]+) OFF \(from ([\d,]+)\)/.exec(A7.result || '');
+  if (!moved || !was) throw new Error('amendment 7 has no recorded result');
+  const n7 = (t) => Number(t.replace(/,/g, ''));
+  if (n7(was[1]) !== OFF || n7(was[2]) - n7(moved[1]) !== OFF || n7(moved[2]) + n7(moved[3]) !== n7(moved[1])) throw new Error('amendment 7\'s recorded result does not agree with the ledger');
+  E['fix.n'] = int(n7(moved[1])); E['fix.con'] = int(n7(moved[2])); E['fix.rep'] = int(n7(moved[3])); E['old.off'] = int(n7(was[2]));
+  E['hyp.selic-series.explains'] = E['fix.n'];
+  const ex = /LFT (\d{4}-\d{2}-\d{2}) quoted (\d{4}-\d{2}-\d{2}), buy side: printed (\d+\.\d{2}), decided [\d.]+ from the factor of \d{4}-\d{2}-\d{2}, (\d+) centavos apart/.exec(A7.seen || '');
+  if (ex) {
+    /* the example's verdict today: the last cell of its bond in the atlas, when that bond's last quotation is the example's day */
+    const bond = L.atlas.bonds.find((b) => b.kind === 'LFT' && b.maturity === ex[1]);
+    const code = bond && bond.last === ex[2] ? bond.codes.slice(-1) : null;
+    const now = code === 'c' ? 'cai dentro da margem da taxa' : code === 'R' || code === 'r' ? 'bate no centavo' : null;
+    if (now) { E['case.lft.title'] = KIND.LFT + ' ' + ex[1].slice(0, 4); E['case.lft.date'] = dmy(ex[2]); E['case.lft.printed'] = reais(toCents(ex[3])); E['case.lft.olddiff'] = reais(BigInt(ex[4])); E['case.lft.now'] = now; }
+  }
   const mag = (r) => { const d = BigInt(r.diffCents); return d < 0n ? -d : d; };
   const rowKeys = (pre, r) => {
     const printed = toCents(r.printed), diff = BigInt(r.diffCents), rule = printed - diff, a = mag(r);
@@ -97,11 +112,9 @@ function expected(L, PRE) {
   E.topn = String(top);
   ranked.slice(0, top).forEach((r, i) => rowKeys('top' + (i + 1), r));
   if (ranked.length) { E['max.diff'] = reais(mag(ranked[0])); E['min.diff'] = reais(mag(ranked[ranked.length - 1])); }
-  /* the two cases the page names apart: the NTN-F quoted on the last business day of 2016, and the Tesouro Selic 2028 */
+  /* the NTN-F quoted on the last business day of 2016, which the page names apart */
   const n16 = L.offRows.map((r, i) => ({ r, i })).filter((p) => p.r.kind === 'NTN-F' && p.r.date === '2016-12-30').sort((p, q) => (mag(q.r) > mag(p.r) ? 1 : mag(q.r) < mag(p.r) ? -1 : p.i - q.i))[0];
   if (n16) rowKeys('case.ntnf', n16.r);
-  const l28 = L.offRows.find((r) => r.kind === 'LFT' && r.maturity === '2028-03-01' && r.date === '2026-10-27' && r.side === 'C');
-  if (l28) rowKeys('case.lft', l28);
   return E;
 }
 

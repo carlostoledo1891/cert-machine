@@ -13,10 +13,12 @@
    the value given by the rule the Treasury itself publishes". No investment advice; the specialist's terms stay in the
    technical report.
 
-   THE 52 ROWS AFTER THE SELIC SERIES ENDS. The ledger's OFF rows include every Tesouro Selic price quoted after the last
-   day of the Selic series the ledger had (lft.selicLast): for those days the instrument's own input was incomplete, so
-   the page sets them apart, says so, and ranks the largest differences among the others. When the ledger is re-run on
-   a current series the set is empty and those sentences are not printed.
+   AMENDMENT 7. The first version of this page was built from the ledger of 28 October 2026, in which 52 Tesouro Selic
+   prices quoted after the pinned Selic series ended had been decided from a frozen index and counted among the prices
+   that fit no rule. The series was completed, both deciders now answer NEEDS DATA past it, and the ledger was
+   re-decided (corpus/pu/preregistration.json, amendment 7). The page tells that in two places — one of the two cases
+   set apart, and one line of what the work does not claim — and refuses to build from a ledger whose Selic series
+   ends before its last quotations.
 
    usage: node tools/build-report-tesouro-conferido.js                                                          MIT */
 'use strict';
@@ -109,11 +111,16 @@ const COUPON_CENTS = Math.round(Number(coupon[1]) * 100);
 put('coupon', brl(COUPON_CENTS));
 
 /* ---- the OFF rows ---------------------------------------------------------------------------------------------- */
+/* AMENDMENT 7 (2026-12-04). The ledger of 28 October 2026 counted as OFF the Tesouro Selic prices quoted after the pinned
+   Selic series ended; the series is complete now, a price past it is NEEDS DATA in both deciders, and the ledger was
+   re-decided. A decided Tesouro Selic row past the series would be that fault again: the page refuses to tell it. */
 const SELIC_LAST = L.lft.selicLast;
-const isStale = (r) => r.kind === 'LFT' && r.date > SELIC_LAST;
-const STALE = L.offRows.filter(isStale), REST = L.offRows.filter((r) => !isStale(r));
-put('stale', fmt(STALE.length)); put('rest', fmt(REST.length)); put('selic.last', dmy(SELIC_LAST));
-if (STALE.length) { const ds = STALE.map((r) => r.date).sort(); put('stale.first', dmy(ds[0])); put('stale.last', dmy(ds[ds.length - 1])); }
+if (L.offRows.some((r) => r.kind === 'LFT' && r.date > SELIC_LAST) || L.scope.lastDate > SELIC_LAST) die('the Selic series ends on ' + SELIC_LAST + ', before the last quotations (' + L.scope.lastDate + '): the ledger must be re-decided on a complete series first');
+const REST = L.offRows;
+/* what the amendment repaired, read from its recorded result by the shared module, and its worked example, read from its text */
+const FIX = HD.repair;
+put('fix.n', fmt(FIX.redecided)); put('fix.con', fmt(FIX.toConsistent)); put('fix.rep', fmt(FIX.toReproduced)); put('old.off', fmt(FIX.offBefore));
+if (FIX.offAfter !== OFF) die('amendment 7 records ' + FIX.offAfter + ' OFF prices and the ledger counts ' + OFF);
 const absC = (r) => Math.abs(Number(r.diffCents));
 const cents = (s) => Math.round(Number(s) * 100);
 const RANK = REST.map((r, i) => [r, i]).sort((a, b) => absC(b[0]) - absC(a[0]) || a[1] - b[1]).map((x) => x[0]);
@@ -143,8 +150,16 @@ function reading(pre, r) {
 /* the two cases the instructions name: the NTN-F quoted on the last business day of 2016, and the Tesouro Selic 2028 */
 const N16 = L.offRows.map((r, i) => [r, i]).filter(([r]) => r.kind === 'NTN-F' && r.date === '2016-12-30').sort((a, b) => absC(b[0]) - absC(a[0]) || a[1] - b[1]).map((x) => x[0])[0] || null;
 if (N16) caseKeys('case.ntnf', N16);
-const L28 = L.offRows.find((r) => r.kind === 'LFT' && r.maturity === '2028-03-01' && r.date === '2026-10-27' && r.side === 'C') || null;
-if (L28) caseKeys('case.lft', L28);
+const EX = /LFT (\d{4})-(\d{2}-\d{2}) quoted (\d{4}-\d{2}-\d{2}), buy side: printed (\d+)\.(\d{2}), decided [\d.]+ from the factor of (\d{4}-\d{2}-\d{2}), (\d+) centavos apart/.exec(PRE.amendments[6].seen);
+if (!EX) die('amendment 7 no longer carries its worked example');
+/* its verdict today, from the ledger's atlas (the buy side, one code per business day): the cell of that bond on that day */
+const D = require(path.join(ROOT, 'instruments', 'pu', 'decide.js'));
+const cal = D.calendar(JSON.parse(fs.readFileSync(path.join(ROOT, 'corpus', 'pu', 'holidays.json'), 'utf8')));
+const exBond = L.atlas.bonds.find((b) => b.kind === 'LFT' && b.maturity === EX[1] + '-' + EX[2]);
+const exCode = exBond ? exBond.codes[cal.du(L.atlas.origin, EX[3]) - exBond.from] : null;
+const EX_NOW = { c: 'cai dentro da margem da taxa', R: 'bate no centavo', r: 'bate no centavo' }[exCode];
+if (!EX_NOW) die('the worked example of amendment 7 is neither reproduced nor consistent in the ledger (atlas code ' + exCode + '): the page cannot say what it now is');
+put('case.lft.title', NOME.LFT + ' ' + EX[1]); put('case.lft.date', dmy(EX[3])); put('case.lft.printed', brl(Number(EX[4]) * 100 + Number(EX[5]))); put('case.lft.olddiff', brl(Number(EX[7]))); put('case.lft.now', EX_NOW);
 /* "from centavos to tens of reais": the sentence of the last section, held to the rows */
 const SPREAD_OK = RANK.length && absC(RANK[RANK.length - 1]) < 100 && absC(RANK[0]) >= 1000 && absC(RANK[0]) < 10000;
 if (!SPREAD_OK) die('the differences no longer run from centavos to tens of reais: reword the sentence that says so');
@@ -245,7 +260,7 @@ B.push(C.section({ title: 'O que foi conferido', bodyRaw:
 const OUTCOMES = C.table({ cols: [{ h: 'Desfecho' }, { h: 'Preços' }, { h: 'O que significa' }], rows: [
   ['Batem no centavo', { raw: K('rep') + ' (' + K('rep.pct2') + ')' }, { raw: 'O recálculo dá exatamente o preço publicado: ' + K('base') + ' com o que foi registrado antes da rodada e ' + K('added') + ' só com uma convenção de prática.' }],
   ['Batem dentro da margem da taxa', { raw: K('con') }, { raw: 'A taxa sai com duas casas decimais, e o preço cai dentro da faixa que esse arredondamento permite. Quase todos (' + K('con.lft') + ') são do Tesouro Selic.' }],
-  ['Não fecham com nenhuma regra', { raw: K('off') }, { raw: 'Nenhuma das convenções testadas explica o preço publicado.' + (STALE.length ? ' Em ' + K('stale') + ' deles, faltou dado à própria máquina.' : '') }],
+  ['Não fecham com nenhuma regra', { raw: K('off') }, { raw: 'Nenhuma das convenções testadas explica o preço publicado.' }],
   ['Faltam dados', { raw: K('nd') }, { raw: 'Cotações às portas do vencimento. O dado público não basta para decidir, e a máquina não chuta.' }]
 ] });
 B.push(C.section({ title: 'O resultado, em uma imagem', wide: true, bodyRaw:
@@ -271,13 +286,11 @@ const TOP_TABLE = C.table({ cols: [{ h: 'Cotação' }, { h: 'Título e lado' }, 
 const NAMED = [];
 if (N16 && !TOP.includes(N16)) NAMED.push({ raw: K('case.ntnf.title') + ', ' + K('case.ntnf.side') + ' de ' + K('case.ntnf.date') + ': publicado a ' + K('case.ntnf.printed') + '; a regra dá ' + K('case.ntnf.rule')
   + '. Diferença de ' + K('case.ntnf.diff') + ' por título (' + K('case.ntnf.pct') + '). ' + (couponBetween(N16) ? 'É o cupom de juros na virada do ano: o preço vale para liquidação em ' + K('case.ntnf.settle') + '.' : reading('case.ntnf', N16)) });
-if (L28 && isStale(L28)) NAMED.push({ raw: K('case.lft.title') + ', ' + K('case.lft.side') + ' de ' + K('case.lft.date') + ': publicado a ' + K('case.lft.printed') + '; a conta da máquina dá ' + K('case.lft.rule')
-  + '. A diferença de ' + K('case.lft.diff') + ' (' + K('case.lft.pct') + ') é um dos ' + K('stale') + ' casos separados: a máquina só tinha a Selic até ' + K('selic.last') + '.' });
+NAMED.push({ raw: K('case.lft.title') + ', compra de ' + K('case.lft.date') + ', publicado a ' + K('case.lft.printed') + '. Na primeira rodada, este preço aparecia ' + K('case.lft.olddiff')
+  + ' acima da conta. O dado que faltava era da própria máquina: a taxa Selic dos últimos dias. Com a série completa, o preço ' + K('case.lft.now') + '. Foram ' + K('fix.n') + ' preços assim, todos refeitos.' });
 B.push(C.section({ title: 'Os ' + plain('off') + ' que sobraram', wide: true, bodyRaw:
   col(P('São os preços que nenhuma convenção testada explica.')
-    + (STALE.length ? P('Antes, uma separação. ' + K('stale') + ' deles são preços do Tesouro Selic de ' + K('stale.first') + ' a ' + K('stale.last') + '. A taxa Selic diária que a máquina tinha vai só até ' + K('selic.last')
-      + '. Ali, o dado incompleto é da máquina, e não do preço publicado. Esses casos ficam fora da leitura até serem refeitos. Restam ' + K('rest') + '.') : '')
-    + P('Os ' + K('topn') + ' maiores' + (STALE.length ? ' entre esses ' + K('rest') : '') + ', em reais por título:'))
+    + P('Os ' + K('topn') + ' maiores, em reais por título:'))
   + TOP_TABLE
   + col(P('“Compra” é o preço para o investidor comprar; “venda”, para vender. A leitura da última coluna está guardada no registro e não foi usada para decidir. O pagamento de juros é de cerca de ' + K('coupon') + ' por título.')
     + (NAMED.length ? P(NAMED.length > 1 ? 'Dois casos pedem nota à parte:' : 'Um caso pede nota à parte:') + C.plainList(NAMED) : '')) }).replace('<h2>Os ' + plain('off') + ' que sobraram</h2>', '<h2>Os ' + K('off') + ' que sobraram</h2>'));
@@ -307,7 +320,7 @@ B.push(C.section({ title: 'Com honestidade: o que este trabalho não afirma', wi
     { text: 'Não afirma que o Tesouro errou. Afirma que, nesses casos, o preço publicado difere do valor dado pela regra publicada.' },
     { text: 'Não afirma que algum investidor teve prejuízo.' },
     { text: 'As taxas do dia foram tomadas como corretas. O que foi verificado é a conta da taxa até o preço.' },
-    ...(STALE.length ? [{ raw: 'Em ' + K('stale') + ' dos ' + K('off') + ' casos que não fecham, faltou dado à própria máquina. Eles precisam ser refeitos.' }] : []),
+    { raw: 'A primeira rodada contava ' + K('old.off') + ' preços que não fechavam. Em ' + K('fix.n') + ' deles, o dado incompleto era da própria máquina. Refeitos, ' + K('fix.con') + ' caem dentro da margem e ' + K('fix.rep') + ' batem no centavo. A correção está registrada, com data.' },
     { text: 'Algumas convenções foram acrescentadas depois de olhar os dados. A tabela abaixo mostra quais foram registradas antes da rodada, quais vieram depois e quantos preços cada uma explica.' }
   ]))
   + '<div class="col sec-head tc-sub"><h3>Hipóteses: antes e depois de ver os dados</h3></div>'
@@ -349,5 +362,5 @@ const verdict = CHECK.check(html, { L, PRE, titles: TITLES });
 if (verdict.errors.length) die('the page disagrees with its record (tools/check-tesouro-conferido.js):\n  ' + verdict.errors.slice(0, 20).join('\n  '));
 const unused = Object.keys(VAL).filter((k) => !html.includes('data-pu="' + k + '"') && !['refused', 'rep.pct0'].includes(k) && !/^hyp\./.test(k));
 fs.writeFileSync(path.join(ROOT, 'reports', 'tesouro-conferido.html'), html);
-console.log('reports/tesouro-conferido.html written · ' + plain('n') + ' preços · ' + plain('rep.pct2') + ' batem no centavo · ' + plain('off') + ' não fecham (' + plain('stale') + ' com dado incompleto da máquina) · ' + verdict.notes.join(' · ')
+console.log('reports/tesouro-conferido.html written · ' + plain('n') + ' preços · ' + plain('rep.pct2') + ' batem no centavo · ' + plain('off') + ' não fecham · ' + verdict.notes.join(' · ')
   + (unused.length ? ' · values computed and not printed: ' + unused.join(', ') : ''));

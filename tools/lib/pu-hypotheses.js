@@ -22,6 +22,10 @@
    conventions, so the rows do not add up; the union is given, and the identity registered + union = REPRODUCED is
    checked here.
 
+   AMENDMENT 7 IS NOT A CONVENTION. It repaired an input (the pinned Selic series ended before the last quotations, and
+   prices past it were decided from a frozen index) and closed the path. Its row says so, and its count is the number
+   of prices re-decided, read from the amendment's own recorded result.
+
    WHAT IT REFUSES. A census code it cannot parse, a hypothesis the ledger tested that is not in the list above, an
    amendment the table has no row for, or an amendment whose text no longer says what its row says: the table would be
    guessing, so it throws instead.                                                                              MIT */
@@ -50,7 +54,7 @@ function derive(L, PRE) {
   /* the pre-registration still says what each row says */
   const A = PRE.amendments;
   const says = (i, field, re, what) => { if (!A[i] || !re.test(String(A[i][field]))) throw new Error('pu-hypotheses: amendment ' + (i + 1) + ' no longer says ' + what); };
-  if (A.length !== 6) throw new Error('pu-hypotheses: ' + A.length + ' amendments in the pre-registration, and the table has rows for 6');
+  if (A.length !== 7) throw new Error('pu-hypotheses: ' + A.length + ' amendments in the pre-registration, and the table has rows for 7');
   if (!/D\+1/.test(PRE.rules.settlement) || !/D\+0/.test(PRE.rules.settlement)) throw new Error('pu-hypotheses: the registered settlement hypotheses changed');
   if (!/TRUNC-2/.test(PRE.rules.printed) || !/ROUND-2/.test(PRE.rules.printed)) throw new Error('pu-hypotheses: the registered readings changed');
   says(0, 'change', /D\+1x/, 'D+1x');                       says(0, 'after', /the first 4,000 rows/, 'that it followed the first rows');
@@ -59,6 +63,13 @@ function derive(L, PRE) {
   says(3, 'change', /projection factor/, 'the LFT projection'); says(3, 'after', /before any LFT row of the CSV was decided/, 'that it came before any LFT row was decided');
   says(4, 'change', /CONSISTENT/, 'the verdict CONSISTENT'); says(4, 'after', /the first run with the LFT rows/, 'that it followed the first LFT run');
   says(5, 'change', /every settlement hypothesis/, 'CONSISTENT under every settlement'); says(5, 'after', /the full run/, 'that it followed the full run');
+  says(6, 'change', /the Selic index has no value for a day after the last pinned day/, 'the guard on the Selic index'); says(6, 'after', /had been public/, 'that it followed the published ledger');
+  /* amendment 7's result, recorded after the re-run: how many prices left OFF and where they went, and the OFF count before */
+  const r7 = /The (\d+) rows left OFF: (\d+) CONSISTENT, (\d+) REPRODUCED/.exec(String(A[6].result || '')), o7 = /([\d,]+) OFF \(from ([\d,]+)\)/.exec(String(A[6].result || ''));
+  if (!r7 || !o7) throw new Error('pu-hypotheses: amendment 7 carries no recorded result to read');
+  const num = (t) => Number(String(t).replace(/,/g, ''));
+  const repair = { redecided: num(r7[1]), toConsistent: num(r7[2]), toReproduced: num(r7[3]), offAfter: num(o7[1]), offBefore: num(o7[2]) };
+  if (repair.toConsistent + repair.toReproduced !== repair.redecided || repair.offBefore - repair.redecided !== repair.offAfter) throw new Error('pu-hypotheses: amendment 7\'s recorded result does not add up');
 
   let reproduced = 0, registered = 0, added = 0;
   const explains = { x: 0, pre: 0, b3: 0 }, needs = { x: 0, pre: 0, b3: 0 };
@@ -83,9 +94,10 @@ function derive(L, PRE) {
   }
   const consistent = V.CONSISTENT || 0;
   if (conPrimary + conOther !== consistent) throw new Error('pu-hypotheses: the CONSISTENT census does not sum to the CONSISTENT count');
+  if (repair.offAfter !== (V.OFF || 0)) throw new Error('pu-hypotheses: amendment 7 records ' + repair.offAfter + ' OFF and the ledger counts ' + V.OFF);
 
   return {
-    reproduced, registered, added, two, consistent, conPrimary, conOther,
+    reproduced, registered, added, two, consistent, conPrimary, conOther, repair,
     rows: [
       { id: 'registered', when: 'before', amendments: [], date: '2026-10-16', explains: registered, needs: null },
       { id: 'd1x', when: 'after', amendments: [1], date: A[0].date, explains: explains.x, needs: needs.x },
@@ -94,7 +106,8 @@ function derive(L, PRE) {
       /* amendment 4 is a reading of the methodology's own worked example, fixed before any LFT row was decided; it applies to
          every Tesouro Selic price and the ledger does not count what it alone explains: said, not guessed */
       { id: 'lft-projection', when: 'before-its-data', amendments: [4], date: A[3].date, explains: null, needs: null },
-      { id: 'consistent', when: 'after', amendments: [5, 6], date: A[4].date, explains: consistent, needs: null }
+      { id: 'consistent', when: 'after', amendments: [5, 6], date: A[4].date, explains: consistent, needs: null },
+      { id: 'selic-series', when: 'after', amendments: [7], date: A[6].date, explains: repair.redecided, needs: null }
     ]
   };
 }
@@ -108,7 +121,8 @@ const TEXT = {
       asof: 'The calendar in force on the quotation day (no 20 November holiday)',
       b3: 'Settlement on the next day B3 traded',
       'lft-projection': 'How the Tesouro Selic price is projected to the settlement day',
-      consistent: 'The interval of prices the printed two-decimal rate allows (the verdict CONSISTENT)'
+      consistent: 'The interval of prices the printed two-decimal rate allows (the verdict CONSISTENT)',
+      'selic-series': 'The Selic series complete to the last quotation day, and no price decided past it (an input of the instrument repaired, not a convention)'
     },
     when: {
       registered: 'registered before the run',
@@ -116,14 +130,17 @@ const TEXT = {
       asof: 'added after: amendment 2, once the first full run had been seen',
       b3: 'added after: amendment 3, once the first ledger had been seen',
       'lft-projection': 'amendment 4: fixed on the methodology’s own worked example, before any Tesouro Selic price was decided',
-      consistent: 'added after: amendments 5 and 6, once the first Tesouro Selic runs had been seen'
+      consistent: 'added after: amendments 5 and 6, once the first Tesouro Selic runs had been seen',
+      'selic-series': 'added after: amendment 7, found on 4 December 2026, five weeks after the ledger was public'
     },
     notCounted: 'not counted apart: it applies to every Tesouro Selic price',
     none: '—',
     note: (d, f) => 'Read from corpus/pu/preregistration.json and the census of certs/pu-ledger.json. Of the ' + f(d.reproduced) + ' REPRODUCED prices, ' + f(d.registered)
       + ' reproduce under what was registered before the run and ' + f(d.added) + ' only under a convention added after rows had been seen. One price can be explained by more than one convention, so the rows do not add up ('
       + f(d.two) + ' prices need two of them at once). The ' + f(d.consistent) + ' CONSISTENT prices are a verdict of their own, never counted as reproduced: ' + f(d.conPrimary)
-      + ' hold under the side’s primary settlement and ' + f(d.conOther) + ' only under another one (amendment 6). An added convention is a reading of the history, not a held-out test.'
+      + ' hold under the side’s primary settlement and ' + f(d.conOther) + ' only under another one (amendment 6). An added convention is a reading of the history, not a held-out test. Amendment 7 is of another kind: the pinned Selic series ended before the last quotations, and '
+      + f(d.repair.redecided) + ' Tesouro Selic prices quoted after it had been decided from an index that stood still and counted OFF (' + f(d.repair.offBefore) + ' OFF in the ledger of 28 October 2026). Re-decided on the completed series, '
+      + f(d.repair.toConsistent) + ' are CONSISTENT and ' + f(d.repair.toReproduced) + ' REPRODUCED, which leaves ' + f(d.repair.offAfter) + ' OFF; a price quoted after the last pinned Selic day is now NEEDS DATA, never decided.'
   },
   pt: {
     cols: ['Convenção', 'Registrada antes ou acrescentada depois', 'Preços que explica', 'Dos quais não batem sem ela'],
@@ -133,7 +150,8 @@ const TEXT = {
       asof: 'Calendário da época, sem o feriado da Consciência Negra',
       b3: 'Liquidação no próximo dia com pregão na B3',
       'lft-projection': 'Como levar o preço do Tesouro Selic até a liquidação',
-      consistent: 'Margem da taxa publicada com duas casas decimais'
+      consistent: 'Margem da taxa publicada com duas casas decimais',
+      'selic-series': 'Série da Selic completa até a última cotação (conserto de um dado da máquina, não uma convenção)'
     },
     when: {
       registered: 'Antes da rodada',
@@ -141,7 +159,8 @@ const TEXT = {
       asof: 'Depois (segunda emenda)',
       b3: 'Depois (terceira emenda)',
       'lft-projection': 'Antes de ver os preços do Tesouro Selic (quarta emenda)',
-      consistent: 'Depois (quinta e sexta emendas)'
+      consistent: 'Depois (quinta e sexta emendas)',
+      'selic-series': 'Depois (sétima emenda)'
     },
     notCounted: 'não contado à parte',
     none: '—'
