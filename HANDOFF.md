@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-03 23:10 UTC.
+Updated 2026-12-04 00:54 UTC.
 
 No pod is alive (session 2's was deleted on 3 Dec at about 19:53:00 UTC: 204, then 404; list-pods empty).
 
@@ -42,6 +42,14 @@ sha256 6a51a86f…), written after the run folder (37c04351) and the desk's cont
   US$51 ceiling and every arm started, but the base arm ran 3% over its projection.
 
 ## In hand
+
+**Verify Gym interval recovery** (the other model's session, on his branch `research/interval-recovery`). MERGED into
+main and PUBLISHED on his word, 4 Dec 2026, 00:50 UTC: `/reports/interval-recovery.html` (listed in the reports
+index and the sitemap), with its PDF, its JSON and its share card, all answering 200. `make test` on the merged
+tree: 258 batteries, 248 green, 10 skipped, 0 red. The X post for it is HIS and stays a local draft. The
+"superseded claim" its release check saw on `reports/weight-space-programming.html` was this desk's wrong status
+word in `corpus/targets.json` (fixed: the weight-edit row leads with DONE).
+
 
 **Gaia DR4, the black holes** (ESA's release of 2 Dec 2026; the operator's go on the scout and then "Go on the black
 holes", 3 Dec). IN HAND, about a third built; no pod, US$0.
