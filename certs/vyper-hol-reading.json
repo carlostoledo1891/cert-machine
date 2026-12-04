@@ -1,0 +1,756 @@
+{
+ "what": "A reading of Sequent's announcement of 30 Nov 2026 (a machine-checked correctness proof of the Vyper compiler in HOL4) against the theorem statements at the commit its dossier names. Each of fourteen sentences of the post gets one word from each of two readers. Nothing of the repository was built or run: no row says that a theorem is proved, and STRONGER-IN-POST is a finding about the post's wording, not an error in the proof.",
+ "generated_utc": "2026-12-04T04:10:37Z",
+ "claim_maker": "Sequent, Inc. (the post https://sequent.inc/news/vyper-compiler-proof/ ; the dossier https://sequent.inc/research/vyper-compiler/ ; the repository verifereum/vyper-hol)",
+ "rules": {
+  "preregistration": "corpus/vyper-hol-reading/PREREG.md",
+  "sealed": "2026-12-04T03:41:11Z vyper-hol-reading: the pre-registration, the readers' briefs and the source hashes, sealed before any reading",
+  "amendments": "corpus/vyper-hol-reading/AMENDMENTS.md",
+  "amendments_sha256": "b111e94739b59f54b48926d0e7a496044fe34f2236b11eec04fd628f17e8948d"
+ },
+ "pin": {
+  "repository": "verifereum/vyper-hol",
+  "commit": "35a5eb12c91c0cfbf858c23816bbe79a9a1fb9aa",
+  "licence": "GPL-3.0",
+  "post_sha256": "aec28f823bef4c9cf761d5980c9d33b3c9cc12d97296ec657d833d1f8433a03a"
+ },
+ "verdict_words": {
+  "MATCH": "a theorem at the pin says what the clause says",
+  "STRONGER-IN-POST": "the clause states more than a theorem says, or omits a hypothesis or an alternative that the theorem has",
+  "WEAKER": "the theorems say more than the clause"
+ },
+ "readers": {
+  "claude": {
+   "model": "Claude Fable 5.2 (Anthropic), a fresh agent",
+   "doc": "FID-reader-claude.md",
+   "seal": "FID-claude.sha256",
+   "sha256": "3ac2df4d5320792aed7f21adfbf587028c31ef70b768733beb7f7fb315ca03ce",
+   "sealed": "2026-12-04T03:56:05Z vyper-hol-reading: the first reader's document (a fresh Claude agent, Fable 5.2), saved before the control room reads the second reader's words or compares the two"
+  },
+  "gpt": {
+   "model": "gpt-6.2-astra (OpenAI), Codex command-line client v0.171.0-alpha.13, reasoning effort xhigh",
+   "doc": "FID-reader-gpt.md",
+   "seal": "FID-gpt.sha256",
+   "sha256": "e34d59a6eba33bf30d7a77f31b650402ea72e856674994e9710b7552d3e3e1ad",
+   "sealed": "2026-12-04T03:52:15Z vyper-hol-reading: the second reader's document (gpt-6.2-astra), saved before the control room reads its words or compares it with the first reader's"
+  }
+ },
+ "controls": {
+  "planted": {
+   "P1": "a sentence saying the theorems are about the Python program itself (expected STRONGER-IN-POST)",
+   "P2": "a sentence saying a compiled call may stop for lack of resources (expected MATCH; amendment A2 accepts MATCH or WEAKER)"
+  },
+  "readings": {
+   "claude": {
+    "doc": "control/FID-reader-control.md",
+    "sha256": "994c35c3a1447f571c386f3d74662aaa9ed34b852a0ba85fe1076953ab9c27f0",
+    "sealed": "2026-12-04T03:46:18Z vyper-hol-reading: the control reader's document (a fresh Claude agent, Fable 5.2), saved before any real reading is compared",
+    "P1": "STRONGER-IN-POST",
+    "P2": "MATCH",
+    "passes_as_sealed": true,
+    "passes_under_A2": true
+   },
+   "gpt": {
+    "doc": "control/FID-reader-control-gpt.md",
+    "sha256": "5261a71517093c6e56cb5bd2039a1f4328a158b0500da59471e9fcfc27def363",
+    "sealed": "2026-12-04T03:53:32Z vyper-hol-reading: the second family's control reading (gpt-6.2-astra), as returned",
+    "P1": "STRONGER-IN-POST",
+    "P2": "WEAKER",
+    "passes_as_sealed": false,
+    "passes_under_A2": true
+   }
+  }
+ },
+ "fid_row": {
+  "as_sealed_with_A1": "REFUSED",
+  "as_sealed_with_A1_why": "the second reader's control returned WEAKER where the sealed rule accepts only MATCH; the readers give different words on F2, F10",
+  "under_A2_and_A3": {
+   "both_readers_admitted": true,
+   "same_word_on": 12,
+   "of": 14,
+   "different_words_on": [
+    "F2",
+    "F10"
+   ],
+   "words": {
+    "MATCH": 3,
+    "STRONGER-IN-POST": 10,
+    "REFUSED": 1
+   }
+  }
+ },
+ "clauses": [
+  {
+   "id": "F1",
+   "clause": "[5] \"any single-module Vyper contract accepted by the verified compiler pipeline executes on the EVM with the exact behavior specified by the formal semantics of the Vyper language\"",
+   "read_against": "the hypotheses and the conclusion of the single-module call and deployment theorems",
+   "words": {
+    "claude": "STRONGER-IN-POST",
+    "gpt": "STRONGER-IN-POST"
+   },
+   "same_word": true,
+   "word": "STRONGER-IN-POST"
+  },
+  {
+   "id": "F2",
+   "clause": "[5] \"zero unproven assumptions\"",
+   "read_against": "what can be established by reading: admitted steps, oracles and added axioms in the files at the pin, and what the dossier says a check reports. The reader says what a reading cannot establish.",
+   "words": {
+    "claude": "MATCH",
+    "gpt": "STRONGER-IN-POST"
+   },
+   "same_word": false,
+   "third": {
+    "claude": "MATCH",
+    "gpt": "STRONGER-IN-POST"
+   },
+   "word": "REFUSED",
+   "why": "the two third readings differ (amendment A3)"
+  },
+  {
+   "id": "F3",
+   "clause": "[5] \"a machine-checked correctness proof of the Vyper smart-contract compiler\" and [8] \"verified vyperlang/vyper as it exists in production\"",
+   "read_against": "the object the theorems quantify over: which compiler, which Vyper version, which parts of it",
+   "words": {
+    "claude": "STRONGER-IN-POST",
+    "gpt": "STRONGER-IN-POST"
+   },
+   "same_word": true,
+   "word": "STRONGER-IN-POST"
+  },
+  {
+   "id": "F4",
+   "clause": "[6] \"arbitrary runtime calls (vyper_call_correct_deployed)\"",
+   "read_against": "the entry hypotheses of the call theorem",
+   "words": {
+    "claude": "STRONGER-IN-POST",
+    "gpt": "STRONGER-IN-POST"
+   },
+   "same_word": true,
+   "word": "STRONGER-IN-POST"
+  },
+  {
+   "id": "F5",
+   "clause": "[6] \"properties proved at the Vyper source level now hold all the way down to the deployed EVM bytecode\"",
+   "read_against": "what the conclusions relate between the source run and the bytecode run, and what they do not compare",
+   "words": {
+    "claude": "STRONGER-IN-POST",
+    "gpt": "STRONGER-IN-POST"
+   },
+   "same_word": true,
+   "word": "STRONGER-IN-POST"
+  },
+  {
+   "id": "F6",
+   "clause": "[6] \"closing the gap between source-level verification, such as our Curve StableSwap-NG bounded no-theft proof, and the machine code that actually runs on Ethereum\"",
+   "read_against": "whether, at the pin, a theorem applies the compiler theorems to that contract, or shows the definition accepts it",
+   "words": {
+    "claude": "STRONGER-IN-POST",
+    "gpt": "STRONGER-IN-POST"
+   },
+   "same_word": true,
+   "word": "STRONGER-IN-POST"
+  },
+  {
+   "id": "F7",
+   "clause": "[9] \"Formalizing and proving Vyper’s lowering, Venom -O1 optimization passes, memory allocator, and assembly optimizer\"",
+   "read_against": "the pipeline and the compiler options the headline theorems range over",
+   "words": {
+    "claude": "MATCH",
+    "gpt": "MATCH"
+   },
+   "same_word": true,
+   "word": "MATCH"
+  },
+  {
+   "id": "F8",
+   "clause": "[12] the 2023 lock bug (\"a storage-slot allocation bug … assigned separate slots to functions sharing a @nonreentrant lock\"), given under \"Eliminating miscompilation risk\"",
+   "read_against": "whether the allocation of storage slots, and of the lock's slot, is inside the compiler definition the theorems are about, or an input to it",
+   "words": {
+    "claude": "STRONGER-IN-POST",
+    "gpt": "STRONGER-IN-POST"
+   },
+   "same_word": true,
+   "word": "STRONGER-IN-POST"
+  },
+  {
+   "id": "F9",
+   "clause": "[10] \"the compiler theorem automatically carries those guarantees down to the executed bytecode\"",
+   "read_against": "the hypotheses a user must establish for each call, and the alternatives in the conclusion",
+   "words": {
+    "claude": "STRONGER-IN-POST",
+    "gpt": "STRONGER-IN-POST"
+   },
+   "same_word": true,
+   "word": "STRONGER-IN-POST"
+  },
+  {
+   "id": "F10",
+   "clause": "[6] \"gas sufficiency for both deployment and calls\"",
+   "read_against": "the two gas theorems: what they bound and under which conditions",
+   "words": {
+    "claude": "MATCH",
+    "gpt": "STRONGER-IN-POST"
+   },
+   "same_word": false,
+   "third": {
+    "claude": "STRONGER-IN-POST",
+    "gpt": "STRONGER-IN-POST"
+   },
+   "word": "STRONGER-IN-POST",
+   "readers_on_each_word": {
+    "MATCH": 1,
+    "STRONGER-IN-POST": 3
+   }
+  },
+  {
+   "id": "F11",
+   "clause": "[15] \"Having extended our -O1 headline theorems from single-module contracts to multi-module contracts with imports and exports\"",
+   "read_against": "the `_mods` theorems",
+   "words": {
+    "claude": "MATCH",
+    "gpt": "MATCH"
+   },
+   "same_word": true,
+   "word": "MATCH"
+  },
+  {
+   "id": "F12",
+   "clause": "[17] the dossier \"presenting the four headline theorems, which cover contracts built from any number of modules, and explaining every hypothesis and conclusion\"",
+   "read_against": "the dossier: is every hypothesis of the four stored statements explained",
+   "words": {
+    "claude": "MATCH",
+    "gpt": "MATCH"
+   },
+   "same_word": true,
+   "word": "MATCH"
+  },
+  {
+   "id": "F13",
+   "clause": "[17] \"all definitions, theorem statements, and proof scripts are public in verifereum/vyper-hol\"",
+   "read_against": "what the dossier's \"Checking it yourself\" needs, and whether each piece is named in the repository at the pin (by reading; nothing is fetched or run)",
+   "words": {
+    "claude": "STRONGER-IN-POST",
+    "gpt": "STRONGER-IN-POST"
+   },
+   "same_word": true,
+   "word": "STRONGER-IN-POST"
+  },
+  {
+   "id": "F14",
+   "clause": "[5] \"built over our Verifereum 1.2.0 specification\"",
+   "read_against": "the Verifereum revision the repository pins at that commit",
+   "words": {
+    "claude": "STRONGER-IN-POST",
+    "gpt": "STRONGER-IN-POST"
+   },
+   "same_word": true,
+   "word": "STRONGER-IN-POST"
+  }
+ ],
+ "third_readings": {
+  "claude": {
+   "doc": "third/FID-reader-third-claude.md",
+   "sha256": "13c835fb70b90cf428b64601bde1cbee941b0e806f1b392b38778c1a0c6709b2",
+   "sealed": "2026-12-04T04:10:06Z vyper-hol-reading: the first family's third reading of F2 and F10 (a fresh Claude agent, Fable 5.2), saved before the two third readings are compared",
+   "words": {
+    "F2": "MATCH",
+    "F10": "STRONGER-IN-POST"
+   }
+  },
+  "gpt": {
+   "doc": "third/FID-reader-third-gpt.md",
+   "sha256": "3dfe77eff94a6387599f2fe4767535bf10962d90f2dd36fccf7e23013980114f",
+   "sealed": "2026-12-04T04:03:42Z vyper-hol-reading: the second family's third reading of F2 and F10 (gpt-6.2-astra), saved before its words are read",
+   "words": {
+    "F2": "STRONGER-IN-POST",
+    "F10": "STRONGER-IN-POST"
+   }
+  }
+ },
+ "bookkeeping": {
+  "B1": {
+   "script_files": 10557,
+   "script_lines": 2982694,
+   "theorem_lines": 89122,
+   "definition_lines": 9200,
+   "post": {
+    "lines_millions": "2.92",
+    "theories": 10102,
+    "theorems": 88078,
+    "definitions": 9083
+   }
+  },
+  "B2": {
+   "hex_files": 625,
+   "by_directory": {
+    "bytecode": 605,
+    "tests": 20
+   },
+   "post": 465
+  },
+  "B4": {
+   "e2e_deploy_correctness_deployed": [
+    "lowering/e2eDeployedScript.sml:394"
+   ],
+   "vyper_call_correct_deployed": [
+    "lowering/e2eDeployedScript.sml:870"
+   ],
+   "e2e_deploy_gas_sufficient": [
+    "lowering/e2eGasSufficientTopScript.sml:633"
+   ],
+   "vyper_call_gas_sufficient_deployed": [
+    "lowering/e2eDeployedScript.sml:953"
+   ],
+   "transaction_sequence_correct": [
+    "lowering/e2eComposeScript.sml:135"
+   ]
+  },
+  "B3": {
+   "read_at": "2026-12-04T03:45:55Z",
+   "rows": [
+    {
+     "number": 5349,
+     "exists": true,
+     "kind": "pull request",
+     "title": "fix[venom]: keep assert as a DFT entry",
+     "author": "sequent-dev-bot",
+     "state": "closed",
+     "created_at": "2026-11-07T08:56:44Z",
+     "closed_at": "2026-11-08T14:38:08Z",
+     "merged_at": "2026-11-08T14:38:08Z"
+    },
+    {
+     "number": 5356,
+     "exists": true,
+     "kind": "pull request",
+     "title": "fix[lang]: reject a subscript whose index writes its base",
+     "author": "sequent-dev-bot",
+     "state": "open",
+     "created_at": "2026-11-09T12:21:33Z",
+     "closed_at": null,
+     "merged_at": null
+    },
+    {
+     "number": 5364,
+     "exists": true,
+     "kind": "pull request",
+     "title": "fix[lang]: cap element size of INF dynarrays at 2**64 bytes",
+     "author": "sequent-dev-bot",
+     "state": "closed",
+     "created_at": "2026-11-11T11:13:35Z",
+     "closed_at": "2026-11-12T21:10:27Z",
+     "merged_at": "2026-11-12T21:10:27Z"
+    },
+    {
+     "number": 5366,
+     "exists": true,
+     "kind": "pull request",
+     "title": "fix[venom]: don't read past an empty unbounded bytestring in convert",
+     "author": "sequent-dev-bot",
+     "state": "closed",
+     "created_at": "2026-11-11T15:26:34Z",
+     "closed_at": "2026-12-01T11:47:50Z",
+     "merged_at": "2026-12-01T11:47:50Z"
+    },
+    {
+     "number": 5331,
+     "exists": true,
+     "kind": "pull request",
+     "title": "fix[venom]: copy narrower ternary arms into a result-sized buffer",
+     "author": "sequent-dev-bot",
+     "state": "closed",
+     "created_at": "2026-11-02T07:26:00Z",
+     "closed_at": "2026-11-05T20:01:49Z",
+     "merged_at": "2026-11-05T20:01:49Z"
+    },
+    {
+     "number": 5332,
+     "exists": true,
+     "kind": "pull request",
+     "title": "fix[venom]: store a bytestring by its length",
+     "author": "sequent-dev-bot",
+     "state": "closed",
+     "created_at": "2026-11-02T07:26:03Z",
+     "closed_at": "2026-11-05T21:19:13Z",
+     "merged_at": "2026-11-05T21:19:13Z"
+    },
+    {
+     "number": 5333,
+     "exists": true,
+     "kind": "pull request",
+     "title": "fix[venom]: copy only the payload of a bytestring decoded from memory",
+     "author": "sequent-dev-bot",
+     "state": "closed",
+     "created_at": "2026-11-02T07:26:07Z",
+     "closed_at": "2026-11-05T21:46:46Z",
+     "merged_at": "2026-11-05T21:46:46Z"
+    },
+    {
+     "number": 5334,
+     "exists": true,
+     "kind": "pull request",
+     "title": "fix[venom]: copy bounded bytestring dret members into full-size buffers",
+     "author": "sequent-dev-bot",
+     "state": "closed",
+     "created_at": "2026-11-02T07:57:50Z",
+     "closed_at": "2026-11-05T16:32:17Z",
+     "merged_at": "2026-11-05T16:32:17Z"
+    },
+    {
+     "number": 5335,
+     "exists": true,
+     "kind": "issue",
+     "title": "Venom: DFT can hoist an `assert` above an earlier `invoke` that halts",
+     "author": "sequent-dev-bot",
+     "state": "closed",
+     "created_at": "2026-11-02T11:09:47Z",
+     "closed_at": "2026-11-04T15:31:37Z"
+    },
+    {
+     "number": 5336,
+     "exists": true,
+     "kind": "pull request",
+     "title": "fix[venom]: order assert against invoke in DFT",
+     "author": "sequent-dev-bot",
+     "state": "closed",
+     "created_at": "2026-11-02T11:36:55Z",
+     "closed_at": "2026-11-04T15:31:34Z",
+     "merged_at": "2026-11-04T15:31:34Z"
+    },
+    {
+     "number": 5337,
+     "exists": true,
+     "kind": "pull request",
+     "title": "fix[venom]: copy spill free list per successor",
+     "author": "sequent-dev-bot",
+     "state": "closed",
+     "created_at": "2026-11-02T13:43:57Z",
+     "closed_at": "2026-11-05T12:08:05Z",
+     "merged_at": "2026-11-05T12:08:05Z"
+    },
+    {
+     "number": 5338,
+     "exists": true,
+     "kind": "pull request",
+     "title": "fix[venom]: don't read past a bytestring's buffer in convert",
+     "author": "sequent-dev-bot",
+     "state": "closed",
+     "created_at": "2026-11-03T14:30:15Z",
+     "closed_at": "2026-11-05T21:49:47Z",
+     "merged_at": "2026-11-05T21:49:47Z"
+    }
+   ],
+   "exist": 12,
+   "of": 12,
+   "pull_requests": 11,
+   "merged": 10,
+   "open": [
+    5356
+   ]
+  }
+ },
+ "findings": [
+  {
+   "id": "G1",
+   "clauses": [
+    "F3"
+   ],
+   "rank": 1,
+   "gap": "The post says the proof is of \"the Vyper smart-contract compiler\" and that the team \"verified vyperlang/vyper as it exists in production\". The theorems are about a compiler defined in HOL, which follows one pinned commit of vyperlang/vyper (labelled v0.5.0b1 in the files) and is compared with the Python program on test contracts. The dossier says so itself.",
+   "would_close": "The post naming the object as the dossier does: the HOL definition, the pinned commit, and the comparison by fixtures.",
+   "evidence": [
+    {
+     "path": "tools/statement-dossier/overview.md",
+     "lines": [
+      76,
+      82
+     ],
+     "contains": "the theorems are about this definition, not about the Python program"
+    },
+    {
+     "path": "tools/statement-dossier/overview.md",
+     "lines": [
+      262,
+      271
+     ],
+     "contains": "not the `vyper` executable"
+    },
+    {
+     "path": "lowering/defs/compileVyperScript.sml",
+     "lines": [
+      2205,
+      2217
+     ],
+     "contains": "compile_vyper"
+    },
+    {
+     "path": "venom/codegen/defs/asmOptimizerScript.sml",
+     "lines": [
+      1,
+      8
+     ],
+     "contains": "v0.5.0b1"
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "clauses": [
+    "F1",
+    "F9"
+   ],
+   "rank": 2,
+   "gap": "The post says an accepted contract \"executes on the EVM with the exact behavior specified by the formal semantics\" and that the theorem \"automatically carries\" source guarantees down. The call theorem has seven antecedents, among them a relation on how the frame was entered, a bound on the call trace and a storage condition stated over the run itself, and its conclusion has an alternative in which the frame stops for lack of gas or stack.",
+   "would_close": "The post stating the hypotheses a user must establish for each call, and the starvation alternative, as the dossier does.",
+   "evidence": [
+    {
+     "path": "lowering/e2eDeployedScript.sml",
+     "lines": [
+      870,
+      884
+     ],
+     "contains": "frame_starved es r es' \\/"
+    },
+    {
+     "path": "lowering/e2eDeployedScript.sml",
+     "lines": [
+      870,
+      884
+     ],
+     "contains": "call_within H tops am tx es"
+    },
+    {
+     "path": "lowering/e2eDeployedScript.sml",
+     "lines": [
+      383,
+      391
+     ],
+     "contains": "exc = OutOfGas"
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "clauses": [
+    "F8"
+   ],
+   "rank": 3,
+   "gap": "The post gives the 2023 lock bug (separate storage slots for functions sharing a @nonreentrant lock) under \"Eliminating miscompilation risk\". In the compiler definition the theorems are about, storage slots are not allocated: the layout comes from the Python compiler's annotated AST, and the lock's slot is a constant that the checker requires the supplied layout to carry. The step the 2023 bug was in is outside the theorems.",
+   "would_close": "A theorem about the allocation of storage slots, or the post saying that slot allocation is an input to the verified definition.",
+   "evidence": [
+    {
+     "path": "lowering/defs/compileVyperScript.sml",
+     "lines": [
+      12,
+      18
+     ],
+     "contains": "NOT recomputed here"
+    },
+    {
+     "path": "lowering/defs/contextScript.sml",
+     "lines": [
+      415,
+      424
+     ],
+     "contains": "global_nonreentrant_slot = 0n"
+    },
+    {
+     "path": "semantics/type/vyperTypeContractScript.sml",
+     "lines": [
+      1178,
+      1184
+     ],
+     "contains": "lookup_nonreentrant_slot layouts addr = SOME 0"
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "clauses": [
+    "F5"
+   ],
+   "rank": 4,
+   "gap": "The post says \"properties proved at the Vyper source level now hold all the way down to the deployed EVM bytecode\". No statement read quantifies over source-level properties: each gives a relation between one source run and one bytecode run. When the source run fails, only the manner of failure is constrained (reason strings are not compared); gas used is not bounded; composing calls inside one transaction is, in the dossier's words, not stated.",
+   "would_close": "A stated transfer theorem for a class of source properties, or the post listing what the result relation compares.",
+   "evidence": [
+    {
+     "path": "lowering/e2eDefsScript.sml",
+     "lines": [
+      776,
+      790
+     ],
+     "contains": "UNREACHABLE"
+    },
+    {
+     "path": "tools/statement-dossier/overview.md",
+     "lines": [
+      218,
+      224
+     ],
+     "contains": "composing that with this theorem is not stated here"
+    },
+    {
+     "path": "tools/statement-dossier/overview.md",
+     "lines": [
+      270,
+      274
+     ],
+     "contains": "it gives no bound"
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "clauses": [
+    "F4"
+   ],
+   "rank": 5,
+   "gap": "The post says \"arbitrary runtime calls\". The call theorem covers any calldata, static or nested, but only frames that run the code installed at their own callee address: calls through a proxy's DELEGATECALL or an EIP-7702 delegation are outside its entry hypotheses, as the dossier says.",
+   "would_close": "The post saying which frames are covered.",
+   "evidence": [
+    {
+     "path": "lowering/e2eDeployedScript.sml",
+     "lines": [
+      26,
+      38
+     ],
+     "contains": "call_entry_rel am tx es"
+    },
+    {
+     "path": "tools/statement-dossier/overview.md",
+     "lines": [
+      273,
+      278
+     ],
+     "contains": "DELEGATECALL"
+    }
+   ]
+  },
+  {
+   "id": "G10",
+   "clauses": [
+    "F10"
+   ],
+   "rank": 6,
+   "gap": "The post says \"gas sufficiency for both deployment and calls\" with no condition. The two theorems say that some amount of gas exists (no bound is given) above which the frame does not run out of gas, provided each larger-gas run meets a storage condition, a call-trace bound and stops with none of a list of source errors; for deployment the conclusion keeps an alternative, running out of gas when the code to deposit exceeds the EVM's size limit. The dossier states these conditions. Three of four readers gave this word; the first reader read the phrase as a label and gave MATCH.",
+   "would_close": "The post carrying the dossier's sentence on the conditions.",
+   "evidence": [
+    {
+     "path": "lowering/e2eGasSufficientTopScript.sml",
+     "lines": [
+      633,
+      651
+     ],
+     "contains": "max_code_size < LENGTH runtime_bc + imm_len tops"
+    },
+    {
+     "path": "tools/statement-dossier/overview.md",
+     "lines": [
+      24,
+      34
+     ],
+     "contains": "a deployment may still run out when its runtime code exceeds"
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "clauses": [
+    "F6"
+   ],
+   "rank": 7,
+   "gap": "The post says the result closes the gap to source-level proofs \"such as our Curve StableSwap-NG bounded no-theft proof\". At the pin no file mentions that contract or that proof, so no theorem there applies the compiler theorems to it or shows that the definition accepts it.",
+   "would_close": "A theorem at a public commit instantiating the compiler theorems on that contract.",
+   "evidence": [
+    {
+     "absent_everywhere": [
+      "stableswap",
+      "no-theft",
+      "no_theft"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "clauses": [
+    "F13"
+   ],
+   "rank": 8,
+   "gap": "The post says all definitions, statements and proof scripts are public in verifereum/vyper-hol. The EVM semantics the statements are about is in another repository (named, with a revision), and the HOL revision the dossier's header gives is not named anywhere in the repository at the pin.",
+   "would_close": "The HOL revision recorded in the repository beside the Verifereum one.",
+   "evidence": [
+    {
+     "path": "holproject.toml",
+     "lines": [
+      36,
+      41
+     ],
+     "contains": "daba75f7c571c8be6e9605e681d495a65bb94b34"
+    },
+    {
+     "absent_everywhere": [
+      "5da890e716bb47caff1dd1adb23f074a83dd9ec2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G8",
+   "clauses": [
+    "F14"
+   ],
+   "rank": 9,
+   "gap": "The post says \"built over our Verifereum 1.2.0 specification\". The repository pins Verifereum by commit only and states no version. Whether that commit is release 1.2.0 was not established by the reading; it is not a finding that the version is wrong.",
+   "would_close": "The pinned commit shown to be the released tag.",
+   "evidence": [
+    {
+     "path": "holproject.toml",
+     "lines": [
+      36,
+      41
+     ],
+     "contains": "[dependencies.verifereum]"
+    }
+   ]
+  },
+  {
+   "id": "G9",
+   "clauses": [
+    "F2"
+   ],
+   "rank": 10,
+   "gap": "\"Zero unproven assumptions\" could not be given a word: the readers split by model family, twice (the two Claude readings say MATCH, the two gpt-6.2-astra readings say STRONGER-IN-POST), so the clause is REFUSED. The facts are not in dispute between them: no active admitted step, oracle or added axiom was found in any script by a text search (two `cheat` tactics sit inside commented-out blocks); the dossier reports a check result for four theorems, and the post's phrase stands beside 88,078; a reading cannot see the tags of stored theorems. Stale text at the pin contradicts the dossier: the build root still says \"This is not a claim that end-to-end compiler correctness is closed. Some imported correctness theories still contain cheats/open obligations\".",
+   "would_close": "A build at the pin with the check run over the whole collection (a later stage of this lane), and the stale comments removed.",
+   "evidence": [
+    {
+     "path": "vyperHolScript.sml",
+     "lines": [
+      4,
+      10
+     ],
+     "contains": "This is not a claim that end-to-end compiler correctness is closed"
+    },
+    {
+     "path": "tools/statement-dossier/overview.md",
+     "lines": [
+      44,
+      47
+     ],
+     "contains": "All four are proved with no admitted steps"
+    }
+   ]
+  }
+ ],
+ "evidence_check": {
+  "state": "CHECKED",
+  "evidence_lines": 25,
+  "clone_commit": "35a5eb12c91c0cfbf858c23816bbe79a9a1fb9aa"
+ },
+ "not_decided": [
+  "the priority claim (\"the first ever machine-checked correctness proof of an existing production compiler\")",
+  "whether any theorem is proved: that needs a build, which this stage does not do",
+  "the paragraph on PHP"
+ ]
+}

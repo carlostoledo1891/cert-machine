@@ -86,3 +86,19 @@ the post's lines [5] and [6]; nothing else changed), neither seeing any earlier 
 if both third readings give the same word; that word is then the clause's word, with the count of readers on each
 side printed. If the two third readings differ, the clause is REFUSED. This is stricter than the sealed rule, never
 looser.
+
+## N5 — 2026-12-04T04:10:36Z — the third readings of F2 and F10 (both documents committed first: d0094694, e5d181fd)
+
+Third reading by a fresh Claude agent (Fable 5.2): F2 MATCH, F10 STRONGER-IN-POST. Third reading by a fresh
+gpt-6.2-astra: F2 STRONGER-IN-POST, F10 STRONGER-IN-POST.
+- **F10**: the two third readings agree, so by amendment A3 the clause's word is STRONGER-IN-POST (three readers of
+  four; the first reader gave MATCH, reading the phrase as a label).
+- **F2**: the two third readings differ, so by amendment A3 the clause is **REFUSED**. The split is by model family
+  both times (Claude MATCH twice, gpt-6.2-astra STRONGER-IN-POST twice). All four documents state the same facts: a
+  text search finds no active admitted step, oracle or added axiom; the dossier's check is reported for four
+  theorems; a reading cannot see the tags of stored theorems.
+
+Final words under A2 and A3: STRONGER-IN-POST on ten clauses (F1, F3, F4, F5, F6, F8, F9, F10, F13, F14), MATCH on
+three (F7, F11, F12), REFUSED on one (F2). Under the rules as sealed with A1 the FID row stays REFUSED (note N3).
+The gap list `findings.json` was written by the control room after the comparison of N4 and completed after this
+note; each of its evidence lines is re-checked against the pinned clone by `instruments/vyper-reading/record.py`.

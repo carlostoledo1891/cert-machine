@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-04 03:40 UTC.
+Updated 2026-12-04 04:27 UTC.
 
 **START HERE (handoff of 4 Dec, written at the operator's "Handoff to continue next session").** Four answers he gave
 in the popup on 4 Dec, and where each stands:
@@ -30,7 +30,8 @@ in the popup on 4 Dec, and where each stands:
    line and a stop sentence. The pattern to copy is the custom figure in `tools/build-report-aag.js` (`CH.frame`,
    `CH.open`, `CH.axes`, `CH.txt`, `CH.legend`, `CH.close`; the page ends with `CH.script()`). Look at screenshots at
    1440 and 390 before pushing; then the baselines (`--accept`, or `--accept-worse` with the reason in the commit).
-4. "HOL4 follow-up PR": READY, his to open (4 Dec). See the HOL4 lane block under "In hand".
+4. "HOL4 follow-up PR": OPENED on his word (popup, 4 Dec) as HOL pull request #2255. See the HOL4 lane block under
+   "In hand", which is where this session stopped.
 
 `make test` on 98d7dd95 (the head that carries both sessions' work), 4 Dec about 02:50 UTC: 258 batteries, 248
 green, 10 skipped, 0 red. To rebuild the Gaia page: `node tools/build-gaia-bh-page.js`, then `make page` (its name
@@ -107,26 +108,48 @@ holes", 3 Dec). BUILT, RECORDED AND LISTED; no pod, US$0. What is owed is in STA
 **HOL4 lane** (his word, 4 Dec: "build a lane for HOL4 work"). The plan, its order and the scout's pins are the
 private note `notes/hol4-lane-2026-12-04/LANE.md`; six rows are in `corpus/targets.json` (`node tools/targets.js
 hol4`, `… vyper`). Nothing has been pushed or sent to another repository.
-- H0, the follow-up to pull request #2228: READY, his to open. Step 1 of the plan found that two of the five local
-  lemmas are instances of theorems `real_sigma` already has (`SUM_SWAP_COUNT`, `SUM_RMUL`): they are deleted. Three
-  are exported for arbitrary index sets, after `SUM_SWAP_COUNT`: `SUM_SUM_LE`, `SUM_SUM_EQ`, `SUM_SUM_DELTA`.
-  `diagdomScript.sml` goes from 515 to 468 lines and its two exported statements print identically. Built at
-  develop 2443bfb09 with `bin/build -F` in `~/Projects/HOL-pr` (4 Dec 03:11–03:21 UTC, "Hol built successfully");
-  selftests not run. The change is UNCOMMITTED on the local branch `real-sigma-double-sums` there; the patch, the
-  commit message, the title, the description and the commands are in `hol4/delta3/upstream/pr-followup/`
-  (untracked). If develop moves: rebase, rebuild `src/real`, re-run `show/`.
+- H0, the follow-up to pull request #2228: OPENED as HOL pull request #2255 (4 Dec 03:37 UTC, on his word "Open it
+  for me now"), head a248d1fd on his fork's branch `real-sigma-double-sums`. Two of the five local double-sum lemmas
+  were instances of `SUM_SWAP_COUNT` and `SUM_RMUL` and are deleted; three are exported from `real_sigma`
+  (`SUM_SUM_LE`, `SUM_SUM_EQ`, `SUM_SUM_DELTA`); the two `diagdom` statements print identically. Built at develop
+  2443bfb09 (`bin/build -F` in `~/Projects/HOL-pr`); selftests not run. CI's four builds were pending and the thread
+  had no comment at 04:10 UTC: read them first next session (`gh pr checks 2255 --repo HOL-Theorem-Prover/HOL`). The
+  texts are in `hol4/delta3/upstream/pr-followup/` (untracked). Any reply on the thread is his.
 - H0b, before anything links to it: `/delta3-hol4/` still says "ready for review" and `certs/delta3-hol4.json` does
   not exist (both in "Owed").
-- H1, the Vyper compiler theorem (verifereum/vyper-hol) read from outside: OPEN, not started. Stage A is a reading
-  with nothing of theirs executed; stage B, a mutation run, needs his word on rule 12 and a pod ceiling after a
-  build-cost calibration (the cold build time is documented nowhere). Scouted dead ends, so nobody repeats them:
-  a differential harness against the Python compiler (they run one nightly) and the `create_from_blueprint`
-  advisory as a repair (already fixed and proved there; it becomes a mutant).
-- H2, HOL issue #2052 (the slow `PMATCH_INTRO_CONV` / `PMATCH_ELIM_CONV`): OPEN, not started; profile at develop
-  first. H3, δ₃ as one HOL4 theorem and a certificate tactic: one question to the maintainers first (his send);
-  HOL4 already has `REAL_SOS`. H4, a candidate inside vyper-hol (its issue #85): decide after H1 stage A.
-- No go is given on H1–H4: the lane is a plan. His sends: opening the follow-up, a note to the Vyper proof's
-  authors before H1 is public, the question to the HOL maintainers.
+- H1 stage A, the Vyper compiler theorem read from outside (his go in the popup, 4 Dec): THE READING IS DONE AND
+  RECORDED; the unlisted page is NOT built. Sequent's post of 30 Nov is read sentence by sentence against the
+  statements at verifereum/vyper-hol 35a5eb12 (the dossier's commit); nothing of theirs was built or run.
+  - Rules: `corpus/vyper-hol-reading/PREREG.md` (SEAL-0, stamped), `AMENDMENTS.md` (A1 a control for the second
+    reader's kind; A2 the control's expected word was the desk's error; A3 one third reading per family; notes N1–N5).
+  - Readers: Claude Fable 5.2 and gpt-6.2-astra (named on his word), each on the brief only; every document was
+    committed with its stamped sha256 before it was compared.
+  - Words (under A2 and A3): STRONGER-IN-POST on ten clauses (F1, F3, F4, F5, F6, F8, F9, F10, F13, F14), MATCH on
+    three (F7, F11, F12), REFUSED on one (F2 "zero unproven assumptions": the readers split by family twice; the
+    facts are agreed and only a build settles it). Under the rules as first sealed the row is REFUSED (the second
+    reader's control said WEAKER where only MATCH was accepted): the record prints both. HIS, not answered: he was
+    offered the strict outcome (withdraw A2, pre-register a new second reader).
+  - F8 answers the lane's first question: storage-slot allocation, where the 2021 lock bug lived, is an input to the
+    compiler definition (the layout comes from the Python frontend), so that step is outside the theorems.
+  - The record: `certs/vyper-hol-reading.json` (`instruments/vyper-reading/record.py`; `--check` re-derives it and
+    runs four planted red controls), its shelf row and its battery row; the gap list `findings.json` (ten entries,
+    25 evidence lines re-checked against the clone `~/Projects/vyper-hol-scout/dossier-35a5eb12`, push disabled;
+    the check SKIPS that part on a machine without the clone). Mechanical rows: the post's counts beside 10,557
+    script files, 2,982,694 lines, 89,122 Theorem lines, 9,200 Definition lines; 465 fixtures beside 625 `.hex`
+    files; the twelve upstream numbers and the five theorem names all exist.
+  - NEXT for stage A: the unlisted page from the template, reading only the record, gaps first, both outcomes of
+    the row shown, the dossier credited for stating the limits. Then his read. Before it is listed: his note to the
+    proof's authors (not drafted; the frame is "your post read against your dossier").
+  - The seals' OpenTimestamps proofs are pending until `ots upgrade`.
+- H1 stage B, a mutation run and a build: NOT STARTED; needs his word on rule 12 (their proof scripts are code) and
+  a pod ceiling after a build-cost calibration. Leads from the readings are in the private note (a comment about an
+  oracle tag; `transaction_sequence_correct` outside the CI check list; `--skip-proof-steps` in CI).
+- H2, HOL issue #2052 (the slow `PMATCH_INTRO_CONV` / `PMATCH_ELIM_CONV`): OPEN, not started, no go. H3, δ₃ as one
+  HOL4 theorem and a certificate tactic: one question to the maintainers first (his send); HOL4 already has
+  `REAL_SOS`. H4, vyper-hol issue #85: a candidate, not scouted further.
+- Scouted dead ends, so nobody repeats them: a differential harness against the Python compiler (they run one
+  nightly) and the `create_from_blueprint` advisory as a repair (already fixed and proved there).
+- `make test` on this change, 4 Dec 04:27 UTC: 259 batteries, 249 green, 10 skipped, 0 red.
 
 **Weight-edit lane** (CLOSED on 3 Dec at "did not pass": the block at the top of this page has the result; what follows is its history). We are the claimant:
 edits to Qwen3.5-27B from the declared family F0, judged by our graders on sealed test sets.
@@ -272,7 +295,7 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
 
 ## Waiting on others
 
-- grh-lean issue #8747 (no reply) · HOL4 pull request #2228: MERGED into `develop` on 3 Dec 2026, 22:47 UTC, by the maintainer (merge commit 9d6f03c1); the theory keeps the name `diagdom`, and a rename is open "if you do follow up". Its row is in `corpus/recognition.json` (4 Dec), quoted from the pinned comment; `/delta3-hol4/` still says "ready for review" until its records tool is run. The follow-up pull request is ready for him to open (the HOL4 lane block) ·
+- grh-lean issue #8747 (no reply) · HOL4 pull request #2228: MERGED into `develop` on 3 Dec 2026, 22:47 UTC, by the maintainer (merge commit 9d6f03c1); the theory keeps the name `diagdom`, and a rename is open "if you do follow up". Its row is in `corpus/recognition.json` (4 Dec), quoted from the pinned comment; `/delta3-hol4/` still says "ready for review" until its records tool is run. The follow-up is open as pull request #2255, CI pending when last read (the HOL4 lane block) ·
   formal-conjectures #7706 (Palomar link suggested 2 Dec) · OEIS, the Tao registry: nothing owed.
 - Grants sent 29 Nov: AI for Math seed ×2, Anthropic AI for Science, BlueDot Rapid. If both seed grants are funded,
   the first drops to 50% FTE as its Personnel line promises.

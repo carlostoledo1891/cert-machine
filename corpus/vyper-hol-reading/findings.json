@@ -1,0 +1,297 @@
+{
+ "what": "The gap list of the vyper-hol reading, written by the control room from the clauses on which the readers agree; every evidence line is re-checked against the pinned clone by instruments/vyper-reading/record.py. A gap is a difference between the post's wording and the statements; it is not an error in the proof.",
+ "pin": "verifereum/vyper-hol 35a5eb12c91c0cfbf858c23816bbe79a9a1fb9aa",
+ "findings": [
+  {
+   "id": "G1",
+   "clauses": [
+    "F3"
+   ],
+   "rank": 1,
+   "gap": "The post says the proof is of \"the Vyper smart-contract compiler\" and that the team \"verified vyperlang/vyper as it exists in production\". The theorems are about a compiler defined in HOL, which follows one pinned commit of vyperlang/vyper (labelled v0.5.0b1 in the files) and is compared with the Python program on test contracts. The dossier says so itself.",
+   "would_close": "The post naming the object as the dossier does: the HOL definition, the pinned commit, and the comparison by fixtures.",
+   "evidence": [
+    {
+     "path": "tools/statement-dossier/overview.md",
+     "lines": [
+      76,
+      82
+     ],
+     "contains": "the theorems are about this definition, not about the Python program"
+    },
+    {
+     "path": "tools/statement-dossier/overview.md",
+     "lines": [
+      262,
+      271
+     ],
+     "contains": "not the `vyper` executable"
+    },
+    {
+     "path": "lowering/defs/compileVyperScript.sml",
+     "lines": [
+      2205,
+      2217
+     ],
+     "contains": "compile_vyper"
+    },
+    {
+     "path": "venom/codegen/defs/asmOptimizerScript.sml",
+     "lines": [
+      1,
+      8
+     ],
+     "contains": "v0.5.0b1"
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "clauses": [
+    "F1",
+    "F9"
+   ],
+   "rank": 2,
+   "gap": "The post says an accepted contract \"executes on the EVM with the exact behavior specified by the formal semantics\" and that the theorem \"automatically carries\" source guarantees down. The call theorem has seven antecedents, among them a relation on how the frame was entered, a bound on the call trace and a storage condition stated over the run itself, and its conclusion has an alternative in which the frame stops for lack of gas or stack.",
+   "would_close": "The post stating the hypotheses a user must establish for each call, and the starvation alternative, as the dossier does.",
+   "evidence": [
+    {
+     "path": "lowering/e2eDeployedScript.sml",
+     "lines": [
+      870,
+      884
+     ],
+     "contains": "frame_starved es r es' \\/"
+    },
+    {
+     "path": "lowering/e2eDeployedScript.sml",
+     "lines": [
+      870,
+      884
+     ],
+     "contains": "call_within H tops am tx es"
+    },
+    {
+     "path": "lowering/e2eDeployedScript.sml",
+     "lines": [
+      383,
+      391
+     ],
+     "contains": "exc = OutOfGas"
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "clauses": [
+    "F8"
+   ],
+   "rank": 3,
+   "gap": "The post gives the 2023 lock bug (separate storage slots for functions sharing a @nonreentrant lock) under \"Eliminating miscompilation risk\". In the compiler definition the theorems are about, storage slots are not allocated: the layout comes from the Python compiler's annotated AST, and the lock's slot is a constant that the checker requires the supplied layout to carry. The step the 2023 bug was in is outside the theorems.",
+   "would_close": "A theorem about the allocation of storage slots, or the post saying that slot allocation is an input to the verified definition.",
+   "evidence": [
+    {
+     "path": "lowering/defs/compileVyperScript.sml",
+     "lines": [
+      12,
+      18
+     ],
+     "contains": "NOT recomputed here"
+    },
+    {
+     "path": "lowering/defs/contextScript.sml",
+     "lines": [
+      415,
+      424
+     ],
+     "contains": "global_nonreentrant_slot = 0n"
+    },
+    {
+     "path": "semantics/type/vyperTypeContractScript.sml",
+     "lines": [
+      1178,
+      1184
+     ],
+     "contains": "lookup_nonreentrant_slot layouts addr = SOME 0"
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "clauses": [
+    "F5"
+   ],
+   "rank": 4,
+   "gap": "The post says \"properties proved at the Vyper source level now hold all the way down to the deployed EVM bytecode\". No statement read quantifies over source-level properties: each gives a relation between one source run and one bytecode run. When the source run fails, only the manner of failure is constrained (reason strings are not compared); gas used is not bounded; composing calls inside one transaction is, in the dossier's words, not stated.",
+   "would_close": "A stated transfer theorem for a class of source properties, or the post listing what the result relation compares.",
+   "evidence": [
+    {
+     "path": "lowering/e2eDefsScript.sml",
+     "lines": [
+      776,
+      790
+     ],
+     "contains": "UNREACHABLE"
+    },
+    {
+     "path": "tools/statement-dossier/overview.md",
+     "lines": [
+      218,
+      224
+     ],
+     "contains": "composing that with this theorem is not stated here"
+    },
+    {
+     "path": "tools/statement-dossier/overview.md",
+     "lines": [
+      270,
+      274
+     ],
+     "contains": "it gives no bound"
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "clauses": [
+    "F4"
+   ],
+   "rank": 5,
+   "gap": "The post says \"arbitrary runtime calls\". The call theorem covers any calldata, static or nested, but only frames that run the code installed at their own callee address: calls through a proxy's DELEGATECALL or an EIP-7702 delegation are outside its entry hypotheses, as the dossier says.",
+   "would_close": "The post saying which frames are covered.",
+   "evidence": [
+    {
+     "path": "lowering/e2eDeployedScript.sml",
+     "lines": [
+      26,
+      38
+     ],
+     "contains": "call_entry_rel am tx es"
+    },
+    {
+     "path": "tools/statement-dossier/overview.md",
+     "lines": [
+      273,
+      278
+     ],
+     "contains": "DELEGATECALL"
+    }
+   ]
+  },
+  {
+   "id": "G10",
+   "clauses": [
+    "F10"
+   ],
+   "rank": 6,
+   "gap": "The post says \"gas sufficiency for both deployment and calls\" with no condition. The two theorems say that some amount of gas exists (no bound is given) above which the frame does not run out of gas, provided each larger-gas run meets a storage condition, a call-trace bound and stops with none of a list of source errors; for deployment the conclusion keeps an alternative, running out of gas when the code to deposit exceeds the EVM's size limit. The dossier states these conditions. Three of four readers gave this word; the first reader read the phrase as a label and gave MATCH.",
+   "would_close": "The post carrying the dossier's sentence on the conditions.",
+   "evidence": [
+    {
+     "path": "lowering/e2eGasSufficientTopScript.sml",
+     "lines": [
+      633,
+      651
+     ],
+     "contains": "max_code_size < LENGTH runtime_bc + imm_len tops"
+    },
+    {
+     "path": "tools/statement-dossier/overview.md",
+     "lines": [
+      24,
+      34
+     ],
+     "contains": "a deployment may still run out when its runtime code exceeds"
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "clauses": [
+    "F6"
+   ],
+   "rank": 7,
+   "gap": "The post says the result closes the gap to source-level proofs \"such as our Curve StableSwap-NG bounded no-theft proof\". At the pin no file mentions that contract or that proof, so no theorem there applies the compiler theorems to it or shows that the definition accepts it.",
+   "would_close": "A theorem at a public commit instantiating the compiler theorems on that contract.",
+   "evidence": [
+    {
+     "absent_everywhere": [
+      "stableswap",
+      "no-theft",
+      "no_theft"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "clauses": [
+    "F13"
+   ],
+   "rank": 8,
+   "gap": "The post says all definitions, statements and proof scripts are public in verifereum/vyper-hol. The EVM semantics the statements are about is in another repository (named, with a revision), and the HOL revision the dossier's header gives is not named anywhere in the repository at the pin.",
+   "would_close": "The HOL revision recorded in the repository beside the Verifereum one.",
+   "evidence": [
+    {
+     "path": "holproject.toml",
+     "lines": [
+      36,
+      41
+     ],
+     "contains": "daba75f7c571c8be6e9605e681d495a65bb94b34"
+    },
+    {
+     "absent_everywhere": [
+      "5da890e716bb47caff1dd1adb23f074a83dd9ec2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G8",
+   "clauses": [
+    "F14"
+   ],
+   "rank": 9,
+   "gap": "The post says \"built over our Verifereum 1.2.0 specification\". The repository pins Verifereum by commit only and states no version. Whether that commit is release 1.2.0 was not established by the reading; it is not a finding that the version is wrong.",
+   "would_close": "The pinned commit shown to be the released tag.",
+   "evidence": [
+    {
+     "path": "holproject.toml",
+     "lines": [
+      36,
+      41
+     ],
+     "contains": "[dependencies.verifereum]"
+    }
+   ]
+  },
+  {
+   "id": "G9",
+   "clauses": [
+    "F2"
+   ],
+   "rank": 10,
+   "gap": "\"Zero unproven assumptions\" could not be given a word: the readers split by model family, twice (the two Claude readings say MATCH, the two gpt-6.2-astra readings say STRONGER-IN-POST), so the clause is REFUSED. The facts are not in dispute between them: no active admitted step, oracle or added axiom was found in any script by a text search (two `cheat` tactics sit inside commented-out blocks); the dossier reports a check result for four theorems, and the post's phrase stands beside 88,078; a reading cannot see the tags of stored theorems. Stale text at the pin contradicts the dossier: the build root still says \"This is not a claim that end-to-end compiler correctness is closed. Some imported correctness theories still contain cheats/open obligations\".",
+   "would_close": "A build at the pin with the check run over the whole collection (a later stage of this lane), and the stale comments removed.",
+   "evidence": [
+    {
+     "path": "vyperHolScript.sml",
+     "lines": [
+      4,
+      10
+     ],
+     "contains": "This is not a claim that end-to-end compiler correctness is closed"
+    },
+    {
+     "path": "tools/statement-dossier/overview.md",
+     "lines": [
+      44,
+      47
+     ],
+     "contains": "All four are proved with no admitted steps"
+    }
+   ]
+  }
+ ]
+}
