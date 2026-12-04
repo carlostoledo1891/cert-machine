@@ -43,6 +43,8 @@ sha256 6a51a86f…), written after the run folder (37c04351) and the desk's cont
 
 ## In hand
 
+**Verify Gym square-root choice.** The completed local pilot and portable replay are in `experiments/root-choice/`. The trained readout scored 387/768 individual choices and 0/192 complete pairs on held-out integer parts. The rounded-boundary baseline passed 135/192.
+
 **Verify Gym interval recovery** (the other model's session, on his branch `research/interval-recovery`). MERGED into
 main and PUBLISHED on his word, 4 Dec 2026, 00:50 UTC: `/reports/interval-recovery.html` (listed in the reports
 index and the sitemap), with its PDF, its JSON and its share card, all answering 200. `make test` on the merged
