@@ -1,0 +1,40 @@
+{
+ "clone_commit": "35a5eb12c91c0cfbf858c23816bbe79a9a1fb9aa",
+ "B1": {
+  "script_files": 10557,
+  "script_lines": 2982694,
+  "theorem_lines": 89122,
+  "definition_lines": 9200,
+  "post": {
+   "lines_millions": "2.92",
+   "theories": 10102,
+   "theorems": 88078,
+   "definitions": 9083
+  }
+ },
+ "B2": {
+  "hex_files": 625,
+  "by_directory": {
+   "bytecode": 605,
+   "tests": 20
+  },
+  "post": 465
+ },
+ "B4": {
+  "e2e_deploy_correctness_deployed": [
+   "lowering/e2eDeployedScript.sml:394"
+  ],
+  "vyper_call_correct_deployed": [
+   "lowering/e2eDeployedScript.sml:870"
+  ],
+  "e2e_deploy_gas_sufficient": [
+   "lowering/e2eGasSufficientTopScript.sml:633"
+  ],
+  "vyper_call_gas_sufficient_deployed": [
+   "lowering/e2eDeployedScript.sml:953"
+  ],
+  "transaction_sequence_correct": [
+   "lowering/e2eComposeScript.sml:135"
+  ]
+ }
+}
