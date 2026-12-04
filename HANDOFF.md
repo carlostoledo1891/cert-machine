@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-04 04:27 UTC.
+Updated 2026-12-04 10:51 UTC.
 
 **START HERE (handoff of 4 Dec, written at the operator's "Handoff to continue next session").** Four answers he gave
 in the popup on 4 Dec, and where each stands:
@@ -117,8 +117,11 @@ hol4`, `… vyper`). Nothing has been pushed or sent to another repository.
   texts are in `hol4/delta3/upstream/pr-followup/` (untracked). Any reply on the thread is his.
 - H0b, before anything links to it: `/delta3-hol4/` still says "ready for review" and `certs/delta3-hol4.json` does
   not exist (both in "Owed").
-- H1 stage A, the Vyper compiler theorem read from outside (his go in the popup, 4 Dec): THE READING IS DONE AND
-  RECORDED; the unlisted page is NOT built. Sequent's post of 30 Nov is read sentence by sentence against the
+- H1 stage A, the Vyper compiler theorem read from outside (his go in the popup, 4 Dec): DONE. The reading is
+  recorded and the page `/vyper-compiler-reading/` is LIVE AND UNLISTED on his word (popup, 4 Dec: "Push it live,
+  unlisted"): in no sitemap, index or hub (`tools/build-vyper-reading-page.js`, reading only the record; tables
+  only; the working headline is his to change; rebuild with `node tools/build-vyper-reading-page.js`, then
+  `make page`). Sequent's post of 30 Nov is read sentence by sentence against the
   statements at verifereum/vyper-hol 35a5eb12 (the dossier's commit); nothing of theirs was built or run.
   - Rules: `corpus/vyper-hol-reading/PREREG.md` (SEAL-0, stamped), `AMENDMENTS.md` (A1 a control for the second
     reader's kind; A2 the control's expected word was the desk's error; A3 one third reading per family; notes N1–N5).
@@ -127,8 +130,8 @@ hol4`, `… vyper`). Nothing has been pushed or sent to another repository.
   - Words (under A2 and A3): STRONGER-IN-POST on ten clauses (F1, F3, F4, F5, F6, F8, F9, F10, F13, F14), MATCH on
     three (F7, F11, F12), REFUSED on one (F2 "zero unproven assumptions": the readers split by family twice; the
     facts are agreed and only a build settles it). Under the rules as first sealed the row is REFUSED (the second
-    reader's control said WEAKER where only MATCH was accepted): the record prints both. HIS, not answered: he was
-    offered the strict outcome (withdraw A2, pre-register a new second reader).
+    reader's control said WEAKER where only MATCH was accepted): the record and the page print both, and that is
+    his choice (popup, 4 Dec: "Keep both outcomes"), so A2 stands.
   - F8 answers the lane's first question: storage-slot allocation, where the 2021 lock bug lived, is an input to the
     compiler definition (the layout comes from the Python frontend), so that step is outside the theorems.
   - The record: `certs/vyper-hol-reading.json` (`instruments/vyper-reading/record.py`; `--check` re-derives it and
@@ -137,9 +140,9 @@ hol4`, `… vyper`). Nothing has been pushed or sent to another repository.
     the check SKIPS that part on a machine without the clone). Mechanical rows: the post's counts beside 10,557
     script files, 2,982,694 lines, 89,122 Theorem lines, 9,200 Definition lines; 465 fixtures beside 625 `.hex`
     files; the twelve upstream numbers and the five theorem names all exist.
-  - NEXT for stage A: the unlisted page from the template, reading only the record, gaps first, both outcomes of
-    the row shown, the dossier credited for stating the limits. Then his read. Before it is listed: his note to the
-    proof's authors (not drafted; the frame is "your post read against your dossier").
+  - NEXT, all his: read the page; a private note to the proof's authors before it is listed or posted (not
+    drafted, he has not asked; the frame is "your post read against your dossier"); then whether it is listed.
+    Owed by the desk on the day it is listed: the sitemap and the audits lede, and a share card (it has none).
   - The seals' OpenTimestamps proofs are pending until `ots upgrade`.
 - H1 stage B, a mutation run and a build: NOT STARTED; needs his word on rule 12 (their proof scripts are code) and
   a pod ceiling after a build-cost calibration. Leads from the readings are in the private note (a comment about an
@@ -149,7 +152,8 @@ hol4`, `… vyper`). Nothing has been pushed or sent to another repository.
   `REAL_SOS`. H4, vyper-hol issue #85: a candidate, not scouted further.
 - Scouted dead ends, so nobody repeats them: a differential harness against the Python compiler (they run one
   nightly) and the `create_from_blueprint` advisory as a repair (already fixed and proved there).
-- `make test` on this change, 4 Dec 04:27 UTC: 259 batteries, 249 green, 10 skipped, 0 red.
+- `make test` with the page in place, 4 Dec about 10:50 UTC: 259 batteries, 249 green, 10 skipped, 0 red. The
+  measure gate reports four improved numbers on other pages (skyaudit ×2, textbook-machine, swell), not accepted.
 
 **Weight-edit lane** (CLOSED on 3 Dec at "did not pass": the block at the top of this page has the result; what follows is its history). We are the claimant:
 edits to Qwen3.5-27B from the declared family F0, judged by our graders on sealed test sets.
