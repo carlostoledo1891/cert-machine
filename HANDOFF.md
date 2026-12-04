@@ -188,6 +188,11 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
      → session 2 (US$110) → session 3 (US$57) if anything passes → the outside-replay invitation.
 
 **Housekeeping** (plan and evidence in the private note `notes/housekeeping-plan-2026-12-02.md`).
+- Disk, 4 Dec: 22 GB free (was 4). The large run outputs of the R(3,10) scout folder and the whole Alpöge notes
+  folder are compressed in place, verified file by file, in the private folder `notes/_frozen-2026-12-04/` (its
+  README has the restore commands and the five files put back because `tools/r310-live-records.js` reads them).
+  iCloud had 4.15 GB of quota left, so nothing went there. The merged worktree of the interval-recovery branch is
+  removed; `~/Projects/cert-machine-recovered-supervision` is the other session's and stays.
 - Phase 0 done 2 Dec (4ab6297e, 10e69e92, 957fd0d0): `.git` 2.8 → 1.1 GB, dead files out, the battery honest
   (ZQ rows skip when their clone is absent; the self-audit and dReal re-pinned).
 - Phase 1 done 2 Dec (108c76b8): this page, a short `CLAUDE.md`, eight private guides, a 29-line memory index.
