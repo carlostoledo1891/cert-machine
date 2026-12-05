@@ -343,8 +343,17 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
 - **After the top-up, on pods** (each under its sealed ceiling): Navier–Stokes unforced (A3 = the pod's start
   conditions, then cpu3m 16/128/200, ceiling US$25, `instruments/ns-unforced/run-pod.sh` at the sealed commit) ·
   Erdős #1038 (A2) · Erdős #189 Comparator · Qwen self-rewriting arm D.
-- **With the second model:** second FID readers for ns-unforced, modular-bootstrap and erdos1038; R(3,10) lines D
-  (G33 part b), E (W1j), F (H4) and the second reading of G33 part a; rebuild `/r310/` at the next gate.
+- **With the second model:** second FID readers for ns-unforced, modular-bootstrap and erdos1038.
+- **R(3,10): FROZEN 5 Dec** on his word until there is budget for pods and Astra runs. The lane folder and its
+  archives left the Mac for the private repository `cold-storage` (release `r310-2026-12-05`, every asset checked
+  against GitHub's sha256; restore steps in its README). `/r310/` stays live; regenerating its records needs the folder
+  restored first. Lines D (G33 part b), E (W1j), F (H4) and G33 part a's second reading wait with it.
+- **Optimization constants, the three open bridges** (his pick, 5 Dec; queued after the current front, scouting
+  only, nothing posted): issue #482 closed with three markers kept because the submission's own bridge to its claim
+  was not checked — 1a `[H2026]` (the Lean proof carrying a finite autoconvolution ratio to the continuous definition),
+  89a upper (the realization step), 1d lower (the bathtub-and-Rouché argument). The maintainer's rule: a replay may take
+  cited published results as read, not the submission's own bridge. Re-read `main` before acting: rows move. 16a (our
+  #246 replay) stays deferred on #325's definition question.
 - **On the Mac, free:** Grad conjecture A6 for LS A–C and IS, then the Grad page (draft on branch
   `worktree-agent-a7ff00fad415a0fc8`; rebuild it with the A3 results before publishing) · Erdős #1038 middle/K/ledger
   (about 24 h).
