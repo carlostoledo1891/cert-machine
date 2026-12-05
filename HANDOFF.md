@@ -358,6 +358,13 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
   `worktree-agent-a7ff00fad415a0fc8`; rebuild it with the A3 results before publishing) · Erdős #1038 middle/K/ledger
   (about 24 h).
 - **Quantum ground-energy certificates** (`qmb-ground-energy-2026-11`): scouted OPEN, Phase A built; waits for his go.
+  A2 should cite arXiv:2611.03241 (an interval-certified upper bound on the 2D Heisenberg energy density).
+- **Quantum codes, an evidence folder** (scouted 5 Dec, `notes/quantum-evidence-scout-2026-12-05/`, nothing
+  committed there): a census of qLDPC code-parameter claims (the qldpc-challenge board: of 3,275 "exact", 2,575 rest
+  on a solver's word) and the first proof-level distance certificate for IBM's LLM-found [[144,12,12]]. The row
+  `llm-evolved-qldpc-codes-2026-11` is stale ([[360,12,24]] is exact on the board); the scout's proposed rows replace
+  it. The build waits for his go. A hardware-datapath scout the same day (`notes/hardware-evidence-scout-2026-12-05/`)
+  came back OPEN as a benchmark audit only.
 
 ## Waiting on others
 
