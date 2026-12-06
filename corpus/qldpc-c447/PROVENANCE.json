@@ -1,0 +1,166 @@
+{
+ "what": "The facts behind /reports/qldpc-c447.html, copied or extracted from the private working repository in which the search and the proofs were run (rules sealed before each run). Each file names how it was made and from what; every source file read is listed with its sha256 at the source commit. tools/record-qldpc-c447.js refuses when a file no longer has the bytes named here.",
+ "sourceRepository": "private (the working repository of the check); the IBM bytes are from https://github.com/qiskit-community/qcode-discovery at da9178fd65ffc2eec3dab46089f9879eb02d4b23",
+ "sourceCommit": "5e2f8cd6cfbede58ed51df4c0968dd653e665af4",
+ "files": [
+  {
+   "path": "corpus/qldpc-c447/ibm/c447-line.jsonl",
+   "sha256": "06259838ff89365cb7da84726c9cc8a425effb9de78d72546cd7a9bdd0bfb6aa",
+   "bytes": 648,
+   "how": "copy: line 16 of the file, unmodified, plus its newline",
+   "from": "data/src/ibm/results/campaign7_publication_merged.jsonl"
+  },
+  {
+   "path": "corpus/qldpc-c447/ibm/readme-row.md",
+   "sha256": "a7136da0bf16b4f3d28eaafe4b3ec15e9bb2620459761b9a0be0f7c02af615e0",
+   "bytes": 107,
+   "how": "copy: line 28 of the file, unmodified, plus its newline",
+   "from": "data/src/ibm/paper/2606.02418/README.md"
+  },
+  {
+   "path": "corpus/qldpc-c447/logical-w20.json",
+   "sha256": "d0b51ee93871a1b6a2ca172dec3df92933280ab72ff8ad1e9544dfa482d62ffc",
+   "bytes": 614,
+   "how": "extract: the witness pbb360_c447_P_t23_a180 of cost/p4-c447/verdict.json and the solve fields of its run record cost/runs-p2/pbb360_c447_P_t23_a180.json",
+   "from": "cost/p4-c447/verdict.json"
+  },
+  {
+   "path": "corpus/qldpc-c447/encode_p.py",
+   "sha256": "e737a29efe42da2a2574faab99c3bea933af8fbc39f42b84ad2ef9d3bfcb1c17",
+   "bytes": 6593,
+   "how": "copy, unmodified (the CNF generator the runs used; sha256 pinned in every run record)",
+   "from": "sat/encode_p.py"
+  },
+  {
+   "path": "corpus/qldpc-c447/lower-bound.json",
+   "sha256": "42e962778e810ffacb0bb8c7d6439e3734dd42a7da76d63b2def16916cba446d",
+   "bytes": 13031,
+   "how": "extract: fields of the run records, the verdict, the anchor check and the cost lines",
+   "from": "cost/runs-p4/, cost/p4-c447/"
+  },
+  {
+   "path": "corpus/qldpc-c447/prior-art.tsv",
+   "sha256": "2bde06918446345f569c1499675d4cc2b2905793b8b2d48fdd53706c2a3c3156",
+   "bytes": 2219,
+   "how": "copy, unmodified",
+   "from": "prior-art/2026-12-05-p4/SEARCH.tsv"
+  },
+  {
+   "path": "corpus/qldpc-c447/seal-p4.txt",
+   "sha256": "809f5727d52271572ce45e272b9f56a898beba481682d183891810a099297359",
+   "bytes": 1003,
+   "how": "copy: the last two blocks of the file (lines 28 to the end), unmodified",
+   "from": "SEAL.txt"
+  },
+  {
+   "path": "corpus/qldpc-c447/issue-22.json",
+   "sha256": "9d406251252a47970afcb9610c2b9eb221f6af1da2eb19a1618a7e575bf17569",
+   "bytes": 381,
+   "how": "extract: GitHub API read of the issue",
+   "from": "https://api.github.com/repos/qiskit-community/qcode-discovery/issues/22"
+  }
+ ],
+ "sourcesRead": [
+  {
+   "path": "SEAL.txt",
+   "sha256": "1fd2960c54e45055ae3f8f9f2918995d604a45088629b55513d51faacfad53cf"
+  },
+  {
+   "path": "cost/PROOFS.tsv",
+   "sha256": "30502a6aba8b841b26cb92ad0dc594ad0af98aacc879633e8e0f36cfc4477ee3"
+  },
+  {
+   "path": "cost/p4-c447/autom-verify.txt",
+   "sha256": "e94cd3118816bb035fe2a7400444e54ff165559ad693dbfcf65597d052e2c838"
+  },
+  {
+   "path": "cost/p4-c447/autom.json",
+   "sha256": "f4bc20cefe5f0d66aafef5afadafd0613a03439319db9053b72ccef978228668"
+  },
+  {
+   "path": "cost/p4-c447/cost.txt",
+   "sha256": "fa1f30a27b07b6db52cf0307a8c245042a75e58acc49bbf608e3fbfcfe49600c"
+  },
+  {
+   "path": "cost/p4-c447/verdict.json",
+   "sha256": "6e8ab8b6feddb0e23c27fa0c7674f858c200e7268db55f2217884c890cab646a"
+  },
+  {
+   "path": "cost/runs-p2/pbb360_c447_P_t23_a180.json",
+   "sha256": "f599e632492763c2f04f22e77cd05f075b6488456d433fe963681a478ae4f750"
+  },
+  {
+   "path": "cost/runs-p4/pbb360_c447_P_t10_a0_l.json",
+   "sha256": "990ce13e5779391313f2566e9a4a5df908642d3c7243500ddd7abe8776aaef2a"
+  },
+  {
+   "path": "cost/runs-p4/pbb360_c447_P_t10_a180_l.json",
+   "sha256": "e43e2a7bc07c620cb28e3cf5e642cd7e6e3a3aae4a807c6fc09560d1d3cd7ffb"
+  },
+  {
+   "path": "cost/runs-p4/pbb360_c447_P_t11_a0_l.json",
+   "sha256": "42d99c64f37e419acc055e69599360514d0d67febbfe53c09ee3159b7b4c797d"
+  },
+  {
+   "path": "cost/runs-p4/pbb360_c447_P_t11_a180_l.json",
+   "sha256": "ac692992b4555623ee7cc709dbc8e9effa23dbea78a54e98229bf566c38dccd5"
+  },
+  {
+   "path": "cost/runs-p4/pbb360_c447_P_t12_a0_l.json",
+   "sha256": "2bd84fb3bc23817d1336ea7eb632522a0704126247c03aaab0be4fb884789ed9"
+  },
+  {
+   "path": "cost/runs-p4/pbb360_c447_P_t12_a180_l.json",
+   "sha256": "8c551ff71ccd8e960fb6f10e64bbec73177279f013f938a499e86940d49942c6"
+  },
+  {
+   "path": "cost/runs-p4/pbb360_c447_P_t13_a0_l.json",
+   "sha256": "1d8c89ff8d5011525656c028c7f59a4e9dc6865494585ee3dbf767d99eb6b903"
+  },
+  {
+   "path": "cost/runs-p4/pbb360_c447_P_t19_a0_u.json",
+   "sha256": "5fc1d90a178ae3125e0cb755284377414f735804de6675cc4c4aaf26939b5767"
+  },
+  {
+   "path": "cost/runs-p4/pbb360_c447_P_t19_a0_w.json",
+   "sha256": "603a999f109485098d700d068a701b611dbe929ff7e2b8695ceed7b053b33b20"
+  },
+  {
+   "path": "cost/runs-p4/pbb360_c447_P_t19_a180_u.json",
+   "sha256": "3631f82c647a8a919144b400cb0ac3572b5cc4fa31ced3a4af721fc2ded8d35c"
+  },
+  {
+   "path": "cost/runs-p4/pbb360_c447_P_t9_a0_l.json",
+   "sha256": "1f4b4afa3d992f91186815c1ec3403c1c9eec3b11b328fcfebb93a5048b3ce5d"
+  },
+  {
+   "path": "cost/runs-p4/pbb360_c447_P_t9_a180_l.json",
+   "sha256": "6ba87b55bc34b5a9b01f083f042bc4782d18b0a859f751cbb11d82802b2ccbc7"
+  },
+  {
+   "path": "data/src/ibm/CITATION.cff",
+   "sha256": "8a9ab5abcb6d1614f8848412b82740bda5b2d69724565a71a3626dd6cd75b600"
+  },
+  {
+   "path": "data/src/ibm/paper/2606.02418/README.md",
+   "sha256": "78128bfc8c9e0714a3d2687758f153972929e2b1eac2e78a50f6182974c791db"
+  },
+  {
+   "path": "data/src/ibm/results/campaign7_publication_merged.jsonl",
+   "sha256": "c0197f0cb5e03bfc94215555ed0fbfefaa72d1c0e3fb89a31fc5045c5f7e25ba"
+  },
+  {
+   "path": "outreach/ISSUE-ibm-c447-BODY.md",
+   "sha256": "36b1e212861c51ff68d721029cd737664807da72bd6e66edc9a8d51a0132859d"
+  },
+  {
+   "path": "prior-art/2026-12-05-p4/SEARCH.tsv",
+   "sha256": "2bde06918446345f569c1499675d4cc2b2905793b8b2d48fdd53706c2a3c3156"
+  },
+  {
+   "path": "sat/encode_p.py",
+   "sha256": "e737a29efe42da2a2574faab99c3bea933af8fbc39f42b84ad2ef9d3bfcb1c17"
+  }
+ ],
+ "notCopied": "The LRAT proofs (6,033,505,505 and 4,552,446,926 bytes for t = 12) and the rules of the run: available on request."
+}

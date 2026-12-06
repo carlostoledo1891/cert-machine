@@ -1,0 +1,456 @@
+{
+ "what": "The distance of IBM Research’s PBB [[360,12]] code c447dcb2d101746f (qcode-discovery, Campaign 7 catalogue): 13 ≤ d ≤ 20 as of 2026-12-05. Re-derived from the facts in corpus/qldpc-c447 by tools/record-qldpc-c447.js.",
+ "undecided": "The code and its catalogue line are IBM Research’s. The exact distance is not decided: no logical of weight 13 to 19 was found or excluded (the lower ladder stopped at t = 13 on a 10 GiB proof cap; the upper search at weight 19 found nothing in 1,800 s at each anchor, which excludes nothing).",
+ "verdicts": {
+  "catalogueDistance24": "REFUTED",
+  "lowerBound13": "CERTIFIED",
+  "exactDistance": "REFUSED"
+ },
+ "interval": {
+  "lower": 13,
+  "upper": 20
+ },
+ "fomAtMost": "40/3",
+ "catalogue": {
+  "repository": "https://github.com/qiskit-community/qcode-discovery",
+  "commit": "da9178fd65ffc2eec3dab46089f9879eb02d4b23",
+  "file": "results/campaign7_publication_merged.jsonl",
+  "line": 16,
+  "fileSha256": "c0197f0cb5e03bfc94215555ed0fbfefaa72d1c0e3fb89a31fc5045c5f7e25ba",
+  "lineSha256": "06259838ff89365cb7da84726c9cc8a425effb9de78d72546cd7a9bdd0bfb6aa",
+  "url": "https://github.com/qiskit-community/qcode-discovery/blob/da9178fd65ffc2eec3dab46089f9879eb02d4b23/results/campaign7_publication_merged.jsonl#L16",
+  "fields": {
+   "n": 360,
+   "k": 12,
+   "d": 24,
+   "fom": 19.2,
+   "d_method": "milp+bposd",
+   "d_milp": 24,
+   "d_bposd": 38,
+   "milp_exact": false,
+   "d_is_exact": false,
+   "d_is_upper_bound": true,
+   "trust_level": "TRUSTED",
+   "publication_quality": false
+  },
+  "polynomials": {
+   "A": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "B": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "C": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "D": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  },
+  "readmeRow": "| **[[360,12,≤24]]** | (30,6) | ≤24 | ≤19.2 | Highest trusted PBB FOM, LER < p at all tested rates |",
+  "readmeUrl": "https://github.com/qiskit-community/qcode-discovery/blob/da9178fd65ffc2eec3dab46089f9879eb02d4b23/paper/2606.02418/README.md#L28",
+  "paper": {
+   "title": "Evolutionary Discovery of Bivariate Bicycle Codes with LLM-Guided Search",
+   "url": "https://arxiv.org/abs/2606.02418",
+   "authors": [
+    "Juan Cruz-Benito",
+    "Andrew W. Cross",
+    "David Kremer",
+    "Ismael Faro"
+   ],
+   "affiliation": "IBM Research"
+  }
+ },
+ "upper": {
+  "dAtMost": 20,
+  "type": "Z",
+  "support": [
+   120,
+   163,
+   173,
+   180,
+   214,
+   237,
+   242,
+   260,
+   270,
+   283,
+   288,
+   299,
+   304,
+   307,
+   326,
+   330,
+   332,
+   341,
+   350,
+   355
+  ],
+  "found": {
+   "by": "a SAT search for a nontrivial logical of weight at most 23 containing qubit 180 (CaDiCaL 3.0.1)",
+   "solver_seconds": 9.81,
+   "run_tag": "pbb360_c447_P_t23_a180",
+   "started_utc": "2026-12-05T17:55:19Z"
+  },
+  "replay": {
+   "checks": 11,
+   "redControls": 6
+  }
+ },
+ "lower": {
+  "dAtLeast": 13,
+  "t": 12,
+  "anchors": [
+   0,
+   180
+  ],
+  "symmetry": {
+   "groupOrder": 180,
+   "onlyTranslations": true,
+   "orbits": 2,
+   "representatives": [
+    0,
+    180
+   ]
+  },
+  "statement": "a nontrivial logical operator of weight at most t whose support contains the anchor qubit exists",
+  "instances": [
+   {
+    "anchor": 0,
+    "cnf": {
+     "vars": 10724,
+     "clauses": 37329,
+     "sha256": "f367e730b3cb25839dc933e633e4a7bb2f5c6258199877565e8ce91b4c52c3a0",
+     "bytes": 682822
+    },
+    "cnfMeaning": "TRANSLATION OK: 37329 clauses, 10724 variables, k = 12, 360 generator families, 2k = 24 logical chains, counter t = 12 over occupancy, anchor 0",
+    "solverCpuS": 260.35,
+    "solverWallS": 262.613,
+    "proofBytes": 6033505505,
+    "proofSha256": "0982c5233f2dbe24e2a7940388dca9d64607f9484c8301492535f4427dfbbc36",
+    "lratCheckCpuS": 91.98,
+    "cakeLprCpuS": 163.76,
+    "cakeLprPeakBytes": 3966844928,
+    "started": "2026-12-05T21:37:17Z",
+    "ended": "2026-12-05T21:46:16Z"
+   },
+   {
+    "anchor": 180,
+    "cnf": {
+     "vars": 10724,
+     "clauses": 37329,
+     "sha256": "28851b4ce8f6089d828c2baddfe268692a624e054ef7e4f3e8d87d3af7ef4947",
+     "bytes": 682822
+    },
+    "cnfMeaning": "TRANSLATION OK: 37329 clauses, 10724 variables, k = 12, 360 generator families, 2k = 24 logical chains, counter t = 12 over occupancy, anchor 180",
+    "solverCpuS": 202.64,
+    "solverWallS": 204.153,
+    "proofBytes": 4552446926,
+    "proofSha256": "604a6ee80eaeab35160501d43574799b45d1b330d056a87937a730ee79df5fe5",
+    "lratCheckCpuS": 70.42,
+    "cakeLprCpuS": 123.09,
+    "cakeLprPeakBytes": 3748036608,
+    "started": "2026-12-05T21:46:48Z",
+    "ended": "2026-12-05T21:53:42Z"
+   }
+  ],
+  "ladder": [
+   {
+    "t": 9,
+    "anchor": 0,
+    "verdict": "CERTIFIED",
+    "why": "UNSAT, both checkers",
+    "solverCpuS": 26.92,
+    "proofBytes": 624791940,
+    "proofSha256": "62f6ee0c05849f288a02602f0b297f0f0c31e5c59ef3e5fa4d0f7b61eaac7032",
+    "lratCheckCpuS": 9.38,
+    "cakeLprCpuS": 17.07,
+    "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+   },
+   {
+    "t": 9,
+    "anchor": 180,
+    "verdict": "CERTIFIED",
+    "why": "UNSAT, both checkers",
+    "solverCpuS": 21.5,
+    "proofBytes": 457627648,
+    "proofSha256": "62ff0b1549f3f1ac819d985294824ba1b43b2197ad8201783f45b310081b888f",
+    "lratCheckCpuS": 7.15,
+    "cakeLprCpuS": 12.27,
+    "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+   },
+   {
+    "t": 10,
+    "anchor": 0,
+    "verdict": "CERTIFIED",
+    "why": "UNSAT, both checkers",
+    "solverCpuS": 58.29,
+    "proofBytes": 1256659818,
+    "proofSha256": "30fcdec9f2450c94181112f489a366f79eb35ee4cfd8ffa5cd645c78f0d74820",
+    "lratCheckCpuS": 18.98,
+    "cakeLprCpuS": 37.29,
+    "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+   },
+   {
+    "t": 10,
+    "anchor": 180,
+    "verdict": "CERTIFIED",
+    "why": "UNSAT, both checkers",
+    "solverCpuS": 37.97,
+    "proofBytes": 838196478,
+    "proofSha256": "ce9c4f8db1351655098fc9643bb877a5f3958bfcd6eee4a7931ac78bc9ec4716",
+    "lratCheckCpuS": 12.94,
+    "cakeLprCpuS": 23.59,
+    "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+   },
+   {
+    "t": 11,
+    "anchor": 0,
+    "verdict": "CERTIFIED",
+    "why": "UNSAT, both checkers",
+    "solverCpuS": 112.97,
+    "proofBytes": 2612860808,
+    "proofSha256": "9b805b3d2476914db015c4288c4904fd2746284239e30c7a0c9ff592347aa395",
+    "lratCheckCpuS": 40.09,
+    "cakeLprCpuS": 74.96,
+    "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+   },
+   {
+    "t": 11,
+    "anchor": 180,
+    "verdict": "CERTIFIED",
+    "why": "UNSAT, both checkers",
+    "solverCpuS": 80.26,
+    "proofBytes": 1898792762,
+    "proofSha256": "6e20fdf80ffdb13d2abad602b40ad842c94f576911f7ca6753f6c316a4581712",
+    "lratCheckCpuS": 29.09,
+    "cakeLprCpuS": 51.56,
+    "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+   },
+   {
+    "t": 12,
+    "anchor": 0,
+    "verdict": "CERTIFIED",
+    "why": "UNSAT, both checkers",
+    "solverCpuS": 260.35,
+    "proofBytes": 6033505505,
+    "proofSha256": "0982c5233f2dbe24e2a7940388dca9d64607f9484c8301492535f4427dfbbc36",
+    "lratCheckCpuS": 91.98,
+    "cakeLprCpuS": 163.76,
+    "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+   },
+   {
+    "t": 12,
+    "anchor": 180,
+    "verdict": "CERTIFIED",
+    "why": "UNSAT, both checkers",
+    "solverCpuS": 202.64,
+    "proofBytes": 4552446926,
+    "proofSha256": "604a6ee80eaeab35160501d43574799b45d1b330d056a87937a730ee79df5fe5",
+    "lratCheckCpuS": 70.42,
+    "cakeLprCpuS": 123.09,
+    "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+   },
+   {
+    "t": 13,
+    "anchor": 0,
+    "verdict": "REFUSED",
+    "why": "proof cap 10737418240 bytes",
+    "solverCpuS": 450.6,
+    "proofBytes": 10741116928,
+    "proofSha256": "0889513da8be92414344e9cc2e68ec87deaf0088a12f9647f9b55fb90572f78b",
+    "lratCheckCpuS": null,
+    "cakeLprCpuS": null,
+    "kept": "no: a partial proof at the cap, hashed and deleted"
+   },
+   {
+    "t": 13,
+    "anchor": 180,
+    "verdict": "not run",
+    "why": "registered: the ladder stops at the first refusal",
+    "solverCpuS": null,
+    "proofBytes": null,
+    "proofSha256": null,
+    "lratCheckCpuS": null,
+    "cakeLprCpuS": null,
+    "kept": null
+   }
+  ],
+  "stoppedAt": {
+   "t": 13,
+   "anchor": 0,
+   "capBytes": 10737418240,
+   "partialBytes": 10741116928,
+   "afterWallS": 456.448
+  },
+  "proofsKept": "both t = 12 proofs are kept, compressed, outside the repository: available on request"
+ },
+ "upperSearch": [
+  {
+   "t": 19,
+   "anchor": 0,
+   "verdict": "REFUSED (solver cap 1800 s wall)",
+   "cpuS": 1768.11,
+   "wallS": 1800.206
+  },
+  {
+   "t": 19,
+   "anchor": 180,
+   "verdict": "REFUSED (solver cap 1800 s wall)",
+   "cpuS": 1793.76,
+   "wallS": 1800.388
+  },
+  {
+   "t": 19,
+   "anchor": 0,
+   "verdict": "REFUSED (proof cap 10737418240 bytes)",
+   "cpuS": 419.44,
+   "wallS": 426.252
+  }
+ ],
+ "controls": {
+  "replay": [
+   "each of the 20 operators with one qubit removed is NOT a nontrivial logical (20 of 20 refused)",
+   "the operator with qubit 120 moved to 121 is NOT a nontrivial logical",
+   "a product of two Z generators commutes and IS found trivial (in the stabilizer group)",
+   "with one C term changed, (1,0) -> (2,0), the generators no longer commute",
+   "the record line with d 24 edited to d 20 fails the sha256 pin",
+   "from the changed record the encoder does not write the proved CNF (exit 1, no CNF)"
+  ],
+  "runs": {
+   "proof": [
+    "a truncated proof, refused by both checkers",
+    "a proof with an unhinted lemma, refused by both",
+    "a proof checked against another CNF, refused by both",
+    "a proof with an unhinted empty clause, refused by cake_lpr (lrat-check accepts it: drat-trim issue #42)",
+    "a tampered proof, refused by its hash before any checker"
+   ],
+   "other": [
+    "the structure gate (commutation and k) on the code",
+    "a red control of the automorphism search",
+    "a tampered permutation, refused",
+    "the anchors re-verified by rank",
+    "red controls of the CNF meaning check",
+    "the decoder replay’s self-test",
+    "the watchdogs on the solver, proof-size and disk caps",
+    "a second replay, in Node, and its self-test",
+    "a corrupted witness, rejected"
+   ],
+   "onProof": "the t = 9 proof at anchor 0"
+  }
+ },
+ "lratCheckCaveat": "lrat-check accepted one planted bad proof (an unhinted empty clause) that cake_lpr refused; every lower-bound proof here was accepted by both.",
+ "seal": {
+  "rulesSha256": "5b394508beed9aba363312e86095090d5e186341df57ee2f8ea6881cd289f1da",
+  "rulesSealed": "2026-12-05T19:41:12Z",
+  "amendmentSha256": "196ea26dae32751a4d21bdd3fb278deab32cb8cd0e769f1faa49aeb5b169d8d6",
+  "amendmentSealed": "2026-12-05T20:14:21Z",
+  "firstLadderRun": "2026-12-05T21:23:05Z",
+  "lastLadderRun": "2026-12-05T22:01:50Z"
+ },
+ "priorArt": {
+  "sentence": "no published operator of weight below 20, exact distance or lower bound for this code was found in the searched sources as of 2026-12-05",
+  "searched": [
+   {
+    "at": "2026-12-05T19:41:18Z-19:41:22Z",
+    "kind": "API read (fetch.log, 9 reads, before the first solver instance)",
+    "what": "issues #13 and #21 with comments; all issues and PRs (state=all); repo; commits touching results/campaign7_publication_merged.jsonl; main head; the current file at main"
+   },
+   {
+    "at": "2026-12-05T19:41:47Z-19:41:49Z",
+    "kind": "API read (added, fetch.log)",
+    "what": "comments of the PRs/issues #1, #2, #11 (issue and review comments)"
+   },
+   {
+    "at": "2026-12-05T19:4xZ",
+    "kind": "file read",
+    "what": "current file: other lines with the same A, C, D polynomials"
+   },
+   {
+    "at": "2026-12-05T19:42:19Z",
+    "kind": "page read",
+    "what": "https://henryksobon300-code.github.io/my-work-henryk-sobon/research/qcode-distance-bounds/ (linked from #21)"
+   },
+   {
+    "at": "2026-12-05T19:42:19Z",
+    "kind": "web search",
+    "what": "\"c447dcb2d101746f\""
+   },
+   {
+    "at": "2026-12-05T19:42:19Z",
+    "kind": "web search",
+    "what": "IBM qcode-discovery perturbed bivariate bicycle [[360,12,24]] non-CSS code distance lower bound"
+   }
+  ],
+  "fetched": "19:41:18 to 19:42:19 UTC on 5 December 2026"
+ },
+ "issue": {
+  "url": "https://github.com/qiskit-community/qcode-discovery/issues/22",
+  "title": "A weight-20 logical for the PBB [[360,12]] code c447dcb2d101746f (catalogued d = 24, FOM 19.2)",
+  "created": "2026-12-06T00:00:07Z"
+ },
+ "cost": {
+  "machine": "one Apple M2 laptop, 16 GB, no rented machine",
+  "spendUsd": 0,
+  "wallS": 6447,
+  "ladderSolverCpuS": 1251.5,
+  "ladderCheckersCpuS": 783.62,
+  "upperSearchCpuS": 3981.31,
+  "witnessSolverCpuS": 9.81,
+  "cpuIs": "user + system CPU seconds of the measured process"
+ },
+ "tools": {
+  "solver": "CaDiCaL 3.0.1 (-q -t <cap> --lrat=true --binary=false)",
+  "checkers": [
+   "lrat-check (drat-trim)",
+   "cake_lpr (CakeML, formally verified)"
+  ],
+  "sha256": {
+   "cadical": "3f43a01a40ed865a1babc7ac46b80bc0b2ce6ec0d9f129b9d84674eca9c1500a",
+   "lrat-check": "4aeadfcf05c3dd56d47fa1a9423cc3d0747fb3c448b6dd3af3a0a3197f3ce794",
+   "cake_lpr": "eeba1fea28955124403d4e6614efa5ff3a365f16820e21b5830814c0b7ff8352"
+  }
+ },
+ "replayCommand": "python3 -I corpus/qldpc-c447/replay.py --cnf",
+ "provenance": {
+  "file": "corpus/qldpc-c447/PROVENANCE.json",
+  "files": 8,
+  "sourceCommit": "5e2f8cd6cfbede58ed51df4c0968dd653e665af4"
+ }
+}

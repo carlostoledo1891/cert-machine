@@ -1,0 +1,22 @@
+record  https://raw.githubusercontent.com/qiskit-community/qcode-discovery/da9178fd65ffc2eec3dab46089f9879eb02d4b23/results/campaign7_publication_merged.jsonl, line 16 (whole file sha256 c0197f0cb5e03bfc94215555ed0fbfefaa72d1c0e3fb89a31fc5045c5f7e25ba)
+ok    the record line has the pinned bytes (sha256 06259838ff89365c...)
+record  bliss_hash c447dcb2d101746f  ell 30  m 6  n 360  k 12  d 24  d_method milp+bposd  milp_exact False  d_is_upper_bound True  trust_level TRUSTED  fom 19.2
+ok    n = 360 qubits, 360 generators
+ok    the 360 generators commute pairwise (symplectic form, exact)
+ok    GF(2) rank of the generators 348, so k = 12 (the record says 12)
+ok    the translation by (1,0) maps the generator set onto itself
+ok    the translation by (0,1) maps the generator set onto itself
+orbits  the translations move any qubit to any other of its block: two orbits, {0..179} and {180..359}; representatives 0 and 180
+ok    the operator of logical-w20.json has weight 20 (20 Z, 0 X)
+ok    it commutes with all 360 generators
+ok    it is not in the stabilizer group (it raises the GF(2) rank of the 2n-bit rows): a nontrivial logical
+result  d <= 20, so kd^2/n <= 12*400/360 = 40/3 = 13.33... (the record says d 24, fom 19.2)
+ok    red control: each of the 20 operators with one qubit removed is NOT a nontrivial logical (20 of 20 refused)
+ok    red control: the operator with qubit 120 moved to 121 is NOT a nontrivial logical
+ok    red control: a product of two Z generators commutes and IS found trivial (in the stabilizer group)
+ok    red control: with one C term changed, (1,0) -> (2,0), the generators no longer commute
+ok    red control: the record line with d 24 edited to d 20 fails the sha256 pin
+ok    the t = 12 CNF at anchor 0 written from the record is the one whose LRAT proof both checkers accepted (sha256 f367e730b3cb2583..., 10724 variables, 37329 clauses)
+ok    the t = 12 CNF at anchor 180 written from the record is the one whose LRAT proof both checkers accepted (sha256 28851b4ce8f6089d..., 10724 variables, 37329 clauses)
+ok    red control: from the changed record the encoder does not write the proved CNF (exit 1, no CNF)
+replay  PASS: every check holds and every red control fired

@@ -216,6 +216,31 @@ const CARDS = {
   /* an ART card for /reports/prime-gaps-186.html (2026-11-10): three hollow rings, the assumptions, not proved; each joined
      by a dashed line (a premise, as on the ℤ-in-ℚ card) to one solid block, the Lean proof, checked; from it one line to a row of ticks on which two solid dots sit close
      together, two primes a bounded gap apart. No number, no label */
+  /* an ART card for /reports/qldpc-c447.html (2026-12-06): the page's ruler without its words — a row of ticks, a solid
+     bracket over the decided interval with its two end caps, and one dashed mark further right, the distance the
+     catalogue lists; under the bracket's right end, a small grid of qubits with a sparse set filled, the witness. LIGHT
+     theme, no number, no label */
+  'qldpc-c447': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · quantum codes', path: '/reports/qldpc-c447.html',
+    title: 'The [[360,12]] code IBM lists at distance 24: between 13 and 20',
+    alt: 'A row of ticks with a solid bracket over a stretch of it and a dashed mark further right; below, a grid of small circles with a few filled.',
+    get svgRaw() {
+      const W = require('../playground/warrant.js');
+      const x0 = 150, x1 = 1050, d0 = 0, d1 = 26, y = 300, X = (d) => x0 + (d - d0) / (d1 - d0) * (x1 - x0), f = (v) => v.toFixed(1);
+      const o = ['<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="A ruler with a solid bracket and a dashed mark, and a grid of qubits" style="position:absolute;left:0;top:0">'];
+      o.push('<line x1="' + x0 + '" y1="' + y + '" x2="' + x1 + '" y2="' + y + '" stroke="var(--ink-3)" stroke-width="2"/>');
+      for (let d = 0; d <= 26; d++) o.push('<line x1="' + f(X(d)) + '" y1="' + y + '" x2="' + f(X(d)) + '" y2="' + (y + (d % 5 === 0 ? 16 : 9)) + '" stroke="var(--ink-3)" stroke-width="2"/>');
+      const yb = y - 46;
+      o.push('<path d="M' + f(X(13)) + ' ' + yb + 'H' + f(X(20)) + '" ' + W.attrs(W.DECIDED, { width: 6 }) + '/>');
+      for (const d of [13, 20]) o.push('<path d="M' + f(X(d)) + ' ' + (yb - 18) + 'V' + (y + 4) + '" ' + W.attrs(W.DECIDED, { width: 5 }) + '/>');
+      o.push('<path d="M' + f(X(24)) + ' ' + (yb - 18) + 'V' + (y + 4) + '" ' + W.attrs(W.COMPUTED, { width: 4 }) + '/>');
+      const on = new Set([3, 11, 14, 22, 29, 33, 40, 46]);
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 12; c++) {
+        const i = r * 12 + c, cx = 520 + c * 34, cy = 400 + r * 34;
+        o.push('<circle cx="' + cx + '" cy="' + cy + '" r="9" ' + (on.has(i) ? 'fill="var(--ink)" stroke="var(--ink)"' : 'fill="var(--surface)" stroke="var(--ink-3)"') + ' stroke-width="2"/>');
+      }
+      o.push('</svg>');
+      return o.join('');
+    } },
   'prime-gaps-186': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · prime gaps', path: '/reports/prime-gaps-186.html',
     title: 'OpenAI’s prime-gap bound of 186, checked from every side I could reach',
     alt: 'Three hollow rings on the left, each joined by a dashed line to one solid block; from the block a line runs to a row of small ticks on which two solid dots sit close together.',

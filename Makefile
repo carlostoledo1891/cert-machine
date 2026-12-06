@@ -197,6 +197,7 @@ reports:
 	@$(NODE) tools/build-report-erdos-488.js
 	@$(NODE) tools/build-report-heptagon.js
 	@$(NODE) tools/build-report-prime-gaps-186.js
+	@$(NODE) tools/build-report-qldpc-c447.js
 	@$(NODE) tools/build-report-percolation-critical.js
 	@$(NODE) tools/build-report-prime-gap-premises.js
 	@$(NODE) tools/build-report-physics-key.js

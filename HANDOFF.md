@@ -13,6 +13,14 @@ never stacked; a session that changes the state of a task edits its line in the 
 
 Updated 2026-12-04 23:56 UTC.
 
+**Done 6 Dec, on his word ("Publicar já"):** `/reports/qldpc-c447.html` is LIVE AND LISTED (reports index, sitemap,
+share card): IBM Research's PBB [[360,12]] code c447dcb2d101746f, catalogued d = 24, has 13 ≤ d ≤ 20 (a weight-20
+logical; d ≥ 13 from two LRAT proofs at t = 12, each accepted by lrat-check and cake_lpr). Record
+`certs/qldpc-c447.json` (`tools/record-qldpc-c447.js --check`, a battery row), facts in `corpus/qldpc-c447/` (declared
+copies; `replay.py --cnf` replays the witness and re-writes both proved CNFs byte for byte). Reported on
+qiskit-community/qcode-discovery#22 (6 Dec 00:00 UTC). X draft, his to send: `notes/x/qldpc-c447-2026-12-06.txt`.
+Owed: watch #22 for a reply; the issue's "kd²/n ≤ 13.3" truncates 40/3 (13.33…), the page prints 40/3.
+
 **Done after that handoff, on his word (4 Dec, evening):** `/reports/tesouro-conferido.html`, PU Verificado told in
 Portuguese for a reader with no technical training, is LIVE AND LISTED (reports index, sitemap, share card). Building
 it found that 52 of the 289 OFF rows of `certs/pu-ledger.json` were the instrument's own fault: the pinned Selic series
@@ -359,8 +367,8 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
   (about 24 h).
 - **Quantum ground-energy certificates** (`qmb-ground-energy-2026-11`): scouted OPEN, Phase A built; waits for his go.
   A2 should cite arXiv:2611.03241 (an interval-certified upper bound on the 2D Heisenberg energy density).
-- **Quantum codes, an evidence folder** (scouted 5 Dec, `notes/quantum-evidence-scout-2026-12-05/`, nothing
-  committed there): a census of qLDPC code-parameter claims (the qldpc-challenge board: of 3,275 "exact", 2,575 rest
+- **Quantum codes, an evidence folder** (scouted 5 Dec, `notes/quantum-evidence-scout-2026-12-05/`; the work runs in a
+  private repository, and only the c447 result above is public; PAUSED on his word until IBM answers #22): a census of qLDPC code-parameter claims (the qldpc-challenge board: of 3,275 "exact", 2,575 rest
   on a solver's word) and the first proof-level distance certificate for IBM's LLM-found [[144,12,12]]. The row
   `llm-evolved-qldpc-codes-2026-11` is stale ([[360,12,24]] is exact on the board); the scout's proposed rows replace
   it. The build waits for his go. A hardware-datapath scout the same day (`notes/hardware-evidence-scout-2026-12-05/`)

@@ -1,0 +1,478 @@
+{
+ "what": "The lower-bound runs on the code of ibm/c447-line.jsonl and the upper search that found nothing lighter, extracted from the run records of the private working repository (PROVENANCE.json names each). CNFs are written by encode_p.py: \"a nontrivial logical of weight <= t whose support contains the anchor qubit exists\".",
+ "machine": "one Apple M2 laptop, 16 GB, no rented machine",
+ "cpu_s_is": "user + system CPU seconds of the measured process",
+ "tools": {
+  "solver": "CaDiCaL 3.0.1 (-q -t <cap> --lrat=true --binary=false)",
+  "checkers": [
+   "lrat-check (drat-trim)",
+   "cake_lpr (CakeML, formally verified)"
+  ],
+  "sha256": {
+   "cadical": "3f43a01a40ed865a1babc7ac46b80bc0b2ce6ec0d9f129b9d84674eca9c1500a",
+   "lrat-check": "4aeadfcf05c3dd56d47fa1a9423cc3d0747fb3c448b6dd3af3a0a3197f3ce794",
+   "cake_lpr": "eeba1fea28955124403d4e6614efa5ff3a365f16820e21b5830814c0b7ff8352"
+  }
+ },
+ "anchors": {
+  "line": "ANCHORS OK: 3 permutations verified by rank; 2 orbits of sizes [180, 180]; representatives [0, 180]",
+  "group_order": 180,
+  "non_translation_elements": []
+ },
+ "ladder": [
+  {
+   "tag": "pbb360_c447_P_t9_a0_l",
+   "t": 9,
+   "anchor": 0,
+   "verdict": "CERTIFIED (UNSAT, both checkers)",
+   "started_utc": "2026-12-05T21:23:05Z",
+   "ended_utc": "2026-12-05T21:24:02Z",
+   "cnf": {
+    "vars": 9647,
+    "clauses": 35178,
+    "sha256": "7a4bd042901b3ea8cbce83dad27eb38973dd4d5893e054cbe90f2428ec18f38a",
+    "bytes": 646386
+   },
+   "cnf_meaning_check": "TRANSLATION OK: 35178 clauses, 9647 variables, k = 12, 360 generator families, 2k = 24 logical chains, counter t = 9 over occupancy, anchor 0",
+   "solver": {
+    "rc": 20,
+    "cpu_s": 26.92,
+    "wall_s": 27.122,
+    "status": [
+     "s UNSATISFIABLE"
+    ]
+   },
+   "proof_cap_bytes": 10737418240,
+   "proof": {
+    "bytes": 624791940,
+    "sha256": "62f6ee0c05849f288a02602f0b297f0f0c31e5c59ef3e5fa4d0f7b61eaac7032"
+   },
+   "lrat_check": {
+    "rc": 0,
+    "cpu_s": 9.38
+   },
+   "cake_lpr": {
+    "rc": 0,
+    "cpu_s": 17.07,
+    "peak_rss_bytes": 3082387456
+   },
+   "hashes_unchanged": {
+    "before_lrat_check": true,
+    "before_cake_lpr": true,
+    "after": true
+   },
+   "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+  },
+  {
+   "tag": "pbb360_c447_P_t9_a180_l",
+   "t": 9,
+   "anchor": 180,
+   "verdict": "CERTIFIED (UNSAT, both checkers)",
+   "started_utc": "2026-12-05T21:25:47Z",
+   "ended_utc": "2026-12-05T21:26:30Z",
+   "cnf": {
+    "vars": 9647,
+    "clauses": 35178,
+    "sha256": "11bfe4cc6b57f4e83aec4e3e6aa040afcdc2361e42708b35112607e502bcf83d",
+    "bytes": 646386
+   },
+   "cnf_meaning_check": "TRANSLATION OK: 35178 clauses, 9647 variables, k = 12, 360 generator families, 2k = 24 logical chains, counter t = 9 over occupancy, anchor 180",
+   "solver": {
+    "rc": 20,
+    "cpu_s": 21.5,
+    "wall_s": 21.593,
+    "status": [
+     "s UNSATISFIABLE"
+    ]
+   },
+   "proof_cap_bytes": 10737418240,
+   "proof": {
+    "bytes": 457627648,
+    "sha256": "62ff0b1549f3f1ac819d985294824ba1b43b2197ad8201783f45b310081b888f"
+   },
+   "lrat_check": {
+    "rc": 0,
+    "cpu_s": 7.15
+   },
+   "cake_lpr": {
+    "rc": 0,
+    "cpu_s": 12.27,
+    "peak_rss_bytes": 4140253184
+   },
+   "hashes_unchanged": {
+    "before_lrat_check": true,
+    "before_cake_lpr": true,
+    "after": true
+   },
+   "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+  },
+  {
+   "tag": "pbb360_c447_P_t10_a0_l",
+   "t": 10,
+   "anchor": 0,
+   "verdict": "CERTIFIED (UNSAT, both checkers)",
+   "started_utc": "2026-12-05T21:26:32Z",
+   "ended_utc": "2026-12-05T21:28:35Z",
+   "cnf": {
+    "vars": 10006,
+    "clauses": 35895,
+    "sha256": "b8552efcd521b0b31348680494f9cdca6d24969c79d494d68171b09f4c63b273",
+    "bytes": 657588
+   },
+   "cnf_meaning_check": "TRANSLATION OK: 35895 clauses, 10006 variables, k = 12, 360 generator families, 2k = 24 logical chains, counter t = 10 over occupancy, anchor 0",
+   "solver": {
+    "rc": 20,
+    "cpu_s": 58.29,
+    "wall_s": 60.42,
+    "status": [
+     "s UNSATISFIABLE"
+    ]
+   },
+   "proof_cap_bytes": 10737418240,
+   "proof": {
+    "bytes": 1256659818,
+    "sha256": "30fcdec9f2450c94181112f489a366f79eb35ee4cfd8ffa5cd645c78f0d74820"
+   },
+   "lrat_check": {
+    "rc": 0,
+    "cpu_s": 18.98
+   },
+   "cake_lpr": {
+    "rc": 0,
+    "cpu_s": 37.29,
+    "peak_rss_bytes": 3296428032
+   },
+   "hashes_unchanged": {
+    "before_lrat_check": true,
+    "before_cake_lpr": true,
+    "after": true
+   },
+   "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+  },
+  {
+   "tag": "pbb360_c447_P_t10_a180_l",
+   "t": 10,
+   "anchor": 180,
+   "verdict": "CERTIFIED (UNSAT, both checkers)",
+   "started_utc": "2026-12-05T21:28:42Z",
+   "ended_utc": "2026-12-05T21:30:01Z",
+   "cnf": {
+    "vars": 10006,
+    "clauses": 35895,
+    "sha256": "330fa3d0b5c6ffa2ea8076ab05a0115bb5432e92f06b91ae4d35ba94c8158f6e",
+    "bytes": 657588
+   },
+   "cnf_meaning_check": "TRANSLATION OK: 35895 clauses, 10006 variables, k = 12, 360 generator families, 2k = 24 logical chains, counter t = 10 over occupancy, anchor 180",
+   "solver": {
+    "rc": 20,
+    "cpu_s": 37.97,
+    "wall_s": 38.304,
+    "status": [
+     "s UNSATISFIABLE"
+    ]
+   },
+   "proof_cap_bytes": 10737418240,
+   "proof": {
+    "bytes": 838196478,
+    "sha256": "ce9c4f8db1351655098fc9643bb877a5f3958bfcd6eee4a7931ac78bc9ec4716"
+   },
+   "lrat_check": {
+    "rc": 0,
+    "cpu_s": 12.94
+   },
+   "cake_lpr": {
+    "rc": 0,
+    "cpu_s": 23.59,
+    "peak_rss_bytes": 3746578432
+   },
+   "hashes_unchanged": {
+    "before_lrat_check": true,
+    "before_cake_lpr": true,
+    "after": true
+   },
+   "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+  },
+  {
+   "tag": "pbb360_c447_P_t11_a0_l",
+   "t": 11,
+   "anchor": 0,
+   "verdict": "CERTIFIED (UNSAT, both checkers)",
+   "started_utc": "2026-12-05T21:30:05Z",
+   "ended_utc": "2026-12-05T21:34:06Z",
+   "cnf": {
+    "vars": 10365,
+    "clauses": 36612,
+    "sha256": "c639f282fe1223ffab2ccbceef141002e73775c1c6147cf762b8cd47cbedbdd4",
+    "bytes": 670202
+   },
+   "cnf_meaning_check": "TRANSLATION OK: 36612 clauses, 10365 variables, k = 12, 360 generator families, 2k = 24 logical chains, counter t = 11 over occupancy, anchor 0",
+   "solver": {
+    "rc": 20,
+    "cpu_s": 112.97,
+    "wall_s": 114.583,
+    "status": [
+     "s UNSATISFIABLE"
+    ]
+   },
+   "proof_cap_bytes": 10737418240,
+   "proof": {
+    "bytes": 2612860808,
+    "sha256": "9b805b3d2476914db015c4288c4904fd2746284239e30c7a0c9ff592347aa395"
+   },
+   "lrat_check": {
+    "rc": 0,
+    "cpu_s": 40.09
+   },
+   "cake_lpr": {
+    "rc": 0,
+    "cpu_s": 74.96,
+    "peak_rss_bytes": 3143843840
+   },
+   "hashes_unchanged": {
+    "before_lrat_check": true,
+    "before_cake_lpr": true,
+    "after": true
+   },
+   "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+  },
+  {
+   "tag": "pbb360_c447_P_t11_a180_l",
+   "t": 11,
+   "anchor": 180,
+   "verdict": "CERTIFIED (UNSAT, both checkers)",
+   "started_utc": "2026-12-05T21:34:20Z",
+   "ended_utc": "2026-12-05T21:37:08Z",
+   "cnf": {
+    "vars": 10365,
+    "clauses": 36612,
+    "sha256": "0a18bae1d5121eed343bd421d995b73a190d76ceab9907b210eefc86381016a7",
+    "bytes": 670202
+   },
+   "cnf_meaning_check": "TRANSLATION OK: 36612 clauses, 10365 variables, k = 12, 360 generator families, 2k = 24 logical chains, counter t = 11 over occupancy, anchor 180",
+   "solver": {
+    "rc": 20,
+    "cpu_s": 80.26,
+    "wall_s": 80.798,
+    "status": [
+     "s UNSATISFIABLE"
+    ]
+   },
+   "proof_cap_bytes": 10737418240,
+   "proof": {
+    "bytes": 1898792762,
+    "sha256": "6e20fdf80ffdb13d2abad602b40ad842c94f576911f7ca6753f6c316a4581712"
+   },
+   "lrat_check": {
+    "rc": 0,
+    "cpu_s": 29.09
+   },
+   "cake_lpr": {
+    "rc": 0,
+    "cpu_s": 51.56,
+    "peak_rss_bytes": 3600121856
+   },
+   "hashes_unchanged": {
+    "before_lrat_check": true,
+    "before_cake_lpr": true,
+    "after": true
+   },
+   "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+  },
+  {
+   "tag": "pbb360_c447_P_t12_a0_l",
+   "t": 12,
+   "anchor": 0,
+   "verdict": "CERTIFIED (UNSAT, both checkers)",
+   "started_utc": "2026-12-05T21:37:17Z",
+   "ended_utc": "2026-12-05T21:46:16Z",
+   "cnf": {
+    "vars": 10724,
+    "clauses": 37329,
+    "sha256": "f367e730b3cb25839dc933e633e4a7bb2f5c6258199877565e8ce91b4c52c3a0",
+    "bytes": 682822
+   },
+   "cnf_meaning_check": "TRANSLATION OK: 37329 clauses, 10724 variables, k = 12, 360 generator families, 2k = 24 logical chains, counter t = 12 over occupancy, anchor 0",
+   "solver": {
+    "rc": 20,
+    "cpu_s": 260.35,
+    "wall_s": 262.613,
+    "status": [
+     "s UNSATISFIABLE"
+    ]
+   },
+   "proof_cap_bytes": 10737418240,
+   "proof": {
+    "bytes": 6033505505,
+    "sha256": "0982c5233f2dbe24e2a7940388dca9d64607f9484c8301492535f4427dfbbc36"
+   },
+   "lrat_check": {
+    "rc": 0,
+    "cpu_s": 91.98
+   },
+   "cake_lpr": {
+    "rc": 0,
+    "cpu_s": 163.76,
+    "peak_rss_bytes": 3966844928
+   },
+   "hashes_unchanged": {
+    "before_lrat_check": true,
+    "before_cake_lpr": true,
+    "after": true
+   },
+   "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+  },
+  {
+   "tag": "pbb360_c447_P_t12_a180_l",
+   "t": 12,
+   "anchor": 180,
+   "verdict": "CERTIFIED (UNSAT, both checkers)",
+   "started_utc": "2026-12-05T21:46:48Z",
+   "ended_utc": "2026-12-05T21:53:42Z",
+   "cnf": {
+    "vars": 10724,
+    "clauses": 37329,
+    "sha256": "28851b4ce8f6089d828c2baddfe268692a624e054ef7e4f3e8d87d3af7ef4947",
+    "bytes": 682822
+   },
+   "cnf_meaning_check": "TRANSLATION OK: 37329 clauses, 10724 variables, k = 12, 360 generator families, 2k = 24 logical chains, counter t = 12 over occupancy, anchor 180",
+   "solver": {
+    "rc": 20,
+    "cpu_s": 202.64,
+    "wall_s": 204.153,
+    "status": [
+     "s UNSATISFIABLE"
+    ]
+   },
+   "proof_cap_bytes": 10737418240,
+   "proof": {
+    "bytes": 4552446926,
+    "sha256": "604a6ee80eaeab35160501d43574799b45d1b330d056a87937a730ee79df5fe5"
+   },
+   "lrat_check": {
+    "rc": 0,
+    "cpu_s": 70.42
+   },
+   "cake_lpr": {
+    "rc": 0,
+    "cpu_s": 123.09,
+    "peak_rss_bytes": 3748036608
+   },
+   "hashes_unchanged": {
+    "before_lrat_check": true,
+    "before_cake_lpr": true,
+    "after": true
+   },
+   "kept": "yes, zstd-compressed, decompressed sha256 re-checked; available on request"
+  },
+  {
+   "tag": "pbb360_c447_P_t13_a0_l",
+   "t": 13,
+   "anchor": 0,
+   "verdict": "REFUSED (proof cap 10737418240 bytes)",
+   "started_utc": "2026-12-05T21:54:05Z",
+   "ended_utc": "2026-12-05T22:01:50Z",
+   "cnf": {
+    "vars": 11083,
+    "clauses": 38046,
+    "sha256": "6e55f121c38f3db50afc46dc2d7f1b4c092bf5473c35e5c41afd253f18465db2",
+    "bytes": 695442
+   },
+   "cnf_meaning_check": "TRANSLATION OK: 38046 clauses, 11083 variables, k = 12, 360 generator families, 2k = 24 logical chains, counter t = 13 over occupancy, anchor 0",
+   "solver": {
+    "rc": 1,
+    "cpu_s": 450.6,
+    "wall_s": 456.448,
+    "status": []
+   },
+   "proof_cap_bytes": 10737418240,
+   "partial_proof": {
+    "bytes": 10741116928,
+    "sha256": "0889513da8be92414344e9cc2e68ec87deaf0088a12f9647f9b55fb90572f78b"
+   },
+   "kept": "no: a partial proof at the cap, hashed and deleted"
+  },
+  {
+   "tag": "pbb360_c447_P_t13_a180_l",
+   "t": 13,
+   "anchor": 180,
+   "verdict": "not run (registered: the ladder stops at the first refusal)"
+  }
+ ],
+ "upper_search": [
+  {
+   "tag": "pbb360_c447_P_t19_a0_u",
+   "t": 19,
+   "anchor": 0,
+   "verdict": "REFUSED (solver cap 1800 s wall)",
+   "solver": {
+    "cpu_s": 1768.11,
+    "wall_s": 1800.206
+   }
+  },
+  {
+   "tag": "pbb360_c447_P_t19_a180_u",
+   "t": 19,
+   "anchor": 180,
+   "verdict": "REFUSED (solver cap 1800 s wall)",
+   "solver": {
+    "cpu_s": 1793.76,
+    "wall_s": 1800.388
+   }
+  },
+  {
+   "tag": "pbb360_c447_P_t19_a0_w",
+   "t": 19,
+   "anchor": 0,
+   "verdict": "REFUSED (proof cap 10737418240 bytes)",
+   "solver": {
+    "cpu_s": 419.44,
+    "wall_s": 426.252
+   }
+  }
+ ],
+ "cpu_s": {
+  "ladder_solver": 1251.5,
+  "ladder_lrat_check": 280.03,
+  "ladder_cake_lpr": 503.59,
+  "upper_solver": 3561.87,
+  "w_solver": 419.44,
+  "proof_controls_checkers": 79.59,
+  "watchdog_solver": 15.350000000000001
+ },
+ "wall_s": 6447.0,
+ "controls": {
+  "struct": true,
+  "autom_red": true,
+  "autom_tamper": true,
+  "anchors_verified": true,
+  "translation_red": true,
+  "replay_selftest": true,
+  "watchdog": true,
+  "node_replay_self": true,
+  "proof_controls": {
+   "target_is_certified": true,
+   "truncate": true,
+   "unhintlemma": true,
+   "swapcnf": true,
+   "unhintempty_cake_rejects": true,
+   "tamper": true,
+   "swapcnf_is_decoded_sat_cnf": true
+  },
+  "corrupted_witness_rejected": true
+ },
+ "lrat_check_accepts_unhinted_empty_clause": true,
+ "verdict": {
+  "lower": {
+   "d_ge": 13,
+   "records": [
+    "pbb360_c447_P_t12_a0_l",
+    "pbb360_c447_P_t12_a180_l"
+   ]
+  },
+  "upper": {
+   "d_le": 20,
+   "witness": "pbb360_c447_P_t23_a180"
+  }
+ },
+ "spend_usd": 0
+}
