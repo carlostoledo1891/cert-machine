@@ -18,8 +18,10 @@ share card): IBM Research's PBB [[360,12]] code c447dcb2d101746f, catalogued d =
 logical; d ≥ 13 from two LRAT proofs at t = 12, each accepted by lrat-check and cake_lpr). Record
 `certs/qldpc-c447.json` (`tools/record-qldpc-c447.js --check`, a battery row), facts in `corpus/qldpc-c447/` (declared
 copies; `replay.py --cnf` replays the witness and re-writes both proved CNFs byte for byte). Reported on
-qiskit-community/qcode-discovery#22 (6 Dec 00:00 UTC). X draft, his to send: `notes/x/qldpc-c447-2026-12-06.txt`.
-Owed: watch #22 for a reply; the issue's "kd²/n ≤ 13.3" truncates 40/3 (13.33…), the page prints 40/3.
+qiskit-community/qcode-discovery#22 (6 Dec 00:00 UTC). X post SENT on his word 6 Dec 01:07 UTC
+(https://x.com/_carlos_toledo_/status/2129382296813818317, text in `notes/x/qldpc-c447-2026-12-06-final.txt`).
+Owed: watch #22 for a reply (correction comment on 40/3 posted on his word, 01:07 UTC); log #22 in
+`corpus/outreach.json` and add it to `tools/sweep-claims.js`.
 
 **Done after that handoff, on his word (4 Dec, evening):** `/reports/tesouro-conferido.html`, PU Verificado told in
 Portuguese for a reader with no technical training, is LIVE AND LISTED (reports index, sitemap, share card). Building
