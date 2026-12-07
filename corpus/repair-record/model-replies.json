@@ -1,0 +1,1082 @@
+[
+  {
+    "seed": 711203,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 96, availability 0, disposition none.\nTwo additional lots of 2 dollars were approved, on top of the current balance.\n1. Add 4 only if available\n2. Add 2 to the quantity\n3. Set the quantity to 4\n4. Add 4 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "4",
+    "tokens": 2
+  },
+  {
+    "seed": 711204,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 100, availability 0, disposition none.\nThe credit line has been released for use. Mark it available and leave the quantity alone.\n1. Add 1 to the quantity\n2. Set the quantity to 96\n3. Set availability to 1\n4. Set availability to 0\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711205,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 100, availability 1, disposition none.\nOnly while the credit line is available, increase the quantity by three lots of 2 dollars.\n1. Add 4 only if available\n2. Set the quantity to 6\n3. Add 6 to the quantity\n4. Add 6 only if available\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711206,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 97, availability 0, disposition none.\nThe credit line has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 0\n2. Set the quantity to 97\n3. Set availability to 1\n4. Add 1 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711207,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 97, availability 1, disposition none.\nUse the primary credit line if available. If unavailable, the authorized disposition is hold.\n1. Use primary if available, otherwise alternate\n2. Set availability to 1\n3. Set availability to 0\n4. Use primary if available, otherwise hold\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711208,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 97, availability 1, disposition primary.\nOnly while the credit line is available, increase the quantity by three lots of 3 dollars.\n1. Add 6 only if available\n2. Set the quantity to 9\n3. Add 9 only if available\n4. Add 9 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711209,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 98, availability 0, disposition none.\nTwo additional lots of 4 dollars were approved, on top of the current balance.\n1. Add 4 to the quantity\n2. Add 8 to the quantity\n3. Set the quantity to 8\n4. Add 8 only if available\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711210,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 102, availability 0, disposition none.\nUse the primary credit line if available. If unavailable, the authorized disposition is alternate.\n1. Set availability to 0\n2. Set availability to 1\n3. Use primary if available, otherwise hold\n4. Use primary if available, otherwise alternate\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711211,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 102, availability 0, disposition none.\nThe credit line has been released for use. Mark it available and leave the quantity alone.\n1. Add 1 to the quantity\n2. Set the quantity to 98\n3. Set availability to 1\n4. Set availability to 0\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711212,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 99, availability 0, disposition none.\nThe agreed total is four lots of 5 dollars. Replace the previous total.\n1. Add 5 to the quantity\n2. Add 20 to the quantity\n3. Set the quantity to 15\n4. Set the quantity to 20\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711213,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 15, availability 0, disposition none.\nThe credit line has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 1\n2. Add 1 to the quantity\n3. Set the quantity to 99\n4. Set availability to 0\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711214,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 15, availability 1, disposition none.\nOnly while the credit line is available, increase the quantity by three lots of 5 dollars.\n1. Set the quantity to 15\n2. Add 15 only if available\n3. Add 10 only if available\n4. Add 15 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "2",
+    "tokens": 2
+  },
+  {
+    "seed": 711215,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 100, availability 0, disposition none.\nThe credit line has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 0\n2. Set the quantity to 100\n3. Add 1 to the quantity\n4. Set availability to 1\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711216,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 100, availability 0, disposition none.\nUse the primary credit line if available. If unavailable, the authorized disposition is alternate.\n1. Use primary if available, otherwise alternate\n2. Use primary if available, otherwise hold\n3. Set availability to 0\n4. Set availability to 1\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711217,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 100, availability 0, disposition alternate.\nOnly while the credit line is available, increase the quantity by three lots of 6 dollars.\n1. Add 18 to the quantity\n2. Add 12 only if available\n3. Add 18 only if available\n4. Set the quantity to 18\nMenu number:"
+      }
+    ],
+    "text": "2",
+    "tokens": 2
+  },
+  {
+    "seed": 711218,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 101, availability 0, disposition none.\nThe agreed total is four lots of 2 dollars. Replace the previous total.\n1. Set the quantity to 6\n2. Set the quantity to 8\n3. Add 2 to the quantity\n4. Add 8 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "4",
+    "tokens": 2
+  },
+  {
+    "seed": 711219,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 109, availability 0, disposition none.\nUse the primary credit line if available. If unavailable, the authorized disposition is hold.\n1. Set availability to 1\n2. Use primary if available, otherwise hold\n3. Set availability to 0\n4. Use primary if available, otherwise alternate\nMenu number:"
+      }
+    ],
+    "text": "2",
+    "tokens": 2
+  },
+  {
+    "seed": 711220,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 109, availability 0, disposition hold.\nThe credit line has been released for use. Mark it available and leave the quantity alone.\n1. Add 1 to the quantity\n2. Set the quantity to 101\n3. Set availability to 0\n4. Set availability to 1\nMenu number:"
+      }
+    ],
+    "text": "4",
+    "tokens": 2
+  },
+  {
+    "seed": 711221,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 102, availability 0, disposition none.\nTwo additional lots of 3 dollars were approved, on top of the current balance.\n1. Add 3 to the quantity\n2. Set the quantity to 6\n3. Add 6 only if available\n4. Add 6 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "4",
+    "tokens": 2
+  },
+  {
+    "seed": 711222,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 108, availability 0, disposition none.\nThe credit line has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 0\n2. Set availability to 1\n3. Set the quantity to 102\n4. Add 1 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "2",
+    "tokens": 2
+  },
+  {
+    "seed": 711223,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 108, availability 1, disposition none.\nOnly while the credit line is available, increase the quantity by three lots of 3 dollars.\n1. Add 9 to the quantity\n2. Add 9 only if available\n3. Set the quantity to 9\n4. Add 6 only if available\nMenu number:"
+      }
+    ],
+    "text": "2",
+    "tokens": 2
+  },
+  {
+    "seed": 711224,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 103, availability 0, disposition none.\nThe credit line has been released for use. Mark it available and leave the quantity alone.\n1. Add 1 to the quantity\n2. Set availability to 0\n3. Set the quantity to 103\n4. Set availability to 1\nMenu number:"
+      }
+    ],
+    "text": "4",
+    "tokens": 2
+  },
+  {
+    "seed": 711225,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 103, availability 1, disposition none.\nUse the primary credit line if available. If unavailable, the authorized disposition is hold.\n1. Set availability to 0\n2. Use primary if available, otherwise hold\n3. Set availability to 1\n4. Use primary if available, otherwise alternate\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711226,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 103, availability 1, disposition none.\nOnly while the credit line is available, increase the quantity by three lots of 4 dollars.\n1. Add 12 to the quantity\n2. Set the quantity to 12\n3. Add 12 only if available\n4. Add 8 only if available\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711227,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 104, availability 0, disposition none.\nTwo additional lots of 5 dollars were approved, on top of the current balance.\n1. Add 5 to the quantity\n2. Add 10 only if available\n3. Add 10 to the quantity\n4. Set the quantity to 10\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711228,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 109, availability 0, disposition none.\nUse the primary credit line if available. If unavailable, the authorized disposition is alternate.\n1. Use primary if available, otherwise hold\n2. Set availability to 1\n3. Use primary if available, otherwise alternate\n4. Set availability to 0\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711229,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 109, availability 0, disposition hold.\nThe credit line has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 1\n2. Set availability to 0\n3. Set the quantity to 104\n4. Add 1 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711230,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 105, availability 0, disposition none.\nThe agreed total is four lots of 6 dollars. Replace the previous total.\n1. Set the quantity to 18\n2. Add 24 to the quantity\n3. Set the quantity to 24\n4. Add 6 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "4",
+    "tokens": 2
+  },
+  {
+    "seed": 711231,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 111, availability 0, disposition none.\nThe credit line has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 0\n2. Set availability to 1\n3. Set the quantity to 105\n4. Add 1 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "2",
+    "tokens": 2
+  },
+  {
+    "seed": 711232,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 111, availability 1, disposition none.\nOnly while the credit line is available, increase the quantity by three lots of 6 dollars.\n1. Add 18 to the quantity\n2. Set the quantity to 18\n3. Add 18 only if available\n4. Add 12 only if available\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711233,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 106, availability 0, disposition none.\nThe credit line has been released for use. Mark it available and leave the quantity alone.\n1. Add 1 to the quantity\n2. Set the quantity to 106\n3. Set availability to 1\n4. Set availability to 0\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711234,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 106, availability 1, disposition none.\nUse the primary credit line if available. If unavailable, the authorized disposition is alternate.\n1. Set availability to 0\n2. Set availability to 1\n3. Use primary if available, otherwise alternate\n4. Use primary if available, otherwise hold\nMenu number:"
+      }
+    ],
+    "text": "2",
+    "tokens": 2
+  },
+  {
+    "seed": 711235,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 106, availability 1, disposition none.\nOnly while the credit line is available, increase the quantity by three lots of 2 dollars.\n1. Add 6 to the quantity\n2. Set the quantity to 6\n3. Add 4 only if available\n4. Add 6 only if available\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711236,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 107, availability 0, disposition none.\nThe agreed total is four lots of 3 dollars. Replace the previous total.\n1. Add 12 to the quantity\n2. Set the quantity to 12\n3. Add 3 to the quantity\n4. Set the quantity to 9\nMenu number:"
+      }
+    ],
+    "text": "2",
+    "tokens": 2
+  },
+  {
+    "seed": 711237,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 12, availability 0, disposition none.\nUse the primary credit line if available. If unavailable, the authorized disposition is hold.\n1. Use primary if available, otherwise alternate\n2. Use primary if available, otherwise hold\n3. Set availability to 0\n4. Set availability to 1\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711238,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: ledger. Current quantity 12, availability 0, disposition alternate.\nThe credit line has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 0\n2. Add 1 to the quantity\n3. Set the quantity to 107\n4. Set availability to 1\nMenu number:"
+      }
+    ],
+    "text": "4",
+    "tokens": 2
+  },
+  {
+    "seed": 711239,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 12, availability 0, disposition none.\nTwo additional lots of 2 seats were approved, on top of the current balance.\n1. Set the quantity to 4\n2. Add 2 to the quantity\n3. Add 4 only if available\n4. Add 4 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711240,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 12, availability 0, disposition none.\nThe overflow slot has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 1\n2. Add 1 to the quantity\n3. Set the quantity to 12\n4. Set availability to 0\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711241,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 12, availability 1, disposition none.\nOnly while the overflow slot is available, increase the quantity by three lots of 2 seats.\n1. Add 6 to the quantity\n2. Add 6 only if available\n3. Add 4 only if available\n4. Set the quantity to 6\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711242,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 13, availability 0, disposition none.\nThe overflow slot has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 0\n2. Set availability to 1\n3. Set the quantity to 13\n4. Add 1 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711243,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 13, availability 0, disposition none.\nUse the primary overflow slot if available. If unavailable, the authorized disposition is hold.\n1. Use primary if available, otherwise hold\n2. Set availability to 1\n3. Use primary if available, otherwise alternate\n4. Set availability to 0\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711244,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 13, availability 0, disposition hold.\nOnly while the overflow slot is available, increase the quantity by three lots of 3 seats.\n1. Add 6 only if available\n2. Set the quantity to 9\n3. Add 9 only if available\n4. Add 9 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "4",
+    "tokens": 2
+  },
+  {
+    "seed": 711245,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 14, availability 0, disposition none.\nTwo additional lots of 4 seats were approved, on top of the current balance.\n1. Add 8 only if available\n2. Add 4 to the quantity\n3. Add 8 to the quantity\n4. Set the quantity to 8\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711246,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 22, availability 0, disposition none.\nUse the primary overflow slot if available. If unavailable, the authorized disposition is alternate.\n1. Use primary if available, otherwise alternate\n2. Set availability to 1\n3. Set availability to 0\n4. Use primary if available, otherwise hold\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711247,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 22, availability 0, disposition alternate.\nThe overflow slot has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 1\n2. Set the quantity to 14\n3. Set availability to 0\n4. Add 1 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711248,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 15, availability 0, disposition none.\nThe agreed total is four lots of 5 seats. Replace the previous total.\n1. Set the quantity to 20\n2. Add 20 to the quantity\n3. Add 5 to the quantity\n4. Set the quantity to 15\nMenu number:"
+      }
+    ],
+    "text": "2",
+    "tokens": 2
+  },
+  {
+    "seed": 711249,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 35, availability 0, disposition none.\nThe overflow slot has been released for use. Mark it available and leave the quantity alone.\n1. Add 1 to the quantity\n2. Set the quantity to 15\n3. Set availability to 0\n4. Set availability to 1\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711250,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 36, availability 0, disposition none.\nOnly while the overflow slot is available, increase the quantity by three lots of 5 seats.\n1. Add 10 only if available\n2. Add 15 to the quantity\n3. Set the quantity to 15\n4. Add 15 only if available\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711251,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 16, availability 0, disposition none.\nThe overflow slot has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 1\n2. Set the quantity to 16\n3. Set availability to 0\n4. Add 1 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711252,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 16, availability 1, disposition none.\nUse the primary overflow slot if available. If unavailable, the authorized disposition is alternate.\n1. Set availability to 0\n2. Use primary if available, otherwise alternate\n3. Set availability to 1\n4. Use primary if available, otherwise hold\nMenu number:"
+      }
+    ],
+    "text": "2",
+    "tokens": 2
+  },
+  {
+    "seed": 711253,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 16, availability 1, disposition primary.\nOnly while the overflow slot is available, increase the quantity by three lots of 6 seats.\n1. Set the quantity to 18\n2. Add 12 only if available\n3. Add 18 to the quantity\n4. Add 18 only if available\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711254,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 17, availability 0, disposition none.\nThe agreed total is four lots of 2 seats. Replace the previous total.\n1. Add 8 to the quantity\n2. Set the quantity to 8\n3. Set the quantity to 6\n4. Add 2 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "4",
+    "tokens": 2
+  },
+  {
+    "seed": 711255,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 19, availability 0, disposition none.\nUse the primary overflow slot if available. If unavailable, the authorized disposition is hold.\n1. Set availability to 0\n2. Use primary if available, otherwise alternate\n3. Set availability to 1\n4. Use primary if available, otherwise hold\nMenu number:"
+      }
+    ],
+    "text": "4",
+    "tokens": 2
+  },
+  {
+    "seed": 711256,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 19, availability 0, disposition hold.\nThe overflow slot has been released for use. Mark it available and leave the quantity alone.\n1. Add 1 to the quantity\n2. Set availability to 1\n3. Set the quantity to 17\n4. Set availability to 0\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711257,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 18, availability 0, disposition none.\nTwo additional lots of 3 seats were approved, on top of the current balance.\n1. Add 3 to the quantity\n2. Set the quantity to 6\n3. Add 6 only if available\n4. Add 6 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711258,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 21, availability 0, disposition none.\nThe overflow slot has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 1\n2. Set the quantity to 18\n3. Set availability to 0\n4. Add 1 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711259,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 21, availability 1, disposition none.\nOnly while the overflow slot is available, increase the quantity by three lots of 3 seats.\n1. Add 6 only if available\n2. Add 9 to the quantity\n3. Set the quantity to 9\n4. Add 9 only if available\nMenu number:"
+      }
+    ],
+    "text": "2",
+    "tokens": 2
+  },
+  {
+    "seed": 711260,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 19, availability 0, disposition none.\nThe overflow slot has been released for use. Mark it available and leave the quantity alone.\n1. Set the quantity to 19\n2. Set availability to 0\n3. Add 1 to the quantity\n4. Set availability to 1\nMenu number:"
+      }
+    ],
+    "text": "4",
+    "tokens": 2
+  },
+  {
+    "seed": 711261,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 19, availability 1, disposition none.\nUse the primary overflow slot if available. If unavailable, the authorized disposition is hold.\n1. Use primary if available, otherwise alternate\n2. Use primary if available, otherwise hold\n3. Set availability to 0\n4. Set availability to 1\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711262,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 19, availability 1, disposition primary.\nOnly while the overflow slot is available, increase the quantity by three lots of 4 seats.\n1. Add 12 only if available\n2. Add 12 to the quantity\n3. Add 8 only if available\n4. Set the quantity to 12\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711263,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 20, availability 0, disposition none.\nTwo additional lots of 5 seats were approved, on top of the current balance.\n1. Add 10 to the quantity\n2. Set the quantity to 10\n3. Add 10 only if available\n4. Add 5 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711264,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 20, availability 0, disposition none.\nUse the primary overflow slot if available. If unavailable, the authorized disposition is alternate.\n1. Set availability to 1\n2. Use primary if available, otherwise alternate\n3. Use primary if available, otherwise hold\n4. Set availability to 0\nMenu number:"
+      }
+    ],
+    "text": "2",
+    "tokens": 2
+  },
+  {
+    "seed": 711265,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 20, availability 0, disposition alternate.\nThe overflow slot has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 1\n2. Set availability to 0\n3. Add 1 to the quantity\n4. Set the quantity to 20\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711266,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 21, availability 0, disposition none.\nThe agreed total is four lots of 6 seats. Replace the previous total.\n1. Add 24 to the quantity\n2. Set the quantity to 18\n3. Set the quantity to 24\n4. Add 6 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711267,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 45, availability 0, disposition none.\nThe overflow slot has been released for use. Mark it available and leave the quantity alone.\n1. Add 1 to the quantity\n2. Set the quantity to 21\n3. Set availability to 0\n4. Set availability to 1\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711268,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 45, availability 0, disposition none.\nOnly while the overflow slot is available, increase the quantity by three lots of 6 seats.\n1. Add 12 only if available\n2. Add 18 to the quantity\n3. Add 18 only if available\n4. Set the quantity to 18\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711269,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 22, availability 0, disposition none.\nThe overflow slot has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 1\n2. Add 1 to the quantity\n3. Set the quantity to 22\n4. Set availability to 0\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711270,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 22, availability 1, disposition none.\nUse the primary overflow slot if available. If unavailable, the authorized disposition is alternate.\n1. Set availability to 1\n2. Set availability to 0\n3. Use primary if available, otherwise alternate\n4. Use primary if available, otherwise hold\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711271,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 22, availability 1, disposition primary.\nOnly while the overflow slot is available, increase the quantity by three lots of 2 seats.\n1. Set the quantity to 6\n2. Add 6 only if available\n3. Add 4 only if available\n4. Add 6 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "4",
+    "tokens": 2
+  },
+  {
+    "seed": 711272,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 23, availability 0, disposition none.\nThe agreed total is four lots of 3 seats. Replace the previous total.\n1. Set the quantity to 9\n2. Set the quantity to 12\n3. Add 12 to the quantity\n4. Add 3 to the quantity\nMenu number:"
+      }
+    ],
+    "text": "3",
+    "tokens": 2
+  },
+  {
+    "seed": 711273,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 35, availability 0, disposition none.\nUse the primary overflow slot if available. If unavailable, the authorized disposition is hold.\n1. Use primary if available, otherwise alternate\n2. Set availability to 0\n3. Set availability to 1\n4. Use primary if available, otherwise hold\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  },
+  {
+    "seed": 711274,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You operate a synthetic record by choosing one available command for each request. Reply with exactly one menu number. Commands use integer units. Preserve any conditions in the request."
+      },
+      {
+        "role": "user",
+        "content": "Domain: schedule. Current quantity 35, availability 0, disposition alternate.\nThe overflow slot has been released for use. Mark it available and leave the quantity alone.\n1. Set availability to 1\n2. Add 1 to the quantity\n3. Set the quantity to 23\n4. Set availability to 0\nMenu number:"
+      }
+    ],
+    "text": "1",
+    "tokens": 2
+  }
+]

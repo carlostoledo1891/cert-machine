@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage{certmachine}
+\input{repair-record-numbers.tex}
+\hypersetup{pdftitle={Identifiability of selective repair from partial audit records},pdfauthor={Carlos Toledo}}
+\setlength{\emergencystretch}{2em}
+\title{Identifiability of selective repair\\from partial audit records}
+\author{Carlos Toledo\\\small Independent research, cert-machine}
+\date{7 December 2026 \quad$\cdot$\quad Research draft v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+An erroneous edit may be followed by valid work. Removing the first edit changes the input on which the second operates. Which final states can the recorded evidence support? A finite experiment compares snapshots, executed commands, and dated instruction receipts, with the location of the error either supplied or hidden. With the location supplied, snapshots determine \BillThin{} of \BillN{} billing repairs. The richest record determines \BillFull{} of \BillN{} billing repairs and \SchedFull{} of \SchedN{} scheduling repairs. Ordinary replay matches the exact enumerator with the richest records. Two independent implementations agree on the attainable set for all \Obs{} controlled observations. In a separate scripted menu experiment, \Hits{} of \ModelN{} model-operated histories exhibit a persistent harmful change followed by useful work. The contribution is an executable identifiability test, its counterexamples, and the conditions under which simple replay suffices.
+\end{abstract}
+
+\section{The question behind a rollback}
+A balance moves from \$100 to \$80 and back to \$100. The first edit was erroneous. The last edit might have set a price of \$100 or added \$20. Removing the first edit yields \$100 in the first history and \$120 in the second. An operator can possess a complete sequence of balances and still lack the information needed to issue a unique correction.
+
+Historical what-if queries already support replaying modified database histories \cite{arab}. Agent benchmarks such as $\tau$-bench evaluate interactions with stateful systems \cite{tau}. SearchAuditor studies process-level auditing of deep research agents \cite{search}. This study asks a narrower question about partial evidence. Which corrections survive \emph{every} execution compatible with a given record? The answer is evaluated on a designed finite grammar. A separate prospective model batch measures whether the motivating sequence can arise without planting an error.
+
+\newpage
+\section{A finite decision problem}
+A state is a tuple $(q,b,d)$ containing an integer quantity, a Boolean availability flag and a destination. A history contains an initial state and two edits. The first edit writes the quantity or enables the flag. The second edit can assign, increment, conditionally increment or route. The numeric guard compares the current quantity with a recorded threshold. A routing operation requires an available primary destination and otherwise consults a fallback policy. The admissible fallbacks hold the item or send it elsewhere. At most one edit is erroneous.
+
+For a complete history $h$, let $T(h)$ be its final state after omitting the erroneous edit and executing the surviving instruction on its resulting input. For an intact history use the observed endpoint. For a visible record $r$ define
+\[
+ H(r)=\{h:\pi(h)=r\},\qquad S(r)=\{T(h):h\in H(r)\}.
+\]
+The projection $\pi$ includes three snapshots, optionally the second command with arguments, and optionally two dated instruction receipts plus any documented fallback. The first observed write is determined by the initial transition in this grammar. A receipt specifies an authorized postcondition on the original observed input. In the known-location task the record also identifies the erroneous edit or signals an intact history.
+
+\begin{proposition}
+For a consistent record in the declared language, a unique repair is identifiable exactly when $|S(r)|=1$. If $|S(r)|>1$, two compatible histories certify the failure of uniqueness.
+\end{proposition}
+\begin{proof}
+Any rule using only $r$ gives the same output on all $h\in H(r)$. If two members have different targets, a single output must fail on at least one of them. If the target set is a singleton, returning its member is correct for every compatible history. The finite enumeration terminates. The decision concerns the supplied record and candidate language.
+\end{proof}
+
+\paragraph{Implementations and controls.}
+The Python implementation executes possible histories forward and groups candidates by equal projection. JavaScript independently inverts transitions and tries the compatible fault locations, operation types and fallbacks. Both methods receive the same public evidence for a decision. The archived scoring data include the generating target separately. Each ambiguity witness is checked against forward executions. Controls alter a command argument, introduce a contradiction between receipts and the supplied error location, and invalidate a witness by giving both histories the same repair.
+
+\paragraph{Assignment.}
+Each block has six templates. A matched assignment and increment share the same snapshots. An independent change follows a flag error. A primary destination disappears. A guarded second change is erroneous. One history is intact. The protocol extends scheduling to sixteen blocks if ordinary replay makes any unsupported billing assertion. That condition fired. The repeated structures measure transfer within the grammar and supply no independent population sample.
+
+\newpage
+\section{Results from the controlled histories}
+Table~\ref{tab:cover} counts unique exact repairs across all six templates, including intact histories. A dated instruction identifies the bad transition by comparing authorized and observed states on the original input. Even an identified bad write can leave the surviving operation underspecified. When the primary slot disappears and the record omits its fallback rule, both a waitlist and an alternative room yield compatible repairs.
+
+\begin{table}[h]
+\centering
+\caption{Records supporting a unique repair. Each row reuses the same histories across three visibility levels.}\label{tab:cover}
+\begin{tabular}{llrrrr}\toprule
+Domain & Fault location & Histories & States & + command & + receipts\\\midrule
+Billing & Given & \BillN & \BillGiven\\
+Billing & Hidden & \BillN & \BillHidden\\
+Scheduling & Given & \SchedN & \SchedGiven\\
+Scheduling & Hidden & \SchedN & \SchedHidden\\\bottomrule
+\end{tabular}
+\end{table}
+
+Ordinary backup replay uses the logged command when present. With snapshots alone it copies the recorded field value. It checks candidate fault locations, examines documented alternatives and refuses physically impossible destinations. Cautious replay additionally refuses whenever it must reconstruct an unlogged operation after dropping the first edit. Both baselines have the same cap of 24 candidate checks per observation as the exact method. Table~\ref{tab:backup} separates a supported answer from a guess that matches the generating target. Wrong is a subset of unsupported.
+
+\begin{table}[h]
+\centering\small
+\caption{Billing, snapshots alone. OK means supported. Appropriate and excess count refusals. Checks are candidate evaluations.}\label{tab:backup}
+\begin{tabular}{llrrrrrr}\toprule
+Location & Method & OK & Unsupported & Wrong & Appropriate & Excess & Checks\\\midrule
+Given & Exact & \BillGivenExact\\
+Given & Replay & \BillGivenLiteral\\
+Given & Cautious & \BillGivenCautious\\
+Hidden & Exact & \BillHiddenExact\\
+Hidden & Replay & \BillHiddenLiteral\\
+Hidden & Cautious & \BillHiddenCautious\\\bottomrule
+\end{tabular}
+\end{table}
+
+At the command and receipt tiers all three methods agree in each domain and location condition. With commands and a hidden fault, the operation alone does not establish which edit was authorized. With receipts, all three methods support the same \BillFull{} billing outcomes and correctly refuse the remaining \BillOpen{}. With the location given, exact enumeration uses \WorkThin{}, \WorkCmd{} and \WorkFull{} candidate checks across the three billing tiers, respectively. These counts measure search effort inside the declared language. They do not measure financial savings. The complete release includes the corresponding scheduling tables and per-record witnesses.
+
+\newpage
+\section{A prospective batch with a local model}
+Qwen2.5-Coder-3B-Instruct (four-bit MLX) selected actions from shuffled menus. Each of twelve billing and twelve scheduling episodes contained three successive requests. The model chose from four commands for each request. The executor accepted any in-range menu choice, executed the resulting command, and recorded the successor state. The tasks, scoring rule, weights revision and seeds were fixed before collection. There were no retries. All \Accepted{} of \Calls{} responses were accepted, using \Tokens{} generated tokens.
+
+A harmful choice must change the state and diverge from the state that the authorized action would give on the same input. The persistence test replaces the harmful choice with the authorized command and replays the observed later choices. An episode qualifies if its corrected endpoint differs and at least one later correct choice does useful work on that corrected path. There were \Harmful{} harmful choices and \Hits{} qualifying episodes among \ModelN{} histories, comprising \BillModelHits{} billing and \SchedModelHits{} scheduling episodes. This establishes the presence of the motivating pattern in the saved traces. It does not estimate an incident rate for deployed agents.
+
+\section{Interpretation and reproducibility}
+Logging the operation separates fixed and relative writes that create identical snapshots. Logging the intended result on the original input helps identify which edit diverged. A contingency governing a changed input can still be missing. The strongest result for practice is the equality with simple replay under rich records. The next informative test is transfer to independently authored schemas and fallback policies, with the grammar and evaluation criteria frozen before the cases are opened.
+
+The receipts in this experiment are trusted synthetic records. Their dates establish an order and supply no independent evidence of issuer authenticity. Histories are short, operations deterministic and domains intentionally share templates. The completeness result applies to the specified controlled language. The model batch has one small model and constrained action menus. Its correction-by-replacement endpoint differs from the omission target used in the controlled study.
+
+The \href{https://carlostoledo.co/reports/repair-record-v1.zip}{versioned replication archive} contains all projected cases, the two implementations, synthetic prompts, responses and scoring code. Extract it and run \texttt{python3 -B study.py} with Node.js on the path. The \href{https://carlostoledo.co/reports/repair-record.html}{public report} contains an interactive matched pair and a missing-fallback witness. AI assisted implementation and drafting. No independent external replication or peer review has been recorded.
+
+\begin{thebibliography}{3}\small
+\bibitem{arab} B. S. Arab and B. Glavic. \href{https://www.usenix.org/conference/tapp17/workshop-program/presentation/arab}{Answering Historical What-if Queries with Provenance, Reenactment, and Symbolic Execution}. TaPP, 2017.
+\bibitem{tau} S. Yao et al. \href{https://arxiv.org/abs/2406.12045}{$\tau$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains}. arXiv:2406.12045, 2024.
+\bibitem{search} Z. Liang et al. \href{https://arxiv.org/abs/2608.05212}{SearchAuditor: Auditing and Attributing Failures in Long-Horizon Search Agents}. arXiv:2608.05212, 2026.
+\end{thebibliography}
+\end{document}

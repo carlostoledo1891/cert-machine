@@ -405,6 +405,10 @@ const REPORTS = [
     n: 'five kernels accept · only the standard axioms' },
   /* IBM's [[360,12]] qLDPC code (2026-12-06, listed on the operator's word): the card's words are read from the record
      and the card refuses if a verdict moved or the interval is not the one it states */
+  { g: 'ai', f: 'repair-record.html', k: 'agent records · selective repair',
+    title: TITLES.entryFor('/reports/repair-record.html').title,
+    desc: 'A billing example has two defensible corrections. Try the record yourself, then compare the same test in scheduling.',
+    n: (() => { const s = require('../corpus/repair-record/summary.json'); return s.ledger.histories + ' billing histories · ' + s.schedule.histories + ' scheduling histories'; })() },
   { g: 'ai', f: 'qldpc-c447.html', k: 'quantum codes · an LLM-found code’s distance',
     title: TITLES.entryFor('/reports/qldpc-c447.html').title,
     desc: 'IBM Research’s qcode-discovery catalogue lists the non-CSS [[360,12]] code c447dcb2d101746f at distance 24 and figure of merit 19.2. A logical operator of weight 20 caps the distance at 20; two SAT proofs, each accepted by lrat-check and the formally verified cake_lpr, show no logical of weight 12 or less exists. The exact distance stays open.',
@@ -2198,9 +2202,11 @@ for (const k of require('./lib/verify-gym-reports.js').keys) {
   put('reports/' + k + '.pdf', fs.readFileSync(path.join(study, k + '.pdf')));
   put('reports/' + k + '.json', fs.readFileSync(path.join(study, 'results.json')));
 }
+put('reports/repair-record.pdf', fs.readFileSync(path.join(ROOT, 'reports/repair-record.pdf')));
+put('reports/repair-record-v1.zip', fs.readFileSync(path.join(ROOT, 'corpus/repair-record/release-v1.zip')));
 put('og-verify.png', fs.readFileSync(path.join(ROOT, 'design', 'assets', 'og-verify.png')));   /* /verify/'s share card: its hero chart, rendered 2026-10-31 (the operator: "a nice OG, very visually catching") */
 /* the reports' own share cards (tools/build-og-report.js, 2026-11-03: a shared report must not carry the landing's card) */
-for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements', 'tesouro-conferido', 'qldpc-c447']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }
+for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements', 'tesouro-conferido', 'qldpc-c447', 'repair-record']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }
 console.log('contact card: ' + (require(path.join(ROOT, 'design', 'contact.js')).enabled() ? 'on (design/contact.js holds a Web3Forms key)'
   : 'off, every trigger a mailto: (no Web3Forms key in design/contact.js)'));
 put('verify/index.html', Buffer.from(TPL.render({ title: 'Verify · Don’t take the AI’s word for it', bodyRaw: verifyBody, footRaw: verifyFoot, cssRaw: verifyCss, path: '/verify/',

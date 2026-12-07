@@ -39,6 +39,10 @@ function intervalStudyCard(key, alt, draw) {
 }
 
 const CARDS = {
+  'repair-record': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · audit records', path: '/reports/repair-record.html',
+    title: 'The same audit trail can lead to two different repairs',
+    alt: 'A single recorded balance leads to two possible corrected balances, $100 and $120.',
+    svgRaw: '<svg viewBox="0 0 1200 630" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g fill="none" stroke="var(--ink-3)" stroke-width="3"><path d="M165 315H460L675 220H785 M460 315L675 405H785"/></g><g fill="var(--ink)" font-family="Inter,sans-serif" font-size="62" font-weight="550"><text x="155" y="285">$100</text><text x="805" y="241">$100</text><text x="805" y="428">$120</text></g></svg>' },
   'recovered-supervision': intervalStudyCard('recovered-supervision',
     'Two columns share the same upper interval. Below, a whole training interval faces a range assembled from two proposed ends.',
     ({ range, guide, W }) => range(205,218,276) + range(720,218,276) + range(231,398,225) +

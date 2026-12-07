@@ -13,6 +13,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 
 const BATTERIES = [
+  ['selective repair from audit records', ['tools/check-repair-record.js'], 'compare two independent deciders on every case and rescore the archived model choices'],
   ['funnel machine', ['machine/funnel/selftest/battery.js'], '14 items · 19 red controls'],
   ['detach', ['machine/detach/selftest.js'], '11 checks'],
   ['interval · eqcert', ['instruments/interval/tests/test-eqcert.js'], 'falsifier-required certificates'],
