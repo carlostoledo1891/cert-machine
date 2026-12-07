@@ -114,7 +114,7 @@ sha256 6a51a86f…), written after the run folder (37c04351) and the desk's cont
 
 ## In hand
 
-- Selective repair from audit records, v1. Controlled billing and scheduling histories, two independent deciders and a separate model batch. Public report at `/reports/repair-record.html`, paper at `/paper/repair-record.pdf`, replay in `corpus/repair-record/`.
+- Selective repair from audit records, v1. Controlled billing and scheduling histories, two independent deciders and a separate model batch. Public report with figures on evidence coverage and replay outcomes at `/reports/repair-record.html`, paper at `/paper/repair-record.pdf`, replay in `corpus/repair-record/`.
 
 **Verify Gym portfolio.** Three related studies each have a report page, a LaTeX paper with replay, and a light share image. The pages link to one another and to their machine-readable results.
 - [Interval recovery](/reports/interval-recovery.html) recovered precision in 55 of 63 teacher–problem batches with no verified whole answer.
