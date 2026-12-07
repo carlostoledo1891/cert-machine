@@ -11,7 +11,14 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-04 23:56 UTC.
+Updated 2026-12-07 00:16 UTC.
+
+**START HERE (handoff of 7 Dec, 00:16 UTC, at his "handoff").** Monday 7 Dec belongs to a private lane: read
+`notes/handoff-private-2026-12-06.md` first (its section 1 is the day's work, his send). Nothing is running: no pod
+(list-pods empty), no agent, no build; this session left no uncommitted tracked change here. Owed in this repository,
+small: log qiskit-community/qcode-discovery#22 in `corpus/outreach.json` and add it to `tools/sweep-claims.js`; watch
+#22 and #8461 for replies; write the `corpus/targets.json` rows for the targets scouted on 6 Dec (the list is in the
+private handoff). Everything below is older state and still holds unless this block says otherwise.
 
 **Done 6 Dec, on his word ("Publicar já"):** `/reports/qldpc-c447.html` is LIVE AND LISTED (reports index, sitemap,
 share card): IBM Research's PBB [[360,12]] code c447dcb2d101746f, catalogued d = 24, has 13 ≤ d ≤ 20 (a weight-20
@@ -34,10 +41,8 @@ page, the table "Hypotheses: before and after seeing the data" and a contact sub
 batteries, 249 green, 11 skipped, 0 red. Owed: nothing; the merged agent worktree under `.claude/worktrees/` is locked
 by the harness and goes when it releases it.
 
-**START HERE (handoff of 4 Dec, 19:15 UTC, written at the operator's "We must pause the development … Handoff
-waiting for instructions on the next chat").** THE NEXT SESSION HAS ANOTHER PRIORITY, WHICH HE WILL STATE: wait for his
-instructions and do not resume anything below unless he says so. Nothing is running: no pod, no build, no agent, no
-reader; the tree has no uncommitted tracked change; `main` is pushed.
+**Handoff of 4 Dec, 19:15 UTC (superseded as the starting point by the block at the top):** development paused on
+his word; nothing below resumes unless he says so.
 
 **The HOL4 lane is PAUSED on his word.** Its full state is the "HOL4 lane" block under "In hand"; the private plan is
 `notes/hol4-lane-2026-12-04/LANE.md`. In one screen:
