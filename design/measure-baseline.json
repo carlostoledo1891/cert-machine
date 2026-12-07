@@ -1,6 +1,6 @@
 {
   "note": "Recorded layout geometry per built page, with the page's sha256 at recording. tools/check-measure.js refuses any number that grows, and --accept refuses to LOWER a row whose page bytes did not change (a lower read on unchanged bytes is a page measured before it rendered) unless --accept-better. Lower these by fixing the page, never by editing this file. `browser` is the Chrome that recorded these numbers: a layout ruler is a browser measurement, and a whole-baseline shift after an upgrade is the browser, not the pages.",
-  "recorded": "2026-12-06",
+  "recorded": "2026-12-07",
   "browser": "Chrome/158.0.8127.108",
   "viewports": [
     1440,
@@ -54,7 +54,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "5f57921cad41844a07a6241d139e189c4052832de76c4ab7ab9dccc6416e1947"
+      "sha": "26881de003a6150f04789f01e99ff138be8b6607c30c96586350b8afd07cf5fc"
     },
     "site/apps/index.html": {
       "390": {
@@ -1188,7 +1188,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "30967727dd11b7f8e5ec25e2a65f29b0c49d863c2534559ddf309c991cbb4cb6"
+      "sha": "ae531c5eabf7b13ac32f56832fb717a87605d81f54a62cd2fc972dcb621fdd46"
     },
     "site/grh-lean/index.html": {
       "390": {
@@ -1230,7 +1230,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "78f8d0f989bcfa25e3de5858fc8faa3dfbced238b2031aba7f80393cb79a3085"
+      "sha": "0a9aa8f5d36ddb005468698229271aea4456ac3d380210f9c2afbb03c6bf0b57"
     },
     "site/index.html": {
       "390": {
@@ -1923,7 +1923,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "60c5833adb5f234d85cdf1a333584570e923b580b83e489d3bf82c2db99d7654"
+      "sha": "aab73e36ba12660c474aff372f677fd767f0a462177dbacd8b7bba2385062778"
     },
     "site/machine/log.html": {
       "390": {
@@ -2007,7 +2007,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "3532f0bbbc3b171c1cb466336dfaa21c3e0adf48ab299b16ac40974b785b99a4"
+      "sha": "1bee28729d04d2a82a4b6e0d7365036648e2b23915ae08ce970ad7d91f603fe5"
     },
     "site/r310/index.html": {
       "390": {
@@ -3204,7 +3204,7 @@
         "escapes": 0,
         "clipped": 0
       },
-      "sha": "10d0765a1f22b29a86d2800d44c58f641c088730ca5be6c4de0760d3ad089581"
+      "sha": "78df101a837b00b94070a8b73efd18baa0449ae1961be19246c398697a7b9b55"
     },
     "site/reports/interval-recovery.html": {
       "390": {
@@ -4003,6 +4003,27 @@
         "clipped": 0
       },
       "sha": "a4469527a5321c215d1f00c2559b369b5318edb3508d923db4d4a0855229c7e7"
+    },
+    "site/reports/repair-record.html": {
+      "390": {
+        "spines": 4,
+        "pageOverflow": 0,
+        "escapes": 0,
+        "clipped": 1
+      },
+      "768": {
+        "spines": 7,
+        "pageOverflow": 0,
+        "escapes": 0,
+        "clipped": 0
+      },
+      "1440": {
+        "spines": 7,
+        "pageOverflow": 0,
+        "escapes": 0,
+        "clipped": 0
+      },
+      "sha": "db8f480783f04f02212fb03e392c8dc1db9adbd3a65cc585424f10c36aefae11"
     },
     "site/reports/rerun.html": {
       "390": {
