@@ -15,10 +15,12 @@ Updated 2026-12-08 (review session: repair-record v1.1; see the private handoff 
 
 **START HERE (handoff of 7 Dec, 00:16 UTC, at his "handoff").** Monday 7 Dec belongs to a private lane: read
 `notes/handoff-private-2026-12-06.md` first (its section 1 is the day's work, his send). Nothing is running: no pod
-(list-pods empty), no agent, no build; this session left no uncommitted tracked change here. Owed in this repository,
-small: log qiskit-community/qcode-discovery#22 in `corpus/outreach.json` and add it to `tools/sweep-claims.js`; watch
-#22 and #8461 for replies; write the `corpus/targets.json` rows for the targets scouted on 6 Dec (the list is in the
-private handoff). Everything below is older state and still holds unless this block says otherwise.
+(list-pods empty), no agent, no build; this session left no uncommitted tracked change here. The small items owed
+here were done on 8 Dec: #22 is logged in `corpus/outreach.json` (the /about/ list), #22 and #8461 are in
+`tools/sweep-claims.js` (no reply on either at 01:32 UTC), 19 rows for the targets scouted on 6 Dec are in
+`corpus/targets.json` (the three decided ones say DECIDED, UNPUBLISHED, no result), and the 10 Dependabot alerts
+(transformers 4.55.4, pinned by two experiments) were dismissed as tolerable risk. Still owed: #8461 is not in the
+outreach log. Everything below is older state and still holds unless this block says otherwise.
 
 **Done 6 Dec, on his word ("Publicar já"):** `/reports/qldpc-c447.html` is LIVE AND LISTED (reports index, sitemap,
 share card): IBM Research's PBB [[360,12]] code c447dcb2d101746f, catalogued d = 24, has 13 ≤ d ≤ 20 (a weight-20

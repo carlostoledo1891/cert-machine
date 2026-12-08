@@ -28,7 +28,7 @@
         by the operator; shout + snapshot when it shows.
      3e. gmDevi/zeta-7-21-lean issue #1 — our reply posted 2026-10-05; a new
         comment, or a new Zenodo version of Anand's preprint, is a finding.
-     3f. the GitHub sends of 2026-10-05 → 10-23 (verifiers, METR, the re-run asks,
+     3f. the GitHub sends of 2026-10-05 → 12-06 (verifiers, METR, the re-run asks,
         the P1–P3 threads, nanoda, Bandeira, the three audits): a new comment on
         any of them is a finding. corpus/outreach.json is the public record of
         the same threads; a finding here updates its row.
@@ -275,7 +275,10 @@ for (const [repo, num, label] of [
   ['teorth/optimizationproblems', 252, 'optimizationproblems PR #252 (C_17b; our R(3,33) re-decision)'],
   ['teorth/optimizationproblems', 279, 'optimizationproblems PR #279 (C_89c, the K6 graphon: our second-party confirmation)'],
   ['teorth/optimizationproblems', 276, 'optimizationproblems PR #276 (JeetuSK0808\'s, open 2026-11-12: the C_89 asterisks off the two rows replayed in #255, ours of 27 October one of the two [SK2026] replays; its description pinned as a credit, a merge would be a registry row)'],
-  ['carlostoledo1891/cert-machine', 1, 'cert-machine #1 (maximusrufus: the N(6) re-run note we owe, the Ramsey graphs)']]) {
+  ['carlostoledo1891/cert-machine', 1, 'cert-machine #1 (maximusrufus: the N(6) re-run note we owe, the Ramsey graphs)'],
+  /* the quantum-code threads of 2026-12-06 (added 2026-12-08) */
+  ['qiskit-community/qcode-discovery', 22, 'qcode-discovery #22 (ours, 2026-12-06: c447, 13 ≤ d ≤ 20; our correction 01:07 UTC and catalogue follow-up 09:38 UTC)'],
+  ['unitaryfoundation/qldpc-challenge', 8461, 'qldpc-challenge #8461 (ours, 2026-12-06: trivial certificates marking the other side exact, 7 entries)']]) {
   let out = null;
   try { out = execFileSync('gh', ['api', 'repos/' + repo + '/issues/' + num, '--jq', '[.comments, .state] | @tsv'], { timeout: 30000 }).toString().trim(); } catch (e) { out = null; }
   if (out === null) { say(label + ': gh api failed (transient)'); continue; }
