@@ -1,0 +1,46 @@
+{
+ "what": "Pre-registration of pilot 1 of cert-machine 2.0: a lane recorder beside the 1.x record writers. It is written before the recorder exists. The contract the recorder must meet is instruments/recorder/CONTRACT.md.",
+ "registered": "2026-12-08T15:41:45Z",
+ "operatorGo": "Popup of 2026-12-08: 'Go: build pilot 1 now (Recommended)'. New files only, no pod, no spend.",
+ "contract": {
+  "file": "instruments/recorder/CONTRACT.md",
+  "sha256": "cb6571983026e6cf8a8f7951e0f3a27d03f924777278fd6a060b63d24f697de3"
+ },
+ "alreadySeen": "The 1.x record of the multiplier lane (certs/multiplier-conjecture.json), both deciders' kept outputs, and the unit lane's record with both of its outcomes (certs/promislow-unit.json) were all seen before this seal. The pilot tests compatibility, not prospective blindness. No line of the recorder is written and no run of it has happened.",
+ "claims": {
+  "P1": "The record the recorder writes for the multiplier lane, from the plan corpus/recorder-pilot/multiplier.plan.json and fresh runs of both deciders, agrees with certs/multiplier-conjecture.json on: (a) for each of the five objects E1, K(3,2,2), K(7,2,2), K(3,3,2), K(3,2,4): the verdict, the claimed v, k, lambda, n and l, and the decided size, isDifferenceSet, hypothesisHolds, lIsMultiplier and multipliers; (b) the counts of CERTIFIED, REFUTED and REFUSED; (c) for each of the five control rows, fired in A and fired in B; (d) the relation of E1 to K(3,2,2); (e) the conjecture's status: the 1.x record says 'false: ...' exactly when the recorder's composed row for the conjecture is REFUTED; (f) the sha256 of the seven input files both records pin (the pre-registration, the amendments, the two kept outputs, decide.py, count.c, decide.mjs). Both fresh runs equal their kept outputs outside the volatile keys.",
+  "P1 does not compare": "the prose fields of the 1.x record (what, verdictRule, notDecided), its fields and choices blocks (the recorder points to the deciders' outputs instead), seconds, and the pin of each record's own writer",
+  "P2": "After the recorder has run, node tools/record-multiplier-conjecture.js --check still exits 0, and no file tracked before this pilot has changed bytes, the bookkeeping files aside (tools/batteries.js, tools/certs-shelf.js, HANDOFF.md, rules/rules.json and its two generated copies).",
+  "F0": "Calibration, a true toy claim: {0,1,3,9} is a (13,4,1) difference set in Z_13. Two toy deciders written for this pilot (Python and JavaScript). Expected: CERTIFIED.",
+  "F1": "A disagreeing decider: the same claim, with the JavaScript decider replaced by a planted wrong one that counts unordered pairs. Expected: REFUSED, kind control; the record names each field in disagreement with both values; the record is written; its --check passes.",
+  "F2": "A resource refusal: the same claim, with a second method that does not end before its cap of 2 seconds. Expected: REFUSED, kind resources; the record keeps the receipt; its --check passes without running that method to its cap again.",
+  "F3": "A real falsifier: the claim that {0,1,3,8} is a (13,4,1) difference set in Z_13. Expected: REFUTED, with the first bad difference as witness; both deciders agree; the control fired.",
+  "F4": "The missed control of the unit lane, on real data: item D2 of corpus/promislow-unit (the norm identities of the three letters) with the lane's red control 2, read from the lane's two pinned decider outputs without running the deciders again. Expected: under the plan as sealed, REFUSED, kind control (the control as worded cannot fire); under amendment A1.1, which was written after the results, CERTIFIED; both outcomes printed, the sealed one first. This must match certs/promislow-unit.json for D2: REFUSED in verdicts.underThePreRegistrationAsSealed.byItem and CERTIFIED in verdicts.byItem."
+ },
+ "redControls": [
+  "R1: a copy of the F0 record with one decided value changed fails --check",
+  "R2: a copy of the F1 record with its verdict changed from REFUSED to CERTIFIED fails --check",
+  "R3: a copy of the F2 record with its receipt changed (the cap, or how the method ended) fails --check",
+  "R4: a copy of a record with one pin changed fails --check and the message names the file",
+  "R5: against a copy of the 1.x multiplier record with one verdict flipped, the comparison of P1 reports a difference",
+  "R6: the F0 plan run with a decider whose control is switched off gives REFUSED, kind control, not CERTIFIED"
+ ],
+ "verdicts": "P1 and P2 are CERTIFIED when every compared field is equal and the old check exits 0 with no old byte changed; REFUTED when a compared field differs or an old byte changed; REFUSED when a comparison could not be made. F0 to F4 are CERTIFIED when the recorder writes the expected verdict and kind and the intact record passes its own --check; REFUTED otherwise. A red control that does not fire makes every item REFUSED for control.",
+ "stopRule": "A mismatch in P1 or P2 that stands rejects the patch: the recorder is not used for any lane, and the mismatch is reported as the result. The rulebook's own stop rule is answered in the record: it names one lane decision the rules changed, or says that there is none.",
+ "attempts": "The toy fixtures are built and debugged first; those runs are development and are not outcomes of P1. The first run of the recorder on the multiplier plan is an outcome. It and every later run on that plan are listed in corpus/recorder-pilot/attempts.json with what changed between them; nothing is overwritten.",
+ "expectations": {
+  "P1 holds on the first run on the multiplier plan": 0.6,
+  "P1 holds once transcription slips in the plan are corrected": 0.93,
+  "P2 holds": 0.98,
+  "F0 to F3 give the expected verdicts": 0.9,
+  "F4 matches the unit record for D2 under both revisions": 0.85,
+  "all six red controls fire": 0.9
+ },
+ "notDecided": [
+  "whether the plan language fits lanes beyond the two transcribed here",
+  "the other four items of the unit lane (D1, D3, D4, D5): they are not transcribed, and the lane's record remains certs/promislow-unit.json",
+  "operator minutes: this pilot has no 1.x twin to be clocked against",
+  "independence of the deciders: the record lists exposure and measures nothing"
+ ],
+ "notRun": "No program of any claimant. The toy deciders and the recorder are written here."
+}
