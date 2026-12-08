@@ -12,8 +12,8 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-08, 21:04 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
-recorded, the second read of the recorder and its third version, the four notes, pilot 2 sealed; earlier the same day a review
+Updated 2026-12-08, 21:15 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
+recorded, the second read of the recorder and its third version, the four notes, pilot 2 recorded; earlier the same day a review
 session: repair-record v1.1, quantum phase 5 published as /reports/qldpc-ibm-exact.html; see the private handoff
 for the rest).
 
@@ -56,12 +56,16 @@ the third version. **The four notes are BUILT and COMMITTED** (20:41 UTC; served
 /reports/multiplier-conjecture.html, /reports/smooth-poincare.html, /reports/promislow-unit.html, each built by
 `tools/build-report-<name>.js` from its records (it stops if a verdict or a count changes), with a share card and a
 card on the reports hub; the other family's reader in the planted test is not named. Every battery green before the
-push (21:03 UTC). **Pilot 2 is SEALED** (21:03:46 UTC, the go covers it): `corpus/petersen-ramsey/` holds the
-pre-registration, the lane plan for the third version, the paper (CC BY 4.0) and the brief of decider B; T1 to T4 are
-the Sachs graph of order 21 and its complement without a Petersen subgraph, self-complementarity, and the corollary
-R(P) ≥ 22 as two zero counts; five red controls. **Next:** decider A (`instruments/petersen/decide_a.py`), decider B
-by a fresh agent from the pre-registration and the paper alone, then the record `certs/petersen-ramsey.json` by
-`tools/record-lane-v3.js`, with the clock of process and mathematics.
+push (21:03 UTC). **Pilot 2 is DONE and RECORDED** (sealed 21:03:46 UTC, the go covers it; no page):
+`certs/petersen-ramsey.json`, written by `tools/record-lane-v3.js` from `corpus/petersen-ramsey/lane.plan.json`, 4
+CERTIFIED (T1 no Petersen subgraph in the Sachs graph of order 21, T2 none in its complement, T3 self-complementary,
+T4 the corollary R(P) ≥ 22 as the two zero counts), five blocking controls fired in both deciders
+(`instruments/petersen/decide_a.py`, and `decide_b.mjs` by a fresh agent from the pre-registration and the paper
+alone; `exposure.json` has what each saw). Seal to first record 5 min 57 s against 11 min, 1 h 37 min and 1 h 41 min
+for the 1.x lanes. The third version ran the lane unchanged. `READ-AFTER.md` leads with what was not checked (the
+prose proof, one model wrote both deciders, the two isomorphism searches share a design) and lists four things the
+plan language could not say: no "CERTIFIED when all", no "greater than", no agreement list on a control, and a
+node count as the only witness of a non-isomorphism. **Next:** pilot 3 and a note for pilot 2, each on his word.
 **Waiting for him:** the reply about the R(3,10) replay files, which he sends (below). The two private pages that
 guide 2.0 are rebuilt by the `build.py` beside each (`notes/framework-2026-12-08/`, `notes/machinery-2026-12-08/`,
 his picks in `notes/framework-2026-12-08/decisions.json`): both read pilot 1's result from
@@ -111,12 +115,13 @@ or misplaced record that passed `--check`, paths outside the repository). None w
 no verdict changed; each is now a red control in `instruments/recorder/battery.js` (67 checks, 29 red controls);
 the first version and the list are kept in `corpus/recorder-pilot/attempt-1/`. Three battery rows, two shelf rows.
 Its limits: both lanes had been seen before the seal; F0 to F3 run on toy deciders (F4 reads the unit lane's real
-outputs); one reader found eighteen things, and a second might find more; and no lane's own record is written by
-the recorder yet, so rule I3 stays on the debt list (its check text now says so) and the recorder becomes the
-default only when a second use asks for it. A changed recorder is a new file beside this one (rule I6): the records
+outputs); one reader found eighteen things, and a second might find more; and until pilot 2 no lane's own record
+was written by the recorder, so rule I3 stays on the debt list (its check text now says so) and the recorder becomes
+the default only when a second use asks for it. Pilot 2 (`certs/petersen-ramsey.json`) is that second use; whether
+I3 leaves the debt list and the third version becomes the default is his call. A changed recorder is a new file beside this one (rule I6): the records
 pin its bytes. The third version is that new file (8 Dec, after a second read; START HERE has it), and the second
 version stays for the records it wrote. **Next, on his word:** the planted-statement test of intake (research question 1) is done
-(START HERE has its result); pilot 2, one
+(START HERE has its result); pilot 2 is done (START HERE has its result): one
 prospective lane sealed under the new lane plan, now a small finite claim (the Ramsey number of the Petersen graph is
 at least 22, arXiv:2612.06228), with the mathematics and the process clocked apart, and Poiseuille Re_c after the
 pilots as a full lane with three items; pilot 3, one bounded discovery lane through the funnel with an equal-budget

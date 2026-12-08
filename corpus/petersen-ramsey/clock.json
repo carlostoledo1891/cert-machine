@@ -1,0 +1,73 @@
+{
+ "what": "The clock of pilot 2 (cert-machine 2.0): each step of the Petersen-graph lane with its start and end. Every time was read from date -u in the shell command that wrote it, except where a step says where its time comes from.",
+ "kinds": {
+  "process": "sources, plan, seal, wiring, record, gates, commits",
+  "mathematics": "writing and running the two deciders",
+  "other": "time the session spent on other work while this lane waited"
+ },
+ "steps": [
+  {
+   "id": "s1",
+   "kind": "process",
+   "what": "sources fetched, scouted, pre-registration and lane plan drafted (start: the fetch time the pre-registration records)",
+   "start": "2026-12-08T20:42:27Z",
+   "end": "2026-12-08T20:48:28Z",
+   "note": "drafted in the scratch folder while every battery ran over the earlier commits; the seal waits for that run"
+  },
+  {
+   "id": "w1",
+   "kind": "other",
+   "what": "waiting for every battery over the two earlier commits of the session (the recorder's third version, the four notes); this lane's files stay out of the repository while it runs (start: the date -u line that started the run)",
+   "start": "2026-12-08T20:42:26Z",
+   "end": "2026-12-08T21:03:03Z",
+   "note": "every battery exit 0 (275 batteries, 265 green, 10 skipped, 0 red); the end is the date -u line after the run; the two commits were pushed at 2026-12-08T21:03:24Z"
+  },
+  {
+   "id": "s2",
+   "kind": "process",
+   "what": "the seal: the pre-registration, the plan, the paper and its notice, the brief of decider B, committed with the leak check",
+   "start": "2026-12-08T21:03:24Z",
+   "end": "2026-12-08T21:04:15Z",
+   "note": "committed with the leak check and pushed"
+  },
+  {
+   "id": "m1",
+   "kind": "mathematics",
+   "what": "decider A written in the main session (instruments/petersen/decide_a.py)",
+   "start": "2026-12-08T21:04:15Z",
+   "end": "2026-12-08T21:06:21Z",
+   "note": "written and run once while writing (21:05:37Z to 21:06:05Z, 27.8 s, every control fired, its output kept in corpus/petersen-ramsey/dev/A-run-1.json)"
+  },
+  {
+   "id": "m2",
+   "kind": "mathematics",
+   "what": "decider B written by a fresh agent from its brief (corpus/petersen-ramsey/brief-B.md) in a folder holding copies of the pre-registration and the paper",
+   "start": "2026-12-08T21:04:21Z",
+   "end": "2026-12-08T21:07:58Z",
+   "note": "the agent returned; it ran its program while writing (its last run 9.3 s)"
+  },
+  {
+   "id": "m3",
+   "kind": "mathematics",
+   "what": "each decider run once from the repository for its kept output",
+   "start": "2026-12-08T21:08:24Z",
+   "end": "2026-12-08T21:09:01Z"
+  },
+  {
+   "id": "p3",
+   "kind": "process",
+   "what": "the record: tools/record-lane-v3.js re-runs both deciders, compares each with its kept output, and writes certs/petersen-ramsey.json",
+   "start": "2026-12-08T21:09:06Z",
+   "end": "2026-12-08T21:10:39Z",
+   "note": "the recorder ran 21:09:06Z to 21:09:43Z (its own stamps); 4 CERTIFIED; --check exit 0"
+  },
+  {
+   "id": "p4",
+   "kind": "process",
+   "what": "the wiring and the write-up: exposure, read-after, battery row, shelf row, target row, HANDOFF, then the gates and the commit",
+   "start": "2026-12-08T21:11:31Z",
+   "end": "2026-12-08T21:34:03Z",
+   "note": "every battery exit 0 from 21:13:24Z to 21:33:40Z (276 batteries, 266 green, 10 skipped, 0 red); the commit and the push follow within the minute"
+  }
+ ]
+}

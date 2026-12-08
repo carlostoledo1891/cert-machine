@@ -1,0 +1,75 @@
+{
+ "what": "What the authors of the two deciders of the Petersen-graph lane had seen, and what decider B's author did. Written after both deciders had run, from the session's own files: the prompt, the copies in the folder, and the tool calls read out of the agent's transcript.",
+ "A": {
+  "author": "the main session (Claude, the AI model of this session)",
+  "wrote": "instruments/petersen/decide_a.py, after the seal (21:04:15Z to 21:06:21Z)",
+  "exposure": "it wrote the pre-registration and the plan, read the paper while scouting, and before the seal expected T3 to hold by a permutation it had derived by hand (a shift of 1..20 that fixes 21; the deciders found another one); it never saw decider B before B had returned",
+  "runsWhileWriting": [
+   {
+    "file": "corpus/petersen-ramsey/dev/A-run-1.json",
+    "ran": "2026-12-08T21:05:37Z to 21:06:05Z (date -u before and after)",
+    "note": "the first and only run before the kept output; the code was not changed after it"
+   }
+  ]
+ },
+ "B": {
+  "author": "a fresh AI agent (Claude, launched by the main session with no earlier context of its own)",
+  "wrote": "decide_b.mjs in its folder (scratch), copied byte for byte to instruments/petersen/decide_b.mjs",
+  "prompt": {
+   "sha256": "67c99b0819b50effec4e0209b2ed1e7ea813726faf430a422cc6aa4dbb95aa7f",
+   "is": "the brief corpus/petersen-ramsey/brief-B.md (sha256 87e4557b5f7a38a475a5efd65ea63407bef3a7847d0c488287473de1910839f4) with one line before it naming the folder; nothing else was sent"
+  },
+  "folderAtLaunch": {
+   "preregistration.json": "f0a748ccdcd4ffc5bee4f6ebae5992396b267997562f8c334cee28c6fe07a208",
+   "paper.pdf": "bf73e201657b941a5d02fd391b8add1f798db3954b23df49916431a22bbe4a91",
+   "paper.txt": "df86815a95944169a84817065e426887a711d522191322d24990bd9b71005414"
+  },
+  "folderNote": "preregistration.json is the sealed file (the same sha256); paper.pdf is the pinned source; paper.txt is its text as pdftotext gave it during the scout",
+  "standingContext": "like every agent of this session, it received the standing context of the repository (its CLAUDE.md, with the rulebook, and the index of the session memory); neither names decider A or shows its code",
+  "toolCalls": [
+   {
+    "tool": "Bash",
+    "command": "ls -la B"
+   },
+   {
+    "tool": "Bash",
+    "command": "cat B/preregistration.json"
+   },
+   {
+    "tool": "Bash",
+    "command": "cat B/paper.txt"
+   },
+   {
+    "tool": "Write",
+    "file": "B/decide_b.mjs"
+   },
+   {
+    "tool": "Bash",
+    "command": "cd B && /usr/bin/time -p node decide_b.mjs > out.json 2> err.txt; echo \"exit=$?\"; cat err.txt; node -e 'const o=JSON.parse(require(\"fs\").readFileSync(\"out.json\",\"utf8\")); console.log(JSON.stringify(o,null,1))'"
+   },
+   {
+    "tool": "Bash",
+    "command": "cd B && awk 'BEGIN{for(i=1;i<=21;i++)for(j=i+1;j<=21;j++){e=0; if(j<=20){r=(i+j)%4; if(r==0||r==1)e=1} else if(i%2==0)e=1; if(e)printf \"%d-%d\\n\",i,j}}' | tee /dev/stderr | wc -l 2>/dev/null; awk 'BEGIN{for(i=1;i<=21;i++)for(j=i+1;j<=21;j++){e=0; if(j<=20){r=(i+j)%4; if(r==0||r==1)e=1} else if(i%2==0)e=1; if(e)printf \"%d-%d\\n\",i,j}}' | shasum -a 256; node decide_b.mjs 2>/dev/null | wc -l"
+   },
+   {
+    "tool": "Bash",
+    "command": "cd B && rm -f out.json err.txt && ls"
+   },
+   {
+    "tool": "SubagentHandback (its final report, kept as decider-B-report.json)"
+   }
+  ],
+  "ranItsProgram": "twice while writing: once in call 5, its output in out.json, which the agent deleted in call 7, so it is not kept; and once more in call 6, its output counted as lines and not kept. The program was written once (call 4) and not changed after either run.",
+  "transcript": {
+   "sha256": "f9d4971fd199a8c663e92dc68ecee9398dd5190c747155cc5357ba88a933c314",
+   "bytes": 520962,
+   "kept": false,
+   "note": "the agent's event log in the session's temporary folder; its hash is recorded, its bytes are not kept (it carries the standing context)"
+  },
+  "report": {
+   "file": "corpus/petersen-ramsey/decider-B-report.json",
+   "sha256": "272d403de0d4b10bde21f1ebd9b77f174bb6d16960e2363e2b1609e92a1a8733"
+  },
+  "checkedAgainstTheSource": "the main session read decide_b.mjs in full before installing it, and read the tool calls above out of the transcript: the agent read only the folder's files, as its report says (it did not open paper.pdf)"
+ }
+}

@@ -2534,10 +2534,10 @@
    "id": "petersen-ramsey-22-2026-12",
    "name": "McCarthy, the Ramsey number of the Petersen graph is at least 22 (the order-21 Sachs graph), arXiv:2612.06228 (2026-12-03)",
    "scouted": "2026-12-08",
-   "verdict": "OPEN, small",
-   "finding": "No data file; the graph is defined in the text (agent read).",
-   "next": "Pilot 2 of the 2.0 plan, on the operator's pick of 8 December 2026: the first lane sealed under the new lane plan. The abstract was re-read at arXiv that day: the Sachs graph of order 21, self-complementary, contains no subgraph isomorphic to the Petersen graph.",
-   "cost": "US$0, seconds",
+   "verdict": "CERTIFIED 2026-12-08 (certs/petersen-ramsey.json): T1 no Petersen subgraph in the Sachs graph of order 21, T2 none in its complement, T3 self-complementary, T4 the corollary as the two zero counts; two deciders written apart after the seal (corpus/petersen-ramsey/preregistration.json), five blocking controls fired in both; the prose proof is not checked; no page",
+   "finding": "No data file; the graph is defined in the text (agent read, then read in the paper, p. 2). Both deciders count 0 embeddings of P in the graph and in its complement, 20,198,760 in the graph with a planted copy, and find the same permutation (blocks of four turned by one, 21 fixed), checked on all 210 pairs.",
+   "next": "None for the claim. Pilot 2 of the 2.0 plan (the operator's pick of 8 December 2026) is recorded in corpus/petersen-ramsey/READ-AFTER.md and clock.json: what the plan language could not say, and the cost of the lane.",
+   "cost": "US$0; the two deciders run in 28 s and 9 s",
    "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
   },
   {
