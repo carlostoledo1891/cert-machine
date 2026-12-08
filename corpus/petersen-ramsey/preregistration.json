@@ -1,0 +1,88 @@
+{
+ "what": "Pre-registration of an independent exact check of McCarthy's claim that the Ramsey number of the Petersen graph is at least 22, through the Sachs graph of order 21 (arXiv:2612.06228v1). Pilot 2 of cert-machine 2.0: the first lane sealed under the lane plan of the recorder's third version, written before either decider exists and before any check of the graph has run.",
+ "registered": "2026-12-08T21:03:46Z",
+ "operatorGo": "Popup of 2026-12-08: pilot 2 picked as 'Small claim first'; after the planted-statement test, 'Recorder read, then pilot 2'; the go 'Go: both, the read first' (the recorder read and its fixes, then the four notes, then pilot 2).",
+ "pilot": {
+  "question": "Does the lane plan fit a lane it was not written against, and what does a lane cost when the recorder writes its record? The mathematics (writing and running the two deciders) is clocked apart from the process (sources, plan, seal, wiring, record, gates).",
+  "recorder": "tools/record-lane-v3.js (the third version, instruments/recorder/CONTRACT-v3.md)",
+  "plan": "corpus/petersen-ramsey/lane.plan.json, sealed with this file",
+  "baseline": "the three lanes closed the 1.x way on 8 December 2026 took 11 min, 1 h 37 min and 1 h 41 min from seal to first record",
+  "clock": "corpus/petersen-ramsey/clock.json: each step with its start and end, each time read from date -u, each step marked process or mathematics",
+  "planLanguageAtTheSeal": [
+   "The plan language composes a claim only as 'REFUTED when one of its items is CERTIFIED'; it cannot say 'CERTIFIED when all of these are'. The corollary is therefore its own item, T4, decided from the two counts in each decider's output, and not composed from T1 and T2.",
+   "A condition compares by = and != only. 'embeddings > 0' is written '!= 0', which is the same on counts, which are never negative."
+  ]
+ },
+ "sources": {
+  "paper": {
+   "cite": "Dermot McCarthy, 'On the Ramsey number of the Petersen graph', arXiv:2612.06228v1 [math.CO], 3 December 2026",
+   "file": "corpus/petersen-ramsey/sources/2612.06228v1.pdf",
+   "sha256": "bf73e201657b941a5d02fd391b8add1f798db3954b23df49916431a22bbe4a91",
+   "fetched": "2026-12-08T20:42:27Z",
+   "url": "https://arxiv.org/pdf/2612.06228v1",
+   "licence": "CC BY 4.0, as the arXiv abstract page states"
+  }
+ },
+ "claimantWords": {
+  "definition": "The graph of order 4k + 1 is constructed as follows. We label the vertices 1, 2, . . . , 4k, 4k + 1. Distinct vertices i and j in the interval [1, 4k] are connected by an edge if and only if i + j ≡ 0, 1 (mod 4). Then vertex 4k + 1 is connected to all even numbered vertices in [1, 4k]. (p. 2)",
+  "edgeSet": "the Sachs graph of order 21 has vertex set C ∪ {21} and edge set {(i, j) | i, j ∈ C; i ≠ j; i + j ≡ 0, 1 (mod 4)} ∪ {(i, 21) | i ∈ C; i ≡ 0 (mod 2)}, where C = {1, . . . , 20}. (p. 2, proof of Theorem 1.1)",
+  "theorem": "Theorem 1.1. The Sachs graph of order 21 does not contain a subgraph isomorphic to the Petersen graph. (p. 2)",
+  "selfComplementary": "As the Sachs graph is self-complementary [9], the following corollary is immediate. (p. 2; [9] is H. Sachs, Über selbstkomplementäre Graphen, Publ. Math. Debrecen 9 (1962), 270-288)",
+  "corollary": "Corollary 1.2. For the Petersen graph P, R(P) ≥ 22. (p. 2)"
+ },
+ "statement": {
+  "S": "S is the graph on the vertices 1, ..., 21 in which i and j (i ≠ j) are adjacent when both are at most 20 and i + j ≡ 0 or 1 (mod 4), or when one of them is 21 and the other is even.",
+  "Sbar": "Sbar, the complement of S: the same vertices, i and j (i ≠ j) adjacent exactly when they are not adjacent in S.",
+  "P": "P, the Petersen graph, on the vertices 0, ..., 9 with the 15 edges {i, i+1 mod 5} and {i, i+5} for i = 0..4, and {5+i, 5+((i+2) mod 5)} for i = 0..4. Any labelling of the Petersen graph gives the same counts below; this one fixes how a witness is written.",
+  "contains": "A graph G contains a subgraph isomorphic to P when there is an injective map f from {0..9} to the vertices of G that sends every edge of P to an edge of G (a non-edge of P is not constrained: the subgraph need not be induced). An embedding is such a map; embeddings(G) is their number, counted exactly over all of them, with no symmetry assumed and none divided out.",
+  "T1": "embeddings(S) = 0: S contains no subgraph isomorphic to P (Theorem 1.1).",
+  "T2": "embeddings(Sbar) = 0: the complement of S contains no subgraph isomorphic to P.",
+  "T3": "S is self-complementary: there is a permutation of {1..21} that maps the edges of S exactly onto the edges of Sbar (the fact the paper cites from Sachs 1962).",
+  "T4": "The 2-colouring of the edges of K_21 into S and Sbar has no monochromatic subgraph isomorphic to P: embeddings(S) = 0 and embeddings(Sbar) = 0. By the definition of R(P) this shows R(P) ≥ 22 (Corollary 1.2); that last step is the definition and is not run by a program.",
+  "route": "The paper reaches Corollary 1.2 through T1 and T3. This lane decides T2 directly as well, so that T4 rests on two counts and not on the isomorphism."
+ },
+ "outputFormat": {
+  "what": "Each decider prints one JSON object on stdout and nothing else there; every count is an integer, written as a JSON number (all are far below 2^53).",
+  "fields": {
+   "decider": "\"A\" or \"B\"",
+   "graph": "{ \"n\": number of vertices of S, \"edges\": number of edges of S, \"degrees\": { \"min\": d, \"max\": d }, \"edgeListSha256\": the sha256 (hex) of the text made of one line \"i-j\" per edge of S with i < j, lines sorted by i then j, each line ending in a newline }",
+   "sachs": "{ \"embeddings\": embeddings(S), \"witness\": null when there is none, else the first embedding found as a list of 10 vertices [f(0), ..., f(9)], \"witnessChecked\": true when the decider checked the witness edge by edge, null when there is no witness }",
+   "complement": "the same for Sbar",
+   "selfComplementary": "{ \"isomorphic\": true or false, \"permutation\": the images [g(1), ..., g(21)] of a permutation g with g(E(S)) = E(Sbar), or null, \"permutationChecked\": true when the decider checked it on all 210 pairs, \"searchNodes\": the number of nodes of the search that decided it }",
+   "controls": "{ \"K10\": { \"embeddings\": embeddings(K_10) }, \"petersen\": { \"embeddings\": embeddings(P) }, \"K10_11\": { \"embeddings\": embeddings(K_{10,11}) }, \"planted\": { \"embeddings\": embeddings(S + the planted copy), \"witness\": [...], \"witnessChecked\": true or false } }",
+   "seconds": "the decider's running time, volatile",
+   "python or node": "the runtime's version, volatile"
+  }
+ },
+ "deciders": {
+  "A": "instruments/petersen/decide_a.py, Python standard library, written in the main session after this seal: it places a directed 5-cycle (the outer cycle 0-1-2-3-4) in all possible ways and then the inner vertices 5..9 by their spokes and the pentagram, counting every completed map; the isomorphism by a search over permutations that respects degrees",
+  "B": "instruments/petersen/decide_b.mjs, Node.js, written after this seal by a fresh AI agent (Claude) from this file and the paper alone, in a folder that holds copies of those two and nothing else; it never sees decider A. Its search is its own.",
+  "shared": "Both read the same statement translation: the definition of S above and the labelling of P. Both are challenged: S by the agreement of the two edge-list hashes and by the translation control; P by the controls K10 and petersen, whose counts fix the vertex count, the edges and the automorphism group (|Aut(P)| = 120)."
+ },
+ "redControls": {
+  "c1 K10": "embeddings(K_10) = 10! = 3628800: every injective map of 10 vertices is an embedding, so a search that misses maps or counts one twice is caught",
+  "c2 petersen": "embeddings(P) = |Aut(P)| = 120: the labelling of P and the count of its automorphisms",
+  "c3 K10_11": "embeddings(K_{10,11}) = 0: a dense bipartite graph (110 edges) has no odd cycle and P has 5-cycles, so a search that reports a copy where there is none is caught",
+  "c4 planted": "S with the 15 edges of P added on the vertices 1..10 (f(k) = k + 1) has embeddings > 0, and the witness the decider prints is checked edge by edge: the search finds P in a graph like S when it is there",
+  "c5 translation": "the graph built from the paper's words has n = 21, 105 edges, and every degree 10 (Sachs's graphs of order 4k + 1 are regular of degree 2k; a self-complementary graph on 21 vertices has 210 / 2 = 105 edges)"
+ },
+ "items": ["T1", "T2", "T3", "T4"],
+ "verdicts": "By the lane recorder's eleven rules (instruments/recorder/CONTRACT-v3.md), from the plan sealed with this file: CERTIFIED when both deciders give the item's holding value, agree on the fields named, and every blocking control fired in both; REFUTED with the witness when both say it fails, each with a witness; REFUSED with its kind otherwise.",
+ "caps": "600 s per decider; a cap met is REFUSED for resources.",
+ "expectations": {
+  "T1 holds": 0.97,
+  "T2 holds": 0.97,
+  "T3 holds": 0.98,
+  "T4 holds": 0.96,
+  "every control fires in both deciders on the first attempt": 0.85,
+  "the two edge-list hashes agree on the first attempt": 0.95,
+  "seal to first record within 1 h 37 min (the faster 1.x baseline of a lane of this size)": 0.6
+ },
+ "notDecided": [
+  "the paper's proof of Theorem 1.1, which is a case analysis in prose: what is decided is the finite statement, by two searches",
+  "the step from T4 to R(P) ≥ 22, which is the definition of the Ramsey number",
+  "Sachs's family for any other order, and the earlier bound R(P) ≥ 19 (Harborth and Krause 2006)",
+  "any upper bound on R(P)"
+ ],
+ "notRun": "No program of the author is run (none is published)."
+}

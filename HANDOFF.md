@@ -12,8 +12,8 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-08, 20:41 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
-recorded, the second read of the recorder and its third version; earlier the same day a review
+Updated 2026-12-08, 21:04 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
+recorded, the second read of the recorder and its third version, the four notes, pilot 2 sealed; earlier the same day a review
 session: repair-record v1.1, quantum phase 5 published as /reports/qldpc-ibm-exact.html; see the private handoff
 for the rest).
 
@@ -55,8 +55,13 @@ version's items, values, controls and composed row. Nine undone fixes were each 
 the third version. **The four notes are BUILT and COMMITTED** (20:41 UTC; served after the push): /reports/planted-intake.html,
 /reports/multiplier-conjecture.html, /reports/smooth-poincare.html, /reports/promislow-unit.html, each built by
 `tools/build-report-<name>.js` from its records (it stops if a verdict or a count changes), with a share card and a
-card on the reports hub; the other family's reader in the planted test is not named. **Next:** pilot 2 on the third
-version (the go covers it).
+card on the reports hub; the other family's reader in the planted test is not named. Every battery green before the
+push (21:03 UTC). **Pilot 2 is SEALED** (21:03:46 UTC, the go covers it): `corpus/petersen-ramsey/` holds the
+pre-registration, the lane plan for the third version, the paper (CC BY 4.0) and the brief of decider B; T1 to T4 are
+the Sachs graph of order 21 and its complement without a Petersen subgraph, self-complementarity, and the corollary
+R(P) ≥ 22 as two zero counts; five red controls. **Next:** decider A (`instruments/petersen/decide_a.py`), decider B
+by a fresh agent from the pre-registration and the paper alone, then the record `certs/petersen-ramsey.json` by
+`tools/record-lane-v3.js`, with the clock of process and mathematics.
 **Waiting for him:** the reply about the R(3,10) replay files, which he sends (below). The two private pages that
 guide 2.0 are rebuilt by the `build.py` beside each (`notes/framework-2026-12-08/`, `notes/machinery-2026-12-08/`,
 his picks in `notes/framework-2026-12-08/decisions.json`): both read pilot 1's result from

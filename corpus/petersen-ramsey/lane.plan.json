@@ -1,0 +1,50 @@
+{
+ "format": "cert-machine lane plan 2",
+ "laneId": "petersen-ramsey-22",
+ "route": "recheck",
+ "what": "McCarthy's lower bound R(P) ≥ 22 for the Petersen graph (arXiv:2612.06228v1): the Sachs graph of order 21 and its complement contain no Petersen subgraph, and the graph is self-complementary, each decided by two separately written exact searches",
+ "record": "certs/petersen-ramsey.json",
+ "sealed": { "file": "corpus/petersen-ramsey/preregistration.json", "registered": "2026-12-08T21:03:46Z" },
+ "inputs": ["corpus/petersen-ramsey/sources/2612.06228v1.pdf"],
+ "volatile": ["seconds", "python", "node"],
+ "methods": {
+  "A": { "run": ["python3", "-I", "instruments/petersen/decide_a.py"], "capSeconds": 600, "code": ["instruments/petersen/decide_a.py"], "kept": "corpus/petersen-ramsey/decider-A.json",
+         "exposure": "written in the main session after the seal, from the pre-registration and the paper; its author wrote the pre-registration and the plan" },
+  "B": { "run": ["node", "instruments/petersen/decide_b.mjs"], "capSeconds": 600, "code": ["instruments/petersen/decide_b.mjs"], "kept": "corpus/petersen-ramsey/decider-B.json",
+         "exposure": "written after the seal by a fresh AI agent (Claude) from copies of the pre-registration and the paper alone; it never saw decider A" }
+ },
+ "controls": [
+  { "id": "c1", "what": "K10: embeddings(K_10) = 10! = 3628800", "blocking": true, "fires": { "A": ["/controls/K10/embeddings", "=", 3628800], "B": ["/controls/K10/embeddings", "=", 3628800] } },
+  { "id": "c2", "what": "petersen: embeddings(P) = |Aut(P)| = 120", "blocking": true, "fires": { "A": ["/controls/petersen/embeddings", "=", 120], "B": ["/controls/petersen/embeddings", "=", 120] } },
+  { "id": "c3", "what": "K10_11: embeddings(K_{10,11}) = 0 (bipartite, no odd cycle)", "blocking": true, "fires": { "A": ["/controls/K10_11/embeddings", "=", 0], "B": ["/controls/K10_11/embeddings", "=", 0] } },
+  { "id": "c4", "what": "planted: S with a copy of P added on 1..10 has embeddings > 0, with a witness checked edge by edge",
+    "blocking": true, "fires": { "A": { "all": [["/controls/planted/embeddings", "!=", 0], ["/controls/planted/witnessChecked", "=", true]] }, "B": { "all": [["/controls/planted/embeddings", "!=", 0], ["/controls/planted/witnessChecked", "=", true]] } } },
+  { "id": "c5", "what": "translation: the graph built from the paper's words has 21 vertices, 105 edges, every degree 10",
+    "blocking": true, "fires": { "A": { "all": [["/graph/n", "=", 21], ["/graph/edges", "=", 105], ["/graph/degrees/min", "=", 10], ["/graph/degrees/max", "=", 10]] }, "B": { "all": [["/graph/n", "=", 21], ["/graph/edges", "=", 105], ["/graph/degrees/min", "=", 10], ["/graph/degrees/max", "=", 10]] } } }
+ ],
+ "items": [
+  { "id": "T1", "statement": { "text": "Theorem 1.1. The Sachs graph of order 21 does not contain a subgraph isomorphic to the Petersen graph. Decided as: embeddings(S) = 0.", "source": { "file": "corpus/petersen-ramsey/sources/2612.06228v1.pdf", "where": "p. 2, Theorem 1.1; S as the pre-registration states it" } },
+    "at": { "A": "", "B": "" }, "bind": [["/graph/n", "=", 21]], "agree": ["/graph/edgeListSha256", "/sachs/embeddings"],
+    "holds": ["/sachs/embeddings", "=", 0], "fails": { "all": [["/sachs/embeddings", "!=", 0], ["/sachs/witnessChecked", "=", true]] },
+    "keep": ["/sachs/embeddings", "/graph/edgeListSha256"], "witness": ["/sachs/witness"] },
+  { "id": "T2", "statement": { "text": "The complement of the Sachs graph of order 21 does not contain a subgraph isomorphic to the Petersen graph. Decided as: embeddings(Sbar) = 0.", "source": { "file": "corpus/petersen-ramsey/preregistration.json", "where": "statement T2; the paper reaches it through self-complementarity (p. 2)" } },
+    "at": { "A": "", "B": "" }, "bind": [["/graph/n", "=", 21]], "agree": ["/graph/edgeListSha256", "/complement/embeddings"],
+    "holds": ["/complement/embeddings", "=", 0], "fails": { "all": [["/complement/embeddings", "!=", 0], ["/complement/witnessChecked", "=", true]] },
+    "keep": ["/complement/embeddings"], "witness": ["/complement/witness"] },
+  { "id": "T3", "statement": { "text": "The Sachs graph of order 21 is self-complementary (cited by the paper from Sachs 1962). Decided as: a permutation of {1..21} maps E(S) exactly onto E(Sbar), checked on all 210 pairs.", "source": { "file": "corpus/petersen-ramsey/sources/2612.06228v1.pdf", "where": "p. 2, the sentence before Corollary 1.2" } },
+    "at": { "A": "", "B": "" }, "bind": [["/graph/n", "=", 21]], "agree": ["/graph/edgeListSha256", "/selfComplementary/isomorphic"],
+    "holds": { "all": [["/selfComplementary/isomorphic", "=", true], ["/selfComplementary/permutationChecked", "=", true]] }, "fails": ["/selfComplementary/isomorphic", "=", false],
+    "keep": ["/selfComplementary/permutation"], "witness": ["/selfComplementary/searchNodes"] },
+  { "id": "T4", "statement": { "text": "Corollary 1.2. For the Petersen graph P, R(P) ≥ 22. Decided as: the 2-colouring of K_21 into S and Sbar has no monochromatic Petersen subgraph, embeddings(S) = 0 and embeddings(Sbar) = 0; the step to R(P) ≥ 22 is the definition of R.", "source": { "file": "corpus/petersen-ramsey/sources/2612.06228v1.pdf", "where": "p. 2, Corollary 1.2" } },
+    "at": { "A": "", "B": "" }, "bind": [["/graph/n", "=", 21]], "agree": ["/graph/edgeListSha256", "/sachs/embeddings", "/complement/embeddings"],
+    "holds": { "all": [["/sachs/embeddings", "=", 0], ["/complement/embeddings", "=", 0]] },
+    "fails": { "any": [{ "all": [["/sachs/embeddings", "!=", 0], ["/sachs/witnessChecked", "=", true]] }, { "all": [["/complement/embeddings", "!=", 0], ["/complement/witnessChecked", "=", true]] }] },
+    "keep": ["/sachs/embeddings", "/complement/embeddings"], "witness": ["/sachs/witness", "/complement/witness"] }
+ ],
+ "revisions": [{ "revision": 1, "standing": "as sealed" }],
+ "notDecided": [
+  "the paper's proof of Theorem 1.1, a case analysis in prose: what is decided is the finite statement, by two searches",
+  "the step from T4 to R(P) ≥ 22, which is the definition of the Ramsey number",
+  "Sachs's family for any other order, the earlier bound R(P) ≥ 19 (Harborth and Krause 2006), and any upper bound on R(P)"
+ ]
+}
