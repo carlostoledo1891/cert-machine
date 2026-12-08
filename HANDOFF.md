@@ -12,7 +12,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-08, 21:54 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
+Updated 2026-12-08, 22:12 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
 recorded, the second read of the recorder and its third version, the four notes, pilot 2 recorded; earlier the same day a review
 session: repair-record v1.1, quantum phase 5 published as /reports/qldpc-ibm-exact.html; see the private handoff
 for the rest).
@@ -68,7 +68,11 @@ plan language could not say: no "CERTIFIED when all", no "greater than", no agre
 node count as the only witness of a non-isomorphism. **His picks, 8 Dec, by popup after pilot 2 (before 21:54 UTC),
 picks and not a go:** the third recorder the default for new lanes, with rule I3 leaving the debt list for them (the
 1.x lanes are not moved); a note for pilot 2 (his R2 word on the what); pilot 3: draft its pre-registration for his
-review, sealing nothing; the two private guide pages rebuilt now. **Next:** his go on those four, by popup.
+review, sealing nothing; the two private guide pages rebuilt now. **His go, by popup: "Go: all four, in order".**
+Step 1 DONE (22:12 UTC): **rulebook 1.2**, rule I3 held by the battery of the third recorder and off the debt list;
+`instruments/recorder/CONTRACT-v3.md` listed under specs; `tools/record-lane-v3.js` writes the record of every lane
+sealed from pilot 2 on unless its pre-registration departs with a reason; the 1.x lanes are not moved. **Next:** the
+two guide pages, the note for pilot 2, the pilot 3 draft (in that order), then the six qLDPC codes (below).
 **Waiting for him:** the reply about the R(3,10) replay files, which he sends (below). The two private pages that
 guide 2.0 are rebuilt by the `build.py` beside each (`notes/framework-2026-12-08/`, `notes/machinery-2026-12-08/`,
 his picks in `notes/framework-2026-12-08/decisions.json`): both read pilot 1's result from
@@ -96,8 +100,8 @@ for his word, DEFAULT may be departed from with a written reason, HOUSE is repor
 the 1.x texts and the 8 that were RETIRED: that list was his to veto, and he did not (8 Dec, "No veto, they stand"). **Rulebook 1.1, 8 Dec, on his word ("Apply
 all"), after two outside reviews of the two artifact pages:** the INVARIANT tier now reads "a breach blocks ... a
 refusal is not a breach: it is recorded" (it said "the record is not written", against I3); `RULES.md` lists the
-debt, the 6 of 13 invariants held only by a procedure (I3, I6, I8, I9, I10, I11), and the check prints it on every
-run; a route's specification or a pre-registration may add a restriction and never relax an invariant; the budget of
+debt, the invariants held only by a procedure (6 of 13 at 1.1; 5 since rulebook 1.2: I6, I8, I9, I10, I11), and
+the check prints it on every run; a route's specification or a pre-registration may add a restriction and never relax an invariant; the budget of
 45 starts a review instead of capping. His other three picks the same day: "Small claim first", "Add it after pilot
 1", "Go: build pilot 1 now". So, in order, each with a stop rule: **pilot 1 is DONE and RECORDED (8 Dec), no
 page**: a lane recorder beside the 1.x writers (`tools/lib/recorder.js`; `node tools/record-lane.js <plan>`,
@@ -120,8 +124,8 @@ the first version and the list are kept in `corpus/recorder-pilot/attempt-1/`. T
 Its limits: both lanes had been seen before the seal; F0 to F3 run on toy deciders (F4 reads the unit lane's real
 outputs); one reader found eighteen things, and a second might find more; and until pilot 2 no lane's own record
 was written by the recorder, so rule I3 stays on the debt list (its check text now says so) and the recorder becomes
-the default only when a second use asks for it. Pilot 2 (`certs/petersen-ramsey.json`) is that second use; his pick
-(8 Dec): the third version the default for new lanes and I3 off the debt list for them, waiting for his go. A changed recorder is a new file beside this one (rule I6): the records
+the default only when a second use asks for it. Pilot 2 (`certs/petersen-ramsey.json`) is that second use; on his go
+(8 Dec) the third version is the default for new lanes and I3 is off the debt list (rulebook 1.2). A changed recorder is a new file beside this one (rule I6): the records
 pin its bytes. The third version is that new file (8 Dec, after a second read; START HERE has it), and the second
 version stays for the records it wrote. **Next, on his word:** the planted-statement test of intake (research question 1) is done
 (START HERE has its result); pilot 2 is done (START HERE has its result): one
@@ -174,8 +178,12 @@ the lower-bound CNFs). Pod spend US$ 1.13 of a US$ 10 ceiling, pod deleted. X po
 8 Dec 06:12 UTC (https://x.com/_carlos_toledo_/status/2130183604965605744, text in
 `notes/x/qldpc-ibm-exact-2026-12-08-final.txt`). His reply to @guangyicheng's question on it (which verified checker,
 what blocked the 6) was sent by him from the app on 8 Dec (text in `notes/x/2026-12-08-qldpc-reply-checker.txt`). No issue,
-nothing else sent. Waits for his word: whether to tell
-IBM, the 3 proof-cap codes.
+nothing else sent. Waits for his word: whether to tell IBM. **The six REFUSED codes, his picks and go by popup on
+8 Dec, to start after the four picks of pilot 2:** the 3 refused for control (C00352, C02007, C00457: distances
+decided, no valid wrong code under the sealed rule) by a numbered amendment that widens the wrong-code rule, sealed
+before a rerun on the Mac; the 3 over the 4 GiB proof cap (C02369, C02370, C02371, [[144,12,12]], d ≤ 12 certified) by
+an amendment with a larger cap, run on a pod under a US$ 10 ceiling (pod deleted after; quote the hourly price in the
+amendment). No plan was written before 8 Dec; the work is in the private repository, its result exported as now.
 
 **Done 6 Dec, on his word ("Publicar já"):** `/reports/qldpc-c447.html` is LIVE AND LISTED (reports index, sitemap,
 share card): IBM Research's PBB [[360,12]] code c447dcb2d101746f, catalogued d = 24, has 13 ≤ d ≤ 20 (a weight-20

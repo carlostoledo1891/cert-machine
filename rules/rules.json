@@ -1,7 +1,7 @@
 {
   "format": 1,
   "title": "cert-machine: the rulebook",
-  "version": "1.1",
+  "version": "1.2",
   "adopted": "2026-12-08",
   "budget": 45,
   "reviewAfterDays": 180,
@@ -19,6 +19,12 @@
     "Read from outside: INVARIANT and DEFAULT are the verification contract, RESERVED is this operator's authorisation, HOUSE is presentation. Another lab would keep the first and write its own of the other two."
   ],
   "revisions": [
+    {
+      "version": "1.2",
+      "date": "2026-12-08",
+      "what": "Rule I3 is held by the battery of the lane recorder's third version and leaves the debt list. That recorder, whose contract is now listed under specs, writes the record of every lane sealed from pilot 2 on, unless the lane's pre-registration departs with its reason. The lanes recorded by their own 1.x writers are not moved.",
+      "why": "Pilot 2 (certs/petersen-ramsey.json) was the second use the recorder waited for: a lane it was not written against, recorded with no change to it. The operator picked this by popup on 8 December 2026 and gave the go the same day."
+    },
     {
       "version": "1.1",
       "date": "2026-12-08",
@@ -48,6 +54,10 @@
     {
       "path": "design/WARRANT.md",
       "covers": "the visual grammar: ink, dash, colour, the paper register"
+    },
+    {
+      "path": "instruments/recorder/CONTRACT-v3.md",
+      "covers": "a lane's record: the lane plan, the eleven rules that give each item its verdict, the refusal kinds and --check; tools/record-lane-v3.js writes the record of every lane sealed from pilot 2 on (rulebook 1.2)"
     }
   ],
   "rules": [
@@ -84,7 +94,7 @@
       "rule": "When deciders disagree, a required control does not fire or a checker runs out, the item is recorded as REFUSED with its kind (resources, statement, data, control, fidelity); it is never renamed an assumption after the results.",
       "why": "The multiplier writer of 8 Dec 2026 exits without a record when its two deciders disagree, which is exactly when a refusal is owed.",
       "check": {
-        "how": "the lane recorder of pilot 1 (tools/lib/recorder.js) writes the refusal for a lane recorded through it; no lane is yet, so by reading the record"
+        "battery": "lane recorder, third version (the second read)"
       },
       "status": "new",
       "origin": "2.0 plan, the process red-team",
