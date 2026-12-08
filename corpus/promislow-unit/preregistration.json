@@ -1,0 +1,38 @@
+{
+ "what": "Pre-registration of an independent exact check of the computations behind the claim that the unit conjecture fails over the integers (a non-trivial unit of Z[P], P the Promislow group), written before any of these computations is run here",
+ "registered": "2026-12-08T12:42:00Z",
+ "operatorGo": "Popup of 2026-12-08: targets 'Unit conjecture over ℤ' among four; go 'Go, pod ceiling US$10 (Recommended)'",
+ "claim": "Charles O'Neill and Astra, 'The unit conjecture fails for integral group rings' (27 November 2026), github.com/charlieoneill11/maths-releases, promislow-units/, commit df499d7f102b99d02b0d596fc01eeff966f0b902 (MIT): there are u, v in Z[P] with uv = vu = 1 and u != ±g for every g in P, with u = [[[W1, W2], W1], W1], W1 = [A1, B], W2 = [A2, B], [X, Y] = X Y X^-1 Y^-1, and A1, A2, B the letters of Section 3.",
+ "sources": "corpus/promislow-unit/sources/ (the paper's PDF and LaTeX, the README, the certificate integral-pair.json, the Lean statement and audit files, the licence), each with its path and sha256 in corpus/promislow-unit/PROVENANCE.json. The certificate's sha256 is f55475af6d5f7436818fff52c19167152d9cdc41f4abfb4cc3fff949beb6cbcc.",
+ "whyThisCheck": "The paper's own independent program confirms integrality at random points modulo two primes, which its README calls a confirmation, not a proof. The Lean development proves the theorem but evaluates its finite computations with native_decide, so it trusts Lean's compiler (Lean.ofReduceBool, Lean.trustCompiler), and the coefficients ±2187 are not in Lean. This check decides, exactly and deterministically, the finite facts the paper's Section 4 proof and Section 5 rest on.",
+ "model": "P in normal form x^i y^j z^k r, r in {1, a, b, ab}, x = a^2, y = b^2, z = (ab)^2, with the multiplication taken from the paper's faithful affine action on R^3 (a: diag(1,-1,-1) + (1,1,0); b: diag(-1,1,-1) + (0,1,1)); each decider derives the products itself from that action. Z[P] elements are finite integer combinations; the letters are built from Section 3 (vertices, P_m, Q_m, E(c), phases, N+, N-) and the certificate's vertices and phases are compared with Section 3's.",
+ "decided": {
+  "D1 the word": "u's word in the certificate is the free reduction of (1) and v's word is its formal inverse; 64 letters each; 20, 16 and 28 occurrences of A1, A2 and B; the denominator powers (80, 64, 112) are four times those counts; the certificate's phases equal Section 3.2's.",
+  "D2 the letters": "for each of A1, A2, B: N+ N- = N- N+ = F^8 exactly in Z[P] (equation (4)), and Lemma 4 (a), (b), (c) for the six signed letters, by exact expansion.",
+  "D3 the twelve congruences of Lemma 9": "for each (F, L) in (F1, A1), (F2, A2), (F3, B), each i in {1, 2} and each sign: (C_L^-1 W_i C_L)^±1 = 1 (mod F) in O_F, decided by writing the element as N / (F^alpha G) with N in Z[P] computed exactly and checking that every coefficient polynomial of N - F^alpha G (G the other primes' powers) is divisible by F^(alpha+1) in the Laurent ring, by exact division by the monic cyclotomic polynomial.",
+  "D4 the extreme coefficients (Proposition 10(a))": "the coefficients of x^-1420 y^-208 z^14 a and x^1419 y^202 z^14 a in u are 2187 and -2187, from the lexicographic extreme terms of the 57 syllables' screw coefficients and of D, as in the paper's proof; and that these two monomials are the lexicographic least and greatest terms of that component.",
+  "D5 the images (Proposition 10(b), Proposition 11, Corollary 2)": "under the right regular representation of Z[P] over S evaluated at (x, y, z) = (2, 3, 5) in F_17, the coefficient polynomials of u are (11, 16, 1, 12) and those of u chi(v) are (12, 8, 0, 14); at (s, s^2, s + 1) in F_27 = F_3[s]/(s^3 - s - 1), those of u reduced mod 3 are (2s^2, s^2 + 2s + 2, s, 2s); D's image is non-zero in both."
+ },
+ "notDecided": "Lemmas 7 and 8 and the assembly of Theorem 6 are short algebra: they are read, not computed (Lean proves them). The full expansion of u (about 10^8 coefficients) is not computed. No program of the authors is run, and their Lean is not built here.",
+ "deciders": {
+  "A": "instruments/promislow/decide.py, Python standard library, exact integers, written in the main session from the paper's text",
+  "B": "instruments/promislow/decide.mjs, Node.js, BigInt, written by a clean-room agent from this pre-registration and the paper's text only, without reading decider A"
+ },
+ "redControls": [
+  "the multiplication model: a^2 = x, b^2 = y, (ab)^2 = z, both defining relations b^-1 a^2 b = a^-2 and a^-1 b^2 a = b^-2 hold, and the action (2) of a and b on x, y, z; a model with one sign of (2) flipped must fail a relation",
+  "a letter built with one phase changed (c2 = v0^-1 replaced by -v0^-1) must fail N+ N- = F^8",
+  "the divisibility routine: X = 2 is NOT congruent to 1 modulo F, and X = 1 + F^2 is",
+  "a word with two adjacent letters swapped is NOT the free reduction of (1)",
+  "the twelve congruences computed for a letter with a changed phase (recorded either way: a mutation the routine cannot see is reported, not hidden)",
+  "the representation is a homomorphism: rho(a)^2 = rho(x), rho(b)^2 = rho(y), and the two relations hold in M_4(F_17)"
+ ],
+ "verdicts": "Each decided item: CERTIFIED when deciders A and B agree that it holds and every red control fired; REFUTED with the failing value when both agree it fails; REFUSED when they disagree, a control does not fire, or a cap is met (one hour per decider). The claim as a whole is reported as: the finite inputs of the proof CERTIFIED (or not), with the algebraic steps read.",
+ "expectations": {
+  "D1 holds": 0.97,
+  "D2 holds": 0.95,
+  "D3: all twelve congruences hold": 0.9,
+  "D4: ±2187 at the stated monomials": 0.85,
+  "D5: the stated images": 0.85,
+  "both deciders finish under an hour each": 0.8
+ }
+}
