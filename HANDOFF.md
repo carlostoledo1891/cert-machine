@@ -11,7 +11,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-08 00:20 UTC.
+Updated 2026-12-08 (review session: repair-record v1.1; see the private handoff for the rest).
 
 **START HERE (handoff of 7 Dec, 00:16 UTC, at his "handoff").** Monday 7 Dec belongs to a private lane: read
 `notes/handoff-private-2026-12-06.md` first (its section 1 is the day's work, his send). Nothing is running: no pod
@@ -114,7 +114,7 @@ sha256 6a51a86f…), written after the run folder (37c04351) and the desk's cont
 
 ## In hand
 
-- **Selective repair from audit records.** Pilot v1 is live. [Report and figures](https://carlostoledo.co/reports/repair-record.html) · [Paper](https://carlostoledo.co/paper/repair-record.pdf) · [Replay](corpus/repair-record/README.md). The [two-stage follow-up plan](corpus/repair-record/FOLLOWUP-PLAN.md) is saved. **Next action.** Review the retail-return and airline-change policies and pin their versions. Freeze the methods before opening 10–15 held-out cases per workflow. Expand only on a replayable finding that changes a logging or repair decision. Pause on any incorrectly certified repair.
+- **Selective repair from audit records.** Pilot v1 is live; report and paper are v1.1 since 8 Dec (earlier selective-undo systems cited: Brown & Patterson 2003, Retro, Warp, Sagas; counts stated per designed case type, 3/5 of 6; the registered extension rule was bound to fire). The study records and the release zip are unchanged. [Report and figures](https://carlostoledo.co/reports/repair-record.html) · [Paper](https://carlostoledo.co/paper/repair-record.pdf) · [Replay](corpus/repair-record/README.md). The [two-stage follow-up plan](corpus/repair-record/FOLLOWUP-PLAN.md) is saved. **Next action.** Review the retail-return and airline-change policies and pin their versions. Freeze the methods before opening 10–15 held-out cases per workflow. Expand only on a replayable finding that changes a logging or repair decision. Pause on any incorrectly certified repair.
 
 **Verify Gym portfolio.** Three related studies each have a report page, a LaTeX paper with replay, and a light share image. The pages link to one another and to their machine-readable results.
 - [Interval recovery](/reports/interval-recovery.html) recovered precision in 55 of 63 teacher–problem batches with no verified whole answer.

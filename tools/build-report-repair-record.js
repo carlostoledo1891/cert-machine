@@ -27,6 +27,10 @@ const caseFile = 'corpus/repair-record/cases.jsonl';
 const billing = cases.filter(row => row.visible.domain === 'ledger' && row.location === 'known');
 const count = study.ledger.histories;
 const tiers = [['states','Snapshots'], ['commands','+ Command'], ['instructions','+ Instructions']];
+/* every block holds the same designed case types; the counts are multiples of them (v1.1, 8 December 2026) */
+const blocks = study.ledger.blocks, types = count / blocks;
+assert.ok(Number.isInteger(types) && study.schedule.histories / study.schedule.blocks === types);
+assert.equal(study.ledger.totals.known.states.exact.supported % blocks, 0);
 
 const coverageRows = tiers.map(([tier, label]) => {
   const cohort = billing.filter(row => row.layer === tier);
@@ -44,7 +48,7 @@ const coverage = C.figure({
     xLabel:'Histories with one supported repair',
     alt:coverageRows.map(row => row.k + ', ' + row.v + ' of ' + count).join('. ')
   }),
-  caption:'The same ' + count + ' billing histories are shown at each step. The checker was told which edit was wrong, or that both edits were valid.',
+  caption:'The same ' + count + ' billing histories are shown at each step: ' + types + ' designed case types, each repeated in ' + blocks + ' blocks with different values, so ' + coverageRows[0].v + ' of ' + count + ' means ' + coverageRows[0].v / blocks + ' of the ' + types + ' types. The checker was told which edit was wrong, or that both edits were valid.',
   stop:'a bar disagrees with the number of case records that admit exactly one repair'
 });
 
@@ -124,7 +128,10 @@ parts.push(section('results','What the records settled',
   +'<div>'+W.legendHtml({compact:true,from:[W.DECIDED,W.COMPUTED]})+'</div>'));
 parts.push(section('backup','Where ordinary replay caught up',
   outcomes + p('Given the erroneous edit and only the billing snapshots, ordinary replay copied the recorded field value. It made '+bin('ledger','known','states','literal','unsupported')+' unsupported assertions. Of these, '+bin('ledger','known','states','literal','wrong_state')+' actually produced the wrong balance or state. The others matched the generating history by chance. Cautious replay avoided unsupported assertions but declined '+bin('ledger','known','states','cautious','excess_refusal')+' repairs the record did determine.')
-  +p('Once the command was visible, both replay methods matched the exact checker at that tier. With dated instructions, all three methods again agreed. Two independently written programs reconstructed the same set of possible repairs on all '+cases.length+' readings of '+(study.ledger.histories+study.schedule.histories)+' designed histories. The scheduling cases reused the billing templates with different values and destinations.')));
+  +p('Once the command was visible, both replay methods matched the exact checker at that tier. With dated instructions, all three methods again agreed. Two independently written programs reconstructed the same set of possible repairs on all '+cases.length+' readings of '+(study.ledger.histories+study.schedule.histories)+' designed histories. The scheduling cases reused the billing templates with different values and destinations. Every count is therefore a multiple of the '+types+' case types, not a sample from a population. The registered rule that extended scheduling from '+study.ledger.blocks+' to '+study.schedule.blocks+' blocks whenever replay made an unsupported assertion was bound to apply: the matched pair of a fixed and a relative write is built so that copying the recorded value guesses.')));
+parts.push(section('prior','What earlier systems already do',
+  p('Undoing one bad action while keeping the valid work after it is an old problem in computer systems. An undoable e-mail store built by Brown and Patterson rewinds the store, lets the operator repair it and replays the logged user requests ('+link('https://www.usenix.org/conference/2003-usenix-annual-technical-conference/undo-operators-building-undoable-e-mail-store','2003')+'). Retro and Warp record which actions depend on which, then re-execute only the affected ones after an intrusion ('+link('https://www.usenix.org/conference/osdi10/intrusion-recovery-using-selective-re-execution','2010')+', '+link('https://dspace.mit.edu/handle/1721.1/73667','2011')+'). Sagas undo committed steps with compensating transactions defined in advance ('+link('https://www.cs.princeton.edu/research/techreps/598','1987')+').')
+  +p('Those systems decide in advance what to log so that a repair is possible. This study asks the reverse question about a log that already exists: does it fix the repair uniquely, and when it does not, can two compatible histories be shown as proof? Its practical lesson, record the operation and what it was meant to do, agrees with theirs.')));
 parts.push(section('agent','Did the problem arise in a model-generated history?',
   p('A separate prospective test gave a local Qwen2.5-Coder-3B-Instruct model three successive requests per episode. It selected from shuffled menus. All '+val('/agent/calls',W.COMPUTED)+' choices were accepted. '+val('/agent/harmful',W.COMPUTED)+' changed the state in a harmful way. In '+val('/agent/opportunities',W.COMPUTED)+' of '+val('/agent/histories',W.COMPUTED)+' episodes, a harmful edit still affected the endpoint and a later correct edit did useful work.')
   +p('One billing episode began at $'+first.before[0]+'. The request said to add $'+first.wanted[1]+'. The model added $'+first.selected[1]+', then later enabled the requested flag. Correcting the amount gives $'+(first.before[0]+first.wanted[1])+' and preserves that later change. A rollback to the starting state would discard it.')
@@ -142,5 +149,5 @@ fs.writeFileSync(path.join(root,'reports','repair-record.html'), T.render({title
   desc:'Can a bad edit be undone while keeping later useful work? Try two identical billing histories, then inspect 120 synthetic billing and scheduling histories and a separate batch of model decisions.',
   cssRaw:css,scriptRaw:charts.script()+'<script type="application/json" id="rr-cases">'+JSON.stringify(demos).replace(/</g,'\\u003c')+'</script><script>'+script+'</script>',
   og:{image:'/og-repair-record.png',alt:require('./build-og-report.js').alt('repair-record')},
-  footRaw:'<p>Carlos Toledo · cert-machine · research report v1.0 · 7 December 2026. AI assisted implementation and drafting.</p>'}));
+  footRaw:'<p>Carlos Toledo · cert-machine · research report v1.1 · 8 December 2026 (v1.0: 7 December 2026; v1.1 adds the earlier systems and the counts per case type). AI assisted implementation and drafting.</p>'}));
 console.log('Built the selective-repair report and its archived interactive cases.');

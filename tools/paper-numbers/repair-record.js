@@ -28,6 +28,15 @@ define('BillFull', bill.instructions.exact.supported);
 define('BillOpen', bill.instructions.exact.appropriate_refusal);
 define('BillThin', bill.states.exact.supported);
 define('SchedFull', data.schedule.totals.known.instructions.exact.supported);
+/* every block holds the same designed case types, so the counts are multiples of them (v1.1, 8 December 2026) */
+const blocks = data.ledger.blocks, types = data.ledger.histories / blocks;
+if (!Number.isInteger(types) || data.schedule.histories / data.schedule.blocks !== types) throw Error('blocks do not hold whole sets of case types');
+for (const layer of ['states','commands']) if (bill[layer].exact.supported % blocks) throw Error('a ' + layer + ' count is not a whole number of case types');
+define('Templates', types);
+define('BillBlocks', blocks);
+define('SchedBlocks', data.schedule.blocks);
+define('BillThinTypes', bill.states.exact.supported / blocks);
+define('BillCmdTypes', bill.commands.exact.supported / blocks);
 define('Obs', cases.length);
 for (const [field, name] of Object.entries({calls:'Calls',tokens:'Tokens',histories:'ModelN',accepted:'Accepted',harmful:'Harmful',opportunities:'Hits'})) define(name, data.agent[field]);
 for (const [layer,label] of [['states','Thin'],['commands','Cmd'],['instructions','Full']]) {
