@@ -12,7 +12,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-08, 20:16 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
+Updated 2026-12-08, 20:41 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
 recorded, the second read of the recorder and its third version; earlier the same day a review
 session: repair-record v1.1, quantum phase 5 published as /reports/qldpc-ibm-exact.html; see the private handoff
 for the rest).
@@ -52,7 +52,11 @@ done about each are in `corpus/recorder-pilot/read-2/read.json`. `instruments/re
 59 red controls) runs each case on both versions, and records F0 to F4 again with the second version's verdicts; the
 third version's copy of the multiplier lane (`corpus/recorder-pilot/read-2/multiplier-v3.json`) has the second
 version's items, values, controls and composed row. Nine undone fixes were each caught by the battery. Pilot 2 uses
-the third version. **Next:** the four notes (built, gates pending), then pilot 2.
+the third version. **The four notes are BUILT and COMMITTED** (20:41 UTC; served after the push): /reports/planted-intake.html,
+/reports/multiplier-conjecture.html, /reports/smooth-poincare.html, /reports/promislow-unit.html, each built by
+`tools/build-report-<name>.js` from its records (it stops if a verdict or a count changes), with a share card and a
+card on the reports hub; the other family's reader in the planted test is not named. **Next:** pilot 2 on the third
+version (the go covers it).
 **Waiting for him:** the reply about the R(3,10) replay files, which he sends (below). The two private pages that
 guide 2.0 are rebuilt by the `build.py` beside each (`notes/framework-2026-12-08/`, `notes/machinery-2026-12-08/`,
 his picks in `notes/framework-2026-12-08/decisions.json`): both read pilot 1's result from

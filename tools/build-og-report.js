@@ -249,6 +249,60 @@ const CARDS = {
      cells, nearly all solid (decided), a few hollow (not decided here); none crossed out, because no claim was refuted.
      The share of hollow cells is the record's, rounded: 6 of 376 codes is 2.7 of these 168 cells, so 3 are hollow.
      LIGHT theme, no number, no label */
+  /* ART cards for the four notes of 8 December 2026 (2026-12-08, on the operator's word "A note for each"). LIGHT, no
+     number, no label. planted-intake: the 48 statements as two rows of solid squares (faithful) over two rows of hollow
+     ones (planted). multiplier-conjecture: a difference set drawn as solid points on a circle of points, joined by chords.
+     smooth-poincare: two spheres, one solid, one hollow, side by side. promislow-unit: the page's hero without its words,
+     a hatched row of five blocks over a solid row of five. */
+  'planted-intake': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · statement intake', path: '/reports/planted-intake.html',
+    title: 'Planted wrong statements in Lean, and the readers that caught them',
+    alt: 'Four rows of twelve small squares: the upper two rows solid, the lower two hollow.',
+    svgRaw: (() => {
+      const o = ['<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Rows of small squares, half solid, half hollow" style="position:absolute;left:0;top:0">'];
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 12; c++) {
+        const x = 156 + c * 74, y = 236 + r * 60;
+        o.push('<rect x="' + x + '" y="' + y + '" width="56" height="44" rx="5" ' + (r < 2 ? 'fill="var(--ink)" stroke="var(--ink)"' : 'fill="var(--surface)" stroke="var(--ink-3)"') + ' stroke-width="2.4"/>');
+      }
+      o.push('</svg>');
+      return o.join('');
+    })() },
+  'multiplier-conjecture': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · difference sets', path: '/reports/multiplier-conjecture.html',
+    title: 'The counterexamples to the multiplier conjecture, checked in exact integers',
+    alt: 'Thirteen points on a circle, four of them solid, every pair of solid points joined by a chord.',
+    svgRaw: (() => {
+      const o = ['<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Points on a circle, four solid, joined by chords" style="position:absolute;left:0;top:0">'];
+      const cx = 600, cy = 330, rad = 130, D = [0, 1, 3, 9], P = (i) => [cx + rad * Math.sin(2 * Math.PI * i / 13), cy - rad * Math.cos(2 * Math.PI * i / 13)];
+      for (let i = 0; i < D.length; i++) for (let j = i + 1; j < D.length; j++) { const [x1, y1] = P(D[i]), [x2, y2] = P(D[j]); o.push('<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="var(--ink-3)" stroke-width="2"/>'); }
+      for (let i = 0; i < 13; i++) { const [x, y] = P(i), on = D.includes(i); o.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (on ? 14 : 10) + '" ' + (on ? 'fill="var(--ink)" stroke="var(--ink)"' : 'fill="var(--surface)" stroke="var(--ink-3)"') + ' stroke-width="2.4"/>'); }
+      o.push('</svg>');
+      return o.join('');
+    })() },
+  'smooth-poincare': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · Lean replay', path: '/reports/smooth-poincare.html',
+    title: 'A Lean proof that smooth Poincaré fails in dimension four, replayed in two kernels',
+    alt: 'Two spheres side by side, each with an equator: the left one solid, the right one hollow.',
+    svgRaw: (() => {
+      const o = ['<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Two spheres, one solid, one hollow" style="position:absolute;left:0;top:0">'];
+      for (const [cx, solid] of [[470, true], [730, false]]) {
+        o.push('<circle cx="' + cx + '" cy="340" r="110" ' + (solid ? 'fill="var(--ink)" stroke="var(--ink)"' : 'fill="var(--surface)" stroke="var(--ink-3)"') + ' stroke-width="2.6"/>');
+        o.push('<ellipse cx="' + cx + '" cy="340" rx="110" ry="30" fill="none" stroke="' + (solid ? 'var(--surface)' : 'var(--ink-3)') + '" stroke-width="2"/>');
+      }
+      o.push('</svg>');
+      return o.join('');
+    })() },
+  'promislow-unit': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · group rings', path: '/reports/promislow-unit.html',
+    title: 'The finite facts behind an integral unit, under both rules',
+    alt: 'Two rows of five rounded blocks: the upper row hatched, the lower row solid.',
+    svgRaw: (() => {
+      const o = ['<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Two rows of five blocks, one hatched, one solid" style="position:absolute;left:0;top:0">'];
+      o.push('<defs><pattern id="ogHatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="var(--ink-3)" stroke-width="2"/></pattern></defs>');
+      for (let i = 0; i < 5; i++) {
+        const x = 250 + i * 146;
+        o.push('<rect x="' + x + '" y="290" width="120" height="80" rx="7" fill="url(#ogHatch)" stroke="var(--ink-3)" stroke-width="2.4"/>');
+        o.push('<rect x="' + x + '" y="400" width="120" height="80" rx="7" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.4"/>');
+      }
+      o.push('</svg>');
+      return o.join('');
+    })() },
   'qldpc-ibm-exact': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · quantum codes', path: '/reports/qldpc-ibm-exact.html',
     title: 'IBM’s exact quantum-code distances, re-decided at proof level',
     alt: 'A wide grid of small squares, nearly all solid, three hollow.',

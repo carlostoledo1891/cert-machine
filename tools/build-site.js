@@ -417,6 +417,32 @@ const REPORTS = [
     n: (() => { const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'certs', 'qldpc-ibm-exact.json'), 'utf8'));
       if (P.verdicts.claimsRefuted !== 0 || P.totals.codes !== 376 || P.totals.certified + P.totals.refused !== P.totals.codes || P.replay.witnesses !== P.totals.certified) fail('the qldpc-ibm-exact card would misstate its record');
       return P.totals.certified + ' of ' + P.totals.codes + ' confirmed · ' + P.totals.refused + ' not decided · none wrong'; })() },
+  /* the four notes of 8 December 2026 (the operator's word "A note for each", 8 December): each card's count is read from
+     its record, and the card refuses when the record no longer says what the card does */
+  { g: 'ai', f: 'promislow-unit.html', k: 'group rings · an integral unit’s finite facts',
+    title: TITLES.entryFor('/reports/promislow-unit.html').title,
+    desc: 'O’Neill and Astra published a non-trivial unit in the integral group ring of the Promislow group. The five finite facts their proof rests on were checked in exact integers by two programs that share no code, and all hold. One red control could not fire as written: under the rules as sealed that refuses all five, and both outcomes are printed.',
+    n: (() => { const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'certs', 'promislow-unit.json'), 'utf8')), S = P.verdicts.underThePreRegistrationAsSealed;
+      if (P.verdicts.certified !== 5 || P.verdicts.refuted !== 0 || S.kind !== 'control' || Object.values(S.byItem).some((v) => v !== 'REFUSED')) fail('the promislow-unit card would misstate its record');
+      return 'as sealed: 5 refused (control) · as amended after the results: ' + P.verdicts.certified + ' certified'; })() },
+  { g: 'ai', f: 'smooth-poincare.html', k: 'Lean · smooth Poincaré in dimension four',
+    title: TITLES.entryFor('/reports/smooth-poincare.html').title,
+    desc: 'OpenAI’s Lean proof that the smooth Poincaré conjecture fails in dimension four, replayed through Comparator on a rented machine: Lean’s kernel and nanoda both accept it, two planted challenges are refused, and the proof uses only the three standard axioms. The mathematics of the manuscripts is not checked, and the page says so first.',
+    n: (() => { const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'certs', 'smooth-poincare.json'), 'utf8')), K = P.lanes.K;
+      if (P.verdicts.K !== 'CERTIFIED' || !K.leanKernelAccepts || !K.nanodaAccepts || !P.lanes.R.R1.refused || !P.lanes.R.R2.refused) fail('the smooth-poincare card would misstate its record');
+      return '2 kernels accept · 2 planted challenges refused · ' + P.lanes.A.axioms.length + ' standard axioms'; })() },
+  { g: 'ai', f: 'multiplier-conjecture.html', k: 'difference sets · the multiplier conjecture',
+    title: TITLES.entryFor('/reports/multiplier-conjecture.html').title,
+    desc: 'Two December 2026 papers disproved the multiplier conjecture for abelian difference sets, one with code written by ChatGPT 6. Five of their sets were built from the papers’ text by two programs that share no code and checked in exact integers: every difference counted, every translate compared. All five are counterexamples, as stated.',
+    n: (() => { const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'certs', 'multiplier-conjecture.json'), 'utf8'));
+      if (P.verdicts.certified !== 5 || P.verdicts.refuted !== 0 || P.verdicts.refused !== 0 || !P.controls.every((c) => c.firedA && c.firedB)) fail('the multiplier-conjecture card would misstate its record');
+      return P.verdicts.certified + ' sets confirmed · ' + P.controls.length + ' red controls fired in both programs'; })() },
+  { g: 'ai', f: 'planted-intake.html', k: 'statement intake · planted wrong statements',
+    title: TITLES.entryFor('/reports/planted-intake.html').title,
+    desc: 'A test of my own intake step: twelve Wikipedia claims, 48 Lean statements the kernel accepts, 24 of them with one planted edit. Two one-shot judges and an intake that reads the words blind first all caught every planted edit, so the intake did not beat the judges; it also refused a third of the faithful statements.',
+    n: (() => { const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'certs', 'planted-intake-1.json'), 'utf8')), c = P.counts;
+      if (!['A', 'B', 'panel', 'C'].every((k) => c[k].planted.refused === c[k].planted.of) || P.hypotheses.map((h) => h.verdict).join() !== 'CERTIFIED,REFUTED,REFUTED') fail('the planted-intake card would misstate its record');
+      return 'planted caught: ' + c.C.planted.refused + ' of ' + c.C.planted.of + ' by every reader · faithful refused by the intake: ' + c.C.faithful.refused + ' of ' + c.C.faithful.of; })() },
   { g: 'ai', f: 'qldpc-c447.html', k: 'quantum codes · an LLM-found code’s distance',
     title: TITLES.entryFor('/reports/qldpc-c447.html').title,
     desc: 'IBM Research’s qcode-discovery catalogue lists the non-CSS [[360,12]] code c447dcb2d101746f at distance 24 and figure of merit 19.2. A logical operator of weight 20 caps the distance at 20; two SAT proofs, each accepted by lrat-check and the formally verified cake_lpr, show no logical of weight 12 or less exists. The exact distance stays open.',
@@ -2214,7 +2240,7 @@ put('reports/repair-record.pdf', fs.readFileSync(path.join(ROOT, 'reports/repair
 put('reports/repair-record-v1.zip', fs.readFileSync(path.join(ROOT, 'corpus/repair-record/release-v1.zip')));
 put('og-verify.png', fs.readFileSync(path.join(ROOT, 'design', 'assets', 'og-verify.png')));   /* /verify/'s share card: its hero chart, rendered 2026-10-31 (the operator: "a nice OG, very visually catching") */
 /* the reports' own share cards (tools/build-og-report.js, 2026-11-03: a shared report must not carry the landing's card) */
-for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements', 'tesouro-conferido', 'qldpc-c447', 'qldpc-ibm-exact', 'repair-record']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }
+for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements', 'tesouro-conferido', 'qldpc-c447', 'qldpc-ibm-exact', 'repair-record', 'planted-intake', 'multiplier-conjecture', 'smooth-poincare', 'promislow-unit']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }
 console.log('contact card: ' + (require(path.join(ROOT, 'design', 'contact.js')).enabled() ? 'on (design/contact.js holds a Web3Forms key)'
   : 'off, every trigger a mailto: (no Web3Forms key in design/contact.js)'));
 put('verify/index.html', Buffer.from(TPL.render({ title: 'Verify · Don’t take the AI’s word for it', bodyRaw: verifyBody, footRaw: verifyFoot, cssRaw: verifyCss, path: '/verify/',

@@ -199,6 +199,10 @@ reports:
 	@$(NODE) tools/build-report-prime-gaps-186.js
 	@$(NODE) tools/build-report-qldpc-c447.js
 	@$(NODE) tools/build-report-qldpc-ibm-exact.js
+	@$(NODE) tools/build-report-planted-intake.js
+	@$(NODE) tools/build-report-multiplier-conjecture.js
+	@$(NODE) tools/build-report-smooth-poincare.js
+	@$(NODE) tools/build-report-promislow-unit.js
 	@$(NODE) tools/build-report-repair-record.js
 	@$(NODE) tools/build-report-percolation-critical.js
 	@$(NODE) tools/build-report-prime-gap-premises.js
