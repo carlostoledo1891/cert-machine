@@ -1,0 +1,156 @@
+{
+ "what": "The faults found in the first version of the lane recorder (tools/lib/recorder.js as it stood at the first run on the multiplier plan, 8 December 2026, 15:50 UTC) by a reader that had no part in writing it, and what the second version does about each.",
+ "how": "After the first version had passed the pilot's pre-registered tests and its author's own battery, a fresh AI agent (Claude) was given the contract, the code, the battery and the fixtures, and nothing of the author's reasoning. It was asked for inputs that reach CERTIFIED or REFUTED where the contract owes REFUSED, for altered records that still pass --check, for departures from a sentence of the contract, and for what a hostile plan could do. It worked read-only and ran its cases from outside the repository. The author then checked each finding against the code and the contract before changing anything.",
+ "counts": {
+  "findings": 18,
+  "confirmedByRunning": 17,
+  "reasonedOnly": 1
+ },
+ "classes": {
+  "verdict": "an input that reached CERTIFIED or REFUTED where REFUSED was owed",
+  "check": "an altered record, or a record in the wrong place, that passed --check",
+  "contract": "a departure from a sentence of the contract",
+  "paths": "what a careless or hostile plan could reach"
+ },
+ "effectOnThePilot": "None of these faults was reached by the pilot's plans: the second version gives every pre-registered item the verdict the first version gave it, and tools/record-recorder-pilot.js compares the two.",
+ "notClosed": [
+  "a forged receipt that says a method met its cap passes --check: the contract states this limit, and such a forgery can only make a refusal",
+  "non-integer numbers are compared as doubles",
+  "symbolic links are not resolved when a path is held inside the repository",
+  "a record and its inputs altered together and consistently pass any check that reads only the record: the anchor for that is the repository's history"
+ ],
+ "kept": {
+  "recorder.js.kept": "tools/lib/recorder.js as it stood at the first run",
+  "record-lane.js.kept": "tools/record-lane.js as it stood at the first run",
+  "multiplier-conjecture-2.json": "the record the first run wrote",
+  "recorder-pilot-1.json": "the pilot's record as first written, from the first version"
+ },
+ "findings": [
+  {
+   "n": 1,
+   "class": "verdict",
+   "fault": "A blocking control with no condition for one method was never read in that method, and the item was CERTIFIED with the control down there.",
+   "confirmed": "by running it",
+   "now": "The loader requires a condition for every method on every control, in the plan and in each revision."
+  },
+  {
+   "n": 2,
+   "class": "verdict",
+   "fault": "An item read in one method only, or a plan with one method, was CERTIFIED on that method alone.",
+   "confirmed": "by running it",
+   "now": "The loader requires at least two methods, and every item is read in every one. Stricter than the contract's table: a lane with one method does not fit the recorder."
+  },
+  {
+   "n": 3,
+   "class": "verdict",
+   "fault": "A revision could change an item or a control into a shape the loader would have refused (an item read in no method was CERTIFIED).",
+   "confirmed": "by running it",
+   "now": "The plan as each revision reads it is held to the same shape as the plan as sealed."
+  },
+  {
+   "n": 4,
+   "class": "verdict",
+   "fault": "Numbers were compared after JSON.parse had rounded them: two different integers past 2^53 agreed, and 1e999 equalled null.",
+   "confirmed": "by running it",
+   "now": "An output, a kept output or a plan that holds an integer past 2^53 or a number out of range is not read: REFUSED for control (rule 3) for a method, REFUSED for data (rule 1) for a kept output, an error for a plan. Non-integers are still compared as doubles, which is listed as a limit."
+  },
+  {
+   "n": 5,
+   "class": "verdict",
+   "fault": "The code read a control field, guards, that the contract does not name; a misspelt or empty list switched the control off.",
+   "confirmed": "by running it",
+   "now": "The field is removed, and a key the contract does not name is an error in a plan, a method, a control, an item, a composed claim or a revision."
+  },
+  {
+   "n": 6,
+   "class": "verdict",
+   "fault": "A cap under half a millisecond was rounded to no cap.",
+   "confirmed": "by running it",
+   "now": "A cap is at least 0.001 s and is never rounded down to zero."
+  },
+  {
+   "n": 7,
+   "class": "verdict",
+   "fault": "REFUTED was written with an empty witness, a null witness, or the first method's witness only.",
+   "confirmed": "by running it",
+   "now": "A method fails an item as registered only when it gives a witness that is not null. When the methods' witnesses differ both are printed. An item whose plan names no witness field is refuted with its decided values, and the record says so."
+  },
+  {
+   "n": 8,
+   "class": "check",
+   "fault": "The record's own stamps were skipped by key name at every depth, so a decided value under a key called finished, started or seconds could be altered and still pass --check.",
+   "confirmed": "by running it",
+   "now": "The stamps are set aside by their exact place in the record and nowhere else."
+  },
+  {
+   "n": 9,
+   "class": "check",
+   "fault": "A record was tied to no path: one record copied over another passed, and --check ran whatever plan file the record named, also one outside the repository.",
+   "confirmed": "by running it",
+   "now": "A record is checked in the place its plan names (a copy elsewhere needs --copy). The plan and every pin must be files of the repository, and nothing is run otherwise."
+  },
+  {
+   "n": 10,
+   "class": "check",
+   "fault": "Under --check the pilot's writer reads the hashes at the seal from the record it is checking.",
+   "confirmed": "by reasoning, not run",
+   "now": "They are compared with git whenever git can show the seal commit. Without git the check says that it copied them."
+  },
+  {
+   "n": 11,
+   "class": "contract",
+   "fault": "A missing kept output or amendments file ended the recorder with an error and no record, where rule 1 owes REFUSED for data.",
+   "confirmed": "by running it",
+   "now": "Both are data faults now: the record is written and every item is REFUSED for data."
+  },
+  {
+   "n": 12,
+   "class": "contract",
+   "fault": "With one method at its cap, the bindings and the agreement of the methods that did finish were not read, so not every reason was written.",
+   "confirmed": "by running it",
+   "now": "Rules 5, 6 and 10 are read on every method that gave a result."
+  },
+  {
+   "n": 13,
+   "class": "contract",
+   "fault": "The command wrote over an existing record without a word, and a flag in the wrong place (plan first, then --check) recorded again.",
+   "confirmed": "by running it",
+   "now": "An existing record is written over only with --replace, and only when it is a record of the same plan; --out never overwrites; every argument is accounted for."
+  },
+  {
+   "n": 14,
+   "class": "contract",
+   "fault": "A revision that carried methods was accepted and ignored.",
+   "confirmed": "by running it",
+   "now": "It is an error. A plan whose method changed after the seal starts at the revision it can assess and says so in that revision's standing, which is what the contract asks for in words."
+  },
+  {
+   "n": 15,
+   "class": "contract",
+   "fault": "An empty list of revisions gave a record with no outcome and exit 0.",
+   "confirmed": "by running it",
+   "now": "A plan has at least one revision."
+  },
+  {
+   "n": 16,
+   "class": "paths",
+   "fault": "The record path was not confined: an absolute path wrote outside the repository, and a plan could name a 1.x record as its own.",
+   "confirmed": "by running it",
+   "now": "The path is inside the repository, and an existing file is written over only when it is a record of the same plan."
+  },
+  {
+   "n": 17,
+   "class": "paths",
+   "fault": "Kept outputs, inputs and amendments files could be read from outside the repository, and their values printed in a refusal's reasons.",
+   "confirmed": "by running it",
+   "now": "All of them are confined to the repository. Symbolic links are not resolved, which is listed as a limit."
+  },
+  {
+   "n": 18,
+   "class": "verdict",
+   "fault": "Raised as a silence of the contract, not as a fault: an agreement on a field that no method reports passed as agreed.",
+   "confirmed": "by running it",
+   "now": "REFUSED for control (rule 6). A misspelt pointer would otherwise be an agreement about nothing."
+  }
+ ]
+}

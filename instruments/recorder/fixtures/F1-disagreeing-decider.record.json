@@ -1,0 +1,181 @@
+{
+ "format": "cert-machine lane record 2",
+ "what": "Fixture F1 of the lane recorder: a disagreeing decider. Method B runs with a PLANTED FAULT (--plant unordered: each pair of elements is counted once, not in both orders).",
+ "laneId": "recorder-fixture-F1",
+ "route": "recheck",
+ "plan": {
+  "file": "instruments/recorder/fixtures/F1-disagreeing-decider.plan.json",
+  "sha256": "00ea782c9aebf1aeb8db4d4e387b9646997427a869541714b60a58897d0dd685",
+  "sealed": {
+   "file": "corpus/recorder-pilot/preregistration.json",
+   "registered": "2026-12-08T15:41:45Z",
+   "claim": "F1"
+  },
+  "revisions": 1,
+  "bothOutcomes": null
+ },
+ "attempt": {
+  "started": "2026-12-08T16:44:25.659Z",
+  "finished": "2026-12-08T16:44:25.754Z",
+  "methods": {
+   "A": {
+    "receipt": {
+     "method": "A",
+     "argv": [
+      "python3",
+      "-I",
+      "instruments/recorder/fixtures/toy-a.py",
+      "--v",
+      "13",
+      "--k",
+      "4",
+      "--lam",
+      "1",
+      "--set",
+      "0,1,3,9"
+     ],
+     "capSeconds": 20,
+     "ended": "finished",
+     "outputSha256": "2d5ae5ef8e09cf715db7111a24a4715f4f425ecfe2e3d8309df237236ed537e9",
+     "receiptSha256": "0c6557e2eeb2f260af41c087798173734bd298c047200b16db394a193d39b5fd"
+    },
+    "seconds": 0.064,
+    "code": [
+     "instruments/recorder/fixtures/toy-a.py"
+    ],
+    "exposure": "written for this fixture in one session, by the author of the other toy decider, from the definition of a difference set; the two share no code and are not independent"
+   },
+   "B": {
+    "receipt": {
+     "method": "B",
+     "argv": [
+      "node",
+      "instruments/recorder/fixtures/toy-b.mjs",
+      "--v",
+      "13",
+      "--k",
+      "4",
+      "--lam",
+      "1",
+      "--set",
+      "0,1,3,9",
+      "--plant",
+      "unordered"
+     ],
+     "capSeconds": 20,
+     "ended": "finished",
+     "outputSha256": "e4442b09d33233c27bfe93c87ff2a18a371fa30975edef9da1b0395a3b52e431",
+     "receiptSha256": "533670c38ebd352de45b0a1d2da59e5f88e7c3069f289021811968a7f307fff7"
+    },
+    "seconds": 0.03,
+    "code": [
+     "instruments/recorder/fixtures/toy-b.mjs"
+    ],
+    "exposure": "written for this fixture in one session, by the author of the other toy decider, from the definition of a difference set; the two share no code and are not independent"
+   }
+  }
+ },
+ "outcomes": [
+  {
+   "revision": 1,
+   "standing": "as registered",
+   "amendments": [],
+   "items": [
+    {
+     "id": "T1",
+     "required": true,
+     "statement": {
+      "text": "{0, 1, 3, 9} is a (13, 4, 1) difference set in Z_13",
+      "source": "stated for this fixture; {0, 1, 3, 9} is the textbook Singer difference set of the projective plane of order 3",
+      "sha256": "ec56f5f4137e7142a9ad67c04ac4580e16a0ce7c4bf9b2d890b6d95a68ae77d5"
+     },
+     "policySha256": "e51c941cb4314eb3a7c378e6126234d49cc6081b4aa66fa5582dba571ff008bc",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "REFUSED",
+     "kind": "control",
+     "rule": 6,
+     "why": [
+      "the methods disagree on /result/isDifferenceSet: true (A) vs false (B)",
+      "the methods disagree on /result/firstBadDifference: null (A) vs {\"d\":4,\"count\":0} (B)",
+      "the methods disagree on /result/differencesCounted: 12 (A) vs 6 (B)",
+      "the methods differ on whether the item holds: holds (A) vs fails (B)"
+     ],
+     "disagreements": [
+      {
+       "at": "/result/isDifferenceSet",
+       "values": {
+        "A": true,
+        "B": false
+       }
+      },
+      {
+       "at": "/result/firstBadDifference",
+       "values": {
+        "A": null,
+        "B": {
+         "d": 4,
+         "count": 0
+        }
+       }
+      },
+      {
+       "at": "/result/differencesCounted",
+       "values": {
+        "A": 12,
+        "B": 6
+       }
+      }
+     ],
+     "decided": {
+      "/result/size": 4,
+      "/result/isDifferenceSet": {
+       "A": true,
+       "B": false
+      },
+      "/result/differencesCounted": {
+       "A": 12,
+       "B": 6
+      }
+     }
+    }
+   ],
+   "controls": [
+    {
+     "id": "c1",
+     "what": "the set with its last element swapped for the least residue outside it is not a difference set",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    }
+   ],
+   "composed": [],
+   "verdicts": {
+    "certified": 0,
+    "refuted": 0,
+    "refused": 1,
+    "refusedByKind": {
+     "control": 1
+    }
+   }
+  }
+ ],
+ "notDecided": [
+  "anything beyond this toy claim: the fixture exists to test the recorder, and its record is not a record of the lab"
+ ],
+ "contract": "instruments/recorder/CONTRACT.md",
+ "replayCommand": "node tools/record-lane.js --check instruments/recorder/fixtures/F1-disagreeing-decider.record.json",
+ "pins": {
+  "corpus/recorder-pilot/preregistration.json": "7d9f66aa7a7544f4f3cc84dec04ba9f381130570b5fec1adea5a5113a910e5c3",
+  "instruments/recorder/fixtures/F1-disagreeing-decider.plan.json": "00ea782c9aebf1aeb8db4d4e387b9646997427a869541714b60a58897d0dd685",
+  "instruments/recorder/fixtures/toy-a.py": "efc0a0f3067f1a2dbcb31e150c5c7218c0d3dc32ed926f8f17e7f08664079490",
+  "instruments/recorder/fixtures/toy-b.mjs": "1dfe431088ad4917eb3396d373eaf64a2cd23daf3050384a9c00a5e2c7eebd9c",
+  "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18",
+  "tools/lib/recorder.js": "e4327fd988d11c3fe22aa5bc50de0c7202ba8a4e7097179a4da6675d2a122df0",
+  "tools/record-lane.js": "5beaa7c380b4efb0ed8fc98ce65550c3aeb9114f933e3b149c9f1561e2514a46"
+ }
+}

@@ -1,0 +1,377 @@
+{
+ "format": "cert-machine lane record 2",
+ "what": "The multiplier-conjecture lane recorded again by the lane recorder, as pilot 1 of cert-machine 2.0: the December 2026 counterexamples (the explicit set of Feng, Kang, Schmidt and Xiang and four members of Kölsch's family), each built from the paper's text by two deciders that share no code and decided in integers. The verdict rule of the lane's pre-registration is transcribed here into a plan, after the results were known: this record tests the recorder, and the lane's first record remains certs/multiplier-conjecture.json.",
+ "laneId": "multiplier-conjecture",
+ "route": "recheck",
+ "plan": {
+  "file": "corpus/recorder-pilot/multiplier.plan.json",
+  "sha256": "b0c3aee019da75eac2f81f7077fdaff4b65d8d3a8411b89016fdfd1b007acba4",
+  "sealed": {
+   "file": "corpus/multiplier-conjecture/preregistration.json",
+   "registered": "2026-12-08T12:17:12Z",
+   "transcribedBy": {
+    "file": "corpus/recorder-pilot/preregistration.json",
+    "registered": "2026-12-08T15:41:45Z",
+    "claim": "P1"
+   }
+  },
+  "revisions": 1,
+  "bothOutcomes": null
+ },
+ "attempt": {
+  "started": "2026-12-08T15:50:37.534Z",
+  "finished": "2026-12-08T15:51:08.571Z",
+  "methods": {
+   "A": {
+    "receipt": {
+     "method": "A",
+     "argv": [
+      "python3",
+      "-I",
+      "instruments/diffset/decide.py"
+     ],
+     "capSeconds": 600,
+     "ended": "finished",
+     "outputSha256": "061abea89290019ee0f59ef6d1628acf102b80fd4bff118b21752b5bf5981441",
+     "receiptSha256": "97d12bb2fd616d40a1654dfbb46c187412a5c35eba3c2029a0d8fbbaa5635ea9"
+    },
+    "seconds": 22.838,
+    "code": [
+     "instruments/diffset/decide.py",
+     "instruments/diffset/count.c"
+    ],
+    "exposure": "instruments/diffset/decide.py, Python standard library (numpy only for the stage-2 difference count, integers throughout), written in the main session from the papers' text",
+    "keptOutput": {
+     "file": "corpus/multiplier-conjecture/decider-A.json",
+     "fresh": "equal outside the volatile keys"
+    }
+   },
+   "B": {
+    "receipt": {
+     "method": "B",
+     "argv": [
+      "node",
+      "instruments/diffset/decide.mjs"
+     ],
+     "capSeconds": 600,
+     "ended": "finished",
+     "outputSha256": "289e488ba2ca1feaccac06bacf9553a6ffc5326f6435676d75739f8c5697cf98",
+     "receiptSha256": "540b61251b5700ee96c5ed70adeda6dda2ed086848c0b5145323abab37c596fd"
+    },
+    "seconds": 8.197,
+    "code": [
+     "instruments/diffset/decide.mjs"
+    ],
+    "exposure": "instruments/diffset/decide.mjs, Node.js, written by a clean-room agent from this pre-registration and the two papers' construction text only, without reading decider A",
+    "keptOutput": {
+     "file": "corpus/multiplier-conjecture/decider-B.json",
+     "fresh": "equal outside the volatile keys"
+    }
+   }
+  }
+ },
+ "outcomes": [
+  {
+   "revision": 1,
+   "standing": "the pre-registration as amended by A1.1 and A1.2; the plan as sealed cannot be assessed here, because A1.1 changed how decider A counts",
+   "amendments": [
+    {
+     "file": "corpus/multiplier-conjecture/amendments.json",
+     "id": "A1.1",
+     "written": "2026-12-08T12:27:00Z",
+     "relativeToResults": "made about 12:20Z, after decider A's stage-1 results and before any stage-2 result; written down here after both deciders had run",
+     "change": "Decider A's stage-2 difference count runs in instruments/diffset/count.c (38 lines of C, compiled with cc -O2 at run time into a temporary file, 64-bit integer counters) instead of numpy, which is not installed on this machine. The rule is unchanged: every one of the k^2 ordered differences is counted exactly in integers and every decision is an integer comparison."
+    },
+    {
+     "file": "corpus/multiplier-conjecture/amendments.json",
+     "id": "A1.2",
+     "written": "2026-12-08T12:27:00Z",
+     "relativeToResults": "after both deciders had run",
+     "change": "The non-generator control is run with two elements: gamma^5 (order 51) and gamma^3 (order 85). gamma^5 generates a subgroup with no element of trace 1, so R is empty, D is empty, and the control fires only trivially. gamma^3 gives |R| = 24 and |D| = 288, which is not a (765, 192, 48) difference set: that control fires on a non-empty set. Both deciders run both elements."
+    }
+   ],
+   "items": [
+    {
+     "id": "E1",
+     "required": true,
+     "statement": {
+      "text": "E1 is an abelian (765, 192, 48) difference set, the prime 2 divides n = 144 and does not divide v, and 2 is not a multiplier of it",
+      "source": {
+       "where": "FKSX, arXiv:2612.09665v1, Section 1 (the explicit set in Z_3^2 x Z_85)",
+       "pdfSha256": "5f3bd1b323d9a64efe39ab695b88c15bf81a11bc02b03f9ff2a4d989c9c790dc"
+      },
+      "sha256": "004c1be2eb5b7da57bbf9d13748eba202d4589f2ce76c8bb7ef4d3999c39613b"
+     },
+     "policySha256": "dcf71a49cbde6de13eb5b034a3c4cc8ae2d6bc5f65fa9fcc1e83b6ef5ca02364",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/v": 765,
+      "/k": 192,
+      "/lambda": 48,
+      "/n": 144,
+      "/l": 2,
+      "/size": 192,
+      "/isDifferenceSet": true,
+      "/hypothesisHolds": true,
+      "/lIsMultiplier": false,
+      "/multipliers": [
+       1,
+       16
+      ]
+     }
+    },
+    {
+     "id": "K(3,2,2)",
+     "required": true,
+     "statement": {
+      "text": "K(3,2,2) is an abelian (765, 192, 48) difference set, the prime 2 divides n = 144 and does not divide v, and 2 is not a multiplier of it",
+      "source": {
+       "where": "Kölsch, arXiv:2612.07668v1, Theorem 10 with (p, r, m) = (3, 2, 2)",
+       "pdfSha256": "5c75445e986aec1e8d4ec68e3f3fc78f9031fb4504fbb270bd66fcb6c3cd415d"
+      },
+      "sha256": "dd2fd584c154d4a1ec68158bb46a26ec48191daa030d1f9a7b6c41ae10cb706d"
+     },
+     "policySha256": "ff3ce0bfdc444d1c7029816089ad86a0c851c007f0661fd6ccc8f46982a4b193",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/v": 765,
+      "/k": 192,
+      "/lambda": 48,
+      "/n": 144,
+      "/l": 2,
+      "/size": 192,
+      "/isDifferenceSet": true,
+      "/hypothesisHolds": true,
+      "/lIsMultiplier": false,
+      "/multipliers": [
+       1,
+       16
+      ]
+     }
+    },
+    {
+     "id": "K(7,2,2)",
+     "required": true,
+     "statement": {
+      "text": "K(7,2,2) is an abelian (28665, 3584, 448) difference set, the prime 2 divides n = 3136 and does not divide v, and 2 is not a multiplier of it",
+      "source": {
+       "where": "Kölsch, Theorem 10 with (p, r, m) = (7, 2, 2)",
+       "pdfSha256": "5c75445e986aec1e8d4ec68e3f3fc78f9031fb4504fbb270bd66fcb6c3cd415d"
+      },
+      "sha256": "ce209eafadd5f6853546786b35cd53d0518734227b16b4009da834b424eeb7c1"
+     },
+     "policySha256": "c07a357bb27d56969c618156fdb9ac625583b8621a838e899ae99e63282c8201",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/v": 28665,
+      "/k": 3584,
+      "/lambda": 448,
+      "/n": 3136,
+      "/l": 2,
+      "/size": 3584,
+      "/isDifferenceSet": true,
+      "/hypothesisHolds": true,
+      "/lIsMultiplier": false,
+      "/multipliers": null
+     }
+    },
+    {
+     "id": "K(3,3,2)",
+     "required": true,
+     "statement": {
+      "text": "K(3,3,2) is an abelian (64260, 19773, 6084) difference set, the prime 13 divides n = 13689 and does not divide v, and 13 is not a multiplier of it",
+      "source": {
+       "where": "Kölsch, Theorem 10 with (p, r, m) = (3, 3, 2)",
+       "pdfSha256": "5c75445e986aec1e8d4ec68e3f3fc78f9031fb4504fbb270bd66fcb6c3cd415d"
+      },
+      "sha256": "0ef1787302fba905b85b34347af15121290d5ec352a4a76d57463a7646ac1edc"
+     },
+     "policySha256": "c31270aea6bfa7ba0244a8ea59c7f5697115e31b8124dc3ebc5aae964c7efca2",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/v": 64260,
+      "/k": 19773,
+      "/lambda": 6084,
+      "/n": 13689,
+      "/l": 13,
+      "/size": 19773,
+      "/isDifferenceSet": true,
+      "/hypothesisHolds": true,
+      "/lIsMultiplier": false,
+      "/multipliers": null
+     }
+    },
+    {
+     "id": "K(3,2,4)",
+     "required": true,
+     "statement": {
+      "text": "K(3,2,4) is an abelian (196605, 49152, 12288) difference set, the prime 2 divides n = 36864 and does not divide v, and 2 is not a multiplier of it",
+      "source": {
+       "where": "Kölsch, Theorem 10 with (p, r, m) = (3, 2, 4)",
+       "pdfSha256": "5c75445e986aec1e8d4ec68e3f3fc78f9031fb4504fbb270bd66fcb6c3cd415d"
+      },
+      "sha256": "54e1c62761c13d4488c5cd4e3abdfecf1b3f19b6d13f35b979e91c8cd905538c"
+     },
+     "policySha256": "728280326df7b032ac41d7c51e16b37de6805369a9ce0c13dc3bde411c745625",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/v": 196605,
+      "/k": 49152,
+      "/lambda": 12288,
+      "/n": 36864,
+      "/l": 2,
+      "/size": 49152,
+      "/isDifferenceSet": true,
+      "/hypothesisHolds": true,
+      "/lIsMultiplier": false,
+      "/multipliers": null
+     }
+    },
+    {
+     "id": "E1 against K(3,2,2)",
+     "required": false,
+     "statement": {
+      "text": "E1 and K(3,2,2) are translates of each other",
+      "source": {
+       "where": "not a claim of either paper; the pre-registration asks how the two (765, 192, 48) sets are related",
+       "file": "corpus/multiplier-conjecture/preregistration.json"
+      },
+      "sha256": "1732fe236095c89af6cc93f2894b7552b8e65c2a4d46b3503a361d56a01cea24"
+     },
+     "policySha256": "7b4d0a27151daac2380bb9117d279b1ad58f4986e4b4dc64f44cc4b37ab8e90e",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "relation": {
+       "A": "translate",
+       "B": "translates"
+      }
+     }
+    }
+   ],
+   "controls": [
+    {
+     "id": "c1",
+     "what": "a mutated E1 (one element swapped for one outside it) fails the difference-set check",
+     "blocking": true,
+     "guards": "every item",
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "c2",
+     "what": "Singer {0,1,3,9} in Z_13 is a (13,4,1) difference set with 3 a multiplier",
+     "blocking": true,
+     "guards": "every item",
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "c3",
+     "what": "2 is not a multiplier of Singer {0,1,3,9} in Z_13",
+     "blocking": true,
+     "guards": "every item",
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "c4",
+     "what": "K(3,2,2) with the non-generator gamma^5 (order 51) is not a (765,192,48) difference set (fires trivially: R and D are empty, amendment A1.2)",
+     "blocking": true,
+     "guards": "every item",
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "c5",
+     "what": "K(3,2,2) with the non-generator gamma^3 (order 85) is not a (765,192,48) difference set (|R| = 24, |D| = 288; amendment A1.2)",
+     "blocking": true,
+     "guards": "every item",
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    }
+   ],
+   "composed": [
+    {
+     "id": "the multiplier conjecture",
+     "statement": "Multiplier conjecture: if D is an abelian (v, k, lambda) difference set of order n = k - lambda, every prime l with l | n and l not dividing v is a (numerical) multiplier of D, i.e. lD = D + g for some g in G.",
+     "rule": "REFUTED when at least one of E1, K(3,2,2), K(7,2,2), K(3,3,2), K(3,2,4) is CERTIFIED",
+     "verdict": "REFUTED",
+     "by": [
+      "E1",
+      "K(3,2,2)",
+      "K(7,2,2)",
+      "K(3,3,2)",
+      "K(3,2,4)"
+     ]
+    }
+   ],
+   "verdicts": {
+    "certified": 6,
+    "refuted": 0,
+    "refused": 0,
+    "refusedByKind": {}
+   }
+  }
+ ],
+ "notDecided": [
+  "FKSX's other four families (McF^c, Sp, Sp^c, Had) and the infinite families as theorems: the papers' proofs are prose and are not decided here",
+  "no Lean certificate: the decisions are exact integer computations in Python, C and JavaScript",
+  "the lane's verdict rule was transcribed into this plan after the results were known; nothing here was decided blind"
+ ],
+ "contract": "instruments/recorder/CONTRACT.md",
+ "replayCommand": "node tools/record-lane.js --check certs/multiplier-conjecture-2.json",
+ "pins": {
+  "corpus/multiplier-conjecture/amendments.json": "90e4c3b5fb3feee71394c78b23bf301dd084265f8218ddcce8d87c4618cf31be",
+  "corpus/multiplier-conjecture/decider-A.json": "83538291f05c22adea1091cce2f3c72ad8d1b3be35fed77bf56fdc89e1d44bf0",
+  "corpus/multiplier-conjecture/decider-B.json": "4d634d793957bec4e93e4766fcdef4134688e19e5718219fb3e21a9620936e5e",
+  "corpus/multiplier-conjecture/preregistration.json": "0601a628411a34afe2cb4e72e40cab9711acd6dfbb9ad29c1ba15f3b56cc4104",
+  "corpus/recorder-pilot/multiplier.plan.json": "b0c3aee019da75eac2f81f7077fdaff4b65d8d3a8411b89016fdfd1b007acba4",
+  "corpus/recorder-pilot/preregistration.json": "7d9f66aa7a7544f4f3cc84dec04ba9f381130570b5fec1adea5a5113a910e5c3",
+  "instruments/diffset/count.c": "929b4b5f8ec90dd3fa2d1f2e7f5aa3c5ce9f1e9a4eddb3681f44c64918642f33",
+  "instruments/diffset/decide.mjs": "71bee066297b300aeeb9ed688599ae6b31908b696295a74a167ccece6d12d56c",
+  "instruments/diffset/decide.py": "8848141c68d992ae24809fc77b4838976c7f8780149281a483415797966d1fe3",
+  "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18",
+  "tools/lib/recorder.js": "2e06c562d9d9c18493b880ea9968ddb4833fe82be25f856f15ee0fe466597cf3",
+  "tools/record-lane.js": "9f65598a7a1f10b1943b8bbaefc5994955abaf09d787221358ba4c3e10b4bb8c"
+ }
+}

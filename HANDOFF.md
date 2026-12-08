@@ -34,10 +34,30 @@ refusal is not a breach: it is recorded" (it said "the record is not written", a
 debt, the 6 of 13 invariants held only by a procedure (I3, I6, I8, I9, I10, I11), and the check prints it on every
 run; a route's specification or a pre-registration may add a restriction and never relax an invariant; the budget of
 45 starts a review instead of capping. His other three picks the same day: "Small claim first", "Add it after pilot
-1", "Go: build pilot 1 now". So, in order, each with a stop rule: **pilot 1 is IN HAND**, a new recorder beside the
-multiplier writer (old bytes untouched) whose test cases are a disagreeing decider, a resource refusal, a real
-falsifier and the unit lane's missed control, with every verdict carrying its statement, policy and plan revision,
-and an intact refusal passing `--check`; then a planted-statement test of intake (research question 1); pilot 2, one
+1", "Go: build pilot 1 now". So, in order, each with a stop rule: **pilot 1 is DONE and RECORDED (8 Dec), no
+page**: a lane recorder beside the 1.x writers (`tools/lib/recorder.js`; `node tools/record-lane.js <plan>`,
+`--replace` to write over a record of the same plan, `--check <record>`; the contract is
+`instruments/recorder/CONTRACT.md`), sealed at 15:41 UTC before a line of it was written
+(`corpus/recorder-pilot/preregistration.json`). Its record is `certs/recorder-pilot-1.json`
+(`node tools/record-recorder-pilot.js --check`, about a minute and a half): 7 of 7 items CERTIFIED, 6 of 6 red
+controls fired. P1: the recorder's record of the multiplier lane, `certs/multiplier-conjecture-2.json`, equals the
+1.x record on the 85 fields compared, on the first run (15:50 UTC) and on the second (16:45 UTC); both are in
+`corpus/recorder-pilot/attempts.json`. P2: the 1.x check still exits 0 and no old byte moved. F1 to F4 are four
+records the 1.x writers cannot write: a disagreeing decider (REFUSED for control), a method that met its cap
+(REFUSED for resources, checked by its receipt and not run again), a false claim (REFUTED with its witness), and the
+unit lane's item D2 from its pinned outputs (REFUSED for control as sealed, CERTIFIED as amended, both printed).
+**The recorder is in its second version.** The first passed all of the above and its author's battery; a fresh
+agent given only the contract and the code then found seventeen faults and one silence of the contract (a plan
+decided by one method, a control never read in one method, integers past 2^53 compared after rounding, an altered
+or misplaced record that passed `--check`, paths outside the repository). None was reached by the pilot's plans and
+no verdict changed; each is now a red control in `instruments/recorder/battery.js` (67 checks, 29 red controls);
+the first version and the list are kept in `corpus/recorder-pilot/attempt-1/`. Three battery rows, two shelf rows.
+Its limits: both lanes had been seen before the seal; F0 to F3 run on toy deciders (F4 reads the unit lane's real
+outputs); one reader found eighteen things, and a second might find more; and no lane's own record is written by
+the recorder yet, so rule I3 stays on the debt list (its check text now says so) and the recorder becomes the
+default only when a second use asks for it. A changed recorder is a new file beside this one (rule I6): the records
+pin its bytes. **Next, on his word:** a
+planted-statement test of intake (research question 1); pilot 2, one
 prospective lane sealed under the new lane plan, now a small finite claim (the Ramsey number of the Petersen graph is
 at least 22, arXiv:2612.06228), with the mathematics and the process clocked apart, and Poiseuille Re_c after the
 pilots as a full lane with three items; pilot 3, one bounded discovery lane through the funnel with an equal-budget
@@ -74,7 +94,8 @@ code, `instruments/promislow/`) under amendment A1.1, which redefines red contro
 results; 5 REFUSED for control under the pre-registration as sealed, whose control 2 cannot fire. A page or a note to
 the authors waits for his word. Neither writer imports `instruments/verdict.js`, and neither can record a refused
 item under the plan in force (rule I3): the unit record's REFUSED for control is printed beside the amended outcome
-by code written for that one case. Pilot 1 is where the general path is built.
+by code written for that one case. Pilot 1 built the general path (`tools/lib/recorder.js`, above); neither lane
+has been moved onto it.
 
 **Done 8 Dec, on his word ("Public now"):** `/reports/qldpc-ibm-exact.html` is LIVE AND LISTED (reports index,
 sitemap, share card): the 376 IBM qcode-discovery codes whose distance IBM's own files mark EXACT, re-decided at proof

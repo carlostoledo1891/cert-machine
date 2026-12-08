@@ -1,0 +1,203 @@
+{
+ "format": "cert-machine lane record 2",
+ "what": "Fixture F4 of the lane recorder: the missed control of the unit lane, on real data. Item D2 of corpus/promislow-unit (the norm identities and Lemma 4 for the three letters) with the lane's red control 2, read from the lane's two pinned decider outputs. The deciders are NOT run in this attempt: each method prints a pinned output. The lane's record remains certs/promislow-unit.json.",
+ "laneId": "recorder-fixture-F4",
+ "route": "recheck",
+ "plan": {
+  "file": "instruments/recorder/fixtures/F4-unit-missed-control.plan.json",
+  "sha256": "e8d747c2ad8df443f69e927668c75238c96571102a7063a6e35c90be2c3ec0dc",
+  "sealed": {
+   "file": "corpus/recorder-pilot/preregistration.json",
+   "registered": "2026-12-08T15:41:45Z",
+   "claim": "F4",
+   "transcribes": {
+    "file": "corpus/promislow-unit/preregistration.json",
+    "registered": "2026-12-08T12:42:00Z"
+   }
+  },
+  "revisions": 2,
+  "bothOutcomes": "the plan has 2 revisions; the outcome under each is printed, the plan as sealed first"
+ },
+ "attempt": {
+  "started": "2026-12-08T16:44:28.098Z",
+  "finished": "2026-12-08T16:44:28.153Z",
+  "methods": {
+   "A": {
+    "receipt": {
+     "method": "A",
+     "argv": [
+      "node",
+      "instruments/recorder/emit.js",
+      "corpus/promislow-unit/decider-A.json"
+     ],
+     "capSeconds": 20,
+     "ended": "finished",
+     "outputSha256": "6a5df9ba6022def0d1fa657766c5e6521f0e1044bb60230d357148a8aa13fe79",
+     "receiptSha256": "1f1050fcdbd4e80e47d7ac9a8cff042ff4e39111eed020ae35b975f46ad73ea1"
+    },
+    "seconds": 0.028,
+    "code": [
+     "instruments/recorder/emit.js"
+    ],
+    "exposure": "the kept output of the unit lane's decider A (instruments/promislow/decide.py, Python), printed; the decider is not run in this attempt"
+   },
+   "B": {
+    "receipt": {
+     "method": "B",
+     "argv": [
+      "node",
+      "instruments/recorder/emit.js",
+      "corpus/promislow-unit/decider-B.json"
+     ],
+     "capSeconds": 20,
+     "ended": "finished",
+     "outputSha256": "e9032e3f7ad8792a3ea7a2e71b0bb100770e1d434bca3c9ed06c8123da2486db",
+     "receiptSha256": "4f80f4e288eb5c498b85fc5728133150195fcbb23ce2216f9a132e92dc58b239"
+    },
+    "seconds": 0.026,
+    "code": [
+     "instruments/recorder/emit.js"
+    ],
+    "exposure": "the kept output of the unit lane's decider B (instruments/promislow/decide.mjs, written clean-room), printed; the decider is not run in this attempt"
+   }
+  }
+ },
+ "outcomes": [
+  {
+   "revision": 1,
+   "standing": "as sealed",
+   "amendments": [],
+   "items": [
+    {
+     "id": "D2",
+     "required": true,
+     "statement": {
+      "text": "for each of A1, A2, B: N+ N- = N- N+ = F^8 exactly in Z[P] (equation (4)), and Lemma 4 (a), (b), (c) for the six signed letters, by exact expansion.",
+      "source": {
+       "file": "corpus/promislow-unit/preregistration.json",
+       "field": "decided / D2 the letters"
+      },
+      "sha256": "1fb5e5c8fcf2f9e7bdb69423ffd23d5df0315cc94ccc1e0d86baaf8cc9232153"
+     },
+     "policySha256": "7c09730a236e7c2151446b787be1e2fba447f21e16cde88f7e78d1ee76a224bc",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "REFUSED",
+     "kind": "control",
+     "rule": 7,
+     "why": [
+      "control c2 did not fire in A and B: as registered: a letter built with one phase changed (c2 = v0^-1 replaced by -v0^-1) must fail N+ N- = F^8"
+     ],
+     "decided": {
+      "/A1/NplusNminusEqualsF8": true,
+      "/A1/NminusNplusEqualsF8": true,
+      "/A2/NplusNminusEqualsF8": true,
+      "/A2/NminusNplusEqualsF8": true,
+      "/B/NplusNminusEqualsF8": true,
+      "/B/NminusNplusEqualsF8": true
+     }
+    }
+   ],
+   "controls": [
+    {
+     "id": "c2",
+     "what": "as registered: a letter built with one phase changed (c2 = v0^-1 replaced by -v0^-1) must fail N+ N- = F^8",
+     "blocking": true,
+     "fired": {
+      "A": false,
+      "B": false
+     }
+    }
+   ],
+   "composed": [],
+   "verdicts": {
+    "certified": 0,
+    "refuted": 0,
+    "refused": 1,
+    "refusedByKind": {
+     "control": 1
+    }
+   }
+  },
+  {
+   "revision": 2,
+   "standing": "as amended by A1.1, which was written after the results",
+   "amendments": [
+    {
+     "file": "corpus/promislow-unit/amendments.json",
+     "id": "A1.1",
+     "written": "2026-12-08T14:37:45Z",
+     "relativeToResults": "After the results, and after the change to decider A that it describes. The order on 2026-12-08 (UTC): the two deciders first ran at about 13:02 (A) and 13:07 (B), by their output files, and were compared on D1 to D5; decider B's output showed that the control as worded cannot fire, and decider A reported it as not fired. At 14:03 decider A's control 2 was changed and both deciders were run again (the kept outputs decider-A.json and decider-B.json in this folder): the redefined control fired in both, for each of A1, A2 and B, and the product as worded held in both. The amendment was first written after that, at 14:07:50, and its reason corrected at 14:08:09 (it had called Phi_m(t) central). The present text was written at the time above, after the record had been written once (14:31, 5 CERTIFIED), to state this order exactly; the change is the same in substance in all three texts. It is not a rule fixed before the rows it governs: it was written knowing that the redefined control fires in both deciders.",
+     "change": "Red control 2 is redefined. The letter is built from the phases with c2 = v0^-1 replaced by -v0^-1, and the control fires when the N+ of the changed phases times the ORIGINAL N- (the N- of Section 3.2's phases) is not F^8, in either order, for each of A1, A2 and B. The computation as worded, with N+ and N- both built from the changed phases, is kept and reported beside it; it is expected to hold, and it counts neither as firing nor as failing. Nothing else in the pre-registration changes: the decided items D1 to D5, the other five controls and the verdict rule stand as registered."
+    }
+   ],
+   "items": [
+    {
+     "id": "D2",
+     "required": true,
+     "statement": {
+      "text": "for each of A1, A2, B: N+ N- = N- N+ = F^8 exactly in Z[P] (equation (4)), and Lemma 4 (a), (b), (c) for the six signed letters, by exact expansion.",
+      "source": {
+       "file": "corpus/promislow-unit/preregistration.json",
+       "field": "decided / D2 the letters"
+      },
+      "sha256": "1fb5e5c8fcf2f9e7bdb69423ffd23d5df0315cc94ccc1e0d86baaf8cc9232153"
+     },
+     "policySha256": "7c09730a236e7c2151446b787be1e2fba447f21e16cde88f7e78d1ee76a224bc",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/A1/NplusNminusEqualsF8": true,
+      "/A1/NminusNplusEqualsF8": true,
+      "/A2/NplusNminusEqualsF8": true,
+      "/A2/NminusNplusEqualsF8": true,
+      "/B/NplusNminusEqualsF8": true,
+      "/B/NminusNplusEqualsF8": true
+     }
+    }
+   ],
+   "controls": [
+    {
+     "id": "c2",
+     "what": "as amended by A1.1: for each of A1, A2 and B, the changed N+ against the original N- is not F^8 in either order, and the decider's own flag says the control fired",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    }
+   ],
+   "composed": [],
+   "verdicts": {
+    "certified": 1,
+    "refuted": 0,
+    "refused": 0,
+    "refusedByKind": {}
+   }
+  }
+ ],
+ "notDecided": [
+  "the other four items of the unit lane (D1, D3, D4, D5) and its other five red controls: they are in certs/promislow-unit.json",
+  "whether the deciders still give these outputs: this attempt prints the pinned outputs and does not run them; tools/record-promislow-unit.js --check does"
+ ],
+ "contract": "instruments/recorder/CONTRACT.md",
+ "replayCommand": "node tools/record-lane.js --check instruments/recorder/fixtures/F4-unit-missed-control.record.json",
+ "pins": {
+  "corpus/promislow-unit/amendments.json": "a747bef0b380d3a5be38e645d221da3b4f88177cd59ba6309bb2a37aeadd112a",
+  "corpus/promislow-unit/decider-A.json": "c1dcac9137a65872312fc5fbbc92d54a055aa9c56cf5052a25e1cdf390c811f2",
+  "corpus/promislow-unit/decider-B.json": "255173646453a07806ac883931c8847f41dd0eff29c44b5a13cf80d603c6c216",
+  "corpus/promislow-unit/preregistration.json": "22e58eb3ce2b15f493bd215c94bd523f9563b186b8740fd30a16f72e9b1a2837",
+  "corpus/recorder-pilot/preregistration.json": "7d9f66aa7a7544f4f3cc84dec04ba9f381130570b5fec1adea5a5113a910e5c3",
+  "instruments/recorder/emit.js": "2f67a987d8725aacf32d36f9e560413588d4162be0a4d8a7d899b1a199159b08",
+  "instruments/recorder/fixtures/F4-unit-missed-control.plan.json": "e8d747c2ad8df443f69e927668c75238c96571102a7063a6e35c90be2c3ec0dc",
+  "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18",
+  "tools/lib/recorder.js": "e4327fd988d11c3fe22aa5bc50de0c7202ba8a4e7097179a4da6675d2a122df0",
+  "tools/record-lane.js": "5beaa7c380b4efb0ed8fc98ce65550c3aeb9114f933e3b149c9f1561e2514a46"
+ }
+}

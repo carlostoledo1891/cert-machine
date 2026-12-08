@@ -1,0 +1,363 @@
+'use strict';
+/* tools/lib/recorder.js — THE LANE RECORDER (cert-machine 2.0, pilot 1, 8 December 2026).
+
+   WHY. Each 1.x record writer carries its own copy of five steps: run the deciders, compare each run with its kept
+   output, compare the deciders with each other, read the controls, write the record. The newest of them exits
+   without a record when its two deciders disagree, which is when a refusal is owed (rule I3). This module does the
+   five steps for any lane whose plan it can read, and it can always write the refusal.
+
+   THE CONTRACT is instruments/recorder/CONTRACT.md: the plan's fields, the eleven ordered rules that give an item
+   its verdict, what each verdict carries, and what --check does. This file implements that text and nothing else.
+
+   WHAT IT IS NOT. It does not decide: the deciders decide, the plan says how their outputs combine, and this module
+   applies the plan with exact comparisons of JSON values. It runs no claimant's program (rule I10).
+
+   exports: loadPlan, record(planFile, opts) -> the record object, check(recordFile) -> { failures },
+            and the pieces the battery tests (get, holds, diff, stable, assess).                                    */
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { spawnSync } = require('child_process');
+const V = require('../../instruments/verdict');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const PLAN_FORMAT = 'cert-machine lane plan 2';
+const RECORD_FORMAT = 'cert-machine lane record 2';
+const KINDS = ['resources', 'statement', 'data', 'control', 'fidelity'];
+const MODULES = ['tools/lib/recorder.js', 'tools/record-lane.js', 'instruments/verdict.js'];
+/* stamps of the record itself: they may differ between a record and its re-derivation, nothing else may */
+const STAMPS = ['seconds', 'started', 'finished', 'stderrTail'];
+
+class PlanError extends Error {}
+
+const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+const abs = (rel) => path.join(ROOT, rel);
+const shaFile = (rel) => sha256(fs.readFileSync(abs(rel)));
+const readJson = (rel) => JSON.parse(fs.readFileSync(abs(rel), 'utf8'));
+
+/* a value with its keys sorted and the volatile keys dropped: the only form two values are compared in */
+function stable(v, volatile) {
+  if (Array.isArray(v)) return v.map((x) => stable(x, volatile));
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k of Object.keys(v).sort()) if (!volatile.has(k)) o[k] = stable(v[k], volatile);
+    return o;
+  }
+  return v;
+}
+const NONE = new Set();
+const canon = (v, volatile) => JSON.stringify(stable(v, volatile || NONE));
+const show = (v) => { const t = JSON.stringify(v); return t === undefined ? 'absent' : t.length > 200 ? t.slice(0, 200) + '...' : t; };
+
+/* where two values differ, as pointers; at most 20 are listed */
+function diff(a, b, volatile, at, out) {
+  at = at || ''; out = out || [];
+  if (out.length >= 20) return out;
+  if (a && b && typeof a === 'object' && typeof b === 'object' && Array.isArray(a) === Array.isArray(b)) {
+    const keys = Array.isArray(a) ? Array.from({ length: Math.max(a.length, b.length) }, (_, i) => i) : [...new Set([...Object.keys(a), ...Object.keys(b)])].sort();
+    for (const k of keys) if (!volatile.has(String(k))) diff(a[k], b[k], volatile, at + '/' + String(k).replace(/~/g, '~0').replace(/\//g, '~1'), out);
+  } else if (canon(a, volatile) !== canon(b, volatile)) out.push(at + ': ' + show(a) + ' vs ' + show(b));
+  return out;
+}
+
+/* a JSON pointer (RFC 6901) into a value; undefined when the path does not exist */
+function get(value, pointer) {
+  if (pointer === '') return value;
+  if (typeof pointer !== 'string' || pointer[0] !== '/') throw new PlanError('not a JSON pointer: ' + JSON.stringify(pointer));
+  let v = value;
+  for (const raw of pointer.slice(1).split('/')) {
+    if (v === null || typeof v !== 'object') return undefined;
+    const k = raw.replace(/~1/g, '/').replace(/~0/g, '~');
+    if (!Object.prototype.hasOwnProperty.call(v, k)) return undefined;
+    v = v[k];
+  }
+  return v;
+}
+
+/* a condition of the plan against one value: [pointer, '=', x], [pointer, '!=', x], { all: [...] }, { any: [...] }.
+   An absent value equals nothing, so '=' is false on it and '!=' is false on it too: absence never satisfies. */
+function holds(cond, value) {
+  if (Array.isArray(cond)) {
+    const [pointer, op, expected] = cond;
+    if (cond.length !== 3 || (op !== '=' && op !== '!=')) throw new PlanError('a condition is [pointer, "=" or "!=", value]: ' + JSON.stringify(cond));
+    const got = get(value, pointer);
+    if (got === undefined) return false;
+    const same = canon(got) === canon(expected);
+    return op === '=' ? same : !same;
+  }
+  if (cond && Array.isArray(cond.all)) return cond.all.every((c) => holds(c, value));
+  if (cond && Array.isArray(cond.any)) return cond.any.some((c) => holds(c, value));
+  throw new PlanError('not a condition: ' + JSON.stringify(cond));
+}
+
+/* ── the plan ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+function loadPlan(planFile) {
+  const rel = path.relative(ROOT, path.resolve(ROOT, planFile));
+  let plan;
+  try { plan = readJson(rel); } catch (e) { throw new PlanError('cannot read the plan ' + rel + ': ' + e.message); }
+  const need = (ok, what) => { if (!ok) throw new PlanError(rel + ': ' + what); };
+  need(plan.format === PLAN_FORMAT, 'format is not "' + PLAN_FORMAT + '"');
+  for (const k of ['laneId', 'route', 'what', 'record']) need(typeof plan[k] === 'string' && plan[k], 'missing ' + k);
+  need(plan.methods && Object.keys(plan.methods).length >= 1, 'no methods');
+  for (const [name, m] of Object.entries(plan.methods)) {
+    need(Array.isArray(m.run) && m.run.length >= 1, 'method ' + name + ' has no run command');
+    need(Number.isFinite(m.capSeconds) && m.capSeconds > 0, 'method ' + name + ' has no capSeconds');
+    need(Array.isArray(m.code) && m.code.length >= 1, 'method ' + name + ' lists no code file');
+  }
+  need(Array.isArray(plan.items) && plan.items.length >= 1, 'no items');
+  const ids = new Set();
+  for (const it of plan.items) {
+    need(typeof it.id === 'string' && it.id && !ids.has(it.id), 'an item has no id, or a repeated one');
+    ids.add(it.id);
+    need(it.statement && typeof it.statement.text === 'string' && it.statement.text && it.statement.source, 'item ' + it.id + ' has no statement with its source');
+    need(it.at && Object.keys(it.at).every((m) => plan.methods[m]) && Object.keys(it.at).length >= 1, 'item ' + it.id + ': "at" names no method, or an unknown one');
+    need(it.holds && it.fails, 'item ' + it.id + ' needs both a holds and a fails condition');
+  }
+  const cids = new Set();
+  for (const c of plan.controls || []) {
+    need(typeof c.id === 'string' && c.id && !cids.has(c.id), 'a control has no id, or a repeated one');
+    cids.add(c.id);
+    need(typeof c.what === 'string' && c.fires && Object.keys(c.fires).every((m) => plan.methods[m]), 'control ' + c.id + ' needs what and fires per method');
+  }
+  const revs = plan.revisions || [{ revision: 1, standing: 'as registered' }];
+  revs.forEach((r, i) => need(r.revision === i + 1 && typeof r.standing === 'string', 'revisions are numbered from 1 in order, each with its standing'));
+  return { plan, file: rel, sha256: shaFile(rel), revisions: revs, volatile: new Set(plan.volatile || []) };
+}
+
+/* the plan as one revision reads it: later revisions replace a control's or an item's fields by id */
+function planAt(loaded, revision) {
+  const controls = (loaded.plan.controls || []).map((c) => Object.assign({}, c));
+  const items = loaded.plan.items.map((it) => Object.assign({}, it));
+  for (const r of loaded.revisions.filter((x) => x.revision <= revision)) {
+    for (const [id, over] of Object.entries(r.controls || {})) {
+      const c = controls.find((x) => x.id === id);
+      if (!c) throw new PlanError('revision ' + r.revision + ' changes an unknown control ' + id);
+      Object.assign(c, over);
+    }
+    for (const [id, over] of Object.entries(r.items || {})) {
+      const it = items.find((x) => x.id === id);
+      if (!it) throw new PlanError('revision ' + r.revision + ' changes an unknown item ' + id);
+      Object.assign(it, over);
+    }
+  }
+  return { controls, items };
+}
+
+/* an amendment named by a revision, copied from its pinned file with its own words on what had been seen */
+function amendmentOf(ref) {
+  const all = readJson(ref.file).amendments || [];
+  const a = all.find((x) => x.id === ref.id);
+  if (!a) throw new PlanError(ref.file + ' has no amendment ' + ref.id);
+  return { file: ref.file, id: a.id, written: a.written || null, relativeToResults: a.relativeToResults || 'not stated by the amendment', change: a.change || null };
+}
+
+/* ── one method, one receipt ──────────────────────────────────────────────────────────────────────────────────── */
+function sealReceipt(r) { const o = Object.assign({}, r); delete o.receiptSha256; r.receiptSha256 = sha256(canon(o, new Set(STAMPS))); return r; }
+
+function runMethod(loaded, name) {
+  const m = loaded.plan.methods[name];
+  const t0 = Date.now();
+  const r = spawnSync(m.run[0], m.run.slice(1), { cwd: ROOT, maxBuffer: 256 << 20, timeout: Math.round(m.capSeconds * 1000), killSignal: 'SIGKILL', stdio: ['ignore', 'pipe', 'pipe'] });
+  const seconds = (Date.now() - t0) / 1000;
+  const receipt = { method: name, argv: m.run, capSeconds: m.capSeconds };
+  if (r.error && r.error.code === 'ENOENT') throw new PlanError('method ' + name + ': command not found: ' + m.run[0]);
+  if (r.error && r.error.code === 'ETIMEDOUT') return { receipt: sealReceipt(Object.assign(receipt, { ended: 'cap met', elapsedSeconds: seconds })), seconds };
+  const tail = (r.stderr || Buffer.alloc(0)).toString('utf8').slice(-400);
+  if (r.error || r.status !== 0) return { receipt: sealReceipt(Object.assign(receipt, { ended: 'no result', exit: r.status, signal: r.signal || null, reason: r.error ? String(r.error.code || r.error.message) : 'exit status ' + r.status })), seconds, stderrTail: tail };
+  let result;
+  try { result = JSON.parse(r.stdout.toString('utf8')); } catch (e) { return { receipt: sealReceipt(Object.assign(receipt, { ended: 'no result', exit: 0, signal: null, reason: 'the output is not JSON' })), seconds, stderrTail: tail }; }
+  return { receipt: sealReceipt(Object.assign(receipt, { ended: 'finished', outputSha256: sha256(canon(result, loaded.volatile)) })), seconds, result };
+}
+
+/* a receipt read back from a record: is it the receipt of a cap met under this plan, unaltered? */
+function capReceiptFaults(loaded, name, receipt) {
+  const m = loaded.plan.methods[name], bad = [];
+  if (!receipt || receipt.ended !== 'cap met') return ['not a receipt of a cap met'];
+  const o = Object.assign({}, receipt); delete o.receiptSha256;
+  if (sha256(canon(o, new Set(STAMPS))) !== receipt.receiptSha256) bad.push('the receipt of method ' + name + ' does not hash as written');
+  if (receipt.capSeconds !== m.capSeconds) bad.push('the receipt of method ' + name + ' names a cap of ' + receipt.capSeconds + ' s, the plan says ' + m.capSeconds + ' s');
+  if (!(receipt.elapsedSeconds >= m.capSeconds)) bad.push('the receipt of method ' + name + ' says it ended after ' + receipt.elapsedSeconds + ' s, before its cap');
+  if (canon(receipt.argv) !== canon(m.run)) bad.push('the receipt of method ' + name + ' names another command than the plan');
+  return bad;
+}
+
+/* a condition written once for every method, or once per method when their outputs name things differently */
+const condOf = (c, n) => (c && !Array.isArray(c) && !c.all && !c.any && Object.prototype.hasOwnProperty.call(c, n) ? c[n] : c);
+
+/* ── the eleven rules ─────────────────────────────────────────────────────────────────────────────────────────── */
+function assess(loaded, revision, runs, dataFaults) {
+  const { controls, items } = planAt(loaded, revision);
+  const names = Object.keys(loaded.plan.methods);
+  const kept = {};
+  for (const n of names) {
+    const m = loaded.plan.methods[n];
+    kept[n] = m.kept && runs[n].result !== undefined ? diff(runs[n].result, readJson(m.kept), loaded.volatile) : null;
+  }
+  const controlRows = controls.map((c) => {
+    const fired = {};
+    for (const [n, cond] of Object.entries(c.fires)) fired[n] = runs[n].result === undefined ? null : holds(cond, runs[n].result);
+    return { id: c.id, what: c.what, blocking: c.blocking !== false, guards: c.guards || 'every item', fired };
+  });
+  const out = [];
+  for (const it of items) {
+    const ms = Object.keys(it.at);
+    const reasons = [];                                        // [rule, kind, sentence], every one that applies
+    for (const f of dataFaults) reasons.push([1, 'data', f]);
+    for (const n of ms) {
+      const rc = runs[n].receipt;
+      if (rc.ended === 'cap met') reasons.push([2, 'resources', 'method ' + n + ' met its cap of ' + rc.capSeconds + ' s and gave no result']);
+      else if (rc.ended !== 'finished') reasons.push([3, 'control', 'method ' + n + ' ended without a result (' + rc.reason + ')']);
+      else if (kept[n] && kept[n].length) reasons.push([4, 'control', 'the fresh run of method ' + n + ' differs from its kept output ' + loaded.plan.methods[n].kept + ' at ' + kept[n].slice(0, 4).join('; ')]);
+    }
+    const ready = ms.every((n) => runs[n].result !== undefined);
+    const base = {}, decided = {}, disagreements = [];
+    let truth = null;
+    if (ready) {
+      for (const n of ms) base[n] = get(runs[n].result, it.at[n]);
+      for (const cond of it.bind || []) for (const n of ms) if (!holds(cond, base[n])) reasons.push([5, 'statement', 'method ' + n + ' reports ' + cond[0] + ' = ' + show(get(base[n], cond[0])) + ', the claim binds it to ' + show(cond[2])]);
+      for (const p of it.agree || []) {
+        const vals = ms.map((n) => get(base[n], p));
+        if (vals.some((v) => canon(v) !== canon(vals[0]))) {
+          disagreements.push({ at: p, values: Object.fromEntries(ms.map((n, i) => [n, vals[i] === undefined ? null : vals[i]])) });
+          reasons.push([6, 'control', 'the methods disagree on ' + p + ': ' + ms.map((n, i) => show(vals[i]) + ' (' + n + ')').join(' vs ')]);
+        }
+      }
+    }
+    for (const c of controlRows) {
+      if (!c.blocking || (Array.isArray(c.guards) && !c.guards.includes(it.id))) continue;
+      const down = Object.entries(c.fired).filter(([, f]) => f === false).map(([n]) => n);
+      const unread = Object.entries(c.fired).filter(([, f]) => f === null).map(([n]) => n);
+      if (down.length) reasons.push([7, 'control', 'control ' + c.id + ' did not fire in ' + down.join(' and ') + ': ' + c.what]);
+      if (unread.length) reasons.push([7, 'control', 'control ' + c.id + ' has no reading in ' + unread.join(' and ') + ', which gave no result: ' + c.what]);
+    }
+    if (ready) {
+      truth = Object.fromEntries(ms.map((n) => [n, { holds: holds(condOf(it.holds, n), base[n]), fails: holds(condOf(it.fails, n), base[n]) }]));
+      const allHold = ms.every((n) => truth[n].holds && !truth[n].fails), allFail = ms.every((n) => truth[n].fails && !truth[n].holds);
+      if (!allHold && !allFail) {
+        const same = ms.every((n) => truth[n].holds === truth[ms[0]].holds && truth[n].fails === truth[ms[0]].fails);
+        if (!same) reasons.push([10, 'control', 'the methods differ on whether the item holds: ' + ms.map((n) => (truth[n].holds ? 'holds' : truth[n].fails ? 'fails' : 'neither') + ' (' + n + ')').join(' vs ')]);
+        else reasons.push([11, 'statement', 'the decided values fit neither the item as registered nor its registered failure']);
+      }
+      for (const p of it.keep || []) {
+        const vals = ms.map((n) => get(base[n], p));
+        decided[p] = vals.every((v) => canon(v) === canon(vals[0])) ? (vals[0] === undefined ? null : vals[0]) : Object.fromEntries(ms.map((n, i) => [n, vals[i] === undefined ? null : vals[i]]));
+      }
+      /* a value the methods name differently: printed per method, under one name */
+      for (const [name, where] of Object.entries(it.keepAs || {})) decided[name] = Object.fromEntries(ms.map((n) => [n, get(base[n], where[n]) === undefined ? null : get(base[n], where[n])]));
+    }
+    reasons.sort((a, b) => a[0] - b[0]);
+    const row = {
+      id: it.id, required: it.required !== false,
+      statement: { text: it.statement.text, source: it.statement.source, sha256: sha256(canon(it.statement)) },
+      policySha256: sha256(canon({ at: it.at, bind: it.bind || [], agree: it.agree || [], holds: it.holds, fails: it.fails, keep: it.keep || [], keepAs: it.keepAs || {} })),
+      methods: ms,
+    };
+    if (reasons.length) {
+      row.verdict = V.REFUSED; row.kind = reasons[0][1]; row.rule = reasons[0][0];
+      row.why = reasons.map((r) => r[2]);
+      if (disagreements.length) row.disagreements = disagreements;
+    } else if (ms.every((n) => truth[n].holds)) {
+      row.verdict = V.CERTIFIED; row.rule = 8;
+    } else {
+      row.verdict = V.REFUTED; row.rule = 9;
+      row.witness = Object.fromEntries((it.witness || []).map((p) => [p, get(base[ms[0]], p) === undefined ? null : get(base[ms[0]], p)]));
+    }
+    V.assertVerdict(row.verdict, 'the recorder');
+    if (row.kind && !KINDS.includes(row.kind)) throw new Error('recorder: unknown refusal kind ' + row.kind);
+    if (ready) row.decided = decided;
+    out.push(row);
+  }
+  /* claims that follow from the items, each with its own row */
+  const composed = (loaded.plan.composed || []).map((c) => {
+    const by = (c.refutedIfAnyCertified || []).filter((id) => (out.find((r) => r.id === id) || {}).verdict === V.CERTIFIED);
+    const row = { id: c.id, statement: c.statement, rule: 'REFUTED when at least one of ' + (c.refutedIfAnyCertified || []).join(', ') + ' is CERTIFIED' };
+    if (by.length) { row.verdict = V.REFUTED; row.by = by; }
+    else { row.verdict = V.REFUSED; row.kind = (out.find((r) => r.verdict === V.REFUSED) || {}).kind || 'statement'; row.why = ['not decided here: none of the listed items is CERTIFIED']; }
+    return row;
+  });
+  const count = (w) => out.filter((r) => r.verdict === w).length;
+  const byKind = {};
+  for (const r of out) if (r.verdict === V.REFUSED) byKind[r.kind] = (byKind[r.kind] || 0) + 1;
+  return { items: out, controls: controlRows, composed, verdicts: { certified: count(V.CERTIFIED), refuted: count(V.REFUTED), refused: count(V.REFUSED), refusedByKind: byKind } };
+}
+
+/* ── the record ───────────────────────────────────────────────────────────────────────────────────────────────── */
+function pinsOf(loaded) {
+  const files = new Set([loaded.file, ...MODULES]);
+  for (const i of loaded.plan.inputs || []) files.add(typeof i === 'string' ? i : i.path);
+  for (const m of Object.values(loaded.plan.methods)) { for (const c of m.code) files.add(c); if (m.kept) files.add(m.kept); }
+  for (const r of loaded.revisions) for (const a of r.amendments || (r.amendment ? [r.amendment] : [])) files.add(a.file);
+  return [...files].sort();
+}
+
+/* build the record from the plan and one set of runs; `stamp` carries the times of this attempt */
+function build(loaded, runs, stamp) {
+  const dataFaults = [];
+  const pins = {};
+  for (const f of pinsOf(loaded)) {
+    if (!fs.existsSync(abs(f))) { dataFaults.push('the pinned input ' + f + ' is missing'); pins[f] = null; continue; }
+    pins[f] = shaFile(f);
+  }
+  for (const i of loaded.plan.inputs || []) if (typeof i === 'object' && i.sha256 && pins[i.path] !== i.sha256) dataFaults.push('the input ' + i.path + ' does not have the sha256 the plan states');
+  const methods = {};
+  for (const [n, m] of Object.entries(loaded.plan.methods)) {
+    const run = runs[n];
+    methods[n] = { receipt: run.receipt, seconds: run.seconds, code: m.code, exposure: m.exposure || 'not stated' };
+    if (m.kept) methods[n].keptOutput = { file: m.kept, fresh: run.result === undefined ? 'no fresh result to compare' : (diff(run.result, readJson(m.kept), loaded.volatile).length ? 'differs' : 'equal outside the volatile keys') };
+    if (run.stderrTail) methods[n].stderrTail = run.stderrTail;
+  }
+  const outcomes = loaded.revisions.map((r) => Object.assign({ revision: r.revision, standing: r.standing,
+    amendments: (r.amendments || (r.amendment ? [r.amendment] : [])).map(amendmentOf) }, assess(loaded, r.revision, runs, dataFaults)));
+  return {
+    format: RECORD_FORMAT,
+    what: loaded.plan.what,
+    laneId: loaded.plan.laneId, route: loaded.plan.route,
+    plan: { file: loaded.file, sha256: loaded.sha256, sealed: loaded.plan.sealed || null, revisions: loaded.revisions.length,
+      bothOutcomes: loaded.revisions.length > 1 ? 'the plan has ' + loaded.revisions.length + ' revisions; the outcome under each is printed, the plan as sealed first' : null },
+    attempt: { started: stamp.started, finished: stamp.finished, methods },
+    outcomes,
+    notDecided: loaded.plan.notDecided || [],
+    contract: 'instruments/recorder/CONTRACT.md',
+    replayCommand: 'node tools/record-lane.js --check ' + loaded.plan.record,
+    pins,
+  };
+}
+
+/* run every method and write nothing: the record object */
+function record(planFile) {
+  const loaded = loadPlan(planFile);
+  const started = new Date().toISOString();
+  const runs = {};
+  for (const n of Object.keys(loaded.plan.methods)) runs[n] = runMethod(loaded, n);
+  return { loaded, record: build(loaded, runs, { started, finished: new Date().toISOString() }) };
+}
+
+/* is the record on disk intact? pins, then re-derivation; a method that met its cap is checked by its receipt */
+function check(recordFile) {
+  const failures = [];
+  let rec;
+  try { rec = JSON.parse(fs.readFileSync(path.resolve(ROOT, recordFile), 'utf8')); } catch (e) { return { failures: ['cannot read the record: ' + e.message] }; }
+  if (rec.format !== RECORD_FORMAT || !rec.plan || !rec.pins || !rec.attempt) return { failures: ['not a "' + RECORD_FORMAT + '"'] };
+  for (const [f, h] of Object.entries(rec.pins)) {
+    if (h === null) continue;                                  // recorded as missing; the re-derivation must find it missing too
+    if (!fs.existsSync(abs(f))) failures.push('pinned file missing: ' + f);
+    else if (shaFile(f) !== h) failures.push('pin mismatch: ' + f + ' no longer has the sha256 the record pins');
+  }
+  let loaded;
+  try { loaded = loadPlan(rec.plan.file); } catch (e) { return { failures: failures.concat(e.message) }; }
+  const runs = {}, notRun = [];
+  for (const n of Object.keys(loaded.plan.methods)) {
+    const was = ((rec.attempt.methods || {})[n] || {}).receipt;
+    if (was && was.ended === 'cap met') {
+      failures.push(...capReceiptFaults(loaded, n, was));
+      runs[n] = { receipt: was, seconds: null };
+      notRun.push(n);
+    } else runs[n] = runMethod(loaded, n);
+  }
+  const fresh = build(loaded, runs, { started: null, finished: null });
+  const d = diff(fresh, rec, new Set(STAMPS));
+  for (const x of d) failures.push('the record differs from its re-derivation at ' + x);
+  return { failures, record: rec, checkedByReceipt: notRun };
+}
+
+module.exports = { ROOT, PLAN_FORMAT, RECORD_FORMAT, KINDS, MODULES, STAMPS, PlanError, sha256, stable, canon, diff, get, holds, loadPlan, planAt, assess, build, record, check };

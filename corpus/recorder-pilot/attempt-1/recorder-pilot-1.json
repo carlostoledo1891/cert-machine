@@ -1,0 +1,378 @@
+{
+ "what": "Pilot 1 of cert-machine 2.0: a lane recorder beside the 1.x record writers (tools/lib/recorder.js, tools/record-lane.js, the contract instruments/recorder/CONTRACT.md). It is tested for compatibility on the multiplier lane and on five fixtures, four of them records the 1.x writers cannot write. Written by tools/record-recorder-pilot.js.",
+ "preregistered": {
+  "file": "corpus/recorder-pilot/preregistration.json",
+  "registered": "2026-12-08T15:41:45Z",
+  "sealCommit": "88e59312",
+  "alreadySeen": "The 1.x record of the multiplier lane (certs/multiplier-conjecture.json), both deciders' kept outputs, and the unit lane's record with both of its outcomes (certs/promislow-unit.json) were all seen before this seal. The pilot tests compatibility, not prospective blindness. No line of the recorder is written and no run of it has happened."
+ },
+ "verdictRule": "P1 and P2 are CERTIFIED when every compared field is equal and the old check exits 0 with no old byte changed; REFUTED when a compared field differs or an old byte changed; REFUSED when a comparison could not be made. F0 to F4 are CERTIFIED when the recorder writes the expected verdict and kind and the intact record passes its own --check; REFUTED otherwise. A red control that does not fire makes every item REFUSED for control.",
+ "items": [
+  {
+   "id": "P1",
+   "statement": "The record the recorder writes for the multiplier lane, from the plan corpus/recorder-pilot/multiplier.plan.json and fresh runs of both deciders, agrees with certs/multiplier-conjecture.json on: (a) for each of the five objects E1, K(3,2,2), K(7,2,2), K(3,3,2), K(3,2,4): the verdict, the claimed v, k, lambda, n and l, and the decided size, isDifferenceSet, hypothesisHolds, lIsMultiplier and multipliers; (b) the counts of CERTIFIED, REFUTED and REFUSED; (c) for each of the five control rows, fired in A and fired in B; (d) the relation of E1 to K(3,2,2); (e) the conjecture's status: the 1.x record says 'false: ...' exactly when the recorder's composed row for the conjecture is REFUTED; (f) the sha256 of the seven input files both records pin (the pre-registration, the amendments, the two kept outputs, decide.py, count.c, decide.mjs). Both fresh runs equal their kept outputs outside the volatile keys.",
+   "notCompared": "the prose fields of the 1.x record (what, verdictRule, notDecided), its fields and choices blocks (the recorder points to the deciders' outputs instead), seconds, and the pin of each record's own writer",
+   "records": {
+    "old": "certs/multiplier-conjecture.json",
+    "recorder": "certs/multiplier-conjecture-2.json"
+   },
+   "recorderRecordIntact": true,
+   "fieldsCompared": 85,
+   "differences": [],
+   "verdict": "CERTIFIED"
+  },
+  {
+   "id": "P2",
+   "statement": "After the recorder has run, node tools/record-multiplier-conjecture.js --check still exits 0, and no file tracked before this pilot has changed bytes, the bookkeeping files aside (tools/batteries.js, tools/certs-shelf.js, HANDOFF.md, rules/rules.json and its two generated copies).",
+   "oldCheck": {
+    "command": "node tools/record-multiplier-conjecture.js --check",
+    "exit": 0,
+    "seconds": 33.314
+   },
+   "sealCommit": "88e59312",
+   "oldBytes": {
+    "tools/record-multiplier-conjecture.js": {
+     "atTheSeal": "97a95a9247495d9c8bec6630b8e5d5a7250e80c2600ef04776e874a0ce2781a1",
+     "now": "97a95a9247495d9c8bec6630b8e5d5a7250e80c2600ef04776e874a0ce2781a1"
+    },
+    "certs/multiplier-conjecture.json": {
+     "atTheSeal": "f1c3494465e1014d62d258788356f86beebdc3449eb8f5e02e6465e670cf60c2",
+     "now": "f1c3494465e1014d62d258788356f86beebdc3449eb8f5e02e6465e670cf60c2"
+    },
+    "corpus/multiplier-conjecture/preregistration.json": {
+     "atTheSeal": "0601a628411a34afe2cb4e72e40cab9711acd6dfbb9ad29c1ba15f3b56cc4104",
+     "now": "0601a628411a34afe2cb4e72e40cab9711acd6dfbb9ad29c1ba15f3b56cc4104"
+    },
+    "corpus/multiplier-conjecture/amendments.json": {
+     "atTheSeal": "90e4c3b5fb3feee71394c78b23bf301dd084265f8218ddcce8d87c4618cf31be",
+     "now": "90e4c3b5fb3feee71394c78b23bf301dd084265f8218ddcce8d87c4618cf31be"
+    },
+    "corpus/multiplier-conjecture/decider-A.json": {
+     "atTheSeal": "83538291f05c22adea1091cce2f3c72ad8d1b3be35fed77bf56fdc89e1d44bf0",
+     "now": "83538291f05c22adea1091cce2f3c72ad8d1b3be35fed77bf56fdc89e1d44bf0"
+    },
+    "corpus/multiplier-conjecture/decider-B.json": {
+     "atTheSeal": "4d634d793957bec4e93e4766fcdef4134688e19e5718219fb3e21a9620936e5e",
+     "now": "4d634d793957bec4e93e4766fcdef4134688e19e5718219fb3e21a9620936e5e"
+    },
+    "instruments/diffset/decide.py": {
+     "atTheSeal": "8848141c68d992ae24809fc77b4838976c7f8780149281a483415797966d1fe3",
+     "now": "8848141c68d992ae24809fc77b4838976c7f8780149281a483415797966d1fe3"
+    },
+    "instruments/diffset/count.c": {
+     "atTheSeal": "929b4b5f8ec90dd3fa2d1f2e7f5aa3c5ce9f1e9a4eddb3681f44c64918642f33",
+     "now": "929b4b5f8ec90dd3fa2d1f2e7f5aa3c5ce9f1e9a4eddb3681f44c64918642f33"
+    },
+    "instruments/diffset/decide.mjs": {
+     "atTheSeal": "71bee066297b300aeeb9ed688599ae6b31908b696295a74a167ccece6d12d56c",
+     "now": "71bee066297b300aeeb9ed688599ae6b31908b696295a74a167ccece6d12d56c"
+    },
+    "tools/record-promislow-unit.js": {
+     "atTheSeal": "481db3c57fcf919ea6693872bb00510f6fa4aac52b2676bec4d2b644999eafc9",
+     "now": "481db3c57fcf919ea6693872bb00510f6fa4aac52b2676bec4d2b644999eafc9"
+    },
+    "certs/promislow-unit.json": {
+     "atTheSeal": "f40b5a48502bd46dec073eabce14f2449e61f5076c6b91eb1d773cabd9421859",
+     "now": "f40b5a48502bd46dec073eabce14f2449e61f5076c6b91eb1d773cabd9421859"
+    },
+    "corpus/promislow-unit/decider-A.json": {
+     "atTheSeal": "c1dcac9137a65872312fc5fbbc92d54a055aa9c56cf5052a25e1cdf390c811f2",
+     "now": "c1dcac9137a65872312fc5fbbc92d54a055aa9c56cf5052a25e1cdf390c811f2"
+    },
+    "corpus/promislow-unit/decider-B.json": {
+     "atTheSeal": "255173646453a07806ac883931c8847f41dd0eff29c44b5a13cf80d603c6c216",
+     "now": "255173646453a07806ac883931c8847f41dd0eff29c44b5a13cf80d603c6c216"
+    },
+    "instruments/verdict.js": {
+     "atTheSeal": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18",
+     "now": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18"
+    }
+   },
+   "trackedFilesChangedSinceTheSeal": {
+    "readAt": "2026-12-08T16:03:08Z",
+    "command": "git diff --name-status 88e59312 (the working tree against the seal; files added since are new files and are left out)",
+    "files": [
+     "HANDOFF.md",
+     "RULES.md",
+     "rules/rules.json",
+     "tools/batteries.js",
+     "tools/certs-shelf.js"
+    ],
+    "setAside": [
+     "tools/batteries.js",
+     "tools/certs-shelf.js",
+     "HANDOFF.md",
+     "rules/rules.json",
+     "RULES.md",
+     "CLAUDE.md"
+    ],
+    "outsideTheSetAside": []
+   },
+   "scope": "two readings. The files under oldBytes are hashed again on every --check. The list of every tracked file that changed since the seal was read from git once, at the time it states, and --check copies it from this record: it is an observation of that moment, not a re-derived fact",
+   "verdict": "CERTIFIED"
+  },
+  {
+   "statement": "Calibration, a true toy claim: {0,1,3,9} is a (13,4,1) difference set in Z_13. Two toy deciders written for this pilot (Python and JavaScript). Expected: CERTIFIED.",
+   "id": "F0",
+   "what": "a calibration: a true toy claim",
+   "record": "instruments/recorder/fixtures/F0-true-claim.record.json",
+   "expected": [
+    {
+     "revision": 1,
+     "items": {
+      "T1": "CERTIFIED"
+     }
+    }
+   ],
+   "intact": true,
+   "observed": [
+    {
+     "revision": 1,
+     "standing": "as registered",
+     "items": {
+      "T1": "CERTIFIED"
+     }
+    }
+   ],
+   "verdict": "CERTIFIED"
+  },
+  {
+   "statement": "A disagreeing decider: the same claim, with the JavaScript decider replaced by a planted wrong one that counts unordered pairs. Expected: REFUSED, kind control; the record names each field in disagreement with both values; the record is written; its --check passes.",
+   "id": "F1",
+   "what": "a disagreeing decider",
+   "record": "instruments/recorder/fixtures/F1-disagreeing-decider.record.json",
+   "expected": [
+    {
+     "revision": 1,
+     "items": {
+      "T1": "REFUSED, control"
+     }
+    }
+   ],
+   "intact": true,
+   "observed": [
+    {
+     "revision": 1,
+     "standing": "as registered",
+     "items": {
+      "T1": "REFUSED, control"
+     }
+    }
+   ],
+   "verdict": "CERTIFIED"
+  },
+  {
+   "statement": "A resource refusal: the same claim, with a second method that does not end before its cap of 2 seconds. Expected: REFUSED, kind resources; the record keeps the receipt; its --check passes without running that method to its cap again.",
+   "id": "F2",
+   "what": "a resource refusal",
+   "record": "instruments/recorder/fixtures/F2-resource-refusal.record.json",
+   "expected": [
+    {
+     "revision": 1,
+     "items": {
+      "T1": "REFUSED, resources"
+     }
+    }
+   ],
+   "intact": true,
+   "checkedByReceipt": [
+    "B"
+   ],
+   "observed": [
+    {
+     "revision": 1,
+     "standing": "as registered",
+     "items": {
+      "T1": "REFUSED, resources"
+     }
+    }
+   ],
+   "verdict": "CERTIFIED"
+  },
+  {
+   "statement": "A real falsifier: the claim that {0,1,3,8} is a (13,4,1) difference set in Z_13. Expected: REFUTED, with the first bad difference as witness; both deciders agree; the control fired.",
+   "id": "F3",
+   "what": "a real falsifier",
+   "record": "instruments/recorder/fixtures/F3-real-falsifier.record.json",
+   "expected": [
+    {
+     "revision": 1,
+     "items": {
+      "T1": "REFUTED"
+     }
+    }
+   ],
+   "intact": true,
+   "observed": [
+    {
+     "revision": 1,
+     "standing": "as registered",
+     "items": {
+      "T1": "REFUTED"
+     }
+    }
+   ],
+   "witness": {
+    "/result/firstBadDifference": {
+     "d": 4,
+     "count": 0
+    }
+   },
+   "verdict": "CERTIFIED"
+  },
+  {
+   "statement": "The missed control of the unit lane, on real data: item D2 of corpus/promislow-unit (the norm identities of the three letters) with the lane's red control 2, read from the lane's two pinned decider outputs without running the deciders again. Expected: under the plan as sealed, REFUSED, kind control (the control as worded cannot fire); under amendment A1.1, which was written after the results, CERTIFIED; both outcomes printed, the sealed one first. This must match certs/promislow-unit.json for D2: REFUSED in verdicts.underThePreRegistrationAsSealed.byItem and CERTIFIED in verdicts.byItem.",
+   "id": "F4",
+   "what": "the unit lane's missed control, on its real outputs",
+   "record": "instruments/recorder/fixtures/F4-unit-missed-control.record.json",
+   "expected": [
+    {
+     "revision": 1,
+     "items": {
+      "D2": "REFUSED, control"
+     }
+    },
+    {
+     "revision": 2,
+     "items": {
+      "D2": "CERTIFIED"
+     }
+    }
+   ],
+   "intact": true,
+   "observed": [
+    {
+     "revision": 1,
+     "standing": "as sealed",
+     "items": {
+      "D2": "REFUSED, control"
+     }
+    },
+    {
+     "revision": 2,
+     "standing": "as amended by A1.1, which was written after the results",
+     "items": {
+      "D2": "CERTIFIED"
+     }
+    }
+   ],
+   "unitRecord": {
+    "file": "certs/promislow-unit.json",
+    "asSealed": "REFUSED, control",
+    "asAmended": "CERTIFIED"
+   },
+   "verdict": "CERTIFIED"
+  }
+ ],
+ "verdicts": {
+  "certified": 7,
+  "refuted": 0,
+  "refused": 0
+ },
+ "redControls": {
+  "fired": 6,
+  "of": 6,
+  "rows": [
+   {
+    "id": "R1",
+    "what": "a copy of the F0 record with one decided value changed fails --check",
+    "fired": true,
+    "seen": "the record differs from its re-derivation at /outcomes/0/items/0/decided/~1result~1size: 4 vs 5"
+   },
+   {
+    "id": "R2",
+    "what": "a copy of the F1 record with its verdict changed from REFUSED to CERTIFIED fails --check",
+    "fired": true,
+    "seen": "the record differs from its re-derivation at /outcomes/0/items/0/disagreements: [{\"at\":\"/result/isDifferenceSet\",\"values\":{\"A\":true,\"B\":false}},{\"at\":\"/result/firstBadDifference\",\"values\":{\"A\":null,\"B"
+   },
+   {
+    "id": "R3",
+    "what": "a copy of the F2 record with its receipt changed (the cap, or how the method ended) fails --check",
+    "fired": true,
+    "seen": "the receipt of method B does not hash as written | the record differs from its re-derivation at /attempt/methods/B/receipt/ended: \"cap met\" vs \"finished\""
+   },
+   {
+    "id": "R4",
+    "what": "a copy of a record with one pin changed fails --check and the message names the file",
+    "fired": true,
+    "seen": "pin mismatch: instruments/recorder/fixtures/toy-a.py no longer has the sha256 the record pins"
+   },
+   {
+    "id": "R5",
+    "what": "against a copy of the 1.x multiplier record with one verdict flipped, the comparison of P1 reports a difference",
+    "fired": true,
+    "seen": "K(7,2,2) verdict: \"REFUSED\" (1.x) vs \"CERTIFIED\" (recorder)"
+   },
+   {
+    "id": "R6",
+    "what": "the F0 plan run with a decider whose control is switched off gives REFUSED, kind control, not CERTIFIED",
+    "fired": true,
+    "seen": "REFUSED, control: control c1 did not fire in B: the set with its last element swapped for the least residue outside it is not a difference set"
+   }
+  ]
+ },
+ "stopRule": {
+  "registered": "A mismatch in P1 or P2 that stands rejects the patch: the recorder is not used for any lane, and the mismatch is reported as the result. The rulebook's own stop rule is answered in the record: it names one lane decision the rules changed, or says that there is none.",
+  "outcome": "no mismatch stands in P1 or P2: the patch is not rejected",
+  "laneDecisionTheRulesChanged": "One, in the unit lane. Under the pre-registration as sealed, item D2 is REFUSED for control, because red control 2 as worded cannot fire (rules I3 and I9). The 1.x writer reached that outcome through code written for that one case; the recorder reaches it from the plan, prints it first, and prints the amended outcome beside it. For the multiplier lane no decision changed: what changed is that a disagreement between its deciders would now leave a REFUSED record, where the 1.x writer exits without one (fixture F1 shows the path on toy deciders)."
+ },
+ "attemptsOnTheMultiplierPlan": {
+  "file": "corpus/recorder-pilot/attempts.json",
+  "count": 1,
+  "list": [
+   {
+    "n": 1,
+    "at": "2026-12-08T15:50:37Z",
+    "result": "wrote certs/multiplier-conjecture-2.json: revision 1 (the pre-registration as amended by A1.1 and A1.2; the plan as sealed cannot be assessed here, because A1.1 changed how decider A counts): 6 CERTIFIED, 0 REFUTED, 0 REFUSED",
+    "changedBefore": null
+   }
+  ]
+ },
+ "expectations": {
+  "P1 holds on the first run on the multiplier plan": 0.6,
+  "P1 holds once transcription slips in the plan are corrected": 0.93,
+  "P2 holds": 0.98,
+  "F0 to F3 give the expected verdicts": 0.9,
+  "F4 matches the unit record for D2 under both revisions": 0.85,
+  "all six red controls fire": 0.9
+ },
+ "notDecided": [
+  "whether the plan language fits lanes beyond the two transcribed here",
+  "the other four items of the unit lane (D1, D3, D4, D5): they are not transcribed, and the lane's record remains certs/promislow-unit.json",
+  "operator minutes: this pilot has no 1.x twin to be clocked against",
+  "independence of the deciders: the record lists exposure and measures nothing",
+  "a cap on memory: the recorder caps time only",
+  "the wider half of P2 (no tracked file changed but the files set aside) is one reading of git at the time the record was written; a later check re-hashes the listed files only",
+  "the toy deciders of F0 to F3 were written in one session by one author; they test the recorder's paths and say nothing about independence",
+  "a second implementation of the recorder's rules: on the two real lanes the 1.x writers are one, which is what P1 and F4 compare against; for F1 to F3 there is none, and the same author wrote the recorder and its battery",
+  "how the recorder changes after this: the records written here pin its bytes, so a changed recorder is a new file beside this one (rule I6), and no second lane has asked for a change yet"
+ ],
+ "replayCommand": "node tools/record-recorder-pilot.js --check",
+ "pins": {
+  "certs/multiplier-conjecture-2.json": "f295f6e1426a012cacff5b792001d2dd85a2354006269743699989f390b10b41",
+  "certs/multiplier-conjecture.json": "f1c3494465e1014d62d258788356f86beebdc3449eb8f5e02e6465e670cf60c2",
+  "certs/promislow-unit.json": "f40b5a48502bd46dec073eabce14f2449e61f5076c6b91eb1d773cabd9421859",
+  "corpus/recorder-pilot/attempts.json": "999ad0d008ec1ad0bc957955bf6677bde742a391fa1929d694ed8dae0432ead9",
+  "corpus/recorder-pilot/multiplier.plan.json": "b0c3aee019da75eac2f81f7077fdaff4b65d8d3a8411b89016fdfd1b007acba4",
+  "corpus/recorder-pilot/preregistration.json": "7d9f66aa7a7544f4f3cc84dec04ba9f381130570b5fec1adea5a5113a910e5c3",
+  "instruments/recorder/CONTRACT.md": "cb6571983026e6cf8a8f7951e0f3a27d03f924777278fd6a060b63d24f697de3",
+  "instruments/recorder/emit.js": "2f67a987d8725aacf32d36f9e560413588d4162be0a4d8a7d899b1a199159b08",
+  "instruments/recorder/fixtures/F0-true-claim.plan.json": "f9467d48c04182ae7a489c97621cb6bd208fcb50d60695a78f2c8e0737a43ac6",
+  "instruments/recorder/fixtures/F0-true-claim.record.json": "9a4ef31fa37e2d4a2d489b6a1344080ce7111f564c57ea01eb5e22bf9333f4d7",
+  "instruments/recorder/fixtures/F1-disagreeing-decider.plan.json": "00ea782c9aebf1aeb8db4d4e387b9646997427a869541714b60a58897d0dd685",
+  "instruments/recorder/fixtures/F1-disagreeing-decider.record.json": "40f04374169cf8539658d2aebb1acb9e0cda10116b2b1e9a456f860297ece19a",
+  "instruments/recorder/fixtures/F2-resource-refusal.plan.json": "60da27f0c156242be835c8086eb1205c4b125e5f9334ba099e52ed00e307de5e",
+  "instruments/recorder/fixtures/F2-resource-refusal.record.json": "dac10307cd2c019059960ff2b43a462370e00520971fee7992498dab8502ac50",
+  "instruments/recorder/fixtures/F3-real-falsifier.plan.json": "6a7aee62237d85311742251473586f0a9c7e12c3cac358fe33641c96a980ffab",
+  "instruments/recorder/fixtures/F3-real-falsifier.record.json": "76a48470c022f65b5cf1dcce3755c265940c46d87bffd9284f15e8e35ad4e960",
+  "instruments/recorder/fixtures/F4-unit-missed-control.plan.json": "e8d747c2ad8df443f69e927668c75238c96571102a7063a6e35c90be2c3ec0dc",
+  "instruments/recorder/fixtures/F4-unit-missed-control.record.json": "5ab8b055e69db215091855e8d435627ce7b4400c6bc2c6f72622283fdb249199",
+  "instruments/recorder/fixtures/R6-control-off.plan.json": "b94319da10a20eebf73b8c238c39414f1f79a6db3e5bdc24e24b1728675a97ed",
+  "instruments/recorder/fixtures/toy-a.py": "efc0a0f3067f1a2dbcb31e150c5c7218c0d3dc32ed926f8f17e7f08664079490",
+  "instruments/recorder/fixtures/toy-b.mjs": "1dfe431088ad4917eb3396d373eaf64a2cd23daf3050384a9c00a5e2c7eebd9c",
+  "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18",
+  "tools/lib/recorder.js": "2e06c562d9d9c18493b880ea9968ddb4833fe82be25f856f15ee0fe466597cf3",
+  "tools/record-lane.js": "9f65598a7a1f10b1943b8bbaefc5994955abaf09d787221358ba4c3e10b4bb8c",
+  "tools/record-recorder-pilot.js": "72a4b3edea77d73fc9d3a54cca8250306302a5f0edef7e26ca163124640019fe"
+ }
+}

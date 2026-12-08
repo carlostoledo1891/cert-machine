@@ -1,0 +1,39 @@
+#!/usr/bin/env node
+/* tools/record-lane.js — write or check a lane's record with the lane recorder (cert-machine 2.0, pilot 1).
+
+   node tools/record-lane.js <plan.json>               run the plan's methods and write the record the plan names
+   node tools/record-lane.js <plan.json> --out <file>  write it to <file> instead (the battery writes to a temp folder)
+   node tools/record-lane.js --check <record.json>     is the record intact? pins, then re-derivation
+
+   The exit status answers one question: 0 the record was written, or it is intact; 1 it could not be written, or it
+   is not intact. A record full of refusals is written and exits 0: what was decided is in the record, not in the
+   exit status. The rules are in instruments/recorder/CONTRACT.md and the code in tools/lib/recorder.js.            */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const R = require('./lib/recorder');
+
+const args = process.argv.slice(2);
+const line = (v) => v.certified + ' CERTIFIED, ' + v.refuted + ' REFUTED, ' + v.refused + ' REFUSED' +
+  (v.refused ? ' (' + Object.entries(v.refusedByKind).map(([k, n]) => n + ' for ' + k).join(', ') + ')' : '');
+
+try {
+  if (args[0] === '--check') {
+    if (!args[1]) throw new R.PlanError('usage: node tools/record-lane.js --check <record.json>');
+    const { failures, record, checkedByReceipt } = R.check(args[1]);
+    if (failures.length) { console.error('NOT INTACT: ' + args[1] + '\n  ' + failures.join('\n  ')); process.exit(1); }
+    console.log('ok: ' + args[1] + ' is intact — ' + record.outcomes.map((o) => 'revision ' + o.revision + ' (' + o.standing + '): ' + line(o.verdicts)).join('; ') +
+      (checkedByReceipt.length ? '; checked by its receipt, not run again: method ' + checkedByReceipt.join(', ') : ''));
+  } else {
+    if (!args[0]) throw new R.PlanError('usage: node tools/record-lane.js <plan.json> [--out <file>] | --check <record.json>');
+    const { loaded, record } = R.record(args[0]);
+    const i = args.indexOf('--out');
+    const out = path.resolve(R.ROOT, i >= 0 ? args[i + 1] : loaded.plan.record);
+    fs.writeFileSync(out, JSON.stringify(record, null, 1) + '\n');
+    console.log('wrote ' + path.relative(R.ROOT, out) + ': ' + record.outcomes.map((o) => 'revision ' + o.revision + ' (' + o.standing + '): ' + line(o.verdicts)).join('; '));
+  }
+} catch (e) {
+  if (!(e instanceof R.PlanError)) throw e;
+  console.error('CANNOT RECORD: ' + e.message);
+  process.exit(1);
+}

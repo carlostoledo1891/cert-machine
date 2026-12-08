@@ -1,0 +1,41 @@
+{
+ "what": "Every run of the lane recorder on corpus/recorder-pilot/multiplier.plan.json, in order. The pre-registration (corpus/recorder-pilot/preregistration.json, attempts) makes the first run an outcome of claim P1; a later run is a new attempt with what changed before it, and nothing here is overwritten. Runs made by --check re-derive a record and are not attempts.",
+ "clock": "each time was read from date -u in the command that made the run",
+ "attempts": [
+  {
+   "n": 1,
+   "at": "2026-12-08T15:50:37Z",
+   "finished": "2026-12-08T15:51:08Z",
+   "command": "node tools/record-lane.js corpus/recorder-pilot/multiplier.plan.json",
+   "exit": 0,
+   "result": "wrote certs/multiplier-conjecture-2.json: revision 1 (the pre-registration as amended by A1.1 and A1.2; the plan as sealed cannot be assessed here, because A1.1 changed how decider A counts): 6 CERTIFIED, 0 REFUTED, 0 REFUSED",
+   "stderr": null,
+   "recordSha256": "f295f6e1426a012cacff5b792001d2dd85a2354006269743699989f390b10b41",
+   "code": {
+    "corpus/recorder-pilot/multiplier.plan.json": "b0c3aee019da75eac2f81f7077fdaff4b65d8d3a8411b89016fdfd1b007acba4",
+    "tools/lib/recorder.js": "2e06c562d9d9c18493b880ea9968ddb4833fe82be25f856f15ee0fe466597cf3",
+    "tools/record-lane.js": "9f65598a7a1f10b1943b8bbaefc5994955abaf09d787221358ba4c3e10b4bb8c",
+    "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18"
+   },
+   "changedBefore": null
+  },
+  {
+   "n": 2,
+   "at": "2026-12-08T16:45:34Z",
+   "finished": "2026-12-08T16:46:04Z",
+   "command": "node tools/record-lane.js corpus/recorder-pilot/multiplier.plan.json --replace",
+   "exit": 0,
+   "result": "wrote certs/multiplier-conjecture-2.json: revision 1 (the pre-registration as amended by A1.1 and A1.2; the plan as sealed cannot be assessed here, because A1.1 changed how decider A counts): 6 CERTIFIED, 0 REFUTED, 0 REFUSED",
+   "stderr": null,
+   "recordSha256": "2a212d0e978f61b4e1bfb3ccddcdf28f104c5da05e386ae4fa3b88abe6e1c4fb",
+   "code": {
+    "corpus/recorder-pilot/multiplier.plan.json": "b0c3aee019da75eac2f81f7077fdaff4b65d8d3a8411b89016fdfd1b007acba4",
+    "tools/lib/recorder.js": "e4327fd988d11c3fe22aa5bc50de0c7202ba8a4e7097179a4da6675d2a122df0",
+    "tools/record-lane.js": "5beaa7c380b4efb0ed8fc98ce65550c3aeb9114f933e3b149c9f1561e2514a46",
+    "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18"
+   },
+   "changedBefore": "The recorder and its command, not the plan. After attempt 1 a reader with no part in writing the recorder found seventeen faults and one silence of the contract in it (corpus/recorder-pilot/attempt-1/read.json); none had been reached by this plan. tools/lib/recorder.js and tools/record-lane.js were corrected, and this run is the corrected recorder on the same plan, byte for byte. It writes over the record of attempt 1, whose bytes are kept as corpus/recorder-pilot/attempt-1/multiplier-conjecture-2.json beside the recorder and the command as they stood then."
+  }
+ ],
+ "keptFromAttempt1": "corpus/recorder-pilot/attempt-1/ holds the bytes of attempt 1: the recorder, its command, the record it wrote and the pilot record first written from it. Their sha256 are the ones attempt 1 logs."
+}

@@ -1,0 +1,516 @@
+{
+ "format": "cert-machine lane plan 2",
+ "laneId": "recorder-fixture-F4",
+ "route": "recheck",
+ "what": "Fixture F4 of the lane recorder: the missed control of the unit lane, on real data. Item D2 of corpus/promislow-unit (the norm identities and Lemma 4 for the three letters) with the lane's red control 2, read from the lane's two pinned decider outputs. The deciders are NOT run in this attempt: each method prints a pinned output. The lane's record remains certs/promislow-unit.json.",
+ "record": "instruments/recorder/fixtures/F4-unit-missed-control.record.json",
+ "sealed": {
+  "file": "corpus/recorder-pilot/preregistration.json",
+  "registered": "2026-12-08T15:41:45Z",
+  "claim": "F4",
+  "transcribes": {
+   "file": "corpus/promislow-unit/preregistration.json",
+   "registered": "2026-12-08T12:42:00Z"
+  }
+ },
+ "inputs": [
+  "corpus/recorder-pilot/preregistration.json",
+  "corpus/promislow-unit/preregistration.json",
+  "corpus/promislow-unit/decider-A.json",
+  "corpus/promislow-unit/decider-B.json"
+ ],
+ "volatile": [
+  "seconds",
+  "python",
+  "node"
+ ],
+ "methods": {
+  "A": {
+   "run": [
+    "node",
+    "instruments/recorder/emit.js",
+    "corpus/promislow-unit/decider-A.json"
+   ],
+   "capSeconds": 20,
+   "code": [
+    "instruments/recorder/emit.js"
+   ],
+   "exposure": "the kept output of the unit lane's decider A (instruments/promislow/decide.py, Python), printed; the decider is not run in this attempt"
+  },
+  "B": {
+   "run": [
+    "node",
+    "instruments/recorder/emit.js",
+    "corpus/promislow-unit/decider-B.json"
+   ],
+   "capSeconds": 20,
+   "code": [
+    "instruments/recorder/emit.js"
+   ],
+   "exposure": "the kept output of the unit lane's decider B (instruments/promislow/decide.mjs, written clean-room), printed; the decider is not run in this attempt"
+  }
+ },
+ "controls": [
+  {
+   "id": "c2",
+   "what": "as registered: a letter built with one phase changed (c2 = v0^-1 replaced by -v0^-1) must fail N+ N- = F^8",
+   "blocking": true,
+   "fires": {
+    "A": {
+     "any": [
+      [
+       "/controls/a changed phase fails N+ N- = F^8/detail/A1/asWorded/NplusNminusEqualsF8",
+       "=",
+       false
+      ],
+      [
+       "/controls/a changed phase fails N+ N- = F^8/detail/A1/asWorded/NminusNplusEqualsF8",
+       "=",
+       false
+      ],
+      [
+       "/controls/a changed phase fails N+ N- = F^8/detail/A2/asWorded/NplusNminusEqualsF8",
+       "=",
+       false
+      ],
+      [
+       "/controls/a changed phase fails N+ N- = F^8/detail/A2/asWorded/NminusNplusEqualsF8",
+       "=",
+       false
+      ],
+      [
+       "/controls/a changed phase fails N+ N- = F^8/detail/B/asWorded/NplusNminusEqualsF8",
+       "=",
+       false
+      ],
+      [
+       "/controls/a changed phase fails N+ N- = F^8/detail/B/asWorded/NminusNplusEqualsF8",
+       "=",
+       false
+      ]
+     ]
+    },
+    "B": {
+     "any": [
+      [
+       "/controls/phaseChangedLetterFailsNorm/detail/A1/consistentlyMutatedLetterSatisfies4",
+       "=",
+       false
+      ],
+      [
+       "/controls/phaseChangedLetterFailsNorm/detail/A2/consistentlyMutatedLetterSatisfies4",
+       "=",
+       false
+      ],
+      [
+       "/controls/phaseChangedLetterFailsNorm/detail/B/consistentlyMutatedLetterSatisfies4",
+       "=",
+       false
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "D2",
+   "statement": {
+    "text": "for each of A1, A2, B: N+ N- = N- N+ = F^8 exactly in Z[P] (equation (4)), and Lemma 4 (a), (b), (c) for the six signed letters, by exact expansion.",
+    "source": {
+     "file": "corpus/promislow-unit/preregistration.json",
+     "field": "decided / D2 the letters"
+    }
+   },
+   "at": {
+    "A": "/D2",
+    "B": "/D2"
+   },
+   "agree": [
+    "/A1/NplusNminusEqualsF8",
+    "/A1/NminusNplusEqualsF8",
+    "/A2/NplusNminusEqualsF8",
+    "/A2/NminusNplusEqualsF8",
+    "/B/NplusNminusEqualsF8",
+    "/B/NminusNplusEqualsF8",
+    "/A1/lemma4/plus/a",
+    "/A1/lemma4/plus/b",
+    "/A1/lemma4/plus/c",
+    "/A1/lemma4/minus/a",
+    "/A1/lemma4/minus/b",
+    "/A1/lemma4/minus/c",
+    "/A2/lemma4/plus/a",
+    "/A2/lemma4/plus/b",
+    "/A2/lemma4/plus/c",
+    "/A2/lemma4/minus/a",
+    "/A2/lemma4/minus/b",
+    "/A2/lemma4/minus/c",
+    "/B/lemma4/plus/a",
+    "/B/lemma4/plus/b",
+    "/B/lemma4/plus/c",
+    "/B/lemma4/minus/a",
+    "/B/lemma4/minus/b",
+    "/B/lemma4/minus/c"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/A1/NplusNminusEqualsF8",
+      "=",
+      true
+     ],
+     [
+      "/A1/NminusNplusEqualsF8",
+      "=",
+      true
+     ],
+     [
+      "/A2/NplusNminusEqualsF8",
+      "=",
+      true
+     ],
+     [
+      "/A2/NminusNplusEqualsF8",
+      "=",
+      true
+     ],
+     [
+      "/B/NplusNminusEqualsF8",
+      "=",
+      true
+     ],
+     [
+      "/B/NminusNplusEqualsF8",
+      "=",
+      true
+     ],
+     [
+      "/A1/lemma4/plus/a",
+      "=",
+      true
+     ],
+     [
+      "/A1/lemma4/plus/b",
+      "=",
+      true
+     ],
+     [
+      "/A1/lemma4/plus/c",
+      "=",
+      true
+     ],
+     [
+      "/A1/lemma4/minus/a",
+      "=",
+      true
+     ],
+     [
+      "/A1/lemma4/minus/b",
+      "=",
+      true
+     ],
+     [
+      "/A1/lemma4/minus/c",
+      "=",
+      true
+     ],
+     [
+      "/A2/lemma4/plus/a",
+      "=",
+      true
+     ],
+     [
+      "/A2/lemma4/plus/b",
+      "=",
+      true
+     ],
+     [
+      "/A2/lemma4/plus/c",
+      "=",
+      true
+     ],
+     [
+      "/A2/lemma4/minus/a",
+      "=",
+      true
+     ],
+     [
+      "/A2/lemma4/minus/b",
+      "=",
+      true
+     ],
+     [
+      "/A2/lemma4/minus/c",
+      "=",
+      true
+     ],
+     [
+      "/B/lemma4/plus/a",
+      "=",
+      true
+     ],
+     [
+      "/B/lemma4/plus/b",
+      "=",
+      true
+     ],
+     [
+      "/B/lemma4/plus/c",
+      "=",
+      true
+     ],
+     [
+      "/B/lemma4/minus/a",
+      "=",
+      true
+     ],
+     [
+      "/B/lemma4/minus/b",
+      "=",
+      true
+     ],
+     [
+      "/B/lemma4/minus/c",
+      "=",
+      true
+     ]
+    ]
+   },
+   "fails": {
+    "any": [
+     [
+      "/A1/NplusNminusEqualsF8",
+      "=",
+      false
+     ],
+     [
+      "/A1/NminusNplusEqualsF8",
+      "=",
+      false
+     ],
+     [
+      "/A2/NplusNminusEqualsF8",
+      "=",
+      false
+     ],
+     [
+      "/A2/NminusNplusEqualsF8",
+      "=",
+      false
+     ],
+     [
+      "/B/NplusNminusEqualsF8",
+      "=",
+      false
+     ],
+     [
+      "/B/NminusNplusEqualsF8",
+      "=",
+      false
+     ],
+     [
+      "/A1/lemma4/plus/a",
+      "=",
+      false
+     ],
+     [
+      "/A1/lemma4/plus/b",
+      "=",
+      false
+     ],
+     [
+      "/A1/lemma4/plus/c",
+      "=",
+      false
+     ],
+     [
+      "/A1/lemma4/minus/a",
+      "=",
+      false
+     ],
+     [
+      "/A1/lemma4/minus/b",
+      "=",
+      false
+     ],
+     [
+      "/A1/lemma4/minus/c",
+      "=",
+      false
+     ],
+     [
+      "/A2/lemma4/plus/a",
+      "=",
+      false
+     ],
+     [
+      "/A2/lemma4/plus/b",
+      "=",
+      false
+     ],
+     [
+      "/A2/lemma4/plus/c",
+      "=",
+      false
+     ],
+     [
+      "/A2/lemma4/minus/a",
+      "=",
+      false
+     ],
+     [
+      "/A2/lemma4/minus/b",
+      "=",
+      false
+     ],
+     [
+      "/A2/lemma4/minus/c",
+      "=",
+      false
+     ],
+     [
+      "/B/lemma4/plus/a",
+      "=",
+      false
+     ],
+     [
+      "/B/lemma4/plus/b",
+      "=",
+      false
+     ],
+     [
+      "/B/lemma4/plus/c",
+      "=",
+      false
+     ],
+     [
+      "/B/lemma4/minus/a",
+      "=",
+      false
+     ],
+     [
+      "/B/lemma4/minus/b",
+      "=",
+      false
+     ],
+     [
+      "/B/lemma4/minus/c",
+      "=",
+      false
+     ]
+    ]
+   },
+   "keep": [
+    "/A1/NplusNminusEqualsF8",
+    "/A1/NminusNplusEqualsF8",
+    "/A2/NplusNminusEqualsF8",
+    "/A2/NminusNplusEqualsF8",
+    "/B/NplusNminusEqualsF8",
+    "/B/NminusNplusEqualsF8"
+   ]
+  }
+ ],
+ "revisions": [
+  {
+   "revision": 1,
+   "standing": "as sealed"
+  },
+  {
+   "revision": 2,
+   "standing": "as amended by A1.1, which was written after the results",
+   "amendment": {
+    "file": "corpus/promislow-unit/amendments.json",
+    "id": "A1.1"
+   },
+   "controls": {
+    "c2": {
+     "what": "as amended by A1.1: for each of A1, A2 and B, the changed N+ against the original N- is not F^8 in either order, and the decider's own flag says the control fired",
+     "fires": {
+      "A": {
+       "all": [
+        [
+         "/controls/a changed phase fails N+ N- = F^8/fired",
+         "=",
+         true
+        ],
+        [
+         "/controls/a changed phase fails N+ N- = F^8/detail/A1/redefined/mutatedNplusOriginalNminusEqualsF8",
+         "=",
+         false
+        ],
+        [
+         "/controls/a changed phase fails N+ N- = F^8/detail/A1/redefined/originalNminusMutatedNplusEqualsF8",
+         "=",
+         false
+        ],
+        [
+         "/controls/a changed phase fails N+ N- = F^8/detail/A2/redefined/mutatedNplusOriginalNminusEqualsF8",
+         "=",
+         false
+        ],
+        [
+         "/controls/a changed phase fails N+ N- = F^8/detail/A2/redefined/originalNminusMutatedNplusEqualsF8",
+         "=",
+         false
+        ],
+        [
+         "/controls/a changed phase fails N+ N- = F^8/detail/B/redefined/mutatedNplusOriginalNminusEqualsF8",
+         "=",
+         false
+        ],
+        [
+         "/controls/a changed phase fails N+ N- = F^8/detail/B/redefined/originalNminusMutatedNplusEqualsF8",
+         "=",
+         false
+        ]
+       ]
+      },
+      "B": {
+       "all": [
+        [
+         "/controls/phaseChangedLetterFailsNorm/fired",
+         "=",
+         true
+        ],
+        [
+         "/controls/phaseChangedLetterFailsNorm/detail/A1/mutatedNplusTimesOriginalNminusEqualsF8",
+         "=",
+         false
+        ],
+        [
+         "/controls/phaseChangedLetterFailsNorm/detail/A1/originalNminusTimesMutatedNplusEqualsF8",
+         "=",
+         false
+        ],
+        [
+         "/controls/phaseChangedLetterFailsNorm/detail/A2/mutatedNplusTimesOriginalNminusEqualsF8",
+         "=",
+         false
+        ],
+        [
+         "/controls/phaseChangedLetterFailsNorm/detail/A2/originalNminusTimesMutatedNplusEqualsF8",
+         "=",
+         false
+        ],
+        [
+         "/controls/phaseChangedLetterFailsNorm/detail/B/mutatedNplusTimesOriginalNminusEqualsF8",
+         "=",
+         false
+        ],
+        [
+         "/controls/phaseChangedLetterFailsNorm/detail/B/originalNminusTimesMutatedNplusEqualsF8",
+         "=",
+         false
+        ]
+       ]
+      }
+     }
+    }
+   }
+  }
+ ],
+ "notDecided": [
+  "the other four items of the unit lane (D1, D3, D4, D5) and its other five red controls: they are in certs/promislow-unit.json",
+  "whether the deciders still give these outputs: this attempt prints the pinned outputs and does not run them; tools/record-promislow-unit.js --check does"
+ ]
+}
