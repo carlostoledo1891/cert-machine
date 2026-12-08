@@ -23,6 +23,13 @@ here were done on 8 Dec: #22 is logged in `corpus/outreach.json` (the /about/ li
 (transformers 4.55.4, pinned by two experiments) were dismissed as tolerable risk. Still owed: #8461 is not in the
 outreach log. Everything below is older state and still holds unless this block says otherwise.
 
+**In hand 8 Dec, on his go for four scouted targets (pod ceiling US$ 10):** (1) the multiplier conjecture is
+RECORDED, no page: `certs/multiplier-conjecture.json` (`tools/record-multiplier-conjecture.js --check`, a battery
+row): FKSX's (765,192,48) set and four members of Kölsch's family, 5 CERTIFIED by two deciders that share no code
+(`instruments/diffset/`), five red controls; a page, a post or a note to the authors waits for his word. (2) Smooth 4D
+Poincaré (openai/math 231fff3d): a second-kernel replay on one pod, in progress. (3) Poiseuille Re_c and (4) the unit
+conjecture over Z: not started.
+
 **Done 8 Dec, on his word ("Public now"):** `/reports/qldpc-ibm-exact.html` is LIVE AND LISTED (reports index,
 sitemap, share card): the 376 IBM qcode-discovery codes whose distance IBM's own files mark EXACT, re-decided at proof
 level under sealed rules: 370 CERTIFIED, 6 REFUSED (3 with no wrong code for the wrong-code control, by design; 3 pbb

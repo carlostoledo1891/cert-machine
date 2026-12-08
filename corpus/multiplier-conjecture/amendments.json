@@ -1,0 +1,19 @@
+{
+ "what": "Amendments to corpus/multiplier-conjecture/preregistration.json, each with when it was written relative to the results",
+ "amendments": [
+  {
+   "id": "A1.1",
+   "written": "2026-12-08T12:27:00Z",
+   "relativeToResults": "made about 12:20Z, after decider A's stage-1 results and before any stage-2 result; written down here after both deciders had run",
+   "change": "Decider A's stage-2 difference count runs in instruments/diffset/count.c (38 lines of C, compiled with cc -O2 at run time into a temporary file, 64-bit integer counters) instead of numpy, which is not installed on this machine. The rule is unchanged: every one of the k^2 ordered differences is counted exactly in integers and every decision is an integer comparison.",
+   "why": "the pre-registration named numpy; python3 -I instruments/diffset/decide.py stopped with ModuleNotFoundError: numpy"
+  },
+  {
+   "id": "A1.2",
+   "written": "2026-12-08T12:27:00Z",
+   "relativeToResults": "after both deciders had run",
+   "change": "The non-generator control is run with two elements: gamma^5 (order 51) and gamma^3 (order 85). gamma^5 generates a subgroup with no element of trace 1, so R is empty, D is empty, and the control fires only trivially. gamma^3 gives |R| = 24 and |D| = 288, which is not a (765, 192, 48) difference set: that control fires on a non-empty set. Both deciders run both elements.",
+   "why": "decider B reported that the gamma^5 control fires only trivially and added gamma^3; decider A was given the same second element afterwards so the two deciders run the same controls"
+  }
+ ]
+}

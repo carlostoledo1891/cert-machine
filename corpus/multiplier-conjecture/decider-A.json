@@ -1,0 +1,326 @@
+{
+ "decider": "A",
+ "python": "3.9.6",
+ "objects": {
+  "E1": {
+   "v": 765,
+   "k": 192,
+   "lambda": 48,
+   "n": 144,
+   "l": 2,
+   "groupOrder": 765,
+   "size": 192,
+   "isDifferenceSet": true,
+   "firstBadDifference": null,
+   "hypothesisHolds": true,
+   "lIsMultiplier": false,
+   "lTranslate": null,
+   "multipliers": [
+    1,
+    16
+   ],
+   "seconds": 0.19,
+   "L": [
+    7,
+    14,
+    28,
+    56,
+    111,
+    112,
+    123,
+    131,
+    183,
+    189,
+    193,
+    219,
+    222,
+    224,
+    237,
+    246
+   ]
+  },
+  "K(3,2,2)": {
+   "v": 765,
+   "k": 192,
+   "lambda": 48,
+   "n": 144,
+   "l": 2,
+   "groupOrder": 765,
+   "size": 192,
+   "isDifferenceSet": true,
+   "firstBadDifference": null,
+   "hypothesisHolds": true,
+   "lIsMultiplier": false,
+   "lTranslate": null,
+   "multipliers": [
+    1,
+    16
+   ],
+   "seconds": 0.19
+  },
+  "K(7,2,2)": {
+   "v": 28665,
+   "k": 3584,
+   "lambda": 448,
+   "n": 3136,
+   "l": 2,
+   "groupOrder": 28665,
+   "size": 3584,
+   "isDifferenceSet": true,
+   "firstBadDifference": null,
+   "hypothesisHolds": true,
+   "lIsMultiplier": false,
+   "lTranslate": null,
+   "multipliers": null,
+   "seconds": 11.75
+  },
+  "K(3,3,2)": {
+   "v": 64260,
+   "k": 19773,
+   "lambda": 6084,
+   "n": 13689,
+   "l": 13,
+   "groupOrder": 64260,
+   "size": 19773,
+   "isDifferenceSet": true,
+   "firstBadDifference": null,
+   "hypothesisHolds": true,
+   "lIsMultiplier": false,
+   "lTranslate": null,
+   "multipliers": null,
+   "seconds": 1.03
+  },
+  "K(3,2,4)": {
+   "v": 196605,
+   "k": 49152,
+   "lambda": 12288,
+   "n": 36864,
+   "l": 2,
+   "groupOrder": 196605,
+   "size": 49152,
+   "isDifferenceSet": true,
+   "firstBadDifference": null,
+   "hypothesisHolds": true,
+   "lIsMultiplier": false,
+   "lTranslate": null,
+   "multipliers": null,
+   "seconds": 2.93
+  }
+ },
+ "controls": {
+  "mutated E1 fails": {
+   "fired": true,
+   "detail": {
+    "g": [
+     [
+      0,
+      0
+     ],
+     1
+    ],
+    "count": 49
+   }
+  },
+  "Singer (13,4,1): 3 is a multiplier": {
+   "fired": true,
+   "detail": {
+    "translate": 0
+   }
+  },
+  "Singer (13,4,1): 2 is not a multiplier": {
+   "fired": true
+  },
+  "K(3,2,2) with the non-generator gamma^5 (order 51)": {
+   "fired": true,
+   "detail": {
+    "size": 0,
+    "|R|": 0,
+    "isDifferenceSet": false
+   }
+  },
+  "K(3,2,2) with the non-generator gamma^3 (order 85)": {
+   "fired": true,
+   "detail": {
+    "size": 288,
+    "|R|": 24,
+    "isDifferenceSet": false
+   }
+  }
+ },
+ "fields": {
+  "K(3,2,2)": {
+   "field": "GF(2^8)",
+   "poly": "0x11d",
+   "gammaIndex": 0,
+   "gammaPower": 1,
+   "|R|": 16,
+   "forms": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "K(7,2,2)": {
+   "field": "GF(2^12)",
+   "poly": "0x1053",
+   "gammaIndex": 0,
+   "gammaPower": 1,
+   "|R|": 64,
+   "forms": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ]
+   ]
+  },
+  "K(3,3,2)": {
+   "field": "GF(13^4)",
+   "poly_low_first": [
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "gammaIndex": 0,
+   "gammaPower": 1,
+   "|R|": 169,
+   "forms": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     2
+    ]
+   ]
+  },
+  "K(3,2,4)": {
+   "field": "GF(2^16)",
+   "poly": "0x1100b",
+   "gammaIndex": 0,
+   "gammaPower": 1,
+   "|R|": 4096,
+   "forms": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  }
+ },
+ "equivalence": {
+  "relation": "translate"
+ }
+}
