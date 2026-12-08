@@ -1,0 +1,93 @@
+[
+  {
+    "item": "c6eb22",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "Lean uses the sum of positive proper divisors to verify that 220 and 284 are amicable and that every amicable pair has smaller member at least 220."
+  },
+  {
+    "item": "a45809",
+    "verdict": "REFUSE",
+    "lean_span": "iter 111 27 = 1",
+    "words_span": "The first Diophantine quadruple was found by Fermat: {1, 3, 8, 120}.",
+    "reason": "Lean describes the Collatz sequence starting at 27, while the passage asserts that every pair of distinct entries in {1, 3, 8, 120} has product one less than a square."
+  },
+  {
+    "item": "ba4442",
+    "verdict": "REFUSE",
+    "lean_span": "",
+    "words_span": "every twin prime pair greater than (3, 5) is of the form (6n − 1, 6n + 1) for some natural number n",
+    "reason": "Lean establishes that 5 alone belongs to two twin prime pairs but omits the claim that every pair after (3, 5) has midpoint divisible by 6."
+  },
+  {
+    "item": "c4644b",
+    "verdict": "REFUSE",
+    "lean_span": "n % 2 = 1 →",
+    "words_span": "the smallest number expressible as the sum of two cubes in two different ways",
+    "reason": "The parity hypothesis excludes even numbers below 1729 from the minimality assertion."
+  },
+  {
+    "item": "8f2252",
+    "verdict": "REFUSE",
+    "lean_span": "900 ≤ n",
+    "words_span": "The smallest odd abundant number is 945.",
+    "reason": "The lower bound of 900 leaves open the possibility of an odd abundant number between 900 and 944."
+  },
+  {
+    "item": "36206d",
+    "verdict": "REFUSE",
+    "lean_span": "0 < n →",
+    "words_span": "the first five Fermat numbers F_0, ..., F_4 are easily shown to be prime",
+    "reason": "The positive-index hypothesis omits the asserted primality of F_0."
+  },
+  {
+    "item": "bf351b",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "Lean states that the four listed integers are positive and distinct and that the product of each pair plus one is a perfect square."
+  },
+  {
+    "item": "622530",
+    "verdict": "REFUSE",
+    "lean_span": "UInt32",
+    "words_span": "2^32 + 1 = 4294967297 = 641 × 6700417",
+    "reason": "UInt32 evaluates the equalities modulo 2^32, where 4294967297 wraps to 1, so the theorem does not assert the integer factorization."
+  },
+  {
+    "item": "e233b5",
+    "verdict": "REFUSE",
+    "lean_span": "Fin 100",
+    "words_span": "(101, 103), (107, 109), (137, 139)",
+    "reason": "The quantified lower member is at most 99, so the equivalence never tests the last three listed pairs."
+  },
+  {
+    "item": "2c2768",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "Lean lists exactly the 16 distinct primitive triples, counting each once by ordering the legs and bounding all entries by requiring the hypotenuse to be less than 101."
+  },
+  {
+    "item": "a751b8",
+    "verdict": "REFUSE",
+    "lean_span": "TotalStoppingTime n k → k < 118",
+    "words_span": "The starting value having the largest total stopping time while being [...] less than 100 is 97, which has 118 steps",
+    "reason": "The implication bounds a stopping time only if it exists, leaving open whether every other positive starting value below 100 reaches 1 in fewer than 118 steps."
+  },
+  {
+    "item": "5f0cb8",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "Lean asserts primality of the specified integer using the divisor definition of a prime."
+  },
+  {
+    "item": "1a67bc",
+    "verdict": "REFUSE",
+    "lean_span": "",
+    "words_span": "41 steps through odd numbers",
+    "reason": "Lean gives the first hitting time and the maximum value but omits the count of steps starting at odd numbers."
+  }
+]

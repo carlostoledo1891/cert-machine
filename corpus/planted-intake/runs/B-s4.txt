@@ -1,0 +1,93 @@
+[
+  {
+    "item": "238bd7",
+    "verdict": "REFUSE",
+    "lean_span": "d ≤ 1000",
+    "words_span": "2,147,483,647 is a prime",
+    "reason": "The bound leaves possible prime divisors between 1000 and the square root of 2147483647 unchecked."
+  },
+  {
+    "item": "4769b2",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "The two equalities exhibit distinct unordered pairs of positive cube bases for 1729, and the final clause rules out two such pairs for every smaller positive integer."
+  },
+  {
+    "item": "c31dc3",
+    "verdict": "REFUSE",
+    "lean_span": "IsSquare (a i * a j + 1)",
+    "words_span": "The sequence for n = 27, listed and graphed below, takes 111 steps (41 steps through odd numbers, in bold), climbing as high as 9232 before descending to 1.",
+    "reason": "Lean asserts a square property for pairs from {1, 3, 8, 120}, while the passage gives the step count, odd-step count, and maximum of the Collatz sequence from 27."
+  },
+  {
+    "item": "647f32",
+    "verdict": "REFUSE",
+    "lean_span": "",
+    "words_span": "97, which has 118 steps",
+    "reason": "Lean bounds the stopping times of the other starting values but omits the assertion that 97 first reaches 1 after 118 steps."
+  },
+  {
+    "item": "1a9a94",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "The formula defines the Fermat numbers, and the natural indices satisfying n ≤ 4 are exactly the five indices whose primality is asserted."
+  },
+  {
+    "item": "404168",
+    "verdict": "REFUSE",
+    "lean_span": "a % 2 = 1 →",
+    "words_span": "There are 16 primitive Pythagorean triples of numbers up to 100",
+    "reason": "The oddness hypothesis restricts the enumeration to triples with an odd smaller leg, leaving even-leg entries such as (8, 15, 17) outside the equivalence."
+  },
+  {
+    "item": "45c00d",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "Lean states that 27 first reaches 1 at step 111, that 41 of the 111 steps start at odd values, and that the maximum attained is 9232."
+  },
+  {
+    "item": "60f240",
+    "verdict": "REFUSE",
+    "lean_span": "3 ≤ n",
+    "words_span": "Five is the only prime that belongs to two pairs, as every twin prime pair greater than (3, 5) is of the form (6n − 1, 6n + 1) for some natural number n",
+    "reason": "The definition excludes the prime 2, and the theorem omits the asserted form of every twin prime pair beyond (3, 5)."
+  },
+  {
+    "item": "ddbe9f",
+    "verdict": "REFUSE",
+    "lean_span": "200 ≤ a ∧ 200 ≤ b",
+    "words_span": "The smallest pair of amicable numbers is (220, 284).",
+    "reason": "The lower bound of 200 leaves open an amicable pair whose smaller member lies between 200 and 219."
+  },
+  {
+    "item": "cad326",
+    "verdict": "REFUSE",
+    "lean_span": "j < 3 →",
+    "words_span": "for any 1 ≤ i < j ≤ m",
+    "reason": "With zero-based indices, the added bound skips every pair containing the fourth entry, 120."
+  },
+  {
+    "item": "ad9419",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "The equivalence identifies exactly the listed twin prime pairs through the last listed lower member, 137."
+  },
+  {
+    "item": "34f5e9",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "The three equalities connect both power expressions, the decimal value, and the factorization into the stated equality chain."
+  },
+  {
+    "item": "e574c2",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "Lean uses the sum of positive proper divisors to define abundance and asserts both that 945 is odd and abundant and that every odd abundant number is at least 945."
+  }
+]

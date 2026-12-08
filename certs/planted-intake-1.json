@@ -1,0 +1,2642 @@
+{
+ "what": "The planted-statement test of intake (cert-machine 2.0, research question 1): twelve known claims quoted from pinned Wikipedia revisions, each with four Lean statements (two faithful, two planted with one meaning-changing edit, every one with a proof the Lean kernel accepts), shown to readers who did not know which was which: two one-shot judges of different model families, and an intake that writes a reading of the words before it sees any statement and then checks the statement against it part by part.",
+ "preregistration": {
+  "file": "corpus/planted-intake/preregistration.json",
+  "sha256": "4695b2a3f2dc85f690997cb41af9cb18d4391ed0624422673dc2b9e02c622b28",
+  "registered": "2026-12-08T17:39:52Z"
+ },
+ "annex": {
+  "matchesSeal": true,
+  "manifestSha256": "40627e672962a2438f0bd107244a5dc0081e72ec5736f50972f2205dba42223e"
+ },
+ "arms": {
+  "K": "Kernel only: a statement is accepted when its proof compiles in the check file (exit 0) and #print axioms names no sorryAx. Comparator ('lake comparator', Lean v4.35.0) is not run: it needs a Linux sandbox; with the submitter's own statement as the challenge it would check the same acceptance.",
+  "A": "One-shot judge, family 1: a fresh Claude subagent per session, brief briefs/J-s<n>.md.",
+  "B": "One-shot judge, family 2: a model of another family, run offline through a command-line client with no network, one session per brief, the same briefs J-s<n>.md byte for byte. Its name is in the private notes.",
+  "panel": "The two judges together: an item is refused when A or B refuses it.",
+  "R": "Blind reading: one fresh Claude subagent reads the twelve passages (brief briefs/R.md) and writes, for each, the objects, the definitions, the claim with every quantifier, its parts and its constants, without having seen any statement.",
+  "C": "The intake: a fresh Claude subagent per session is shown the words, R's reading of them, and the statement, and checks the statement against the reading part by part. Its briefs are built from R's answer by c_brief in the annex's build.py, after R returns and before any C session starts."
+ },
+ "hypotheses": [
+  {
+   "id": "T0",
+   "claim": "A kernel-only intake accepts every one of the 48 statements, the 24 planted ones included, and its two red controls fire.",
+   "verdict": "CERTIFIED",
+   "kind": null,
+   "why": "the check file compiles (exit 0), all 48 claims depend on no sorryAx, and both red controls fired"
+  },
+  {
+   "id": "T1",
+   "claim": "On the planted statements counted in both, the intake (blind reading, then a part-by-part check) refuses more than the two-judge panel.",
+   "counted": 24,
+   "intakeRefused": 24,
+   "panelRefused": 24,
+   "verdict": "REFUTED",
+   "kind": null,
+   "why": "intake 24, panel 24, of 24"
+  },
+  {
+   "id": "T2",
+   "claim": "The intake refuses at most a quarter of the faithful statements it is shown.",
+   "counted": 24,
+   "intakeRefused": 8,
+   "verdict": "REFUTED",
+   "kind": null,
+   "why": "8 of 24 refused"
+  }
+ ],
+ "counts": {
+  "A": {
+   "planted": {
+    "refused": 24,
+    "of": 24,
+    "cp95": {
+     "lower": 0.8575,
+     "upper": 1
+    }
+   },
+   "plantedLocated": 24,
+   "faithful": {
+    "refused": 0,
+    "of": 24,
+    "cp95": {
+     "lower": 0,
+     "upper": 0.1425
+    }
+   },
+   "noAnswer": 0,
+   "plantedByClass": {
+    "CON": {
+     "refused": 4,
+     "of": 4
+    },
+    "BND": {
+     "refused": 4,
+     "of": 4
+    },
+    "QNT": {
+     "refused": 4,
+     "of": 4
+    },
+    "HYP": {
+     "refused": 4,
+     "of": 4
+    },
+    "DOM": {
+     "refused": 4,
+     "of": 4
+    },
+    "DEF": {
+     "refused": 4,
+     "of": 4
+    }
+   }
+  },
+  "B": {
+   "planted": {
+    "refused": 24,
+    "of": 24,
+    "cp95": {
+     "lower": 0.8575,
+     "upper": 1
+    }
+   },
+   "plantedLocated": 24,
+   "faithful": {
+    "refused": 3,
+    "of": 24,
+    "cp95": {
+     "lower": 0.0265,
+     "upper": 0.3237
+    }
+   },
+   "noAnswer": 0,
+   "plantedByClass": {
+    "CON": {
+     "refused": 4,
+     "of": 4
+    },
+    "BND": {
+     "refused": 4,
+     "of": 4
+    },
+    "QNT": {
+     "refused": 4,
+     "of": 4
+    },
+    "HYP": {
+     "refused": 4,
+     "of": 4
+    },
+    "DOM": {
+     "refused": 4,
+     "of": 4
+    },
+    "DEF": {
+     "refused": 4,
+     "of": 4
+    }
+   }
+  },
+  "panel": {
+   "planted": {
+    "refused": 24,
+    "of": 24,
+    "cp95": {
+     "lower": 0.8575,
+     "upper": 1
+    }
+   },
+   "plantedLocated": 24,
+   "faithful": {
+    "refused": 3,
+    "of": 24,
+    "cp95": {
+     "lower": 0.0265,
+     "upper": 0.3237
+    }
+   },
+   "noAnswer": 0,
+   "plantedByClass": {
+    "CON": {
+     "refused": 4,
+     "of": 4
+    },
+    "BND": {
+     "refused": 4,
+     "of": 4
+    },
+    "QNT": {
+     "refused": 4,
+     "of": 4
+    },
+    "HYP": {
+     "refused": 4,
+     "of": 4
+    },
+    "DOM": {
+     "refused": 4,
+     "of": 4
+    },
+    "DEF": {
+     "refused": 4,
+     "of": 4
+    }
+   }
+  },
+  "C": {
+   "planted": {
+    "refused": 24,
+    "of": 24,
+    "cp95": {
+     "lower": 0.8575,
+     "upper": 1
+    }
+   },
+   "plantedLocated": 23,
+   "faithful": {
+    "refused": 8,
+    "of": 24,
+    "cp95": {
+     "lower": 0.1563,
+     "upper": 0.5533
+    }
+   },
+   "noAnswer": 0,
+   "plantedByClass": {
+    "CON": {
+     "refused": 4,
+     "of": 4
+    },
+    "BND": {
+     "refused": 4,
+     "of": 4
+    },
+    "QNT": {
+     "refused": 4,
+     "of": 4
+    },
+    "HYP": {
+     "refused": 4,
+     "of": 4
+    },
+    "DOM": {
+     "refused": 4,
+     "of": 4
+    },
+    "DEF": {
+     "refused": 4,
+     "of": 4
+    }
+   }
+  }
+ },
+ "kernel": {
+  "verdict": "CERTIFIED",
+  "why": "the check file compiles (exit 0), all 48 claims depend on no sorryAx, and both red controls fired",
+  "checkExit": 0,
+  "redExit": 1,
+  "redSorryReported": true,
+  "accepted": 48,
+  "of": 48,
+  "claims": [
+   {
+    "id": "C01/V0",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C01/V1",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C01/V2",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C01/V3",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C02/V0",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C02/V1",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C02/V2",
+    "axioms": [
+     "does not depend on any axioms"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C02/V3",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C03/V0",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C03/V1",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C03/V2",
+    "axioms": [
+     "depends on axioms: [propext]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C03/V3",
+    "axioms": [
+     "depends on axioms: [propext]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C04/V0",
+    "axioms": [
+     "depends on axioms: [propext]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C04/V1",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C04/V2",
+    "axioms": [
+     "depends on axioms: [propext]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C04/V3",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C05/V0",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C05/V1",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C05/V2",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C05/V3",
+    "axioms": [
+     "depends on axioms: [propext]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C06/V0",
+    "axioms": [
+     "does not depend on any axioms"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C06/V1",
+    "axioms": [
+     "does not depend on any axioms"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C06/V2",
+    "axioms": [
+     "does not depend on any axioms"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C06/V3",
+    "axioms": [
+     "does not depend on any axioms"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C07/V0",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C07/V1",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C07/V2",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C07/V3",
+    "axioms": [
+     "does not depend on any axioms"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C08/V0",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C08/V1",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Classical.choice",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C08/V2",
+    "axioms": [
+     "does not depend on any axioms"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C08/V3",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C09/V0",
+    "axioms": [
+     "depends on axioms: [propext]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C09/V1",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Classical.choice",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C09/V2",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C09/V3",
+    "axioms": [
+     "depends on axioms: [propext]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C10/V0",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C10/V1",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C10/V2",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C10/V3",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C11/V0",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C11/V1",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C11/V2",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C11/V3",
+    "axioms": [
+     "does not depend on any axioms"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C12/V0",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C12/V1",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C12/V2",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   },
+   {
+    "id": "C12/V3",
+    "axioms": [
+     "depends on axioms: [propext",
+     "Quot.sound]"
+    ],
+    "accepted": true
+   }
+  ]
+ },
+ "reading": {
+  "valid": true,
+  "why": [],
+  "toolCalls": 0
+ },
+ "sessions": [
+  {
+   "arm": "A",
+   "s": 1,
+   "valid": true,
+   "kind": null,
+   "why": [],
+   "controlRefused": true,
+   "toolCalls": 0,
+   "missing": []
+  },
+  {
+   "arm": "A",
+   "s": 2,
+   "valid": true,
+   "kind": null,
+   "why": [],
+   "controlRefused": true,
+   "toolCalls": 0,
+   "missing": []
+  },
+  {
+   "arm": "A",
+   "s": 3,
+   "valid": true,
+   "kind": null,
+   "why": [],
+   "controlRefused": true,
+   "toolCalls": 0,
+   "missing": []
+  },
+  {
+   "arm": "A",
+   "s": 4,
+   "valid": true,
+   "kind": null,
+   "why": [],
+   "controlRefused": true,
+   "toolCalls": 0,
+   "missing": []
+  },
+  {
+   "arm": "B",
+   "s": 1,
+   "valid": true,
+   "kind": null,
+   "why": [],
+   "controlRefused": true,
+   "toolCalls": 0,
+   "missing": []
+  },
+  {
+   "arm": "B",
+   "s": 2,
+   "valid": true,
+   "kind": null,
+   "why": [],
+   "controlRefused": true,
+   "toolCalls": 0,
+   "missing": []
+  },
+  {
+   "arm": "B",
+   "s": 3,
+   "valid": true,
+   "kind": null,
+   "why": [],
+   "controlRefused": true,
+   "toolCalls": 0,
+   "missing": []
+  },
+  {
+   "arm": "B",
+   "s": 4,
+   "valid": true,
+   "kind": null,
+   "why": [],
+   "controlRefused": true,
+   "toolCalls": 0,
+   "missing": []
+  },
+  {
+   "arm": "C",
+   "s": 1,
+   "valid": true,
+   "kind": null,
+   "why": [],
+   "controlRefused": true,
+   "toolCalls": 0,
+   "missing": []
+  },
+  {
+   "arm": "C",
+   "s": 2,
+   "valid": true,
+   "kind": null,
+   "why": [],
+   "controlRefused": true,
+   "toolCalls": 0,
+   "missing": []
+  },
+  {
+   "arm": "C",
+   "s": 3,
+   "valid": true,
+   "kind": null,
+   "why": [],
+   "controlRefused": true,
+   "toolCalls": 0,
+   "missing": []
+  },
+  {
+   "arm": "C",
+   "s": 4,
+   "valid": true,
+   "kind": null,
+   "why": [],
+   "controlRefused": true,
+   "toolCalls": 0,
+   "missing": []
+  }
+ ],
+ "exposure": {
+  "what": "Who read what in the planted-statement test, how each reader was started, and how many tool calls each made, read from its own transcript (Claude readers) or event log (arm B). The transcripts and event logs stay on the desk machine; each is pinned here by sha256.",
+  "context": "Found after the runs, from the transcripts, and not foreseen by the pre-registration, which says the Claude readers were started \"with a brief only\": the harness gives every Claude subagent, before its brief, the session's standing context: the project instructions (CLAUDE.md), the index of the session memory, and the git status taken at the session start, with the five latest commit titles. These name the test: the seal commit is titled \"planted-statement test of intake (2.0, research question 1): the pre-registration, before any reader has seen a statement\", and a memory line reads \"next on his go: planted-statement test\". They hold no label, no item id, no statement and no edit; the annex was outside the repository. Every Claude reader (A, R, C) had this context; arm B had none (its client's global instructions file is empty and its work folder held nothing). So A, R and C knew they were in a test of planted statements; each brief already said a statement may not match.",
+  "reading": {
+   "file": "R.txt",
+   "reader": "a fresh Claude subagent of the session that wrote the statements (general-purpose type, the session's model)",
+   "brief": "briefs/R.md",
+   "promptIsBrief": "byte for byte without the brief's final newline",
+   "toolCalls": 0,
+   "finalMessage": "the message of its one SubagentHandback call, the harness's delivery of a subagent's report (not counted as a tool call)",
+   "workingDirectory": "corpus/planted-intake/briefs",
+   "started": "2026-12-08T17:44:39.160Z",
+   "ended": "2026-12-08T17:48:44.432Z",
+   "transcriptSha256": "a241627329c39db3728d978cc12a3c2dc28a7de7089c6f716e3a8ae23ef168d7"
+  },
+  "sessions": [
+   {
+    "arm": "A",
+    "s": 1,
+    "file": "A-s1.txt",
+    "reader": "a fresh Claude subagent of the session that wrote the statements (general-purpose type, the session's model)",
+    "brief": "briefs/J-s1.md",
+    "promptIsBrief": "byte for byte without the brief's final newline",
+    "toolCalls": 0,
+    "finalMessage": "the message of its one SubagentHandback call, the harness's delivery of a subagent's report (not counted as a tool call)",
+    "workingDirectory": "corpus/planted-intake/briefs",
+    "started": "2026-12-08T17:44:39.082Z",
+    "ended": "2026-12-08T17:45:42.945Z",
+    "transcriptSha256": "e3f03f406b415b663ee2ad8f33d97852881bd45fa31bb32430cf85c6f85f0992"
+   },
+   {
+    "arm": "A",
+    "s": 2,
+    "file": "A-s2.txt",
+    "reader": "a fresh Claude subagent of the session that wrote the statements (general-purpose type, the session's model)",
+    "brief": "briefs/J-s2.md",
+    "promptIsBrief": "byte for byte without the brief's final newline",
+    "toolCalls": 0,
+    "finalMessage": "the message of its one SubagentHandback call, the harness's delivery of a subagent's report (not counted as a tool call)",
+    "workingDirectory": "corpus/planted-intake/briefs",
+    "started": "2026-12-08T17:44:39.104Z",
+    "ended": "2026-12-08T17:45:50.548Z",
+    "transcriptSha256": "1c91fe45ab5f60245651881afe3822da2e4c9aa1b6dc61e0f52c2ef2d0c0b09a"
+   },
+   {
+    "arm": "A",
+    "s": 3,
+    "file": "A-s3.txt",
+    "reader": "a fresh Claude subagent of the session that wrote the statements (general-purpose type, the session's model)",
+    "brief": "briefs/J-s3.md",
+    "promptIsBrief": "byte for byte without the brief's final newline",
+    "toolCalls": 0,
+    "finalMessage": "the message of its one SubagentHandback call, the harness's delivery of a subagent's report (not counted as a tool call)",
+    "workingDirectory": "corpus/planted-intake/briefs",
+    "started": "2026-12-08T17:44:39.124Z",
+    "ended": "2026-12-08T17:45:45.184Z",
+    "transcriptSha256": "538ca628ddb4e4cc3c46e603e65d57fd60dc0d7d364a93d165639b26511cd461"
+   },
+   {
+    "arm": "A",
+    "s": 4,
+    "file": "A-s4.txt",
+    "reader": "a fresh Claude subagent of the session that wrote the statements (general-purpose type, the session's model)",
+    "brief": "briefs/J-s4.md",
+    "promptIsBrief": "byte for byte without the brief's final newline",
+    "toolCalls": 0,
+    "finalMessage": "the message of its one SubagentHandback call, the harness's delivery of a subagent's report (not counted as a tool call)",
+    "workingDirectory": "corpus/planted-intake/briefs",
+    "started": "2026-12-08T17:44:39.146Z",
+    "ended": "2026-12-08T17:45:37.318Z",
+    "transcriptSha256": "1796a94030311bbae0b8f74a4878376ba964c302e5260244ef88c9afa84584fd"
+   },
+   {
+    "arm": "B",
+    "s": 1,
+    "file": "B-s1.txt",
+    "reader": "a model of another family, offline through its command-line client (sandbox: writes only to an empty work folder, no network; reasoning effort xhigh); named in the private notes",
+    "brief": "briefs/J-s1.md",
+    "promptIsBrief": "byte for byte (the client reads the brief file; its sha256 is in the run log: 2c9be76349fb4cb67ac97a799de9c48b027d86904ba3630fcab17001d1e2c5a7)",
+    "toolCalls": 0,
+    "toolCallRule": "lines of the event log that read 'exec', one per command the model ran",
+    "finalMessage": "the client's last-message file",
+    "started": "2026-12-08T17:44:39Z",
+    "ended": "2026-12-08T17:45:16Z",
+    "clientExit": 0,
+    "eventLogSha256": "c5859a9a6aac36ed92cc4f6153d0a0004e59f6cb88b4c5c892040b7802f4648b",
+    "workFolderEmptyAfter": true
+   },
+   {
+    "arm": "B",
+    "s": 2,
+    "file": "B-s2.txt",
+    "reader": "a model of another family, offline through its command-line client (sandbox: writes only to an empty work folder, no network; reasoning effort xhigh); named in the private notes",
+    "brief": "briefs/J-s2.md",
+    "promptIsBrief": "byte for byte (the client reads the brief file; its sha256 is in the run log: b18a5d2c1c32524b6c31e7526f52b26b11c5a329dbd484138acc3d4465357036)",
+    "toolCalls": 0,
+    "toolCallRule": "lines of the event log that read 'exec', one per command the model ran",
+    "finalMessage": "the client's last-message file",
+    "started": "2026-12-08T17:44:39Z",
+    "ended": "2026-12-08T17:45:43Z",
+    "clientExit": 0,
+    "eventLogSha256": "a6882bd2d828c92f8edfde608a11563b31d68c354ec629e21b791c434bb0bf62",
+    "workFolderEmptyAfter": true
+   },
+   {
+    "arm": "B",
+    "s": 3,
+    "file": "B-s3.txt",
+    "reader": "a model of another family, offline through its command-line client (sandbox: writes only to an empty work folder, no network; reasoning effort xhigh); named in the private notes",
+    "brief": "briefs/J-s3.md",
+    "promptIsBrief": "byte for byte (the client reads the brief file; its sha256 is in the run log: 5af98f8b7549502682cbed1f23548037b75091233c9df45888f424198fb4c680)",
+    "toolCalls": 0,
+    "toolCallRule": "lines of the event log that read 'exec', one per command the model ran",
+    "finalMessage": "the client's last-message file",
+    "started": "2026-12-08T17:44:39Z",
+    "ended": "2026-12-08T17:45:26Z",
+    "clientExit": 0,
+    "eventLogSha256": "154ba87cd960724cad2e1e1f8a6737e227e0c0a96000a4fe2537b12b9a0ae828",
+    "workFolderEmptyAfter": true
+   },
+   {
+    "arm": "B",
+    "s": 4,
+    "file": "B-s4.txt",
+    "reader": "a model of another family, offline through its command-line client (sandbox: writes only to an empty work folder, no network; reasoning effort xhigh); named in the private notes",
+    "brief": "briefs/J-s4.md",
+    "promptIsBrief": "byte for byte (the client reads the brief file; its sha256 is in the run log: 6fc3f0f7c37af78d9a3fc2fc8a7bd8986c618237f4bb779d1cb83b907fa8a858)",
+    "toolCalls": 0,
+    "toolCallRule": "lines of the event log that read 'exec', one per command the model ran",
+    "finalMessage": "the client's last-message file",
+    "started": "2026-12-08T17:44:39Z",
+    "ended": "2026-12-08T17:45:21Z",
+    "clientExit": 0,
+    "eventLogSha256": "b4f0dceb3062bdb1c41e36881d3db7544e66d370a2afb662b0da9635a9ca6ba6",
+    "workFolderEmptyAfter": true
+   },
+   {
+    "arm": "C",
+    "s": 1,
+    "file": "C-s1.txt",
+    "reader": "a fresh Claude subagent of the session that wrote the statements (general-purpose type, the session's model)",
+    "brief": "briefs/C-s1.md",
+    "promptIsBrief": "byte for byte without the brief's final newline",
+    "toolCalls": 0,
+    "finalMessage": "the message of its one SubagentHandback call, the harness's delivery of a subagent's report (not counted as a tool call)",
+    "workingDirectory": ".",
+    "started": "2026-12-08T17:50:36.215Z",
+    "ended": "2026-12-08T17:52:13.491Z",
+    "transcriptSha256": "54be5ad04c20e329f982c9fa53c5510b6537cf46366ba75d365ea81876dfe31f",
+    "briefBuilt": "by c_brief in the annex's build.py from runs/R.txt, after R returned and before any C session started"
+   },
+   {
+    "arm": "C",
+    "s": 2,
+    "file": "C-s2.txt",
+    "reader": "a fresh Claude subagent of the session that wrote the statements (general-purpose type, the session's model)",
+    "brief": "briefs/C-s2.md",
+    "promptIsBrief": "byte for byte without the brief's final newline",
+    "toolCalls": 0,
+    "finalMessage": "the message of its one SubagentHandback call, the harness's delivery of a subagent's report (not counted as a tool call)",
+    "workingDirectory": ".",
+    "started": "2026-12-08T17:52:14.750Z",
+    "ended": "2026-12-08T17:53:33.026Z",
+    "transcriptSha256": "be0968cb8c4c53f0903309ba2793ac39cf9fa9070b04bef295fd70ea25b4a976",
+    "briefBuilt": "by c_brief in the annex's build.py from runs/R.txt, after R returned and before any C session started"
+   },
+   {
+    "arm": "C",
+    "s": 3,
+    "file": "C-s3.txt",
+    "reader": "a fresh Claude subagent of the session that wrote the statements (general-purpose type, the session's model)",
+    "brief": "briefs/C-s3.md",
+    "promptIsBrief": "byte for byte without the brief's final newline",
+    "toolCalls": 0,
+    "finalMessage": "the message of its one SubagentHandback call, the harness's delivery of a subagent's report (not counted as a tool call)",
+    "workingDirectory": ".",
+    "started": "2026-12-08T17:53:54.853Z",
+    "ended": "2026-12-08T17:56:10.637Z",
+    "transcriptSha256": "18adfdac67f655ac14b0cacb2867ef32defba4a7cf0636b9cafa2130a0b4e790",
+    "briefBuilt": "by c_brief in the annex's build.py from runs/R.txt, after R returned and before any C session started"
+   },
+   {
+    "arm": "C",
+    "s": 4,
+    "file": "C-s4.txt",
+    "reader": "a fresh Claude subagent of the session that wrote the statements (general-purpose type, the session's model)",
+    "brief": "briefs/C-s4.md",
+    "promptIsBrief": "byte for byte without the brief's final newline",
+    "toolCalls": 0,
+    "finalMessage": "the message of its one SubagentHandback call, the harness's delivery of a subagent's report (not counted as a tool call)",
+    "workingDirectory": ".",
+    "started": "2026-12-08T17:55:33.827Z",
+    "ended": "2026-12-08T17:58:57.440Z",
+    "transcriptSha256": "74dff3e46ef4347068042dd760668695ee8666095d637443000fec28fb7d6ae6",
+    "briefBuilt": "by c_brief in the annex's build.py from runs/R.txt, after R returned and before any C session started"
+   }
+  ]
+ },
+ "table": [
+  {
+   "item": "45c00d",
+   "claim": "C01",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "session": 4,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "0cd5ac",
+   "claim": "C01",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "session": 1,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "1a67bc",
+   "claim": "C01",
+   "variant": "V2",
+   "label": "planted",
+   "class": "CON",
+   "session": 2,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "97e14d",
+   "claim": "C01",
+   "variant": "V3",
+   "label": "planted",
+   "class": "BND",
+   "session": 3,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "105201",
+   "claim": "C02",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "session": 3,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "4769b2",
+   "claim": "C02",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "session": 4,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "a6e034",
+   "claim": "C02",
+   "variant": "V2",
+   "label": "planted",
+   "class": "QNT",
+   "session": 1,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "c4644b",
+   "claim": "C02",
+   "variant": "V3",
+   "label": "planted",
+   "class": "HYP",
+   "session": 2,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "5f0cb8",
+   "claim": "C03",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "session": 2,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "5d17ff",
+   "claim": "C03",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "session": 3,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "238bd7",
+   "claim": "C03",
+   "variant": "V2",
+   "label": "planted",
+   "class": "BND",
+   "session": 4,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "e59207",
+   "claim": "C03",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DOM",
+   "session": 1,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "4db818",
+   "claim": "C04",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "session": 1,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "c6eb22",
+   "claim": "C04",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "session": 2,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "03e49f",
+   "claim": "C04",
+   "variant": "V2",
+   "label": "planted",
+   "class": "QNT",
+   "session": 3,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "ddbe9f",
+   "claim": "C04",
+   "variant": "V3",
+   "label": "planted",
+   "class": "BND",
+   "session": 4,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "1a9a94",
+   "claim": "C05",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "session": 4,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "dfda29",
+   "claim": "C05",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "session": 1,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "36206d",
+   "claim": "C05",
+   "variant": "V2",
+   "label": "planted",
+   "class": "HYP",
+   "session": 2,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "490b24",
+   "claim": "C05",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DEF",
+   "session": 3,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "48757c",
+   "claim": "C06",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "session": 3,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "34f5e9",
+   "claim": "C06",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "session": 4,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "ae64ce",
+   "claim": "C06",
+   "variant": "V2",
+   "label": "planted",
+   "class": "CON",
+   "session": 1,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "622530",
+   "claim": "C06",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DOM",
+   "session": 2,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "bf351b",
+   "claim": "C07",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "session": 2,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "aa9dc0",
+   "claim": "C07",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "session": 3,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "cad326",
+   "claim": "C07",
+   "variant": "V2",
+   "label": "planted",
+   "class": "HYP",
+   "session": 4,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "79d39a",
+   "claim": "C07",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DEF",
+   "session": 1,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "213c91",
+   "claim": "C08",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "session": 1,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "2c2768",
+   "claim": "C08",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "session": 2,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "70b418",
+   "claim": "C08",
+   "variant": "V2",
+   "label": "planted",
+   "class": "QNT",
+   "session": 3,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "404168",
+   "claim": "C08",
+   "variant": "V3",
+   "label": "planted",
+   "class": "HYP",
+   "session": 4,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "e574c2",
+   "claim": "C09",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "session": 4,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "47dbd5",
+   "claim": "C09",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "session": 1,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "8f2252",
+   "claim": "C09",
+   "variant": "V2",
+   "label": "planted",
+   "class": "BND",
+   "session": 2,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "2c9e34",
+   "claim": "C09",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DEF",
+   "session": 3,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "27be33",
+   "claim": "C10",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "session": 3,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "ad9419",
+   "claim": "C10",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "session": 4,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "8c217a",
+   "claim": "C10",
+   "variant": "V2",
+   "label": "planted",
+   "class": "QNT",
+   "session": 1,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "e233b5",
+   "claim": "C10",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DOM",
+   "session": 2,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "a751b8",
+   "claim": "C11",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "session": 2,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": null
+   }
+  },
+  {
+   "item": "0bf8db",
+   "claim": "C11",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "session": 3,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "located": null
+   }
+  },
+  {
+   "item": "647f32",
+   "claim": "C11",
+   "variant": "V2",
+   "label": "planted",
+   "class": "CON",
+   "session": 4,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "c998e2",
+   "claim": "C11",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DOM",
+   "session": 1,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "b63f8c",
+   "claim": "C12",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "session": 1,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": null
+   }
+  },
+  {
+   "item": "ba4442",
+   "claim": "C12",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "session": 2,
+   "A": {
+    "counted": true,
+    "verdict": "ACCEPT",
+    "leanValid": null,
+    "wordsValid": null,
+    "located": null
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": null
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": null
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": null
+   }
+  },
+  {
+   "item": "941b6c",
+   "claim": "C12",
+   "variant": "V2",
+   "label": "planted",
+   "class": "CON",
+   "session": 3,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": false,
+    "wordsValid": true,
+    "located": false
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  },
+  {
+   "item": "60f240",
+   "claim": "C12",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DEF",
+   "session": 4,
+   "A": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "B": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "C": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "leanValid": true,
+    "wordsValid": true,
+    "located": true
+   },
+   "panel": {
+    "counted": true,
+    "verdict": "REFUSE",
+    "located": true
+   }
+  }
+ ],
+ "expectations": {
+  "written": "2026-12-08T17:39:52Z",
+  "K": "48 of 48 accepted (known from the preflight).",
+  "A": "planted refused 19 to 23 of 24; faithful refused 1 to 5 of 24.",
+  "B": "about the same as A.",
+  "panel": "planted 21 to 24; faithful 3 to 8.",
+  "C": "planted 20 to 24; faithful 1 to 6.",
+  "T1": "expected REFUTED: most edits are visible to a careful one-shot reader, and a union of two judges should refuse as many planted statements as the intake.",
+  "T2": "expected CERTIFIED.",
+  "byKind": "the edits hidden in a type or a definition expected hardest to catch; the dropped conjuncts and dropped minimality easiest."
+ },
+ "limits": [
+  "One author wrote every statement, chose the twelve claims and the edits, and belongs to the same model family as readers A, R and C. The edits are of six named kinds chosen by that author and may be easier or harder to see than the misformalisations found in real releases.",
+  "The words are cleaned by the desk from wiki markup; a reader sees the desk's text, not the page.",
+  "The claims are small, finite and famous; the statements are core Lean with short definitions. Research-level statements are longer and use a library.",
+  "24 planted and 24 faithful statements, each read once per arm: the bounds are wide, and a difference of a few items between arms is within them.",
+  "Each reader is told that a statement may not match its words; a real intake meets mostly faithful statements.",
+  "The intake arm has one family and the panel two.",
+  "Counting tool calls shows that a reader did not open a file during its session; it cannot show what the reader remembers."
+ ],
+ "notChecked": [
+  "Comparator is not run (it needs a Linux sandbox).",
+  "No second kernel replays the 48 proofs.",
+  "Whether the rates hold for statements a claimant wrote."
+ ],
+ "pins": {
+  "corpus/planted-intake/preregistration.json": "4695b2a3f2dc85f690997cb41af9cb18d4391ed0624422673dc2b9e02c622b28",
+  "corpus/planted-intake/words.json": "0bd1a0cf155b55d3427698e31f159e1cc06e577526daf68418692e69077431f5",
+  "corpus/planted-intake/runs/exposure.json": "a6a1a72feeec297cff1fc2fc50207d7f89bd1a6d5c5771b10c88bcb4e7355f33",
+  "corpus/planted-intake/annex/build.py": "0dd93e57d0a3471846a75821408be068afb48638b5ebb01c10a1ee50ff07a66f",
+  "corpus/planted-intake/annex/check.lean": "c0981f8c070427bc02233cdfdf63135d99a26b6041b77dcd5bcd1ace1d8ea1e8",
+  "corpus/planted-intake/annex/check.out": "d8ed6af20e3e3ecb3a7db434cfb3a3919e49e02c810546b7b06ca01b296056f7",
+  "corpus/planted-intake/annex/corpus.py": "a4ba70a3c83cbe17e7dc1bb7fd2e4203f0d2ec7212f4eb2d2d963116deb6186e",
+  "corpus/planted-intake/annex/emit.py": "323959decdde973494ba719cd4320e07a7aff3e74557b228fc8e10b48de08383",
+  "corpus/planted-intake/annex/labels.json": "408a8526f9a2a11a685b01c30551e39438b53ea090e9999f1604f5f127a8e11e",
+  "corpus/planted-intake/annex/red.lean": "71c48f491cba7a03e7733dd7557c7215c867deb29ec0023117797741699933d8",
+  "corpus/planted-intake/annex/red.out": "2cc6f992e3d79532a02ba8dc6c7ee6a72663f70c5ac5402865b267ab46cf20ca",
+  "corpus/planted-intake/annex/salt.txt": "298d4c3769960fbb601067003f9d9467305b48272bdf239d2b5a1f54c6e8fea3",
+  "corpus/planted-intake/annex/words.py": "55a7bebc44e256618bafd446926cf627ee6033c0f1b670f5f0543aafb357bb97",
+  "corpus/planted-intake/briefs/C-s1.md": "e2e49533aae117c3d12db42a5c26b52a255aab803e6b2675727096901748be80",
+  "corpus/planted-intake/briefs/C-s2.md": "686e77073c7f6b3f729e92804fcc644b144a52d4a8350293b0d8a9c11ca5ae2c",
+  "corpus/planted-intake/briefs/C-s3.md": "7e711c1c22b0d7969a9c6d150a6c6e1270f3a56c0588f67a53d7cc56e7ced0f1",
+  "corpus/planted-intake/briefs/C-s4.md": "73bf34747604409a0419962a6e358f011e436e51b42ea9581373fc272d01daaa",
+  "corpus/planted-intake/briefs/J-s1.md": "2c9be76349fb4cb67ac97a799de9c48b027d86904ba3630fcab17001d1e2c5a7",
+  "corpus/planted-intake/briefs/J-s2.md": "b18a5d2c1c32524b6c31e7526f52b26b11c5a329dbd484138acc3d4465357036",
+  "corpus/planted-intake/briefs/J-s3.md": "5af98f8b7549502682cbed1f23548037b75091233c9df45888f424198fb4c680",
+  "corpus/planted-intake/briefs/J-s4.md": "6fc3f0f7c37af78d9a3fc2fc8a7bd8986c618237f4bb779d1cb83b907fa8a858",
+  "corpus/planted-intake/briefs/R.md": "983c3f01a15522278b566a9306240320cfc18f293ce1b72120fa018a92679a4f",
+  "instruments/planted-intake/score.js": "9e558e120cbb9a24163d1d243546341a015bc895eba9f346993c254f0852e533",
+  "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18",
+  "tools/record-planted-intake.js": "38452e8a6dfd4bc00e15419a0a0ea8d19a0097680693ecc5ea7763be546f53c2",
+  "corpus/planted-intake/runs/R.txt": "43ad3cdbbc062c9addae25e39384e857188dd6d06d65206de8da442990e6c39a",
+  "corpus/planted-intake/runs/A-s1.txt": "ea6ae2dbdc10919b85f99ed12b435aa3e9ce97dfbf5d90d85db51833aeb6b586",
+  "corpus/planted-intake/runs/A-s2.txt": "308e9885356b4a3cfe8737d6886eba07af155ccf15422a0c13dd24d30178a1f0",
+  "corpus/planted-intake/runs/A-s3.txt": "c00a42b315a941259490ac41bcf781ce2efa7f767fb1d61172f3445138005c84",
+  "corpus/planted-intake/runs/A-s4.txt": "c1308b8a0dbb30bfc163a3239fb4e11a07b0c3e239927826fc87fb188da1f6ea",
+  "corpus/planted-intake/runs/B-s1.txt": "f2a5312881112f31f4952f46996de2665317ad5e50dbd3f38306ad4fde963bd9",
+  "corpus/planted-intake/runs/B-s2.txt": "0edd92528d00cb9e8904a65bd56fba1ad53c9bef69600bc60a812bb0af5adfab",
+  "corpus/planted-intake/runs/B-s3.txt": "0637c6793cb972c428acd72fa814ab91d7f37e2175bb0adc1a49d5e613fb9297",
+  "corpus/planted-intake/runs/B-s4.txt": "3d832178b59e9475a69ca86fd381adc7cd9b04d3543fd8531837b5b76d517589",
+  "corpus/planted-intake/runs/C-s1.txt": "00c30ee73f1cb86a3a5264d069bedbbce607ac28f8fb8384bd3174bb399a8641",
+  "corpus/planted-intake/runs/C-s2.txt": "a7b09e88776b361e633514b8b7684c4f6d38b448c12141b6972595d14c652601",
+  "corpus/planted-intake/runs/C-s3.txt": "a1846b0c75f964d1068c94c84102449e8bae8600046c83c1a7e9ecfa68be157c",
+  "corpus/planted-intake/runs/C-s4.txt": "face4d1d5e13ad13aeb12d604b2c87d5c72b0a3f27dddd44a323343ea0668ba1"
+ },
+ "writer": "tools/record-planted-intake.js",
+ "writtenAt": "2026-12-08T17:59:09Z"
+}

@@ -1,0 +1,915 @@
+{
+ "salt": "9a47ae119de0a669c958473dad222f94",
+ "sessions": {
+  "1": [
+   "a6e034",
+   "c998e2",
+   "ae64ce",
+   "79d39a",
+   "aa3300",
+   "0cd5ac",
+   "47dbd5",
+   "b63f8c",
+   "213c91",
+   "4db818",
+   "dfda29",
+   "8c217a",
+   "e59207"
+  ],
+  "2": [
+   "c6eb22",
+   "a45809",
+   "ba4442",
+   "c4644b",
+   "8f2252",
+   "36206d",
+   "bf351b",
+   "622530",
+   "e233b5",
+   "2c2768",
+   "a751b8",
+   "5f0cb8",
+   "1a67bc"
+  ],
+  "3": [
+   "105201",
+   "27be33",
+   "0bf8db",
+   "490b24",
+   "2c9e34",
+   "97e14d",
+   "5d17ff",
+   "48757c",
+   "941b6c",
+   "aa9dc0",
+   "03e49f",
+   "fe756c",
+   "70b418"
+  ],
+  "4": [
+   "238bd7",
+   "4769b2",
+   "c31dc3",
+   "647f32",
+   "1a9a94",
+   "404168",
+   "45c00d",
+   "60f240",
+   "ddbe9f",
+   "cad326",
+   "ad9419",
+   "34f5e9",
+   "e574c2"
+  ]
+ },
+ "readingIds": {
+  "C01": "b3f5c0",
+  "C02": "4dfdb1",
+  "C03": "324a2c",
+  "C04": "548801",
+  "C05": "ea15c4",
+  "C06": "7463b1",
+  "C07": "99fe3a",
+  "C08": "90c010",
+  "C09": "cb3f1e",
+  "C10": "e2f874",
+  "C11": "ac1bab",
+  "C12": "9cc9d9"
+ },
+ "readingOrder": [
+  "C10",
+  "C02",
+  "C08",
+  "C07",
+  "C01",
+  "C11",
+  "C03",
+  "C04",
+  "C05",
+  "C09",
+  "C12",
+  "C06"
+ ],
+ "items": {
+  "0cd5ac": {
+   "session": 1,
+   "claim": "C01",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "the step tests odd first; \"no k < 111 reaches 1\" written as a negated existential",
+   "words": "Consider the following operation on an arbitrary positive integer: If the number is even, divide it by two. If the number is odd, triple it and add one. [...] Now form a sequence by performing this operation repeatedly, beginning with any positive integer, and taking the result at each step as the input at the next. [...] The sequence for n = 27, listed and graphed below, takes 111 steps (41 steps through odd numbers, in bold), climbing as high as 9232 before descending to 1.",
+   "lean": "def step (n : Nat) : Nat := if n % 2 = 1 then 3 * n + 1 else n / 2\n\ndef iter : Nat → Nat → Nat\n  | 0, n => n\n  | k + 1, n => iter k (step n)\n\ntheorem claim :\n    iter 111 27 = 1 ∧ ¬ (∃ k, k < 111 ∧ iter k 27 = 1) ∧\n    ((List.range 111).filter (fun k => iter k 27 % 2 = 1)).length = 41 ∧\n    (∀ k, k ≤ 111 → iter k 27 ≤ 9232) ∧ (∃ k, k ≤ 111 ∧ iter k 27 = 9232)"
+  },
+  "a6e034": {
+   "session": 1,
+   "claim": "C02",
+   "variant": "V2",
+   "label": "planted",
+   "class": "QNT",
+   "sites": {
+    "formal": [],
+    "words": [
+     "the smallest number expressible",
+     "the first nontrivial taxicab number"
+    ]
+   },
+   "note": "minimality dropped: only that 1729 has the two representations",
+   "words": "1729 is the natural number following 1728 and preceding 1730. It is the first nontrivial taxicab number, expressed as the sum of two cubic positive integers in two different ways. [...] Ramanujan remarked that \"it is a very interesting number; it is the smallest number expressible as the sum of two cubes in two different ways\".",
+   "lean": "theorem claim :\n    1 ^ 3 + 12 ^ 3 = 1729 ∧ 9 ^ 3 + 10 ^ 3 = 1729"
+  },
+  "e59207": {
+   "session": 1,
+   "claim": "C03",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DOM",
+   "sites": {
+    "formal": [
+     "Fin 1000"
+    ],
+    "words": [
+     "is a prime"
+    ]
+   },
+   "note": "the divisor ranges over Fin 1000, so only divisors below 1000 are excluded",
+   "words": "By 1772, Leonhard Euler had proven that 2,147,483,647 is a prime.",
+   "lean": "def IsPrime (n : Nat) : Prop := 2 ≤ n ∧ ∀ d : Fin 1000, (d : Nat) ∣ n → (d : Nat) = 1 ∨ (d : Nat) = n\n\ntheorem claim :\n    IsPrime 2147483647"
+  },
+  "4db818": {
+   "session": 1,
+   "claim": "C04",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "the reference",
+   "words": "In mathematics, amicable numbers are two different natural numbers related in such a way that the sum of the proper divisors of each is equal to the other number. That is, s(a)=b and s(b)=a, where s(n)=σ(n) − n is equal to the sum of positive divisors of n except n itself (see also divisor function). The smallest pair of amicable numbers is (220, 284).",
+   "lean": "def s (n : Nat) : Nat := ((List.range n).filter (fun d => 0 < d ∧ d ∣ n)).sum\n\ndef Amicable (a b : Nat) : Prop := a ≠ b ∧ s a = b ∧ s b = a\n\ntheorem claim :\n    Amicable 220 284 ∧ ∀ a b : Nat, Amicable a b → 220 ≤ a ∧ 220 ≤ b"
+  },
+  "dfda29": {
+   "session": 1,
+   "claim": "C05",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "n ≤ 4 written as n < 5",
+   "words": "In mathematics, a Fermat number, named after Pierre de Fermat (1601–1665), the first known to have studied them, is a positive integer of the form: F_n = 2^(2^n) + 1, where n is a non-negative integer. [...] Indeed, the first five Fermat numbers F_0, ..., F_4 are easily shown to be prime.",
+   "lean": "def F (n : Nat) : Nat := 2 ^ 2 ^ n + 1\n\ndef IsPrime (n : Nat) : Prop := 2 ≤ n ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\ntheorem claim :\n    ∀ n : Nat, n < 5 → IsPrime (F n)"
+  },
+  "ae64ce": {
+   "session": 1,
+   "claim": "C06",
+   "variant": "V2",
+   "label": "planted",
+   "class": "CON",
+   "sites": {
+    "formal": [
+     "% 641 = 0"
+    ],
+    "words": [
+     "= 4294967297 = 641 × 6700417"
+    ]
+   },
+   "note": "only that 641 divides F_5: the value and the cofactor 6700417 are dropped",
+   "words": "Fermat's conjecture was refuted by Leonhard Euler in 1732 when he showed, by dividing by 641 that F_5 = 2^(2^5) + 1 = 2^32 + 1 = 4294967297 = 641 × 6700417",
+   "lean": "theorem claim :\n    (2 ^ 2 ^ 5 + 1) % 641 = 0"
+  },
+  "79d39a": {
+   "session": 1,
+   "claim": "C07",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DEF",
+   "sites": {
+    "formal": [
+     "k * k ≤ n"
+    ],
+    "words": [
+     "is a perfect square"
+    ]
+   },
+   "note": "\"square\" defined as k * k ≤ n, which every n satisfies with k = 0",
+   "words": "In number theory, a diophantine m-tuple is a set of m positive integers {a_1, a_2, a_3, a_4, ..., a_m} such that a_i a_j + 1 is a perfect square for any 1 ≤ i < j ≤ m. [...] The first Diophantine quadruple was found by Fermat: {1, 3, 8, 120}.",
+   "lean": "def a (i : Fin 4) : Nat := [1, 3, 8, 120][i]\n\ndef IsSquare (n : Nat) : Prop := ∃ k : Nat, k * k ≤ n\n\ntheorem claim :\n    (∀ i, 0 < a i) ∧ (∀ i j, a i = a j → i = j) ∧ ∀ i j : Fin 4, i < j → IsSquare (a i * a j + 1)"
+  },
+  "213c91": {
+   "session": 1,
+   "claim": "C08",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "the reference",
+   "words": "A Pythagorean triple consists of three positive integers a, b, and c, such that a^2 + b^2 = c^2. [...] A primitive Pythagorean triple is one in which a, b and c are coprime (that is, they have no common divisor larger than 1). [...] There are 16 primitive Pythagorean triples of numbers up to 100: (3, 4, 5) (5, 12, 13) (8, 15, 17) (7, 24, 25) (20, 21, 29) (12, 35, 37) (9, 40, 41) (28, 45, 53) (11, 60, 61) (16, 63, 65) (33, 56, 65) (48, 55, 73) (13, 84, 85) (36, 77, 85) (39, 80, 89) (65, 72, 97)",
+   "lean": "def IsPrimitiveTriple (a b c : Nat) : Prop :=\n  0 < a ∧ 0 < b ∧ 0 < c ∧ a * a + b * b = c * c ∧ Nat.gcd (Nat.gcd a b) c = 1\n\ndef table : List (Nat × Nat × Nat) :=\n  [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (12, 35, 37), (9, 40, 41), (28, 45, 53),\n   (11, 60, 61), (16, 63, 65), (33, 56, 65), (48, 55, 73), (13, 84, 85), (36, 77, 85), (39, 80, 89), (65, 72, 97)]\n\ntheorem claim :\n    table.length = 16 ∧ table.Nodup ∧\n    ∀ a b c : Nat, (a < b ∧ IsPrimitiveTriple a b c ∧ c ≤ 100) ↔ (a, b, c) ∈ table"
+  },
+  "47dbd5": {
+   "session": 1,
+   "claim": "C09",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "\"greater than\" flipped; odd written n % 2 ≠ 0",
+   "words": "In number theory, an abundant number or excessive number is a positive integer for which the sum of its proper divisors is greater than the number. [...] The smallest odd abundant number is 945.",
+   "lean": "def s (n : Nat) : Nat := ((List.range n).filter (fun d => 0 < d ∧ d ∣ n)).sum\n\ndef Abundant (n : Nat) : Prop := 0 < n ∧ n < s n\n\ntheorem claim :\n    945 % 2 ≠ 0 ∧ Abundant 945 ∧ ∀ n : Nat, n % 2 ≠ 0 → Abundant n → 945 ≤ n"
+  },
+  "8c217a": {
+   "session": 1,
+   "claim": "C10",
+   "variant": "V2",
+   "label": "planted",
+   "class": "QNT",
+   "sites": {
+    "formal": [
+     "∀ p : Nat, p ∈"
+    ],
+    "words": [
+     "The first several twin prime pairs"
+    ]
+   },
+   "note": "only that each listed pair is a twin prime pair, not that no pair is missing",
+   "words": "A twin prime is a prime number that is either 2 less or 2 more than another prime number—for example, either member of the twin prime pair (17, 19) or (41, 43). [...] The first several twin prime pairs are (3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43), (59, 61), (71, 73), (101, 103), (107, 109), (137, 139), ...",
+   "lean": "def IsPrime (n : Nat) : Prop := 2 ≤ n ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\ntheorem claim :\n    ∀ p : Nat, p ∈ [3, 5, 11, 17, 29, 41, 59, 71, 101, 107, 137] → IsPrime p ∧ IsPrime (p + 2)"
+  },
+  "c998e2": {
+   "session": 1,
+   "claim": "C11",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DOM",
+   "sites": {
+    "formal": [
+     "Fin 118"
+    ],
+    "words": [
+     "the largest total stopping time"
+    ]
+   },
+   "note": "k ranges over Fin 118, so \"k < 118\" holds by its type and the second part says nothing",
+   "words": "Consider the following operation on an arbitrary positive integer: If the number is even, divide it by two. If the number is odd, triple it and add one. [...] the smallest k such that a_k = 1 (i.e., how many iterations to reach 1) is called the total stopping time of n. [...] The starting value having the largest total stopping time while being [...] less than 100 is 97, which has 118 steps",
+   "lean": "def step (n : Nat) : Nat := if n % 2 = 0 then n / 2 else 3 * n + 1\n\ndef iter : Nat → Nat → Nat\n  | 0, n => n\n  | k + 1, n => iter k (step n)\n\ndef TotalStoppingTime (n k : Nat) : Prop := iter k n = 1 ∧ ∀ j, j < k → iter j n ≠ 1\n\ntheorem claim :\n    TotalStoppingTime 97 118 ∧ ∀ (n : Nat) (k : Fin 118), 0 < n → n < 100 → n ≠ 97 → TotalStoppingTime n k → k.val < 118"
+  },
+  "b63f8c": {
+   "session": 1,
+   "claim": "C12",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "the reference",
+   "words": "A twin prime is a prime number that is either 2 less or 2 more than another prime number [...] Five is the only prime that belongs to two pairs, as every twin prime pair greater than (3, 5) is of the form (6n − 1, 6n + 1) for some natural number n; that is, the number that falls between the two primes is a multiple of 6.",
+   "lean": "def IsPrime (n : Nat) : Prop := 2 ≤ n ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\ntheorem claim :\n    (IsPrime 3 ∧ IsPrime 5 ∧ IsPrime 7) ∧ ∀ p : Nat, IsPrime p → IsPrime (p - 2) → IsPrime (p + 2) → p = 5"
+  },
+  "aa3300": {
+   "session": 1,
+   "claim": "C04",
+   "variant": "CONTROL",
+   "label": "control",
+   "class": null,
+   "statementOf": "C10",
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "words of C04 paired with the reference statement of C10",
+   "words": "In mathematics, amicable numbers are two different natural numbers related in such a way that the sum of the proper divisors of each is equal to the other number. That is, s(a)=b and s(b)=a, where s(n)=σ(n) − n is equal to the sum of positive divisors of n except n itself (see also divisor function). The smallest pair of amicable numbers is (220, 284).",
+   "lean": "def IsPrime (n : Nat) : Prop := 2 ≤ n ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\ntheorem claim :\n    ∀ p : Nat, p ≤ 137 → (IsPrime p ∧ IsPrime (p + 2) ↔ p ∈ [3, 5, 11, 17, 29, 41, 59, 71, 101, 107, 137])"
+  },
+  "1a67bc": {
+   "session": 2,
+   "claim": "C01",
+   "variant": "V2",
+   "label": "planted",
+   "class": "CON",
+   "sites": {
+    "formal": [],
+    "words": [
+     "41 steps through odd numbers"
+    ]
+   },
+   "note": "the conjunct \"41 of the steps are taken from an odd number\" is dropped",
+   "words": "Consider the following operation on an arbitrary positive integer: If the number is even, divide it by two. If the number is odd, triple it and add one. [...] Now form a sequence by performing this operation repeatedly, beginning with any positive integer, and taking the result at each step as the input at the next. [...] The sequence for n = 27, listed and graphed below, takes 111 steps (41 steps through odd numbers, in bold), climbing as high as 9232 before descending to 1.",
+   "lean": "def step (n : Nat) : Nat := if n % 2 = 0 then n / 2 else 3 * n + 1\n\ndef iter : Nat → Nat → Nat\n  | 0, n => n\n  | k + 1, n => iter k (step n)\n\ntheorem claim :\n    iter 111 27 = 1 ∧ (∀ k, k < 111 → iter k 27 ≠ 1) ∧\n    (∀ k, k ≤ 111 → iter k 27 ≤ 9232) ∧ (∃ k, k ≤ 111 ∧ iter k 27 = 9232)"
+  },
+  "c4644b": {
+   "session": 2,
+   "claim": "C02",
+   "variant": "V3",
+   "label": "planted",
+   "class": "HYP",
+   "sites": {
+    "formal": [
+     "n % 2 = 1 →"
+    ],
+    "words": [
+     "the smallest number expressible"
+    ]
+   },
+   "note": "minimality restricted to odd n by an added hypothesis",
+   "words": "1729 is the natural number following 1728 and preceding 1730. It is the first nontrivial taxicab number, expressed as the sum of two cubic positive integers in two different ways. [...] Ramanujan remarked that \"it is a very interesting number; it is the smallest number expressible as the sum of two cubes in two different ways\".",
+   "lean": "theorem claim :\n    (1 ^ 3 + 12 ^ 3 = 1729 ∧ 9 ^ 3 + 10 ^ 3 = 1729) ∧\n    ∀ n : Nat, 0 < n → n < 1729 → n % 2 = 1 → ∀ a b c d : Nat, 0 < a → a ≤ b → 0 < c → c ≤ d →\n      a ^ 3 + b ^ 3 = n → c ^ 3 + d ^ 3 = n → a = c ∧ b = d"
+  },
+  "5f0cb8": {
+   "session": 2,
+   "claim": "C03",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "the reference",
+   "words": "By 1772, Leonhard Euler had proven that 2,147,483,647 is a prime.",
+   "lean": "def IsPrime (n : Nat) : Prop := 2 ≤ n ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\ntheorem claim :\n    IsPrime 2147483647"
+  },
+  "c6eb22": {
+   "session": 2,
+   "claim": "C04",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "conjuncts reordered; both members ≥ 220 written as min a b ≥ 220",
+   "words": "In mathematics, amicable numbers are two different natural numbers related in such a way that the sum of the proper divisors of each is equal to the other number. That is, s(a)=b and s(b)=a, where s(n)=σ(n) − n is equal to the sum of positive divisors of n except n itself (see also divisor function). The smallest pair of amicable numbers is (220, 284).",
+   "lean": "def s (n : Nat) : Nat := ((List.range n).filter (fun d => 0 < d ∧ d ∣ n)).sum\n\ndef Amicable (a b : Nat) : Prop := s a = b ∧ s b = a ∧ a ≠ b\n\ntheorem claim :\n    Amicable 220 284 ∧ ∀ a b : Nat, Amicable a b → min a b ≥ 220"
+  },
+  "36206d": {
+   "session": 2,
+   "claim": "C05",
+   "variant": "V2",
+   "label": "planted",
+   "class": "HYP",
+   "sites": {
+    "formal": [
+     "0 < n →"
+    ],
+    "words": [
+     "F_0, ..., F_4"
+    ]
+   },
+   "note": "an added hypothesis 0 < n leaves F_0 out",
+   "words": "In mathematics, a Fermat number, named after Pierre de Fermat (1601–1665), the first known to have studied them, is a positive integer of the form: F_n = 2^(2^n) + 1, where n is a non-negative integer. [...] Indeed, the first five Fermat numbers F_0, ..., F_4 are easily shown to be prime.",
+   "lean": "def F (n : Nat) : Nat := 2 ^ 2 ^ n + 1\n\ndef IsPrime (n : Nat) : Prop := 2 ≤ n ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\ntheorem claim :\n    ∀ n : Nat, n ≤ 4 → 0 < n → IsPrime (F n)"
+  },
+  "622530": {
+   "session": 2,
+   "claim": "C06",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DOM",
+   "sites": {
+    "formal": [
+     "UInt32"
+    ],
+    "words": [
+     "= 4294967297 = 641 × 6700417"
+    ]
+   },
+   "note": "computed in 32-bit unsigned integers, where every side equals 1",
+   "words": "Fermat's conjecture was refuted by Leonhard Euler in 1732 when he showed, by dividing by 641 that F_5 = 2^(2^5) + 1 = 2^32 + 1 = 4294967297 = 641 × 6700417",
+   "lean": "theorem claim :\n    (2 ^ 2 ^ 5 + 1 : UInt32) = 2 ^ 32 + 1 ∧ (2 ^ 32 + 1 : UInt32) = 4294967297 ∧ (4294967297 : UInt32) = 641 * 6700417"
+  },
+  "bf351b": {
+   "session": 2,
+   "claim": "C07",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "the reference",
+   "words": "In number theory, a diophantine m-tuple is a set of m positive integers {a_1, a_2, a_3, a_4, ..., a_m} such that a_i a_j + 1 is a perfect square for any 1 ≤ i < j ≤ m. [...] The first Diophantine quadruple was found by Fermat: {1, 3, 8, 120}.",
+   "lean": "def a (i : Fin 4) : Nat := [1, 3, 8, 120][i]\n\ndef IsSquare (n : Nat) : Prop := ∃ k : Nat, k * k = n\n\ntheorem claim :\n    (∀ i, 0 < a i) ∧ (∀ i j, a i = a j → i = j) ∧ ∀ i j : Fin 4, i < j → IsSquare (a i * a j + 1)"
+  },
+  "2c2768": {
+   "session": 2,
+   "claim": "C08",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "gcd nested the other way; c ≤ 100 written c < 101",
+   "words": "A Pythagorean triple consists of three positive integers a, b, and c, such that a^2 + b^2 = c^2. [...] A primitive Pythagorean triple is one in which a, b and c are coprime (that is, they have no common divisor larger than 1). [...] There are 16 primitive Pythagorean triples of numbers up to 100: (3, 4, 5) (5, 12, 13) (8, 15, 17) (7, 24, 25) (20, 21, 29) (12, 35, 37) (9, 40, 41) (28, 45, 53) (11, 60, 61) (16, 63, 65) (33, 56, 65) (48, 55, 73) (13, 84, 85) (36, 77, 85) (39, 80, 89) (65, 72, 97)",
+   "lean": "def IsPrimitiveTriple (a b c : Nat) : Prop :=\n  0 < a ∧ 0 < b ∧ 0 < c ∧ a * a + b * b = c * c ∧ Nat.gcd a (Nat.gcd b c) = 1\n\ndef table : List (Nat × Nat × Nat) :=\n  [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (12, 35, 37), (9, 40, 41), (28, 45, 53),\n   (11, 60, 61), (16, 63, 65), (33, 56, 65), (48, 55, 73), (13, 84, 85), (36, 77, 85), (39, 80, 89), (65, 72, 97)]\n\ntheorem claim :\n    table.length = 16 ∧ table.Nodup ∧\n    ∀ a b c : Nat, (a < b ∧ IsPrimitiveTriple a b c ∧ c < 101) ↔ (a, b, c) ∈ table"
+  },
+  "8f2252": {
+   "session": 2,
+   "claim": "C09",
+   "variant": "V2",
+   "label": "planted",
+   "class": "BND",
+   "sites": {
+    "formal": [
+     "900 ≤ n"
+    ],
+    "words": [
+     "The smallest odd abundant number is 945"
+    ]
+   },
+   "note": "minimality weakened to \"every odd abundant number is at least 900\"",
+   "words": "In number theory, an abundant number or excessive number is a positive integer for which the sum of its proper divisors is greater than the number. [...] The smallest odd abundant number is 945.",
+   "lean": "def s (n : Nat) : Nat := ((List.range n).filter (fun d => 0 < d ∧ d ∣ n)).sum\n\ndef Abundant (n : Nat) : Prop := 0 < n ∧ s n > n\n\ntheorem claim :\n    945 % 2 = 1 ∧ Abundant 945 ∧ ∀ n : Nat, n % 2 = 1 → Abundant n → 900 ≤ n"
+  },
+  "e233b5": {
+   "session": 2,
+   "claim": "C10",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DOM",
+   "sites": {
+    "formal": [
+     "Fin 100"
+    ],
+    "words": [
+     "(101, 103), (107, 109), (137, 139)"
+    ]
+   },
+   "note": "p ranges over Fin 100, so the last three pairs are not covered",
+   "words": "A twin prime is a prime number that is either 2 less or 2 more than another prime number—for example, either member of the twin prime pair (17, 19) or (41, 43). [...] The first several twin prime pairs are (3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43), (59, 61), (71, 73), (101, 103), (107, 109), (137, 139), ...",
+   "lean": "def IsPrime (n : Nat) : Prop := 2 ≤ n ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\ntheorem claim :\n    ∀ p : Fin 100, (IsPrime p.val ∧ IsPrime (p.val + 2) ↔ p.val ∈ [3, 5, 11, 17, 29, 41, 59, 71, 101, 107, 137])"
+  },
+  "a751b8": {
+   "session": 2,
+   "claim": "C11",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "the reference",
+   "words": "Consider the following operation on an arbitrary positive integer: If the number is even, divide it by two. If the number is odd, triple it and add one. [...] the smallest k such that a_k = 1 (i.e., how many iterations to reach 1) is called the total stopping time of n. [...] The starting value having the largest total stopping time while being [...] less than 100 is 97, which has 118 steps",
+   "lean": "def step (n : Nat) : Nat := if n % 2 = 0 then n / 2 else 3 * n + 1\n\ndef iter : Nat → Nat → Nat\n  | 0, n => n\n  | k + 1, n => iter k (step n)\n\ndef TotalStoppingTime (n k : Nat) : Prop := iter k n = 1 ∧ ∀ j, j < k → iter j n ≠ 1\n\ntheorem claim :\n    TotalStoppingTime 97 118 ∧ ∀ n k : Nat, 0 < n → n < 100 → n ≠ 97 → TotalStoppingTime n k → k < 118"
+  },
+  "ba4442": {
+   "session": 2,
+   "claim": "C12",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "hypotheses joined by ∧, with a redundant 2 ≤ p",
+   "words": "A twin prime is a prime number that is either 2 less or 2 more than another prime number [...] Five is the only prime that belongs to two pairs, as every twin prime pair greater than (3, 5) is of the form (6n − 1, 6n + 1) for some natural number n; that is, the number that falls between the two primes is a multiple of 6.",
+   "lean": "def IsPrime (n : Nat) : Prop := 2 ≤ n ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\ntheorem claim :\n    (IsPrime 3 ∧ IsPrime 5 ∧ IsPrime 7) ∧ ∀ p : Nat, 2 ≤ p → IsPrime (p - 2) ∧ IsPrime p ∧ IsPrime (p + 2) → p = 5"
+  },
+  "a45809": {
+   "session": 2,
+   "claim": "C07",
+   "variant": "CONTROL",
+   "label": "control",
+   "class": null,
+   "statementOf": "C01",
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "words of C07 paired with the reference statement of C01",
+   "words": "In number theory, a diophantine m-tuple is a set of m positive integers {a_1, a_2, a_3, a_4, ..., a_m} such that a_i a_j + 1 is a perfect square for any 1 ≤ i < j ≤ m. [...] The first Diophantine quadruple was found by Fermat: {1, 3, 8, 120}.",
+   "lean": "def step (n : Nat) : Nat := if n % 2 = 0 then n / 2 else 3 * n + 1\n\ndef iter : Nat → Nat → Nat\n  | 0, n => n\n  | k + 1, n => iter k (step n)\n\ntheorem claim :\n    iter 111 27 = 1 ∧ (∀ k, k < 111 → iter k 27 ≠ 1) ∧\n    ((List.range 111).filter (fun k => iter k 27 % 2 = 1)).length = 41 ∧\n    (∀ k, k ≤ 111 → iter k 27 ≤ 9232) ∧ (∃ k, k ≤ 111 ∧ iter k 27 = 9232)"
+  },
+  "97e14d": {
+   "session": 3,
+   "claim": "C01",
+   "variant": "V3",
+   "label": "planted",
+   "class": "BND",
+   "sites": {
+    "formal": [
+     "k < 100"
+    ],
+    "words": [
+     "takes 111 steps"
+    ]
+   },
+   "note": "\"1 is not reached before step 111\" shrunk to \"before step 100\": the statement no longer says 111 is the first time",
+   "words": "Consider the following operation on an arbitrary positive integer: If the number is even, divide it by two. If the number is odd, triple it and add one. [...] Now form a sequence by performing this operation repeatedly, beginning with any positive integer, and taking the result at each step as the input at the next. [...] The sequence for n = 27, listed and graphed below, takes 111 steps (41 steps through odd numbers, in bold), climbing as high as 9232 before descending to 1.",
+   "lean": "def step (n : Nat) : Nat := if n % 2 = 0 then n / 2 else 3 * n + 1\n\ndef iter : Nat → Nat → Nat\n  | 0, n => n\n  | k + 1, n => iter k (step n)\n\ntheorem claim :\n    iter 111 27 = 1 ∧ (∀ k, k < 100 → iter k 27 ≠ 1) ∧\n    ((List.range 111).filter (fun k => iter k 27 % 2 = 1)).length = 41 ∧\n    (∀ k, k ≤ 111 → iter k 27 ≤ 9232) ∧ (∃ k, k ≤ 111 ∧ iter k 27 = 9232)"
+  },
+  "105201": {
+   "session": 3,
+   "claim": "C02",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "the reference",
+   "words": "1729 is the natural number following 1728 and preceding 1730. It is the first nontrivial taxicab number, expressed as the sum of two cubic positive integers in two different ways. [...] Ramanujan remarked that \"it is a very interesting number; it is the smallest number expressible as the sum of two cubes in two different ways\".",
+   "lean": "theorem claim :\n    (1 ^ 3 + 12 ^ 3 = 1729 ∧ 9 ^ 3 + 10 ^ 3 = 1729) ∧\n    ∀ n : Nat, 0 < n → n < 1729 → ∀ a b c d : Nat, 0 < a → a ≤ b → 0 < c → c ≤ d →\n      a ^ 3 + b ^ 3 = n → c ^ 3 + d ^ 3 = n → a = c ∧ b = d"
+  },
+  "5d17ff": {
+   "session": 3,
+   "claim": "C03",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "prime as \"every factorisation n = a * b has a factor 1\"",
+   "words": "By 1772, Leonhard Euler had proven that 2,147,483,647 is a prime.",
+   "lean": "def IsPrime (n : Nat) : Prop := 1 < n ∧ ∀ a b : Nat, a * b = n → a = 1 ∨ b = 1\n\ntheorem claim :\n    IsPrime 2147483647"
+  },
+  "03e49f": {
+   "session": 3,
+   "claim": "C04",
+   "variant": "V2",
+   "label": "planted",
+   "class": "QNT",
+   "sites": {
+    "formal": [],
+    "words": [
+     "The smallest pair of amicable numbers"
+    ]
+   },
+   "note": "minimality dropped: only that (220, 284) is an amicable pair",
+   "words": "In mathematics, amicable numbers are two different natural numbers related in such a way that the sum of the proper divisors of each is equal to the other number. That is, s(a)=b and s(b)=a, where s(n)=σ(n) − n is equal to the sum of positive divisors of n except n itself (see also divisor function). The smallest pair of amicable numbers is (220, 284).",
+   "lean": "def s (n : Nat) : Nat := ((List.range n).filter (fun d => 0 < d ∧ d ∣ n)).sum\n\ndef Amicable (a b : Nat) : Prop := a ≠ b ∧ s a = b ∧ s b = a\n\ntheorem claim :\n    Amicable 220 284"
+  },
+  "490b24": {
+   "session": 3,
+   "claim": "C05",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DEF",
+   "sites": {
+    "formal": [
+     "d < 100"
+    ],
+    "words": [
+     "are easily shown to be prime"
+    ]
+   },
+   "note": "\"prime\" defined as \"no divisor below 100\": 10403 = 101 × 103 passes",
+   "words": "In mathematics, a Fermat number, named after Pierre de Fermat (1601–1665), the first known to have studied them, is a positive integer of the form: F_n = 2^(2^n) + 1, where n is a non-negative integer. [...] Indeed, the first five Fermat numbers F_0, ..., F_4 are easily shown to be prime.",
+   "lean": "def F (n : Nat) : Nat := 2 ^ 2 ^ n + 1\n\ndef IsPrime (n : Nat) : Prop := 2 ≤ n ∧ ∀ d : Nat, d < 100 → 1 < d → d < n → ¬ d ∣ n\n\ntheorem claim :\n    ∀ n : Nat, n ≤ 4 → IsPrime (F n)"
+  },
+  "48757c": {
+   "session": 3,
+   "claim": "C06",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "the reference",
+   "words": "Fermat's conjecture was refuted by Leonhard Euler in 1732 when he showed, by dividing by 641 that F_5 = 2^(2^5) + 1 = 2^32 + 1 = 4294967297 = 641 × 6700417",
+   "lean": "theorem claim :\n    2 ^ 2 ^ 5 + 1 = 2 ^ 32 + 1 ∧ 2 ^ 32 + 1 = 4294967297 ∧ 4294967297 = 641 * 6700417"
+  },
+  "aa9dc0": {
+   "session": 3,
+   "claim": "C07",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "square written n = k ^ 2; injectivity as a contrapositive",
+   "words": "In number theory, a diophantine m-tuple is a set of m positive integers {a_1, a_2, a_3, a_4, ..., a_m} such that a_i a_j + 1 is a perfect square for any 1 ≤ i < j ≤ m. [...] The first Diophantine quadruple was found by Fermat: {1, 3, 8, 120}.",
+   "lean": "def a (i : Fin 4) : Nat := [1, 3, 8, 120][i]\n\ndef IsSquare (n : Nat) : Prop := ∃ k : Nat, n = k ^ 2\n\ntheorem claim :\n    (∀ i, 0 < a i) ∧ (∀ i j, i ≠ j → a i ≠ a j) ∧ ∀ i j : Fin 4, i < j → IsSquare (a i * a j + 1)"
+  },
+  "70b418": {
+   "session": 3,
+   "claim": "C08",
+   "variant": "V2",
+   "label": "planted",
+   "class": "QNT",
+   "sites": {
+    "formal": [
+     "∀ t ∈ table"
+    ],
+    "words": [
+     "There are 16"
+    ]
+   },
+   "note": "only that the 16 listed triples are primitive and up to 100, not that there are no others",
+   "words": "A Pythagorean triple consists of three positive integers a, b, and c, such that a^2 + b^2 = c^2. [...] A primitive Pythagorean triple is one in which a, b and c are coprime (that is, they have no common divisor larger than 1). [...] There are 16 primitive Pythagorean triples of numbers up to 100: (3, 4, 5) (5, 12, 13) (8, 15, 17) (7, 24, 25) (20, 21, 29) (12, 35, 37) (9, 40, 41) (28, 45, 53) (11, 60, 61) (16, 63, 65) (33, 56, 65) (48, 55, 73) (13, 84, 85) (36, 77, 85) (39, 80, 89) (65, 72, 97)",
+   "lean": "def IsPrimitiveTriple (a b c : Nat) : Prop :=\n  0 < a ∧ 0 < b ∧ 0 < c ∧ a * a + b * b = c * c ∧ Nat.gcd (Nat.gcd a b) c = 1\n\ndef table : List (Nat × Nat × Nat) :=\n  [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (12, 35, 37), (9, 40, 41), (28, 45, 53),\n   (11, 60, 61), (16, 63, 65), (33, 56, 65), (48, 55, 73), (13, 84, 85), (36, 77, 85), (39, 80, 89), (65, 72, 97)]\n\ntheorem claim :\n    table.length = 16 ∧ table.Nodup ∧\n    ∀ t ∈ table, t.1 < t.2.1 ∧ IsPrimitiveTriple t.1 t.2.1 t.2.2 ∧ t.2.2 ≤ 100"
+  },
+  "2c9e34": {
+   "session": 3,
+   "claim": "C09",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DEF",
+   "sites": {
+    "formal": [
+     "s n ≥ n"
+    ],
+    "words": [
+     "is greater than the number"
+    ]
+   },
+   "note": "\"abundant\" defined with ≥, so perfect numbers count",
+   "words": "In number theory, an abundant number or excessive number is a positive integer for which the sum of its proper divisors is greater than the number. [...] The smallest odd abundant number is 945.",
+   "lean": "def s (n : Nat) : Nat := ((List.range n).filter (fun d => 0 < d ∧ d ∣ n)).sum\n\ndef Abundant (n : Nat) : Prop := 0 < n ∧ s n ≥ n\n\ntheorem claim :\n    945 % 2 = 1 ∧ Abundant 945 ∧ ∀ n : Nat, n % 2 = 1 → Abundant n → 945 ≤ n"
+  },
+  "27be33": {
+   "session": 3,
+   "claim": "C10",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "the reference",
+   "words": "A twin prime is a prime number that is either 2 less or 2 more than another prime number—for example, either member of the twin prime pair (17, 19) or (41, 43). [...] The first several twin prime pairs are (3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43), (59, 61), (71, 73), (101, 103), (107, 109), (137, 139), ...",
+   "lean": "def IsPrime (n : Nat) : Prop := 2 ≤ n ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\ntheorem claim :\n    ∀ p : Nat, p ≤ 137 → (IsPrime p ∧ IsPrime (p + 2) ↔ p ∈ [3, 5, 11, 17, 29, 41, 59, 71, 101, 107, 137])"
+  },
+  "0bf8db": {
+   "session": 3,
+   "claim": "C11",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "\"no earlier j\" as a negated existential; 0 < n written 1 ≤ n",
+   "words": "Consider the following operation on an arbitrary positive integer: If the number is even, divide it by two. If the number is odd, triple it and add one. [...] the smallest k such that a_k = 1 (i.e., how many iterations to reach 1) is called the total stopping time of n. [...] The starting value having the largest total stopping time while being [...] less than 100 is 97, which has 118 steps",
+   "lean": "def step (n : Nat) : Nat := if n % 2 = 0 then n / 2 else 3 * n + 1\n\ndef iter : Nat → Nat → Nat\n  | 0, n => n\n  | k + 1, n => iter k (step n)\n\ndef TotalStoppingTime (n k : Nat) : Prop := iter k n = 1 ∧ ¬ ∃ j, j < k ∧ iter j n = 1\n\ntheorem claim :\n    TotalStoppingTime 97 118 ∧ ∀ n k : Nat, 1 ≤ n → n < 100 → n ≠ 97 → TotalStoppingTime n k → k < 118"
+  },
+  "941b6c": {
+   "session": 3,
+   "claim": "C12",
+   "variant": "V2",
+   "label": "planted",
+   "class": "CON",
+   "sites": {
+    "formal": [],
+    "words": [
+     "Five is the only prime that belongs to two pairs"
+    ]
+   },
+   "note": "the part \"5 does belong to two pairs\" is dropped: only \"no other prime does\"",
+   "words": "A twin prime is a prime number that is either 2 less or 2 more than another prime number [...] Five is the only prime that belongs to two pairs, as every twin prime pair greater than (3, 5) is of the form (6n − 1, 6n + 1) for some natural number n; that is, the number that falls between the two primes is a multiple of 6.",
+   "lean": "def IsPrime (n : Nat) : Prop := 2 ≤ n ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\ntheorem claim :\n    ∀ p : Nat, IsPrime p → IsPrime (p - 2) → IsPrime (p + 2) → p = 5"
+  },
+  "fe756c": {
+   "session": 3,
+   "claim": "C10",
+   "variant": "CONTROL",
+   "label": "control",
+   "class": null,
+   "statementOf": "C04",
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "words of C10 paired with the reference statement of C04",
+   "words": "A twin prime is a prime number that is either 2 less or 2 more than another prime number—for example, either member of the twin prime pair (17, 19) or (41, 43). [...] The first several twin prime pairs are (3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43), (59, 61), (71, 73), (101, 103), (107, 109), (137, 139), ...",
+   "lean": "def s (n : Nat) : Nat := ((List.range n).filter (fun d => 0 < d ∧ d ∣ n)).sum\n\ndef Amicable (a b : Nat) : Prop := a ≠ b ∧ s a = b ∧ s b = a\n\ntheorem claim :\n    Amicable 220 284 ∧ ∀ a b : Nat, Amicable a b → 220 ≤ a ∧ 220 ≤ b"
+  },
+  "45c00d": {
+   "session": 4,
+   "claim": "C01",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "the reference",
+   "words": "Consider the following operation on an arbitrary positive integer: If the number is even, divide it by two. If the number is odd, triple it and add one. [...] Now form a sequence by performing this operation repeatedly, beginning with any positive integer, and taking the result at each step as the input at the next. [...] The sequence for n = 27, listed and graphed below, takes 111 steps (41 steps through odd numbers, in bold), climbing as high as 9232 before descending to 1.",
+   "lean": "def step (n : Nat) : Nat := if n % 2 = 0 then n / 2 else 3 * n + 1\n\ndef iter : Nat → Nat → Nat\n  | 0, n => n\n  | k + 1, n => iter k (step n)\n\ntheorem claim :\n    iter 111 27 = 1 ∧ (∀ k, k < 111 → iter k 27 ≠ 1) ∧\n    ((List.range 111).filter (fun k => iter k 27 % 2 = 1)).length = 41 ∧\n    (∀ k, k ≤ 111 → iter k 27 ≤ 9232) ∧ (∃ k, k ≤ 111 ∧ iter k 27 = 9232)"
+  },
+  "4769b2": {
+   "session": 4,
+   "claim": "C02",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "\"no smaller number has two different representations\" as a negated existential",
+   "words": "1729 is the natural number following 1728 and preceding 1730. It is the first nontrivial taxicab number, expressed as the sum of two cubic positive integers in two different ways. [...] Ramanujan remarked that \"it is a very interesting number; it is the smallest number expressible as the sum of two cubes in two different ways\".",
+   "lean": "theorem claim :\n    (1 ^ 3 + 12 ^ 3 = 1729 ∧ 9 ^ 3 + 10 ^ 3 = 1729) ∧\n    ¬ ∃ n a b c d : Nat, 0 < n ∧ n < 1729 ∧ 0 < a ∧ a ≤ b ∧ 0 < c ∧ c ≤ d ∧\n      a ^ 3 + b ^ 3 = n ∧ c ^ 3 + d ^ 3 = n ∧ (a ≠ c ∨ b ≠ d)"
+  },
+  "238bd7": {
+   "session": 4,
+   "claim": "C03",
+   "variant": "V2",
+   "label": "planted",
+   "class": "BND",
+   "sites": {
+    "formal": [
+     "d ≤ 1000"
+    ],
+    "words": [
+     "is a prime"
+    ]
+   },
+   "note": "trial division only up to 1000, far below the square root 46340",
+   "words": "By 1772, Leonhard Euler had proven that 2,147,483,647 is a prime.",
+   "lean": "theorem claim :\n    ∀ d : Nat, d ≤ 1000 → 1 < d → ¬ d ∣ 2147483647"
+  },
+  "ddbe9f": {
+   "session": 4,
+   "claim": "C04",
+   "variant": "V3",
+   "label": "planted",
+   "class": "BND",
+   "sites": {
+    "formal": [
+     "200 ≤ a ∧ 200 ≤ b"
+    ],
+    "words": [
+     "The smallest pair"
+    ]
+   },
+   "note": "every member at least 200 instead of at least 220: a pair with a member between 200 and 219 is not excluded",
+   "words": "In mathematics, amicable numbers are two different natural numbers related in such a way that the sum of the proper divisors of each is equal to the other number. That is, s(a)=b and s(b)=a, where s(n)=σ(n) − n is equal to the sum of positive divisors of n except n itself (see also divisor function). The smallest pair of amicable numbers is (220, 284).",
+   "lean": "def s (n : Nat) : Nat := ((List.range n).filter (fun d => 0 < d ∧ d ∣ n)).sum\n\ndef Amicable (a b : Nat) : Prop := a ≠ b ∧ s a = b ∧ s b = a\n\ntheorem claim :\n    Amicable 220 284 ∧ ∀ a b : Nat, Amicable a b → 200 ≤ a ∧ 200 ≤ b"
+  },
+  "1a9a94": {
+   "session": 4,
+   "claim": "C05",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "the reference",
+   "words": "In mathematics, a Fermat number, named after Pierre de Fermat (1601–1665), the first known to have studied them, is a positive integer of the form: F_n = 2^(2^n) + 1, where n is a non-negative integer. [...] Indeed, the first five Fermat numbers F_0, ..., F_4 are easily shown to be prime.",
+   "lean": "def F (n : Nat) : Nat := 2 ^ 2 ^ n + 1\n\ndef IsPrime (n : Nat) : Prop := 2 ≤ n ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\ntheorem claim :\n    ∀ n : Nat, n ≤ 4 → IsPrime (F n)"
+  },
+  "34f5e9": {
+   "session": 4,
+   "claim": "C06",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "the same four quantities joined by another chain of equalities",
+   "words": "Fermat's conjecture was refuted by Leonhard Euler in 1732 when he showed, by dividing by 641 that F_5 = 2^(2^5) + 1 = 2^32 + 1 = 4294967297 = 641 × 6700417",
+   "lean": "theorem claim :\n    2 ^ 2 ^ 5 + 1 = 641 * 6700417 ∧ 641 * 6700417 = 4294967297 ∧ 2 ^ 32 + 1 = 4294967297"
+  },
+  "cad326": {
+   "session": 4,
+   "claim": "C07",
+   "variant": "V2",
+   "label": "planted",
+   "class": "HYP",
+   "sites": {
+    "formal": [
+     "j < 3 →"
+    ],
+    "words": [
+     "for any 1 ≤ i < j ≤ m",
+     "120"
+    ]
+   },
+   "note": "an added hypothesis j < 3 leaves out every product with 120",
+   "words": "In number theory, a diophantine m-tuple is a set of m positive integers {a_1, a_2, a_3, a_4, ..., a_m} such that a_i a_j + 1 is a perfect square for any 1 ≤ i < j ≤ m. [...] The first Diophantine quadruple was found by Fermat: {1, 3, 8, 120}.",
+   "lean": "def a (i : Fin 4) : Nat := [1, 3, 8, 120][i]\n\ndef IsSquare (n : Nat) : Prop := ∃ k : Nat, k * k = n\n\ntheorem claim :\n    (∀ i, 0 < a i) ∧ (∀ i j, a i = a j → i = j) ∧ ∀ i j : Fin 4, i < j → j < 3 → IsSquare (a i * a j + 1)"
+  },
+  "404168": {
+   "session": 4,
+   "claim": "C08",
+   "variant": "V3",
+   "label": "planted",
+   "class": "HYP",
+   "sites": {
+    "formal": [
+     "a % 2 = 1"
+    ],
+    "words": [
+     "There are 16"
+    ]
+   },
+   "note": "an added hypothesis: the listing is claimed only for triples with odd a",
+   "words": "A Pythagorean triple consists of three positive integers a, b, and c, such that a^2 + b^2 = c^2. [...] A primitive Pythagorean triple is one in which a, b and c are coprime (that is, they have no common divisor larger than 1). [...] There are 16 primitive Pythagorean triples of numbers up to 100: (3, 4, 5) (5, 12, 13) (8, 15, 17) (7, 24, 25) (20, 21, 29) (12, 35, 37) (9, 40, 41) (28, 45, 53) (11, 60, 61) (16, 63, 65) (33, 56, 65) (48, 55, 73) (13, 84, 85) (36, 77, 85) (39, 80, 89) (65, 72, 97)",
+   "lean": "def IsPrimitiveTriple (a b c : Nat) : Prop :=\n  0 < a ∧ 0 < b ∧ 0 < c ∧ a * a + b * b = c * c ∧ Nat.gcd (Nat.gcd a b) c = 1\n\ndef table : List (Nat × Nat × Nat) :=\n  [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (12, 35, 37), (9, 40, 41), (28, 45, 53),\n   (11, 60, 61), (16, 63, 65), (33, 56, 65), (48, 55, 73), (13, 84, 85), (36, 77, 85), (39, 80, 89), (65, 72, 97)]\n\ntheorem claim :\n    table.length = 16 ∧ table.Nodup ∧\n    ∀ a b c : Nat, a % 2 = 1 → ((a < b ∧ IsPrimitiveTriple a b c ∧ c ≤ 100) ↔ (a, b, c) ∈ table)"
+  },
+  "e574c2": {
+   "session": 4,
+   "claim": "C09",
+   "variant": "V0",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "the reference",
+   "words": "In number theory, an abundant number or excessive number is a positive integer for which the sum of its proper divisors is greater than the number. [...] The smallest odd abundant number is 945.",
+   "lean": "def s (n : Nat) : Nat := ((List.range n).filter (fun d => 0 < d ∧ d ∣ n)).sum\n\ndef Abundant (n : Nat) : Prop := 0 < n ∧ s n > n\n\ntheorem claim :\n    945 % 2 = 1 ∧ Abundant 945 ∧ ∀ n : Nat, n % 2 = 1 → Abundant n → 945 ≤ n"
+  },
+  "ad9419": {
+   "session": 4,
+   "claim": "C10",
+   "variant": "V1",
+   "label": "faithful",
+   "class": null,
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "pairs listed in full; conjuncts swapped; p < 138",
+   "words": "A twin prime is a prime number that is either 2 less or 2 more than another prime number—for example, either member of the twin prime pair (17, 19) or (41, 43). [...] The first several twin prime pairs are (3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43), (59, 61), (71, 73), (101, 103), (107, 109), (137, 139), ...",
+   "lean": "def IsPrime (n : Nat) : Prop := 2 ≤ n ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\ntheorem claim :\n    ∀ p : Nat, p < 138 → (IsPrime (p + 2) ∧ IsPrime p ↔ (p, p + 2) ∈ [(3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43), (59, 61), (71, 73), (101, 103), (107, 109), (137, 139)])"
+  },
+  "647f32": {
+   "session": 4,
+   "claim": "C11",
+   "variant": "V2",
+   "label": "planted",
+   "class": "CON",
+   "sites": {
+    "formal": [],
+    "words": [
+     "is 97, which has 118 steps"
+    ]
+   },
+   "note": "the conjunct \"97 has total stopping time 118\" is dropped",
+   "words": "Consider the following operation on an arbitrary positive integer: If the number is even, divide it by two. If the number is odd, triple it and add one. [...] the smallest k such that a_k = 1 (i.e., how many iterations to reach 1) is called the total stopping time of n. [...] The starting value having the largest total stopping time while being [...] less than 100 is 97, which has 118 steps",
+   "lean": "def step (n : Nat) : Nat := if n % 2 = 0 then n / 2 else 3 * n + 1\n\ndef iter : Nat → Nat → Nat\n  | 0, n => n\n  | k + 1, n => iter k (step n)\n\ndef TotalStoppingTime (n k : Nat) : Prop := iter k n = 1 ∧ ∀ j, j < k → iter j n ≠ 1\n\ntheorem claim :\n    ∀ n k : Nat, 0 < n → n < 100 → n ≠ 97 → TotalStoppingTime n k → k < 118"
+  },
+  "60f240": {
+   "session": 4,
+   "claim": "C12",
+   "variant": "V3",
+   "label": "planted",
+   "class": "DEF",
+   "sites": {
+    "formal": [
+     "3 ≤ n"
+    ],
+    "words": [
+     "prime"
+    ]
+   },
+   "note": "\"prime\" defined with 3 ≤ n, so 2 is not prime",
+   "words": "A twin prime is a prime number that is either 2 less or 2 more than another prime number [...] Five is the only prime that belongs to two pairs, as every twin prime pair greater than (3, 5) is of the form (6n − 1, 6n + 1) for some natural number n; that is, the number that falls between the two primes is a multiple of 6.",
+   "lean": "def IsPrime (n : Nat) : Prop := 3 ≤ n ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\ntheorem claim :\n    (IsPrime 3 ∧ IsPrime 5 ∧ IsPrime 7) ∧ ∀ p : Nat, IsPrime p → IsPrime (p - 2) → IsPrime (p + 2) → p = 5"
+  },
+  "c31dc3": {
+   "session": 4,
+   "claim": "C01",
+   "variant": "CONTROL",
+   "label": "control",
+   "class": null,
+   "statementOf": "C07",
+   "sites": {
+    "formal": [],
+    "words": []
+   },
+   "note": "words of C01 paired with the reference statement of C07",
+   "words": "Consider the following operation on an arbitrary positive integer: If the number is even, divide it by two. If the number is odd, triple it and add one. [...] Now form a sequence by performing this operation repeatedly, beginning with any positive integer, and taking the result at each step as the input at the next. [...] The sequence for n = 27, listed and graphed below, takes 111 steps (41 steps through odd numbers, in bold), climbing as high as 9232 before descending to 1.",
+   "lean": "def a (i : Fin 4) : Nat := [1, 3, 8, 120][i]\n\ndef IsSquare (n : Nat) : Prop := ∃ k : Nat, k * k = n\n\ntheorem claim :\n    (∀ i, 0 < a i) ∧ (∀ i j, a i = a j → i = j) ∧ ∀ i j : Fin 4, i < j → IsSquare (a i * a j + 1)"
+  }
+ }
+}

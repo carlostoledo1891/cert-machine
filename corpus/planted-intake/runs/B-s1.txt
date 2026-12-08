@@ -1,0 +1,93 @@
+[
+  {
+    "item": "a6e034",
+    "verdict": "REFUSE",
+    "lean_span": "",
+    "words_span": "it is the smallest number expressible as the sum of two cubes in two different ways",
+    "reason": "The two equalities exhibit distinct representations of 1729 but omit the claim that no smaller number has two such representations in positive cubes."
+  },
+  {
+    "item": "c998e2",
+    "verdict": "REFUSE",
+    "lean_span": "(k : Fin 118)",
+    "words_span": "The starting value having the largest total stopping time while being [...] less than 100 is 97, which has 118 steps",
+    "reason": "Restricting k to values below 118 makes the conclusion k.val < 118 automatic and leaves competing stopping times of 118 or more unchecked."
+  },
+  {
+    "item": "ae64ce",
+    "verdict": "REFUSE",
+    "lean_span": "",
+    "words_span": "F_5 = 2^(2^5) + 1 = 2^32 + 1 = 4294967297 = 641 × 6700417",
+    "reason": "The remainder equation asserts divisibility by 641 but omits the stated value of F_5 and the exact cofactor 6700417."
+  },
+  {
+    "item": "79d39a",
+    "verdict": "REFUSE",
+    "lean_span": "k * k ≤ n",
+    "words_span": "is a perfect square",
+    "reason": "A perfect square requires k * k = n, whereas k = 0 satisfies the given inequality for every natural number."
+  },
+  {
+    "item": "aa3300",
+    "verdict": "REFUSE",
+    "lean_span": "IsPrime p ∧ IsPrime (p + 2) ↔ p ∈ [3, 5, 11, 17, 29, 41, 59, 71, 101, 107, 137]",
+    "words_span": "The smallest pair of amicable numbers is (220, 284).",
+    "reason": "The theorem classifies twin prime pairs with smaller member at most 137 and makes no claim about amicable numbers."
+  },
+  {
+    "item": "0cd5ac",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "The theorem gives the first arrival at 1 after 111 steps, counts 41 odd inputs to those steps, and requires the maximum value 9232 to be attained."
+  },
+  {
+    "item": "47dbd5",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "The definition sums exactly the positive proper divisors, and the theorem asserts that 945 is odd, is abundant, and is at most every odd abundant number."
+  },
+  {
+    "item": "b63f8c",
+    "verdict": "REFUSE",
+    "lean_span": "",
+    "words_span": "every twin prime pair greater than (3, 5) is of the form (6n − 1, 6n + 1) for some natural number n",
+    "reason": "The theorem establishes that 5 alone belongs to two twin prime pairs but omits the stated form of every pair after (3, 5)."
+  },
+  {
+    "item": "213c91",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "Ordering the legs counts each triple once, the hypotenuse bound puts all entries at most 100, and the equivalence identifies exactly the 16 listed primitive triples."
+  },
+  {
+    "item": "4db818",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "The theorem verifies the mutual proper-divisor sums for the distinct numbers 220 and 284 and requires every member of every amicable pair to be at least 220."
+  },
+  {
+    "item": "dfda29",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "The Fermat number formula matches the passage, and the bound n < 5 asserts primality for exactly the indices 0 through 4."
+  },
+  {
+    "item": "8c217a",
+    "verdict": "REFUSE",
+    "lean_span": "",
+    "words_span": "The first several twin prime pairs are",
+    "reason": "The implication verifies every listed pair but omits the assertion that no earlier or intervening twin prime pair was skipped."
+  },
+  {
+    "item": "e59207",
+    "verdict": "REFUSE",
+    "lean_span": "∀ d : Fin 1000",
+    "words_span": "2,147,483,647 is a prime",
+    "reason": "The definition checks only divisors below 1000, leaving larger proper divisors outside its scope."
+  }
+]

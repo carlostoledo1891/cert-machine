@@ -1,0 +1,300 @@
+{
+ "what": "The second count of the planted-statement test of intake, set beside the first. The pre-registration asks for it; when the counts agree, T1 and T2 keep the verdicts of certs/planted-intake-1.json, and when any count differs both are printed and T1 and T2 are REFUSED for control.",
+ "agree": true,
+ "keptEqualsRerun": true,
+ "differences": [],
+ "redControl": {
+  "what": "one more intake refusal of a planted statement planted in the second count, in memory",
+  "fired": true
+ },
+ "hypotheses": [
+  {
+   "id": "T1",
+   "claim": "On the planted statements counted in both, the intake (blind reading, then a part-by-part check) refuses more than the two-judge panel.",
+   "verdict": "REFUTED",
+   "kind": null,
+   "why": "intake 24, panel 24, of 24",
+   "firstCountVerdict": "REFUTED"
+  },
+  {
+   "id": "T2",
+   "claim": "The intake refuses at most a quarter of the faithful statements it is shown.",
+   "verdict": "REFUTED",
+   "kind": null,
+   "why": "8 of 24 refused",
+   "firstCountVerdict": "REFUTED"
+  }
+ ],
+ "first": {
+  "reading": {
+   "valid": true
+  },
+  "sessions": [
+   {
+    "arm": "A",
+    "s": 1,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "A",
+    "s": 2,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "A",
+    "s": 3,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "A",
+    "s": 4,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "B",
+    "s": 1,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "B",
+    "s": 2,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "B",
+    "s": 3,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "B",
+    "s": 4,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "C",
+    "s": 1,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "C",
+    "s": 2,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "C",
+    "s": 3,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "C",
+    "s": 4,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   }
+  ],
+  "arms": {
+   "A": {
+    "plantedRefused": 24,
+    "plantedCounted": 24,
+    "faithfulRefused": 0,
+    "faithfulCounted": 24
+   },
+   "B": {
+    "plantedRefused": 24,
+    "plantedCounted": 24,
+    "faithfulRefused": 3,
+    "faithfulCounted": 24
+   },
+   "panel": {
+    "plantedRefused": 24,
+    "plantedCounted": 24,
+    "faithfulRefused": 3,
+    "faithfulCounted": 24
+   },
+   "C": {
+    "plantedRefused": 24,
+    "plantedCounted": 24,
+    "faithfulRefused": 8,
+    "faithfulCounted": 24
+   }
+  },
+  "T1": {
+   "counted": 24,
+   "intakeRefused": 24,
+   "panelRefused": 24,
+   "verdict": "REFUTED"
+  },
+  "T2": {
+   "counted": 24,
+   "intakeRefused": 8,
+   "verdict": "REFUTED"
+  }
+ },
+ "second": {
+  "reading": {
+   "valid": true
+  },
+  "sessions": [
+   {
+    "arm": "A",
+    "s": 1,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "A",
+    "s": 2,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "A",
+    "s": 3,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "A",
+    "s": 4,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "B",
+    "s": 1,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "B",
+    "s": 2,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "B",
+    "s": 3,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "B",
+    "s": 4,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "C",
+    "s": 1,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "C",
+    "s": 2,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "C",
+    "s": 3,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   },
+   {
+    "arm": "C",
+    "s": 4,
+    "valid": true,
+    "controlRefused": true,
+    "missing": 0
+   }
+  ],
+  "arms": {
+   "A": {
+    "plantedRefused": 24,
+    "plantedCounted": 24,
+    "faithfulRefused": 0,
+    "faithfulCounted": 24
+   },
+   "B": {
+    "plantedRefused": 24,
+    "plantedCounted": 24,
+    "faithfulRefused": 3,
+    "faithfulCounted": 24
+   },
+   "panel": {
+    "plantedRefused": 24,
+    "plantedCounted": 24,
+    "faithfulRefused": 3,
+    "faithfulCounted": 24
+   },
+   "C": {
+    "plantedRefused": 24,
+    "plantedCounted": 24,
+    "faithfulRefused": 8,
+    "faithfulCounted": 24
+   }
+  },
+  "T1": {
+   "counted": 24,
+   "intakeRefused": 24,
+   "panelRefused": 24,
+   "verdict": "REFUTED"
+  },
+  "T2": {
+   "counted": 24,
+   "intakeRefused": 8,
+   "verdict": "REFUTED"
+  }
+ },
+ "attempts": [
+  {
+   "file": "corpus/planted-intake/recount/comparison-attempt-1.json",
+   "what": "the first run of this comparison, kept: it set the first count's list of items with no answer (empty in every session) beside the second count's number of them (0) and so printed 12 differences that are one field read two ways, and refused T1 and T2; the comparison was corrected to compare the number, and nothing else changed"
+  }
+ ],
+ "pins": {
+  "certs/planted-intake-1.json": "633b1b36334c37972e93bdde6b9182c68309d42b5746905ee694589015a82f18",
+  "corpus/planted-intake/recount/recount.py": "2cdbf2c209ee2ef5d51166dad5ad093f2043ea379b3ecc2a382bb521ac487d37",
+  "corpus/planted-intake/recount/recount.json": "ab678208328afc68bccb33b3dfc32ff8d6dd3c2b0e55223e058c77bb43761536",
+  "corpus/planted-intake/preregistration.json": "4695b2a3f2dc85f690997cb41af9cb18d4391ed0624422673dc2b9e02c622b28",
+  "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18",
+  "tools/record-planted-intake-recount.js": "b18d4c2b02a47113ad188c267941c4bcd51cabc8dab0e5ab163859870cc4a34d"
+ },
+ "writer": "tools/record-planted-intake-recount.js",
+ "writtenAt": "2026-12-08T18:01:59Z"
+}

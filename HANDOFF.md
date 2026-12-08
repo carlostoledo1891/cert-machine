@@ -12,7 +12,8 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-08, 16:55 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded; earlier the same day a review
+Updated 2026-12-08, 18:32 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
+recorded; earlier the same day a review
 session: repair-record v1.1, quantum phase 5 published as /reports/qldpc-ibm-exact.html; see the private handoff
 for the rest).
 
@@ -24,7 +25,14 @@ done (v1.1) and pilot 1 is done and recorded, with the recorder in its second ve
 test of intake: IN HAND since his "start from the instructions of the last chat" (8 Dec, 17:03 UTC); SEALED 17:39 UTC
 (`corpus/planted-intake/preregistration.json`: 12 Wikipedia claims x 4 Lean statements, labels held back in an annex
 whose hashes the seal names; arms: kernel only, two one-shot judges of two families, and an intake that reads the words
-blind first); the runs and the record (`tools/record-planted-intake.js`) follow; (2) pilot 2, the Petersen Ramsey bound, which is the recorder's second use: it shows whether the
+blind first); RUN AND RECORDED 18:00 UTC (`certs/planted-intake-1.json`, second count
+`certs/planted-intake-1-recount.json`, which agrees on every field): T0 CERTIFIED (the kernel accepts all 48), T1
+REFUTED by a tie at the ceiling (every arm refused all 24 planted statements), T2 REFUTED (the intake refused 8 of 24
+faithful statements; one-shot judges 0 and 3). Read after, not a verdict (`corpus/planted-intake/READ-AFTER.md`):
+four of the eight come from the blind reading listing asides as parts of the claim, and the other four fall on two
+reference statements that leave out something the words assert. The Claude readers saw context naming the test; the
+other family's reader did not (`runs/exposure.json`). A next attempt is a new pre-registration, on his word; no
+page; (2) pilot 2, the Petersen Ramsey bound, which is the recorder's second use: it shows whether the
 plan language fits a lane it was not written against and what a change to the recorder costs, since the records
 pin its bytes; (3) pilot 3. Before pilot 2, a second independent read of the recorder is worth its cost: the first
 found eighteen problems in code that had passed its author's battery. **Waiting for his word:** his veto of the
@@ -35,7 +43,9 @@ sends (below). The two private pages that guide 2.0 are rebuilt by the `build.py
 `certs/recorder-pilot-1.json` and stop if the record says anything their text does not; republish the same file.
 The gates on 8 Dec: every battery, 16:05 to 16:45 UTC, 270 batteries, 260 green (3 with a measure moved), 10
 skipped, 0 red, with the recorder rows on the recorder's first version; after the correction the three recorder
-rows, the wiring check and the rulebook check were run again and are green. Free disk is at the 20 GiB floor.
+rows, the wiring check and the rulebook check were run again and are green. After the planted-statement test, every
+battery again, 18:04 to 18:31 UTC: 273 batteries, 263 green (3 with a measure moved), 10 skipped, 0 red, exit 0.
+Free disk is at the 20 GiB floor.
 
 **Earlier handoff (7 Dec, 00:16 UTC, at his "handoff").** Monday 7 Dec belongs to a private lane: read
 `notes/handoff-private-2026-12-06.md` first (its section 1 is the day's work, his send). Nothing is running: no pod
@@ -78,8 +88,8 @@ Its limits: both lanes had been seen before the seal; F0 to F3 run on toy decide
 outputs); one reader found eighteen things, and a second might find more; and no lane's own record is written by
 the recorder yet, so rule I3 stays on the debt list (its check text now says so) and the recorder becomes the
 default only when a second use asks for it. A changed recorder is a new file beside this one (rule I6): the records
-pin its bytes. **Next, on his word:** a
-planted-statement test of intake (research question 1); pilot 2, one
+pin its bytes. **Next, on his word:** the planted-statement test of intake (research question 1) is done
+(START HERE has its result); pilot 2, one
 prospective lane sealed under the new lane plan, now a small finite claim (the Ramsey number of the Petersen graph is
 at least 22, arXiv:2612.06228), with the mathematics and the process clocked apart, and Poiseuille Re_c after the
 pilots as a full lane with three items; pilot 3, one bounded discovery lane through the funnel with an equal-budget

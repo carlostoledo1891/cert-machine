@@ -1,0 +1,93 @@
+[
+  {
+    "item": "105201",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "The equations give two distinct positive cube pairs for 1729, and sorting each pair lets the final clause express uniqueness for every smaller positive integer."
+  },
+  {
+    "item": "27be33",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "The biconditional lists exactly the lower members of all twin prime pairs through (137, 139), with each upper member given by p + 2."
+  },
+  {
+    "item": "0bf8db",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "The definition uses the first iteration reaching 1, and the theorem says that 97 takes 118 steps and every other total stopping time for a positive start below 100 is smaller."
+  },
+  {
+    "item": "490b24",
+    "verdict": "REFUSE",
+    "lean_span": "d < 100 →",
+    "words_span": "the first five Fermat numbers F_0, ..., F_4 are easily shown to be prime",
+    "reason": "The definition checks only divisors below 100, while primality excludes every divisor strictly between 1 and the number."
+  },
+  {
+    "item": "2c9e34",
+    "verdict": "REFUSE",
+    "lean_span": "s n ≥ n",
+    "words_span": "the sum of its proper divisors is greater than the number",
+    "reason": "The inequality allows the proper divisors to sum to the number itself, whereas abundance requires their sum to exceed it."
+  },
+  {
+    "item": "97e14d",
+    "verdict": "REFUSE",
+    "lean_span": "k < 100",
+    "words_span": "takes 111 steps",
+    "reason": "Reaching 1 for the first time at step 111 requires excluding every earlier step, and the bound omits steps 100 through 110."
+  },
+  {
+    "item": "5d17ff",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "The factorization criterion is equivalent to primality for a natural number greater than 1, and the theorem applies it to 2,147,483,647."
+  },
+  {
+    "item": "48757c",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "The three equalities express the full numerical identity for the fifth-index Fermat number, including its factorization as 641 times 6700417."
+  },
+  {
+    "item": "941b6c",
+    "verdict": "REFUSE",
+    "lean_span": "",
+    "words_span": "Five is the only prime that belongs to two pairs, as every twin prime pair greater than (3, 5) is of the form (6n − 1, 6n + 1) for some natural number n",
+    "reason": "The implication says that any prime in two pairs must be 5, but omits both the membership of 5 in two pairs and the stated form of every pair beyond (3, 5)."
+  },
+  {
+    "item": "aa9dc0",
+    "verdict": "ACCEPT",
+    "lean_span": "",
+    "words_span": "",
+    "reason": "The four entries are asserted to be positive and distinct, and every pair of indices with i < j satisfies the required square condition."
+  },
+  {
+    "item": "03e49f",
+    "verdict": "REFUSE",
+    "lean_span": "",
+    "words_span": "The smallest pair of amicable numbers is (220, 284).",
+    "reason": "The theorem asserts that 220 and 284 are amicable but omits the claim that they form the smallest amicable pair."
+  },
+  {
+    "item": "fe756c",
+    "verdict": "REFUSE",
+    "lean_span": "Amicable 220 284 ∧ ∀ a b : Nat, Amicable a b → 220 ≤ a ∧ 220 ≤ b",
+    "words_span": "The first several twin prime pairs are (3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43), (59, 61), (71, 73), (101, 103), (107, 109), (137, 139), ...",
+    "reason": "The theorem identifies the smallest amicable pair, while the passage enumerates pairs of primes differing by two."
+  },
+  {
+    "item": "70b418",
+    "verdict": "REFUSE",
+    "lean_span": "",
+    "words_span": "There are 16 primitive Pythagorean triples of numbers up to 100",
+    "reason": "The theorem verifies 16 distinct listed triples but omits the converse that every primitive triple up to 100 appears in the table when its legs are ordered."
+  }
+]
