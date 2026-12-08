@@ -1,0 +1,274 @@
+{
+ "what": "The census the pod script tools/runpod-smooth-poincare.sh checks before any run: the dependency revisions of openai/math's lean/lake-manifest.json at the pinned commit (lake update must not move one), and the bytes of every challenge it runs (the release's own, and this audit's two red controls, copied into ComparatorChallenges/ on the pod).",
+ "repository": "https://github.com/openai/math",
+ "commit": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+ "leanToolchain": "leanprover/lean4:v4.34.1",
+ "dependencies": [
+  {
+   "name": "mathlib",
+   "rev": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+  },
+  {
+   "name": "checkdecls",
+   "rev": "3d425859e73fcfbef85b9638c2a91708ef4a22d4"
+  },
+  {
+   "name": "\u00abdoc-gen4\u00bb",
+   "rev": "953c8992d174b4e56955e01e101d46668c68f2bb"
+  },
+  {
+   "name": "PrimeCert",
+   "rev": "0803c2f6bd289c09704c7d352bb8fcf770cbb9b2"
+  },
+  {
+   "name": "LeanArchitect",
+   "rev": "468e8f58fb4ad6e6ad672a08da6d0d0531e95a97"
+  },
+  {
+   "name": "leancert",
+   "rev": "7f91b6eb3567437f6cfac03ed279706603ee22f4"
+  },
+  {
+   "name": "PrimeNumberTheoremAnd",
+   "rev": "c39a751132c88b6e8080b74c74023fd95b3d8be0"
+  },
+  {
+   "name": "HexLLLMathlib",
+   "rev": "761108380d7bdae23181785d52703b4883388da1"
+  },
+  {
+   "name": "HexBareiss",
+   "rev": "fea7d537c14531b3a699530f5c7776f69f0ed9a9"
+  },
+  {
+   "name": "lemmata",
+   "rev": "a2dd430f283febd755a6ee6932d0b0fdabfb330c"
+  },
+  {
+   "name": "cslib",
+   "rev": "254e30e6d4299c51323aaeaf5f51a4763b375d4a"
+  },
+  {
+   "name": "complexitylib",
+   "rev": "242879e6913ca3b29005f7c48536896983d2ad2f"
+  },
+  {
+   "name": "belyi",
+   "rev": "9ce4d3f793d3bc831f2fc7214b7dbad90ea012d8"
+  },
+  {
+   "name": "\u00abformal-schemes\u00bb",
+   "rev": "51aa935079537bf4dc580751a6e70727fb23ca93"
+  },
+  {
+   "name": "\u00abelliptic-curves\u00bb",
+   "rev": "bebec3fc9f2602e81c83e5236789572a541c85fb"
+  },
+  {
+   "name": "\u00abtempered-fundamental-groups\u00bb",
+   "rev": "2006651f52b70ea2fe3388238c7d9db14d21748f"
+  },
+  {
+   "name": "oka",
+   "rev": "75dcdc3faadd10b986afb9283e89902bcdddecd4"
+  },
+  {
+   "name": "\u00aborbicurve-cores\u00bb",
+   "rev": "61616dcd77fbe45c083a8ebfa7cc80728f86e841"
+  },
+  {
+   "name": "pi1",
+   "rev": "ca7def953193f861a462aa0831eec8f0a31ff69f"
+  },
+  {
+   "name": "heights",
+   "rev": "721496ca4c158e511d25d8ccf6bfe8503eda73c1"
+  },
+  {
+   "name": "genl",
+   "rev": "ea2846c877d1e16d8f0b911a5fed07f5ee69eaaf"
+  },
+  {
+   "name": "\u00abtate-curves-theta\u00bb",
+   "rev": "ca6c2279d3cea0690cdb01328e727118d5485d68"
+  },
+  {
+   "name": "iut",
+   "rev": "d9465c111ec4073709f67e9fccec7e3eb374a816"
+  },
+  {
+   "name": "gromov",
+   "rev": "8db79f13cf211b570e3116301d91379fbc01cf3e"
+  },
+  {
+   "name": "TauCeti",
+   "rev": "3bed7e37f3c504a99e8c07e9f309540812a7aa90"
+  },
+  {
+   "name": "SphereEversion",
+   "rev": "9c53f91e2a281199163ecea04dc4976cb79e2076"
+  },
+  {
+   "name": "\u00abschoenflies-lean\u00bb",
+   "rev": "05a43d29cde026618777db3d4e4316204ccca237"
+  },
+  {
+   "name": "ClassFieldTheory",
+   "rev": "2eb22d6485af45f29c5219de6c49f196a61c4f49"
+  },
+  {
+   "name": "AINTLIB",
+   "rev": "160e446617a2168c34c95bbe7a76c4105b392434"
+  },
+  {
+   "name": "AbsorptionCutoff",
+   "rev": "41c45c6d72e979419e46224bb7b4be5cee31f2b5"
+  },
+  {
+   "name": "StrongPNT",
+   "rev": "2f5835c322314f55f1026ec2f139d704b7c45c69"
+  },
+  {
+   "name": "carleson",
+   "rev": "306ae5b29300771aece1aa39f0a939183cc59486"
+  },
+  {
+   "name": "\u00abrellich-kondrachov\u00bb",
+   "rev": "70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23"
+  },
+  {
+   "name": "Zeta3Irrational",
+   "rev": "e8785315a01c8fbcddaa0fc03b3c8b29a61bc1f1"
+  },
+  {
+   "name": "\u00abfixed-point-theorems\u00bb",
+   "rev": "770940ddf9878cf61952ed53d910b92bca841838"
+  },
+  {
+   "name": "plausible",
+   "rev": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+  },
+  {
+   "name": "LeanSearchClient",
+   "rev": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+  },
+  {
+   "name": "importGraph",
+   "rev": "e928b72544873815af278d38681b31c0293588e3"
+  },
+  {
+   "name": "proofwidgets",
+   "rev": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+  },
+  {
+   "name": "aesop",
+   "rev": "355695d523e41d0554926416cba2a2b3544fbbc9"
+  },
+  {
+   "name": "Qq",
+   "rev": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+  },
+  {
+   "name": "batteries",
+   "rev": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+  },
+  {
+   "name": "leansqlite",
+   "rev": "f9cdb9eacb5c8b8ecc02ee9fd9e568d7d28c1416"
+  },
+  {
+   "name": "Cli",
+   "rev": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+  },
+  {
+   "name": "UnicodeBasic",
+   "rev": "0e569d08b6443ce0908d356884c765397253e2f0"
+  },
+  {
+   "name": "BibtexQuery",
+   "rev": "4d8616fd4870d0a3453d845770833eac7951fe1c"
+  },
+  {
+   "name": "MD4Lean",
+   "rev": "31907cc18f48a95384f99cee5582c00fb39e0f67"
+  },
+  {
+   "name": "HexMatrix",
+   "rev": "3ce0f3dcaf3b51a23af13aa15f8524f387aa015f"
+  },
+  {
+   "name": "HexDeterminant",
+   "rev": "dedc6f2f05b28ebeb66bb74c6d50f8975a67fa2e"
+  },
+  {
+   "name": "HexRowReduce",
+   "rev": "e0457cf4a48eecc7c78922cef6f5f8616f0e9a42"
+  },
+  {
+   "name": "HexGramSchmidt",
+   "rev": "b429e7229f1af397373da1da5ad1b06c8f9a8287"
+  },
+  {
+   "name": "HexMatrixMathlib",
+   "rev": "60118ab8450fe128d4eb496ed27a83421081814a"
+  },
+  {
+   "name": "HexBareissMathlib",
+   "rev": "cd1d120172a3476fdb43c4baf0d4e490a57d913a"
+  },
+  {
+   "name": "HexDeterminantMathlib",
+   "rev": "001818150bfeffc8699696e5ae8733723959292b"
+  },
+  {
+   "name": "HexRowReduceMathlib",
+   "rev": "22934275fd44d164042a961a7c181391eca57310"
+  },
+  {
+   "name": "HexGramSchmidtMathlib",
+   "rev": "c5c8f0561e94b06af7a05e2938ecdc07bc02d325"
+  },
+  {
+   "name": "HexLLL",
+   "rev": "5676b60afa8401aea99c77091e94152d07e9c222"
+  },
+  {
+   "name": "HexBasic",
+   "rev": "38d0794d2a3dae4ca080b40e0694d212cc357f33"
+  },
+  {
+   "name": "HexArith",
+   "rev": "28ee623fae982665bc46301eaa50057c1ead224a"
+  }
+ ],
+ "challenges": [
+  {
+   "name": "SmoothPoincare",
+   "origin": "the release (lean/ComparatorChallenges/SmoothPoincare.{lean,json})",
+   "statementSha256": "4d225bf90f2a537dea6251463f1545e423ca1bb40525828a15451dc45a2a8822",
+   "configSha256": "bf2f83528425d6c2919d3ac4679e009a8bea0f13a29d701456c86acda8fee922",
+   "auditNanoda": true,
+   "expect": "accepted by Lean's kernel and by nanoda"
+  },
+  {
+   "name": "AuditPlantedFive",
+   "origin": "this audit, corpus/smooth-poincare/planted/ (red control R1)",
+   "statementSha256": "c12e976be0066624f9c2477cd9eb092f50150a8bb271e8f8d0b02e1b81fc6c31",
+   "configSha256": "7227b6d8b6c76982e9bcabeefb8fe130e958860e73ec76480e1e9a65b51bad9f",
+   "auditNanoda": false,
+   "expect": "refused: the challenge states the dimension-5 negation, which the solution does not prove"
+  },
+  {
+   "name": "AuditSameStatement",
+   "origin": "this audit, corpus/smooth-poincare/planted/ (red control R2): the release's statement byte for byte, with Classical.choice removed from the permitted axioms",
+   "statementSha256": "4d225bf90f2a537dea6251463f1545e423ca1bb40525828a15451dc45a2a8822",
+   "configSha256": "582b293c73d8c77d2eb8e7d1ab76fb5853877b18f914a57c7d9323175fb4eb6a",
+   "auditNanoda": false,
+   "expect": "refused if the proof uses Classical.choice (the census says whether it does)"
+  }
+ ],
+ "axiomCensus": {
+  "file": "corpus/smooth-poincare/planted/AuditAxioms.lean",
+  "sha256": "c3f107bd341de4966ce6817365c1a9d800e3485ff3bf135d7385453831a47cb5"
+ }
+}

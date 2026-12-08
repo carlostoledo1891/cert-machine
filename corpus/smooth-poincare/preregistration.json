@@ -1,0 +1,40 @@
+{
+ "what": "Pre-registration of an independent replay of OpenAI's Lean proof that the smooth Poincaré conjecture fails in dimension four, written before any run of the proof here",
+ "registered": "2026-12-08T12:35:00Z",
+ "operatorGo": "Popup of 2026-12-08: targets 'Smooth 4D Poincaré (OpenAI)' among four; go 'Go, pod ceiling US$10 (Recommended)'",
+ "claim": {
+  "theorem": "OAI.Geometry.SmoothPoincare.smooth_dimension_four_false : ¬ SmoothConjectureFor.{u} 4",
+  "statementFile": "lean/ComparatorChallenges/SmoothPoincare.lean (the release's challenge; imports Mathlib only)",
+  "solutionModule": "OAI.Geometry.SmoothPoincare (lean/OAI/Geometry/SmoothPoincare.lean), which derives it from OAI.Yamabe.exotic_four_sphere_exists",
+  "where": "github.com/openai/math, PR #7 'Add six manuscripts on exotic four-spheres and the accompanying Lean formalization', merged 2026-12-05T01:03:55Z as 231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "scopeDocument": "lean/docs/381.md: 'The formalized proof differs from the arguments in the accompanying papers.'"
+ },
+ "pins": {
+  "commit": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "files": "corpus/smooth-poincare/sources/, each with its path and sha256 in corpus/smooth-poincare/PROVENANCE.json",
+  "statementSha256": "4d225bf90f2a537dea6251463f1545e423ca1bb40525828a15451dc45a2a8822",
+  "configSha256": "bf2f83528425d6c2919d3ac4679e009a8bea0f13a29d701456c86acda8fee922",
+  "leanToolchain": "leanprover/lean4:v4.34.1",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612 (one of 59 packages in lean/lake-manifest.json; the census is corpus/smooth-poincare/release.json)",
+  "tools": "Comparator d03acab1, lean4export 076e8e57, landrun 811cfff5, nanoda_lib 3a240721 with the ammkrn/nanoda_lib#44 patch (corpus/openai-math/nanoda/issue44.patch) and a 1 GiB stack: the pins of the openai/math audit's lane K"
+ },
+ "lanes": {
+  "K": "Comparator on the release's challenge with enable_nanoda forced true (the release's config sets it false): the statement compared with the solution's, the axioms checked against propext, Quot.sound and Classical.choice, and the exported proof replayed by Lean's kernel and by nanoda.",
+  "A": "The axiom census: '#print axioms' of the theorem (corpus/smooth-poincare/planted/AuditAxioms.lean), run after the build.",
+  "R": "Two red controls through the same Comparator: R1, a challenge identical except that it states ¬ SmoothConjectureFor.{u} 5, must be REFUSED (the solution does not prove it); R2, the release's statement byte for byte with Classical.choice removed from the permitted axioms, must be refused if lane A shows the proof uses Classical.choice (recorded either way). The census step refuses any challenge whose bytes differ from corpus/smooth-poincare/release.json.",
+  "F": "A statement reading, by hand, written to corpus/smooth-poincare/reading.md: SmoothConjectureFor against Mathlib's own ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere at d13f23b7 (T2, ChartedSpace, IsManifold (𝓡 n) ∞, ≃ₕ, ≃ₘ⟮𝓡 n, 𝓡 n⟯, the universe), and the witness's definition OAI.Yamabe.ExoticFourSphere."
+ },
+ "where": "One RunPod CPU pod (cpu5g: 16 vCPU, 64 GB, US$ 0.736 an hour), tools/runpod-smooth-poincare.sh downloaded at a fixed commit of this repository; the pod holds no credential. Ceiling US$ 10 (the operator's); a wall cap of 8 hours for the whole pod.",
+ "verdicts": "Lane K CERTIFIED when Comparator accepts the release's challenge with both kernels, R1 is refused, and the census bytes match; REFUSED (resources) when the build, the export or a kernel does not finish inside the caps, naming which; NOT ACCEPTED, with Comparator's words, when Comparator rejects the release's challenge. If Lean's kernel accepts and nanoda does not finish, the record says CERTIFIED by one kernel and REFUSED (resources) for the second, not CERTIFIED.",
+ "expectations": {
+  "the release's build and Comparator finish on the pod": 0.85,
+  "Lean's kernel accepts": 0.9,
+  "nanoda accepts (given the export finishes)": 0.75,
+  "the axioms are exactly propext, Quot.sound and Classical.choice": 0.9,
+  "R1 refused": 0.97,
+  "R2 refused": 0.9,
+  "spend under US$ 5": 0.7
+ },
+ "notDecided": "The mathematics of the six accompanying manuscripts (prose), and whether the Lean proof follows them (the release says it does not). A kernel acceptance says the Lean theorem follows from Mathlib's definitions and the three axioms; what the theorem means is lane F's reading.",
+ "notRun": "Nothing of the claimant's runs on this Mac. On the pod, Lake runs the release's lakefile (which clones the dependencies and applies the release's own compatibility patches to 27 of them; Mathlib is not patched) and builds the release's Lean, as in the openai/math audit's lane K."
+}
