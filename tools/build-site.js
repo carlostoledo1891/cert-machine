@@ -417,6 +417,14 @@ const REPORTS = [
     n: (() => { const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'certs', 'qldpc-ibm-exact.json'), 'utf8'));
       if (P.verdicts.claimsRefuted !== 0 || P.totals.codes !== 376 || P.totals.certified + P.totals.refused !== P.totals.codes || P.replay.witnesses !== P.totals.certified) fail('the qldpc-ibm-exact card would misstate its record');
       return P.totals.certified + ' of ' + P.totals.codes + ' confirmed · ' + P.totals.refused + ' not decided · none wrong'; })() },
+  /* pilot 2's note (the operator's word "A note", 8 December): the card's counts are read from the record, and the card
+     refuses when the record no longer says what the card does */
+  { g: 'ai', f: 'petersen-ramsey.html', k: 'Ramsey numbers · the Petersen graph',
+    title: TITLES.entryFor('/reports/petersen-ramsey.html').title,
+    desc: 'Dermot McCarthy posted a proof on 3 December 2026 that the Ramsey number of the Petersen graph is at least 22, through one graph of order 21. Two programs written apart counted every copy of the Petersen graph in that graph and in its complement and found none, and the graph is self-complementary by a permutation checked on all pairs. The prose proof is not checked, and the page says so first.',
+    n: (() => { const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'certs', 'petersen-ramsey.json'), 'utf8')), O = P.outcomes[0];
+      if (O.items.length !== 4 || O.items.some((x) => x.verdict !== 'CERTIFIED') || O.controls.some((c) => !(c.fired.A === true && c.fired.B === true))) fail('the petersen-ramsey card would misstate its record');
+      return O.items.length + ' of ' + O.items.length + ' items certified · no copy in the graph or its complement · ' + O.controls.length + ' red controls fired'; })() },
   /* the four notes of 8 December 2026 (the operator's word "A note for each", 8 December): each card's count is read from
      its record, and the card refuses when the record no longer says what the card does */
   { g: 'ai', f: 'promislow-unit.html', k: 'group rings · an integral unit’s finite facts',
@@ -2240,7 +2248,7 @@ put('reports/repair-record.pdf', fs.readFileSync(path.join(ROOT, 'reports/repair
 put('reports/repair-record-v1.zip', fs.readFileSync(path.join(ROOT, 'corpus/repair-record/release-v1.zip')));
 put('og-verify.png', fs.readFileSync(path.join(ROOT, 'design', 'assets', 'og-verify.png')));   /* /verify/'s share card: its hero chart, rendered 2026-10-31 (the operator: "a nice OG, very visually catching") */
 /* the reports' own share cards (tools/build-og-report.js, 2026-11-03: a shared report must not carry the landing's card) */
-for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements', 'tesouro-conferido', 'qldpc-c447', 'qldpc-ibm-exact', 'repair-record', 'planted-intake', 'multiplier-conjecture', 'smooth-poincare', 'promislow-unit']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }
+for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements', 'tesouro-conferido', 'qldpc-c447', 'qldpc-ibm-exact', 'repair-record', 'planted-intake', 'multiplier-conjecture', 'smooth-poincare', 'promislow-unit', 'petersen-ramsey']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }
 console.log('contact card: ' + (require(path.join(ROOT, 'design', 'contact.js')).enabled() ? 'on (design/contact.js holds a Web3Forms key)'
   : 'off, every trigger a mailto: (no Web3Forms key in design/contact.js)'));
 put('verify/index.html', Buffer.from(TPL.render({ title: 'Verify · Don’t take the AI’s word for it', bodyRaw: verifyBody, footRaw: verifyFoot, cssRaw: verifyCss, path: '/verify/',

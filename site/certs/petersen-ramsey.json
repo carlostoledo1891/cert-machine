@@ -1,0 +1,269 @@
+{
+ "format": "cert-machine lane record 3",
+ "what": "McCarthy's lower bound R(P) ≥ 22 for the Petersen graph (arXiv:2612.06228v1): the Sachs graph of order 21 and its complement contain no Petersen subgraph, and the graph is self-complementary, each decided by two separately written exact searches",
+ "laneId": "petersen-ramsey-22",
+ "route": "recheck",
+ "plan": {
+  "file": "corpus/petersen-ramsey/lane.plan.json",
+  "sha256": "8aec927f9cfa3d10e8625e15b40cc765810746e7630eab06825e61871ff4dc0f",
+  "format": "cert-machine lane plan 2",
+  "sealed": {
+   "file": "corpus/petersen-ramsey/preregistration.json",
+   "registered": "2026-12-08T21:03:46Z"
+  },
+  "revisions": 1,
+  "asSealed": "revision 1 is the plan as sealed, and its outcome is printed first",
+  "outcomesPrinted": null
+ },
+ "attempt": {
+  "started": "2026-12-08T21:09:06.292Z",
+  "finished": "2026-12-08T21:09:43.634Z",
+  "earlier": [],
+  "methods": {
+   "A": {
+    "receipt": {
+     "method": "A",
+     "argv": [
+      "python3",
+      "-I",
+      "instruments/petersen/decide_a.py"
+     ],
+     "capSeconds": 600,
+     "ended": "finished",
+     "outputSha256": "1a73678a0812be1cbd3e349785296a2ff2535c9904333b6c89ec785a4dd8140a",
+     "receiptSha256": "13aff05295b48ceb252c1116ef61d4ffd5d8a237ebc7c058733d3fd9919bc71a"
+    },
+    "seconds": 27.899,
+    "code": [
+     "instruments/petersen/decide_a.py"
+    ],
+    "exposure": "written in the main session after the seal, from the pre-registration and the paper; its author wrote the pre-registration and the plan",
+    "keptOutput": {
+     "file": "corpus/petersen-ramsey/decider-A.json",
+     "fresh": "equal outside the volatile keys"
+    }
+   },
+   "B": {
+    "receipt": {
+     "method": "B",
+     "argv": [
+      "node",
+      "instruments/petersen/decide_b.mjs"
+     ],
+     "capSeconds": 600,
+     "ended": "finished",
+     "outputSha256": "edb513b82843fc89b2d6a18414df9c626aacf32d3ff977e2e16e22a8e3150fde",
+     "receiptSha256": "0a35cdfed5b8962fa2cb027db827f0d6bd8049fe2f3e249e89f75e862ee5ef8a"
+    },
+    "seconds": 9.436,
+    "code": [
+     "instruments/petersen/decide_b.mjs"
+    ],
+    "exposure": "written after the seal by a fresh AI agent (Claude) from copies of the pre-registration and the paper alone; it never saw decider A",
+    "keptOutput": {
+     "file": "corpus/petersen-ramsey/decider-B.json",
+     "fresh": "equal outside the volatile keys"
+    }
+   }
+  }
+ },
+ "outcomes": [
+  {
+   "revision": 1,
+   "standing": "as sealed",
+   "plan": {
+    "file": "corpus/petersen-ramsey/lane.plan.json",
+    "sha256": "8aec927f9cfa3d10e8625e15b40cc765810746e7630eab06825e61871ff4dc0f"
+   },
+   "amendments": [],
+   "items": [
+    {
+     "id": "T1",
+     "required": true,
+     "statement": {
+      "text": "Theorem 1.1. The Sachs graph of order 21 does not contain a subgraph isomorphic to the Petersen graph. Decided as: embeddings(S) = 0.",
+      "source": {
+       "file": "corpus/petersen-ramsey/sources/2612.06228v1.pdf",
+       "where": "p. 2, Theorem 1.1; S as the pre-registration states it"
+      },
+      "sha256": "281fd8e97f778f21c9b1e597d20748609b91e06e6e2c4ecc27211b68b4c824d2"
+     },
+     "policySha256": "285d3dff783dc48cd5b8089c491ce21a2832375fcb78306cd206552346c35740",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/sachs/embeddings": 0,
+      "/graph/edgeListSha256": "9af11c8ab9b8e20af43e3f86ac892ac55c94704257264c1c964e26d2af23cdc5"
+     }
+    },
+    {
+     "id": "T2",
+     "required": true,
+     "statement": {
+      "text": "The complement of the Sachs graph of order 21 does not contain a subgraph isomorphic to the Petersen graph. Decided as: embeddings(Sbar) = 0.",
+      "source": {
+       "file": "corpus/petersen-ramsey/preregistration.json",
+       "where": "statement T2; the paper reaches it through self-complementarity (p. 2)"
+      },
+      "sha256": "7a89ed021e75c7f0f5e6dcdcf5a603e747aadfd0a53ae3c702e35568c92d0426"
+     },
+     "policySha256": "d0dbddd8cb24157ab2ce8403844a4af98a5aa90cdad20b96f6aca50084671fc0",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/complement/embeddings": 0
+     }
+    },
+    {
+     "id": "T3",
+     "required": true,
+     "statement": {
+      "text": "The Sachs graph of order 21 is self-complementary (cited by the paper from Sachs 1962). Decided as: a permutation of {1..21} maps E(S) exactly onto E(Sbar), checked on all 210 pairs.",
+      "source": {
+       "file": "corpus/petersen-ramsey/sources/2612.06228v1.pdf",
+       "where": "p. 2, the sentence before Corollary 1.2"
+      },
+      "sha256": "9a955d264b8cb0c0043b33bb1ffa3927f261bdbe26e8faa3207c367794842b20"
+     },
+     "policySha256": "f49933f1b1dc55c0822bb935f9d9568c1bcdd49eb264fc45110eb15f6d3528da",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/selfComplementary/permutation": [
+       2,
+       3,
+       4,
+       1,
+       6,
+       7,
+       8,
+       5,
+       10,
+       11,
+       12,
+       9,
+       14,
+       15,
+       16,
+       13,
+       18,
+       19,
+       20,
+       17,
+       21
+      ]
+     }
+    },
+    {
+     "id": "T4",
+     "required": true,
+     "statement": {
+      "text": "Corollary 1.2. For the Petersen graph P, R(P) ≥ 22. Decided as: the 2-colouring of K_21 into S and Sbar has no monochromatic Petersen subgraph, embeddings(S) = 0 and embeddings(Sbar) = 0; the step to R(P) ≥ 22 is the definition of R.",
+      "source": {
+       "file": "corpus/petersen-ramsey/sources/2612.06228v1.pdf",
+       "where": "p. 2, Corollary 1.2"
+      },
+      "sha256": "a45cd40ded82f45f13f6d6d1f6eb2f50e874b75381199d458faf8ed452fb2ffb"
+     },
+     "policySha256": "8ae7049fc856c04f93da1c8341d036e266b5796d90f879486499cf34d52eca7e",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/sachs/embeddings": 0,
+      "/complement/embeddings": 0
+     }
+    }
+   ],
+   "controls": [
+    {
+     "id": "c1",
+     "what": "K10: embeddings(K_10) = 10! = 3628800",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "c2",
+     "what": "petersen: embeddings(P) = |Aut(P)| = 120",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "c3",
+     "what": "K10_11: embeddings(K_{10,11}) = 0 (bipartite, no odd cycle)",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "c4",
+     "what": "planted: S with a copy of P added on 1..10 has embeddings > 0, with a witness checked edge by edge",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "c5",
+     "what": "translation: the graph built from the paper's words has 21 vertices, 105 edges, every degree 10",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    }
+   ],
+   "composed": [],
+   "verdicts": {
+    "certified": 4,
+    "refuted": 0,
+    "refused": 0,
+    "refusedByKind": {}
+   }
+  }
+ ],
+ "notDecided": [
+  "the paper's proof of Theorem 1.1, a case analysis in prose: what is decided is the finite statement, by two searches",
+  "the step from T4 to R(P) ≥ 22, which is the definition of the Ramsey number",
+  "Sachs's family for any other order, the earlier bound R(P) ≥ 19 (Harborth and Krause 2006), and any upper bound on R(P)"
+ ],
+ "contract": "instruments/recorder/CONTRACT-v3.md",
+ "replayCommand": "node tools/record-lane-v3.js --check certs/petersen-ramsey.json",
+ "pins": {
+  "corpus/petersen-ramsey/decider-A.json": "51dde164a597c7587518d968b16ae5ffff54478b4343847427270961de50da03",
+  "corpus/petersen-ramsey/decider-B.json": "124b020f27a6e18ff12db490df1317839646cccec79f07091dae6d8283d477ff",
+  "corpus/petersen-ramsey/lane.plan.json": "8aec927f9cfa3d10e8625e15b40cc765810746e7630eab06825e61871ff4dc0f",
+  "corpus/petersen-ramsey/preregistration.json": "f0a748ccdcd4ffc5bee4f6ebae5992396b267997562f8c334cee28c6fe07a208",
+  "corpus/petersen-ramsey/sources/2612.06228v1.pdf": "bf73e201657b941a5d02fd391b8add1f798db3954b23df49916431a22bbe4a91",
+  "instruments/petersen/decide_a.py": "3e4c930b8a6356858084f7d732a7d3adc7ab52dfb9ecaff69fbca0f682ecdc81",
+  "instruments/petersen/decide_b.mjs": "ab5a231166f4a599750caab308f15bc21d49a6be4a717260717bce550ea06625",
+  "instruments/recorder/CONTRACT-v3.md": "c889ed72c8b6e09784dd06dcaf7568442708242fc87b02c5a450e53ff0ac8c59",
+  "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18",
+  "tools/lib/recorder-v3.js": "8b557832bdc49a9eb91c2383fa76f9002077a9a99938a19070002ed9fe8a8c2f",
+  "tools/record-lane-v3.js": "e25a8a0195772f38ff093756c50fd882606d16228847a87aca02f030dc2bfbfd"
+ }
+}

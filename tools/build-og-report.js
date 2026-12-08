@@ -303,6 +303,23 @@ const CARDS = {
       o.push('</svg>');
       return o.join('');
     })() },
+  /* ART card for pilot 2's note (2026-12-08, on the operator's word "A note"): LIGHT, no number, no label. Twenty-one
+     small solid points on a circle (the vertices of the Sachs graph of order 21) around the Petersen graph drawn
+     hollow: the subgraph that is not there. */
+  'petersen-ramsey': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · Ramsey numbers', path: '/reports/petersen-ramsey.html',
+    title: 'The Ramsey number of the Petersen graph is at least 22, checked by two searches',
+    alt: 'Twenty-one solid points on a circle around a hollow drawing of the Petersen graph.',
+    svgRaw: (() => {
+      const o = ['<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Twenty-one solid points around a hollow Petersen graph" style="position:absolute;left:0;top:0">'];
+      const cx = 600, cy = 332, at = (r, k, n, off) => [cx + r * Math.sin(2 * Math.PI * k / n + (off || 0)), cy - r * Math.cos(2 * Math.PI * k / n + (off || 0))];
+      const out = [0, 1, 2, 3, 4].map((k) => at(108, k, 5)), inn = [0, 1, 2, 3, 4].map((k) => at(52, k, 5));
+      const seg = (p, q) => '<line x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + q[0].toFixed(1) + '" y2="' + q[1].toFixed(1) + '" stroke="var(--ink-3)" stroke-width="2.4"/>';
+      for (let k = 0; k < 5; k++) { o.push(seg(out[k], out[(k + 1) % 5])); o.push(seg(out[k], inn[k])); o.push(seg(inn[k], inn[(k + 2) % 5])); }
+      for (const p of out.concat(inn)) o.push('<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="10" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="2.4"/>');
+      for (let k = 0; k < 21; k++) { const [x, y] = at(176, k, 21); o.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="9" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>'); }
+      o.push('</svg>');
+      return o.join('');
+    })() },
   'qldpc-ibm-exact': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · quantum codes', path: '/reports/qldpc-ibm-exact.html',
     title: 'IBM’s exact quantum-code distances, re-decided at proof level',
     alt: 'A wide grid of small squares, nearly all solid, three hollow.',

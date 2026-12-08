@@ -12,7 +12,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-08, 22:12 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
+Updated 2026-12-08, 22:55 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
 recorded, the second read of the recorder and its third version, the four notes, pilot 2 recorded; earlier the same day a review
 session: repair-record v1.1, quantum phase 5 published as /reports/qldpc-ibm-exact.html; see the private handoff
 for the rest).
@@ -71,8 +71,17 @@ picks and not a go:** the third recorder the default for new lanes, with rule I3
 review, sealing nothing; the two private guide pages rebuilt now. **His go, by popup: "Go: all four, in order".**
 Step 1 DONE (22:12 UTC): **rulebook 1.2**, rule I3 held by the battery of the third recorder and off the debt list;
 `instruments/recorder/CONTRACT-v3.md` listed under specs; `tools/record-lane-v3.js` writes the record of every lane
-sealed from pilot 2 on unless its pre-registration departs with a reason; the 1.x lanes are not moved. **Next:** the
-two guide pages, the note for pilot 2, the pilot 3 draft (in that order), then the six qLDPC codes (below).
+sealed from pilot 2 on unless its pre-registration departs with a reason; the 1.x lanes are not moved. Step 2 DONE
+(22:20 UTC): both private guide pages rebuilt with pilot 2's result and republished (same slugs). Step 3 DONE: the note
+/reports/petersen-ramsey.html, built by `tools/build-report-petersen-ramsey.js` from the record and its two kept outputs
+(it stops if a verdict, a count, a control or a pin changes), with a share card and a card on the reports hub; every
+battery green before the push. Step 4 DONE (drafted, NOTHING SEALED, untracked):
+`notes/pilot3-2026-12-08/PREREG-DRAFT.md` with `preflight.txt` (outcome-blind: the box's status in the La Jolla
+dataset, its orbit counts). It proposes a cyclic (465,145,45) difference set, union of orbits of ⟨4⟩, three arms at
+equal dollars; five picks wait for him (the box, H, the model arm's key and ceiling, the budget, a third arm). **Next:**
+the six qLDPC codes (below). **Later:** the `site/certs/` copies of seven public records are untracked
+(multiplier-conjecture, -2, planted-intake-1, its recount, promislow-unit, recorder-pilot-1, smooth-poincare): add
+them in their own commit after a look at each.
 **Waiting for him:** the reply about the R(3,10) replay files, which he sends (below). The two private pages that
 guide 2.0 are rebuilt by the `build.py` beside each (`notes/framework-2026-12-08/`, `notes/machinery-2026-12-08/`,
 his picks in `notes/framework-2026-12-08/decisions.json`): both read pilot 1's result from

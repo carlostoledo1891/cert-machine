@@ -203,6 +203,7 @@ reports:
 	@$(NODE) tools/build-report-multiplier-conjecture.js
 	@$(NODE) tools/build-report-smooth-poincare.js
 	@$(NODE) tools/build-report-promislow-unit.js
+	@$(NODE) tools/build-report-petersen-ramsey.js
 	@$(NODE) tools/build-report-repair-record.js
 	@$(NODE) tools/build-report-percolation-critical.js
 	@$(NODE) tools/build-report-prime-gap-premises.js
