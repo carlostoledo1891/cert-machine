@@ -13,7 +13,10 @@
        names a file that exists;
      · RULES.md is byte for byte the rendering of the file;
      · CLAUDE.md carries the generated block between its two markers, byte for byte;
-     · four red controls fire (a duplicate id, a rule without a reason, an unknown battery, a block that differs).
+     · five red controls fire (a duplicate id, a rule without a reason, an unknown battery, a block that differs,
+       an invariant moved from a battery to a procedure that must appear in the debt list).
+   REPORTED, never a failure: the debt, which is the INVARIANT rules held only by a procedure. RULES.md lists them
+   and this tool prints them, so the list cannot grow unseen.
    MEASURES (exit 3, a report that never blocks, tools/lib/verdict.js):
      · more rules than the budget the file sets for itself;
      · rules whose last review is older than the file's own review period.
@@ -73,11 +76,16 @@ function validate(d, batteryNames, exists) {
     for (const k of ['was', 'now', 'why']) if (!c[k]) bad.push('changed: an entry has no ' + k);
   }
   for (const c of d.retired || []) for (const k of ['was', 'where', 'why']) if (!c[k]) bad.push('retired: an entry has no ' + k);
+  for (const v of d.revisions || []) for (const k of ['version', 'date', 'what', 'why']) if (!v[k]) bad.push('revisions: an entry has no ' + k);
   return bad;
 }
 
 /* ── the two renderings ───────────────────────────────────────────────────────────────────────────────────────── */
 const checkText = (c) => (c.battery ? 'battery “' + c.battery + '”' : c.tool ? '`' + c.tool + '`' : c.how);
+/* what holds a rule: a machine (a battery or a tool) or a procedure somebody follows */
+const heldBy = (c) => (c.battery || c.tool ? 'machine' : 'procedure');
+/* the debt: INVARIANT rules that only a procedure holds */
+const debtOf = (d) => d.rules.filter((r) => r.tier === 'INVARIANT' && heldBy(r.check) === 'procedure').map((r) => r.id);
 const cell = (s) => String(s).replace(/\|/g, '\\|');
 
 function renderRules(d) {
@@ -91,8 +99,13 @@ function renderRules(d) {
   for (const t of TIERS) {
     const rows = d.rules.filter((r) => r.tier === t);
     L.push('## ' + t + ' (' + rows.length + ')', '', d.tiers[t], '');
-    L.push('| | Rule | Why | Check |', '|---|---|---|---|');
-    for (const r of rows) L.push('| **' + r.id + '** ' + cell(r.name) + (r.status === 'kept' ? '' : ' · *' + r.status + '*') + ' | ' + cell(r.rule) + ' | ' + cell(r.why) + ' | ' + cell(checkText(r.check)) + ' |');
+    if (t === 'INVARIANT') {
+      const debt = debtOf(d);
+      L.push('Held by a battery or a tool: ' + (rows.length - debt.length) + ' of ' + rows.length + '. Held only by a procedure, which is debt until a battery or a tool');
+      L.push('holds the rule: ' + (debt.length ? debt.join(', ') : 'none') + '.', '');
+    }
+    L.push('| | Rule | Why | Check | Held by |', '|---|---|---|---|---|');
+    for (const r of rows) L.push('| **' + r.id + '** ' + cell(r.name) + (r.status === 'kept' ? '' : ' · *' + r.status + '*') + ' | ' + cell(r.rule) + ' | ' + cell(r.why) + ' | ' + cell(checkText(r.check)) + ' | ' + heldBy(r.check) + ' |');
     L.push('');
   }
   L.push('## Where a route keeps its own mechanisms', '');
@@ -103,6 +116,11 @@ function renderRules(d) {
   L.push('', '## Retired (' + d.retired.length + ')', '');
   L.push('| Was | Where it lived | Why it is not a rule |', '|---|---|---|');
   for (const c of d.retired) L.push('| ' + cell(c.was) + ' | ' + cell(c.where) + ' | ' + cell(c.why) + ' |');
+  if ((d.revisions || []).length) {
+    L.push('', '## Revisions of the rulebook itself', '');
+    L.push('| Version | Date | What changed | Why |', '|---|---|---|---|');
+    for (const v of d.revisions) L.push('| ' + cell(v.version) + ' | ' + cell(v.date) + ' | ' + cell(v.what) + ' | ' + cell(v.why) + ' |');
+  }
   L.push('');
   return L.join('\n');
 }
@@ -165,13 +183,25 @@ function main() {
     ['a rule without a reason is refused', () => { const c = copy(); c.rules[0].why = ''; return validate(c, batteryNames, exists).some((m) => /no reason/.test(m)); }],
     ['a check naming an unknown battery is refused', () => { const c = copy(); c.rules[0].check = { battery: 'no such battery' }; return validate(c, batteryNames, exists).some((m) => /no battery named/.test(m)); }],
     ['a changed sentence makes the CLAUDE.md block differ', () => { const c = copy(); c.rules[0].rule += ' Or not.'; return renderBlock(c) !== renderBlock(d) && renderRules(c) !== renderRules(d); }],
+    ['an invariant moved from a battery to a procedure joins the debt list', () => {
+      const c = copy(); const r = c.rules.find((x) => x.tier === 'INVARIANT' && heldBy(x.check) === 'machine');
+      if (!r) return false;
+      r.check = { how: 'by reading' };
+      return debtOf(c).includes(r.id) && !debtOf(d).includes(r.id) && renderRules(c) !== renderRules(d);
+    }],
   ];
   let fired = 0;
   for (const [name, run] of controls) { if (run()) fired++; else fail('red control did not fire: ' + name); }
   if (fired === controls.length) ok(fired + ' red controls fired');
 
+  /* the debt: reported on every run, never a failure and never a measure that moves the exit status */
+  if (!faults.length) {
+    const inv = d.rules.filter((r) => r.tier === 'INVARIANT'), debt = debtOf(d);
+    console.log('  debt  ' + (inv.length - debt.length) + ' of ' + inv.length + ' INVARIANT rules are held by a battery or a tool; held only by a procedure: ' + (debt.length ? debt.join(' ') : 'none'));
+  }
+
   /* measures */
-  if (d.rules.length > d.budget) note(d.rules.length + ' rules, over the budget of ' + d.budget + ': retire one for each added');
+  if (d.rules.length > d.budget) note(d.rules.length + ' rules, over the budget of ' + d.budget + ': review (merge, retire, or raise the budget with a written reason)');
   const day = 86400000, now = Date.now();
   const stale = d.rules.filter((r) => (now - Date.parse(r.reviewed + 'T00:00:00Z')) / day > d.reviewAfterDays);
   if (stale.length) note(stale.length + ' rules not reviewed for ' + d.reviewAfterDays + ' days, keep or retire: ' + stale.map((r) => r.id).join(' '));
@@ -181,4 +211,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { validate, renderRules, renderBlock };
+module.exports = { validate, renderRules, renderBlock, heldBy, debtOf };

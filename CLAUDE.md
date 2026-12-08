@@ -41,7 +41,7 @@ A family is one file in `families/`, no registration: `name`, `statement`, `enum
 A rule lives in `rules/rules.json` or it is not a rule: guides, comments and old notes explain, they do not bind.
 `RULES.md` gives each rule its reason and its check, what changed from 1.x and what was retired.
 
-**INVARIANT.** A failure blocks: the build stops, the record is not written, or the commit does not go out.
+**INVARIANT.** A breach blocks: the build stops, the commit does not go out, or no CERTIFIED or REFUTED is written. A refusal is not a breach: it is recorded.
 
 - **I1 · three verdicts.** A verdict is CERTIFIED, REFUTED or REFUSED, decided by exact arithmetic, a rigorous enclosure or a proof kernel; the words live once, in instruments/verdict.js.
 - **I2 · float proposes, exact decides.** A float screen, a score, a model or a heuristic may order or prune a search and may never admit a result.

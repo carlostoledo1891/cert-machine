@@ -28,10 +28,23 @@ outreach log. Everything below is older state and still holds unless this block 
 last").** Step 1 is DONE: the rulebook, `rules/rules.json`, 43 rules in four tiers (INVARIANT blocks, RESERVED waits
 for his word, DEFAULT may be departed from with a written reason, HOUSE is reported), held to its source by
 `node tools/check-rules.js` (a battery row; `--write` after an edit). `RULES.md` lists the 8 rules that CHANGED from
-the 1.x texts and the 8 that were RETIRED: that list is his to veto. Next, in order, each with a stop rule: pilot 1,
-a new recorder beside the multiplier writer (old bytes untouched) that can also record a disagreement, a missed
-control, a resource refusal and a real falsifier; pilot 2, one prospective lane sealed under the new lane plan
-(Poiseuille Re_c, unstarted); pilot 3, one bounded discovery lane through the funnel with an equal-budget baseline.
+the 1.x texts and the 8 that were RETIRED: that list is his to veto. **Rulebook 1.1, 8 Dec, on his word ("Apply
+all"), after two outside reviews of the two artifact pages:** the INVARIANT tier now reads "a breach blocks ... a
+refusal is not a breach: it is recorded" (it said "the record is not written", against I3); `RULES.md` lists the
+debt, the 6 of 13 invariants held only by a procedure (I3, I6, I8, I9, I10, I11), and the check prints it on every
+run; a route's specification or a pre-registration may add a restriction and never relax an invariant; the budget of
+45 starts a review instead of capping. His other three picks the same day: "Small claim first", "Add it after pilot
+1", "Go: build pilot 1 now". So, in order, each with a stop rule: **pilot 1 is IN HAND**, a new recorder beside the
+multiplier writer (old bytes untouched) whose test cases are a disagreeing decider, a resource refusal, a real
+falsifier and the unit lane's missed control, with every verdict carrying its statement, policy and plan revision,
+and an intact refusal passing `--check`; then a planted-statement test of intake (research question 1); pilot 2, one
+prospective lane sealed under the new lane plan, now a small finite claim (the Ramsey number of the Petersen graph is
+at least 22, arXiv:2612.06228), with the mathematics and the process clocked apart, and Poiseuille Re_c after the
+pilots as a full lane with three items; pilot 3, one bounded discovery lane through the funnel with an equal-budget
+baseline, its budget unit, its difference and its reject-audit estimator fixed before the run. The 1.x baseline to
+compare against (seal to first record: 11 min, 1 h 37 min, 1 h 41 min for the three lanes of 8 Dec; his minutes were
+not clocked) is in the plan, section 7b. What was not taken from the reviews: a scope field on every rule, and a
+new invariant with no check behind it.
 Nothing is generalised before a second use asks for it. The research programme (a foundations review first, then the
 pilots as experiments, papers last): the first web pass is DONE (8 Dec), 456 source records in three parts and a gap
 map of ten rows in `corpus/foundations/`. Read its README first: three AI agents made the pass from abstracts and

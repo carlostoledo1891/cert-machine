@@ -1,22 +1,33 @@
 {
   "format": 1,
   "title": "cert-machine: the rulebook",
-  "version": "1.0",
+  "version": "1.1",
   "adopted": "2026-12-08",
   "budget": 45,
   "reviewAfterDays": 180,
   "how": [
     "A rule lives in this file or it is not a rule. Guides, code comments, lane notes and old handoffs explain how and why; they do not bind.",
-    "The tier says what a rule does. INVARIANT: a failure blocks. RESERVED: the work waits for the operator's word. DEFAULT: how a lane runs; a lane may depart by writing the departure and its reason in its pre-registration, or in the commit message when no lane is involved. HOUSE: pages and voice; a miss is reported and never blocks.",
+    "The tier says what a rule does. INVARIANT: a breach blocks, and a refusal is recorded. RESERVED: the work waits for the operator's word. DEFAULT: how a lane runs; a lane may depart by writing the departure and its reason in its pre-registration, or in the commit message when no lane is involved. HOUSE: pages and voice; a miss is reported and never blocks.",
+    "A check is a battery, a tool or a procedure that a person or a session follows. An INVARIANT rule held only by a procedure is debt: RULES.md lists the debt until a battery or a tool holds the rule.",
     "Every rule carries its reason. A rule whose reason no longer holds is retired, and the retired list says why.",
-    "The budget is 45 rules. A new rule past the budget retires one.",
+    "The budget is 45 rules. Past it the check reports, and the report is answered by a review: merge, retire, or raise the budget with a written reason.",
     "A rule not reviewed for 180 days is listed by the check, as a report, for a keep or retire decision.",
     "INVARIANT and RESERVED rules change on the operator's word. DEFAULT and HOUSE changes are listed in the commit and in HANDOFF.md, for his veto.",
     "One other place holds rules: the private list of names and prohibitions, kept outside this repository because the names themselves are private.",
-    "Mechanisms that belong to one route stay in that route's specification, listed under specs; this file points to them and does not repeat them."
+    "Mechanisms that belong to one route stay in that route's specification, listed under specs; this file points to them and does not repeat them.",
+    "A route's specification and a lane's pre-registration may add restrictions for their route or lane, and may never relax an INVARIANT or a RESERVED rule. Where one of them disagrees with this file, this file holds and the other text is corrected.",
+    "Read from outside: INVARIANT and DEFAULT are the verification contract, RESERVED is this operator's authorisation, HOUSE is presentation. Another lab would keep the first and write its own of the other two."
+  ],
+  "revisions": [
+    {
+      "version": "1.1",
+      "date": "2026-12-08",
+      "what": "The INVARIANT tier text: a breach blocks and a refusal is recorded (it said that on a failure 'the record is not written'). The debt list: INVARIANT rules held only by a procedure. The precedence of this file over a route's specification and a lane's pre-registration. The budget read as a trigger for a review. The reading of the four tiers from outside.",
+      "why": "Two outside reviews of the 2.0 pages on 8 December 2026: the tier text contradicted rule I3, which says a refusal is always recorded; six invariants were promised as blocks while only a procedure held them. Applied on the operator's word the same day."
+    }
   ],
   "tiers": {
-    "INVARIANT": "A failure blocks: the build stops, the record is not written, or the commit does not go out.",
+    "INVARIANT": "A breach blocks: the build stops, the commit does not go out, or no CERTIFIED or REFUTED is written. A refusal is not a breach: it is recorded.",
     "RESERVED": "The operator's word, each time. One approval does not carry to the next item.",
     "DEFAULT": "How a lane runs. Depart with a written reason.",
     "HOUSE": "Pages and voice. Reported, never blocks."
