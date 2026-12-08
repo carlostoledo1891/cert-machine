@@ -1,0 +1,184 @@
+#!/usr/bin/env node
+/* check-rules.js — THE RULEBOOK, held to its one source.
+   tools/ · cert-machine · 2026-12-08
+
+   WHY. On 8 December 2026 a census found 3,889 rule-like lines in sixteen kinds of place: CLAUDE.md, the session
+   guides, HANDOFF and its archives, lane documents, and comments in 463 code files. Nobody could say which of them
+   still bound. rules/rules.json is now the one place a rule lives. This tool keeps the two readable copies equal to
+   it and checks that the file says what it claims.
+
+   FACTS (exit 1):
+     · the file's shape: ids unique and of their tier, every rule has a sentence, a reason and exactly one check;
+     · a check that names a battery names a row of tools/batteries.js; one that names a tool or a specification
+       names a file that exists;
+     · RULES.md is byte for byte the rendering of the file;
+     · CLAUDE.md carries the generated block between its two markers, byte for byte;
+     · four red controls fire (a duplicate id, a rule without a reason, an unknown battery, a block that differs).
+   MEASURES (exit 3, a report that never blocks, tools/lib/verdict.js):
+     · more rules than the budget the file sets for itself;
+     · rules whose last review is older than the file's own review period.
+
+   usage: node tools/check-rules.js            check; 0 holds · 1 a fact failed · 3 only a measure moved
+          node tools/check-rules.js --write    write RULES.md and the CLAUDE.md block from rules/rules.json, then check
+          node tools/check-rules.js --list     print the rules, one line each                                        */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const V = require('./lib/verdict');
+const ROOT = path.resolve(__dirname, '..');
+const SRC = path.join(ROOT, 'rules', 'rules.json');
+const OUT = path.join(ROOT, 'RULES.md');
+const CLAUDE = path.join(ROOT, 'CLAUDE.md');
+const BEGIN = '<!-- rules:begin · generated from rules/rules.json by `node tools/check-rules.js --write`; edit the JSON, never this block -->';
+const END = '<!-- rules:end -->';
+const TIERS = ['INVARIANT', 'RESERVED', 'DEFAULT', 'HOUSE'];
+const LETTER = { INVARIANT: 'I', RESERVED: 'R', DEFAULT: 'D', HOUSE: 'H' };
+const STATUS = ['kept', 'changed', 'new'];
+
+/* ── the shape of the file: returns the list of faults (empty when it holds) ─────────────────────────────────── */
+function validate(d, batteryNames, exists) {
+  const bad = [];
+  if (d.format !== 1) bad.push('format is not 1');
+  for (const k of ['title', 'version', 'adopted']) if (typeof d[k] !== 'string' || !d[k]) bad.push('missing ' + k);
+  if (!Number.isInteger(d.budget) || !Number.isInteger(d.reviewAfterDays)) bad.push('budget and reviewAfterDays must be integers');
+  if (!Array.isArray(d.how) || !d.how.length) bad.push('how is empty');
+  for (const t of TIERS) if (!d.tiers || typeof d.tiers[t] !== 'string') bad.push('tier ' + t + ' has no description');
+  const seen = new Set();
+  const count = { I: 0, R: 0, D: 0, H: 0 };
+  for (const r of d.rules || []) {
+    const at = 'rule ' + (r.id || '?');
+    if (!TIERS.includes(r.tier)) { bad.push(at + ': unknown tier'); continue; }
+    const L = LETTER[r.tier];
+    count[L]++;
+    if (r.id !== L + count[L]) bad.push(at + ': expected id ' + L + count[L] + ' (ids run in order inside a tier)');
+    if (seen.has(r.id)) bad.push(at + ': duplicate id');
+    seen.add(r.id);
+    if (typeof r.name !== 'string' || !r.name) bad.push(at + ': no name');
+    if (typeof r.rule !== 'string' || r.rule.length < 20) bad.push(at + ': no sentence');
+    else if (r.rule.length > 260) bad.push(at + ': the sentence is ' + r.rule.length + ' characters (at most 260)');
+    if (typeof r.why !== 'string' || r.why.length < 10) bad.push(at + ': no reason');
+    if (!STATUS.includes(r.status)) bad.push(at + ': status must be one of ' + STATUS.join(', '));
+    if (typeof r.origin !== 'string' || !r.origin) bad.push(at + ': no origin');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.reviewed || '')) bad.push(at + ': reviewed is not a date');
+    const c = r.check || {};
+    const kinds = ['battery', 'tool', 'how'].filter((k) => typeof c[k] === 'string' && c[k]);
+    if (kinds.length !== 1) bad.push(at + ': a check names exactly one of battery, tool, how');
+    else if (kinds[0] === 'battery' && !batteryNames.has(c.battery)) bad.push(at + ': no battery named "' + c.battery + '" in tools/batteries.js');
+    else if (kinds[0] === 'tool' && !exists(c.tool)) bad.push(at + ': no file ' + c.tool);
+  }
+  if (!(d.rules || []).length) bad.push('no rules');
+  for (const s of d.specs || []) if (!exists(s.path)) bad.push('specification not found: ' + s.path);
+  for (const c of d.changed || []) {
+    for (const id of c.ids || []) if (!seen.has(id)) bad.push('changed: unknown rule ' + id);
+    for (const k of ['was', 'now', 'why']) if (!c[k]) bad.push('changed: an entry has no ' + k);
+  }
+  for (const c of d.retired || []) for (const k of ['was', 'where', 'why']) if (!c[k]) bad.push('retired: an entry has no ' + k);
+  return bad;
+}
+
+/* ── the two renderings ───────────────────────────────────────────────────────────────────────────────────────── */
+const checkText = (c) => (c.battery ? 'battery “' + c.battery + '”' : c.tool ? '`' + c.tool + '`' : c.how);
+const cell = (s) => String(s).replace(/\|/g, '\\|');
+
+function renderRules(d) {
+  const L = [];
+  L.push('# ' + d.title, '');
+  L.push('Version ' + d.version + ', adopted ' + d.adopted + '. Generated from `rules/rules.json` by `node tools/check-rules.js --write`;');
+  L.push('edit the JSON, never this file. ' + d.rules.length + ' rules, budget ' + d.budget + '.', '');
+  L.push('## How the rulebook works', '');
+  d.how.forEach((h, i) => L.push((i + 1) + '. ' + h));
+  L.push('');
+  for (const t of TIERS) {
+    const rows = d.rules.filter((r) => r.tier === t);
+    L.push('## ' + t + ' (' + rows.length + ')', '', d.tiers[t], '');
+    L.push('| | Rule | Why | Check |', '|---|---|---|---|');
+    for (const r of rows) L.push('| **' + r.id + '** ' + cell(r.name) + (r.status === 'kept' ? '' : ' · *' + r.status + '*') + ' | ' + cell(r.rule) + ' | ' + cell(r.why) + ' | ' + cell(checkText(r.check)) + ' |');
+    L.push('');
+  }
+  L.push('## Where a route keeps its own mechanisms', '');
+  for (const s of d.specs) L.push('- `' + s.path + '`: ' + s.covers);
+  L.push('', '## What changed from the 1.x texts (' + d.changed.length + ')', '');
+  L.push('| Rule | Was | Now | Why |', '|---|---|---|---|');
+  for (const c of d.changed) L.push('| ' + c.ids.join(', ') + ' | ' + cell(c.was) + ' | ' + cell(c.now) + ' | ' + cell(c.why) + ' |');
+  L.push('', '## Retired (' + d.retired.length + ')', '');
+  L.push('| Was | Where it lived | Why it is not a rule |', '|---|---|---|');
+  for (const c of d.retired) L.push('| ' + cell(c.was) + ' | ' + cell(c.where) + ' | ' + cell(c.why) + ' |');
+  L.push('');
+  return L.join('\n');
+}
+
+function renderBlock(d) {
+  const L = [BEGIN, ''];
+  L.push('A rule lives in `rules/rules.json` or it is not a rule: guides, comments and old notes explain, they do not bind.');
+  L.push('`RULES.md` gives each rule its reason and its check, what changed from 1.x and what was retired.', '');
+  for (const t of TIERS) {
+    L.push('**' + t + '.** ' + d.tiers[t], '');
+    for (const r of d.rules.filter((x) => x.tier === t)) L.push('- **' + r.id + ' · ' + r.name + '.** ' + r.rule);
+    L.push('');
+  }
+  L.push(END);
+  return L.join('\n');
+}
+
+/* the block as CLAUDE.md holds it now (null when a marker is missing or they are out of order) */
+function blockOf(text) {
+  const a = text.indexOf(BEGIN), b = text.indexOf(END);
+  return a < 0 || b < a ? null : text.slice(a, b + END.length);
+}
+
+/* ── run ──────────────────────────────────────────────────────────────────────────────────────────────────────── */
+function main() {
+  const args = process.argv.slice(2);
+  const d = JSON.parse(fs.readFileSync(SRC, 'utf8'));
+  const batteryNames = new Set(require('./batteries').rows.map((r) => r.n));
+  const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
+  let failed = 0, moved = 0;
+  const ok = (m) => console.log('  ok    ' + m);
+  const fail = (m) => { failed++; console.log('  FAIL  ' + m); };
+  const note = (m) => { moved++; console.log('  note  ' + m); };
+
+  if (args.includes('--list')) { for (const r of d.rules) console.log(r.id.padEnd(4) + r.tier.padEnd(10) + r.rule); return; }
+
+  const faults = validate(d, batteryNames, exists);
+  if (faults.length) faults.forEach(fail);
+  else ok(d.rules.length + ' rules (' + TIERS.map((t) => d.rules.filter((r) => r.tier === t).length + ' ' + t).join(', ') + '): ids in order, each with a sentence, a reason and one check');
+
+  if (args.includes('--write') && !faults.length) {
+    fs.writeFileSync(OUT, renderRules(d));
+    const text = fs.readFileSync(CLAUDE, 'utf8');
+    const old = blockOf(text);
+    if (old === null) fail('CLAUDE.md has no rules:begin / rules:end markers to write between');
+    else if (old !== renderBlock(d)) fs.writeFileSync(CLAUDE, text.replace(old, () => renderBlock(d)));
+  }
+
+  if (!faults.length) {
+    const onDisk = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : null;
+    if (onDisk === renderRules(d)) ok('RULES.md is the rendering of rules/rules.json'); else fail('RULES.md differs from the rendering of rules/rules.json (run with --write)');
+    const block = blockOf(fs.readFileSync(CLAUDE, 'utf8'));
+    if (block === renderBlock(d)) ok('CLAUDE.md carries the generated block'); else fail(block === null ? 'CLAUDE.md has no rules block' : 'the rules block of CLAUDE.md differs from rules/rules.json (run with --write)');
+  }
+
+  /* red controls: each plants one fault in a copy and must see it refused */
+  const copy = () => JSON.parse(JSON.stringify(d));
+  const controls = [
+    ['a duplicate id is refused', () => { const c = copy(); c.rules[1].id = c.rules[0].id; return validate(c, batteryNames, exists).length > 0; }],
+    ['a rule without a reason is refused', () => { const c = copy(); c.rules[0].why = ''; return validate(c, batteryNames, exists).some((m) => /no reason/.test(m)); }],
+    ['a check naming an unknown battery is refused', () => { const c = copy(); c.rules[0].check = { battery: 'no such battery' }; return validate(c, batteryNames, exists).some((m) => /no battery named/.test(m)); }],
+    ['a changed sentence makes the CLAUDE.md block differ', () => { const c = copy(); c.rules[0].rule += ' Or not.'; return renderBlock(c) !== renderBlock(d) && renderRules(c) !== renderRules(d); }],
+  ];
+  let fired = 0;
+  for (const [name, run] of controls) { if (run()) fired++; else fail('red control did not fire: ' + name); }
+  if (fired === controls.length) ok(fired + ' red controls fired');
+
+  /* measures */
+  if (d.rules.length > d.budget) note(d.rules.length + ' rules, over the budget of ' + d.budget + ': retire one for each added');
+  const day = 86400000, now = Date.now();
+  const stale = d.rules.filter((r) => (now - Date.parse(r.reviewed + 'T00:00:00Z')) / day > d.reviewAfterDays);
+  if (stale.length) note(stale.length + ' rules not reviewed for ' + d.reviewAfterDays + ' days, keep or retire: ' + stale.map((r) => r.id).join(' '));
+
+  console.log(failed ? 'rules: ' + failed + ' failed' : moved ? 'rules: holds, ' + moved + ' to look at' : 'rules: holds');
+  V.exit(failed, moved);
+}
+
+if (require.main === module) main();
+module.exports = { validate, renderRules, renderBlock };

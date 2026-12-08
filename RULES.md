@@ -1,0 +1,119 @@
+# cert-machine: the rulebook
+
+Version 1.0, adopted 2026-12-08. Generated from `rules/rules.json` by `node tools/check-rules.js --write`;
+edit the JSON, never this file. 43 rules, budget 45.
+
+## How the rulebook works
+
+1. A rule lives in this file or it is not a rule. Guides, code comments, lane notes and old handoffs explain how and why; they do not bind.
+2. The tier says what a rule does. INVARIANT: a failure blocks. RESERVED: the work waits for the operator's word. DEFAULT: how a lane runs; a lane may depart by writing the departure and its reason in its pre-registration, or in the commit message when no lane is involved. HOUSE: pages and voice; a miss is reported and never blocks.
+3. Every rule carries its reason. A rule whose reason no longer holds is retired, and the retired list says why.
+4. The budget is 45 rules. A new rule past the budget retires one.
+5. A rule not reviewed for 180 days is listed by the check, as a report, for a keep or retire decision.
+6. INVARIANT and RESERVED rules change on the operator's word. DEFAULT and HOUSE changes are listed in the commit and in HANDOFF.md, for his veto.
+7. One other place holds rules: the private list of names and prohibitions, kept outside this repository because the names themselves are private.
+8. Mechanisms that belong to one route stay in that route's specification, listed under specs; this file points to them and does not repeat them.
+
+## INVARIANT (13)
+
+A failure blocks: the build stops, the record is not written, or the commit does not go out.
+
+| | Rule | Why | Check |
+|---|---|---|---|
+| **I1** three verdicts | A verdict is CERTIFIED, REFUTED or REFUSED, decided by exact arithmetic, a rigorous enclosure or a proof kernel; the words live once, in instruments/verdict.js. | A REFUTED here has to be a proof, and a word spelled in two places drifts. | `instruments/verdict.js` |
+| **I2** float proposes, exact decides | A float screen, a score, a model or a heuristic may order or prune a search and may never admit a result. | Everything fast is allowed to be wrong only in the direction the exact step can catch. | battery “funnel machine” |
+| **I3** a refusal is a result · *new* | When deciders disagree, a required control does not fire or a checker runs out, the item is recorded as REFUSED with its kind (resources, statement, data, control, fidelity); it is never renamed an assumption after the results. | The 1.x writers could not write a record exactly when a refusal was owed. | pilot 1 of the 2.0 plan builds the recorder that enforces it; until then, by reading the record |
+| **I4** every input pinned | Every input of a record is pinned by sha256 with its source; a copy from another repository enters only through a LIFT manifest and is never edited by hand. | A result nobody can re-derive from named bytes is a statement, not a record. | battery “claimbox lift (the Riemann records)” |
+| **I5** a record re-derives | A record has a writer whose --check re-derives it from the pinned inputs, a row in tools/batteries.js and a row in tools/certs-shelf.js. | A record outside the battery list is checked once and never again. | battery “wiring” |
+| **I6** pinned bytes are not edited | Before editing a tool or a record, look for the sha256 of its bytes in certs/ and corpus/; a file a record pins is superseded by a new file, never changed. | Many records pin the tool that wrote them; an edit turns a certified record into one that no longer checks. | git show HEAD:<file> \| shasum -a 256, then grep -rl <sha> certs corpus; the record's own --check goes red on a miss |
+| **I7** numbers come from records | Every number a page shows is read from a record when the page is built. | A number typed into a page stays when the record moves. | battery “stale claims (record -> page)” |
+| **I8** seal before the first outcome · *changed* | The pre-registration is committed before the first run whose outcome bears on the claim; fetching sources and outcome-blind preflight may come first; a later change is a numbered amendment that says what had already been seen. | The commit order is the only evidence that the rules came before the result. | commit ancestry: the pre-registration's commit precedes the record's; an amendment carries its writing time |
+| **I9** red controls fire · *changed* | Every check has a red control that can fire, and the record shows that it fired; a required control that does not fire blocks CERTIFIED and the item is REFUSED for control. | A check that cannot fail proves nothing; one control here was worded so that it could not. | each record's --check replays its controls; a control that does not fire is exit 1 by the gate convention |
+| **I10** a claimant's code is not run · *changed* | A claimant's program is never run to reproduce its answer; a claimant's proof is built and kernel-checked only as a pinned job on a pod that holds no credential. | Running their program repeats their mistake and trusts their machine code; a proof term is data for a kernel. | the pod script of a replay lane: pinned commit, no credential in the environment, the pod deleted afterwards |
+| **I11** git: explicit files, no rewrite | Stage explicit files, never a directory; run a leak check that aborts in the same command as the commit; never rewrite pushed history or force-push main. | A directory add once published private notes; commit-pinned URLs and pins resolve old commits. | git diff --cached \| grep -inE '<the private list>' && exit 1; git commit ... |
+| **I12** other people's bytes are read-only | sin-mfg and the foreign zones are read-only here: read sin-mfg through a scratch clone with push disabled and report an error there, never repair it; publish a zone only with tools/publish-zone.js. | Their owners pin evidence by path and hash; an edit here breaks a pin there. | battery “foreign zones (pinned bytes)” |
+| **I13** gates measure facts | A gate measures a fact: exit 0 it holds, 1 a fact failed and the build stops, 3 a page measure moved and is a report, 77 an outside input is absent and the check is skipped; a check that refuses a direction is removed. | One red light mixed real faults with taste and trained everyone to accept red. | `tools/lib/verdict.js` |
+
+## RESERVED (10)
+
+The operator's word, each time. One approval does not carry to the next item.
+
+| | Rule | Why | Check |
+|---|---|---|---|
+| **R1** sends | Anything that leaves under the operator's name (a comment, an issue, a post, an e-mail, a form) goes out on his approval of that exact text; e-mails are drafted here and sent by him. | An approval of the work was once read as an approval of the post. | the approval names the item; a receipt per send |
+| **R2** the public surface · *changed* | A new public page, a new element on the home page or /verify/, and a redesign of either need his word; records, tools and fixes go to main once the gates are green. | Pushing a record and releasing a page are different acts; only the first is delegated. | gates green before the push; his word quoted in HANDOFF.md for a release |
+| **R3** other repositories | No push, pull request, comment or release on a repository he has not named in the session, claimbox included; creating a public repository too. | Each repository is a public statement under his name. | gh auth status before a post; read back the posted item's author |
+| **R4** money | Paid compute runs inside a ceiling he approved, with the spend reported; with no ceiling, quote the hourly price and ask. Pods bill until deleted: list them first after any failure or restart, and delete only the pods this session created. | A forgotten pod bills for days. | the provider's pod list is empty at the end; the cost is written in the run's receipt |
+| **R5** private stays private | What is private stays out of every tracked file, commit message, page and post until he says it is public; the list of private names and prohibitions is kept outside this repository. | This repository is public and the notes folder is not ignored as a whole. | the leak check of rule I11; when unsure, git grep for the name and ask |
+| **R6** naming others · *changed* | A partner, a co-author, an outside replayer or an AI model is named in public only where he, and they, have agreed. | A credit is a statement about someone else; some lanes name their models and some do not. | corpus/recognition.json and corpus/external-reruns.json hold only agreed names |
+| **R7** frozen stays frozen | A lane or a page he froze or paused stays as it is until he says resume. | A freeze is a decision about money or attention, not a backlog item. | HANDOFF.md names what is frozen or parked |
+| **R8** venues that ban AI text | Where a venue bans AI-written text (OEIS, the Lean Zulip, Mathlib, formal-conjectures), he writes; hand him a facts sheet. | Removing the disclosure does not make an AI-written text his. | read the venue's policy again before each pack |
+| **R9** claimbox is the pair | Build what the pair asks, never substitute a design; a change to the receiver, the claims ledger or the intake format is followed by make lift in claimbox, on his word. | claimbox pins files here; a silent change is drift there. | battery “Lean intake: the spec format” |
+| **R10** the one description | The one description stays verbatim in the site title, the README, CITATION.cff and .zenodo.json until 3 September 2027; marketing headlines are free. | Adopted on 3 September 2026 and held for a year so that the project is described once. | battery “wiring” |
+
+## DEFAULT (14)
+
+How a lane runs. Depart with a written reason.
+
+| | Rule | Why | Check |
+|---|---|---|---|
+| **D1** scout first | Scout before building and write the row in corpus/targets.json, also when the verdict is OPEN. | The cheapest hour of a lane is the one that finds the target already closed. | `tools/targets.js` |
+| **D2** calibrate | A new instrument reproduces a known answer before it decides anything new. | An instrument that has never been right about something known cannot be trusted about something unknown. | the record names its calibration and the value reproduced |
+| **D3** two implementations · *changed* | A decision rests on two implementations that share no decision code, the second written from the pre-registration and the source alone; for a formal proof the pair is two kernels, for a search hit the certifier and an independent recheck. | A second run of the same code repeats the same mistake; what the second implementation must be depends on the route. | the record lists both, their inputs and what each was allowed to read |
+| **D4** one rule, one module · *changed* | A rule used by two consumers lives in ONE module: orchestration and record formatting are shared, decision code is not, and a shared decoder or statement translation is named in the record and challenged by a control. | Two copies of a rule drift; one shared decoder can fool both deciders at once. | imports of the two deciders; the control planted on the shared part |
+| **D5** the statement first · *new* | Pin the claimant's own words and state exactly what is decided before deciding it; a correct answer to a different statement is REFUSED for statement. | The commonest failure of a machine proof is a faithful proof of the wrong sentence. | the record quotes the source bytes and span beside the decided statement |
+| **D6** conditions are implications · *new* | A result that depends on an assumption H is recorded as the implication H implies P; the unconditional P keeps its own row and its own verdict. | A missing checker or a failed control must not come back later dressed as an assumption. | a conditional record carries two rows |
+| **D7** heuristics and reductions · *new* | A heuristic that only orders a complete search leaves the verdict plain; one that cuts the search makes the result conditional or best known to this search; a reduction comes with a checked proof that it is one, or it is a heuristic. | The record has to say whether a shortcut found the evidence or the conclusion depends on it. | two fields in the record: heuristics used to find the evidence, assumptions the conclusion needs |
+| **D8** keep the denominators · *new* | Keep every attempt, reject, duplicate and zero-yield run; a retry is a new attempt and nothing is overwritten. | A yield means nothing once the failures are gone. | the run folder holds one receipt per attempt |
+| **D9** read the clock | Read date -u in the same command that writes a time into a record. | Remembered times were wrong by hours. | the writer takes the time from the system, not from an argument typed by hand |
+| **D10** the exit status is the verdict | The verdict of a build or a battery is its exit status, read from the exit line, never a grep of its log. | A grep for FAIL matched nothing on a build that had refused at line one, and a false green went into a commit. | print the exit line and the first and last lines of the log |
+| **D11** gaps first | A write-up of an audit leads with what was not checked: the premises, the limits and every step that rests on one source. | The reader's first question is what the result does not cover. | by reading |
+| **D12** licences | Code is MIT; every corpus carries its own licence beside it; third-party data is linked, not republished, unless its licence allows it. | A pinned dataset without a licence cannot be passed on. | a licence file beside each corpus |
+| **D13** agents are checked | A claim from an agent or another model is checked against its source before anything rests on it; a brief that leaves the machine carries copies of its inputs, relative paths and no private name. | An agent's mistake comes back in the same confident voice as its finding. | the check is named where the claim is used |
+| **D14** one page of state | HANDOFF.md is the one page of state; a session that changes the state of a task edits its line in the same commit. | State kept in two places is state nobody trusts. | the commit that closes a task touches HANDOFF.md |
+
+## HOUSE (6)
+
+Pages and voice. Reported, never blocks.
+
+| | Rule | Why | Check |
+|---|---|---|---|
+| **H1** born from the template | Every page is born from the template (design tokens, components, template); never import built pages or CSS from elsewhere. | One visual language, and no bytes of unknown origin on the site. | battery “wiring” |
+| **H2** product words on the surface · *changed* | Product words on the surface, the verdict and its witness one click down; NEEDS DATA is the product word for REFUSED for missing data. | A reader needs the answer first and the proof within reach. | by reading the page |
+| **H3** standing is visible | Simulations are labelled; predicted and decided never share a colour or a typeface; severity is never colour alone. | A reader must never take a forecast for a decision. | by reading the page |
+| **H4** ink is read, not chosen | A mark's ink comes from the standing of its data: solid decided, dashed computed or quoted, dotted chosen; one red; no new colour, dash or figure type without the operator's approval. | The grammar is what lets a reader trust a figure without reading its caption. | `tools/check-grammar.js` |
+| **H5** voice | First person, dates instead of adjectives, AI help disclosed in the sentence that says who did the work; never first or most; never a replication of anyone; every credit owed is given by name. | The lab's standing rests on saying exactly what was done and by whom. | by reading the text before it is approved |
+| **H6** plain pages | New pages are in English; a report leads with figures, keeps its limits and amendments on the page, and prints no commit hash. | A page is for a reader who has five minutes. | `tools/check-copy.js` |
+
+## Where a route keeps its own mechanisms
+
+- `machine/funnel/README.md`: generation campaigns: screens, recall controls, the reject audit, HIT and RECORD claims
+- `instruments/intake/SPEC.md`: formal-proof intake: the spec format, planted statements, axioms, the two-kernel replay
+- `instruments/claimbox/SCHEMA.md`: the claim object the receiver accepts
+- `design/WARRANT.md`: the visual grammar: ink, dash, colour, the paper register
+
+## What changed from the 1.x texts (8)
+
+| Rule | Was | Now | Why |
+|---|---|---|---|
+| I10 | Never execute a claimant's code. | A claimant's program is never run; a claimant's proof is kernel-checked as a pinned job on a credential-free pod. | The Lean replays already do the second; the two texts contradicted each other. |
+| I8 | Pre-register before anything runs. | Seal before the first outcome-bearing run; source fetching and outcome-blind preflight may come first; amendments say what had been seen. | The intake preflight runs before the commit by design. |
+| D3, D4 | Two deciders that share no code, on every route; and a rule used by two consumers lives in one module. | Decision code is independent, orchestration is shared, a shared decoder is named and challenged; the second implementation depends on the route. | The two sentences contradicted each other, and a kernel pair is not a clean-room pair. |
+| I9, I3 | Every check has a red control that can fire. | The same, and a required control that does not fire produces a REFUSED record instead of no record. | The old writers could not record a refusal. |
+| H2 | Apps add a fourth verdict, NEEDS DATA. | Three verdicts; NEEDS DATA is the product word for REFUSED for missing data. | One vocabulary in the records, product words on the page. |
+| D7 | A record with a list of heuristics is conditional. | Two fields: heuristics used to find the evidence, and assumptions the conclusion needs; only the second makes a result conditional. | A witness found by a heuristic and checked exactly is plainly certified. |
+| R2 | Push to main after the gates are green. | The same for records, tools and fixes; a new public page or element is a release and needs his word. | Push and release were one sentence and two acts. |
+| R6 | The second model is never named on a public page. | Naming a model, a partner or a replayer is decided page by page. | One public lane already names its models on his word. |
+
+## Retired (8)
+
+| Was | Where it lived | Why it is not a rule |
+|---|---|---|
+| Page-quality checks (layout and render ratchets, style, the dash census, vocabulary, the home brief) block the build. | check tools, the 1.x guides | The operator's decision of 2 Dec 2026: they report and never block. Covered by I13. |
+| A battery is listed in two places, the Makefile and the control build. | session guide: build and gates | One list since 2 Dec 2026 (tools/batteries.js). |
+| Independence levels I1 to I4 as a badge on a record. | the 2.0 draft | Never adopted: clean room, model family and checker diversity are different properties. The record lists the exposure facts instead. |
+| Governance copied from sin-mfg: its gates, rulings and ceremonies. | session guide: claimbox, zones, lifts | It is a learning repository: its numbers, instruments and records are taken freely, its governance is not. Covered by I12. |
+| frontier-apps is a sandbox and never a lift source. | session guide: git and publishing | The project is frozen off this machine; I4 already forbids a copy without a manifest. |
+| Lane rules of frozen lanes (slot counts, per-lane budgets, per-lane privacy steps). | lane notes | They bind inside their lane's own documents and freeze with the lane (R7). |
+| Venue recipes: posting formats, video sizes, registry entry requirements, the order of baseline accepts. | session guides | They are how-to, kept in the guides; they do not bind. |
+| The 55 dated operator decisions that live only in code comments. | 34 files under tools/, instruments/ and design/ | They stay as history beside the code they explain. One that still binds is restated here; none is a rule by being a comment. |

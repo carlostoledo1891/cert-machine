@@ -6,7 +6,8 @@ never stacked; a session that changes the state of a task edits its line in the 
 - History: `HANDOFF-ARCHIVE-2026-Q4.md` (10 Oct → 2 Dec 2026) and `HANDOFF-ARCHIVE.md` (before 10 Oct). Grep them
   before re-deriving a fact; an item named there is open only if this page lists it.
 - Private detail (lanes, people, money): the newest `notes/handoff-private-<date>.md`. Untracked; never staged.
-- The rules are in `CLAUDE.md`; the how-to guides are in the session memory.
+- The rules are in `rules/rules.json` (readable copy `RULES.md`; the block in `CLAUDE.md` is generated from it). The
+  how-to guides are in the session memory: they say how, they do not bind.
 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
@@ -22,6 +23,18 @@ here were done on 8 Dec: #22 is logged in `corpus/outreach.json` (the /about/ li
 `corpus/targets.json` (the three decided ones say DECIDED, UNPUBLISHED, no result), and the 10 Dependabot alerts
 (transformers 4.55.4, pinned by two experiments) were dismissed as tolerable risk. Still owed: #8461 is not in the
 outreach log. Everything below is older state and still holds unless this block says otherwise.
+
+**cert-machine 2.0, settled 8 Dec on his picks ("Small rulebook, then 3 pilots"; "Review, experiments, papers
+last").** Step 1 is DONE: the rulebook, `rules/rules.json`, 43 rules in four tiers (INVARIANT blocks, RESERVED waits
+for his word, DEFAULT may be departed from with a written reason, HOUSE is reported), held to its source by
+`node tools/check-rules.js` (a battery row; `--write` after an edit). `RULES.md` lists the 8 rules that CHANGED from
+the 1.x texts and the 8 that were RETIRED: that list is his to veto. Next, in order, each with a stop rule: pilot 1,
+a new recorder beside the multiplier writer (old bytes untouched) that can also record a disagreement, a missed
+control, a resource refusal and a real falsifier; pilot 2, one prospective lane sealed under the new lane plan
+(Poiseuille Re_c, unstarted); pilot 3, one bounded discovery lane through the funnel with an equal-budget baseline.
+Nothing is generalised before a second use asks for it. The research programme (a foundations review first, then the
+pilots as experiments, papers last) has its first web pass running; its sources land in `corpus/foundations/` once
+checked. The plan itself is `notes/cert-machine-2.0-2026-12-08/PLAN-2.0.md` (untracked).
 
 **In hand 8 Dec, on his go for four scouted targets (pod ceiling US$ 10):** (1) the multiplier conjecture is
 RECORDED, no page: `certs/multiplier-conjecture.json` (`tools/record-multiplier-conjecture.js --check`, a battery

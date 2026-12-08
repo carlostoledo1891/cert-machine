@@ -1,0 +1,713 @@
+{
+  "format": 1,
+  "title": "cert-machine: the rulebook",
+  "version": "1.0",
+  "adopted": "2026-12-08",
+  "budget": 45,
+  "reviewAfterDays": 180,
+  "how": [
+    "A rule lives in this file or it is not a rule. Guides, code comments, lane notes and old handoffs explain how and why; they do not bind.",
+    "The tier says what a rule does. INVARIANT: a failure blocks. RESERVED: the work waits for the operator's word. DEFAULT: how a lane runs; a lane may depart by writing the departure and its reason in its pre-registration, or in the commit message when no lane is involved. HOUSE: pages and voice; a miss is reported and never blocks.",
+    "Every rule carries its reason. A rule whose reason no longer holds is retired, and the retired list says why.",
+    "The budget is 45 rules. A new rule past the budget retires one.",
+    "A rule not reviewed for 180 days is listed by the check, as a report, for a keep or retire decision.",
+    "INVARIANT and RESERVED rules change on the operator's word. DEFAULT and HOUSE changes are listed in the commit and in HANDOFF.md, for his veto.",
+    "One other place holds rules: the private list of names and prohibitions, kept outside this repository because the names themselves are private.",
+    "Mechanisms that belong to one route stay in that route's specification, listed under specs; this file points to them and does not repeat them."
+  ],
+  "tiers": {
+    "INVARIANT": "A failure blocks: the build stops, the record is not written, or the commit does not go out.",
+    "RESERVED": "The operator's word, each time. One approval does not carry to the next item.",
+    "DEFAULT": "How a lane runs. Depart with a written reason.",
+    "HOUSE": "Pages and voice. Reported, never blocks."
+  },
+  "specs": [
+    {
+      "path": "machine/funnel/README.md",
+      "covers": "generation campaigns: screens, recall controls, the reject audit, HIT and RECORD claims"
+    },
+    {
+      "path": "instruments/intake/SPEC.md",
+      "covers": "formal-proof intake: the spec format, planted statements, axioms, the two-kernel replay"
+    },
+    {
+      "path": "instruments/claimbox/SCHEMA.md",
+      "covers": "the claim object the receiver accepts"
+    },
+    {
+      "path": "design/WARRANT.md",
+      "covers": "the visual grammar: ink, dash, colour, the paper register"
+    }
+  ],
+  "rules": [
+    {
+      "id": "I1",
+      "tier": "INVARIANT",
+      "name": "three verdicts",
+      "rule": "A verdict is CERTIFIED, REFUTED or REFUSED, decided by exact arithmetic, a rigorous enclosure or a proof kernel; the words live once, in instruments/verdict.js.",
+      "why": "A REFUTED here has to be a proof, and a word spelled in two places drifts.",
+      "check": {
+        "tool": "instruments/verdict.js"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x, the framework page",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "I2",
+      "tier": "INVARIANT",
+      "name": "float proposes, exact decides",
+      "rule": "A float screen, a score, a model or a heuristic may order or prune a search and may never admit a result.",
+      "why": "Everything fast is allowed to be wrong only in the direction the exact step can catch.",
+      "check": {
+        "battery": "funnel machine"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x (families), the funnel",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "I3",
+      "tier": "INVARIANT",
+      "name": "a refusal is a result",
+      "rule": "When deciders disagree, a required control does not fire or a checker runs out, the item is recorded as REFUSED with its kind (resources, statement, data, control, fidelity); it is never renamed an assumption after the results.",
+      "why": "The 1.x writers could not write a record exactly when a refusal was owed.",
+      "check": {
+        "how": "pilot 1 of the 2.0 plan builds the recorder that enforces it; until then, by reading the record"
+      },
+      "status": "new",
+      "origin": "2.0 plan, the process red-team",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "I4",
+      "tier": "INVARIANT",
+      "name": "every input pinned",
+      "rule": "Every input of a record is pinned by sha256 with its source; a copy from another repository enters only through a LIFT manifest and is never edited by hand.",
+      "why": "A result nobody can re-derive from named bytes is a statement, not a record.",
+      "check": {
+        "battery": "claimbox lift (the Riemann records)"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x rules 2 and 6",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "I5",
+      "tier": "INVARIANT",
+      "name": "a record re-derives",
+      "rule": "A record has a writer whose --check re-derives it from the pinned inputs, a row in tools/batteries.js and a row in tools/certs-shelf.js.",
+      "why": "A record outside the battery list is checked once and never again.",
+      "check": {
+        "battery": "wiring"
+      },
+      "status": "kept",
+      "origin": "the framework page; session guide: build and gates",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "I6",
+      "tier": "INVARIANT",
+      "name": "pinned bytes are not edited",
+      "rule": "Before editing a tool or a record, look for the sha256 of its bytes in certs/ and corpus/; a file a record pins is superseded by a new file, never changed.",
+      "why": "Many records pin the tool that wrote them; an edit turns a certified record into one that no longer checks.",
+      "check": {
+        "how": "git show HEAD:<file> | shasum -a 256, then grep -rl <sha> certs corpus; the record's own --check goes red on a miss"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x rule 6",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "I7",
+      "tier": "INVARIANT",
+      "name": "numbers come from records",
+      "rule": "Every number a page shows is read from a record when the page is built.",
+      "why": "A number typed into a page stays when the record moves.",
+      "check": {
+        "battery": "stale claims (record -> page)"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x rule 6",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "I8",
+      "tier": "INVARIANT",
+      "name": "seal before the first outcome",
+      "rule": "The pre-registration is committed before the first run whose outcome bears on the claim; fetching sources and outcome-blind preflight may come first; a later change is a numbered amendment that says what had already been seen.",
+      "why": "The commit order is the only evidence that the rules came before the result.",
+      "check": {
+        "how": "commit ancestry: the pre-registration's commit precedes the record's; an amendment carries its writing time"
+      },
+      "status": "changed",
+      "origin": "CLAUDE.md 1.x rule 6 (was: before a run)",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "I9",
+      "tier": "INVARIANT",
+      "name": "red controls fire",
+      "rule": "Every check has a red control that can fire, and the record shows that it fired; a required control that does not fire blocks CERTIFIED and the item is REFUSED for control.",
+      "why": "A check that cannot fail proves nothing; one control here was worded so that it could not.",
+      "check": {
+        "how": "each record's --check replays its controls; a control that does not fire is exit 1 by the gate convention"
+      },
+      "status": "changed",
+      "origin": "CLAUDE.md 1.x rule 11 (now names what a miss does)",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "I10",
+      "tier": "INVARIANT",
+      "name": "a claimant's code is not run",
+      "rule": "A claimant's program is never run to reproduce its answer; a claimant's proof is built and kernel-checked only as a pinned job on a pod that holds no credential.",
+      "why": "Running their program repeats their mistake and trusts their machine code; a proof term is data for a kernel.",
+      "check": {
+        "how": "the pod script of a replay lane: pinned commit, no credential in the environment, the pod deleted afterwards"
+      },
+      "status": "changed",
+      "origin": "CLAUDE.md 1.x rule 12 (the two texts contradicted each other)",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "I11",
+      "tier": "INVARIANT",
+      "name": "git: explicit files, no rewrite",
+      "rule": "Stage explicit files, never a directory; run a leak check that aborts in the same command as the commit; never rewrite pushed history or force-push main.",
+      "why": "A directory add once published private notes; commit-pinned URLs and pins resolve old commits.",
+      "check": {
+        "how": "git diff --cached | grep -inE '<the private list>' && exit 1; git commit ..."
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x rule 8",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "I12",
+      "tier": "INVARIANT",
+      "name": "other people's bytes are read-only",
+      "rule": "sin-mfg and the foreign zones are read-only here: read sin-mfg through a scratch clone with push disabled and report an error there, never repair it; publish a zone only with tools/publish-zone.js.",
+      "why": "Their owners pin evidence by path and hash; an edit here breaks a pin there.",
+      "check": {
+        "battery": "foreign zones (pinned bytes)"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x rules 1 and 3",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "I13",
+      "tier": "INVARIANT",
+      "name": "gates measure facts",
+      "rule": "A gate measures a fact: exit 0 it holds, 1 a fact failed and the build stops, 3 a page measure moved and is a report, 77 an outside input is absent and the check is skipped; a check that refuses a direction is removed.",
+      "why": "One red light mixed real faults with taste and trained everyone to accept red.",
+      "check": {
+        "tool": "tools/lib/verdict.js"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x rule 7; the operator's decision of 2 Dec 2026",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "R1",
+      "tier": "RESERVED",
+      "name": "sends",
+      "rule": "Anything that leaves under the operator's name (a comment, an issue, a post, an e-mail, a form) goes out on his approval of that exact text; e-mails are drafted here and sent by him.",
+      "why": "An approval of the work was once read as an approval of the post.",
+      "check": {
+        "how": "the approval names the item; a receipt per send"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x rule 9",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "R2",
+      "tier": "RESERVED",
+      "name": "the public surface",
+      "rule": "A new public page, a new element on the home page or /verify/, and a redesign of either need his word; records, tools and fixes go to main once the gates are green.",
+      "why": "Pushing a record and releasing a page are different acts; only the first is delegated.",
+      "check": {
+        "how": "gates green before the push; his word quoted in HANDOFF.md for a release"
+      },
+      "status": "changed",
+      "origin": "CLAUDE.md 1.x rule 8 (push and release are now separate)",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "R3",
+      "tier": "RESERVED",
+      "name": "other repositories",
+      "rule": "No push, pull request, comment or release on a repository he has not named in the session, claimbox included; creating a public repository too.",
+      "why": "Each repository is a public statement under his name.",
+      "check": {
+        "how": "gh auth status before a post; read back the posted item's author"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x rule 8",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "R4",
+      "tier": "RESERVED",
+      "name": "money",
+      "rule": "Paid compute runs inside a ceiling he approved, with the spend reported; with no ceiling, quote the hourly price and ask. Pods bill until deleted: list them first after any failure or restart, and delete only the pods this session created.",
+      "why": "A forgotten pod bills for days.",
+      "check": {
+        "how": "the provider's pod list is empty at the end; the cost is written in the run's receipt"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x rule 10",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "R5",
+      "tier": "RESERVED",
+      "name": "private stays private",
+      "rule": "What is private stays out of every tracked file, commit message, page and post until he says it is public; the list of private names and prohibitions is kept outside this repository.",
+      "why": "This repository is public and the notes folder is not ignored as a whole.",
+      "check": {
+        "how": "the leak check of rule I11; when unsure, git grep for the name and ask"
+      },
+      "status": "kept",
+      "origin": "session memory: the private list",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "R6",
+      "tier": "RESERVED",
+      "name": "naming others",
+      "rule": "A partner, a co-author, an outside replayer or an AI model is named in public only where he, and they, have agreed.",
+      "why": "A credit is a statement about someone else; some lanes name their models and some do not.",
+      "check": {
+        "how": "corpus/recognition.json and corpus/external-reruns.json hold only agreed names"
+      },
+      "status": "changed",
+      "origin": "session guide: outreach and voice (was: one model never named)",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "R7",
+      "tier": "RESERVED",
+      "name": "frozen stays frozen",
+      "rule": "A lane or a page he froze or paused stays as it is until he says resume.",
+      "why": "A freeze is a decision about money or attention, not a backlog item.",
+      "check": {
+        "how": "HANDOFF.md names what is frozen or parked"
+      },
+      "status": "kept",
+      "origin": "HANDOFF.md; session guide: pages and design",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "R8",
+      "tier": "RESERVED",
+      "name": "venues that ban AI text",
+      "rule": "Where a venue bans AI-written text (OEIS, the Lean Zulip, Mathlib, formal-conjectures), he writes; hand him a facts sheet.",
+      "why": "Removing the disclosure does not make an AI-written text his.",
+      "check": {
+        "how": "read the venue's policy again before each pack"
+      },
+      "status": "kept",
+      "origin": "session guide: outreach and voice",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "R9",
+      "tier": "RESERVED",
+      "name": "claimbox is the pair",
+      "rule": "Build what the pair asks, never substitute a design; a change to the receiver, the claims ledger or the intake format is followed by make lift in claimbox, on his word.",
+      "why": "claimbox pins files here; a silent change is drift there.",
+      "check": {
+        "battery": "Lean intake: the spec format"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x rule 4",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "R10",
+      "tier": "RESERVED",
+      "name": "the one description",
+      "rule": "The one description stays verbatim in the site title, the README, CITATION.cff and .zenodo.json until 3 September 2027; marketing headlines are free.",
+      "why": "Adopted on 3 September 2026 and held for a year so that the project is described once.",
+      "check": {
+        "battery": "wiring"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md, decision D1",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "D1",
+      "tier": "DEFAULT",
+      "name": "scout first",
+      "rule": "Scout before building and write the row in corpus/targets.json, also when the verdict is OPEN.",
+      "why": "The cheapest hour of a lane is the one that finds the target already closed.",
+      "check": {
+        "tool": "tools/targets.js"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x rule 11",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "D2",
+      "tier": "DEFAULT",
+      "name": "calibrate",
+      "rule": "A new instrument reproduces a known answer before it decides anything new.",
+      "why": "An instrument that has never been right about something known cannot be trusted about something unknown.",
+      "check": {
+        "how": "the record names its calibration and the value reproduced"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x rule 11",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "D3",
+      "tier": "DEFAULT",
+      "name": "two implementations",
+      "rule": "A decision rests on two implementations that share no decision code, the second written from the pre-registration and the source alone; for a formal proof the pair is two kernels, for a search hit the certifier and an independent recheck.",
+      "why": "A second run of the same code repeats the same mistake; what the second implementation must be depends on the route.",
+      "check": {
+        "how": "the record lists both, their inputs and what each was allowed to read"
+      },
+      "status": "changed",
+      "origin": "the framework page (was: two deciders on every route)",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "D4",
+      "tier": "DEFAULT",
+      "name": "one rule, one module",
+      "rule": "A rule used by two consumers lives in ONE module: orchestration and record formatting are shared, decision code is not, and a shared decoder or statement translation is named in the record and challenged by a control.",
+      "why": "Two copies of a rule drift; one shared decoder can fool both deciders at once.",
+      "check": {
+        "how": "imports of the two deciders; the control planted on the shared part"
+      },
+      "status": "changed",
+      "origin": "CLAUDE.md 1.x rule 6 (now scoped against D3)",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "D5",
+      "tier": "DEFAULT",
+      "name": "the statement first",
+      "rule": "Pin the claimant's own words and state exactly what is decided before deciding it; a correct answer to a different statement is REFUSED for statement.",
+      "why": "The commonest failure of a machine proof is a faithful proof of the wrong sentence.",
+      "check": {
+        "how": "the record quotes the source bytes and span beside the decided statement"
+      },
+      "status": "new",
+      "origin": "2.0 plan; the intake specification",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "D6",
+      "tier": "DEFAULT",
+      "name": "conditions are implications",
+      "rule": "A result that depends on an assumption H is recorded as the implication H implies P; the unconditional P keeps its own row and its own verdict.",
+      "why": "A missing checker or a failed control must not come back later dressed as an assumption.",
+      "check": {
+        "how": "a conditional record carries two rows"
+      },
+      "status": "new",
+      "origin": "2.0 plan",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "D7",
+      "tier": "DEFAULT",
+      "name": "heuristics and reductions",
+      "rule": "A heuristic that only orders a complete search leaves the verdict plain; one that cuts the search makes the result conditional or best known to this search; a reduction comes with a checked proof that it is one, or it is a heuristic.",
+      "why": "The record has to say whether a shortcut found the evidence or the conclusion depends on it.",
+      "check": {
+        "how": "two fields in the record: heuristics used to find the evidence, assumptions the conclusion needs"
+      },
+      "status": "new",
+      "origin": "the framework page, 8 Dec 2026",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "D8",
+      "tier": "DEFAULT",
+      "name": "keep the denominators",
+      "rule": "Keep every attempt, reject, duplicate and zero-yield run; a retry is a new attempt and nothing is overwritten.",
+      "why": "A yield means nothing once the failures are gone.",
+      "check": {
+        "how": "the run folder holds one receipt per attempt"
+      },
+      "status": "new",
+      "origin": "2.0 plan; the funnel",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "D9",
+      "tier": "DEFAULT",
+      "name": "read the clock",
+      "rule": "Read date -u in the same command that writes a time into a record.",
+      "why": "Remembered times were wrong by hours.",
+      "check": {
+        "how": "the writer takes the time from the system, not from an argument typed by hand"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x rule 6",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "D10",
+      "tier": "DEFAULT",
+      "name": "the exit status is the verdict",
+      "rule": "The verdict of a build or a battery is its exit status, read from the exit line, never a grep of its log.",
+      "why": "A grep for FAIL matched nothing on a build that had refused at line one, and a false green went into a commit.",
+      "check": {
+        "how": "print the exit line and the first and last lines of the log"
+      },
+      "status": "kept",
+      "origin": "session guide: build and gates",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "D11",
+      "tier": "DEFAULT",
+      "name": "gaps first",
+      "rule": "A write-up of an audit leads with what was not checked: the premises, the limits and every step that rests on one source.",
+      "why": "The reader's first question is what the result does not cover.",
+      "check": {
+        "how": "by reading"
+      },
+      "status": "kept",
+      "origin": "session guide: certification method",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "D12",
+      "tier": "DEFAULT",
+      "name": "licences",
+      "rule": "Code is MIT; every corpus carries its own licence beside it; third-party data is linked, not republished, unless its licence allows it.",
+      "why": "A pinned dataset without a licence cannot be passed on.",
+      "check": {
+        "how": "a licence file beside each corpus"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x, the app doctrine",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "D13",
+      "tier": "DEFAULT",
+      "name": "agents are checked",
+      "rule": "A claim from an agent or another model is checked against its source before anything rests on it; a brief that leaves the machine carries copies of its inputs, relative paths and no private name.",
+      "why": "An agent's mistake comes back in the same confident voice as its finding.",
+      "check": {
+        "how": "the check is named where the claim is used"
+      },
+      "status": "kept",
+      "origin": "session guide: pods, agents and the Mac",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "D14",
+      "tier": "DEFAULT",
+      "name": "one page of state",
+      "rule": "HANDOFF.md is the one page of state; a session that changes the state of a task edits its line in the same commit.",
+      "why": "State kept in two places is state nobody trusts.",
+      "check": {
+        "how": "the commit that closes a task touches HANDOFF.md"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "H1",
+      "tier": "HOUSE",
+      "name": "born from the template",
+      "rule": "Every page is born from the template (design tokens, components, template); never import built pages or CSS from elsewhere.",
+      "why": "One visual language, and no bytes of unknown origin on the site.",
+      "check": {
+        "battery": "wiring"
+      },
+      "status": "kept",
+      "origin": "CLAUDE.md 1.x rule 5",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "H2",
+      "tier": "HOUSE",
+      "name": "product words on the surface",
+      "rule": "Product words on the surface, the verdict and its witness one click down; NEEDS DATA is the product word for REFUSED for missing data.",
+      "why": "A reader needs the answer first and the proof within reach.",
+      "check": {
+        "how": "by reading the page"
+      },
+      "status": "changed",
+      "origin": "the app doctrine (NEEDS DATA was a fourth verdict)",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "H3",
+      "tier": "HOUSE",
+      "name": "standing is visible",
+      "rule": "Simulations are labelled; predicted and decided never share a colour or a typeface; severity is never colour alone.",
+      "why": "A reader must never take a forecast for a decision.",
+      "check": {
+        "how": "by reading the page"
+      },
+      "status": "kept",
+      "origin": "the app doctrine",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "H4",
+      "tier": "HOUSE",
+      "name": "ink is read, not chosen",
+      "rule": "A mark's ink comes from the standing of its data: solid decided, dashed computed or quoted, dotted chosen; one red; no new colour, dash or figure type without the operator's approval.",
+      "why": "The grammar is what lets a reader trust a figure without reading its caption.",
+      "check": {
+        "tool": "tools/check-grammar.js"
+      },
+      "status": "kept",
+      "origin": "design/WARRANT.md",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "H5",
+      "tier": "HOUSE",
+      "name": "voice",
+      "rule": "First person, dates instead of adjectives, AI help disclosed in the sentence that says who did the work; never first or most; never a replication of anyone; every credit owed is given by name.",
+      "why": "The lab's standing rests on saying exactly what was done and by whom.",
+      "check": {
+        "how": "by reading the text before it is approved"
+      },
+      "status": "kept",
+      "origin": "session guide: outreach and voice",
+      "reviewed": "2026-12-08"
+    },
+    {
+      "id": "H6",
+      "tier": "HOUSE",
+      "name": "plain pages",
+      "rule": "New pages are in English; a report leads with figures, keeps its limits and amendments on the page, and prints no commit hash.",
+      "why": "A page is for a reader who has five minutes.",
+      "check": {
+        "tool": "tools/check-copy.js"
+      },
+      "status": "kept",
+      "origin": "session guide: pages and design",
+      "reviewed": "2026-12-08"
+    }
+  ],
+  "changed": [
+    {
+      "ids": [
+        "I10"
+      ],
+      "was": "Never execute a claimant's code.",
+      "now": "A claimant's program is never run; a claimant's proof is kernel-checked as a pinned job on a credential-free pod.",
+      "why": "The Lean replays already do the second; the two texts contradicted each other."
+    },
+    {
+      "ids": [
+        "I8"
+      ],
+      "was": "Pre-register before anything runs.",
+      "now": "Seal before the first outcome-bearing run; source fetching and outcome-blind preflight may come first; amendments say what had been seen.",
+      "why": "The intake preflight runs before the commit by design."
+    },
+    {
+      "ids": [
+        "D3",
+        "D4"
+      ],
+      "was": "Two deciders that share no code, on every route; and a rule used by two consumers lives in one module.",
+      "now": "Decision code is independent, orchestration is shared, a shared decoder is named and challenged; the second implementation depends on the route.",
+      "why": "The two sentences contradicted each other, and a kernel pair is not a clean-room pair."
+    },
+    {
+      "ids": [
+        "I9",
+        "I3"
+      ],
+      "was": "Every check has a red control that can fire.",
+      "now": "The same, and a required control that does not fire produces a REFUSED record instead of no record.",
+      "why": "The old writers could not record a refusal."
+    },
+    {
+      "ids": [
+        "H2"
+      ],
+      "was": "Apps add a fourth verdict, NEEDS DATA.",
+      "now": "Three verdicts; NEEDS DATA is the product word for REFUSED for missing data.",
+      "why": "One vocabulary in the records, product words on the page."
+    },
+    {
+      "ids": [
+        "D7"
+      ],
+      "was": "A record with a list of heuristics is conditional.",
+      "now": "Two fields: heuristics used to find the evidence, and assumptions the conclusion needs; only the second makes a result conditional.",
+      "why": "A witness found by a heuristic and checked exactly is plainly certified."
+    },
+    {
+      "ids": [
+        "R2"
+      ],
+      "was": "Push to main after the gates are green.",
+      "now": "The same for records, tools and fixes; a new public page or element is a release and needs his word.",
+      "why": "Push and release were one sentence and two acts."
+    },
+    {
+      "ids": [
+        "R6"
+      ],
+      "was": "The second model is never named on a public page.",
+      "now": "Naming a model, a partner or a replayer is decided page by page.",
+      "why": "One public lane already names its models on his word."
+    }
+  ],
+  "retired": [
+    {
+      "was": "Page-quality checks (layout and render ratchets, style, the dash census, vocabulary, the home brief) block the build.",
+      "where": "check tools, the 1.x guides",
+      "why": "The operator's decision of 2 Dec 2026: they report and never block. Covered by I13."
+    },
+    {
+      "was": "A battery is listed in two places, the Makefile and the control build.",
+      "where": "session guide: build and gates",
+      "why": "One list since 2 Dec 2026 (tools/batteries.js)."
+    },
+    {
+      "was": "Independence levels I1 to I4 as a badge on a record.",
+      "where": "the 2.0 draft",
+      "why": "Never adopted: clean room, model family and checker diversity are different properties. The record lists the exposure facts instead."
+    },
+    {
+      "was": "Governance copied from sin-mfg: its gates, rulings and ceremonies.",
+      "where": "session guide: claimbox, zones, lifts",
+      "why": "It is a learning repository: its numbers, instruments and records are taken freely, its governance is not. Covered by I12."
+    },
+    {
+      "was": "frontier-apps is a sandbox and never a lift source.",
+      "where": "session guide: git and publishing",
+      "why": "The project is frozen off this machine; I4 already forbids a copy without a manifest."
+    },
+    {
+      "was": "Lane rules of frozen lanes (slot counts, per-lane budgets, per-lane privacy steps).",
+      "where": "lane notes",
+      "why": "They bind inside their lane's own documents and freeze with the lane (R7)."
+    },
+    {
+      "was": "Venue recipes: posting formats, video sizes, registry entry requirements, the order of baseline accepts.",
+      "where": "session guides",
+      "why": "They are how-to, kept in the guides; they do not bind."
+    },
+    {
+      "was": "The 55 dated operator decisions that live only in code comments.",
+      "where": "34 files under tools/, instruments/ and design/",
+      "why": "They stay as history beside the code they explain. One that still binds is restated here; none is a rule by being a comment."
+    }
+  ]
+}
