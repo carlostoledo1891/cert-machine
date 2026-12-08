@@ -2012,7 +2012,7 @@
    "id": "putnam-2026-ai-lean-2026-12",
    "name": "Putnam 2026 (expected Saturday 2026-12-05; date not verified from the MAA): AI Lean solutions expected within days, as for Putnam 2025 (AxiomProver; Seed Prover 11 of 12 in Lean)",
    "scouted": "2026-12-01",
-   "verdict": "OPEN, IMMINENT — no artifact exists yet.",
+   "verdict": "NOTHING FOUND as of 2026-12-08 — no AI solution or Lean release of Putnam 2026 found on GitHub, the web or the mathfell.com ledger (agent read; X not checked)",
    "finding": "The fidelity risk is in the formal statements' answer terms; replay is cheap.",
    "measured": "Nothing.",
    "next": "If picked: pre-register before the exam a 72 h referee (kernel replay + blind fidelity read against the official text) for every public Lean solution set.",
@@ -2316,6 +2316,246 @@
    "next": "None.",
    "cost": "none",
    "note": "Scouted on 2026-12-06 in a scan of trending industries (three scout agents; notes/sector-scan-2026-12-06/, private notes, data pinned by sha256 there). Agent statements the main session did not re-read are marked as such."
+  },
+  {
+   "id": "smooth-poincare-4d-openai-2026-12",
+   "name": "OpenAI: the smooth 4D Poincaré conjecture is false (openai/math PR #7, \"Add six manuscripts on exotic four-spheres and the accompanying Lean formalization\", merged 2026-12-05T01:03:55Z, merge commit 231fff3d, 2,669 files): OAI.Geometry.SmoothPoincare.smooth_dimension_four_false",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN for a second kernel and a statement read",
+   "finding": "Lean v4.34.1 on Mathlib d13f23b7, the pin of the ETH heavy replay already done here (agent read). The PR says Lean and Comparator were not run while preparing it; OpenAI's comparator configs set enable_nanoda false (agent read). isitsolved.com rebuilt it from source with one kernel and standard axioms; formal-conjectures #9386 links it with no Palomar entry (agent read). The Yamabe value and the Khovanov route are prose only.",
+   "next": "A Comparator challenge written from Mathlib alone, a second-kernel replay (nanoda) and lean4checker --fresh, an axiom census, and a fidelity read of SmoothConjectureFor against Mathlib's PoincareConjecture and formal-conjectures' statement (T2, IsManifold (𝓡 4) ∞, ≃ₕ, ≃ₘ, ULift).",
+   "cost": "one CPU pod, about US$3–10 (estimate from the ETH heavy precedent); nanoda memory is the risk",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "multiplier-conjecture-counterexamples-2026-12",
+   "name": "Counterexamples to the Hall–Ryser multiplier conjecture (1951): Feng, Kang, Schmidt and Xiang, \"Five infinite families of counterexamples to the multiplier conjecture\", arXiv:2612.09665 (2026-12-06), and Kölsch, \"A new family of abelian difference sets disproving the multiplier conjecture\", arXiv:2612.07668 (2026-12-04); the smallest case is a (765,192,48) difference set in C3 × C255 where 2 divides n = 144, not v, and is not a multiplier",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN",
+   "finding": "The witness is a finite set defined by formula in the paper text (agent read: no ancillary files, no statement that D was verified by computer). The La Jolla Difference Set Repository (github.com/dmgordo/difference-sets) had its final update on 2026-11-12 and lists the parameters as open (agent read). No outside check found.",
+   "next": "Build D from each paper's formula independently; decide exactly that every non-identity element occurs λ = 48 times among the 36,672 differences and that 2D is no translate of D (all 765 translates); a Lean certificate by decide over ZMod; cross-check the two constructions and the other families' smallest members.",
+   "cost": "US$0, minutes on the Mac; the risk is transcribing the construction",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "poiseuille-critical-reynolds-2026-12",
+   "name": "Walters and Bassom, \"The critical Reynolds number of plane Poiseuille flow: existence, rigorous enclosure, and spectral stability …\", arXiv:2612.03003 (2026-12-02): Re_c = 5772.2218162096982371337… in an interval of width about 1e-20, α_c = 1.0205474492853335…, and no unstable wavenumber below Re_c",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN",
+   "finding": "Zenodo 10.5281/zenodo.24615985: a 437,739,520-byte certificate bundle (Arb, a Fortran/C checker, an exact rational assembler, 3,257 certificates) (agent read). The paper says its independent checkers and clean-room rebuild were written by Claude sessions (agent read). Prior rigorous work enclosed single points only (Watanabe–Plum–Nakao 2009/2011; Brown et al. 2010). The paper reports α_c about 2.6e-6 below Orszag's 1971 interval (agent read).",
+   "next": "Stage 1: our own enclosure of the critical triplet (interval Newton on the Orr–Sommerfeld neutral-mode system plus the fold condition), which also decides the Orszag discrepancy. Stage 2, larger: the global no-instability claim.",
+   "cost": "US$0, days of building on the Mac; stiffness at Re ≈ 5772 needs high-precision ODE enclosures",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "promislow-integral-unit-2026-11",
+   "name": "Charles O'Neill with GPT-6.2 Astra and Claude, the unit conjecture fails over ℤ: a non-trivial unit in ℤ[P], P the Promislow group (github.com/charlieoneill11/maths-releases, promislow-units/, commits bf1ba7d2 and df499d7f of 2026-11-27)",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN",
+   "finding": "A certificate code/integral-pair.json (two 64-letter words, denominator F1^80 F2^64 F3^112), a Lean development on v4.24.0 whose unit theorems rely on native_decide, and a Python checker at random points modulo two primes that its README calls a confirmation, not a proof (agent read). The coefficients that make u non-trivial are not in Lean (agent read). Check first whether OpenAI's Kaplansky papers (corpus/openai-math) already claim the case over ℤ.",
+   "next": "A deterministic exact check: integrality of u and v, uv = vu = 1, the non-trivial coefficient, and the finite-field representation images, re-derived from the paper's definitions.",
+   "cost": "US$0, days on the Mac; memory if the full product is expanded",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "agent-qec-distances-2026-12",
+   "name": "Hu and Zhang, \"Agent Is All You Need: An Adaptive Learner for Code Distance Certification at Scale\", arXiv:2612.06857 (2026-12-04): a language-model agent writes a search per code and reports 26 exact distances over 30 codes up to n = 32,768, improving eight published upper bounds (e.g. BB [[576,12]] d = 28, [[648,12]] d = 30)",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN, NEEDS DATA for the witnesses",
+   "finding": "Only a table of (n, k, d) is published: no repository of programs, witnesses, logs or the Lean checker (agent read). The code matrices are in cited public sources (QEDist, QECdb, the qldpc-challenge board). Some lower bounds rest partly on agent-written C++ (agent read).",
+   "next": "Our own minimum-weight logical operators for the eight improved upper bounds (cheap), and SAT + LRAT lower bounds for the smaller codes ([[254,28]] d = 20 up to [[648,12]] d = 30), likely REFUSED at the top sizes.",
+   "cost": "US$0 on the Mac for the upper side; a small CPU pod for lower bounds",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "zeta3-irrationality-measure-2026-12",
+   "name": "Davidson and Raja, an irrationality measure μ(ζ(3)) < 4.612066… (github.com/morley988/improved-irrationality-measure-of-zeta3, pushed 2026-12-02; arXiv 2612.04171)",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN",
+   "finding": "Windows, a 127-coefficient witness, prime-integral inputs and an exact final quotient are published; the contour code runs in binary64 with interval widening; the 4.612 theorem has no Lean, and an earlier 4.974 Lean is hybrid (8 numerical facts enter as assumptions) (agent read). 0 stars, 0 issues.",
+   "next": "Re-derive the four directed numerical inputs in our interval code, re-decide the subdivision height condition and the rational combination; separately re-decide the 8 assumptions of the 4.974 Lean.",
+   "cost": "US$0, days on the Mac; the analytic reduction stays prose",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "lennard-jones-7-exact-2026-11",
+   "name": "Xinze Li, \"Exact Global Optimality and Uniqueness of Six- and Seven-Particle Lennard-Jones Clusters via Spectral Gram Relaxation …\", arXiv:2611.37098 (2026-11-27): the first proof for N = 7 (pentagonal bipyramid, E7 ≈ −16.5053841680122156) and E6 = −3267/257",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN",
+   "finding": "github.com/RoamingHo/7LJ (HEAD 04ed3bfd) and Zenodo 10.5281/zenodo.24560370 (209 MB): exact rationals, outward-rounded intervals, branch-tree schedules and receipts as JSON; the checks are the author's own (agent read).",
+   "next": "Re-verify every leaf exclusion of the N = 6 and N = 7 trees with our own interval and rational bounds, reading the schedules as data; check the closed forms and the minimal polynomial exactly.",
+   "cost": "US$0, 2–4 days on the Mac",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "weber-512-class-number-2026-12",
+   "name": "Grantham and Smith (with Codex), h(ℚ(ζ512)⁺) = 1 unconditionally, arXiv 2612.04342 (2026-12-03; github.com/31and8191/weber512)",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN",
+   "finding": "15,900 split primes, 16,525 principality certificates, interval sources for hR and R, a PARI checker of the authors' own (agent read).",
+   "next": "Re-decide each principality certificate exactly in the degree-128 field, re-derive the residue and regulator bounds, check the final arithmetic.",
+   "cost": "US$0, about a week on the Mac; the regulator lower bound needs real algebraic number theory code",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "hypergraph-ramsey-six-2026-11",
+   "name": "Lysenstøen, \"New lower bounds for six small hypergraph Ramsey numbers\", arXiv:2611.25143 (2026-11-18): R(4,5;3) ≥ 38, R(4,6;3) ≥ 71, R(5,5;3) ≥ 99, R(5,6;4) ≥ 201, R(6,6;4) ≥ 601, R(6,6;5) ≥ 84",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN",
+   "finding": "Exact colourings in ancillary files (CSV/JSON, one gzipped at 10.3 MB) and rule files for the PSL/PGL-invariant cases, plus the author's checkers (agent read). No outside check found.",
+   "next": "Decide each colouring exactly (67M to 4e8 subsets in C; the 600-point case by 3-transitivity), rebuilding the rule-defined colourings from their description without running the author's scripts.",
+   "cost": "US$0, hours on the Mac",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "hypercube-c4-q7-2026-11",
+   "name": "Zhou et al., \"The Extremal Number ex(Q7,C4) and Further Bounds for C4-Free Hypercube Subgraphs\", arXiv:2611.27284 (v2 2026-11-29): ex(Q7,C4) = 304, 682 ≤ ex(Q8,C4) ≤ 683, edge Turán density < 0.59088405 (Baber 0.60318)",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN",
+   "finding": "github.com/zhelizhou/hypercube-c4: a 304-edge witness, 21 DIMACS CNFs with RUP traces (20 MB to 879 MB compressed), a 123 MB flag-algebra certificate; replayed by the authors with drat-trim and their own RUP checker, no LRAT/cake_lpr (agent read).",
+   "next": "Re-encode the CNFs from the paper and match hashes, check the refutations through LRAT and cake_lpr, re-check the rational certificates exactly; a fidelity read of the reduction.",
+   "cost": "a CPU pod for hours",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "blowupzoo-leray-hopf-lean-2026-12",
+   "name": "George, Yang, Song, Hou and Anandkumar, \"Formalizing Leray–Hopf Nonuniqueness for the Unforced Navier–Stokes Equations\", arXiv:2612.04720 (2026-12-02): the Hou–Wang–Yang proof in Lean 4 with over 117,000 numerical certificate checks in the kernel",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN",
+   "finding": "github.com/lean-dojo/BlowupZoo (745 MB) and Zenodo 10.5281/zenodo.24760820; VERIFICATION.md with Comparator results; issue #4 concerns native imports for fast certificate checks (agent read).",
+   "next": "A second-kernel replay, an axiom audit (ofReduceBool, trustCompiler), a fidelity read of Theorem 1 against Hou–Wang–Yang.",
+   "cost": "a CPU pod; heavy build",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "epstein-zeta-bcc-fcc-2026-12",
+   "name": "Qiu, Cheng, Hao and Liu (Shanghai AI Lab), BCC and FCC minimize the 3D Epstein zeta function for 0 < s < 3/2 (Sarnak–Strömbergsson), arXiv:2612.01679 (2026-12-01)",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN, NEEDS DATA for a replay",
+   "finding": "Arb certificates at 128/160 bits over 13,151 boxes are described; the Appendix A repository returned 404 on 2026-12-08 (agent read).",
+   "next": "An independent interval subdivision of the printed inequality, or a replay once the repository appears.",
+   "cost": "US$0, 1–2 weeks of building",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "wigner-crystallization-plane-2026-11",
+   "name": "Muratov and Simon, Wigner crystallization in the plane, arXiv:2612.00414 (2026-11-30), proofs \"in collaboration with\" Claude Opus 5.5 and GPT-6 Astra",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN, narrow",
+   "finding": "No code; the two-parameter calibration inequality is printed with rounded multipliers (agent read).",
+   "next": "An interval check of the printed calibration inequality on its unbounded region.",
+   "cost": "US$0, days",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "binary-codes-duplichan-2026-12",
+   "name": "Duplichan, 666 binary linear codes of length 108–256 beating codetables.de (arXiv 2612.07889, 2026-12-04; Zenodo 10.5281/zenodo.24792742), and Li, Li and Sun, 38 codes from Kloosterman sums (arXiv 2612.07669)",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN, likely OCCUPIED soon by the table keeper",
+   "finding": "Generator polynomials and constructions are exact; the Kloosterman data link returned 404; codetables.de not yet updated on 2026-12-08 (agent read).",
+   "next": "An independent minimum-distance decider (cheap for short codes, pod-days for k ≥ 100).",
+   "cost": "Mac for the small ones; a pod for the large cyclic codes",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "toroidal-crossing-k11-2026-12",
+   "name": "Wang and Yue, the toroidal crossing number of K11 is 41, refuting the Guy–Jenkyns–Schaer value 42, arXiv:2612.09659 (2026-12-06)",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN",
+   "finding": "The 41-crossing drawing is given in the text or figures, no data file (agent read).",
+   "next": "Check the drawing is a torus embedding of K11 with 41 crossings (decides ≤ 41); the lower bound is a hand case analysis (REFUSED unless encoded).",
+   "cost": "US$0, hours; transcription risk",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "mols-astra-2026-11",
+   "name": "Rosin, MOLS lower bounds at 33 orders found with GPT-6 Astra (arXiv 2611.16299, 2026-11-12; github.com/Constructive-Codes/MOLS)",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN, small",
+   "finding": "Explicit squares as integer text files; the author's checker only (agent read).",
+   "next": "Latin and pairwise-orthogonality checks for every set.",
+   "cost": "US$0, minutes",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "cap-set-constant-lu-2026-11",
+   "name": "ZeHua Lu, cap-set growth constant Λ > 2.22920646813, arXiv:2611.30110 (2026-11-23)",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN, soundness risk",
+   "finding": "Ancillary certificate data and a verification script; a single-author recursive argument with a large jump over the FunSearch-era record (agent read).",
+   "next": "Exact F3 checks of the alphabet, interval enclosures of the transfer-matrix radii, the final constant; a fidelity read of the reduction.",
+   "cost": "US$0, days",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "isp-counterexample-anthropic-2026-12",
+   "name": "Anthropic, a counterexample to the invariant subspace problem on ℓ² (anthropics/formal-math isp-hilbert-spaces, 2026-12-02)",
+   "scouted": "2026-12-08",
+   "verdict": "OCCUPIED for a kernel replay",
+   "finding": "Anthropic's CI runs Comparator with nanoda and isitsolved.com rebuilt it (agent read). The README invites a human fidelity read of Statement.lean against the paper.",
+   "next": "Only a fidelity read would add something.",
+   "cost": "US$0, 1–2 h",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "erh-axiom-totally-real-2026-11",
+   "name": "Axiom, ERH for totally real and CM fields (github.com/AxiomMath/erh-totally-real, 2026-11-29)",
+   "scouted": "2026-12-08",
+   "verdict": "MOSTLY OCCUPIED",
+   "finding": "An independent build is in issue #2 (one module peaks at 54.7 GB) and issue #1 checked the citations of its three axioms (agent read).",
+   "next": "A second kernel on a 64 GB+ pod, if wanted.",
+   "cost": "a large pod",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "deepmind-cohen-lenstra-2026-12",
+   "name": "Google DeepMind with Carlo Pagano, Cohen–Lenstra moments (average 5-torsion of imaginary quadratic class groups is 2), 2026-12-03 (google-deepmind/superhuman)",
+   "scouted": "2026-12-08",
+   "verdict": "WATCH — the Lean code is \"to be added shortly\"",
+   "finding": "Only PDFs at cec5818b (agent read).",
+   "next": "A replay and a read of the averaging definition once the Lean lands.",
+   "cost": "unknown",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "heilbronn-pipeline-2026-11",
+   "name": "Sudermann-Merx and Stead, AI-assisted Heilbronn triangle records, 218 of 294 cells with n ≤ 100 (arXiv 2611.38364, 2026-11-27; github.com/spiralulam/heilbronn-pipeline)",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN, small",
+   "finding": "Coordinates to 32 decimals; the claimant computes exact areas; the table keeper is a co-author (agent read).",
+   "next": "Exact minimum-area recomputation for every cell with the existing instrument.",
+   "cost": "US$0, minutes",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "petersen-ramsey-22-2026-12",
+   "name": "McCarthy, the Ramsey number of the Petersen graph is at least 22 (the order-21 Sachs graph), arXiv:2612.06228 (2026-12-03)",
+   "scouted": "2026-12-08",
+   "verdict": "OPEN, small",
+   "finding": "No data file; the graph is defined in the text (agent read).",
+   "next": "Build the graph, a self-complementing isomorphism, an exhaustive Petersen-subgraph search.",
+   "cost": "US$0, seconds",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "quantinuum-helios-otoc-2026-12",
+   "name": "A Quantinuum Helios OTOC quantum-advantage claim (arXiv:2612.10163, 2026-12-07)",
+   "scouted": "2026-12-08",
+   "verdict": "NEEDS DATA",
+   "finding": "No data release on the abstract page (agent read).",
+   "next": "Revisit if bitstrings are released.",
+   "cost": "n/a",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
+  },
+  {
+   "id": "ibm-floquet-advantage-2026-12",
+   "name": "IBM 51/74-qubit Floquet Ising quantum-advantage claim",
+   "scouted": "2026-12-08",
+   "verdict": "OCCUPIED",
+   "finding": "A classical reproduction appeared as arXiv:2612.04039 (2026-12-02) (agent read).",
+   "next": "None.",
+   "cost": "n/a",
+   "note": "Scouted on 2026-12-08 by three scout agents (AI mathematics, computational records, physics; private notes in notes/fresh-claims-2026-12-08/). The main session re-read the arXiv abstracts of 2612.09665, 2612.07668, 2612.03003, 2612.06857, 2611.37098, 2611.25143, 2611.27284 and 2612.04720, and the GitHub metadata of openai/math PR #7, charlieoneill11/maths-releases and morley988/improved-irrationality-measure-of-zeta3; other statements are the agents' reads and are marked \"agent read\"."
   }
  ]
 }
