@@ -31,16 +31,20 @@ REFUTED by a tie at the ceiling (every arm refused all 24 planted statements), T
 faithful statements; one-shot judges 0 and 3). Read after, not a verdict (`corpus/planted-intake/READ-AFTER.md`):
 four of the eight come from the blind reading listing asides as parts of the claim, and the other four fall on two
 reference statements that leave out something the words assert. The Claude readers saw context naming the test; the
-other family's reader did not (`runs/exposure.json`). A next attempt is a new pre-registration, on his word; no
-page; (2) pilot 2, the Petersen Ramsey bound, which is the recorder's second use: it shows whether the
+other family's reader did not (`runs/exposure.json`). A next attempt is a new pre-registration, on his word; a
+note is picked (below); (2) pilot 2, the Petersen Ramsey bound, which is the recorder's second use: it shows whether the
 plan language fits a lane it was not written against and what a change to the recorder costs, since the records
 pin its bytes; (3) pilot 3. Before pilot 2, a second independent read of the recorder is worth its cost: the first
-found eighteen problems in code that had passed its author's battery. **Waiting for his word:** his veto of the
-new check text of rule I3 and of the 8 changed and 8 retired rules; a page or a note for each of the three results
-of 8 Dec (multiplier, smooth Poincaré, the unit conjecture); the reply about the R(3,10) replay files, which he
-sends (below). The two private pages that guide 2.0 are rebuilt by the `build.py` beside each
-(`notes/framework-2026-12-08/`, `notes/machinery-2026-12-08/`): both read the pilot's result from
-`certs/recorder-pilot-1.json` and stop if the record says anything their text does not; republish the same file.
+found eighteen problems in code that had passed its author's battery. **His picks, 8 Dec, before 19:22 UTC, by popup
+after the planted test:** NO VETO: the new check text of rule I3 and the 8 changed and 8 retired rules stand; next is
+the second read of the recorder, then pilot 2; a note for each of the four results of 8 Dec (the planted test,
+multiplier, smooth Poincaré, the unit conjecture), new public pages on his word (rule R2); the two private guide
+pages rebuilt "now" (republished 19:22 UTC). **Waiting for his go:** the recorder read and pilot 2; the four notes.
+**Waiting for him:** the reply about the R(3,10) replay files, which he sends (below). The two private pages that
+guide 2.0 are rebuilt by the `build.py` beside each (`notes/framework-2026-12-08/`, `notes/machinery-2026-12-08/`,
+his picks in `notes/framework-2026-12-08/decisions.json`): both read pilot 1's result from
+`certs/recorder-pilot-1.json` and the planted test's from `certs/planted-intake-1.json` and its second count, and
+stop if a record says anything their text does not; republish the same file.
 The gates on 8 Dec: every battery, 16:05 to 16:45 UTC, 270 batteries, 260 green (3 with a measure moved), 10
 skipped, 0 red, with the recorder rows on the recorder's first version; after the correction the three recorder
 rows, the wiring check and the rulebook check were run again and are green. After the planted-statement test, every
@@ -60,7 +64,7 @@ outreach log. Everything below is older state and still holds unless this block 
 last").** Step 1 is DONE: the rulebook, `rules/rules.json`, 43 rules in four tiers (INVARIANT blocks, RESERVED waits
 for his word, DEFAULT may be departed from with a written reason, HOUSE is reported), held to its source by
 `node tools/check-rules.js` (a battery row; `--write` after an edit). `RULES.md` lists the 8 rules that CHANGED from
-the 1.x texts and the 8 that were RETIRED: that list is his to veto. **Rulebook 1.1, 8 Dec, on his word ("Apply
+the 1.x texts and the 8 that were RETIRED: that list was his to veto, and he did not (8 Dec, "No veto, they stand"). **Rulebook 1.1, 8 Dec, on his word ("Apply
 all"), after two outside reviews of the two artifact pages:** the INVARIANT tier now reads "a breach blocks ... a
 refusal is not a breach: it is recorded" (it said "the record is not written", against I3); `RULES.md` lists the
 debt, the 6 of 13 invariants held only by a procedure (I3, I6, I8, I9, I10, I11), and the check prints it on every
