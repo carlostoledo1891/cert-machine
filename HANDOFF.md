@@ -12,10 +12,29 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-08 (review session: repair-record v1.1; quantum phase 5 published as /reports/qldpc-ibm-exact.html;
-see the private handoff for the rest).
+Updated 2026-12-08, 16:55 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded; earlier the same day a review
+session: repair-record v1.1, quantum phase 5 published as /reports/qldpc-ibm-exact.html; see the private handoff
+for the rest).
 
-**START HERE (handoff of 7 Dec, 00:16 UTC, at his "handoff").** Monday 7 Dec belongs to a private lane: read
+**START HERE (handoff of 8 Dec, 16:55 UTC, at his "handoff to continue next session").** The day's work here was
+cert-machine 2.0. Nothing is running: no pod (the one pod of the day was deleted; list them to be sure), no agent,
+no build; main is pushed and this session left no uncommitted tracked change. Where 2.0 stands: the rulebook is
+done (v1.1) and pilot 1 is done and recorded, with the recorder in its second version after an independent read
+(the next paragraph has both). **Next, each on his go; a pick in a popup was not a go:** (1) the planted-statement
+test of intake; (2) pilot 2, the Petersen Ramsey bound, which is the recorder's second use: it shows whether the
+plan language fits a lane it was not written against and what a change to the recorder costs, since the records
+pin its bytes; (3) pilot 3. Before pilot 2, a second independent read of the recorder is worth its cost: the first
+found eighteen problems in code that had passed its author's battery. **Waiting for his word:** his veto of the
+new check text of rule I3 and of the 8 changed and 8 retired rules; a page or a note for each of the three results
+of 8 Dec (multiplier, smooth Poincaré, the unit conjecture); the reply about the R(3,10) replay files, which he
+sends (below). The two private pages that guide 2.0 are rebuilt by the `build.py` beside each
+(`notes/framework-2026-12-08/`, `notes/machinery-2026-12-08/`): both read the pilot's result from
+`certs/recorder-pilot-1.json` and stop if the record says anything their text does not; republish the same file.
+The gates on 8 Dec: every battery, 16:05 to 16:45 UTC, 270 batteries, 260 green (3 with a measure moved), 10
+skipped, 0 red, with the recorder rows on the recorder's first version; after the correction the three recorder
+rows, the wiring check and the rulebook check were run again and are green. Free disk is at the 20 GiB floor.
+
+**Earlier handoff (7 Dec, 00:16 UTC, at his "handoff").** Monday 7 Dec belongs to a private lane: read
 `notes/handoff-private-2026-12-06.md` first (its section 1 is the day's work, his send). Nothing is running: no pod
 (list-pods empty), no agent, no build; this session left no uncommitted tracked change here. The small items owed
 here were done on 8 Dec: #22 is logged in `corpus/outreach.json` (the /about/ list), #22 and #8461 are in
@@ -460,7 +479,8 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
   `r310-replay-32-108.tar.gz` (sha256 2604b88f…0cb5f8): the two catalogue files (2,104,151 graphs), the audit programs
   `b_check.c` and `c_cover2.c`, the original programs, `REPLAY.md` and `SHA256SUMS`; MIT code, CC BY 4.0 data. Every
   command of `REPLAY.md` was rerun from a fresh build that day and agreed with the recorded outputs. The reply is
-  drafted for him to send (`outreach/`, git-ignored). A release here also makes Zenodo mint a version of the
+  drafted for him to send (`outreach/`, git-ignored); on his word of 8 Dec it also asks, in one sentence, whether
+  they have progress of their own to share. A release here also makes Zenodo mint a version of the
   repository: say so before the next one. An outside replay, if it comes, is credited by name only with consent.
 - **Optimization constants, the three open bridges** (his pick, 5 Dec; queued after the current front, scouting
   only, nothing posted): issue #482 closed with three markers kept because the submission's own bridge to its claim
