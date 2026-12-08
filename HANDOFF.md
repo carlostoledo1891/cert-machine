@@ -11,7 +11,8 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-08 (review session: repair-record v1.1; see the private handoff for the rest).
+Updated 2026-12-08 (review session: repair-record v1.1; quantum phase 5 published as /reports/qldpc-ibm-exact.html;
+see the private handoff for the rest).
 
 **START HERE (handoff of 7 Dec, 00:16 UTC, at his "handoff").** Monday 7 Dec belongs to a private lane: read
 `notes/handoff-private-2026-12-06.md` first (its section 1 is the day's work, his send). Nothing is running: no pod
@@ -21,6 +22,15 @@ here were done on 8 Dec: #22 is logged in `corpus/outreach.json` (the /about/ li
 `corpus/targets.json` (the three decided ones say DECIDED, UNPUBLISHED, no result), and the 10 Dependabot alerts
 (transformers 4.55.4, pinned by two experiments) were dismissed as tolerable risk. Still owed: #8461 is not in the
 outreach log. Everything below is older state and still holds unless this block says otherwise.
+
+**Done 8 Dec, on his word ("Public now"):** `/reports/qldpc-ibm-exact.html` is LIVE AND LISTED (reports index,
+sitemap, share card): the 376 IBM qcode-discovery codes whose distance IBM's own files mark EXACT, re-decided at proof
+level under sealed rules: 370 CERTIFIED, 6 REFUSED (3 with no wrong code for the wrong-code control, by design; 3 pbb
+144 d = 12 lower bounds over the 4 GiB proof cap), none REFUTED. Record `certs/qldpc-ibm-exact.json`
+(`tools/record-qldpc-ibm-exact.js --check`, a battery row); facts in `corpus/qldpc-ibm-exact/` (765 files pinned in its
+PROVENANCE.json, exported from the private repository; `replay.py` replays every row and witness, `--cnf` re-writes
+the lower-bound CNFs). Pod spend US$ 1.13 of a US$ 10 ceiling, pod deleted. No post, no issue, nothing sent. Waits
+for his word: an X post (draft offered in the session), whether to tell IBM, the 3 proof-cap codes.
 
 **Done 6 Dec, on his word ("Publicar já"):** `/reports/qldpc-c447.html` is LIVE AND LISTED (reports index, sitemap,
 share card): IBM Research's PBB [[360,12]] code c447dcb2d101746f, catalogued d = 24, has 13 ≤ d ≤ 20 (a weight-20
@@ -379,11 +389,11 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
 - **Quantum ground-energy certificates** (`qmb-ground-energy-2026-11`): scouted OPEN, Phase A built; waits for his go.
   A2 should cite arXiv:2611.03241 (an interval-certified upper bound on the 2D Heisenberg energy density).
 - **Quantum codes, an evidence folder** (scouted 5 Dec, `notes/quantum-evidence-scout-2026-12-05/`; the work runs in a
-  private repository, and only the c447 result above is public; PAUSED on his word until IBM answers #22): a census of qLDPC code-parameter claims (the qldpc-challenge board: of 3,275 "exact", 2,575 rest
-  on a solver's word) and the first proof-level distance certificate for IBM's LLM-found [[144,12,12]]. The row
+  private repository; public results: c447 and, since 8 Dec, phase 5 at /reports/qldpc-ibm-exact.html): a census of
+  qLDPC code-parameter claims (the qldpc-challenge board: of 3,275 "exact", 2,575 rest on a solver's word). The row
   `llm-evolved-qldpc-codes-2026-11` is stale ([[360,12,24]] is exact on the board); the scout's proposed rows replace
-  it. Phase 5 (his go 8 Dec, Mac only): stage A of the 376 small EXACT IBM codes ran sealed on 8 Dec, 16 of 18 pilot codes
-  CERTIFIED, 2 without a verdict (disk); stage B waits for his word and a pod ceiling (the private repository's STATUS.md).
+  it. Phase 5 is done (the private repository's RESULT-P5A/B/C.md and STATUS.md): 370 of 376 CERTIFIED. Open, on his
+  word: the 3 proof-cap codes (a larger cap or another proof format), and whether to tell IBM.
   A hardware-datapath scout the same day (`notes/hardware-evidence-scout-2026-12-05/`)
   came back OPEN as a benchmark audit only.
 

@@ -245,6 +245,23 @@ const CARDS = {
       o.push('</svg>');
       return o.join('');
     } },
+  /* an ART card for /reports/qldpc-ibm-exact.html (2026-12-08): the page's hero without its words — a wide grid of small
+     cells, nearly all solid (decided), a few hollow (not decided here); none crossed out, because no claim was refuted.
+     The share of hollow cells is the record's, rounded: 6 of 376 codes is 2.7 of these 168 cells, so 3 are hollow.
+     LIGHT theme, no number, no label */
+  'qldpc-ibm-exact': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · quantum codes', path: '/reports/qldpc-ibm-exact.html',
+    title: 'IBM’s exact quantum-code distances, re-decided at proof level',
+    alt: 'A wide grid of small squares, nearly all solid, three hollow.',
+    svgRaw: (() => {
+      const o = ['<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="A grid of small squares, nearly all solid, a few hollow" style="position:absolute;left:0;top:0">'];
+      const hollow = new Set([40, 113, 151]);
+      for (let r = 0; r < 7; r++) for (let c = 0; c < 24; c++) {
+        const i = r * 24 + c, x = 156 + c * 37, y = 268 + r * 37;
+        o.push('<rect x="' + x + '" y="' + y + '" width="30" height="30" rx="4" ' + (hollow.has(i) ? 'fill="var(--surface)" stroke="var(--ink-3)"' : 'fill="var(--ink)" stroke="var(--ink)"') + ' stroke-width="2.4"/>');
+      }
+      o.push('</svg>');
+      return o.join('');
+    })() },
   'prime-gaps-186': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · prime gaps', path: '/reports/prime-gaps-186.html',
     title: 'OpenAI’s prime-gap bound of 186, checked from every side I could reach',
     alt: 'Three hollow rings on the left, each joined by a dashed line to one solid block; from the block a line runs to a row of small ticks on which two solid dots sit close together.',

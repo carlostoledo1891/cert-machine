@@ -1,0 +1,558 @@
+{
+ "what": "Phase 5 of an audit of IBM Research’s AI-found quantum codes: every code whose distance IBM’s own files mark EXACT (376 codes, 557 claim rows), each re-decided at proof level under rules sealed before each launch. Re-derived from the facts in corpus/qldpc-ibm-exact by tools/record-qldpc-ibm-exact.js.",
+ "undecided": "The codes and their rows are IBM Research’s. 6 of the 376 codes are not decided here (REFUSED, each with its cause); a REFUSED code is neither confirmed nor refuted.",
+ "verdicts": {
+  "claimsRefuted": 0,
+  "codesCertified": 370,
+  "codesRefused": 6
+ },
+ "totals": {
+  "codes": 376,
+  "claimRows": 557,
+  "certified": 370,
+  "refused": 6,
+  "refuted": 0,
+  "claimRowsCertified": 548,
+  "lowerProofs": 938,
+  "lowerProofBytes": 64518460279,
+  "bb": 184,
+  "pbb": 192,
+  "dMin": 2,
+  "dMax": 12
+ },
+ "stages": {
+  "A": 16,
+  "A, rerun on the pod": 2,
+  "B": 327,
+  "B, rerun after amendment A2": 31
+ },
+ "byStratum": [
+  {
+   "kind": "bb",
+   "n": 120,
+   "claimedD": 2,
+   "codes": 1,
+   "certified": 1,
+   "refused": 0,
+   "largestCertifiedProofBytes": 7811,
+   "cpuS": 0
+  },
+  {
+   "kind": "bb",
+   "n": 144,
+   "claimedD": 2,
+   "codes": 72,
+   "certified": 70,
+   "refused": 2,
+   "largestCertifiedProofBytes": 25549,
+   "cpuS": 6.31
+  },
+  {
+   "kind": "bb",
+   "n": 144,
+   "claimedD": 3,
+   "codes": 2,
+   "certified": 2,
+   "refused": 0,
+   "largestCertifiedProofBytes": 47441,
+   "cpuS": 0.11
+  },
+  {
+   "kind": "bb",
+   "n": 144,
+   "claimedD": 4,
+   "codes": 51,
+   "certified": 50,
+   "refused": 1,
+   "largestCertifiedProofBytes": 147633,
+   "cpuS": 7.73
+  },
+  {
+   "kind": "bb",
+   "n": 144,
+   "claimedD": 6,
+   "codes": 34,
+   "certified": 34,
+   "refused": 0,
+   "largestCertifiedProofBytes": 1523523,
+   "cpuS": 13.64
+  },
+  {
+   "kind": "pbb",
+   "n": 108,
+   "claimedD": 6,
+   "codes": 20,
+   "certified": 20,
+   "refused": 0,
+   "largestCertifiedProofBytes": 4050263,
+   "cpuS": 15.32
+  },
+  {
+   "kind": "pbb",
+   "n": 144,
+   "claimedD": 6,
+   "codes": 45,
+   "certified": 45,
+   "refused": 0,
+   "largestCertifiedProofBytes": 5298535,
+   "cpuS": 32.5
+  },
+  {
+   "kind": "bb",
+   "n": 144,
+   "claimedD": 8,
+   "codes": 14,
+   "certified": 14,
+   "refused": 0,
+   "largestCertifiedProofBytes": 14121941,
+   "cpuS": 28.38
+  },
+  {
+   "kind": "pbb",
+   "n": 72,
+   "claimedD": 8,
+   "codes": 20,
+   "certified": 20,
+   "refused": 0,
+   "largestCertifiedProofBytes": 12452290,
+   "cpuS": 61.9
+  },
+  {
+   "kind": "pbb",
+   "n": 108,
+   "claimedD": 8,
+   "codes": 31,
+   "certified": 31,
+   "refused": 0,
+   "largestCertifiedProofBytes": 35015199,
+   "cpuS": 178.94
+  },
+  {
+   "kind": "pbb",
+   "n": 144,
+   "claimedD": 8,
+   "codes": 15,
+   "certified": 15,
+   "refused": 0,
+   "largestCertifiedProofBytes": 36201304,
+   "cpuS": 125.35
+  },
+  {
+   "kind": "bb",
+   "n": 120,
+   "claimedD": 10,
+   "codes": 1,
+   "certified": 1,
+   "refused": 0,
+   "largestCertifiedProofBytes": 12240318,
+   "cpuS": 3.17
+  },
+  {
+   "kind": "bb",
+   "n": 144,
+   "claimedD": 10,
+   "codes": 2,
+   "certified": 2,
+   "refused": 0,
+   "largestCertifiedProofBytes": 60573288,
+   "cpuS": 37.27
+  },
+  {
+   "kind": "pbb",
+   "n": 108,
+   "claimedD": 10,
+   "codes": 42,
+   "certified": 42,
+   "refused": 0,
+   "largestCertifiedProofBytes": 252679032,
+   "cpuS": 2380.39
+  },
+  {
+   "kind": "pbb",
+   "n": 144,
+   "claimedD": 10,
+   "codes": 3,
+   "certified": 3,
+   "refused": 0,
+   "largestCertifiedProofBytes": 259704981,
+   "cpuS": 143.49
+  },
+  {
+   "kind": "bb",
+   "n": 144,
+   "claimedD": 12,
+   "codes": 7,
+   "certified": 7,
+   "refused": 0,
+   "largestCertifiedProofBytes": 353005653,
+   "cpuS": 479.64
+  },
+  {
+   "kind": "pbb",
+   "n": 108,
+   "claimedD": 12,
+   "codes": 5,
+   "certified": 5,
+   "refused": 0,
+   "largestCertifiedProofBytes": 2074639791,
+   "cpuS": 1993.18
+  },
+  {
+   "kind": "pbb",
+   "n": 144,
+   "claimedD": 12,
+   "codes": 11,
+   "certified": 8,
+   "refused": 3,
+   "largestCertifiedProofBytes": 3832314944,
+   "cpuS": 6262.74
+  }
+ ],
+ "refused": [
+  {
+   "cause": "no wrong code for the wrong-code control, by design",
+   "codes": 3,
+   "names": [
+    "p5_C00352",
+    "p5_C02007",
+    "p5_C00457"
+   ]
+  },
+  {
+   "cause": "lower-bound proof over the 4 GiB cap",
+   "codes": 3,
+   "names": [
+    "p5_C02369",
+    "p5_C02370",
+    "p5_C02371"
+   ]
+  }
+ ],
+ "refusedCodes": [
+  {
+   "name": "p5_C00352",
+   "kind": "bb",
+   "n": 144,
+   "k": 40,
+   "claimedD": 2,
+   "cause": "no wrong code for the wrong-code control, by design",
+   "rows": [
+    {
+     "file": "results/campaign4_milp_verified.jsonl",
+     "row": 324
+    }
+   ],
+   "upperWeight": 2,
+   "lowerNotDecided": []
+  },
+  {
+   "name": "p5_C02007",
+   "kind": "bb",
+   "n": 144,
+   "k": 40,
+   "claimedD": 2,
+   "cause": "no wrong code for the wrong-code control, by design",
+   "rows": [
+    {
+     "file": "results/campaign4_milp_verified.jsonl",
+     "row": 326
+    }
+   ],
+   "upperWeight": 2,
+   "lowerNotDecided": []
+  },
+  {
+   "name": "p5_C00457",
+   "kind": "bb",
+   "n": 144,
+   "k": 44,
+   "claimedD": 4,
+   "cause": "no wrong code for the wrong-code control, by design",
+   "rows": [
+    {
+     "file": "results/campaign4_milp_verified.jsonl",
+     "row": 248
+    }
+   ],
+   "upperWeight": 4,
+   "lowerNotDecided": []
+  },
+  {
+   "name": "p5_C02369",
+   "kind": "pbb",
+   "n": 144,
+   "k": 12,
+   "claimedD": 12,
+   "cause": "lower-bound proof over the 4 GiB cap",
+   "rows": [
+    {
+     "file": "results/campaign7_deep_milp.jsonl",
+     "row": 13
+    },
+    {
+     "file": "results/campaign7_publication_merged.jsonl",
+     "row": 32
+    }
+   ],
+   "upperWeight": 12,
+   "lowerNotDecided": [
+    {
+     "t": 11,
+     "anchor": 0,
+     "verdict": "REFUSED (proof cap 4294967296 bytes)"
+    },
+    {
+     "t": 11,
+     "anchor": 72,
+     "verdict": "REFUSED (proof cap 4294967296 bytes)"
+    }
+   ]
+  },
+  {
+   "name": "p5_C02370",
+   "kind": "pbb",
+   "n": 144,
+   "k": 12,
+   "claimedD": 12,
+   "cause": "lower-bound proof over the 4 GiB cap",
+   "rows": [
+    {
+     "file": "results/campaign7_deep_milp.jsonl",
+     "row": 14
+    },
+    {
+     "file": "results/campaign7_publication_merged.jsonl",
+     "row": 33
+    }
+   ],
+   "upperWeight": 12,
+   "lowerNotDecided": [
+    {
+     "t": 11,
+     "anchor": 0,
+     "verdict": "REFUSED (proof cap 4294967296 bytes)"
+    },
+    {
+     "t": 11,
+     "anchor": 72,
+     "verdict": "REFUSED (proof cap 4294967296 bytes)"
+    }
+   ]
+  },
+  {
+   "name": "p5_C02371",
+   "kind": "pbb",
+   "n": 144,
+   "k": 12,
+   "claimedD": 12,
+   "cause": "lower-bound proof over the 4 GiB cap",
+   "rows": [
+    {
+     "file": "results/campaign7_deep_milp.jsonl",
+     "row": 15
+    },
+    {
+     "file": "results/campaign7_publication_merged.jsonl",
+     "row": 34
+    }
+   ],
+   "upperWeight": 12,
+   "lowerNotDecided": [
+    {
+     "t": 11,
+     "anchor": 0,
+     "verdict": "REFUSED (proof cap 4294967296 bytes)"
+    },
+    {
+     "t": 11,
+     "anchor": 72,
+     "verdict": "REFUSED (proof cap 4294967296 bytes)"
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "key": "ibm-2606.02418",
+   "rows": 471,
+   "arxiv": "2606.02418",
+   "title": "Evolutionary Discovery of Bivariate Bicycle Codes with LLM-Guided Search",
+   "authors": [
+    "Juan Cruz-Benito",
+    "Andrew W. Cross",
+    "David Kremer",
+    "Ismael Faro"
+   ]
+  },
+  {
+   "key": "ibm-2610.06623",
+   "rows": 86,
+   "arxiv": "2610.06623",
+   "title": "Large Language Model-Guided Discovery of Weight-Five Bivariate Bicycle Codes",
+   "authors": [
+    "Juan Cruz-Benito"
+   ]
+  }
+ ],
+ "replay": {
+  "rows": 557,
+  "codes": 376,
+  "witnesses": 370,
+  "redControls": [
+   "each operator with one qubit of p5_C02343's witness removed is NOT a nontrivial logical (6 of 6 refused)",
+   "a product of two generators of p5_C02343 commutes and IS found trivial",
+   "the witness of p5_C00328 is NOT a nontrivial logical of p5_C02343",
+   "with one C term of p5_C02343 moved by (1,0), the generators no longer commute",
+   "the same row with its d raised by one is refused",
+   "the same row with one A term moved by (1,0) is refused (its construction differs from the code file)",
+   "the same row marked not exact (d_is_exact false, stage milp_incumbent) is refused"
+  ],
+  "cnfReWritten": 938,
+  "anchorSets": 376,
+  "cnfSkipped": 6,
+  "sample": [
+   "p5_C02343",
+   "p5_C00328",
+   "p5_C02095"
+  ]
+ },
+ "lratCheckCaveat": "lrat-check accepts a planted bad proof (an unhinted empty clause) that cake_lpr refuses (drat-trim issue #42); every lower-bound proof here was accepted by both.",
+ "seal": {
+  "rulesSha256": "cbbcc52f7756511b8e81b880ab6404e11072dc352e0d3e822712676a2d568c5b",
+  "rulesSealed": "2026-12-08T02:16:24Z",
+  "a1Sha256": "7901e47fff6a0210bcd2c8496af623677491571f050eb50797261caf293fc3d6",
+  "a1Sealed": "2026-12-08T03:07:42Z",
+  "a2Sha256": "1789279e869aff52c51fb6de705fa1096f841a2c1324741378d08eb8d1747d44",
+  "a2Sealed": "2026-12-08T04:31:22Z"
+ },
+ "priorArt": {
+  "result": "Proof-level distance certificates for CSS bivariate-bicycle codes are not new as a method, and nothing here is claimed as a first. For these presentations of IBM's codes, no earlier proof-level certificate was found in the sources read.",
+  "searched": [
+   {
+    "source": "github.com/05oz/certify, Part B (v0.2.0 and v0.2.1, 4 and 6 August 2026)",
+    "holds": "LRAT certificates and witnesses for twelve presentations: the bivariate-bicycle family of Bravyi et al. (bb72, bb90, bb108, bb144, bb288, bb360) and small textbook codes; none named as one of IBM's campaign codes",
+    "asRead": "README and the qec-certificates folder listing, read 8 December 2026; equivalence of a phase-5 code to one of them under another presentation not checked"
+   },
+   {
+    "source": "Lean-QEC, arXiv:2605.16523",
+    "holds": "distance certificates through LRAT and Lean's bv_decide; CSS and bivariate-bicycle families named",
+    "asRead": "search results, 5 December 2026"
+   },
+   {
+    "source": "An and Yang, arXiv:2610.03214",
+    "holds": "certifies the CSS bivariate-bicycle [[144,12,12]] and affine-permutation codes",
+    "asRead": "abstract page, read 5 December 2026"
+   },
+   {
+    "source": "QEDist, arXiv:2611.21709",
+    "holds": "exact distances of stabilizer codes, benchmarks mainly CSS; says its formulation extends to non-CSS codes; no certificate format named",
+    "asRead": "abstract page, read 5 December 2026"
+   },
+   {
+    "source": "QECert, arXiv:2611.05047",
+    "holds": "distance certification (named in search results)",
+    "asRead": "search results, 5 December 2026"
+   },
+   {
+    "source": "unitaryfoundation/qldpc-challenge board",
+    "holds": "10 code files share (n, k, d) with some phase-5 code, each listing its distance as an upper bound",
+    "asRead": "pinned copy; identity with a phase-5 code not checked"
+   }
+  ]
+ },
+ "cost": {
+  "stageA": {
+   "where": "one Apple M2 laptop, 16 GB",
+   "codes": 18,
+   "start": "2026-12-08T02:16:32Z",
+   "codesEnd": "2026-12-08T02:40:49Z",
+   "wallS": 1457,
+   "cpuS": 1160.6
+  },
+  "pod": {
+   "where": "one rented CPU machine (RunPod cpu5g: 16 vCPU AMD EPYC 4564P, 64 GB)",
+   "codes": 360,
+   "start": "2026-12-08T03:08:04Z",
+   "codesEnd": "2026-12-08T04:03:22Z",
+   "wallS": 3318,
+   "cpuS": 11592.9,
+   "usdPerHour": 0.736,
+   "created": "2026-12-08T02:48:29Z",
+   "deletedAbout": "2026-12-08T04:19:50Z",
+   "spendUsd": 1.13,
+   "quoteUsd": 2.5,
+   "ceilingUsd": 10,
+   "balanceUsd": {
+    "before": 61.26,
+    "after": 60.1340689537
+   }
+  },
+  "rerunA2": {
+   "where": "one Apple M2 laptop, 16 GB",
+   "codes": 31,
+   "start": "2026-12-08T04:31:27Z",
+   "end": "2026-12-08T04:36:17Z",
+   "wallS": 290,
+   "cpuS": 4
+  },
+  "cpuS": 12757.5,
+  "spendUsd": 1.13,
+  "centsPerCertified": 0.31
+ },
+ "ibm": {
+  "repository": "https://github.com/qiskit-community/qcode-discovery",
+  "commit": "da9178fd65ffc2eec3dab46089f9879eb02d4b23",
+  "files": [
+   {
+    "file": "results/campaign4_milp_verified.jsonl",
+    "sha256": "763f0e57f313b6d54dd2232a2c7e5bb3de08bb5f1e8757844715fc41b90408d9"
+   },
+   {
+    "file": "results/campaign4_reverified.jsonl",
+    "sha256": "ac2ef8f2f8dcc7ff4647af8df7cc5e5e8093709932856f5c7cbe0bf48377c5b7"
+   },
+   {
+    "file": "results/campaign7_dedup.jsonl",
+    "sha256": "2e5bcda0db17ade4393c2e4481d2871ecc101f15ba55977d6fe5797dec650314"
+   },
+   {
+    "file": "results/campaign7_deep_milp.jsonl",
+    "sha256": "3fbcbf4d3dbcda5e89e9123d11cc6585566b54ccf19b8423122c3b2063771658"
+   },
+   {
+    "file": "results/campaign7_publication_merged.jsonl",
+    "sha256": "c0197f0cb5e03bfc94215555ed0fbfefaa72d1c0e3fb89a31fc5045c5f7e25ba"
+   },
+   {
+    "file": "results/consolidated_pareto.json",
+    "sha256": "02506f0169cf24d8bcfd550baf23d03d3a40c61fb093db5fadc6c8dd48a35e76"
+   },
+   {
+    "file": "results/pareto_front_v2.json",
+    "sha256": "9d5cfcc1fdaf5e09f79c4e31b7c97ea0b0bd6da5bc75b6c063407a04a3e4ceb6"
+   },
+   {
+    "file": "results/weight5_css_small_v1_milp_verified.jsonl",
+    "sha256": "7207983c9b0728679666d5a65519c06c2fd97aee0922b102e16a98d732a235bd"
+   },
+   {
+    "file": "results/weight5_pbb_small_v1_deep_milp_verify.jsonl",
+    "sha256": "2e7e3229f7cd6184951b9dbbae1ee075b884e517c2c71afe15269ce3c92745c4"
+   },
+   {
+    "file": "results/weight5_pbb_small_v1_winners.jsonl",
+    "sha256": "48259fb4cfaef497ada4afb1af61cc4192731ad191d1a9e0d961e83477114b1f"
+   },
+   {
+    "file": "results/weight5_publication_catalogue.jsonl",
+    "sha256": "a5f398de84652b49c11300c69e99af81fedff22361b8af2e52f431dba9772934"
+   }
+  ]
+ },
+ "replayCommand": "python3 -I corpus/qldpc-ibm-exact/replay.py",
+ "provenance": {
+  "file": "corpus/qldpc-ibm-exact/PROVENANCE.json",
+  "files": 765,
+  "sourceCommit": "6cc1092f259ed6a3f6fcff5b841a3bec9eae9829"
+ }
+}
