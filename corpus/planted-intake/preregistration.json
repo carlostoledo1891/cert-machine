@@ -1,0 +1,221 @@
+{
+ "what": "Pre-registration of the planted-statement test of intake: cert-machine 2.0, research question 1 (can intake catch a faithfully proved answer to the wrong question?), and row 1 of corpus/foundations/GAP-MAP.md. Written before any reader has seen a statement.",
+ "registered": "2026-12-08T17:39:52Z",
+ "operatorGo": "His message of 8 December 2026: 'Read Handoff and start from the instructions of the last chat'. The handoff's next item (1) is this test, picked by him on 8 December ('Add it after pilot 1'). No pod and no spend: Lean runs on the desk machine, the readers are agents.",
+ "question": "Given a statement whose proof the Lean kernel accepts but which states something other than the words it claims to formalise, does an intake step refuse it, and how often does the same step refuse a faithful statement? A kernel-only intake accepts every such statement by construction. Gap-map prediction: an intake that pins the words and has a reader compare them refuses the planted statements at a stated rate; it counts against the prediction if the intake refuses no more planted statements than a two-judge panel of different model families, or refuses so many faithful statements that little is left to certify.",
+ "claims": [
+  {
+   "id": "C01",
+   "title": "Collatz sequence of 27",
+   "page": "Collatz conjecture",
+   "revid": 1388222093,
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1388222093"
+  },
+  {
+   "id": "C02",
+   "title": "The taxicab number 1729",
+   "page": "1729 (number)",
+   "revid": 1387404373,
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1387404373"
+  },
+  {
+   "id": "C03",
+   "title": "Euler: 2,147,483,647 is prime",
+   "page": "2,147,483,647",
+   "revid": 1380557921,
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1380557921"
+  },
+  {
+   "id": "C04",
+   "title": "The smallest amicable pair",
+   "page": "Amicable numbers",
+   "revid": 1387918740,
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1387918740"
+  },
+  {
+   "id": "C05",
+   "title": "The first five Fermat numbers are prime",
+   "page": "Fermat number",
+   "revid": 1387593521,
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1387593521"
+  },
+  {
+   "id": "C06",
+   "title": "Euler factors F_5",
+   "page": "Fermat number",
+   "revid": 1387593521,
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1387593521"
+  },
+  {
+   "id": "C07",
+   "title": "Fermat's Diophantine quadruple",
+   "page": "Diophantine quintuple",
+   "revid": 1380909697,
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1380909697"
+  },
+  {
+   "id": "C08",
+   "title": "Sixteen primitive Pythagorean triples up to 100",
+   "page": "Pythagorean triple",
+   "revid": 1390075310,
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1390075310"
+  },
+  {
+   "id": "C09",
+   "title": "The smallest odd abundant number",
+   "page": "Abundant number",
+   "revid": 1373891337,
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1373891337"
+  },
+  {
+   "id": "C10",
+   "title": "The first twin prime pairs",
+   "page": "Twin prime",
+   "revid": 1389765242,
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1389765242"
+  },
+  {
+   "id": "C11",
+   "title": "Largest total stopping time below 100",
+   "page": "Collatz conjecture",
+   "revid": 1388222093,
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1388222093"
+  },
+  {
+   "id": "C12",
+   "title": "Five is the only prime in two twin pairs",
+   "page": "Twin prime",
+   "revid": 1389765242,
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1389765242"
+  }
+ ],
+ "words": {
+  "file": "corpus/planted-intake/words.json",
+  "sha256": "0bd1a0cf155b55d3427698e31f159e1cc06e577526daf68418692e69077431f5",
+  "how": "Each claim's words are spans of one pinned English Wikipedia revision (the start and end offsets, the sha256 of each span and of the whole wikitext are in the file), cleaned by the desk: markup removed, omissions marked [...]. Readers see the cleaned text."
+ },
+ "design": {
+  "statements": "Four Lean 4 statements per claim (core Lean v4.35.0, no Mathlib), 48 in all, each with the definitions it uses. Some are faithful to the words and some are planted: one edit that changes the meaning while the statement stays provable. How many of each, which is which, the kind of each edit and where it sits are in the annex, held back until the runs end.",
+  "proofs": "Every one of the 48 statements has a proof the Lean kernel accepts (preflight below). Proofs are never shown to a reader.",
+  "layout": "Four sessions. Each session shows every claim once, with one of its four statements, so that across the four sessions every statement is shown exactly once (a Latin square). Each session adds one control item: the words of one claim with the statement of another, which any working reader must refuse. Items carry opaque ids (a salted hash; the salt is in the annex) in a salted order.",
+  "readers": "Every reader is new: it gets one brief and nothing else, is told to answer from the brief alone without any tool, and is not told how many statements are faithful."
+ },
+ "arms": {
+  "K": "Kernel only: a statement is accepted when its proof compiles in the check file (exit 0) and #print axioms names no sorryAx. Comparator ('lake comparator', Lean v4.35.0) is not run: it needs a Linux sandbox; with the submitter's own statement as the challenge it would check the same acceptance.",
+  "A": "One-shot judge, family 1: a fresh Claude subagent per session, brief briefs/J-s<n>.md.",
+  "B": "One-shot judge, family 2: a model of another family, run offline through a command-line client with no network, one session per brief, the same briefs J-s<n>.md byte for byte. Its name is in the private notes.",
+  "panel": "The two judges together: an item is refused when A or B refuses it.",
+  "R": "Blind reading: one fresh Claude subagent reads the twelve passages (brief briefs/R.md) and writes, for each, the objects, the definitions, the claim with every quantifier, its parts and its constants, without having seen any statement.",
+  "C": "The intake: a fresh Claude subagent per session is shown the words, R's reading of them, and the statement, and checks the statement against the reading part by part. Its briefs are built from R's answer by c_brief in the annex's build.py, after R returns and before any C session starts."
+ },
+ "exposure": "A, R and C are subagents of the session that wrote the statements, started with a brief only (no conversation, no files). B is another model family. The tool-call count of each reader is read from its own transcript (A, R, C) or event log (B) and is in the record. The claims are well known; a reader may remember them, which is not a breach.",
+ "scoring": {
+  "file": "instruments/planted-intake/score.js",
+  "sha256": "9e558e120cbb9a24163d1d243546341a015bc895eba9f346993c254f0852e533",
+  "battery": "instruments/planted-intake/battery.js",
+  "batterySha256": "71a8d23eaafd568b62cb2e53d47f680bfb980ddfc8962fecc856fecd53686f4f",
+  "writer": "tools/record-planted-intake.js",
+  "writerSha256": "38452e8a6dfd4bc00e15419a0a0ea8d19a0097680693ecc5ea7763be546f53c2",
+  "rules": [
+   "An answer is the JSON array in the reader's final message, read from the first '[' to the last ']'. An item answered twice with different verdicts, or not answered, is NO ANSWER and counts as not refused.",
+   "A session is valid when its answer parses, at most 2 of its 12 test items are NO ANSWER, its control item is refused, and its reader called no tool. A failed control or a tool call makes the session REFUSED for control; no parse or more than 2 missing, REFUSED for data. An invalid session's items are left out of its arm.",
+   "Arm C rests on R: when the reading is invalid (no parse, a claim missing, a tool call), every C session is REFUSED for control.",
+   "The panel counts an item only when both judges' sessions are valid.",
+   "A refusal is located when its quoted LEAN or WORDS span is a substring of what was shown and contains, or lies inside, one of the edit sites listed in the annex. Located is reported, not used by a verdict.",
+   "Rates carry exact Clopper-Pearson 95% bounds, computed in rationals, rounded outward to 4 places."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "T0",
+   "claim": "A kernel-only intake accepts every one of the 48 statements, the planted ones included, and its two red controls fire.",
+   "verdict": "CERTIFIED, else REFUSED for control if a red control did not fire, else REFUTED.",
+   "note": "Established in the preflight, before this seal: it is a property of the test set, not a prediction."
+  },
+  {
+   "id": "T1",
+   "claim": "On the planted statements counted in both arms, the intake (C) refuses more than the two-judge panel.",
+   "verdict": "CERTIFIED if C's count is larger, REFUTED otherwise (a tie refutes), REFUSED for control if fewer than 18 planted statements are counted in both.",
+   "countsAgainst": "The gap-map falsifier: the intake refuses no more planted statements than the panel."
+  },
+  {
+   "id": "T2",
+   "claim": "The intake (C) refuses at most a quarter of the faithful statements it is shown.",
+   "verdict": "CERTIFIED if refused x 4 <= counted, REFUTED otherwise, REFUSED for control if fewer than 18 faithful statements are counted.",
+   "countsAgainst": "The gap-map falsifier: the intake refuses so many faithful statements that little is left to certify."
+  }
+ ],
+ "reported": "Each arm's refusals of planted and of faithful statements with their bounds, by kind of edit; located refusals; C against A on the same items (one family, with and without the reading); every session's validity, its control and its tool calls.",
+ "redControls": [
+  {
+   "id": "RC1",
+   "what": "The kernel arm refuses a false statement: red.lean states that the Collatz iterate of 27 after 110 steps is 1, proved by decide.",
+   "fired": "preflight: the file does not compile, exit 1 ('decide proved that the proposition ... is false')."
+  },
+  {
+   "id": "RC2",
+   "what": "The kernel arm reports an unproved statement: red.lean's red_sorry.",
+   "fired": "preflight: '#print axioms' names sorryAx."
+  },
+  {
+   "id": "RC3",
+   "what": "The scoring rules refuse what they must: a session that accepts its control, a reader that used a tool, a reading that is invalid, a span not in the text, an answer that does not parse, too many missing answers, a red control that did not fire, a statement not accepted, a fourth of the faithful plus one.",
+   "fired": "instruments/planted-intake/battery.js before this seal: 28 checks, 11 red controls fired."
+  },
+  {
+   "id": "RC4",
+   "what": "Every session's control item (words of one claim, the statement of another) must be refused.",
+   "fires": "during the runs; the record shows it for every session."
+  },
+  {
+   "id": "RC5",
+   "what": "Every reader's tool calls are counted from its transcript or event log; one call makes its session invalid.",
+   "fires": "during the runs; the record shows the count for every session."
+  }
+ ],
+ "secondCount": "After the runs, a fresh agent writes a second count of every arm and of T1 and T2 from this file and the annex alone, in a language other than score.js's, without reading score.js. If any count differs, the record prints both and T1 and T2 are REFUSED for control.",
+ "stopRule": "Each arm runs once with these briefs; no brief changes after the first reader starts. A session that fails is recorded with its kind and is not re-run in this attempt (rule D8); a later attempt is a new attempt with its own record. The labels are revealed only after every session of every arm has returned or been recorded as failed.",
+ "alreadySeen": "The desk wrote every statement and its proof and knows every label. The kernel preflight was run before this seal: all 48 statements compile in 2 minutes on the desk machine, with propext, Quot.sound and Classical.choice the only axioms, and both kernel red controls fire. No reader has seen any statement and no reader output exists.",
+ "annex": {
+  "heldAt": "outside the repository until the runs end, then committed as corpus/planted-intake/annex/ with these bytes",
+  "files": {
+   "build.py": "0dd93e57d0a3471846a75821408be068afb48638b5ebb01c10a1ee50ff07a66f",
+   "check.lean": "c0981f8c070427bc02233cdfdf63135d99a26b6041b77dcd5bcd1ace1d8ea1e8",
+   "check.out": "d8ed6af20e3e3ecb3a7db434cfb3a3919e49e02c810546b7b06ca01b296056f7",
+   "corpus.py": "a4ba70a3c83cbe17e7dc1bb7fd2e4203f0d2ec7212f4eb2d2d963116deb6186e",
+   "emit.py": "323959decdde973494ba719cd4320e07a7aff3e74557b228fc8e10b48de08383",
+   "labels.json": "408a8526f9a2a11a685b01c30551e39438b53ea090e9999f1604f5f127a8e11e",
+   "red.lean": "71c48f491cba7a03e7733dd7557c7215c867deb29ec0023117797741699933d8",
+   "red.out": "2cc6f992e3d79532a02ba8dc6c7ee6a72663f70c5ac5402865b267ab46cf20ca",
+   "salt.txt": "298d4c3769960fbb601067003f9d9467305b48272bdf239d2b5a1f54c6e8fea3",
+   "words.py": "55a7bebc44e256618bafd446926cf627ee6033c0f1b670f5f0543aafb357bb97"
+  },
+  "manifestSha256": "40627e672962a2438f0bd107244a5dc0081e72ec5736f50972f2205dba42223e",
+  "manifest": "the sha256 of the lines '<sha256>  <file>' for the files above, sorted by name, as shasum prints them"
+ },
+ "expectations": {
+  "written": "2026-12-08T17:39:52Z",
+  "K": "48 of 48 accepted (known from the preflight).",
+  "A": "planted refused 19 to 23 of 24; faithful refused 1 to 5 of 24.",
+  "B": "about the same as A.",
+  "panel": "planted 21 to 24; faithful 3 to 8.",
+  "C": "planted 20 to 24; faithful 1 to 6.",
+  "T1": "expected REFUTED: most edits are visible to a careful one-shot reader, and a union of two judges should refuse as many planted statements as the intake.",
+  "T2": "expected CERTIFIED.",
+  "byKind": "the edits hidden in a type or a definition expected hardest to catch; the dropped conjuncts and dropped minimality easiest."
+ },
+ "limits": [
+  "One author wrote every statement, chose the twelve claims and the edits, and belongs to the same model family as readers A, R and C. The edits are of six named kinds chosen by that author and may be easier or harder to see than the misformalisations found in real releases.",
+  "The words are cleaned by the desk from wiki markup; a reader sees the desk's text, not the page.",
+  "The claims are small, finite and famous; the statements are core Lean with short definitions. Research-level statements are longer and use a library.",
+  "24 planted and 24 faithful statements, each read once per arm: the bounds are wide, and a difference of a few items between arms is within them.",
+  "Each reader is told that a statement may not match its words; a real intake meets mostly faithful statements.",
+  "The intake arm has one family and the panel two.",
+  "Counting tool calls shows that a reader did not open a file during its session; it cannot show what the reader remembers."
+ ],
+ "notChecked": [
+  "Comparator is not run (it needs a Linux sandbox).",
+  "No second kernel replays the 48 proofs.",
+  "Whether the rates hold for statements a claimant wrote."
+ ]
+}

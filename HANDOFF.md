@@ -21,7 +21,10 @@ cert-machine 2.0. Nothing is running: no pod (the one pod of the day was deleted
 no build; main is pushed and this session left no uncommitted tracked change. Where 2.0 stands: the rulebook is
 done (v1.1) and pilot 1 is done and recorded, with the recorder in its second version after an independent read
 (the next paragraph has both). **Next, each on his go; a pick in a popup was not a go:** (1) the planted-statement
-test of intake; (2) pilot 2, the Petersen Ramsey bound, which is the recorder's second use: it shows whether the
+test of intake: IN HAND since his "start from the instructions of the last chat" (8 Dec, 17:03 UTC); SEALED 17:39 UTC
+(`corpus/planted-intake/preregistration.json`: 12 Wikipedia claims x 4 Lean statements, labels held back in an annex
+whose hashes the seal names; arms: kernel only, two one-shot judges of two families, and an intake that reads the words
+blind first); the runs and the record (`tools/record-planted-intake.js`) follow; (2) pilot 2, the Petersen Ramsey bound, which is the recorder's second use: it shows whether the
 plan language fits a lane it was not written against and what a change to the recorder costs, since the records
 pin its bytes; (3) pilot 3. Before pilot 2, a second independent read of the recorder is worth its cost: the first
 found eighteen problems in code that had passed its author's battery. **Waiting for his word:** his veto of the
