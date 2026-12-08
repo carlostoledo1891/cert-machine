@@ -29,8 +29,10 @@ level under sealed rules: 370 CERTIFIED, 6 REFUSED (3 with no wrong code for the
 144 d = 12 lower bounds over the 4 GiB proof cap), none REFUTED. Record `certs/qldpc-ibm-exact.json`
 (`tools/record-qldpc-ibm-exact.js --check`, a battery row); facts in `corpus/qldpc-ibm-exact/` (765 files pinned in its
 PROVENANCE.json, exported from the private repository; `replay.py` replays every row and witness, `--cnf` re-writes
-the lower-bound CNFs). Pod spend US$ 1.13 of a US$ 10 ceiling, pod deleted. No post, no issue, nothing sent. Waits
-for his word: an X post (draft offered in the session), whether to tell IBM, the 3 proof-cap codes.
+the lower-bound CNFs). Pod spend US$ 1.13 of a US$ 10 ceiling, pod deleted. X post SENT on his word ("post X")
+8 Dec 06:12 UTC (https://x.com/_carlos_toledo_/status/2130183604965605744, text in
+`notes/x/qldpc-ibm-exact-2026-12-08-final.txt`); no issue, nothing else sent. Waits for his word: whether to tell
+IBM, the 3 proof-cap codes.
 
 **Done 6 Dec, on his word ("Publicar já"):** `/reports/qldpc-c447.html` is LIVE AND LISTED (reports index, sitemap,
 share card): IBM Research's PBB [[360,12]] code c447dcb2d101746f, catalogued d = 24, has 13 ≤ d ≤ 20 (a weight-20
