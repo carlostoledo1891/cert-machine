@@ -33,8 +33,15 @@ a new recorder beside the multiplier writer (old bytes untouched) that can also 
 control, a resource refusal and a real falsifier; pilot 2, one prospective lane sealed under the new lane plan
 (Poiseuille Re_c, unstarted); pilot 3, one bounded discovery lane through the funnel with an equal-budget baseline.
 Nothing is generalised before a second use asks for it. The research programme (a foundations review first, then the
-pilots as experiments, papers last) has its first web pass running; its sources land in `corpus/foundations/` once
-checked. The plan itself is `notes/cert-machine-2.0-2026-12-08/PLAN-2.0.md` (untracked).
+pilots as experiments, papers last): the first web pass is DONE (8 Dec), 456 source records in three parts and a gap
+map of ten rows in `corpus/foundations/`. Read its README first: three AI agents made the pass from abstracts and
+records, no person has read the papers yet, and 14 records were checked a second time (all held). What it changes:
+a two-kernel replay is ordinary practice now (Comparator is `lake comparator` since Lean 4.35.0); two deciders are
+"separately written", not independent, and the record should print what they share; certified reductions proposed
+by a model exist for integer programs, so that claim narrows to open combinatorial nonexistence problems; the plain
+search arm usually holds, so pilot 3 is registered expecting no difference; statement intake tested with planted
+wrong statements was not found anywhere and has the most room. The plan itself is
+`notes/cert-machine-2.0-2026-12-08/PLAN-2.0.md` (untracked).
 
 **In hand 8 Dec, on his go for four scouted targets (pod ceiling US$ 10):** (1) the multiplier conjecture is
 RECORDED, no page: `certs/multiplier-conjecture.json` (`tools/record-multiplier-conjecture.js --check`, a battery
@@ -42,10 +49,19 @@ row): FKSX's (765,192,48) set and four members of Kölsch's family, 5 CERTIFIED 
 (`instruments/diffset/`), five red controls; a page, a post or a note to the authors waits for his word. (2) Smooth 4D
 Poincaré (openai/math 231fff3d): the pod run is DONE and imported (`corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/`,
 pod deleted, US$ 0.47): Lean's kernel and nanoda both accept the solution, the two planted challenges are refused
-(statement mismatch; `Classical.choice` not permitted), the axiom census prints propext, Classical.choice, Quot.sound;
-the record, the targets row and any page are still owed. (3) Poiseuille Re_c: not started. (4) The unit conjecture
-over Z: pre-registered; both deciders have run and agree on every decided item D1 to D5; control 2 cannot
-fire as worded and needs a numbered amendment before the record; nothing but the pre-registration is committed yet.
+(statement mismatch; `Classical.choice` not permitted), the axiom census prints propext, Classical.choice, Quot.sound.
+It is RECORDED, no page: `certs/smooth-poincare.json` (`tools/record-smooth-poincare.js --check`, a battery row, a
+shelf row, the targets row), lane K CERTIFIED for the kernel replay; the spend was US$ 0.53 by the provider's billing
+(an earlier line said 0.47, read before the last charge). Its limits are in the record: the release's own challenge,
+one reading by hand, Lean 4.34.1 and a nanoda of 22 September that is 39 commits behind its upstream. A page or a
+note to OpenAI waits for his word. (3) Poiseuille Re_c: not started. (4) The unit conjecture over Z is RECORDED, no
+page: `certs/promislow-unit.json` (`tools/record-promislow-unit.js --check`, about four minutes, a battery row, a
+shelf row, the targets row). The record prints both outcomes: 5 CERTIFIED (D1 to D5, two deciders that share no
+code, `instruments/promislow/`) under amendment A1.1, which redefines red control 2 and was written after the
+results; 5 REFUSED for control under the pre-registration as sealed, whose control 2 cannot fire. A page or a note to
+the authors waits for his word. Neither writer imports `instruments/verdict.js`, and neither can record a refused
+item under the plan in force (rule I3): the unit record's REFUSED for control is printed beside the amended outcome
+by code written for that one case. Pilot 1 is where the general path is built.
 
 **Done 8 Dec, on his word ("Public now"):** `/reports/qldpc-ibm-exact.html` is LIVE AND LISTED (reports index,
 sitemap, share card): the 376 IBM qcode-discovery codes whose distance IBM's own files mark EXACT, re-decided at proof
@@ -405,6 +421,13 @@ edits to Qwen3.5-27B from the declared family F0, judged by our graders on seale
   archives left the Mac for the private repository `cold-storage` (release `r310-2026-12-05`, every asset checked
   against GitHub's sha256; restore steps in its README). `/r310/` stays live; regenerating its records needs the folder
   restored first. Lines D (G33 part b), E (W1j), F (H4) and G33 part a's second reading wait with it.
+  **Replay files public, 8 Dec, on his word, the lane still frozen:** an outside researcher asked for the 32/108
+  catalogue and the G24 and G27 programs. Release `r310-replay-32-108-2026-12-08` on this repository holds
+  `r310-replay-32-108.tar.gz` (sha256 2604b88f…0cb5f8): the two catalogue files (2,104,151 graphs), the audit programs
+  `b_check.c` and `c_cover2.c`, the original programs, `REPLAY.md` and `SHA256SUMS`; MIT code, CC BY 4.0 data. Every
+  command of `REPLAY.md` was rerun from a fresh build that day and agreed with the recorded outputs. The reply is
+  drafted for him to send (`outreach/`, git-ignored). A release here also makes Zenodo mint a version of the
+  repository: say so before the next one. An outside replay, if it comes, is credited by name only with consent.
 - **Optimization constants, the three open bridges** (his pick, 5 Dec; queued after the current front, scouting
   only, nothing posted): issue #482 closed with three markers kept because the submission's own bridge to its claim
   was not checked — 1a `[H2026]` (the Lean proof carrying a finite autoconvolution ratio to the continuous definition),

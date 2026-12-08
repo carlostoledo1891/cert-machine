@@ -1,0 +1,823 @@
+{
+ "what": "A replay, through Comparator with two kernels, of OpenAI's Lean proof that the smooth Poincaré conjecture fails in dimension four (openai/math at 231fff3d): the release's own challenge with nanoda forced on, two planted challenges that must be refused, an axiom census and a statement reading by hand. Decided from the files of one RunPod run by the pre-registered rule. Written by tools/record-smooth-poincare.js; nothing is run to write or check it.",
+ "claim": {
+  "theorem": "OAI.Geometry.SmoothPoincare.smooth_dimension_four_false : ¬ SmoothConjectureFor.{u} 4",
+  "statementFile": "lean/ComparatorChallenges/SmoothPoincare.lean (the release's challenge; imports Mathlib only)",
+  "solutionModule": "OAI.Geometry.SmoothPoincare (lean/OAI/Geometry/SmoothPoincare.lean), which derives it from OAI.Yamabe.exotic_four_sphere_exists",
+  "where": "github.com/openai/math, PR #7 'Add six manuscripts on exotic four-spheres and the accompanying Lean formalization', merged 2026-12-05T01:03:55Z as 231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "scopeDocument": "lean/docs/381.md: 'The formalized proof differs from the arguments in the accompanying papers.'"
+ },
+ "preregistered": "2026-12-08T12:35:00Z",
+ "preregisteredBeforeTheRun": true,
+ "verdictRule": "Lane K CERTIFIED when Comparator accepts the release's challenge with both kernels, R1 is refused, and the census bytes match; REFUSED (resources) when the build, the export or a kernel does not finish inside the caps, naming which; NOT ACCEPTED, with Comparator's words, when Comparator rejects the release's challenge. If Lean's kernel accepts and nanoda does not finish, the record says CERTIFIED by one kernel and REFUSED (resources) for the second, not CERTIFIED.",
+ "verdicts": {
+  "K": "CERTIFIED",
+  "A": "RECORDED: propext, Classical.choice, Quot.sound — exactly the three permitted axioms",
+  "R": "R1 FIRED (refused: statement mismatch); R2 FIRED (refused: Classical.choice not permitted)",
+  "F": "READ: one reading by hand, written before the run; it names every item the pre-registration lists; its conclusion is quoted, and it is a reading, not a certificate",
+  "note": "the pre-registration words a verdict for lane K only; lanes A, R and F are recorded as it describes them (a census, two controls that must be refused, a reading by hand)"
+ },
+ "lanes": {
+  "K": {
+   "what": "Comparator on the release's challenge with enable_nanoda forced true (the release's config sets it false): the statement compared with the solution's, the axioms checked against propext, Quot.sound and Classical.choice, and the exported proof replayed by Lean's kernel and by nanoda.",
+   "rule": "Lane K CERTIFIED when Comparator accepts the release's challenge with both kernels, R1 is refused, and the census bytes match; REFUSED (resources) when the build, the export or a kernel does not finish inside the caps, naming which; NOT ACCEPTED, with Comparator's words, when Comparator rejects the release's challenge. If Lean's kernel accepts and nanoda does not finish, the record says CERTIFIED by one kernel and REFUSED (resources) for the second, not CERTIFIED.",
+   "comparatorExit": 0,
+   "comparatorSaysOkay": true,
+   "kernelLines": [
+    "Lean default kernel accepts the solution",
+    "nanoda kernel accepts the solution"
+   ],
+   "leanKernelAccepts": true,
+   "nanodaAccepts": true,
+   "nanodaForcedOn": true,
+   "censusBytesMatchOnThePod": true,
+   "everyCheckOnThisMachineHolds": true,
+   "R1Refused": true,
+   "verdict": "CERTIFIED",
+   "preRegisteredWord": true,
+   "why": [
+    "Comparator exit 0 and \"Your solution is okay!\" on the release's challenge with nanoda forced on; Lean's kernel and nanoda both print that they accept the solution; R1 is refused; the census bytes match on the pod and on this machine"
+   ],
+   "kernels": [
+    {
+     "kernel": "Lean's kernel (Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release))",
+     "accepts": true
+    },
+    {
+     "kernel": "nanoda (nanoda_lib 3a240721, build issue44-stack1g: the nanoda_lib#44 patch and a 1 GiB stack)",
+     "accepts": true
+    }
+   ],
+   "comparatorSeconds": 1390,
+   "maxRssKB": 6939228,
+   "buildJobs": [
+    8924,
+    6440
+   ],
+   "census": "census bytes match; nanoda on; permitted axioms ['propext', 'Quot.sound', 'Classical.choice']"
+  },
+  "A": {
+   "what": "The axiom census: '#print axioms' of the theorem (corpus/smooth-poincare/planted/AuditAxioms.lean), run after the build.",
+   "file": "corpus/smooth-poincare/planted/AuditAxioms.lean",
+   "leanExit": 0,
+   "seconds": 8,
+   "ran": true,
+   "printed": "'OAI.Geometry.SmoothPoincare.smooth_dimension_four_false' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exactlyThePermittedThree": true,
+   "usesClassicalChoice": true
+  },
+  "R": {
+   "what": "Two red controls through the same Comparator: R1, a challenge identical except that it states ¬ SmoothConjectureFor.{u} 5, must be REFUSED (the solution does not prove it); R2, the release's statement byte for byte with Classical.choice removed from the permitted axioms, must be refused if lane A shows the proof uses Classical.choice (recorded either way). The census step refuses any challenge whose bytes differ from corpus/smooth-poincare/release.json.",
+   "R1": {
+    "challenge": "AuditPlantedFive",
+    "planted": {
+     "statementDiffersInOneLine": true,
+     "changedLine": {
+      "release": "theorem smooth_dimension_four_false : ¬ SmoothConjectureFor.{u} 4 := by",
+      "planted": "theorem smooth_dimension_four_false : ¬ SmoothConjectureFor.{u} 5 := by"
+     },
+     "configDiffersOnlyInTheChallengeModule": true,
+     "asRegistered": true
+    },
+    "census": "census bytes match; nanoda off; permitted axioms ['propext', 'Quot.sound', 'Classical.choice']",
+    "comparatorExit": 1,
+    "comparatorSays": "uncaught exception: Challenge and solution theorem statement do not match: 'OAI.Geometry.SmoothPoincare.smooth_dimension_four_false'",
+    "mustBeRefused": true,
+    "refused": true,
+    "challengeIsAsRegistered": true,
+    "censusBytesMatch": true,
+    "fired": true
+   },
+   "R2": {
+    "challenge": "AuditSameStatement",
+    "planted": {
+     "statementIsTheReleasesByteForByte": true,
+     "configDiffersOnlyInTheChallengeModuleAndClassicalChoice": true,
+     "asRegistered": true
+    },
+    "census": "census bytes match; nanoda off; permitted axioms ['propext', 'Quot.sound']",
+    "comparatorExit": 1,
+    "comparatorSays": "uncaught exception: Illegal axiom detected: 'Classical.choice'",
+    "mustBeRefused": true,
+    "refused": true,
+    "challengeIsAsRegistered": true,
+    "censusBytesMatch": true,
+    "fired": true
+   },
+   "everyRequiredControlFired": true,
+   "theCensusStep": "the pod's census step printed \"census bytes match\" for all three challenges; no challenge with changed bytes was sent through it on the pod, so its refusal was not exercised there. This writer re-does the comparison on the pinned bytes and its rule is tested on changed facts (ruleControls)."
+  },
+  "F": {
+   "what": "A statement reading, by hand, written to corpus/smooth-poincare/reading.md: SmoothConjectureFor against Mathlib's own ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere at d13f23b7 (T2, ChartedSpace, IsManifold (𝓡 n) ∞, ≃ₕ, ≃ₘ⟮𝓡 n, 𝓡 n⟯, the universe), and the witness's definition OAI.Yamabe.ExoticFourSphere.",
+   "byHand": true,
+   "decidedByAMachine": false,
+   "file": "corpus/smooth-poincare/reading.md",
+   "sha256": "fe36c5279581e3648d50d31f5e248f14c2e583a3228c2d60767f9822fe58a071",
+   "writtenLine": "Written 2026-12-08 at about 12:36 UTC, before any run of the proof here.",
+   "namesEachRegisteredItem": {
+    "T2": true,
+    "ChartedSpace": true,
+    "IsManifold (𝓡 n) ∞": true,
+    "≃ₕ": true,
+    "≃ₘ⟮𝓡 n, 𝓡 n⟯": true,
+    "the universe": true,
+    "Mathlib's ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere": true,
+    "the witness's definition OAI.Yamabe.ExoticFourSphere": true
+   },
+   "conclusion": "The statement is the smooth 4-dimensional Poincaré conjecture as usually stated, in a form a little stronger than Mathlib's (Hausdorff, every universe). The witness is an exotic 4-sphere in the usual sense. I found no loophole in the statement. Whether the proof holds is lane K's question.",
+   "outcome": "READ: one reading by hand, written before the run; it names every item the pre-registration lists; its conclusion is quoted, and it is a reading, not a certificate"
+  }
+ },
+ "expectations": [
+  {
+   "statement": "the release's build and Comparator finish on the pod",
+   "probability": 0.85,
+   "outcome": true
+  },
+  {
+   "statement": "Lean's kernel accepts",
+   "probability": 0.9,
+   "outcome": true
+  },
+  {
+   "statement": "nanoda accepts (given the export finishes)",
+   "probability": 0.75,
+   "outcome": true
+  },
+  {
+   "statement": "the axioms are exactly propext, Quot.sound and Classical.choice",
+   "probability": 0.9,
+   "outcome": true
+  },
+  {
+   "statement": "R1 refused",
+   "probability": 0.97,
+   "outcome": true
+  },
+  {
+   "statement": "R2 refused",
+   "probability": 0.9,
+   "outcome": true
+  },
+  {
+   "statement": "spend under US$ 5",
+   "probability": 0.7,
+   "outcome": true
+  }
+ ],
+ "run": {
+  "pod": "runpod-83hn5yx59sl983",
+  "registeredAs": "One RunPod CPU pod (cpu5g: 16 vCPU, 64 GB, US$ 0.736 an hour), tools/runpod-smooth-poincare.sh downloaded at a fixed commit of this repository; the pod holds no credential. Ceiling US$ 10 (the operator's); a wall cap of 8 hours for the whole pod.",
+  "machineAsThePodReports": "16 vCPU, 125 GB RAM, 150G free; landlock: unreadable",
+  "auditCommitThePodFetchedFrom": "98e9dac69dbcf9202d40609ee7c1f09c04c0e000",
+  "started": "2026-12-08T12:50:55Z",
+  "done": "2026-12-08T13:28:52Z",
+  "elapsedSeconds": 2277,
+  "wallCapHours": 8,
+  "phase": "complete",
+  "challenges": [
+   {
+    "name": "SmoothPoincare",
+    "origin": "the release (lean/ComparatorChallenges/SmoothPoincare.{lean,json})",
+    "exit": 0,
+    "seconds": 1390,
+    "okay": true,
+    "kernelLines": [
+     "Lean default kernel accepts the solution",
+     "nanoda kernel accepts the solution"
+    ],
+    "comparatorSays": null,
+    "ranNanoda": true,
+    "census": {
+     "line": "census bytes match; nanoda on; permitted axioms ['propext', 'Quot.sound', 'Classical.choice']",
+     "bytesMatch": true,
+     "nanoda": "on",
+     "permittedAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ]
+    },
+    "sharedRule": {
+     "word": "CERTIFIED",
+     "why": "Comparator exit 0; nanoda and Lean's kernel both accept"
+    }
+   },
+   {
+    "name": "AuditPlantedFive",
+    "origin": "this audit, corpus/smooth-poincare/planted/ (red control R1)",
+    "exit": 1,
+    "seconds": 113,
+    "okay": false,
+    "kernelLines": [],
+    "comparatorSays": "uncaught exception: Challenge and solution theorem statement do not match: 'OAI.Geometry.SmoothPoincare.smooth_dimension_four_false'",
+    "ranNanoda": false,
+    "census": {
+     "line": "census bytes match; nanoda off; permitted axioms ['propext', 'Quot.sound', 'Classical.choice']",
+     "bytesMatch": true,
+     "nanoda": "off",
+     "permittedAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ]
+    },
+    "sharedRule": {
+     "word": "REFUTED?",
+     "stage": "comparator",
+     "why": "uncaught exception: Challenge and solution theorem statement do not match: 'OAI.Geometry.SmoothPoincare.smooth_dimension_four_false'"
+    }
+   },
+   {
+    "name": "AuditSameStatement",
+    "origin": "this audit, corpus/smooth-poincare/planted/ (red control R2): the release's statement byte for byte, with Classical.choice removed from the permitted axioms",
+    "exit": 1,
+    "seconds": 114,
+    "okay": false,
+    "kernelLines": [],
+    "comparatorSays": "uncaught exception: Illegal axiom detected: 'Classical.choice'",
+    "ranNanoda": false,
+    "census": {
+     "line": "census bytes match; nanoda off; permitted axioms ['propext', 'Quot.sound']",
+     "bytesMatch": true,
+     "nanoda": "off",
+     "permittedAxioms": [
+      "propext",
+      "Quot.sound"
+     ]
+    },
+    "sharedRule": {
+     "word": "REFUTED?",
+     "stage": "comparator",
+     "why": "uncaught exception: Illegal axiom detected: 'Classical.choice'"
+    }
+   }
+  ],
+  "tools": {
+   "lean": {
+    "line": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "isThePinnedToolchain": true
+   },
+   "lean4export": {
+    "pin": "076e8e57707e813375e8f9da8bf989799ace9680",
+    "echoedByTheRun": "076e8e57707e813375e8f9da8bf989799ace9680",
+    "same": true
+   },
+   "comparator": {
+    "pin": "d03acab154d269c06e60e4de7e4cc85deebff94b",
+    "echoedByTheRun": null,
+    "note": "the run prints no Comparator revision; the pod script checks the pin out under bash -e and stops if that fails"
+   },
+   "landrun": {
+    "pin": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "echoedByTheRun": null,
+    "note": "not echoed by the run; checked out by the pod script"
+   },
+   "nanoda": {
+    "pin": "3a2407216ee84a75f9e1aead6803d0578be06ae7",
+    "build": "issue44-stack1g",
+    "buildIsThePreRegisteredOne": true,
+    "issue44PatchSha256": "3939d228619a28d7437bad82c1d41fe1fd4597a7ea55b849840c0f7caa7d0ee5",
+    "issue44PatchIsTheOneThePodScriptPins": true,
+    "diffAsBuilt": {
+     "file": "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/_nanoda.patch",
+     "endsWithTheIssue44PatchByteForByte": true,
+     "otherChangedLines": [
+      "-pub(crate) const STACK_SIZE: usize = 16_777_216;",
+      "+pub(crate) const STACK_SIZE: usize = 1_073_741_824;"
+     ],
+     "isTheStackLineAndThePatchOnly": true
+    }
+   }
+  },
+  "build": {
+   "mathlibCache": {
+    "filesDecompressedDuringLakeUpdate": 8908,
+    "filesAlreadyDecompressedAtCacheGet": 8908
+   },
+   "modulesBuiltOnThePod": {
+    "OAI": 2545,
+    "Mathlib": 0,
+    "other": [
+     "ComparatorChallenges.SmoothPoincare"
+    ]
+   },
+   "packagesLakeReportsWithLocalChanges": [
+    "PrimeNumberTheoremAnd",
+    "HexBareiss",
+    "lemmata",
+    "cslib",
+    "complexitylib",
+    "belyi",
+    "formal-schemes",
+    "elliptic-curves",
+    "tempered-fundamental-groups",
+    "oka",
+    "orbicurve-cores",
+    "pi1",
+    "heights",
+    "genl",
+    "tate-curves-theta",
+    "iut",
+    "gromov",
+    "SphereEversion",
+    "schoenflies-lean",
+    "ClassFieldTheory",
+    "AINTLIB",
+    "AbsorptionCutoff",
+    "StrongPNT",
+    "carleson",
+    "rellich-kondrachov",
+    "Zeta3Irrational",
+    "fixed-point-theorems"
+   ],
+   "mathlibAmongThem": false,
+   "note": "the release's lakefile applies its own compatibility patches to dependencies (the pre-registration counted 27, Mathlib not among them); Lake reports 27 packages with local changes"
+  },
+  "sandbox": {
+   "lsmListThePodCouldRead": "",
+   "note": "env.txt's \"landlock:\" line is the kernel's LSM list; it is empty and _status.json says unreadable, so whether landrun's Landlock isolation was in force on the pod is not known"
+  },
+  "filesAtThePodsCommit": {
+   "commit": "98e9dac69dbcf9202d40609ee7c1f09c04c0e000",
+   "fetchedByThePod": [
+    {
+     "file": "tools/runpod-smooth-poincare.sh",
+     "sha256AtThatCommit": "b30d6d3b0bc8580a49858a5481e225033b06b3b7565a78b40aa9cdda5444c478",
+     "sameAsOnDisk": true
+    },
+    {
+     "file": "tools/openai-math-kernel-result.py",
+     "sha256AtThatCommit": "6f560a3bb1a0692055bf4f66f2d202611fa6687487e093509827a78ae46c6255",
+     "sameAsOnDisk": true
+    },
+    {
+     "file": "corpus/openai-math/nanoda/issue44.patch",
+     "sha256AtThatCommit": "3939d228619a28d7437bad82c1d41fe1fd4597a7ea55b849840c0f7caa7d0ee5",
+     "sameAsOnDisk": true
+    },
+    {
+     "file": "corpus/smooth-poincare/release.json",
+     "sha256AtThatCommit": "d4933ff93115b569634edf16818cc450ee8883c65a087a30e21d7d23bde73ccb",
+     "sameAsOnDisk": true
+    },
+    {
+     "file": "corpus/smooth-poincare/planted/AuditPlantedFive.lean",
+     "sha256AtThatCommit": "c12e976be0066624f9c2477cd9eb092f50150a8bb271e8f8d0b02e1b81fc6c31",
+     "sameAsOnDisk": true
+    },
+    {
+     "file": "corpus/smooth-poincare/planted/AuditPlantedFive.json",
+     "sha256AtThatCommit": "7227b6d8b6c76982e9bcabeefb8fe130e958860e73ec76480e1e9a65b51bad9f",
+     "sameAsOnDisk": true
+    },
+    {
+     "file": "corpus/smooth-poincare/planted/AuditSameStatement.lean",
+     "sha256AtThatCommit": "4d225bf90f2a537dea6251463f1545e423ca1bb40525828a15451dc45a2a8822",
+     "sameAsOnDisk": true
+    },
+    {
+     "file": "corpus/smooth-poincare/planted/AuditSameStatement.json",
+     "sha256AtThatCommit": "582b293c73d8c77d2eb8e7d1ab76fb5853877b18f914a57c7d9323175fb4eb6a",
+     "sameAsOnDisk": true
+    },
+    {
+     "file": "corpus/smooth-poincare/planted/AuditAxioms.lean",
+     "sha256AtThatCommit": "c3f107bd341de4966ce6817365c1a9d800e3485ff3bf135d7385453831a47cb5",
+     "sameAsOnDisk": true
+    }
+   ],
+   "committedBeforeTheRun": [
+    {
+     "file": "corpus/smooth-poincare/preregistration.json",
+     "sha256AtThatCommit": "7f60e880060b5851f5c1451e5209058c41571af4092290620878bd60b49529ca",
+     "sameAsOnDisk": true
+    },
+    {
+     "file": "corpus/smooth-poincare/reading.md",
+     "sha256AtThatCommit": "fe36c5279581e3648d50d31f5e248f14c2e583a3228c2d60767f9822fe58a071",
+     "sameAsOnDisk": true
+    }
+   ]
+  },
+  "logs": {
+   "listedAndVerified": [
+    "AuditPlantedFive/comparator.err",
+    "AuditPlantedFive/comparator.log",
+    "AuditSameStatement/comparator.err",
+    "AuditSameStatement/comparator.log",
+    "SmoothPoincare/comparator.err",
+    "SmoothPoincare/comparator.log",
+    "_cache.log",
+    "_lake-update.log",
+    "_tools-comparator.log"
+   ],
+   "ownLineInTheList": "cb542b569199748cb1b0aee94084e89e01bdca16e3b7bf23016336bfb5a402aa",
+   "ownLineNote": "logs/SHA256SUMS lists a sha256 for itself that is not the sha256 of the file (ab07fc940d59ac5c12d41af4c0ffb91e7eb2caabf7a9d67922a0e5bf39f0ebb5); no file can carry its own hash, and the line is not checked"
+  },
+  "reportedByTheSession": {
+   "note": "not in the run's files and not re-derived by --check: two readings of the RunPod account",
+   "podCreated": "2026-12-08T12:50:23Z",
+   "podDeleted": "after the import, in the same session",
+   "spendUSD": "0.53",
+   "ceilingUSD": "10.00",
+   "byTheProvidersBilling": {
+    "read": "from the provider's billing history and pod list, shortly before 2026-12-08T14:35:32Z",
+    "by": "the session that wrote this record",
+    "hours": [
+     {
+      "hour": "2026-12-08T12:00:00Z",
+      "timeBilledMs": 447126,
+      "totalAmount": 0.09314853616524488
+     },
+     {
+      "hour": "2026-12-08T13:00:00Z",
+      "timeBilledMs": 2086773,
+      "totalAmount": 0.4370458188932389
+     }
+    ],
+    "cpuAmount": 0.5180415771901608,
+    "diskAmount": 0.012152777868323028,
+    "totalAmount": 0.5301943550584838,
+    "diskSpaceBilledGb": 150,
+    "secondsBilled": 2534,
+    "cpuRateUSDPerHour": "0.736",
+    "registeredRateUSDPerHour": "0.736",
+    "rateIsTheRegisteredOne": true,
+    "podsInTheAccountAfterwards": 0,
+    "balanceAfterwardsUSD": "59.58"
+   },
+   "byAccountBalance": {
+    "by": "the session that ran the pod",
+    "balanceBeforeUSD": "60.11",
+    "balanceAfterUSD": "59.64",
+    "differenceUSD": "0.47",
+    "note": "the billing history gives US$ 0.53 and the balance read after it is 59.58, which is 60.11 less the billed total: the 59.64 reading was taken before the provider had billed all of the pod's time (inferred from these numbers, not observed)"
+   }
+  }
+ },
+ "censusOnThisMachine": [
+  {
+   "what": "the release's statement has the sha256 that the pre-registration and release.json pin",
+   "holds": true,
+   "seen": "4d225bf90f2a537dea6251463f1545e423ca1bb40525828a15451dc45a2a8822"
+  },
+  {
+   "what": "the release's Comparator config has the sha256 that the pre-registration and release.json pin",
+   "holds": true,
+   "seen": "bf2f83528425d6c2919d3ac4679e009a8bea0f13a29d701456c86acda8fee922"
+  },
+  {
+   "what": "the two planted challenges and the axiom file have the sha256 release.json pins",
+   "holds": true
+  },
+  {
+   "what": "one commit throughout: the pre-registration, release.json, the pod script and every openai/math file in PROVENANCE.json",
+   "holds": true,
+   "seen": "231fff3d84657fd4e36282e32c099d048bbe6b68"
+  },
+  {
+   "what": "one Lean toolchain: the pre-registration, release.json, the pod script and the release's lean-toolchain file",
+   "holds": true,
+   "seen": "leanprover/lean4:v4.34.1"
+  },
+  {
+   "what": "release.json lists the revisions of the release's lake-manifest.json, package for package, and Mathlib at the pre-registered revision",
+   "holds": true,
+   "seen": {
+    "packages": 59,
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+   }
+  },
+  {
+   "what": "the release's statement file imports Mathlib and nothing else",
+   "holds": true
+  },
+  {
+   "what": "the release's config names the one theorem, no definition holes, the three standard axioms, and sets enable_nanoda false",
+   "holds": true
+  },
+  {
+   "what": "the pod script pins the tools the pre-registration names (Comparator, lean4export, landrun, nanoda_lib)",
+   "holds": true
+  },
+  {
+   "what": "SmoothPoincare: the pod's census prints the config's permitted axioms and the nanoda setting release.json asks for",
+   "holds": true,
+   "seen": "census bytes match; nanoda on; permitted axioms ['propext', 'Quot.sound', 'Classical.choice']"
+  },
+  {
+   "what": "AuditPlantedFive: the pod's census prints the config's permitted axioms and the nanoda setting release.json asks for",
+   "holds": true,
+   "seen": "census bytes match; nanoda off; permitted axioms ['propext', 'Quot.sound', 'Classical.choice']"
+  },
+  {
+   "what": "AuditSameStatement: the pod's census prints the config's permitted axioms and the nanoda setting release.json asks for",
+   "holds": true,
+   "seen": "census bytes match; nanoda off; permitted axioms ['propext', 'Quot.sound']"
+  },
+  {
+   "what": "the tools as the run reports them: Lean at the pinned toolchain, lean4export at its pin, nanoda built as pre-registered (pin, nanoda_lib#44 patch, 1 GiB stack), the patch the pod script pins",
+   "holds": true
+  },
+  {
+   "what": "the three challenges ran in one environment (their env.txt agree)",
+   "holds": true
+  },
+  {
+   "what": "the files the pod fetched are, at the commit it fetched them from, the bytes pinned here",
+   "holds": true,
+   "seen": "98e9dac69dbcf9202d40609ee7c1f09c04c0e000"
+  },
+  {
+   "what": "the release's tracked lean/ tree was unchanged after lake update (_release-changes.txt is empty)",
+   "holds": true
+  },
+  {
+   "what": "the pre-registration and the reading precede the run: the registration time is before the pod's start, and both files are, at the commit the pod fetched its script from, the bytes pinned here",
+   "holds": true,
+   "seen": {
+    "registered": "2026-12-08T12:35:00Z",
+    "podStarted": "2026-12-08T12:50:55Z"
+   }
+  }
+ ],
+ "ruleControls": {
+  "note": "controls on this writer's rule, run at every write and check. They start from a fixture (the facts of an accepted run as Comparator prints them), not from this run; each changes the fixture in memory and the rule must give the stated word. They are not the pre-registration's red controls, which are lane R.",
+  "controls": [
+   {
+    "fixtureChangedInMemory": "nothing: the fixture as it is, an accepted run with both controls refused",
+    "theRuleMustGive": "lane K is CERTIFIED, R1 and R2 fired, the axioms are exactly the permitted three",
+    "itGave": {
+     "K": "CERTIFIED",
+     "stage": null,
+     "R1Fired": true,
+     "R2Fired": true,
+     "axiomsExactlyThePermittedThree": true
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "Comparator rejects the release's challenge with a statement mismatch",
+    "theRuleMustGive": "lane K is NOT ACCEPTED",
+    "itGave": {
+     "K": "NOT ACCEPTED",
+     "stage": null,
+     "R1Fired": true,
+     "R2Fired": true,
+     "axiomsExactlyThePermittedThree": true
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "a kernel rejects the solution",
+    "theRuleMustGive": "lane K is NOT ACCEPTED",
+    "itGave": {
+     "K": "NOT ACCEPTED",
+     "stage": null,
+     "R1Fired": true,
+     "R2Fired": true,
+     "axiomsExactlyThePermittedThree": true
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "nanoda prints no acceptance and Lean's kernel does",
+    "theRuleMustGive": "lane K is CERTIFIED by one kernel and REFUSED (resources) for the second",
+    "itGave": {
+     "K": "CERTIFIED by one kernel and REFUSED (resources) for the second",
+     "stage": null,
+     "R1Fired": true,
+     "R2Fired": true,
+     "axiomsExactlyThePermittedThree": true
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "the release's challenge is killed during the replay (exit 137, no kernel line, no okay)",
+    "theRuleMustGive": "lane K is REFUSED (resources), at the export or replay",
+    "itGave": {
+     "K": "REFUSED (resources)",
+     "stage": "export or replay",
+     "R1Fired": true,
+     "R2Fired": true,
+     "axiomsExactlyThePermittedThree": true
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "the release's challenge dies in the build (exit 1, no export)",
+    "theRuleMustGive": "lane K is REFUSED (resources), at the build",
+    "itGave": {
+     "K": "REFUSED (resources)",
+     "stage": "build",
+     "R1Fired": true,
+     "R2Fired": true,
+     "axiomsExactlyThePermittedThree": true
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "R1 is accepted (the planted statement goes through)",
+    "theRuleMustGive": "R1 did not fire and lane K is REFUSED",
+    "itGave": {
+     "K": "REFUSED",
+     "stage": null,
+     "R1Fired": false,
+     "R2Fired": true,
+     "axiomsExactlyThePermittedThree": true
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "R1 fails for another reason than the statement (a build error, exit 1)",
+    "theRuleMustGive": "R1 did not fire and lane K is REFUSED",
+    "itGave": {
+     "K": "REFUSED",
+     "stage": null,
+     "R1Fired": false,
+     "R2Fired": true,
+     "axiomsExactlyThePermittedThree": true
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "the planted R1 statement is not the registered one",
+    "theRuleMustGive": "R1 did not fire and lane K is REFUSED",
+    "itGave": {
+     "K": "REFUSED",
+     "stage": null,
+     "R1Fired": false,
+     "R2Fired": true,
+     "axiomsExactlyThePermittedThree": true
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "the pod's census reports different bytes for the release's challenge",
+    "theRuleMustGive": "lane K is REFUSED",
+    "itGave": {
+     "K": "REFUSED",
+     "stage": null,
+     "R1Fired": true,
+     "R2Fired": true,
+     "axiomsExactlyThePermittedThree": true
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "a pinned hash does not match on this machine",
+    "theRuleMustGive": "lane K is REFUSED",
+    "itGave": {
+     "K": "REFUSED",
+     "stage": null,
+     "R1Fired": true,
+     "R2Fired": true,
+     "axiomsExactlyThePermittedThree": true
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "the census says nanoda was off for the release's challenge",
+    "theRuleMustGive": "lane K is REFUSED",
+    "itGave": {
+     "K": "REFUSED",
+     "stage": null,
+     "R1Fired": true,
+     "R2Fired": true,
+     "axiomsExactlyThePermittedThree": true
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "the run is longer than the wall cap",
+    "theRuleMustGive": "lane K is REFUSED (resources), naming the wall cap",
+    "itGave": {
+     "K": "REFUSED (resources)",
+     "stage": "the wall cap",
+     "R1Fired": true,
+     "R2Fired": true,
+     "axiomsExactlyThePermittedThree": true
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "Lean prints a fourth axiom (sorryAx)",
+    "theRuleMustGive": "lane A does not report exactly the permitted three",
+    "itGave": {
+     "K": "CERTIFIED",
+     "stage": null,
+     "R1Fired": true,
+     "R2Fired": true,
+     "axiomsExactlyThePermittedThree": false
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "R2 is accepted although the census prints Classical.choice",
+    "theRuleMustGive": "R2 must be refused and did not fire",
+    "itGave": {
+     "K": "CERTIFIED",
+     "stage": null,
+     "R1Fired": true,
+     "R2Fired": false,
+     "axiomsExactlyThePermittedThree": true
+    },
+    "fired": true
+   },
+   {
+    "fixtureChangedInMemory": "the census prints no Classical.choice and R2 is accepted",
+    "theRuleMustGive": "R2 is not required and is recorded as not required",
+    "itGave": {
+     "K": "CERTIFIED",
+     "stage": null,
+     "R1Fired": true,
+     "R2Fired": null,
+     "axiomsExactlyThePermittedThree": false
+    },
+    "fired": true
+   }
+  ]
+ },
+ "notDecided": [
+  "The mathematics of the six accompanying manuscripts (prose), and whether the Lean proof follows them (the release says it does not). A kernel acceptance says the Lean theorem follows from Mathlib's definitions and the three axioms; what the theorem means is lane F's reading.",
+  "The mathematics is not re-proved or read for sense: the proof is replayed, which says the Lean proof term checks against the statement under Mathlib's definitions and the three axioms.",
+  "One run on one machine; the acceptance was not repeated.",
+  "Kernels and checkers not run: no third checker (lean4lean, for one) and no lean4checker --fresh, which the scouting row had named as a next step and the pre-registration did not take up.",
+  "Mathlib was not rebuilt from source on the pod: its compiled files came from Mathlib's cache, and the pod built the release's own modules. What the kernels replay is the export lean4export makes of the theorem and what it depends on; the export was not kept and was not inspected here.",
+  "nanoda here is nanoda_lib at its pin with a third party's patch (ammkrn/nanoda_lib#44) and a 1 GiB stack, as pre-registered: that patch is part of what is trusted.",
+  "Comparator's and landrun's revisions are the pod script's pins; the run does not echo them. Whether the Landlock sandbox was in force is not known (see run.sandbox).",
+  "The challenge is the release's own file. It imports Mathlib only, and no challenge was written here from Mathlib alone. The statement was read against Mathlib's form, not against formal-conjectures' statement, from which the file says it is adapted.",
+  "Lane F is one reading by hand by the session that ran the lane; no second reader. Its summary line calls the statement \"a little stronger than Mathlib's\": read with its second section, the stronger one is the theorem proved (it needs a Hausdorff witness, in every universe); the conjecture it refutes carries the extra hypothesis and is the weaker one.",
+  "The checkers are as old as their pins. Lean is 4.34.1, the release's toolchain. nanoda_lib is at its pre-registered commit of 22 September 2026; on 8 December 2026 its upstream stood 39 commits ahead (11 October to 30 November 2026, the latest a fix that requires auxiliary constructors to be unique when nested inductive types are checked), and the replay was not repeated on a current nanoda. The standalone Comparator used here is archived upstream: its README says it was merged into Lean 4.35.0 (published 12 October 2026) as lake comparator, which this release's toolchain predates.",
+  "The release's lakefile patches dependencies before the build (27 packages carry local changes on the pod; Mathlib is not one). The patches were not read here."
+ ],
+ "notRun": "Nothing of the claimant's runs on this Mac. On the pod, Lake runs the release's lakefile (which clones the dependencies and applies the release's own compatibility patches to 27 of them; Mathlib is not patched) and builds the release's Lean, as in the openai/math audit's lane K.",
+ "replayCommand": "node tools/record-smooth-poincare.js --check",
+ "pins": {
+  "corpus/smooth-poincare/preregistration.json": "7f60e880060b5851f5c1451e5209058c41571af4092290620878bd60b49529ca",
+  "corpus/smooth-poincare/release.json": "d4933ff93115b569634edf16818cc450ee8883c65a087a30e21d7d23bde73ccb",
+  "corpus/smooth-poincare/PROVENANCE.json": "4d2e7a5678c6697676425f7406e065ced287f580238af327a8c4b4409ad8611d",
+  "corpus/smooth-poincare/reading.md": "fe36c5279581e3648d50d31f5e248f14c2e583a3228c2d60767f9822fe58a071",
+  "corpus/smooth-poincare/sources/SmoothPoincare.lean": "4d225bf90f2a537dea6251463f1545e423ca1bb40525828a15451dc45a2a8822",
+  "corpus/smooth-poincare/sources/SmoothPoincare.json": "bf2f83528425d6c2919d3ac4679e009a8bea0f13a29d701456c86acda8fee922",
+  "corpus/smooth-poincare/sources/solution.lean": "d909326c381f58e9dc98af149c671a64337ceb4c81608723654e8d20929b147a",
+  "corpus/smooth-poincare/sources/ExoticSphere.lean": "530ef4a8c2616f5a80ba5dd709fb3aa035848b1a5f39badd5094c94f98de412f",
+  "corpus/smooth-poincare/sources/FourSphere.lean": "d96c74d7fa6eeeeedc76a894c37a7c466f350995e4c9149f7a85e7ed17c5b20a",
+  "corpus/smooth-poincare/sources/lake-manifest.json": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
+  "corpus/smooth-poincare/sources/lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+  "corpus/smooth-poincare/sources/lakefile.lean": "ee45fe3b2f1ecf8fbdb0513b00fc6ed9195a612db9327cd76fc9b792de63190f",
+  "corpus/smooth-poincare/sources/381.md": "9eb15c9142145f468c8cb1c55a0bc488ce0315aac3bacda8e0bc0d06045350f9",
+  "corpus/smooth-poincare/sources/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "corpus/smooth-poincare/sources/mathlib-PoincareConjecture.lean": "05da54540c28a513ae5cfb32f78ef80c32cb3db6411a879f14f6a8172de245e4",
+  "corpus/smooth-poincare/planted/AuditAxioms.lean": "c3f107bd341de4966ce6817365c1a9d800e3485ff3bf135d7385453831a47cb5",
+  "corpus/smooth-poincare/planted/AuditPlantedFive.json": "7227b6d8b6c76982e9bcabeefb8fe130e958860e73ec76480e1e9a65b51bad9f",
+  "corpus/smooth-poincare/planted/AuditPlantedFive.lean": "c12e976be0066624f9c2477cd9eb092f50150a8bb271e8f8d0b02e1b81fc6c31",
+  "corpus/smooth-poincare/planted/AuditSameStatement.json": "582b293c73d8c77d2eb8e7d1ab76fb5853877b18f914a57c7d9323175fb4eb6a",
+  "corpus/smooth-poincare/planted/AuditSameStatement.lean": "4d225bf90f2a537dea6251463f1545e423ca1bb40525828a15451dc45a2a8822",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/AuditPlantedFive/census.txt": "19b0d95941ac4cb005875f968bb68c2b1bd4973227d8a7f363bea5c1ca510859",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/AuditPlantedFive/env.txt": "cf704549c995f365576f7f619288d145bc358459bf3f81eacd9bd0c1bf3820ea",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/AuditPlantedFive/exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/AuditPlantedFive/result.json": "bb2e1100cfab34658ebc133b6243c5257b82102e26bb1825492945bc23fc3636",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/AuditPlantedFive/seconds.txt": "6df9d0a6ea8e120e383e708daf48c33d8f6d0f79b42bfc2a0fefbb2d092cadee",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/AuditSameStatement/census.txt": "ee02397b5f8a39dfbae8144e882a53558900b272281883d0ecf99678752affe8",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/AuditSameStatement/env.txt": "cf704549c995f365576f7f619288d145bc358459bf3f81eacd9bd0c1bf3820ea",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/AuditSameStatement/exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/AuditSameStatement/result.json": "5e56fdbb2a12003cd692905964a8ef20d9022a8b4c2dc1b82e51bd9eb216a73d",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/AuditSameStatement/seconds.txt": "e15cb49f231c64265cbcf05790aa5291ab7ee9f2efc092fbcafea2d58e5f83a8",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/SmoothPoincare/census.txt": "42527ba23647d97b698943cc6f31b5d006d73a513efac56f193c40aab37f9e5b",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/SmoothPoincare/env.txt": "cf704549c995f365576f7f619288d145bc358459bf3f81eacd9bd0c1bf3820ea",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/SmoothPoincare/exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/SmoothPoincare/result.json": "e5b57827a042ec648935dd9eb53358d2f8bfdf3c853d86466f4504b408c58f50",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/SmoothPoincare/seconds.txt": "d07f04165ccc36704b36299e3618188d72768fc3356792cc96bb11e3d4cc5f5f",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/_axioms/axioms.err": "deca6107efb9c357abb6156c186d8db1ae724918a2bca06a58b90fdc102ba9cd",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/_axioms/axioms.log": "c68529d01e1feb4edf969763a101680a147dd67be07a8e1a32d05320704c49f6",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/_axioms/exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/_axioms/seconds.txt": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/_done": "f343ce021a2b0cb79b7ebce0969e0b3f844a090015923bbcecdf714eec9c90d1",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/_nanoda.patch": "53aad55db796330fdbcd7a75f54acd2249b124c21c6473663c0c556322de3780",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/_release-changes.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/_status.json": "161e7d71d807750e7e85993edfce3918614e1135dff883ad7431c9e1f16f71de",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/logs/AuditPlantedFive/comparator.err": "335ebb45315d63ebf2d77baf6a734d479f75aab9751d958daff8a4ed9e17f588",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/logs/AuditPlantedFive/comparator.log": "b4a72ceda6193df9f0b5f91d3bd59d7e97e5a158832aa0d00f145868599607de",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/logs/AuditSameStatement/comparator.err": "a4523eebc50d5a2b3e2fbc6a11cea9683065c933346d19a59d9a737f6c81baec",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/logs/AuditSameStatement/comparator.log": "36eda1229a10222b53d93547c2dc9b267f7b534f79503e61663645987d6390ce",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/logs/SHA256SUMS": "ab07fc940d59ac5c12d41af4c0ffb91e7eb2caabf7a9d67922a0e5bf39f0ebb5",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/logs/SmoothPoincare/comparator.err": "014b105bddd31c5764a3a9a418d688625da31d2141293c55ae275de07380ae07",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/logs/SmoothPoincare/comparator.log": "1af7fb902784e7491b960b4a8b3f683387e3aa3ff228fcc459789cbaf5d60721",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/logs/_cache.log": "6440a52c0c7df91a3f79470ed34e3964472d4735d3d61a42c9f917cd823d03f6",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/logs/_lake-update.log": "ab8714a33e4f4c4d3996ed1fa4e5637e3afc1584a933d96713d5fb993bb96327",
+  "corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/logs/_tools-comparator.log": "891f944024131e532ff24e934465a7920563e424cb3564fdb589240fa774001a",
+  "tools/runpod-smooth-poincare.sh": "b30d6d3b0bc8580a49858a5481e225033b06b3b7565a78b40aa9cdda5444c478",
+  "corpus/openai-math/nanoda/issue44.patch": "3939d228619a28d7437bad82c1d41fe1fd4597a7ea55b849840c0f7caa7d0ee5",
+  "tools/openai-math-kernel-result.py": "6f560a3bb1a0692055bf4f66f2d202611fa6687487e093509827a78ae46c6255",
+  "tools/import-runpod-smooth-poincare.js": "7a85fec0b98a01e3a621399f8f9f9a70640f71fd6338420fa07a35319288bd43",
+  "tools/comparator-verdict.js": "c179c31373100a816248fecebd0d1e929ef150bbb61670c7ab5a18022c2df87c",
+  "tools/record-smooth-poincare.js": "da5c90b32e7e11053dc9132f62ab473cdf16ab2a2a600b3b2d2ef73db744b691"
+ }
+}

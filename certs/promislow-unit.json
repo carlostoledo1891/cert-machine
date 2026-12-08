@@ -1,0 +1,1971 @@
+{
+ "what": "An exact check of the finite facts behind the claim that the unit conjecture fails over the integers (O'Neill and Astra, 27 November 2026: a non-trivial unit of Z[P], P the Promislow group): the word, the three letters, the twelve congruences of Lemma 9, the two extreme coefficients and the images modulo 17 and in F_27, each decided in exact integers by two deciders that share no code. Written by tools/record-promislow-unit.js.",
+ "claim": "Charles O'Neill and Astra, 'The unit conjecture fails for integral group rings' (27 November 2026), github.com/charlieoneill11/maths-releases, promislow-units/, commit df499d7f102b99d02b0d596fc01eeff966f0b902 (MIT): there are u, v in Z[P] with uv = vu = 1 and u != ±g for every g in P, with u = [[[W1, W2], W1], W1], W1 = [A1, B], W2 = [A2, B], [X, Y] = X Y X^-1 Y^-1, and A1, A2, B the letters of Section 3.",
+ "sources": "corpus/promislow-unit/sources/ (the paper's PDF and LaTeX, the README, the certificate integral-pair.json, the Lean statement and audit files, the licence), each with its path and sha256 in corpus/promislow-unit/PROVENANCE.json. The certificate's sha256 is f55475af6d5f7436818fff52c19167152d9cdc41f4abfb4cc3fff949beb6cbcc.",
+ "certificateSha256": "f55475af6d5f7436818fff52c19167152d9cdc41f4abfb4cc3fff949beb6cbcc",
+ "preregistered": "2026-12-08T12:42:00Z",
+ "amendedBy": [
+  "A1.1"
+ ],
+ "verdictRule": "Each decided item: CERTIFIED when deciders A and B agree that it holds and every red control fired; REFUTED with the failing value when both agree it fails; REFUSED when they disagree, a control does not fire, or a cap is met (one hour per decider). The claim as a whole is reported as: the finite inputs of the proof CERTIFIED (or not), with the algebraic steps read.",
+ "model": "P in normal form x^i y^j z^k r, r in {1, a, b, ab}, x = a^2, y = b^2, z = (ab)^2, with the multiplication taken from the paper's faithful affine action on R^3 (a: diag(1,-1,-1) + (1,1,0); b: diag(-1,1,-1) + (0,1,1)); each decider derives the products itself from that action. Z[P] elements are finite integer combinations; the letters are built from Section 3 (vertices, P_m, Q_m, E(c), phases, N+, N-) and the certificate's vertices and phases are compared with Section 3's.",
+ "deciders": {
+  "A": "instruments/promislow/decide.py, Python standard library, exact integers, written in the main session from the paper's text",
+  "B": "instruments/promislow/decide.mjs, Node.js, BigInt, written by a clean-room agent from this pre-registration and the paper's text only, without reading decider A"
+ },
+ "verdicts": {
+  "certified": 5,
+  "refuted": 0,
+  "refused": 0,
+  "byItem": {
+   "D1": "CERTIFIED",
+   "D2": "CERTIFIED",
+   "D3": "CERTIFIED",
+   "D4": "CERTIFIED",
+   "D5": "CERTIFIED"
+  },
+  "standing": "under the pre-registration as amended by A1.1, which was written after the results (corpus/promislow-unit/amendments.json says in what order)",
+  "underThePreRegistrationAsSealed": {
+   "control2FiredAsWorded": false,
+   "byItem": {
+    "D1": "REFUSED",
+    "D2": "REFUSED",
+    "D3": "REFUSED",
+    "D4": "REFUSED",
+    "D5": "REFUSED"
+   },
+   "kind": "control",
+   "why": "control 2 as worded did not fire in either decider (N+ N- = F^8 held with both built from the changed phases), and the registered rule gives REFUSED when a control does not fire; the items themselves were decided and agree"
+  }
+ },
+ "claimAsAWhole": "the finite inputs of the proof CERTIFIED (D1 to D5), with the algebraic steps read, not computed: Lemmas 7 and 8, the assembly of Theorem 6, and the grading argument inside Proposition 10(a). This is not a certificate that the unit conjecture fails over the integers: it certifies the five finite facts the paper's proof rests on.",
+ "items": [
+  {
+   "id": "D1",
+   "item": "D1 the word",
+   "registered": "u's word in the certificate is the free reduction of (1) and v's word is its formal inverse; 64 letters each; 20, 16 and 28 occurrences of A1, A2 and B; the denominator powers (80, 64, 112) are four times those counts; the certificate's phases equal Section 3.2's.",
+   "verdict": "CERTIFIED",
+   "clauseOfTheRegisteredRule": "deciders A and B agree that it holds and every red control fired",
+   "why": [
+    "deciders A and B agree on all 11 compared fields, the 11 claimed values hold, and all six red controls fired in both"
+   ],
+   "failingValues": [],
+   "claims": [
+    {
+     "field": "uIsFreeReductionOf1",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "vIsFormalInverseOfU",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "lengthU",
+     "claimed": 64,
+     "decided": 64,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "lengthV",
+     "claimed": 64,
+     "decided": 64,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "counts/A1",
+     "claimed": 20,
+     "decided": 20,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "counts/A2",
+     "claimed": 16,
+     "decided": 16,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "counts/B",
+     "claimed": 28,
+     "decided": 28,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "denominatorPowers",
+     "claimed": [
+      80,
+      64,
+      112
+     ],
+     "decided": [
+      80,
+      64,
+      112
+     ],
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "denominatorPowersAreFourTimesCounts",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "phasesMatchSection32",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "verticesMatchTable",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    }
+   ],
+   "disagreements": [],
+   "compared": {
+    "counts/A1": 20,
+    "counts/A2": 16,
+    "counts/B": 28,
+    "denominatorPowers": [
+     80,
+     64,
+     112
+    ],
+    "denominatorPowersAreFourTimesCounts": true,
+    "lengthU": 64,
+    "lengthV": 64,
+    "phasesMatchSection32": true,
+    "uIsFreeReductionOf1": true,
+    "vIsFormalInverseOfU": true,
+    "verticesMatchTable": true
+   },
+   "onlyInA": {},
+   "onlyInB": {}
+  },
+  {
+   "id": "D2",
+   "item": "D2 the letters",
+   "registered": "for each of A1, A2, B: N+ N- = N- N+ = F^8 exactly in Z[P] (equation (4)), and Lemma 4 (a), (b), (c) for the six signed letters, by exact expansion.",
+   "verdict": "CERTIFIED",
+   "clauseOfTheRegisteredRule": "deciders A and B agree that it holds and every red control fired",
+   "why": [
+    "deciders A and B agree on all 24 compared fields, the 24 claimed values hold, and all six red controls fired in both"
+   ],
+   "failingValues": [],
+   "claims": [
+    {
+     "field": "A1/NplusNminusEqualsF8",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A1/NminusNplusEqualsF8",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A1/lemma4/plus/a",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A1/lemma4/plus/b",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A1/lemma4/plus/c",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A1/lemma4/minus/a",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A1/lemma4/minus/b",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A1/lemma4/minus/c",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A2/NplusNminusEqualsF8",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A2/NminusNplusEqualsF8",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A2/lemma4/plus/a",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A2/lemma4/plus/b",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A2/lemma4/plus/c",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A2/lemma4/minus/a",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A2/lemma4/minus/b",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "A2/lemma4/minus/c",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "B/NplusNminusEqualsF8",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "B/NminusNplusEqualsF8",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "B/lemma4/plus/a",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "B/lemma4/plus/b",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "B/lemma4/plus/c",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "B/lemma4/minus/a",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "B/lemma4/minus/b",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "B/lemma4/minus/c",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    }
+   ],
+   "disagreements": [],
+   "compared": {
+    "A1/NminusNplusEqualsF8": true,
+    "A1/NplusNminusEqualsF8": true,
+    "A1/lemma4/minus/a": true,
+    "A1/lemma4/minus/b": true,
+    "A1/lemma4/minus/c": true,
+    "A1/lemma4/plus/a": true,
+    "A1/lemma4/plus/b": true,
+    "A1/lemma4/plus/c": true,
+    "A2/NminusNplusEqualsF8": true,
+    "A2/NplusNminusEqualsF8": true,
+    "A2/lemma4/minus/a": true,
+    "A2/lemma4/minus/b": true,
+    "A2/lemma4/minus/c": true,
+    "A2/lemma4/plus/a": true,
+    "A2/lemma4/plus/b": true,
+    "A2/lemma4/plus/c": true,
+    "B/NminusNplusEqualsF8": true,
+    "B/NplusNminusEqualsF8": true,
+    "B/lemma4/minus/a": true,
+    "B/lemma4/minus/b": true,
+    "B/lemma4/minus/c": true,
+    "B/lemma4/plus/a": true,
+    "B/lemma4/plus/b": true,
+    "B/lemma4/plus/c": true
+   },
+   "onlyInA": {},
+   "onlyInB": {}
+  },
+  {
+   "id": "D3",
+   "item": "D3 the twelve congruences of Lemma 9",
+   "registered": "for each (F, L) in (F1, A1), (F2, A2), (F3, B), each i in {1, 2} and each sign: (C_L^-1 W_i C_L)^±1 = 1 (mod F) in O_F, decided by writing the element as N / (F^alpha G) with N in Z[P] computed exactly and checking that every coefficient polynomial of N - F^alpha G (G the other primes' powers) is divisible by F^(alpha+1) in the Laurent ring, by exact division by the monic cyclotomic polynomial.",
+   "verdict": "CERTIFIED",
+   "clauseOfTheRegisteredRule": "deciders A and B agree that it holds and every red control fired",
+   "why": [
+    "deciders A and B agree on all 60 compared fields, the 12 claimed values hold, and all six red controls fired in both"
+   ],
+   "failingValues": [],
+   "claims": [
+    {
+     "field": "F1/W1/plus/holds",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "F1/W1/minus/holds",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "F1/W2/plus/holds",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "F1/W2/minus/holds",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "F2/W1/plus/holds",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "F2/W1/minus/holds",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "F2/W2/plus/holds",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "F2/W2/minus/holds",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "F3/W1/plus/holds",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "F3/W1/minus/holds",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "F3/W2/plus/holds",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "F3/W2/minus/holds",
+     "claimed": true,
+     "decided": true,
+     "inBothDeciders": true,
+     "holds": true
+    }
+   ],
+   "disagreements": [],
+   "compared": {
+    "F1/W1/minus/alpha": 12,
+    "F1/W1/minus/holds": true,
+    "F1/W1/minus/otherPowers/F1": 0,
+    "F1/W1/minus/otherPowers/F2": 0,
+    "F1/W1/minus/otherPowers/F3": 8,
+    "F1/W1/plus/alpha": 12,
+    "F1/W1/plus/holds": true,
+    "F1/W1/plus/otherPowers/F1": 0,
+    "F1/W1/plus/otherPowers/F2": 0,
+    "F1/W1/plus/otherPowers/F3": 8,
+    "F1/W2/minus/alpha": 4,
+    "F1/W2/minus/holds": true,
+    "F1/W2/minus/otherPowers/F1": 0,
+    "F1/W2/minus/otherPowers/F2": 8,
+    "F1/W2/minus/otherPowers/F3": 8,
+    "F1/W2/plus/alpha": 4,
+    "F1/W2/plus/holds": true,
+    "F1/W2/plus/otherPowers/F1": 0,
+    "F1/W2/plus/otherPowers/F2": 8,
+    "F1/W2/plus/otherPowers/F3": 8,
+    "F2/W1/minus/alpha": 4,
+    "F2/W1/minus/holds": true,
+    "F2/W1/minus/otherPowers/F1": 8,
+    "F2/W1/minus/otherPowers/F2": 0,
+    "F2/W1/minus/otherPowers/F3": 8,
+    "F2/W1/plus/alpha": 4,
+    "F2/W1/plus/holds": true,
+    "F2/W1/plus/otherPowers/F1": 8,
+    "F2/W1/plus/otherPowers/F2": 0,
+    "F2/W1/plus/otherPowers/F3": 8,
+    "F2/W2/minus/alpha": 12,
+    "F2/W2/minus/holds": true,
+    "F2/W2/minus/otherPowers/F1": 0,
+    "F2/W2/minus/otherPowers/F2": 0,
+    "F2/W2/minus/otherPowers/F3": 8,
+    "F2/W2/plus/alpha": 12,
+    "F2/W2/plus/holds": true,
+    "F2/W2/plus/otherPowers/F1": 0,
+    "F2/W2/plus/otherPowers/F2": 0,
+    "F2/W2/plus/otherPowers/F3": 8,
+    "F3/W1/minus/alpha": 12,
+    "F3/W1/minus/holds": true,
+    "F3/W1/minus/otherPowers/F1": 8,
+    "F3/W1/minus/otherPowers/F2": 0,
+    "F3/W1/minus/otherPowers/F3": 0,
+    "F3/W1/plus/alpha": 12,
+    "F3/W1/plus/holds": true,
+    "F3/W1/plus/otherPowers/F1": 8,
+    "F3/W1/plus/otherPowers/F2": 0,
+    "F3/W1/plus/otherPowers/F3": 0,
+    "F3/W2/minus/alpha": 12,
+    "F3/W2/minus/holds": true,
+    "F3/W2/minus/otherPowers/F1": 0,
+    "F3/W2/minus/otherPowers/F2": 8,
+    "F3/W2/minus/otherPowers/F3": 0,
+    "F3/W2/plus/alpha": 12,
+    "F3/W2/plus/holds": true,
+    "F3/W2/plus/otherPowers/F1": 0,
+    "F3/W2/plus/otherPowers/F2": 8,
+    "F3/W2/plus/otherPowers/F3": 0
+   },
+   "onlyInA": {},
+   "onlyInB": {}
+  },
+  {
+   "id": "D4",
+   "item": "D4 the extreme coefficients (Proposition 10(a))",
+   "registered": "the coefficients of x^-1420 y^-208 z^14 a and x^1419 y^202 z^14 a in u are 2187 and -2187, from the lexicographic extreme terms of the 57 syllables' screw coefficients and of D, as in the paper's proof; and that these two monomials are the lexicographic least and greatest terms of that component.",
+   "verdict": "CERTIFIED",
+   "clauseOfTheRegisteredRule": "deciders A and B agree that it holds and every red control fired",
+   "why": [
+    "deciders A and B agree on all 13 compared fields, the 12 claimed values hold, and all six red controls fired in both"
+   ],
+   "failingValues": [],
+   "claims": [
+    {
+     "field": "least/x",
+     "claimed": -1420,
+     "decided": -1420,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "least/y",
+     "claimed": -208,
+     "decided": -208,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "least/z",
+     "claimed": 14,
+     "decided": 14,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "least/r",
+     "claimed": "a",
+     "decided": "a",
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "least/coefficient",
+     "claimed": "2187",
+     "decided": "2187",
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "greatest/x",
+     "claimed": 1419,
+     "decided": 1419,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "greatest/y",
+     "claimed": 202,
+     "decided": 202,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "greatest/z",
+     "claimed": 14,
+     "decided": 14,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "greatest/r",
+     "claimed": "a",
+     "decided": "a",
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "greatest/coefficient",
+     "claimed": "-2187",
+     "decided": "-2187",
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "syllables",
+     "claimed": 57,
+     "decided": 57,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "productOfGenerators",
+     "claimed": [
+      0,
+      0,
+      14,
+      1
+     ],
+     "decided": [
+      0,
+      0,
+      14,
+      1
+     ],
+     "inBothDeciders": true,
+     "holds": true
+    }
+   ],
+   "disagreements": [],
+   "compared": {
+    "greatest/coefficient": "-2187",
+    "greatest/r": "a",
+    "greatest/x": 1419,
+    "greatest/y": 202,
+    "greatest/z": 14,
+    "least/coefficient": "2187",
+    "least/r": "a",
+    "least/x": -1420,
+    "least/y": -208,
+    "least/z": 14,
+    "letterCountsInSyllables": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "productOfGenerators": [
+     0,
+     0,
+     14,
+     1
+    ],
+    "syllables": 57
+   },
+   "onlyInA": {},
+   "onlyInB": {}
+  },
+  {
+   "id": "D5",
+   "item": "D5 the images (Proposition 10(b), Proposition 11, Corollary 2)",
+   "registered": "under the right regular representation of Z[P] over S evaluated at (x, y, z) = (2, 3, 5) in F_17, the coefficient polynomials of u are (11, 16, 1, 12) and those of u chi(v) are (12, 8, 0, 14); at (s, s^2, s + 1) in F_27 = F_3[s]/(s^3 - s - 1), those of u reduced mod 3 are (2s^2, s^2 + 2s + 2, s, 2s); D's image is non-zero in both.",
+   "verdict": "CERTIFIED",
+   "clauseOfTheRegisteredRule": "deciders A and B agree that it holds and every red control fired",
+   "why": [
+    "deciders A and B agree on all 5 compared fields, the 5 claimed values hold, and all six red controls fired in both"
+   ],
+   "failingValues": [],
+   "claims": [
+    {
+     "field": "uAt235mod17",
+     "claimed": [
+      11,
+      16,
+      1,
+      12
+     ],
+     "decided": [
+      11,
+      16,
+      1,
+      12
+     ],
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "uChiAt235mod17",
+     "claimed": [
+      12,
+      8,
+      0,
+      14
+     ],
+     "decided": [
+      12,
+      8,
+      0,
+      14
+     ],
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "uMod3AtF27",
+     "claimed": [
+      [
+       0,
+       0,
+       2
+      ],
+      [
+       2,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       2,
+       0
+      ]
+     ],
+     "decided": [
+      [
+       0,
+       0,
+       2
+      ],
+      [
+       2,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       2,
+       0
+      ]
+     ],
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "DAt235mod17",
+     "claimed": "non-zero",
+     "decided": 1,
+     "inBothDeciders": true,
+     "holds": true
+    },
+    {
+     "field": "DAtF27",
+     "claimed": "non-zero",
+     "decided": [
+      2,
+      1,
+      0
+     ],
+     "inBothDeciders": true,
+     "holds": true
+    }
+   ],
+   "disagreements": [],
+   "compared": {
+    "DAt235mod17": 1,
+    "DAtF27": [
+     2,
+     1,
+     0
+    ],
+    "uAt235mod17": [
+     11,
+     16,
+     1,
+     12
+    ],
+    "uChiAt235mod17": [
+     12,
+     8,
+     0,
+     14
+    ],
+    "uMod3AtF27": [
+     [
+      0,
+      0,
+      2
+     ],
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      2,
+      0
+     ]
+    ]
+   },
+   "onlyInA": {},
+   "onlyInB": {}
+  }
+ ],
+ "controls": {
+  "allSixFiredInBothDeciders": true,
+  "notFired": [],
+  "rows": [
+   {
+    "control": 1,
+    "registered": "the multiplication model: a^2 = x, b^2 = y, (ab)^2 = z, both defining relations b^-1 a^2 b = a^-2 and a^-1 b^2 a = b^-2 hold, and the action (2) of a and b on x, y, z; a model with one sign of (2) flipped must fail a relation",
+    "nameInA": "the multiplication model",
+    "nameInB": "multiplicationModel",
+    "firedA": true,
+    "firedB": true,
+    "detailA": {
+     "(ab)2=z": true,
+     "a2=x": true,
+     "action(2)": true,
+     "b2=y": true,
+     "flippedModelRelations": [
+      false,
+      false
+     ],
+     "relations": [
+      true,
+      true
+     ]
+    },
+    "detailB": {
+     "flippedModels": {
+      "sigma_a(x) flipped": {
+       "failing": [
+        "relation1",
+        "relation2",
+        "action_axa",
+        "associativeOnGenerators",
+        "twoSidedInverses"
+       ],
+       "failsStructuralRelation": true
+      },
+      "sigma_a(y) flipped": {
+       "failing": [
+        "relation2",
+        "action_aya",
+        "associativeOnGenerators"
+       ],
+       "failsStructuralRelation": true
+      },
+      "sigma_a(z) flipped": {
+       "failing": [
+        "action_aza",
+        "associativeOnGenerators",
+        "twoSidedInverses"
+       ],
+       "failsStructuralRelation": true
+      },
+      "sigma_b(x) flipped": {
+       "failing": [
+        "relation1",
+        "action_bxb",
+        "associativeOnGenerators"
+       ],
+       "failsStructuralRelation": true
+      },
+      "sigma_b(y) flipped": {
+       "failing": [
+        "relation1",
+        "relation2",
+        "action_byb",
+        "associativeOnGenerators",
+        "twoSidedInverses"
+       ],
+       "failsStructuralRelation": true
+      },
+      "sigma_b(z) flipped": {
+       "failing": [
+        "action_bzb",
+        "associativeOnGenerators",
+        "twoSidedInverses"
+       ],
+       "failsStructuralRelation": true
+      }
+     },
+     "tableProductEqualsAffineComposition": true,
+     "trueModel": {
+      "aSquaredIsX": true,
+      "abIsRepresentative": true,
+      "abSquaredIsZ": true,
+      "action_axa": true,
+      "action_aya": true,
+      "action_aza": true,
+      "action_bxb": true,
+      "action_byb": true,
+      "action_bzb": true,
+      "associativeOnGenerators": true,
+      "bSquaredIsY": true,
+      "relation1": true,
+      "relation2": true,
+      "twoSidedInverses": true
+     },
+     "trueModelPassesAll": true
+    }
+   },
+   {
+    "control": 2,
+    "registered": "a letter built with one phase changed (c2 = v0^-1 replaced by -v0^-1) must fail N+ N- = F^8",
+    "nameInA": "a changed phase fails N+ N- = F^8",
+    "nameInB": "phaseChangedLetterFailsNorm",
+    "firedA": true,
+    "firedB": true,
+    "detailA": {
+     "A1": {
+      "asWorded": {
+       "NminusNplusEqualsF8": true,
+       "NplusNminusEqualsF8": true
+      },
+      "redefined": {
+       "mutatedNplusOriginalNminusEqualsF8": false,
+       "originalNminusMutatedNplusEqualsF8": false
+      }
+     },
+     "A2": {
+      "asWorded": {
+       "NminusNplusEqualsF8": true,
+       "NplusNminusEqualsF8": true
+      },
+      "redefined": {
+       "mutatedNplusOriginalNminusEqualsF8": false,
+       "originalNminusMutatedNplusEqualsF8": false
+      }
+     },
+     "B": {
+      "asWorded": {
+       "NminusNplusEqualsF8": true,
+       "NplusNminusEqualsF8": true
+      },
+      "redefined": {
+       "mutatedNplusOriginalNminusEqualsF8": false,
+       "originalNminusMutatedNplusEqualsF8": false
+      }
+     }
+    },
+    "detailB": {
+     "A1": {
+      "consistentlyMutatedLetterSatisfies4": true,
+      "lemma4OfMutatedLetter": {
+       "minus": {
+        "a": true,
+        "b": false,
+        "c": false
+       },
+       "plus": {
+        "a": true,
+        "b": false,
+        "c": false
+       }
+      },
+      "mutatedNplusTimesOriginalNminusEqualsF8": false,
+      "originalNminusTimesMutatedNplusEqualsF8": false
+     },
+     "A2": {
+      "consistentlyMutatedLetterSatisfies4": true,
+      "lemma4OfMutatedLetter": {
+       "minus": {
+        "a": true,
+        "b": false,
+        "c": false
+       },
+       "plus": {
+        "a": true,
+        "b": false,
+        "c": false
+       }
+      },
+      "mutatedNplusTimesOriginalNminusEqualsF8": false,
+      "originalNminusTimesMutatedNplusEqualsF8": false
+     },
+     "B": {
+      "consistentlyMutatedLetterSatisfies4": true,
+      "lemma4OfMutatedLetter": {
+       "minus": {
+        "a": true,
+        "b": false,
+        "c": false
+       },
+       "plus": {
+        "a": true,
+        "b": false,
+        "c": false
+       }
+      },
+      "mutatedNplusTimesOriginalNminusEqualsF8": false,
+      "originalNminusTimesMutatedNplusEqualsF8": false
+     },
+     "mutation": "c2 = v0^-1 replaced by -v0^-1",
+     "note": "with N+ and N- both built from the mutated phases, (4) holds by Lemma 3 for any phases; the control therefore pairs the mutated N+ with the unmutated N-"
+    },
+    "amendedBy": "A1.1",
+    "flagA": true,
+    "flagB": true,
+    "asAmended": {
+     "A": {
+      "A1": {
+       "changedNplusTimesOriginalNminusIsF8": false,
+       "originalNminusTimesChangedNplusIsF8": false,
+       "asWordedBothChangedIsF8": true
+      },
+      "A2": {
+       "changedNplusTimesOriginalNminusIsF8": false,
+       "originalNminusTimesChangedNplusIsF8": false,
+       "asWordedBothChangedIsF8": true
+      },
+      "B": {
+       "changedNplusTimesOriginalNminusIsF8": false,
+       "originalNminusTimesChangedNplusIsF8": false,
+       "asWordedBothChangedIsF8": true
+      }
+     },
+     "B": {
+      "A1": {
+       "changedNplusTimesOriginalNminusIsF8": false,
+       "originalNminusTimesChangedNplusIsF8": false,
+       "asWordedBothChangedIsF8": true
+      },
+      "A2": {
+       "changedNplusTimesOriginalNminusIsF8": false,
+       "originalNminusTimesChangedNplusIsF8": false,
+       "asWordedBothChangedIsF8": true
+      },
+      "B": {
+       "changedNplusTimesOriginalNminusIsF8": false,
+       "originalNminusTimesChangedNplusIsF8": false,
+       "asWordedBothChangedIsF8": true
+      }
+     }
+    },
+    "asWordedInThePreRegistration": {
+     "holdsInA": true,
+     "holdsInB": true,
+     "note": "N+ and N- both built from the changed phases: N+ N- = F^8 holds for any phases (the paper's Lemma 3), so the control as worded cannot fire. Reported; it counts neither as firing nor as failing (amendment A1.1)."
+    }
+   },
+   {
+    "control": 3,
+    "registered": "the divisibility routine: X = 2 is NOT congruent to 1 modulo F, and X = 1 + F^2 is",
+    "nameInA": "the divisibility routine: 2 is not 1 mod F1, 1 + F1^2 is",
+    "nameInB": "divisibilityRoutine",
+    "firedA": true,
+    "firedB": true,
+    "detailA": null,
+    "detailB": {
+     "F1": {
+      "alpha1_onePlusAB_isOneModF": false,
+      "alpha2_onePlusF": true,
+      "alpha2_onePlusXZ": false,
+      "onePlusF2IsOneModF": true,
+      "onePlusFIsOneModF": true,
+      "twoIsOneModF": false
+     },
+     "F2": {
+      "alpha1_onePlusAB_isOneModF": false,
+      "alpha2_onePlusF": true,
+      "alpha2_onePlusXZ": false,
+      "onePlusF2IsOneModF": true,
+      "onePlusFIsOneModF": true,
+      "twoIsOneModF": false
+     },
+     "F3": {
+      "alpha1_onePlusAB_isOneModF": false,
+      "alpha2_onePlusF": true,
+      "alpha2_onePlusXZ": false,
+      "onePlusF2IsOneModF": true,
+      "onePlusFIsOneModF": true,
+      "twoIsOneModF": false
+     }
+    }
+   },
+   {
+    "control": 4,
+    "registered": "a word with two adjacent letters swapped is NOT the free reduction of (1)",
+    "nameInA": "a swapped word is not the free reduction of (1)",
+    "nameInB": "swappedWordNotFreeReduction",
+    "firedA": true,
+    "firedB": true,
+    "detailA": {
+     "swapped": [
+      10,
+      11
+     ]
+    },
+    "detailB": {
+     "adjacentSwapsTried": 63,
+     "swappedPositions": [
+      0,
+      1
+     ],
+     "swappedWordIsFreeReduction": false,
+     "swapsOfEqualLetters": 0,
+     "swapsStillEqualToFreeReduction": 0
+    }
+   },
+   {
+    "control": 5,
+    "registered": "the twelve congruences computed for a letter with a changed phase (recorded either way: a mutation the routine cannot see is reported, not hidden)",
+    "nameInA": "the twelve congruences with A1 built from a changed phase",
+    "nameInB": "congruencesWithChangedPhase",
+    "firedA": true,
+    "firedB": true,
+    "detailA": {
+     "failed": [
+      [
+       "F1",
+       "W1",
+       "plus"
+      ],
+      [
+       "F1",
+       "W1",
+       "minus"
+      ],
+      [
+       "F3",
+       "W1",
+       "plus"
+      ],
+      [
+       "F3",
+       "W1",
+       "minus"
+      ]
+     ]
+    },
+    "detailB": {
+     "mutatedLetter": "A1 (N+, N-, C_A1 and F^4 C_A1^-1 from the mutated phases)",
+     "mutation": "c2 = v0^-1 replaced by -v0^-1",
+     "perCongruence": {
+      "F1/W1/minus": "holds",
+      "F1/W1/plus": "holds",
+      "F1/W2/minus": "holds",
+      "F1/W2/plus": "holds",
+      "F2/W1/minus": "holds",
+      "F2/W1/plus": "holds",
+      "F2/W2/minus": "holds",
+      "F2/W2/plus": "holds",
+      "F3/W1/minus": "failed",
+      "F3/W1/plus": "failed",
+      "F3/W2/minus": "holds",
+      "F3/W2/plus": "holds"
+     },
+     "valuations": {
+      "F1/W1/minus": 1,
+      "F1/W1/plus": 1,
+      "F1/W2/minus": 5,
+      "F1/W2/plus": 5,
+      "F2/W1/minus": 1,
+      "F2/W1/plus": 1,
+      "F2/W2/minus": 1,
+      "F2/W2/plus": 1,
+      "F3/W1/minus": -8,
+      "F3/W1/plus": -8,
+      "F3/W2/minus": 1,
+      "F3/W2/plus": 1
+     }
+    },
+    "note": "Registered as \"recorded either way\". The rule here takes the stricter reading of \"every red control fired\" and asks this one to fire too. The two deciders changed different things: A changes only A1's numerators N+ and N-, B also changes C_A1 and F^4 C_A1^-1; the congruences that fail are in each detail and are not the same set."
+   },
+   {
+    "control": 6,
+    "registered": "the representation is a homomorphism: rho(a)^2 = rho(x), rho(b)^2 = rho(y), and the two relations hold in M_4(F_17)",
+    "nameInA": "the representation is a homomorphism",
+    "nameInB": "representationIsHomomorphism",
+    "firedA": true,
+    "firedB": true,
+    "detailA": null,
+    "detailB": {
+     "M4_F17": {
+      "aSquaredIsX": true,
+      "abSquaredIsZ": true,
+      "bSquaredIsY": true,
+      "inverses": true,
+      "multiplicativeOnGrid": true,
+      "relation1": true,
+      "relation2": true,
+      "rhoAtimesRhoBIsRhoAB": true
+     },
+     "M4_F27": {
+      "aSquaredIsX": true,
+      "abSquaredIsZ": true,
+      "bSquaredIsY": true,
+      "inverses": true,
+      "multiplicativeOnGrid": true,
+      "relation1": true,
+      "relation2": true,
+      "rhoAtimesRhoBIsRhoAB": true
+     },
+     "flippedSigmaA_y_M4_F17": {
+      "aSquaredIsX": true,
+      "abSquaredIsZ": true,
+      "bSquaredIsY": false,
+      "inverses": false,
+      "multiplicativeOnGrid": false,
+      "relation1": false,
+      "relation2": false,
+      "rhoAtimesRhoBIsRhoAB": true
+     }
+    }
+   }
+  ]
+ },
+ "refusals": [],
+ "ruleControls": {
+  "what": "the writer's rule tried on a made-up pair of decider outputs (built from the claimed values, not from this run) with one thing wrong at a time",
+  "fired": 23,
+  "of": 23,
+  "rows": [
+   {
+    "control": "the made-up outputs as they are",
+    "mustGive": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "CERTIFIED",
+     "D5": "CERTIFIED"
+    },
+    "gave": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "CERTIFIED",
+     "D5": "CERTIFIED"
+    },
+    "fired": true
+   },
+   {
+    "control": "D4: decider A alone gives 2186 for the least coefficient",
+    "mustGive": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "REFUSED",
+     "D5": "CERTIFIED"
+    },
+    "gave": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "REFUSED",
+     "D5": "CERTIFIED"
+    },
+    "fired": true,
+    "mustRestOn": "they disagree",
+    "restedOn": [
+     "they disagree"
+    ]
+   },
+   {
+    "control": "D4: both deciders give 2186 for the least coefficient",
+    "mustGive": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "REFUTED",
+     "D5": "CERTIFIED"
+    },
+    "gave": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "REFUTED",
+     "D5": "CERTIFIED"
+    },
+    "fired": true,
+    "mustRestOn": "both agree it fails",
+    "restedOn": [
+     "both agree it fails"
+    ]
+   },
+   {
+    "control": "D4: both deciders put the greatest term at x^1418",
+    "mustGive": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "REFUTED",
+     "D5": "CERTIFIED"
+    },
+    "gave": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "REFUTED",
+     "D5": "CERTIFIED"
+    },
+    "fired": true,
+    "mustRestOn": "both agree it fails",
+    "restedOn": [
+     "both agree it fails"
+    ]
+   },
+   {
+    "control": "D4: the product of the generators differs between the deciders",
+    "mustGive": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "REFUSED",
+     "D5": "CERTIFIED"
+    },
+    "gave": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "REFUSED",
+     "D5": "CERTIFIED"
+    },
+    "fired": true,
+    "mustRestOn": "they disagree",
+    "restedOn": [
+     "they disagree"
+    ]
+   },
+   {
+    "control": "D5: both deciders give (12, 8, 1, 14) modulo 17",
+    "mustGive": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "CERTIFIED",
+     "D5": "REFUTED"
+    },
+    "gave": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "CERTIFIED",
+     "D5": "REFUTED"
+    },
+    "fired": true,
+    "mustRestOn": "both agree it fails",
+    "restedOn": [
+     "both agree it fails"
+    ]
+   },
+   {
+    "control": "D5: decider B alone gives another value in F_27",
+    "mustGive": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "CERTIFIED",
+     "D5": "REFUSED"
+    },
+    "gave": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "CERTIFIED",
+     "D5": "REFUSED"
+    },
+    "fired": true,
+    "mustRestOn": "they disagree",
+    "restedOn": [
+     "they disagree"
+    ]
+   },
+   {
+    "control": "D5: both deciders find D is zero in F_27",
+    "mustGive": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "CERTIFIED",
+     "D5": "REFUTED"
+    },
+    "gave": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "CERTIFIED",
+     "D5": "REFUTED"
+    },
+    "fired": true,
+    "mustRestOn": "both agree it fails",
+    "restedOn": [
+     "both agree it fails"
+    ]
+   },
+   {
+    "control": "D3: both deciders find one congruence fails",
+    "mustGive": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "REFUTED",
+     "D4": "CERTIFIED",
+     "D5": "CERTIFIED"
+    },
+    "gave": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "REFUTED",
+     "D4": "CERTIFIED",
+     "D5": "CERTIFIED"
+    },
+    "fired": true,
+    "mustRestOn": "both agree it fails",
+    "restedOn": [
+     "both agree it fails"
+    ]
+   },
+   {
+    "control": "D3: both deciders use another power of F than the method gives",
+    "mustGive": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "REFUSED",
+     "D4": "CERTIFIED",
+     "D5": "CERTIFIED"
+    },
+    "gave": {
+     "D1": "CERTIFIED",
+     "D2": "CERTIFIED",
+     "D3": "REFUSED",
+     "D4": "CERTIFIED",
+     "D5": "CERTIFIED"
+    },
+    "fired": true,
+    "mustRestOn": "no clause of the registered rule: the writer's own reason",
+    "restedOn": [
+     null
+    ]
+   },
+   {
+    "control": "D2: decider A alone finds Lemma 4 (c) fails for B^-1",
+    "mustGive": {
+     "D1": "CERTIFIED",
+     "D2": "REFUSED",
+     "D3": "CERTIFIED",
+     "D4": "CERTIFIED",
+     "D5": "CERTIFIED"
+    },
+    "gave": {
+     "D1": "CERTIFIED",
+     "D2": "REFUSED",
+     "D3": "CERTIFIED",
+     "D4": "CERTIFIED",
+     "D5": "CERTIFIED"
+    },
+    "fired": true,
+    "mustRestOn": "they disagree",
+    "restedOn": [
+     "they disagree"
+    ]
+   },
+   {
+    "control": "D1: both deciders count 17 occurrences of A2",
+    "mustGive": {
+     "D1": "REFUTED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "CERTIFIED",
+     "D5": "CERTIFIED"
+    },
+    "gave": {
+     "D1": "REFUTED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "CERTIFIED",
+     "D5": "CERTIFIED"
+    },
+    "fired": true,
+    "mustRestOn": "both agree it fails",
+    "restedOn": [
+     "both agree it fails"
+    ]
+   },
+   {
+    "control": "D1: decider B does not report the length of v",
+    "mustGive": {
+     "D1": "REFUSED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "CERTIFIED",
+     "D5": "CERTIFIED"
+    },
+    "gave": {
+     "D1": "REFUSED",
+     "D2": "CERTIFIED",
+     "D3": "CERTIFIED",
+     "D4": "CERTIFIED",
+     "D5": "CERTIFIED"
+    },
+    "fired": true,
+    "mustRestOn": "no clause of the registered rule: the writer's own reason",
+    "restedOn": [
+     null
+    ]
+   },
+   {
+    "control": "control 3 does not fire in decider B",
+    "mustGive": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "gave": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "fired": true,
+    "mustRestOn": "a control does not fire",
+    "restedOn": [
+     "a control does not fire"
+    ]
+   },
+   {
+    "control": "control 2: decider A's flag says fired, its detail says the changed N+ times the original N- is F^8 for A2",
+    "mustGive": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "gave": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "fired": true,
+    "mustRestOn": "a control does not fire",
+    "restedOn": [
+     "a control does not fire"
+    ]
+   },
+   {
+    "control": "control 2 is absent from decider B",
+    "mustGive": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "gave": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "fired": true,
+    "mustRestOn": "a control does not fire",
+    "restedOn": [
+     "a control does not fire"
+    ]
+   },
+   {
+    "control": "control 5 does not fire in decider A",
+    "mustGive": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "gave": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "fired": true,
+    "mustRestOn": "a control does not fire",
+    "restedOn": [
+     "a control does not fire"
+    ]
+   },
+   {
+    "control": "a control does not fire and both deciders give 2186: refused, not refuted",
+    "mustGive": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "gave": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "fired": true,
+    "mustRestOn": "a control does not fire",
+    "restedOn": [
+     "a control does not fire"
+    ]
+   },
+   {
+    "control": "decider A meets the cap",
+    "mustGive": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "gave": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "fired": true,
+    "mustRestOn": "a cap is met",
+    "restedOn": [
+     "a cap is met"
+    ]
+   },
+   {
+    "control": "decider B says it met its own cap",
+    "mustGive": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "gave": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "fired": true,
+    "mustRestOn": "a cap is met",
+    "restedOn": [
+     "a cap is met"
+    ]
+   },
+   {
+    "control": "decider B does not finish",
+    "mustGive": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "gave": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "fired": true,
+    "mustRestOn": "no clause of the registered rule: the writer's own reason",
+    "restedOn": [
+     null
+    ]
+   },
+   {
+    "control": "decider A's fresh run differs from its kept output",
+    "mustGive": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "gave": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "fired": true,
+    "mustRestOn": "no clause of the registered rule: the writer's own reason",
+    "restedOn": [
+     null
+    ]
+   },
+   {
+    "control": "decider B read another certificate",
+    "mustGive": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "gave": {
+     "D1": "REFUSED",
+     "D2": "REFUSED",
+     "D3": "REFUSED",
+     "D4": "REFUSED",
+     "D5": "REFUSED"
+    },
+    "fired": true,
+    "mustRestOn": "no clause of the registered rule: the writer's own reason",
+    "restedOn": [
+     null
+    ]
+   }
+  ]
+ },
+ "expectations": [
+  {
+   "statement": "D1 holds",
+   "probability": 0.97,
+   "outcome": true
+  },
+  {
+   "statement": "D2 holds",
+   "probability": 0.95,
+   "outcome": true
+  },
+  {
+   "statement": "D3: all twelve congruences hold",
+   "probability": 0.9,
+   "outcome": true
+  },
+  {
+   "statement": "D4: ±2187 at the stated monomials",
+   "probability": 0.85,
+   "outcome": true
+  },
+  {
+   "statement": "D5: the stated images",
+   "probability": 0.85,
+   "outcome": true
+  },
+  {
+   "statement": "both deciders finish under an hour each",
+   "probability": 0.8,
+   "outcome": true
+  }
+ ],
+ "reportedByDeciderBOnly": {
+  "D1": {
+   "certificatePath": "corpus/promislow-unit/sources/integral-pair.json",
+   "certificateSha256": "f55475af6d5f7436818fff52c19167152d9cdc41f4abfb4cc3fff949beb6cbcc",
+   "certificateSha256MatchesPreregistration": true,
+   "coordinateBoundInCertificate": 20000,
+   "uIsFreelyReduced": true,
+   "unreducedLengthOf1": 88,
+   "vCounts": {
+    "A1": 20,
+    "A2": 16,
+    "B": 28
+   },
+   "vIsFreeReductionOfFormalInverseOf1": true
+  },
+  "D3exactPowerOfFDividingXminus1": {
+   "F1/W1/minus": 1,
+   "F1/W1/plus": 1,
+   "F1/W2/minus": 5,
+   "F1/W2/plus": 5,
+   "F2/W1/minus": 1,
+   "F2/W1/plus": 1,
+   "F2/W2/minus": 1,
+   "F2/W2/plus": 1,
+   "F3/W1/minus": 1,
+   "F3/W1/plus": 1,
+   "F3/W2/minus": 1,
+   "F3/W2/plus": 1
+  },
+  "D4": {
+   "extremeTermsOfD": {
+    "greatest": [
+     208,
+     112,
+     "1"
+    ],
+    "least": [
+     -208,
+     -112,
+     "1"
+    ]
+   },
+   "extremeTermsOfNumeratorQ": {
+    "greatest": [
+     1627,
+     314,
+     "-2187"
+    ],
+    "least": [
+     -1628,
+     -320,
+     "2187"
+    ]
+   },
+   "firstAndLastSyllableVertex": [
+    "a",
+    "a"
+   ],
+   "syllablesAlternate": true
+  },
+  "D5": {
+   "F27ModulusIrreducible": true,
+   "NuNvEqualsD2_F17": true,
+   "NuNvEqualsD2_F27": true,
+   "NvNuEqualsD2_F17": true,
+   "NvNuEqualsD2_F27": true,
+   "uAt235mod17FullMatrixRowsNonZeroCounts": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "uChiFirstRowNonZeroCount": 3,
+   "uChiTimesChiUvIsD4_F17": true
+  },
+  "model": {
+   "pairsCompared": 11664,
+   "tableProductEqualsAffineComposition": true,
+   "translationVectorsAsStatedInPaper": true
+  },
+  "note": "Not compared with decider A, so not part of any verdict; kept as witnesses a reader will ask for.",
+  "twelveCongruencesWithAllThreeLettersChanged": {
+   "F1/W1/minus": "failed",
+   "F1/W1/plus": "failed",
+   "F1/W2/minus": "failed",
+   "F1/W2/plus": "failed",
+   "F2/W1/minus": "failed",
+   "F2/W1/plus": "failed",
+   "F2/W2/minus": "failed",
+   "F2/W2/plus": "failed",
+   "F3/W1/minus": "failed",
+   "F3/W1/plus": "failed",
+   "F3/W2/minus": "failed",
+   "F3/W2/plus": "failed"
+  }
+ },
+ "notDecided": [
+  "Lemmas 7 and 8 and the assembly of Theorem 6 are short algebra: they are read, not computed (Lean proves them). The full expansion of u (about 10^8 coefficients) is not computed. No program of the authors is run, and their Lean is not built here.",
+  "D3 decides the twelve congruences of Lemma 9. That they put u and v in Z[P] is Lemmas 7 and 8 and the proof of Theorem 6: read, not computed here.",
+  "D4 follows the paper's proof of Proposition 10(a): the lexicographic extreme terms of the 57 screw coefficients and of D are computed and multiplied. That the component of u in degree z^14 a is the product of the screw parts (the grading by the infinite dihedral group), and that the quotient by D is exact, are the paper's argument: read. The component itself is not expanded.",
+  "uv = vu = 1 is not expanded: v is the formal inverse of u's word, so it holds in the localisation by construction, and integrality is the theorem.",
+  "That u is not a signed group element follows from D4 or from D5 by the paper's closing line: read.",
+  "No Lean: the authors' Lean development is not built or checked here, and these checks have no Lean certificate. The decisions are exact integer computations in Python and JavaScript."
+ ],
+ "amendments": [
+  {
+   "id": "A1.1",
+   "written": "2026-12-08T14:37:45Z",
+   "relativeToResults": "After the results, and after the change to decider A that it describes. The order on 2026-12-08 (UTC): the two deciders first ran at about 13:02 (A) and 13:07 (B), by their output files, and were compared on D1 to D5; decider B's output showed that the control as worded cannot fire, and decider A reported it as not fired. At 14:03 decider A's control 2 was changed and both deciders were run again (the kept outputs decider-A.json and decider-B.json in this folder): the redefined control fired in both, for each of A1, A2 and B, and the product as worded held in both. The amendment was first written after that, at 14:07:50, and its reason corrected at 14:08:09 (it had called Phi_m(t) central). The present text was written at the time above, after the record had been written once (14:31, 5 CERTIFIED), to state this order exactly; the change is the same in substance in all three texts. It is not a rule fixed before the rows it governs: it was written knowing that the redefined control fires in both deciders.",
+   "change": "Red control 2 is redefined. The letter is built from the phases with c2 = v0^-1 replaced by -v0^-1, and the control fires when the N+ of the changed phases times the ORIGINAL N- (the N- of Section 3.2's phases) is not F^8, in either order, for each of A1, A2 and B. The computation as worded, with N+ and N- both built from the changed phases, is kept and reported beside it; it is expected to hold, and it counts neither as firing nor as failing. Nothing else in the pre-registration changes: the decided items D1 to D5, the other five controls and the verdict rule stand as registered."
+  }
+ ],
+ "capSecondsPerDecider": 3600,
+ "seconds": {
+  "deciderA": 200.39,
+  "deciderB": 20.493
+ },
+ "runtimes": {
+  "python": "3.9.6",
+  "node": "v24.14.1"
+ },
+ "replayCommand": "node tools/record-promislow-unit.js --check",
+ "pins": {
+  "corpus/promislow-unit/preregistration.json": "22e58eb3ce2b15f493bd215c94bd523f9563b186b8740fd30a16f72e9b1a2837",
+  "corpus/promislow-unit/amendments.json": "a747bef0b380d3a5be38e645d221da3b4f88177cd59ba6309bb2a37aeadd112a",
+  "corpus/promislow-unit/PROVENANCE.json": "eae91e7bc8caf02dacf27d134c7258c49a6616287aa7822b1bbc4fa1d2899350",
+  "corpus/promislow-unit/sources/README.md": "e60bf7dfa41433c7ad195a6f939b08510d8a17a2d65f4b9680ea021eb864d7bf",
+  "corpus/promislow-unit/sources/integral-pair.json": "f55475af6d5f7436818fff52c19167152d9cdc41f4abfb4cc3fff949beb6cbcc",
+  "corpus/promislow-unit/sources/promislow-units.pdf": "837023195ef4644f4390c12e7595e5fb87f8e76f340fe7af54339ca7a24beb18",
+  "corpus/promislow-unit/sources/main.tex": "addff411e510b892fb1cd2de5f6b8aadeae7395f4270d688c1150ba28d2ae5df",
+  "corpus/promislow-unit/sources/Promislow.lean": "0781b211d9cafbbbf2ac718ec198c067b86cd07e573d0c11d6a4c66397b810ff",
+  "corpus/promislow-unit/sources/Audit.lean": "cc6034bafb58e349474f059aa09808976d054692c3006e0a8ad16e39fc2a452f",
+  "corpus/promislow-unit/sources/lean-README.md": "11a3cca187919170bd5bc688e9e51851361b2ca47df790a4848eb88738d9621a",
+  "corpus/promislow-unit/sources/lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+  "corpus/promislow-unit/sources/lake-manifest.json": "efbccd766fbe60c80530cf92fa3898ba52df273a65780d6e87ee45d674d84f5c",
+  "corpus/promislow-unit/sources/LICENSE": "4f18c2fa7a088847afebba1a21b39b719fdf67c8b5b46e24b2007e3b7467e548",
+  "corpus/promislow-unit/decider-A.json": "c1dcac9137a65872312fc5fbbc92d54a055aa9c56cf5052a25e1cdf390c811f2",
+  "corpus/promislow-unit/decider-B.json": "255173646453a07806ac883931c8847f41dd0eff29c44b5a13cf80d603c6c216",
+  "instruments/promislow/decide.py": "7cbe6c80c401043ee4ccc8692c9d6367b82164c0633c50b777f978df670e6d88",
+  "instruments/promislow/decide.mjs": "5a6d33f59d973b7604eed92d7df8d5229cc27b2b27e0bc95a13c407a9bdea8b0",
+  "tools/record-promislow-unit.js": "481db3c57fcf919ea6693872bb00510f6fa4aac52b2676bec4d2b644999eafc9"
+ }
+}
