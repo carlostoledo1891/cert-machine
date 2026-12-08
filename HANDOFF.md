@@ -27,8 +27,12 @@ outreach log. Everything below is older state and still holds unless this block 
 RECORDED, no page: `certs/multiplier-conjecture.json` (`tools/record-multiplier-conjecture.js --check`, a battery
 row): FKSX's (765,192,48) set and four members of Kölsch's family, 5 CERTIFIED by two deciders that share no code
 (`instruments/diffset/`), five red controls; a page, a post or a note to the authors waits for his word. (2) Smooth 4D
-Poincaré (openai/math 231fff3d): a second-kernel replay on one pod, in progress. (3) Poiseuille Re_c and (4) the unit
-conjecture over Z: not started.
+Poincaré (openai/math 231fff3d): the pod run is DONE and imported (`corpus/smooth-poincare/runs/runpod-83hn5yx59sl983/`,
+pod deleted, US$ 0.47): Lean's kernel and nanoda both accept the solution, the two planted challenges are refused
+(statement mismatch; `Classical.choice` not permitted), the axiom census prints propext, Classical.choice, Quot.sound;
+the record, the targets row and any page are still owed. (3) Poiseuille Re_c: not started. (4) The unit conjecture
+over Z: pre-registered; both deciders have run and agree on every decided item D1 to D5; control 2 cannot
+fire as worded and needs a numbered amendment before the record; nothing but the pre-registration is committed yet.
 
 **Done 8 Dec, on his word ("Public now"):** `/reports/qldpc-ibm-exact.html` is LIVE AND LISTED (reports index,
 sitemap, share card): the 376 IBM qcode-discovery codes whose distance IBM's own files mark EXACT, re-decided at proof
