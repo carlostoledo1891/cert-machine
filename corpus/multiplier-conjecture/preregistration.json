@@ -1,0 +1,53 @@
+{
+ "what": "Pre-registration of an independent exact check of the two December 2026 counterexamples to the multiplier conjecture for abelian difference sets (Hall and Ryser 1951), written before any verdict is recorded",
+ "registered": "2026-12-08T12:17:12Z",
+ "operatorGo": "Popup of 2026-12-08: targets 'Multiplier conjecture (Recommended)' among four; go 'Go, pod ceiling US$10 (Recommended)'",
+ "conjecture": "Multiplier conjecture: if D is an abelian (v, k, lambda) difference set of order n = k - lambda, every prime l with l | n and l not dividing v is a (numerical) multiplier of D, i.e. lD = D + g for some g in G.",
+ "sources": {
+  "FKSX": {
+   "paper": "Tao Feng, Lihong Kang, Bernhard Schmidt, Qing Xiang, 'Five infinite families of counterexamples to the multiplier conjecture', arXiv:2612.09665v1 (submitted 2026-12-06)",
+   "pdfSha256": "5f3bd1b323d9a64efe39ab695b88c15bf81a11bc02b03f9ff2a4d989c9c790dc",
+   "fetched": "2026-12-08T12:15:20Z",
+   "readAs": "text (pdftotext); no program of the authors exists or is run"
+  },
+  "Kolsch": {
+   "paper": "Lukas Kölsch, 'A new family of abelian difference sets disproving the multiplier conjecture', arXiv:2612.07668v1 (submitted 2026-12-04)",
+   "pdfSha256": "5c75445e986aec1e8d4ec68e3f3fc78f9031fb4504fbb270bd66fcb6c3cd415d",
+   "fetched": "2026-12-08T12:15:20Z",
+   "readAs": "text (pdftotext); the paper states ChatGPT 6 wrote code to find the smallest example; that code is not published and is not run"
+  }
+ },
+ "objects": {
+  "E1 (FKSX, Section 1)": "L = {7*2^i, 111*2^i : 0 <= i <= 7} in Z_255; a_0 = (0,1), a_1 = (1,0), a_2 = (1,1), a_3 = (1,2) in Z_3^2. D = {(x, c) in Z_3^2 x Z_85 : c = j + 17t (mod 85) and a_t . x = j (mod 3) for some t in {0,1,2,3} and j in L}.",
+  "K(p,r,m) (Kolsch, Notation 4 and Theorem 10)": "t = (p^r - 1)/(p - 1) a prime power l^b; Q = t^2; N = Q^m - 1; K = Q^(m-1); M = 1 + Q + ... + Q^(m-1); V = F_p^r; f_1..f_t nonzero linear forms on V with the t distinct kernels; R = {i in C_N : Tr_{F_{Q^m}/F_Q}(gamma^i) = 1} for a generator gamma of F_{Q^m}^*; c_j = 0; D = union over i in R, 1 <= j <= t of {(u, i + jM mod (t+1)M) : u in V, f_j(u) = i (mod p)}. Claimed parameters (p^r (t+1) M, p^(r-1) t K, p^(r-1) (t - p^(r-1)) K), n = p^(2r-2) K, and l is not a multiplier.",
+  "stage 1": "E1, and K(3,2,2): both claimed (765, 192, 48), n = 144, l = 2.",
+  "stage 2 (the next members that fit in minutes)": "K(7,2,2): claimed (28665, 3584, 448), l = 2; K(3,3,2): claimed (64260, 19773, 6084), l = 13; K(3,2,4): claimed (196605, 49152, 12288), l = 2. FKSX's other four families (McF^c, Sp, Sp^c, Had) need their Theorem 3.1 and Section 4 and are NOT attempted here (stated on the page as not checked)."
+ },
+ "decided": [
+  "size: |D| = k",
+  "difference set: for every g != 0 in G, #{(d1, d2) in D^2 : d1 - d2 = g} = lambda, counted exactly in integers over all k^2 ordered pairs",
+  "hypothesis of the conjecture: l | n and l does not divide v (integer arithmetic)",
+  "not a multiplier: lD != D + g for every g in G (all v translates compared as sets)",
+  "the full multiplier group: every s in [1, exp(G)) coprime to v with sD = D + g for some g, listed (stage 1 only; informative)",
+  "E1 against K(3,2,2): whether they are equal, translates, or images under a group automorphism (informative; REFUSED on resources if the search exceeds 10 minutes)"
+ ],
+ "deciders": {
+  "A": "instruments/diffset/decide.py, Python standard library (numpy only for the stage-2 difference count, integers throughout), written in the main session from the papers' text",
+  "B": "instruments/diffset/decide.mjs, Node.js, written by a clean-room agent from this pre-registration and the two papers' construction text only, without reading decider A"
+ },
+ "redControls": [
+  "a mutated set (one element of E1 replaced by an element outside it) must FAIL the difference-set check",
+  "a classical Singer (13,4,1) set {0,1,3,9} in Z_13 must be found a difference set with 3 a multiplier (the multiplier test can say yes)",
+  "a planted false multiplier claim: 2 is not a multiplier of {0,1,3,9} in Z_13 (2D is no translate), so the test can also say no on a true difference set",
+  "K(3,2,2) built with a non-primitive gamma (an element of order dividing (Q^m-1)/2... any non-generator) must be refused or fail, unless the paper's theorem still holds for it (recorded either way)"
+ ],
+ "verdicts": "CERTIFIED for a claim when deciders A and B agree that it holds and every red control fired; REFUTED with the falsifying element (a g with the wrong count, or the g with lD = D + g) when both agree it fails; REFUSED when they disagree, a control does not fire, or a resource cap is met.",
+ "expectations": {
+  "E1 is a (765,192,48) difference set": 0.97,
+  "2 is not a multiplier of E1": 0.97,
+  "K(3,2,2) as built here is a (765,192,48) difference set with 2 not a multiplier": 0.93,
+  "every stage-2 member holds": 0.88,
+  "E1 and K(3,2,2) are equivalent": 0.6
+ },
+ "notRun": "No program of either set of authors (none is published). The papers' proofs are prose and are not decided here: what is decided is each finite object named above."
+}
