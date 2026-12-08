@@ -1,0 +1,4 @@
+{"name":"capped-wrong-bind","patch":{"methods":{
+ "A":{"run":["/bin/sh","-c","sleep 1"],"capSeconds":0.1,"code":["instruments/recorder/emit.js"]},
+ "B":{"run":["node","instruments/recorder/emit.js","t/capped-wrong-bind.B.json"],"capSeconds":20,"code":["instruments/recorder/emit.js"]}}},
+ "B":"{\"n\":8,\"x\":1,\"ctl\":true}"}

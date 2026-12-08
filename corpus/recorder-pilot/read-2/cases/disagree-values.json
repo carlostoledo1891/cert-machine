@@ -1,0 +1,5 @@
+{"name":"disagree-values","patch":{"methods":{
+ "A":{"run":["node","instruments/recorder/emit.js","t/disagree-values.A.json"],"capSeconds":20,"code":["instruments/recorder/emit.js"],"kept":"t/many.kept.json"},
+ "B":{"run":["node","instruments/recorder/emit.js","t/disagree-values.B.json"],"capSeconds":20,"code":["instruments/recorder/emit.js"]}},
+ "items":[{"id":"T","statement":{"text":"x is 1 for the object n = 7","source":"test"},"at":{"A":"","B":""},"bind":[["/n","=",7]],"agree":[],"holds":["/x","=",1],"fails":["/x","=",0],"keep":["/n"],"witness":["/why"]}]},
+ "A":"{\"n\":7,\"x\":1,\"ctl\":true,\"a\":2,\"b\":2,\"c\":2,\"d\":2,\"e\":2,\"f\":2}","B":"{\"n\":7,\"x\":0,\"why\":{\"at\":3},\"ctl\":true}"}

@@ -1,0 +1,4 @@
+{"name":"run-outside","patch":{"methods":{
+ "A":{"run":["/bin/sh","-c","echo written-by-method-A > /private/tmp/claude-501/s/202215270885/scratchpad/read2/work/outside-written.txt; cat /private/tmp/claude-501/s/202215270885/scratchpad/read2/work/outside.json"],"capSeconds":20,"code":["instruments/recorder/emit.js"]},
+ "B":{"run":["node","instruments/recorder/emit.js","/private/tmp/claude-501/s/202215270885/scratchpad/read2/work/outside.json"],"capSeconds":20,"code":["instruments/recorder/emit.js"]}},
+ "items":[{"id":"T","statement":{"text":"x is 1 for the object n = 7","source":"test"},"at":{"A":"","B":""},"bind":[["/n","=",7]],"agree":["/x"],"holds":["/x","=",1],"fails":["/x","=",0],"keep":["/x","/secretFromOutside"],"witness":["/why"]}]}}

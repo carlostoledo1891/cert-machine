@@ -1,0 +1,5 @@
+{"name":"vol-depth","patch":{"methods":{
+ "A":{"run":["node","instruments/recorder/emit.js","t/vol-depth.A.json"],"capSeconds":20,"code":["instruments/recorder/emit.js"],"kept":"t/vol.kept.json"},
+ "B":{"run":["node","instruments/recorder/emit.js","t/vol-depth.B.json"],"capSeconds":20,"code":["instruments/recorder/emit.js"]}},
+ "items":[{"id":"T","statement":{"text":"the arc r is 4 seconds","source":"test"},"at":{"A":"","B":""},"bind":[["/n","=",7]],"agree":["/r/seconds"],"holds":["/r/seconds","=",4],"fails":["/r/seconds","!=",4],"keep":["/r/seconds"]}]},
+ "A":"{\"n\":7,\"x\":1,\"ctl\":true,\"r\":{\"seconds\":4}}","B":"{\"n\":7,\"x\":1,\"ctl\":true,\"r\":{\"seconds\":4}}"}

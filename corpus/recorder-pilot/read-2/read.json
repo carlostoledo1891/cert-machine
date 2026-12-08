@@ -1,0 +1,481 @@
+{
+ "what": "The faults found in the second version of the lane recorder (tools/lib/recorder.js and tools/record-lane.js as pinned by certs/recorder-pilot-1.json, with instruments/recorder/CONTRACT.md) by a second reader that had no part in writing it, and what the third version (tools/lib/recorder-v3.js, tools/record-lane-v3.js, instruments/recorder/CONTRACT-v3.md, instruments/recorder/emit-v3.js) does about each.",
+ "how": "On 8 December 2026 at 19:32:46 UTC a fresh AI agent (Claude) was given the brief kept here as brief.md: the second version's contract, code, battery and fixtures, and the first read's list (corpus/recorder-pilot/attempt-1/read.json), and nothing of the author's reasoning. It was asked to check whether each fix of the first read holds, and to find inputs that reach CERTIFIED or REFUTED where the contract owes REFUSED, altered records that pass --check, departures from a sentence of the contract, and what a hostile plan could reach. It worked read-only in the repository and ran its cases in a copy of the recorder's files outside it (cases/mk.js writes a case into that copy and runs it). It returned after about 19 minutes. Its final report is kept verbatim as report.json. The author then checked every finding against the code before changing anything, re-ran ten of the reader's cases against the pinned bytes, and wrote the third version beside the second, which is pinned and not edited (rule I6).",
+ "brief": {
+  "file": "corpus/recorder-pilot/read-2/brief.md",
+  "sha256AsGiven": "8208890f1ba93ccaaa4292a38a52612442bfc711b4c09cde29fd5f7318e4450d",
+  "differsFromTheGivenBrief": "only in that the absolute path of the repository is written <repo> (twice)"
+ },
+ "pinsAtLaunch": {
+  "tools/lib/recorder.js": "e4327fd988d11c3fe22aa5bc50de0c7202ba8a4e7097179a4da6675d2a122df0",
+  "tools/record-lane.js": "5beaa7c380b4efb0ed8fc98ce65550c3aeb9114f933e3b149c9f1561e2514a46",
+  "instruments/recorder/CONTRACT.md": "cb6571983026e6cf8a8f7951e0f3a27d03f924777278fd6a060b63d24f697de3",
+  "launched": "2026-12-08T19:32:46Z"
+ },
+ "counts": {
+  "findings": 21,
+  "confirmedByRunningByTheReader": 21,
+  "reproducedHereOnTheSecondVersion": 21,
+  "bySeverity": {
+   "reaches a wrong verdict": 7,
+   "passes a bad record": 2,
+   "other": 4,
+   "departs from the contract": 8
+  },
+  "byClass": {
+   "verdict": 10,
+   "check": 2,
+   "paths": 2,
+   "contract": 7
+  },
+  "fixesOfTheFirstReadChecked": 18,
+  "fixesOfTheFirstReadThatHold": 17,
+  "fixesOfTheFirstReadPartly": [
+   7
+  ]
+ },
+ "classes": {
+  "verdict": "an input that reached CERTIFIED or REFUTED where REFUSED was owed",
+  "check": "an altered record that passed --check",
+  "contract": "a departure from a sentence of the contract",
+  "paths": "what a careless or hostile plan could reach"
+ },
+ "fixesOfTheFirstRead": [
+  {
+   "n": 1,
+   "holds": true,
+   "how": "By running: a plan whose control c1 has a condition for method A only is refused: 'CANNOT RECORD: control c1 needs a condition under which it has fired for every method'. The battery's Y3 and Y4 also pass. The fix covers only a missing condition. A condition {\"all\": []} reads nothing and still records the control as fired (finding 3)."
+  },
+  {
+   "n": 2,
+   "holds": true,
+   "how": "By running: a plan with one method is refused with 'a plan needs at least two methods: one method alone decides nothing'. The battery's Y1 and Y2 pass. Two methods with the same command and the same code still pass this rule (finding 21)."
+  },
+  {
+   "n": 3,
+   "holds": true,
+   "how": "By running: a revision 2 that sets item T's 'at' to {A: ''} is refused with 'item T: \"at\" says where every method reports it'. The battery's Y4 passes."
+  },
+  {
+   "n": 4,
+   "holds": true,
+   "how": "Holds for method outputs, kept outputs and plans. By running: an output with 9007199254740993 is REFUSED for control under rule 3. I tried seven unusual spellings on inexactNumber (an E exponent, 90071992547409930e-1, -0.9007199254740993e16, escaped quotes before the number, 1e-400, -1e309) and every one was caught. Two paths stay open: numbers that pass through instruments/recorder/emit.js before the recorder reads them (finding 5), and the record that --check reads (finding 8)."
+  },
+  {
+   "n": 5,
+   "holds": true,
+   "how": "Holds for the six objects it names. By running: control.guards is refused. Input objects in 'inputs' are not checked for unknown keys, so a misspelt 'sha256' key turns rule 1 off without an error (finding 4)."
+  },
+  {
+   "n": 6,
+   "holds": true,
+   "how": "By running: capSeconds 0.0004 is refused. Line 272 sets the timeout to Math.max(1, ceil(cap*1000)) ms."
+  },
+  {
+   "n": 7,
+   "holds": false,
+   "how": "Partly fixed. By running: a null in the named witness field now gives REFUSED for statement under rule 11. But a witness of [], {}, \"\" or false still gives REFUTED with that empty value as its witness. An item that names no witness field is REFUTED with decided values that are all null. A keepAs named __proto__ gives REFUTED with the witness {} (finding 2)."
+  },
+  {
+   "n": 8,
+   "holds": true,
+   "how": "By reading lines 479-486 and by the battery's Y14: the stamps are set aside only at attempt.started, attempt.finished and attempt.methods.*.seconds and stderrTail. Nothing checks the values in those places at all (finding 9)."
+  },
+  {
+   "n": 9,
+   "holds": true,
+   "how": "By running: a copy of t/base.record.json saved as t/elsewhere.json fails --check with 'this file is not where its plan writes its record'. The battery's Y15 and Y16 pass. Symbolic links are the stated limit."
+  },
+  {
+   "n": 10,
+   "holds": true,
+   "how": "By reading only. In tools/record-recorder-pilot.js, lines 199-207 compare each hash the record gives for the seal with git show SEAL_COMMIT:file wherever git can show it, and line 221 exits 1 on any drift. Where git cannot show it, line 206 adds the note that the hashes were copied from the record. I did not run it, because it runs in the repository."
+  },
+  {
+   "n": 11,
+   "holds": true,
+   "how": "By running: a missing kept output and a missing amendments file now produce a written record, REFUSED for data under rule 1, with exit 0. A pinned file that exists but cannot be read (a directory) still ends in an uncaught EISDIR and no record (finding 13)."
+  },
+  {
+   "n": 12,
+   "holds": true,
+   "how": "By running: with method A at its 0.1 s cap and method B reporting n = 8, the record gives REFUSED for resources, and its reasons include 'method B reports /n = 8, the claim binds it to 7'."
+  },
+  {
+   "n": 13,
+   "holds": true,
+   "how": "By running: 'plan.json --check record.json' prints the usage line and exits 1. '--out' onto an existing file is refused. An existing record without --replace is refused. --replace itself keeps no copy of the earlier record (finding 14)."
+  },
+  {
+   "n": 14,
+   "holds": true,
+   "how": "By running: a revision 1 that carries methods is refused with 'revision 1 has a key the contract does not name: methods'."
+  },
+  {
+   "n": 15,
+   "holds": true,
+   "how": "By running: revisions [] is refused with 'a plan has at least one revision, the plan as sealed'."
+  },
+  {
+   "n": 16,
+   "holds": true,
+   "how": "By running: an absolute record path is refused. A plan that names another plan's record, run with --replace, is refused with 'exists and is not a record of t/steal.plan.json: it is not written over'."
+  },
+  {
+   "n": 17,
+   "holds": true,
+   "how": "By running: kept '../outside.json' and input '/etc/hosts' are both refused. The method's command, and the files it reads or writes, are not limited to the repository (finding 10)."
+  },
+  {
+   "n": 18,
+   "holds": true,
+   "how": "By the battery's Y12: an agreement on /misspelt gives REFUSED for control under rule 6. Separately, a pointer ending in /length on an array is not treated as absent (finding 17)."
+  }
+ ],
+ "findings": [
+  {
+   "n": 1,
+   "class": "verdict",
+   "fault": "Every comparison goes through canon()/stable(), and stable() rebuilds each object by plain assignment, so a key named __proto__ in a method's output sets a prototype instead of a field and disappears. Two outputs that differ only under such a key therefore agree under rule 6, satisfy '=' conditions, and get the same outputSha256.",
+   "contract": "Values are compared exactly, as canonical JSON.",
+   "where": "tools/lib/recorder.js:49 (used at 55, 126, 285, 338)",
+   "confirmed": "by running it",
+   "evidence": "work/cases/proto-agree.json. The plan has agree ['/x','/r'] and keep ['/r']. A prints {\"n\":7,\"x\":1,\"ctl\":true,\"r\":{\"ok\":true,\"__proto__\":{\"count\":5}}} and B prints the same with count 6. Ran node work/mk.js work/cases/proto-agree.json, which runs node mirror/tools/record-lane.js t/proto-agree.plan.json. Output: '1 CERTIFIED', rule 8, decided /r = {\"ok\":true,\"__proto__\":{\"count\":5}}, so only A's value is printed. Control case, the same outputs with the key 'zz': REFUSED for control, rule 6, 'the methods disagree on /r'. I then changed B's file to count 999 plus 'verdictOfB':'x is NOT 1' and ran --check t/proto-agree.record.json: 'ok ... intact', exit 0. The same change under 'zz' fails at /attempt/methods/B/receipt/outputSha256. In memory: R.canon(a) and R.canon(b) both give {\"ok\":true}, while R.diff(a,b) gives ['/__proto__/count: 5 vs 6'].",
+   "severity": "reaches a wrong verdict",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2), and by re-running the reader's own case",
+   "done": "stable() defines each key as data, so a key named __proto__ is kept and compared; every JSON text is read by an exact reader that does the same.",
+   "redControl": "Z1 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 2,
+   "class": "verdict",
+   "fault": "An item can be REFUTED with no real witness. The witness test at line 352 rejects only undefined and null, so [], {}, \"\" and false all count. When an item names no witness field, the decided values stand in for the witness and can be all null. A keepAs key named __proto__ leaves the witness as {}.",
+   "contract": "Each item gets one verdict: CERTIFIED, REFUTED with its witness, or REFUSED with a kind. (and rule 9: The item fails in every method | REFUTED, with the witness fields)",
+   "where": "tools/lib/recorder.js:352, 369, 386-387",
+   "confirmed": "by running it",
+   "evidence": "All cases use fails ['/x','=',0] and both methods print x 0. Each was run with node work/mk.js work/cases/<case>.json. wit-empty-list (why: []) gave REFUTED, rule 9, witness {\"/why\":[]}. wit-empty-obj (why {} in A, \"\" in B) gave REFUTED, witness {\"/why\":{\"A\":{},\"B\":\"\"}}. wit-false gave REFUTED, witness {\"/why\":false}. wit-none-null-decided (no witness field, keep ['/counterexample'], absent in both outputs) gave REFUTED, witness {\"/counterexample\":null}, witnessIs 'the decided values...'. wit-proto-keepas (keepAs {\"__proto__\":{A:'/bad',B:'/bad'}} only) gave REFUTED, witness {}, decided {}. Control: why: null gives REFUSED for statement, rule 11. --check exits 0 on all of them.",
+   "severity": "reaches a wrong verdict",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2), and by re-running the reader's own case",
+   "done": "A witness is a number, or a string, list or object that is not empty; null, true, false, \"\", [] and {} are not. When the plan names no witness field, a failure counts as witnessed only if one of the values the item prints is a witness. A kept value may not be named __proto__.",
+   "redControl": "Z2 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 3,
+   "class": "verdict",
+   "fault": "An item can be CERTIFIED with no red control ever read. The loader accepts {\"all\": []} as a control's fired condition, and that condition holds without reading anything. It also accepts a plan with no controls, or with only non-blocking ones. The same empty all/any is accepted as an item's holds/fails condition, so an item can hold without reading a single field.",
+   "contract": "Rule 7: A blocking control did not fire in some method | REFUSED, control (the contract does not require at least one blocking control; rulebook I9 does)",
+   "where": "tools/lib/recorder.js:129-130, 181-182, 209",
+   "confirmed": "by running it",
+   "evidence": "work/cases/ctl-real.json: B prints {n:7,x:1} with no control flag and fires is ['/ctl','=',true]. Result: REFUSED for control, rule 7, 'control c1 did not fire in B'. ctl-empty-all.json: the same plan with fires {A:{\"all\":[]},B:{\"all\":[]}}, and neither output has a control field. Result: 1 CERTIFIED, rule 8. ctl-none.json (controls []): 1 CERTIFIED. holds-empty-all.json (holds {\"all\":[]}, fails {\"any\":[]}, no bind, no agree; A prints x 'anything', B has no x): 1 CERTIFIED with decided /x = {A:'anything',B:null}. --check exits 0 on all of them.",
+   "severity": "reaches a wrong verdict",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2), and by re-running the reader's own case",
+   "done": "An empty all or any is refused by the loader and by the condition reader. The plan as sealed and every revision need at least one blocking control (rule I9).",
+   "redControl": "Z3 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 4,
+   "class": "verdict",
+   "fault": "Input objects in 'inputs' are not checked for unknown keys. If the hash key is misspelt (sha265, SHA256), the plan states a hash that is never compared, and rule 1 is silently off.",
+   "contract": "Rule 1: A pinned input is missing or its sha256 is not the one the plan states | REFUSED, data",
+   "where": "tools/lib/recorder.js:178 (validate), 426 (build)",
+   "confirmed": "by running it",
+   "evidence": "t/in.json has sha256 0de808f6.... in-sha-right-key.json, inputs [{path:'t/in.json', sha256:'000...0'}]: REFUSED for data, rule 1, 'does not have the sha256 the plan states'. in-sha-misspelt.json, the same with key 'sha265': 1 CERTIFIED, rule 8. in-sha-upper.json, key 'SHA256': 1 CERTIFIED. Each was run with node work/mk.js work/cases/<case>.json, and --check exits 0.",
+   "severity": "reaches a wrong verdict",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2), and by re-running the reader's own case",
+   "done": "An input object carries path and, if any hash, sha256 under that exact key with 64 hexadecimal digits; any other key is refused.",
+   "redControl": "Z4 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 5,
+   "class": "verdict",
+   "fault": "The recorder's own replay helper, instruments/recorder/emit.js, reads a pinned output with plain JSON.parse and writes it back out. It turns 1e999 and -1e999 into null and 4e-999 into 0 before the recorder's exact-number check sees the text. Fixture F4 replays pinned outputs this way (it lists them as inputs, not as kept outputs).",
+   "contract": "Values are compared exactly, as canonical JSON. (the recorder's fix 4 makes such an output REFUSED for control, rule 3)",
+   "where": "instruments/recorder/emit.js:9",
+   "confirmed": "by running it",
+   "evidence": "work/cases/emit-1e999.json: holds is all of ['/x','=',1] and ['/firstBad','=',null]. Pinned A says \"firstBad\":1e999 and B says \"firstBad\":-1e999, both through emit.js. Result: 1 CERTIFIED, rule 8, decided /firstBad = null, and --check exits 0. node instruments/recorder/emit.js t/emit-1e999.A.json prints {\"n\":7,\"x\":1,\"ctl\":true,\"firstBad\":null}. A file holding {\"tiny\":4e-999} prints {\"tiny\":0}.",
+   "severity": "reaches a wrong verdict",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2), and by re-running the reader's own case",
+   "done": "instruments/recorder/emit-v3.js prints the pinned file's bytes unchanged, so the recorder's exact reader sees 1e999 and refuses it (no result, rule 3). The second version's emit.js is pinned by fixture F4 and stays.",
+   "redControl": "Z5 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 6,
+   "class": "verdict",
+   "fault": "Pins and kept outputs are hashed and read after every method has run. A method that writes its own kept output, for example 'decide > kept.json', therefore makes rule 4 compare the fresh run with itself, and the record pins the overwritten file.",
+   "contract": "Rule 4: A fresh run differs from its kept output outside the volatile keys | REFUSED, control",
+   "where": "tools/lib/recorder.js:473-474 (runs first), 422-438 (then hashes and reads kept)",
+   "confirmed": "by running it",
+   "evidence": "work/cases/kept-overwrite.json. Before the run, t/kept-overwrite.kept.json held {\"n\":7,\"x\":0,\"ctl\":true,\"why\":{\"at\":3}}. Method A was ['/bin/sh','-c','node instruments/recorder/emit.js t/kept-overwrite.A.json > t/kept-overwrite.kept.json; cat t/kept-overwrite.kept.json'], with A.json holding x 1. Result: 1 CERTIFIED, rule 8, keptOutput.fresh 'equal outside the volatile keys', and the kept file now holds {\"n\":7,\"x\":1,\"ctl\":true}. --check exits 0.",
+   "severity": "reaches a wrong verdict",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2), and by re-running the reader's own case",
+   "done": "Every pinned file is hashed, and every kept output read, before any method runs; every pin is hashed again after the last one, and a change is a fault of the data (rule 1).",
+   "redControl": "Z6 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 7,
+   "class": "verdict",
+   "fault": "Revision 1, which is printed as the plan as sealed, may itself change controls and items, and no revision has to name an amendment. A plan can therefore switch a blocking control off at revision 1 with no amendment, and the outcome of the plan as written is never printed. 'sealed' may also be left out entirely.",
+   "contract": "Each names its amendment and repeats the amendment's own statement of what had been seen when it was written. When a revision changes a control or a condition, the record prints the outcome under every revision, the plan as sealed first. No headline hides the sealed outcome.",
+   "where": "tools/lib/recorder.js:216-234 (no amendment required, revision 1 may carry controls/items)",
+   "confirmed": "by running it",
+   "evidence": "work/cases/rev1-changes.json: the plan's control c1 has blocking: true, and revisions is [{revision:1, standing:'as sealed', controls:{c1:{blocking:false}}}] with no amendment and no 'sealed'. B prints no control flag. Result: 'revision 1 (as sealed): 1 CERTIFIED'. The record shows blocking: false, and no outcome gives the REFUSED for control (rule 7) that the plan as written owes. rev-not-sealed.json: a revision 2 with no amendment sets blocking false and flips REFUSED for control to CERTIFIED. --check exits 0 on both.",
+   "severity": "reaches a wrong verdict",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2), and by re-running the reader's own case",
+   "done": "Revision 1 is the plan as sealed and changes no control and no item; every later revision names its amendment; the plan must name its seal (file and registered time), and the seal is pinned.",
+   "redControl": "Z7 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 8,
+   "class": "check",
+   "fault": "--check reads the record with plain JSON.parse and compares the parsed values, so altered bytes that parse to the same value pass. 1e999 in place of null compares equal, because canon(Infinity) is 'null', even though a page builder reading the file gets Infinity. A key repeated with the false value first passes, because JSON.parse keeps the last one.",
+   "contract": "It passes for an intact record whatever the verdicts are, and fails for an altered one whatever the verdicts are.",
+   "where": "tools/lib/recorder.js:495, 520",
+   "confirmed": "by running it",
+   "evidence": "In mirror/t/null-kept.record.json I replaced '\"/firstBad\": null' with '\"/firstBad\": 1e999' and ran node tools/record-lane.js --check t/null-kept.record.json: 'ok ... intact', exit 0. JSON.parse of that file gives decided {'/x':1,'/firstBad':Infinity}. In t/ctl-real.record.json (REFUSED) I replaced '\"verdict\": \"REFUSED\"' with '\"verdict\": \"CERTIFIED\", \"verdict\": \"REFUSED\"' and '\"certified\": 0' with '\"certified\": 1, \"certified\": 0'. --check gave 'ok ... intact', exit 0.",
+   "severity": "passes a bad record",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2)",
+   "done": "--check reads the record with the exact reader (a repeated key or an inexact number fails it) and compares the file byte for byte with the re-derivation built with the record's own stamps.",
+   "redControl": "Z8 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 9,
+   "class": "check",
+   "fault": "The stamps that --check sets aside are not checked in any way. attempt.started and attempt.finished accept any string, a method's seconds accepts any number, and a stderrTail invented and added to a method that finished passes.",
+   "contract": "The record is rebuilt from the plan and the fresh outputs and compared with the record on disk, every field outside the volatile keys.",
+   "where": "tools/lib/recorder.js:479-486",
+   "confirmed": "by running it",
+   "evidence": "In t/base.record.json I set attempt.started '1999-01-01T00:00:00Z', attempt.finished 'not a time', methods.A.seconds -5, and methods.B.stderrTail 'Traceback: decider B crashed; its answer is not to be trusted'. B had finished. node tools/record-lane.js --check t/base.record.json: 'ok ... intact', exit 0. Only 'seconds' is a volatile key of that plan.",
+   "severity": "passes a bad record",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2)",
+   "done": "The stamps are held to their form: started and finished are times as the recorder writes them, in order; each method's seconds is a time and together they fit inside the attempt; a cap met has the seconds of its receipt; only a method with no result carries a stderr tail.",
+   "redControl": "Z9 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 10,
+   "class": "paths",
+   "fault": "A method's command is not limited to the repository, and the 'code' list is not tied to what the command actually runs. A plan can run any program by absolute path, read and write files outside the repository and print their contents in the record, while the record pins different code. emit.js also accepts absolute paths. --check runs all of this again.",
+   "contract": "It does not run a claimant's program (rule I10). A method is a decider written here.",
+   "where": "tools/lib/recorder.js:171, 272; instruments/recorder/emit.js:8",
+   "confirmed": "by running it",
+   "evidence": "work/cases/run-outside.json. Method A is ['/bin/sh','-c','echo written-by-method-A > <work>/outside-written.txt; cat <work>/outside.json'] with code ['instruments/recorder/emit.js']. Method B is ['node','instruments/recorder/emit.js','<work>/outside.json']. Result: 1 CERTIFIED, decided /secretFromOutside = 'read from a file outside the mirror'. <work>/outside-written.txt contains 'written-by-method-A'. The record's pins list only emit.js, verdict.js, the plan and the recorder modules. --check exits 0 and runs the shell again.",
+   "severity": "other",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2)",
+   "done": "A method runs node or python3, with only a few named flags, on one of its own code files; an argument whose spelling names a path outside the repository is refused; emit-v3.js reads only inside the repository. A decider's own file reads are not sandboxed: a stated limit.",
+   "redControl": "Z10 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 11,
+   "class": "paths",
+   "fault": "--check reports a pin mismatch on the plan or on a method's code and then still runs the methods of the plan as it now stands. An edited plan, or an edited decider, is executed by anyone who checks an old record.",
+   "contract": null,
+   "where": "tools/lib/recorder.js:504-517",
+   "confirmed": "by running it",
+   "evidence": "I edited mirror/t/base.plan.json so that A.run is ['/bin/sh','-c','echo ran > <work>/ran-after-pin-mismatch.txt; cat t/base.A.json'] and ran node tools/record-lane.js --check t/base.record.json. It printed 'NOT INTACT ... pin mismatch: t/base.plan.json no longer has the sha256 the record pins' with exit 1, and <work>/ran-after-pin-mismatch.txt contained 'ran'. Since fix 9, nothing is run for a record that names a plan outside the repository; a pin mismatch gets no such stop.",
+   "severity": "other",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2)",
+   "done": "A pin mismatch, a missing pin, or a stamp out of form ends the check before anything is run.",
+   "redControl": "Z11 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 12,
+   "class": "contract",
+   "fault": "The record never says in its own words that the plan as sealed could not be assessed. When there are two or more revisions, its fixed sentence says 'the plan as sealed first' even when revision 1's standing says the sealed plan cannot be assessed.",
+   "contract": "A revision that changes a method cannot be assessed as sealed, and the record says so in words.",
+   "where": "tools/lib/recorder.js:458",
+   "confirmed": "by running it",
+   "evidence": "work/cases/rev-not-sealed.json: revision 1 standing 'as amended by A1: method B was changed after the seal, so the plan as sealed cannot be assessed', revision 2 'as amended by A1 and A2'. The record's plan.bothOutcomes reads 'the plan has 2 revisions; the outcome under each is printed, the plan as sealed first'.",
+   "severity": "departs from the contract",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2)",
+   "done": "The record says under plan.asSealed, in words, whether the outcome of the plan as sealed is assessed, and why not when revision 1 already carries an amendment.",
+   "redControl": "Z12 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 13,
+   "class": "contract",
+   "fault": "A pinned input or kept output that exists but cannot be read, such as a directory or a file without read permission, ends the recorder with an uncaught error after the methods have run, and no record is written.",
+   "contract": "A refusal is never an error of the recorder. The recorder exits 0 after writing a record full of refusals. It exits 1 only when it cannot write a faithful record at all: the plan does not parse, a method's command is not found, the output folder is not writable.",
+   "where": "tools/lib/recorder.js:41, 423-424",
+   "confirmed": "by running it",
+   "evidence": "work/cases/in-dir.json with inputs ['t'], a directory. node mirror/tools/record-lane.js t/in-dir.plan.json exits 1 with 'Error: EISDIR: illegal operation on a directory, read at shaFile (recorder.js:41) at build (recorder.js:424)' and no record.",
+   "severity": "departs from the contract",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2)",
+   "done": "A pinned path that is a directory, a symbolic link, or a file that cannot be read is a fault of the data: a record is written, REFUSED for data.",
+   "redControl": "Z13 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 14,
+   "class": "contract",
+   "fault": "--replace writes over the earlier record and keeps no copy. The only check is that the old record names the same plan path, so an earlier refusal disappears when the plan at that path is edited and run again.",
+   "contract": "A later attempt with more time or memory is a new attempt and a new record; the old refusal stays true of the attempt it describes.",
+   "where": "tools/record-lane.js:40-48",
+   "confirmed": "by running it",
+   "evidence": "work/cases/replace.json, with A = sleep 1 and a cap of 0.2 s. The first run wrote REFUSED for resources, sha256 c3bf82c5.... I raised capSeconds to 20 in the same plan file. Without --replace the run was refused. With node tools/record-lane.js t/replace.plan.json --replace it wrote '1 CERTIFIED', the file's sha256 became ac5071a6..., and no copy of the earlier record exists anywhere.",
+   "severity": "departs from the contract",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2)",
+   "done": "--replace copies the earlier record to <record>.attempt-<k>.json, never over an existing file, and the new record lists every earlier attempt with its sha256; --check verifies each. --replace refuses to touch a record written by another version.",
+   "redControl": "Z14 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 15,
+   "class": "verdict",
+   "fault": "When a composed claim is REFUSED, its kind is copied from the first REFUSED item of the whole outcome, even when that item is not among its listed items. If none is refused it defaults to 'statement'.",
+   "contract": null,
+   "where": "tools/lib/recorder.js:399",
+   "confirmed": "by running it",
+   "evidence": "work/cases/composed-kind.json: item T1 is REFUTED, rule 9; item T2 is unrelated and REFUSED for control, rule 6; composed C lists only T1. The record gives C 'verdict':'REFUSED','kind':'control'. Nothing about C involves a control.",
+   "severity": "departs from the contract",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2), and by re-running the reader's own case",
+   "done": "A composed claim takes its kind from the first REFUSED item it lists, or 'statement' when every listed item is REFUTED, and its why gives each listed item's verdict.",
+   "redControl": "Z15 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 16,
+   "class": "contract",
+   "fault": "Method names that are Object.prototype properties are accepted, but kept, methods, state and fired are plain objects. A method named 'constructor' gets a rule 4 refusal it is not owed, against 'kept output undefined'. A method named '__proto__' disappears from attempt.methods and from the control rows, and rule 10 reads its state as '[object Object]'.",
+   "contract": "The record carries the receipt of each method (the command, the cap, how it ended, the sha256 of its output without the volatile keys)",
+   "where": "tools/lib/recorder.js:307, 313, 316, 353, 431",
+   "confirmed": "by running it",
+   "evidence": "work/cases/name-constructor.json, methods 'constructor' and 'B', no kept outputs, both print x 1: REFUSED for control, rule 4, 'the fresh run of method constructor differs from its kept output undefined at : {...} vs absent'. mirror/t/name-proto.plan.json, methods '__proto__' with a kept output and 'B': the record's attempt.methods keys are ['B'] only, the control's fired is {\"B\":true}, the reason is 'the methods differ on whether the item holds: [object Object] (__proto__) vs holds (B)', and --check exits 0.",
+   "severity": "departs from the contract",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2)",
+   "done": "A method, control, item, composed claim or kept value may not carry a name that every object already has, and no key anywhere in a plan may be named __proto__.",
+   "redControl": "Z16 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 17,
+   "class": "contract",
+   "fault": "get() tests own properties, and an array's 'length' is an own property, so a pointer ending in /length returns the array's length. RFC 6901 treats that pointer as absent. This can yield REFUTED with a witness of 0 taken from an empty list.",
+   "contract": "A pointer is a JSON pointer into a method's output.",
+   "where": "tools/lib/recorder.js:112",
+   "confirmed": "by running it",
+   "evidence": "work/cases/ptr-length.json: witness ['/badPairs/length'], both print x 0 and badPairs []. Result: REFUTED, rule 9, witness {\"/badPairs/length\":0}. In memory, R.get([5,6],'/length') is 2, while R.get({a:'xy'},'/a/length') is undefined.",
+   "severity": "departs from the contract",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2), and by re-running the reader's own case",
+   "done": "Into a list, only a canonical index below its length is a path.",
+   "redControl": "Z17 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 18,
+   "class": "verdict",
+   "fault": "Volatile keys are dropped by name at every depth, also inside the fields an item reads, and the loader does not refuse a plan whose item reads a field with a volatile key's name. A decided field named like a timing key therefore escapes rule 4 and the outputSha256.",
+   "contract": "Rule 4: A fresh run differs from its kept output outside the volatile keys | REFUSED, control",
+   "where": "tools/lib/recorder.js:64, 285, 313",
+   "confirmed": "by running it",
+   "evidence": "work/cases/vol-depth.json: volatile ['seconds']; the item holds ['/r/seconds','=',4] and keeps /r/seconds. A's kept output says r.seconds 3 and the fresh run says 4. Result: 1 CERTIFIED, keptOutput.fresh 'equal outside the volatile keys'. The real multiplier plan relies on this by-name dropping for its per-object timing fields (/objects/*/seconds), so the contract's wording may allow it. The gap is only that the loader accepts the overlap.",
+   "severity": "other",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2)",
+   "done": "The loader refuses an item or a control that reads a field through a key the plan calls volatile.",
+   "redControl": "Z18 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 19,
+   "class": "contract",
+   "fault": "A refusal does not carry every disagreement with both values. Rule 4's reason prints at most 4 differences without saying there are more, and the diff stops at 20. Rule 10 prints the two states but not the values its conditions read, unless the plan happens to keep them.",
+   "contract": "the decided values, and for a refusal every disagreement with both values",
+   "where": "tools/lib/recorder.js:327, 356",
+   "confirmed": "by running it",
+   "evidence": "work/cases/disagree-values.json: A's fresh output differs from its kept output at /a to /f, six fields, and A holds (x 1) while B fails (x 0). The reasons say '... at /a: 2 vs 1; /b: 2 vs 1; /c: 2 vs 1; /d: 2 vs 1' and 'holds (A) vs fails (B)'. /e, /f and the values of /x are nowhere in the item.",
+   "severity": "departs from the contract",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2)",
+   "done": "Every disagreement is kept under disagreements, marked with its rule: rule 4 every place the fresh run differs from its kept output, rule 5 the value reported and the value bound, rule 6 each method's value and the methods that report none, rule 10 each method's state and every value its conditions read.",
+   "redControl": "Z19 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 20,
+   "class": "contract",
+   "fault": "An outcome block carries only revision, standing, amendments, items, controls, composed and verdicts. The plan's file and sha256 appear only once, at record.plan.",
+   "contract": "The outcome block the verdict sits in carries the plan's file, its sha256 and the revision.",
+   "where": "tools/lib/recorder.js:452",
+   "confirmed": "by running it",
+   "evidence": "For t/rev-not-sealed.record.json, Object.keys(outcomes[0]) is 'revision, standing, amendments, items, controls, composed, verdicts'.",
+   "severity": "departs from the contract",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2)",
+   "done": "Every outcome block carries the plan's file and sha256.",
+   "redControl": "Z12 in instruments/recorder/battery-v3.js"
+  },
+  {
+   "n": 21,
+   "class": "verdict",
+   "fault": "The code's own stricter rule that a plan needs two methods because one alone decides nothing is met by naming the same command and code twice. An item is then CERTIFIED on one decider run twice.",
+   "contract": null,
+   "where": "tools/lib/recorder.js:166",
+   "confirmed": "by running it",
+   "evidence": "work/cases/dup-method.json: A and B both run ['node','instruments/recorder/emit.js','t/dup-method.A.json'] with the same code. Result: 1 CERTIFIED, rule 8, and --check exits 0. The contract does say 'Independence is not measured', but this is the same method twice rather than two methods that might share a mistake.",
+   "severity": "other",
+   "reproducedHere": "on the second version, by instruments/recorder/battery-v3.js (part 2), and by re-running the reader's own case",
+   "done": "Two methods that run the same command, with or without the interpreter's flags, are refused.",
+   "redControl": "Z21 in instruments/recorder/battery-v3.js"
+  }
+ ],
+ "notReachedByTheReader": [
+  "The reverse direction: I found no intact record that fails --check, apart from environment effects (a method that finishes near its cap when written and meets it under --check) and a path typed in a different case on a case-insensitive file system. I did not build a case for either.",
+  "tools/record-recorder-pilot.js: fix 10 was checked by reading only; I did not run it.",
+  "Duplicate keys inside a plan. readExact does not detect them, so a reader of the plan and the recorder could see different values. Not run.",
+  "statement objects are not checked for unknown keys. Extra keys go into statement.sha256 but are not printed. Seen in the code, not run.",
+  "The sealed pre-registration is pinned only if the plan also lists it under inputs; otherwise the record names its file with no hash. Seen in the code, not run.",
+  "Not tested: symbolic links (a stated limit), a FIFO as a pinned input, a grandchild process that keeps stdout open past the cap (spawnSync waits for the pipe), and invalid UTF-8 in a method's stdout (decoded to U+FFFD before comparison).",
+  "In the mirror I ran --check only on fixture F0. F1 to F4 were not re-run there; F4 needs corpus/promislow-unit files that I did not copy."
+ ],
+ "closedFromTheNotReachedList": [
+  {
+   "what": "a repeated key inside a plan or an output",
+   "done": "the exact reader refuses it: a plan is refused, an output gives no result",
+   "redControl": "Z23"
+  },
+  {
+   "what": "the sealed pre-registration pinned only when listed as an input",
+   "done": "the seal's file is pinned always, and so is the contract",
+   "redControl": "Z24"
+  },
+  {
+   "what": "statement objects not checked for unknown keys",
+   "done": "a statement carries text and source and nothing else",
+   "redControl": "Z25"
+  },
+  {
+   "what": "invalid UTF-8 in a method's output",
+   "done": "no result, instead of a reading with replacement characters",
+   "redControl": "Z26"
+  },
+  {
+   "what": "symbolic links",
+   "done": "a pinned path that is a symbolic link is a fault of the data",
+   "redControl": "Z27"
+  }
+ ],
+ "foundWhileClosing": [
+  {
+   "what": "A revision that changes a control under a key named __proto__ set the control's prototype in the second version, so the control read as not blocking while no field of it said so.",
+   "reproducedHere": "on the second version, by battery-v3.js",
+   "done": "no key anywhere in a plan may be named __proto__, and a revision's changes are copied field by field from the names the contract gives",
+   "redControl": "Z22"
+  }
+ ],
+ "effectOnThePilot": "None of these faults was reached by the pilot's plans. The third version records the fixtures F0 to F4 with every item's verdict, kind and rule equal to the second version's records, and refuses R6 for control; battery-v3.js does this again at every run. Its copy of the multiplier lane, multiplier-v3.json (written 2026-12-08 20:12:17 to 20:12:47 UTC with --out, re-derived by its own battery row), has the same six items, decided values, five controls and composed row as certs/multiplier-conjecture-2.json, and says in words that the plan as sealed is not assessed. The second version's records and checks are unchanged: tools/record-recorder-pilot.js --check and instruments/recorder/battery.js still exit 0.",
+ "attempts": "A first copy of the multiplier lane was written at 20:05:07 to 20:05:39 UTC by a draft of the third version (sha256 of that copy 23abe5499b9dc9f56350b753779e71e79afa0f1243c733c93675897ff26fece3), with the same verdicts. Its pins went stale when one line of the draft was removed: a plan-level check for a blocking control that the per-revision check already made, found when undoing it in a scratch copy left the battery green. That copy was deleted before any commit and the copy kept here was written from the final code.",
+ "batteryCanFail": "In a scratch copy of the third version, nine changes were undone one at a time: R2.1, R2.2, R2.6, R2.8, R2.11, R2.17, R2.21, and the two places of R2.3 (a check for a blocking control on the plan, and one on every revision). Each time the battery exited 1 and named the matching red control as not fired, except for the check on the plan, which the check on revision 1 already makes; that line was removed. A first undoing of R2.6 deleted the snapshot and made the battery crash; it was redone as moving the snapshot after the runs.",
+ "notClosed": [
+  "a forged receipt that says a method met its cap passes --check: the contract states this limit, and such a forgery can only make a refusal",
+  "the attempt's started time can be moved earlier and still pass: the stamps are held to their form, and there is no outside clock",
+  "a decider can read and write outside the repository: the command is held to a decider file the plan lists and the arguments by their spelling, and nothing is sandboxed",
+  "two methods that replay the same bytes through different files are not refused: independence is not measured",
+  "non-integer numbers are compared as doubles",
+  "a method whose child process keeps its output open past the cap is not tested",
+  "a record and its inputs altered together and consistently pass any check that reads only the record: the anchor for that is the repository's history",
+  "one reader per version: the first found eighteen faults in the first version, the second twenty-one in the corrected one, and a third reader might find more in this one"
+ ],
+ "kept": {
+  "brief.md": "the brief the reader was given, with the repository's absolute path written <repo>",
+  "report.json": "the reader's final report, verbatim",
+  "cases/": "the reader's 32 cases and cases/mk.js, the harness that runs one in a copy of the recorder's files",
+  "multiplier-v3.json": "the third version's copy of the multiplier lane"
+ },
+ "thirdVersion": {
+  "tools/lib/recorder-v3.js": "8b557832bdc49a9eb91c2383fa76f9002077a9a99938a19070002ed9fe8a8c2f",
+  "tools/record-lane-v3.js": "e25a8a0195772f38ff093756c50fd882606d16228847a87aca02f030dc2bfbfd",
+  "instruments/recorder/CONTRACT-v3.md": "c889ed72c8b6e09784dd06dcaf7568442708242fc87b02c5a450e53ff0ac8c59",
+  "instruments/recorder/emit-v3.js": "ae6c80e6026f76d5b30281b2ac697fead9f98419c7bb50b55ef734cf12109ff2",
+  "instruments/recorder/battery-v3.js": "ba8c76fa69901b0bb2de20eabf3f56b9487114e46f0bd2ad3ec4564cc5e64767"
+ },
+ "clock": "each time was read from date -u in the command that made the run"
+}

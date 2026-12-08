@@ -1,0 +1,4 @@
+{"name":"kept-overwrite","patch":{"methods":{
+ "A":{"run":["/bin/sh","-c","node instruments/recorder/emit.js t/kept-overwrite.A.json > t/kept-overwrite.kept.json; cat t/kept-overwrite.kept.json"],"capSeconds":20,"code":["instruments/recorder/emit.js"],"kept":"t/kept-overwrite.kept.json"},
+ "B":{"run":["node","instruments/recorder/emit.js","t/kept-overwrite.B.json"],"capSeconds":20,"code":["instruments/recorder/emit.js"]}}},
+ "A":"{\"n\":7,\"x\":1,\"ctl\":true}","B":"{\"n\":7,\"x\":1,\"ctl\":true}"}

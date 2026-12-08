@@ -1,0 +1,2 @@
+{"name":"null-kept","patch":{"items":[{"id":"T","statement":{"text":"x is 1 for the object n = 7, with no bad difference","source":"test"},"at":{"A":"","B":""},"bind":[["/n","=",7]],"agree":["/x","/firstBad"],"holds":{"all":[["/x","=",1],["/firstBad","=",null]]},"fails":["/x","=",0],"keep":["/x","/firstBad"],"witness":["/firstBad"]}]},
+ "A":"{\"n\":7,\"x\":1,\"ctl\":true,\"firstBad\":null}","B":"{\"n\":7,\"x\":1,\"ctl\":true,\"firstBad\":null}"}

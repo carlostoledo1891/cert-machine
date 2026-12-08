@@ -1,0 +1,6 @@
+{"name":"name-constructor","patch":{"methods":{
+ "constructor":{"run":["node","instruments/recorder/emit.js","t/name-constructor.A.json"],"capSeconds":20,"code":["instruments/recorder/emit.js"]},
+ "B":{"run":["node","instruments/recorder/emit.js","t/name-constructor.B.json"],"capSeconds":20,"code":["instruments/recorder/emit.js"]}},
+ "controls":[{"id":"c1","what":"planted","fires":{"constructor":["/ctl","=",true],"B":["/ctl","=",true]}}],
+ "items":[{"id":"T","statement":{"text":"x is 1","source":"test"},"at":{"constructor":"","B":""},"bind":[["/n","=",7]],"agree":["/x"],"holds":["/x","=",1],"fails":["/x","=",0],"keep":["/x"],"witness":["/why"]}]},
+ "A":"{\"n\":7,\"x\":1,\"ctl\":true}","B":"{\"n\":7,\"x\":1,\"ctl\":true}"}

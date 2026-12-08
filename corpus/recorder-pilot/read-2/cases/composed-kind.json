@@ -1,0 +1,5 @@
+{"name":"composed-kind","patch":{"items":[
+ {"id":"T1","statement":{"text":"the object n = 7 is a counterexample (x is 1)","source":"test"},"at":{"A":"","B":""},"bind":[["/n","=",7]],"agree":["/x"],"holds":["/x","=",1],"fails":["/x","=",0],"keep":["/x"],"witness":["/why"]},
+ {"id":"T2","statement":{"text":"an unrelated item: y is 1","source":"test"},"at":{"A":"","B":""},"agree":["/y"],"holds":["/y","=",1],"fails":["/y","=",0],"keep":["/y"]}],
+ "composed":[{"id":"C","statement":"the conjecture that has T1 as its only candidate counterexample","refutedIfAnyCertified":["T1"]}]},
+ "A":"{\"n\":7,\"x\":0,\"why\":{\"at\":3},\"y\":1,\"ctl\":true}","B":"{\"n\":7,\"x\":0,\"why\":{\"at\":3},\"y\":0,\"ctl\":true}"}

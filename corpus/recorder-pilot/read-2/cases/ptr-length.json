@@ -1,0 +1,2 @@
+{"name":"ptr-length","patch":{"items":[{"id":"T","statement":{"text":"x is 1 for the object n = 7","source":"test"},"at":{"A":"","B":""},"bind":[["/n","=",7]],"agree":["/x","/badPairs/length"],"holds":["/x","=",1],"fails":["/x","=",0],"keep":["/x"],"witness":["/badPairs/length"]}]},
+ "A":"{\"n\":7,\"x\":0,\"ctl\":true,\"badPairs\":[]}","B":"{\"n\":7,\"x\":0,\"ctl\":true,\"badPairs\":[]}"}

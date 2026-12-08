@@ -12,8 +12,8 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-08, 18:32 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
-recorded; earlier the same day a review
+Updated 2026-12-08, 20:16 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
+recorded, the second read of the recorder and its third version; earlier the same day a review
 session: repair-record v1.1, quantum phase 5 published as /reports/qldpc-ibm-exact.html; see the private handoff
 for the rest).
 
@@ -39,7 +39,20 @@ found eighteen problems in code that had passed its author's battery. **His pick
 after the planted test:** NO VETO: the new check text of rule I3 and the 8 changed and 8 retired rules stand; next is
 the second read of the recorder, then pilot 2; a note for each of the four results of 8 Dec (the planted test,
 multiplier, smooth Poincaré, the unit conjecture), new public pages on his word (rule R2); the two private guide
-pages rebuilt "now" (republished 19:22 UTC). **Waiting for his go:** the recorder read and pilot 2; the four notes.
+pages rebuilt "now" (republished 19:22 UTC). **His go, by popup before 19:32 UTC: "Go: both, the read first"** (the
+recorder read and its fixes, then the four notes, then pilot 2). **The read is DONE and the recorder is in its THIRD
+VERSION** (launched 19:32 UTC, read recorded 20:16 UTC): a fresh agent given the second version's contract and code
+found 21 faults, 7 of which reached a wrong verdict (a key named `__proto__` compared as nothing, an empty witness,
+a control on `{"all": []}`, a misspelt hash key, the replay helper rounding 1e999 to null, a method writing its own
+kept output, revision 1 switching a control off) and 2 of which let an altered record pass `--check`; 17 of the
+first read's 18 fixes held and the 18th was partial. All 21 reproduce on the pinned second version, and all are closed
+in new files beside it (rule I6): `tools/lib/recorder-v3.js`, `tools/record-lane-v3.js`,
+`instruments/recorder/CONTRACT-v3.md`, `instruments/recorder/emit-v3.js`; the read, its brief, its cases and what was
+done about each are in `corpus/recorder-pilot/read-2/read.json`. `instruments/recorder/battery-v3.js` (128 checks,
+59 red controls) runs each case on both versions, and records F0 to F4 again with the second version's verdicts; the
+third version's copy of the multiplier lane (`corpus/recorder-pilot/read-2/multiplier-v3.json`) has the second
+version's items, values, controls and composed row. Nine undone fixes were each caught by the battery. Pilot 2 uses
+the third version. **Next:** the four notes (built, gates pending), then pilot 2.
 **Waiting for him:** the reply about the R(3,10) replay files, which he sends (below). The two private pages that
 guide 2.0 are rebuilt by the `build.py` beside each (`notes/framework-2026-12-08/`, `notes/machinery-2026-12-08/`,
 his picks in `notes/framework-2026-12-08/decisions.json`): both read pilot 1's result from
@@ -92,7 +105,8 @@ Its limits: both lanes had been seen before the seal; F0 to F3 run on toy decide
 outputs); one reader found eighteen things, and a second might find more; and no lane's own record is written by
 the recorder yet, so rule I3 stays on the debt list (its check text now says so) and the recorder becomes the
 default only when a second use asks for it. A changed recorder is a new file beside this one (rule I6): the records
-pin its bytes. **Next, on his word:** the planted-statement test of intake (research question 1) is done
+pin its bytes. The third version is that new file (8 Dec, after a second read; START HERE has it), and the second
+version stays for the records it wrote. **Next, on his word:** the planted-statement test of intake (research question 1) is done
 (START HERE has its result); pilot 2, one
 prospective lane sealed under the new lane plan, now a small finite claim (the Ramsey number of the Petersen graph is
 at least 22, arXiv:2612.06228), with the mathematics and the process clocked apart, and Poiseuille Re_c after the

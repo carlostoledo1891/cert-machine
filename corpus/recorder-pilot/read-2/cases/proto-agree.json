@@ -1,0 +1,3 @@
+{"name":"proto-agree","patch":{"items":[{"id":"T","statement":{"text":"x is 1 for the object n = 7, and the two methods agree on the report r","source":"test"},"at":{"A":"","B":""},"bind":[["/n","=",7]],"agree":["/x","/r"],"holds":["/x","=",1],"fails":["/x","=",0],"keep":["/x","/r"],"witness":["/why"]}]},
+ "A":"{\"n\":7,\"x\":1,\"ctl\":true,\"r\":{\"ok\":true,\"__proto__\":{\"count\":5}}}",
+ "B":"{\"n\":7,\"x\":1,\"ctl\":true,\"r\":{\"ok\":true,\"__proto__\":{\"count\":6}}}"}
