@@ -38,7 +38,9 @@ level under sealed rules: 370 CERTIFIED, 6 REFUSED (3 with no wrong code for the
 PROVENANCE.json, exported from the private repository; `replay.py` replays every row and witness, `--cnf` re-writes
 the lower-bound CNFs). Pod spend US$ 1.13 of a US$ 10 ceiling, pod deleted. X post SENT on his word ("post X")
 8 Dec 06:12 UTC (https://x.com/_carlos_toledo_/status/2130183604965605744, text in
-`notes/x/qldpc-ibm-exact-2026-12-08-final.txt`); no issue, nothing else sent. Waits for his word: whether to tell
+`notes/x/qldpc-ibm-exact-2026-12-08-final.txt`). His reply to @guangyicheng's question on it (which verified checker,
+what blocked the 6) was sent by him from the app on 8 Dec (text in `notes/x/2026-12-08-qldpc-reply-checker.txt`). No issue,
+nothing else sent. Waits for his word: whether to tell
 IBM, the 3 proof-cap codes.
 
 **Done 6 Dec, on his word ("Publicar já"):** `/reports/qldpc-c447.html` is LIVE AND LISTED (reports index, sitemap,
