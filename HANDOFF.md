@@ -78,7 +78,8 @@ sealed from pilot 2 on unless its pre-registration departs with a reason; the 1.
 battery green before the push. Step 4 DONE (drafted, NOTHING SEALED, untracked):
 `notes/pilot3-2026-12-08/PREREG-DRAFT.md` with `preflight.txt` (outcome-blind: the box's status in the La Jolla
 dataset, its orbit counts). It proposes a cyclic (465,145,45) difference set, union of orbits of ⟨4⟩, three arms at
-equal dollars; five picks wait for him (the box, H, the model arm's key and ceiling, the budget, a third arm). **Next:**
+equal dollars; five picks wait for him (the box, H, the model arm's key and ceiling, the budget, a third arm). **PAUSED
+9 Dec on his word ("Make a pause before start pilot 3"): nothing of pilot 3 starts until he says resume.** **Next:**
 the six qLDPC codes (below). **Later:** the `site/certs/` copies of seven public records are untracked
 (multiplier-conjecture, -2, planted-intake-1, its recount, promislow-unit, recorder-pilot-1, smooth-poincare): add
 them in their own commit after a look at each.
