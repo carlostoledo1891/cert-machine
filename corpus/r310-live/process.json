@@ -1624,15 +1624,6 @@
  "running": [
   {
    "line": "Astra",
-   "folder": "round8/astra-flip",
-   "running": true,
-   "gate": "N38b",
-   "since": "2026-12-09T17:15:19Z",
-   "brief": "round8/astra-flip/FOLLOWUP-2.md",
-   "condition": "PASS when cap 4 at 28 closes by dual-checked certificates (lrat-check + cake_lpr, \"s VERIFIED UNSAT\") with a coverage argument you write, and the 27 controls stay feasible"
-  },
-  {
-   "line": "Astra",
    "folder": "round8/astra-forkladder",
    "running": true,
    "gate": "N40b",
@@ -1641,22 +1632,13 @@
    "condition": "PASS when the shared-tip-and-centre double fork is certified impossible at 28 AND the counting that this closes the regular 28 case is written (every all-good 28 candidate must contain such a configuration, with the count), and the 27 controls stay feasible"
   },
   {
-   "line": "Astra",
-   "folder": "round8/astra-traces",
-   "running": true,
-   "gate": "N42",
-   "since": "2026-12-09T17:28:17Z",
-   "brief": "round8/astra-traces/TASK.md",
-   "condition": "PASS when the regular 28 case closes at cap 4 (all boards, coverage argued) by the combined rules with dual-checked certificates and the 27 controls stay feasible"
-  },
-  {
    "line": "Claude",
-   "folder": "round8/claude-fork2-recheck",
+   "folder": "round8/claude-reg28-recheck",
    "running": true,
-   "gate": "N40, second program",
-   "since": "2026-12-09T18:04Z",
+   "gate": "N38b and N42, second program",
+   "since": "2026-12-09T19:56Z",
    "brief": "round5/PATHS.md",
-   "condition": "the second program re-derives the 23 fork theorem and the count N2 ≥ 40 at 40 from the statement alone"
+   "condition": "the second program re-derives, from the statement alone and with no list of smaller graphs, that no 7-regular triangle-free 28-point graph has independence number at most 7, stratum by stratum (maximum codegree 3, 4 and 5)"
   }
  ],
  "stop_26nov": {
@@ -1684,6 +1666,11 @@
    "at": "2026-12-09T15:28Z",
    "what": "Round 8, a course change: no third gate on a dead pattern; every new idea must name the phantom it kills.",
    "src": "round5/dashboard/r310-field-map.html"
+  },
+  {
+   "at": "2026-12-09T19:50Z",
+   "src": "outside-replay-2026-12-09/RECORD.md",
+   "what": "External review: the whole replay pack replayed outside. Both audit checkers (G24 and G27) on all 2,104,151 catalogue graphs gave outputs byte-equal to ours (compared here against the published release); the original programs match by the reviewer’s logs. Not replayed: one isomorphism check (its library was missing), the census of the catalogue and the earlier floors, which stay premises."
   }
  ],
  "external_note": {

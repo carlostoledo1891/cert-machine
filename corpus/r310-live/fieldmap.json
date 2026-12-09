@@ -593,16 +593,34 @@
     ]
    },
    {
-    "id": "N40",
-    "title": "The count that turns 40 into one statement",
-    "standing": "reported; a second program running",
-    "text": "With the matching lemma and the count of two-step paths, a clean regular candidate needs at least 40 unjoined pairs sharing exactly two neighbours at 40 (N2 ≥ 40), and at least 84 at 28 (N2 ≥ 84). Showing there can be at most 39 at 40, or 83 at 28, would close the regular case there. The fork for two shared neighbours holds at 23 (one program); the control room checked the count by hand; a Claude second program is running.",
+    "id": "N38b, N42",
+    "title": "The regular 28 case closed with no list below (reported)",
+    "standing": "two programs of one model family; maximum codegree 5 on one program without a proof file; a Claude second program running",
+    "text": "Rule 8.2’s second rehearsal step. Split a 7-regular 28-point candidate by its largest number of shared neighbours over unjoined pairs: the average is 2.1, so the largest is at least 3, and the 12 + c points outside two such neighbourhoods would need no independent 6-set, so it is at most 5. Five was excluded earlier by an enumerator, with no proof file. On 9 Dec two Astra lines closed 4 (3,297 of 3,297 boards) and 3 (378,008 of 378,008) by two different rules, the double-trace rule and the trace calculus, with every board covered by proofs both checkers accept. The fact itself is known (R(3,8) = 28): what is new is a proof that uses no list of smaller graphs, the test round 8 set before 40.",
     "src": [
      "round5/PATHS.md"
+    ]
+   },
+   {
+    "id": "N40",
+    "title": "The count that turns 40 into one statement",
+    "standing": "two programs (one sub-claim on one)",
+    "text": "With the matching lemma and the count of two-step paths, a clean regular candidate needs at least 40 unjoined pairs sharing exactly two neighbours at 40 (N2 ≥ 40), and at least 84 at 28 (N2 ≥ 84). Showing there can be at most 39 at 40, or 83 at 28, would close the regular case there. The fork for two shared neighbours holds at 23 (one program); the control room checked the count by hand. A Claude second program, a different encoding written from the statement alone, re-derived the 23 result and the count: confirmed, except its “at least ten 7-sets” part, not reached in its time limit; its answers rest on symmetry breaking argued in writing, not formally proved.",
+    "src": [
+     "round5/PATHS.md",
+     "round8/claude-fork2-recheck/REPORT.md"
     ]
    }
   ],
   "failed": [
+   {
+    "id": "N33b",
+    "title": "The fork lemma at 28",
+    "text": "A real 28-point graph (7 neighbours each, at most 4 shared) has two tips sharing one neighbour that lies in none of its 11 independent 8-sets: the one-neighbour fork cannot close 28, and the fork family stops there. Side result: every regular candidate at 28 has a pair sharing exactly one neighbour.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   },
    {
     "id": "N31b",
     "title": "Triple counting",
@@ -645,7 +663,7 @@
    }
   ],
   "not_moved": {
-   "text": "Nothing in round 8 closes the regular case at 28 or touches 40: the count at 40 is a target, not a result, and the lane’s forecast did not move on new ideas.",
+   "text": "Nothing in round 8 touches 40: the count at 40 is a target, not a result. The regular 28 closure waits for a second program of another family before it counts, and the lane’s forecast did not move on new ideas.",
    "src": [
     "round5/dashboard/r310-field-map.html"
    ]

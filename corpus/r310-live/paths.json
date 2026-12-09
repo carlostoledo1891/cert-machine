@@ -386,7 +386,7 @@
    "round": "8",
    "family": "double-trace rule at 28",
    "path": "couple two maximum pairs at 28 caps 4 then 3, the rule at every centre, plus the fork lemma where provable; write the 40 analogue",
-   "phantom": "P4",
+   "phantom": "PASS by its words 2026-12-09T19:34:59Z (one program, line E): regular 28 at cap 4 (3,297 of 3,297 boards) and cap 3 (378,008 of 378,008) closed, every board covered by LRATs both checkers accept (cake_lpr \"s VERIFIED UNSAT\"); 477,142 order-27 controls feasible, planted false rule rejects all. With cap 5 (earlier enumerator, ONE program, NO LRAT) and the strata argument (mean nonedge codegree 42/20 forces max >= 3; R(3,6)=18 forces max <= 5) this CLOSES the regular 28 case with no catalogue below (rule 8.2 step 2; the fact itself is known from R(3,8)=28: this is the rehearsal, not new mathematics). Side: spectral argument forces a codegree-one pair at 28. Agrees with N42 (another method, same model family). Claude second program owed (D3). Report round8/astra-flip/REPORT-2.md",
    "status": "RUN: Astra line E resumed 2026-12-09T17:15:19Z; gate in FOLLOWUP-2.md (PASS = cap 4 closes by dual-checked certificates with coverage; counterexample kills it with a number)",
    "by": "",
    "class": "running"
@@ -467,7 +467,7 @@
    "family": "the fork ladder",
    "path": "from the 23 fork lemma (N33) to a form that can scale: counting at 28 and 40 forces codegree <= 2, never 1, so decide the codegree-2 fork at 23 as a rehearsal, write the exact counting at 28 and 40, test every form on the catalogues and on P5 (line J's zero-density SOS point)",
    "phantom": "P4 (three views must agree), P5",
-   "status": "PASS by its words 2026-12-09T17:30:04Z (one program): the CODEGREE-TWO FORK at 23 (u, v good, exactly two common neighbours: each common neighbour lies in >= 4 independent 7-sets, >= 10 distinct 7-sets meet them; U2 = 0, no all-good codegree-two fork), 105 proof cases, joint LRAT both checkers; controls 16/22 SAT; red control flips SAT->UNSAT at exterior radius 3. P5 (line J zero-density SOS point) EXCLUDED by the census inequality 4#C4 - 6#K23 <= 203 I7 (P5 left side 154.04 > 0). THE COUNTING TARGET (REASONED): in an all-good d-regular candidate N1 <= n floor(d/2) (matching lemma) and the two-path identity force N2 >= 84 at 28 and N2 >= 40 at 40 (checked by the control room by hand: 40: 600 nonedges, 1,440 two-paths, N1 <= 160 => N2 >= 40). So U2 <= 83 at 28, or U2 <= 39 at 40, closes the regular case. Second program for the 23 theorem and the counting: Claude started 2026-12-09T18:04Z (round8/claude-fork2-recheck). Report round8/astra-forkladder/REPORT.md",
+   "status": "PASS by its words 2026-12-09T17:30:04Z (one program): the CODEGREE-TWO FORK at 23 (u, v good, exactly two common neighbours: each common neighbour lies in >= 4 independent 7-sets, >= 10 distinct 7-sets meet them; U2 = 0, no all-good codegree-two fork), 105 proof cases, joint LRAT both checkers; controls 16/22 SAT; red control flips SAT->UNSAT at exterior radius 3. P5 (line J zero-density SOS point) EXCLUDED by the census inequality 4#C4 - 6#K23 <= 203 I7 (P5 left side 154.04 > 0). THE COUNTING TARGET (REASONED): in an all-good d-regular candidate N1 <= n floor(d/2) (matching lemma) and the two-path identity force N2 >= 84 at 28 and N2 >= 40 at 40 (checked by the control room by hand: 40: 600 nonedges, 1,440 two-paths, N1 <= 160 => N2 >= 40). So U2 <= 83 at 28, or U2 <= 39 at 40, closes the regular case. SECOND PROGRAM 2026-12-09T19:37Z: FORK2-23 RECHECK CONFIRMED (direct CNF on the whole 23-frame with lex-leader symmetry breaking, shares nothing with the census; u,v,s1,s2 all good UNSAT, and u,v,s1 good / u,v,s2 good each UNSAT, both checkers; each centre in >= 4: s1 LRAT-checked, s2 solver only; 'at least ten' NOT reached at 1500 s, though 10 attained; the radius-3 claim, 116/22/17 types, flag row and P5 not compared); COUNTING CONFIRMED (36/72, 69/69, 84/84, 160/40 by exhaustive integer search). Report round8/claude-fork2-recheck/REPORT.md. Report round8/astra-forkladder/REPORT.md",
    "by": "",
    "class": "stands"
   },
@@ -496,7 +496,7 @@
    "round": "8",
    "family": "the trace calculus",
    "path": "the three 23 closures (double-trace rule, fork lemma, matching lemma / repeated singleton trace) are all r-for-(r+1) replacements in a maximum independent N(u); state the general rule (r<=3), prove it, run ALL rules at every centre on the regular 28 case caps 4 and 3, where each rule alone fails",
-   "phantom": "P4, P2",
+   "phantom": "PASS by its words 2026-12-09T19:50:45Z (one program, line N): the same 3,297 cap-4 and 378,008 cap-3 boards closed by the general trace rule (radius one suffices at cap 4: 13,725,822 completions on 2,656 boards, each with two singleton tips at one anchor), 712 CNF/LRAT pairs both checkers; 477,142 order-27 controls pass; 11 order-16 and 10 order-22 regular plants SAT. Agrees with N38b by another route; cap 5 rests on line E's enumerator. Rule: for R in S=N(u), |R|=r<=3, the outside vertices whose traces lie in R have alpha <= r. Claude second program owed (D3). Report round8/astra-traces/REPORT.md",
    "status": "RUN: Astra line N (round8/astra-traces) started 2026-12-09T17:28:17Z; gate in its TASK.md",
    "by": "",
    "class": "running"
