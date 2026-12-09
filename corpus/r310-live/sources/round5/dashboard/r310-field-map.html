@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>R(3,10) Field Map</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -135,7 +136,7 @@ td.why{color:var(--ink2);font-size:13px}
 
 /* timeline */
 .tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
-.ev{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);align-items:start}
+.ev{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);align-items:start}
 .ev time{font-family:var(--mono);font-size:12px;color:var(--ink3);padding-top:2px}
 .ev div{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
 .runlist{display:flex;flex-wrap:wrap;gap:8px}
@@ -167,14 +168,14 @@ footer{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--rule);paddi
 
 <section class="head">
   <div class="q">
-    <span class="eyebrow">R(3,10) · private field map · state at 01:56 UTC, 25 Nov 2026</span>
+    <span class="eyebrow">R(3,10) · private field map · state at 18:47 UTC, 9 Dec 2026</span>
     <h1>Is it 40 or 41?</h1>
     <p>Take 40 points. Join some pairs with a line. Two rules: <strong>no three points all joined to each other</strong>, and <strong>no ten points with no line among them</strong>. If no drawing can obey both, the Ramsey number R(3,10) is 40. If one can, it is 41. Nobody knows.</p>
   </div>
   <div class="facts" aria-label="Where things stand">
     <div class="fact"><b class="num">40 or 41</b><span>All that is known. 39 points can be done (1989). 41 cannot (2025).</span></div>
-    <div class="fact"><b class="num">7 · 15 · 5</b><span>Gates today: passed and confirmed · failed with a number · still running.</span></div>
-    <div class="fact"><b class="num">≈ 7%</b><span>My bet that this lane alone settles it within a year. 80% that the answer is 40.</span></div>
+    <div class="fact"><b class="num">14 · 19 · 9</b><span>Gates on 9 Dec: passed · failed with a number · still running. Frozen 5 to 9 Dec for lack of money for compute.</span></div>
+    <div class="fact"><b class="num">≈ 5%</b><span>My bet that this lane alone settles it within a year (7% on 25 Nov). 80% that the answer is 40.</span></div>
   </div>
 </section>
 
@@ -281,12 +282,12 @@ footer{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--rule);paddi
 
 <!-- GATES -->
 <section class="panel c7" aria-labelledby="h-tl">
-  <header><span class="eyebrow">Today, in UTC</span><h2 id="h-tl">Gates ruled on 24 and 25 November</h2></header>
+  <header><span class="eyebrow">Since the last update, in UTC</span><h2 id="h-tl">Gates ruled from 26 November to 9 December</h2></header>
   <div class="tl" id="tl"></div>
 </section>
 <section class="panel c5" aria-labelledby="h-run">
-  <header><span class="eyebrow">In flight</span><h2 id="h-run">Five things running</h2>
-  <p class="lede">Two pairs work the same question separately, so each result arrives with its second program: <strong>the 246 patterns left</strong> and <strong>the rest of the codegree-3 window</strong>.</p></header>
+  <header><span class="eyebrow">In flight</span><h2 id="h-run">Seven things running</h2>
+  <p class="lede">All on the Mac, no rented machines. A result counts only once a second program written apart agrees with it.</p></header>
   <div id="run" class="read"></div>
 </section>
 
@@ -295,7 +296,7 @@ footer{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--rule);paddi
   <header><span class="eyebrow">Where an idea could enter</span><h2 id="h-ideas">Six questions that are open in the plain sense</h2>
   <p class="lede">None of these needs the machinery. Each is a place where a new way of looking would change what gets tried next.</p></header>
   <div class="ideas">
-    <div class="idea"><h3>What flips between 22 and 23?</h3><p>Ten regular graphs exist on 22 points; none on 23. Every count we can write is satisfied on both sides. Something that is not a count separates them. At 18 points the answer is now known: the counts are forced to a single table, every local piece is a real graph, and still the pieces cannot be assembled into one graph, even ignoring the ten-set rule. At 23 they can be assembled, so something more breaks there. Name it, and it is the thing to carry up to 40.</p></div>
+    <div class="idea"><h3>What flips between 22 and 23?</h3><p>Ten regular graphs exist on 22 points; none on 23. Every count we can write is satisfied on both sides. Something that is not a count separates them. At 18 points the answer is now known: the counts are forced to a single table, every local piece is a real graph, and still the pieces cannot be assembled into one graph, even ignoring the ten-set rule. At 23 they can be assembled, so something more breaks there. <strong>Named on 9 Dec (one program, second running):</strong> around any point, an outside point touching exactly two of its neighbours forces the private neighbours of those two to be joined, or three unconnected points replace two. That three-view rule empties 23 with no list of smaller graphs. Carrying it to 28 is under way.</p></div>
     <div class="idea"><h3>What is the smallest statement about two views agreeing?</h3><p>Each point sees 30 others outside its neighbours. Two joined points share 22 of those. A proof must use that overlap. Listing all overlaps is the brute force we ruled out; a single inequality about them is what is missing.</p></div>
     <div class="idea"><h3>Why do extreme graphs end 8, 5, 2, 0?</h3><p>In every solved case, a graph at the limit contains unconnected sets whose untouched parts are a fixed 8-point graph, then a 5-cycle, then a single line. All 477,142 graphs one rung down do. At 40 only the last step is proved. Counting cannot prove the next; it would need 45 points.</p></div>
     <div class="idea"><h3>Is the regular case the whole problem?</h3><p>In every catalogue, whenever a graph exists, one with the maximum possible number of lines exists too. If that held at 40, a counterexample would exist only if a 9-regular one did, and half the map would vanish. No proof is known at any size.</p></div>
@@ -307,11 +308,11 @@ footer{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--rule);paddi
 <section class="panel c7" aria-labelledby="h-bet">
   <header><span class="eyebrow">Bets</span><h2 id="h-bet">Three numbers, and what would move them</h2></header>
   <div class="bets">
-    <div class="fact"><b class="num">≈ 80%</b><span>The answer is 40. Unmoved by today.</span></div>
+    <div class="fact"><b class="num">≈ 80%</b><span>The answer is 40. Unmoved: our failed search for a 40-point graph is weaker than the published ones.</span></div>
     <div class="fact"><b class="num">20–25%</b><span>Anyone gives a complete, checked answer within a year.</span></div>
-    <div class="fact"><b class="num">≈ 7%</b><span>This lane alone does. Up from 5% on two confirmed gates.</span></div>
+[line 313 withheld from the public copy: the operator’s compute budget, not public]
   </div>
-  <p class="note">Two gates passed and were confirmed today, and each hit a wall right after: the short arguments and the degree counts are used up. The lane's number moves up if something closes the 23-point regular case without the list below it, and again if the same thing bites at 40. It moves down if all three attempts on that case fail the same way.</p>
+  <p class="note">Re-read on 9 Dec. Since 25 Nov the lane excluded more (283 of 519 patterns, every symmetry of order two, three codegree-5 cases), but by methods that stop where the phantoms start: the 110 floor stalled at 30 of 59, the asymmetric charts at 0 excluded, the 40-point search found nothing. New ideas are not evidence, so round 8 moves nothing yet. Up to about 10% if a round-8 statement closes 23 and 28 with no list below; about 15% if it also cuts at 40. Down to about 3% if round 8's lines all end on the same phantoms.</p>
 </section>
 
 <section class="panel c5" aria-labelledby="h-gl">
@@ -328,7 +329,7 @@ footer{font-size:12.5px;color:var(--ink3);border-top:1px solid var(--rule);paddi
 
 </div>
 
-<footer>Private working view. Figures are the lane's records as of 01:56 UTC on 25 November 2026; items tagged "1 source" are reported once and not yet independently re-derived. Smaller values R(3,3) to R(3,9) are published results.</footer>
+<footer>Private working view. Figures are the lane's records as of 14:45 UTC on 9 December 2026 (the lane was frozen from 5 to 9 December); items tagged "1 source" are reported once and not yet independently re-derived. Smaller values R(3,3) to R(3,9) are published results.</footer>
 </div>
 <div id="tip" hidden></div>
 
@@ -453,14 +454,14 @@ load(4);
 const CH={dead:['dead','✕','dead'],pass:['pass','✓','closed'],run:['run','◐','running'],part:['part','◑','reduced, open'],open:['','○','open'],todo:['','○','not started']};
 function chip(k,label){const c=CH[k];return `<span class="chip ${c[0]}"><i>${c[1]}</i>${label||c[2]}</span>`}
 $('#strata').innerHTML=[
- ['Not regular','Some point has 6, 7 or 8 neighbours.','<b>273</b> of 519 degree patterns excluded. New tonight: at most two points can have 6 neighbours, proved with no published floor and checked by a second program. <b>246</b> left.',273/519,'part',null,'2 sources'],
- ['Codegree 3','Regular; no two unjoined points share more than 3.','Covered by <b>7</b> configurations; <b>655</b> of 3,631 cases refuted. New: every graph here with a symmetry of four kinds is one rigid graph, and it has ten unconnected points (two programs). The other symmetries and the graphs with none are running.',655/3631,'part',null,'cover: 2 sources'],
- ['Codegree 4','Regular; largest shared neighbourhood is 4.','<b>69</b> configurations, <b>9</b> closed by short arguments. 60 open. Rigid regions close 188 deeper cases but no whole configuration.',9/69,'part',null,'2 sources'],
- ['Codegree 5','Regular; largest is 5.','<b>1,957</b> configurations before any exclusion. In scope of a running task.',0,'open','open','1 source'],
- ['Codegree 6','Regular; largest is 6.','One branch excluded by computation (<b>23,409</b> cores). Six more branches open.',1/7,'part','1 of 7 branches','ours'],
+ ['Not regular','Some point has 6, 7 or 8 neighbours.','<b>283</b> of 519 degree patterns excluded, every one by two programs. <b>236</b> left. The route through a sharper floor for points with 7 neighbours (110 lines outside instead of 109) closed 30 of 59 root types and stopped there for six gates; parked.',283/519,'part',null,'2 sources'],
+ ['Codegree 3','Regular; no two unjoined points share more than 3.','<b>Every graph here with a symmetry of order two is decided</b>: only the one rigid graph, which has ten unconnected points (second programs agree; some rows rest on one program). Graphs with no symmetry: two counting inequalities exclude <b>6,860</b> of 10,298 local charts (two programs), a test closes 173 more; <b>3,265</b> left. Four further tests decided none (the last, a complete model, got no full graph in 298 tries); this family is parked.',(6860+173)/10298,'part',null,'2 sources'],
+ ['Codegree 4','Regular; largest shared neighbourhood is 4.','<b>69</b> configurations, <b>9</b> closed by short arguments. 60 open. Rigid regions close 188 deeper cases but no whole configuration. A real 40-point graph meets every one- and two-point condition of the forced region, so that placement cannot close it.',9/69,'part',null,'2 sources'],
+ ['Codegree 5','Regular; largest is 5.','<b>1,957</b> configurations. The pairs sharing 5 form a graph with no K<sub>4</sub>. Its triangles come in three patterns; in the middle one the 60-line case is closed (138,730 of 138,730), so at most 59 lines remain, if two earlier gates hold; their second programs are partial or running. The 59-line case with two groups of one kind: all 1,237,720 pairs excluded (one program).',0.1,'part','reduced, open','1 source'],
+ ['Codegree 6','Regular; largest is 6.','One branch excluded by computation (<b>23,409</b> cores). The next one has <b>216,151</b> cores. A cache cut its CPU by <b>86.69%</b> on ten cores with byte-identical output, which brings the projected price from about US$3,100 to about US$412 (US$72 with a faster program not yet built). Not bought.',1/7,'part','1 of 7 branches','ours'],
  ['Codegree 7','Regular; largest is 7.','Excluded: <b>977,008</b> cases, every one refuted. Computed twice, first by another group.',1,'pass','excluded','2 sources']
 ].map(([k,what,d,frac,st,lab,src])=>`<div class="st"><span class="k">${k}</span><span class="d muted">${what}</span><span class="d">${d}</span><div class="meter" role="img" aria-label="${Math.round(frac*100)} percent closed"><i style="width:${Math.round(frac*100)}%"></i></div><span>${chip(st,lab)} <span class="src">${src}</span></span></div>`).join('')+
- `<div class="st wide"><span class="d"><b>Also settled:</b> a point with 4 or 5 neighbours is impossible; codegree above 7 is impossible; codegree 1 and 2 are excluded (the second conditionally).</span><span class="d"><b>Dead as a way to empty the boxes:</b> finishing about 4,400 sub-cases one by one. One of them was not closed after 13.9 CPU-hours.</span></div>`;
+ `<div class="st wide"><span class="d"><b>Also settled:</b> a point with 4 or 5 neighbours is impossible; codegree above 7 is impossible; codegree 1 and 2 are excluded (the second conditionally).</span><span class="d"><b>Dead as a way to empty the boxes:</b> finishing about 4,400 sub-cases one by one. One of them was not closed after 13.9 CPU-hours.</span></div><div class="st wide"><span class="d"><b>The other answer, 41:</b> a search for one 40-point graph that obeys both rules. None of the 258 known 39-point graphs takes one more point; no Cayley graph of order 40 works. A learned search reached <b>26</b> ten-sets at 40 (the nearest published misses have 23 or 24) and found a 39-point graph outside our pool. An exact repair search on its graphs: <b>3,165</b> local re-solves, every one refuted (two checkers; a second program agrees on 228 of 228); 4,673 not run at the budget. Parked.</span></div>`;
 
 /* ---------- paths ---------- */
 const P=[
@@ -479,11 +480,17 @@ const P=[
 ['F6','Codegree 4: reduce to configurations, close by short arguments','pass','Gate passed and confirmed: 69 configurations, 9 closed. Short arguments now used up; 60 open.'],
 ['N13','The rigid ending 8, 5, 2, 0 as a starting point','part','True in every catalogue; first step proved at 40; next step not provable by counting. As a root for search: nothing closes at 28 points, so not pursued.'],
 ['N6','Force a rigid 8-point core to exist','part','Forced at 17 and 22 points from the lists below; at 40 both outcomes survive.'],
-['F7','Not regular: exclude degree patterns by joint counting','pass','Two gates passed, each re-derived by a second program: 273 of 519 patterns excluded. The new step: three points with 6 neighbours cannot coexist, using only R(3,7), R(3,8) and the published list of 477,142 graphs. 246 left; two attacks on them running.'],
+['F7','Not regular: exclude degree patterns by joint counting','pass','283 of 519 patterns excluded, every exclusion re-derived by a second program; three points with 6 neighbours cannot coexist. 236 left.'],
+['G31','Not regular: raise the floor for a 7-neighbour point from 109 to 110','dead','Six gates (G31 to G36): 30 of 59 root types closed, then 0 more; direct pattern tests excluded 0 of 20. Parked.'],
 ['F8','A lemma on two low-degree points (P66)','pass','Computed twice at every stage: the second sweep finished all 477,142 cases with no disagreement. Its conclusion now also follows by a separate route (F7).'],
 ['N7','Proof mining: why do the finished exclusions work?','dead','No lemma. Small reasons were already known screens; each large refutation rests on about 170 unconnected sets spread over the whole core, never on a small part.'],
 ['N22','Can the local rules alone be satisfied on 40 points?','pass','Yes, for both strata. Real 40-point graphs exist with 9 neighbours each, no triangle and shared neighbours between 1 and 3 (or 4). They still contain ten unconnected points. So only the ten-set rule can close those strata.'],
-['N27','Classify the graphs that obey the local rules with at most 3 shared neighbours','run','Proved by two programs with checked refutations: every such graph with a symmetry of cycle type 10^4, 5^8, 8^5 or 4^10 is one graph, which has ten unconnected points. Running: every other symmetry (two separate programs), then the graphs with no symmetry. If the answer is that one graph, codegree 3 is excluded.'],
+['N27','Classify the graphs that obey the local rules with at most 3 shared neighbours','run','Every such graph with a symmetry of order two, or of cycle type 10^4, 5^8, 8^5 or 4^10, is one graph, which has ten unconnected points (second programs agree; some rows rest on one program). Running: the graphs with no symmetry. If the answer is that one graph, codegree 3 is excluded.'],
+['W1n','Codegree 3, no symmetry: charts rooted at a line on many 4-cycles','part','Passed and confirmed: two counting inequalities exclude 6,860 of 10,298 charts. Then 173 of 2,728 more, and 0 of 373 and 0 of 439 by two sharper tests. A complete model with ten-set clauses added on demand decided none of 299 charts (a separate proof excluded 24, one program). Parked.'],
+['H','Codegree 5: the graph of pairs sharing 5','part','No K5, no K4 (two gates). Of its three triangle patterns, the middle one: 60-line case closed, conditional on two gates whose second programs are partial or running; the 59-line case with two groups of one kind closed, 1,237,720 of 1,237,720 pairs. 1 source. Not extended: round 8 asks for new ideas first.'],
+[line 491 withheld from the public copy: the operator’s compute budget, not public]
+['A2','41: extend every known 39-point graph; Cayley graphs','dead','None of the 258 extends; no Cayley graph of order 40 is a solution (checked refutations). Two symmetric classes undecided: three engines failed their blind calibration.'],
+['A5','41: a learned search, judged only by the exact count','part','Calibrated: found known graphs in 0.3 s and 309 s. Best at 40: 26 ten-sets. Its two-point extension of a 38-point core: none exists. An exact repair search over its graphs: 3,165 re-solves, all refuted, no witness; parked by its stop rule.'],
 ['N10','Let search prove small inequalities, let counting add them up','dead','Closes 18 and 23 points, but no faster than plain search (11 against 9 CPU-seconds). At 28 neither closes. The inequalities counting needs are the ones that are false one point below, and proving those costs the whole problem.'],
 ['N26','The one-below filter','dead','Run on both pair-counting systems: fed only what occurs in real 39-point graphs, each still has a solution. So both are dead as proofs.'],
 ['N12','Higher counting identities in an exact program','dead','With the full list below they close 18 and 23 points. At 28 and 40 a blend of seven real graphs satisfies them all.'],
@@ -491,12 +498,31 @@ const P=[
 ['N23','At most 9 partners sharing exactly one neighbour','dead','True, and it broke the old solutions at 23 points, but new ones took their place. It does not separate 22 from 23.'],
 ['N21','The test bench: keep 22 possible, make 23 impossible','part','At 18 points solved: the local rules alone cannot be satisfied. At 23 they can, so more is needed there. 1 source.'],
 ['G11','Use the exact shape of regions that are as large as allowed','part','Codegree 4: 188 more deeper cases closed, no whole configuration (0 of 60). It gave the next rung of the rigid ending at this stratum (N28). Fewer close higher up.'],
-['N28','Codegree 4: start from the forced rigid region','run','Every point of a most-shared pair sits in 7 unconnected points whose outside is two separate lines. Being audited; then the other 15 points are placed. 1 source.'],
+['N28','Codegree 4: start from the forced rigid region','part','Confirmed: every most-shared pair sits in 7 unconnected points whose outside is two separate lines. 10 of 120 placements refuted, but a real 40-point graph meets every one- and two-point condition, so this placement cannot close the stratum. Three- and four-point conditions queued.'],
+['N29','The probabilistic method','dead','Arithmetic: the best lower bounds give 7.85 and 7.36; it would need 10.'],
 ['N19','No candidate folds onto a smaller triangle-free graph','pass','Proved in five lines and confirmed by a second program: a graph that folds has at most 38 points. So a 40-point candidate cannot be a blown-up copy of anything smaller.'],
 ['N24','A charge on each line that must average zero','dead','Audited. It rules out 18 and 23 points only by listing the level below. At 40, real pairs of views with charges +110, −10 and −130 exist, so no sign argument can work.'],
 ['N25','Good points: how many can a 40-point graph have?','part','Measured, not a route. The ceiling is exactly 2 of 18 and 5 of 23 (two programs), but 11 of 28 exist, so the collapse is not a law. At 40 the search reached 9 good points in a regular graph and 21 without regularity. No argument caps the number.'],
 ['N11','Sum-of-squares bound at fixed size','dead','Closes 18 points (level 7, an exact certificate checked twice) but not 23 at levels 7, 8 or 9 with every extra constraint. The level that can even state the 40-point problem is beyond this Mac. What fools it: a blend whose average degree no real graph can have.'],
-['N16','Show the regular case is the whole problem','todo','Holds in every catalogue. No proof at any size.'],
+['N16','Show the regular case is the whole problem','part','Gate passed as a measurement, not a proof. One move works on every catalogue graph that is stuck below the maximum number of lines (24,862 of 24,862): keep everything outside two adjacent full-degree points and rebuild their two neighbourhoods with more lines. Seven other moves fail, each with a named counterexample. The one missing step at 40: show such a denser rebuild always exists.'],
+['N30','Round 8: the 1968 hand proof of 23, read for its non-pair step','part','Scout back (one secondary source; the 1968 paper itself was not reachable). Every step of the hand proof is pair-level except one: along every line pa, exactly one point on each side is private to the other end. It is false in real graphs at 22 and 27, true at every line of the unique 35-point graph, and it breaks the pair phantom and the 23-point assembly phantom. The proof\'s finish (a count of 4-cycles that is not a whole number at 23) does not carry to 28 or 40.'],
+['N30b','Round 8: derive that edge condition, or show it is not enough','pass','Answered no: the 1968 condition plus pair counting is satisfiable at 40, so it is dropped as a route. On the way, a two-line lemma: pairs sharing exactly one neighbour s pair up inside s\'s neighbourhood without overlaps, so there are at most 160 of them at 40. That kills the two pair-table phantoms the condition produced (they need 180 at 40, 98 against 84 at 28). And a third way to close 23 with no list below: every point is in an unconnected 7-set or has two outside points touching its neighbourhood at the same single neighbour.'],
+['N31','Round 8: let the catalogues write the lemma','part','Gate failed, with a lead. 21 of 31 statements hold on all 1,598,352 catalogue graphs; 7 also break phantoms; none moves 23 (one table survives them all). But it produced a short proof at 18 that uses triples: colour unjoined pairs by how many neighbours they share, count same-colour unconnected triples (exactly 60), while the 18 neighbourhoods need 72. And a joint test of two trace demands rules out the surviving 23 table (272 needed, 254 available). The 18 proof is confirmed by a second reader (correct, three one-line gaps; it works at 18 because the counts there have zero slack, which they do not at 23).'],
+['N31b','Round 8: triple counting as a method, at 23 then 28','dead','Six rounds at 23: five tables cut, the sixth pays every demand the method can state and also passes the pentagon test. Never reached 28. Second failed gate of this family: parked.'],
+['N32','Round 8: cures for pair blindness from coding theory and cohomology','part','Scout back. Schrijver\'s triple bound is already inside our sum-of-squares run: drop it. What it lacks is whole numbers: around each unconnected triple the other points split into eight classes whose sizes must be whole numbers; exact witnesses show our run does not see that at its levels, and a known theorem says a fixed level cannot. Same diagnosis as cohomology: whole-number and parity facts, not more averages.'],
+['N32b','Round 8: whole numbers around each triple, inside the sum-of-squares run','dead','The old open point reproduced exactly. The whole-number rows close 18 with a 39-row certificate and remove the old 23 point, but a new one survives with exactly zero unconnected 7-sets, at 23 and at 28. Second failed gate of the sum-of-squares family: parked. That surviving point is now the fifth phantom; the 23 lemma of N33 sees what it cannot.'],
+['N40','Round 8: the fork ladder, from the 23 lemma to a form that scales','pass','Gate passed (one program, both checkers). The two-shared-neighbour version holds at 23: if two points in no unconnected 7-set share exactly two neighbours, those neighbours are in 7-sets. It also excludes the fifth phantom. And it turns 40 into a count: with the one-neighbour pairs capped at 160, a 40-point graph needs at least <b>40</b> unjoined pairs sharing exactly two neighbours, every one of them a clean fork. Show there can be at most 39 and the regular case at 40 is closed. At 28 the number is 84 against 83. Second program started.'],
+['N40b','Round 8: two forks sharing a point, at 28','run','Every clean 28-point candidate must contain two such forks sharing a tip and a shared neighbour. Certify that impossible and the regular 28 case closes; or a real graph containing it stops this route.'],
+['N41','Round 8: exchange distance','pass','Gate passed (one program). In every real graph of every catalogue, no neighbourhood can be swapped into a larger unconnected set. In every false 23-point graph some neighbourhood can, in at most one swap; in all 2,174 false 28-point graphs measured, in at most two. A fourth way to close 23 with no list below (1,209 cases, both checkers). Proving the two-swap bound at 28 is the open step; it is folded into the trace calculus line.'],
+['N16c','Round 8: the missing step of the rebuilding move','part','Gate passed as a measurement. A rebuild with a proof that it works covers all 24,862 stuck catalogue graphs, but only about half of the saved 39-point graphs and none of the three near-misses at 40. The obstacle is now exact: the last rebuild at 40 would have to land on a regular graph with a real symmetry. Parked until the regular half is decided.'],
+['N34b','Round 8: the gluing obstruction as linear algebra over whole numbers and parity','dead','Gate failed. Two programs agree: at 18 the pieces stay consistent over both whole numbers and parity, up to five points at a time; 23 too. The reason is exact: a forbidden five-point piece can be cancelled by plus and minus copies of its 63 smaller pieces, which no smaller window sees.'],
+['N42','Round 8: the trace calculus, every proved rule at once','run','The three ways to close 23 are all the same move: swap a few points of a neighbourhood for one more. State the general move, prove it, and run all rules at every point on the open 28 cases, where each rule alone fails.'],
+['N43','Round 8: the new rules as counting rows, then 40','dead','Gate failed at 28. As counts the new rules close 18 and 23 and kill the old pair-table phantom, but new whole-number tables survive at 28 and at 40. The views must agree on actual points, not just on counts.'],
+['N33','Round 8: name the obstruction that does not glue','pass','Gate passed (one program; every proof replayed by both checkers). At 18 the smallest contradiction is 153 pieces: 17 points of degree five and all 136 shared-neighbour caps on 17 points. At 23 a new lemma: if two points in no unconnected 7-set share exactly one neighbour, that neighbour is in one. With a two-line count it closes the regular 23 case with no list of smaller graphs, the first round-8 tool to do so. It does not carry to 28 (real 28-point graphs break it) and says nothing yet at 40. <b>Confirmed by a second program</b> written from the statement alone (both checkers; it even holds without asking the other 21 points to have degree six). The no-list closure of 23 now has 2 sources.'],
+['N33b','Round 8: the same lemma at 28, asking a fourth view','run','Require the shared neighbours to be clean too, the view the 28 counterexamples leave unchecked. Either it closes the regular 28 case by certificate, or an exact counterexample stops this family at 28.'],
+['N38','Round 8: what flips between 22 and 23?','pass','Gate passed (one program, hand proof plus certificates under both checkers). The double-trace rule: stand on a point u and take two of its neighbours p and q. If some outside point touches u\'s neighbourhood exactly at p and q, it is the only one (when p or q has a private outside neighbour), and the private neighbours of p and of q must all be joined. Otherwise three unconnected points replace p and q. Never broken on 1,598,369 real graphs; it rejects every one of 9,088 false 23-point graphs, 2,172 false 28-point graphs and both known 40-point graphs. It closes the regular 18 and 23 cases with no list of smaller graphs. At 28: the largest-codegree-5 case closes, codegree 4 has one near miss (a graph that obeys it at 27 of 28 points). <b>Confirmed by a second program</b> for 23 (own encoding, rule at every point, both checkers), so this closure of 23 also has 2 sources.'],
+['N38b','Round 8: the double-trace rule at 28','run','Two largest pairs coupled, the rule applied at every point, codegree 4 then 3. Either codegree 4 closes by certificate, or an exact counterexample stops it at 28.'],
+['N39','Round 8: the phantom forge','run','All four phantoms built as files at 18, 23, 28 and 40, and a tool that tests every new statement against them and hunts for near-graphs that obey it. Also three-point entropy inequalities.'],
 ['N17','Small real graphs with our proportions','pass','Found: 80 points with 18 neighbours each, and 120 with 27, on every commutative group of those sizes. Controls for any lemma that scales. The 80-point one is confirmed.']];
 const FL=[['all','All'],['run','Running'],['pass','Passed'],['part','Reduced, open'],['dead','Dead'],['todo','Not started']];let cur='all';
 function renderPaths(){const tb=$('#paths tbody');tb.innerHTML=P.filter(r=>cur==='all'||r[2]===cur||(cur==='todo'&&r[2]==='open')).map(r=>`<tr><td>${r[0]}</td><td><span class="w">${r[1]}</span></td><td>${chip(r[2],r[2]==='pass'?'gate passed':null)}</td><td class="why">${r[3]}</td></tr>`).join('');
@@ -505,45 +531,68 @@ FL.forEach(([f,l])=>{const n=f==='all'?P.length:P.filter(r=>r[2]===f||(f==='todo
 
 /* ---------- timeline + running ---------- */
 $('#tl').innerHTML=[
-['09:16','dead','gate failed','Ten sub-cases given to search, 2 CPU-hours each. None closed.'],
-['10:23','dead','route dead','Line counting cannot reach 40: needs 100, the minimum is 86.'],
-['10:52','dead','gate failed','No route with a finite price. Listing-and-gluing priced out.'],
-['11:51','part','failed, with a reduction','Codegree 3 reduced to seven configurations.'],
-['12:08','pass','confirmed','A second program re-derives the seven.'],
-['16:32','dead','gate failed','One sub-case still open after 13.9 CPU-hours. Stopped.'],
-['16:52','part','interrupted','Seven configurations: 655 of 3,631, none closed. Resumed 16:59.'],
-['17:30','dead','gate failed','The ladder: fourteen methods, none under 43. First phantom.'],
-['17:32','pass','gate passed','Codegree 4: 69 configurations, 9 closed by short arguments.'],
-['17:46','pass','confirmed','A second derivation gets the same 69 and the same 9.'],
-['17:48','dead','two paths dead','5-cycle parity and one-stratum filtering, each with its number.'],
-['17:59','dead','gate failed','Equations across the 60 open configurations force nothing. Second phantom.'],
-['18:10','pass','gate passed, audited','Not regular: 228 of 519 degree patterns excluded; 291 left.'],
-['18:26','dead','path dead','Proof mining: no lemma. Where a reason is small it is already known; where the cost is, the reason is not small.'],
-['18:36','pass','gate passed','The 18-point case dies without the ten-set rule: its pieces cannot be assembled into one graph.'],
-['19:00','pass','confirmed','A second ladder table agrees: counting from single views stops at 43. One lead survives it.'],
-['19:11','pass','gate passed','A two-view test rules out 18 and 23 points, but only by listing the level below. At 40 it finds a blend.'],
-['19:29','dead','audited: dead for 40','The two-view charge checks out as arithmetic and cannot reach 40. The folding lemma and the 80-point control are confirmed.'],
-['19:40','dead','path dead','Search-proved inequalities plus counting: no gain over plain search at 23 points, stuck at 28 and at 40.'],
-['20:09','part','undecided','Rigid ending as a search root: nothing finishes at 28 points. Not pursued.'],
-['20:15','part','gate failed','The cover test is neither dead nor uniform: 2,200 candidates at 40, none passes, margin thin.'],
-['20:38','pass','gate passed','First real 40-point controls: the local rules alone can be met. Only the ten-set rule can close those strata.'],
-['20:56','dead','gate failed','Codegree 3: none of the seven configurations closed. Not pursued in this form.'],
-['21:08','pass','second program agrees','The cover test: 9,182 candidates at 40, none passes, in exact arithmetic. Still no single formula.'],
-['21:30','part','gate failed, with a lead','Inside the local rules with at most 3 shared neighbours, the graphs found are all one rigid graph.'],
-['18:06','dead','gate failed','Test bench: three ingredients added, 23 points still looks possible. Only a parity check separates.'],
-['21:54','pass','computed twice','The P66 sweep: all 477,142 cases, second time, no disagreement.'],
-['21:59','dead','gate failed','A faster hunt for a candidate passing the cover test: none found.'],
-['23:12','pass','gate passed','Not regular: three points with 6 neighbours are impossible. 273 of 519 patterns excluded.'],
-['23:12','dead','gate failed','Rigid regions at codegree 4: deeper cases close, whole configurations do not.'],
-['23:12','dead','gate failed','A direct classification of the codegree-3 window: one graph keeps coming back, the search does not finish.'],
-['01:01','pass','gate passed','The window, by symmetry: four kinds of symmetry give the one rigid graph or nothing.'],
-['01:09','dead','gate failed','The cover test does not reduce to a short list of causes.'],
-['01:50','pass','two confirmed','Second programs agree on both of tonight\'s passes: 35 of 35 patterns, 4 of 4 symmetries.'],
-['01:56','dead','gate failed','Sum of squares at fixed size: 18 points close, 23 do not, even three levels up.']
+['26 Nov 00:21','pass','gate passed','Codegree 3: the symmetry type 2^19 1^2 gives no graph.'],
+['26 Nov 01:12','dead','gate failed','A 7-neighbour point with 110 lines outside: 30 of 59 root types closed.'],
+['26 Nov 02:07','pass','gate passed','Symmetry type 2^18 1^4: no graph.'],
+['26 Nov 02:31','pass','gate passed','An outside note re-derived separately: 7 of 7 items hold.'],
+['26 Nov 02:43','pass','gate passed','Codegree 5: the pairs sharing 5 never form a K5.'],
+['26 Nov 03:35','pass','gate passed','Nor a K4.'],
+['26 Nov 07:12','pass','gate passed','Symmetry type 2^17 1^6: no graph.'],
+['26 Nov 07:14','dead','gate failed','Codegree 5, triangles of shared pairs: 0 of 3 patterns decided.'],
+['26 Nov 07:15','dead','gate failed','The 110 floor again: still 30 of 59.'],
+['26 Nov 09:07','part','stopped','Every Astra line stopped at the account\'s usage limit.'],
+['28 Nov 13:53','dead','measured','The outside note\'s cuts add nothing to the current models.'],
+['5 Dec','part','frozen','Lane frozen until there is money for compute; files to private storage.'],
+['8 Dec','pass','released','Replay pack for the 283 exclusions published on an outside researcher\'s request.'],
+['9 Dec 04:04','run','resumed','On the operator\'s word: four Astra lines on the Mac, no rented machine.'],
+['9 Dec 04:29','dead','gate failed','The 110 floor: 30 of 59 again (and at 04:52). Route parked.'],
+['9 Dec 04:55','pass','passed, confirmed','Two more symmetry types of order two give no graph; a second program agrees.'],
+['9 Dec 05:07','dead','gate failed','Not regular, direct pattern test: 0 of 20 excluded (again at 08:01).'],
+['9 Dec 05:53','dead','no saving','Codegree 6: a cut by marked pairs saves nothing.'],
+['9 Dec 06:09','dead','gate failed','Codegree 5, middle pattern: 1 of 20 profiles decided.'],
+['9 Dec 06:58','dead','gate failed','41: deeper search on two symmetric classes fails its blind calibration.'],
+['9 Dec 08:34','pass','passed, confirmed','Last symmetry type of order two: no graph. Every type of order two is now decided.'],
+['9 Dec 08:52','pass','gate passed','Codegree 5: 29,915 of 29,915 cases excluded (second program partial).'],
+['9 Dec 09:05','pass','gate passed','Codegree 6: a cache cuts CPU by 86.69%; the next branch about US$412.'],
+['9 Dec 09:10','pass','passed, confirmed','Codegree 3, no symmetry: 18 of 20 charts closed; two inequalities cover 6,860 of 10,298.'],
+['9 Dec 09:53','pass','gate passed','Codegree 5: the 60-line case closed, 138,730 of 138,730.'],
+['9 Dec 10:59','pass','gate passed','41: learned search calibrated; best 26 ten-sets at 40.'],
+['9 Dec 13:29','dead','gate failed','41: the best graph is not two points away from a solution.'],
+['9 Dec 13:45','dead','disk stop','Codegree 5, 59 lines: 75,493 of 1,237,720 excluded; codegree-6 check stopped too. Both resumed.'],
+['9 Dec 13:48','dead','gate failed','Codegree 3, no symmetry: 173 of 2,728 more closed. Parked.'],
+['9 Dec 14:06','dead','gate failed','Two sharper tests: 0 of 373, then 0 of 439 (14:21).'],
+['9 Dec 14:58','pass','gate passed','Codegree 5, 59 lines, two groups of one kind: 1,237,720 of 1,237,720 pairs excluded.'],
+['9 Dec 15:30','dead','gate failed','41: exact repair of the learned search\'s graphs: 3,165 re-solves refuted, no witness. Parked.'],
+['9 Dec 18:46','part','measured, parked','Regular is the whole problem: a proved rebuild covers every stuck catalogue graph but only half the saved 39s; parked.'],
+['9 Dec 18:41','pass','confirmed','The double-trace closure of 23 re-derived by a second program from the statement alone. Two independent ways to empty the regular 23 case with no list below now each have two programs.'],
+['9 Dec 18:04','part','one route on, one off','The rules as counting rows fail at 28. The fork ladder\'s count turns 40 into a single statement: at most 39 pairs sharing exactly two neighbours. Its line goes on at 28; second program started.'],
+['9 Dec 17:30','pass','gate passed','The fork ladder: the two-shared-neighbour fork holds at 23; at 40 a graph would need at least 40 such pairs.'],
+['9 Dec 17:47','pass','confirmed','The 23 lemma re-derived by a second program from its statement alone: the regular 23 case closes with no list of smaller graphs, by two programs.'],
+['9 Dec 17:30','pass','gate passed','Exchange distance: real graphs never, false 23s within one swap, false 28s within two (2,174 measured). A fourth closure of 23. The regular-reduction line resumed on its missing step.'],
+['9 Dec 17:28','run','two lines started','The three ways to close 23 unified and run together at 28; and the same rules as counts at 40.'],
+['9 Dec 17:27','pass','answered no, with a lemma','The 1968 condition does not break pair counting at 40, so it is dropped. A two-line lemma about pairs sharing one neighbour kills two phantoms, and a third closure of 23 appears.'],
+['9 Dec 17:15','dead','gate failed','Parity and whole-number algebra: the 18 pieces stay consistent. Not queued again for now.'],
+['9 Dec 17:15','part','measured','Regular is the whole problem: one rebuilding move works on all 24,862 stuck catalogue graphs; one step missing at 40.'],
+['9 Dec 17:14','pass','gate passed','What flips between 22 and 23: a three-view rule with a five-line proof. It empties the regular 23 case with no list below, rejects every false 23 and 28 graph tested and both known 40-point graphs, and closes one of the two open 28 cases. Taken to 28 at once; second program started.'],
+['9 Dec 17:04','run','two lines started','On the freed slots: the fork ladder, and exchange distance.'],
+['9 Dec 17:02','dead','gate failed','Whole numbers around each triple: a point with zero unconnected 7-sets survives at 23 and 28. The sum-of-squares family is parked.'],
+['9 Dec 17:00','dead','gate failed','Triple counting at 23: one table survives every demand. Parked.'],
+['9 Dec 16:58','pass','gate passed','The obstruction that does not glue: at 23 a lemma closes the regular case with no list of smaller graphs. It breaks at 28; the line goes on there with one more view. Second program started.'],
+['9 Dec 16:56','run','line started','A spare slot on the Mac: the parity and whole-number algebra test of the 18 and 23 assemblies.'],
+['9 Dec 16:42','part','scout back, line started','Cures from other fields: one survives, whole numbers around each triple. Our sum-of-squares run restored from storage and a new Astra line adds them. The 18 proof confirmed by a second reader.'],
+['9 Dec 16:31','part','failed, with a lead','Statements from the catalogues: none moves 23, but a short triple-counting proof at 18 and a joint trace test that kills the last 23 table. Taken up at once.'],
+['9 Dec 16:21','part','scout back','The 1968 hand proof has one step above pairs: one private point per side of every line. A new Astra line tries to derive it.'],
+['9 Dec 16:17','run','three more lines','GPT credits to spend: the flip between 22 and 23, the regular reduction, the phantom forge.'],
+['9 Dec 16:06','dead','gate failed','Codegree 3, no symmetry, a complete model: 0 of 299 charts decided. The family is parked.'],
+['9 Dec 15:28','run','course change','Round 8: no third gate on a dead pattern. Every new idea must name the phantom it kills. The codegree-6 pricing line stopped.']
 ].map(([t,k,l,d])=>`<div class="ev"><time>${t}</time><div>${chip(k,l)}<span>${d}</span></div></div>`).join('');
 $('#run').innerHTML=[
-['Astra','Not regular: the 246 patterns left, by making views agree'],['Claude','The 35 patterns with two 6-neighbour points, separately from Astra'],
-['Astra','The window: every remaining kind of symmetry'],['Claude','The window: the same, separately, then the graphs with no symmetry'],
-['Claude','Codegree 4: audit the forced rigid region, then place the other 15 points']
+['Astra','Round 8: two forks sharing a point at 28, which would close the regular 28 case'],['Claude','Second program for the two-shared-neighbour fork at 23 and the count'],
+['Astra','Round 8: the 23 lemma taken to 28 with a fourth view'],
+['Astra','Round 8: the double-trace rule at 28, codegree 4 then 3'],['Astra','Round 8: the trace calculus, all proved rules together on the open 28 cases'],
+['Astra','Round 8: the phantom forge, a red team for every new idea'],
+['Claude','Second program for the codegree-5 60-line case']
 ].map(([w,d])=>`<div class="rule-row"><span class="g" style="color:var(--accent)">◐</span><span><b>${w}.</b> ${d}</span></div>`).join('');
 </script>
+
+</body></html>

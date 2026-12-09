@@ -95,6 +95,7 @@ function cases() {
   const chenRun = (what, rel, needle) => ({ who: 'Zhiyang Chen’s AI run r310_ralph', what, where: 'github.com/jeffchen006/Ramsey-R3-10', when: '2026-11-21 to 2026-11-22', refereed: false, kind: 'chen-run', src: cite(rel, needle) });
   const late = (c) => Object.assign(c, { when: '2026-11-24 to 2026-11-25', where: 'the process below' });
   const late26 = (c) => Object.assign(c, { when: '2026-11-26', where: 'the process below' });
+  const late9 = (c) => Object.assign(c, { when: '2026-12-09', where: 'the process below' });
   const ours = (what, rel, needle, box) => ({ who: 'this lane', what, where: box ? 'box ' + box + ' below' : 'this page', when: '2026-11-21 to 2026-11-23', refereed: false, kind: 'ours', box: box || null, src: cite(rel, needle) });
   cite(CHEN2, 'Version 2, 26 October 2026');
   const N = [
@@ -154,7 +155,8 @@ function cases() {
       credits: [
         chenReport('open', 'Sub-cases R(c∗ ), c∗ = 3..7'),
         chenRun('partial results; not closed; in its final commit, an idea-scout note on the three-edge branch with 16 pilot inputs and “no production certificate”', R6, 'There is no production certificate'),
-        ours('the three-edge branch: all 23,409 cores excluded under six premises, with a second program for the counting only (box 3); the case is not closed', R6, 'It does not decide R(3,10), and it does not close Case R(6).', 3)] },
+        ours('the three-edge branch: all 23,409 cores excluded under six premises, with a second program for the counting only (box 3); the case is not closed', R6, 'It does not decide R(3,10), and it does not close Case R(6).', 3),
+        late9(ours('the four-edge branch (216,151 cores): a cache cut its CPU by 86.69% on ten cores with identical output, a projected price of about US$412; not run', 'round7/astra-c6cuts/REPORT-3.md', 'C6M3: PASS — net saving 86.69%; price US$412.46 / US$71.65'))] },
     { id: 'r35', parent: 'caseR', label: 'Cases R(3), R(4), R(5)', sub: 'open', state: 'open',
       note: 'Codegree at most five.',
       credits: [
@@ -163,7 +165,9 @@ function cases() {
         late(ours('codegree 3: covered by seven rooted configurations (two programs), none closed; every graph of its local window found with a symmetry of order 5 or a fixed-point-free involution is one graph, which has an independent 10-set', LEDG, 'Two checks now stand behind the cover (Astra; a Claude agent). All seven profiles are open.')),
         late26(ours('codegree 3: no graph of its local window has an involution fixing exactly two, four or six vertices; the open involution types fix twelve or fourteen (the loopless case)', LEDG, 'Decided now: 2^20 = {G} (with 5^8 = {G}), 2^19 1^2, 2^18 1^4, 2^17 1^6 empty.')),
         late(ours('codegree 4: 69 six-row profiles, 9 closed by short arguments (two derivations), 60 open', LEDG, 'contains one of 60 six-row cases with one of 493 words')),
-        late26(ours('codegree 5, from an external note: in any 9-regular candidate no four vertices are pairwise unjoined with exactly 5 common neighbours in every pair (one session’s proofs, two checkers, accepted as reported); whether three can be is open', LEDG, 'With H1: H5 has no K4 and so no K5. Open: triangles in H5.'))] },
+        late26(ours('codegree 5, from an external note: in any 9-regular candidate no four vertices are pairwise unjoined with exactly 5 common neighbours in every pair (one session’s proofs, two checkers, accepted as reported); whether three can be is open', LEDG, 'With H1: H5 has no K4 and so no K5. Open: triangles in H5.')),
+        late9(ours('codegree 3: every involution type of its local window decided (second programs agree; some rows rest on one program); members with no symmetry: 6,860 of 10,298 local charts excluded by two programs, then the family parked', FMAP, 'Every type of order two is now decided.')),
+        late9(ours('codegree 5: in the middle triangle pattern of H5, the 60-edge case and one 59-edge case closed, each on one program and conditional on earlier gates; the line closed there and not extended', PATHSF, 'H-line closed at H7 (PASS 1,237,720 of 1,237,720, single source, conditional on H4–H6) and not extended'))] },
     { id: 'sym', parent: 'root', label: 'Graphs with a symmetry', sub: 'partly closed', state: 'open', route: true,
       note: 'Another route, beside the cover: graphs with a given automorphism.',
       credits: [
@@ -175,7 +179,8 @@ function cases() {
       credits: [
         chenRun('none found; the best 40-vertex graph with valid degrees has 44 independent 10-sets', RALPH, 'none; best degree-valid 40-graph has 44 independent 10-sets'),
         lit('Google DeepMind (AlphaEvolve)', 'matched 39 vertices, no more', 'arXiv 2603.09172', '2026', false, PRIOR, 'AlphaEvolve (Google DeepMind), arXiv 2603.09172: for R(3,10) it only matched 39 vertices'),
-        late(ours('lane 41: none found; none of the 258 distinct 39-vertex graphs on disk extends by one vertex (LRAT, two checkers)', LEDG, 'none of the 258 distinct 39-vertex Ramsey graphs on disk (165–172 edges) extends by one vertex'))] }
+        late(ours('lane 41: none found; none of the 258 distinct 39-vertex graphs on disk extends by one vertex (LRAT, two checkers)', LEDG, 'none of the 258 distinct 39-vertex Ramsey graphs on disk (165–172 edges) extends by one vertex')),
+        late9(ours('lane 41: a learned search reached 26 independent 10-sets at 40, no witness; an exact repair of its graphs refuted 3,165 re-solves (two checkers), 4,673 not run; parked', 'lane41/LANE.md', 'FAIL 2026-12-09T15:30Z: 3,165 of 7,838 (G,S) cores excluded'))] }
   ];
   /* the map's own two lines per case: a short name and its state in words, short enough for a box of the map */
   const MAP = { root: ['A (3,10;40)-graph', 'triangle-free, α ≤ 9'], deg4: ['Degree 4 or less', 'impossible'],
@@ -201,8 +206,8 @@ function cases() {
   const confAt = new Date(conf[1]).toISOString().replace('.000', '');
   need(confAt === '2026-11-21T17:49:01Z', 'C-004’s confirmation time is ' + confAt);
   return {
-    what: 'The (3,10;40) question as a tree of cases, as read from the sources between 2026-11-21 and 2026-11-26: each case with its state and who decided it. A map of the known reduction, not a proof that the cases are exhaustive. States: decided, open, refused (sealed is no longer used: the seal was opened on 25 Nov 2026).',
-    read: '2026-11-26',
+    what: 'The (3,10;40) question as a tree of cases, as read from the sources between 2026-11-21 and 2026-12-09: each case with its state and who decided it. A map of the known reduction, not a proof that the cases are exhaustive. States: decided, open, refused (sealed is no longer used: the seal was opened on 25 Nov 2026).',
+    read: '2026-12-09',
     states: STATES,
     chen_c004: { claim: 'C-004', round: 1, commit: c004[0], at, confirmed: { round: 2, commit: conf[0], at: confAt }, pairs: 977008, method: 'custom trace; hand reduction, not Lean' },
     nodes: N
@@ -572,10 +577,10 @@ function machine() {
   const SECOND = { what: 'a machine for box 3’s second counting program', vcpu: 32, usd_per_hour: '0.96', from: '2026-11-23T05:10Z', to: 'shortly after 07:40 UTC', state: 'deleted',
     earlier: 'one created at 04:54 UTC that never started, deleted at 05:10 UTC', usd_both: '2.6' };
   /* the model sessions run from this Mac (GPT-6.2 Astra by command line), read from their own run files */
-  /* every folder with a RUN.txt: astra-runs/* (the side tasks of 23 Nov) and the attack's lines B–F (round4/astra-*,
-     round5/astra-*, round6/astra-*); rounds 1–3 are archived and not counted */
+  /* every folder with a RUN.txt: astra-runs/* (the side tasks of 23 Nov) and the attack's lines (round4/astra-* to
+     round8/astra-*, the last two added 9 Dec); rounds 1–3 are archived and not counted */
   const runDirs = [];
-  for (const [par, rx] of [['astra-runs', /./], ['round4', /^astra-/], ['round5', /^astra-/], ['round6', /^astra-/]])
+  for (const [par, rx] of [['astra-runs', /./], ['round4', /^astra-/], ['round5', /^astra-/], ['round6', /^astra-/], ['round7', /^astra-/], ['round8', /^astra-/]])
     for (const d of fs.readdirSync(path.join(LANE, par), { withFileTypes: true })) if (d.isDirectory() && rx.test(d.name)) runDirs.push(path.join(LANE, par, d.name));
   let started = 0, finished = 0, tasks = 0, firstAt = null, lastAt = null;
   for (const dir of runDirs) {
@@ -717,57 +722,51 @@ function processRec() {
     need(OUT.includes(g.outcome), 'gate ' + g.id + ' has no outcome word');
     need(rounds.some((r) => r.round === g.round), 'gate ' + g.id + ' names an unknown round');
     if (g.condition_file) cite(g.condition_file, g.condition_needle);
-    cite(LEDG, g.ledger_needle);
+    const lf = g.ledger_file || LEDG;   /* a row may name its own outcome source (rounds 7 and 8: LEDGER.md ends on 28 Nov) */
+    cite(lf, g.ledger_needle);
     if (g.report) { read(g.report); if (g.report_needle) cite(g.report, g.report_needle); }
     return { id: g.id, round: g.round, line: g.line, ruled: g.ruled, outcome: g.outcome, condition: g.condition, condition_written_first: !!g.condition_file,
-      condition_src: g.condition_file, count: g.count, ruled_out: g.ruled_out, report: g.report, src: LEDG };
+      condition_src: g.condition_file, count: g.count, ruled_out: g.ruled_out, report: g.report, src: lf };
   });
   for (let i = 1; i < gates.length; i++) need(gates[i].ruled >= gates[i - 1].ruled, 'the gates are not in the ledger’s order at ' + gates[i].id);
-  /* what runs now: the three Astra sessions (lines D, E and F), read from their run files. A session whose last line is a
-     resume runs, with its own newest checkpoint (not a ruling); one whose last line is an end with a non-zero exit was
-     stopped mid-gate, and the ledger says why; its checkpoints are not shown, since nothing is accepted from them. */
+  /* the stop of 26 Nov, kept as history: every Astra line stopped on the ChatGPT account's usage limit */
   const STOP = { at: '2026-11-26T09:07Z', src: LEDG,
-    text: 'On 26 November every Astra line stopped on the ChatGPT account’s usage limit, mid-gate: lines D and F ended at 09:07 UTC, and line E’s log shows the error from 08:44 UTC. No verdict for G33, H4 or W1j. Their partial work and checkpoints stay in their folders, and nothing is accepted from them until a line reports. Each resumes with its own brief after the limit resets (Codex names 1 December 2026), or its gate moves to a Claude agent on the operator’s word.' };
+    text: 'On 26 November every Astra line stopped on the ChatGPT account’s usage limit, mid-gate, with no verdict for G33, H4 or W1j; Claude agents carried one measurement on (28 November).' };
   cite(LEDG, 'ALL ASTRA LINES STOPPED: the ChatGPT account\'s usage limit (control room)');
   cite(LEDG, 'No verdict for G33, H4 or W1j; their partial work stays in work/g33 (round4/astra-nonregular), work/h4 (round6/astra-h5k5) and work/w1j');
-  cite(LEDG, 'Nothing is accepted from them until a line reports.');
-  cite(LEDG, 'Lines D (G33) and F (H4) ended with exit 1 at 09:07 UTC 26 Nov; line E (W1j) shows the same error in its log since 08:44 UTC.');
-  cite(LEDG, 'try again at Dec 1st, 2026 1:59 PM');
-  cite(LEDG, 'or move the gates to Claude agents on the operator\'s word.');
-  let stopped = 0;
-  const running = [['D', 'round4/astra-nonregular'], ['E', 'round5/astra-reach'], ['F', 'round6/astra-h5k5']].map(([line, dir]) => {
-    const runL = read(dir + '/RUN.txt').trim().split('\n');
-    const last = runL[runL.length - 1];
-    const m = /^resume (\d+) (\S+Z) /.exec(last), x = /^end (\d+) (\S+Z) exit ([1-9]\d*)$/.exec(last);
-    if (!m && !x) return { line: 'Astra ' + line, folder: dir, running: false, last };
-    const task = Number((m || x)[1]);
-    const resumed = m ? m[2] : (/^resume \d+ (\S+Z) /.exec(runL.filter((l) => l.startsWith('resume ' + task + ' ')).pop() || '') || [])[1];
-    need(resumed, dir + ': task ' + task + ' has no resume line');
-    const fu = dir + '/FOLLOWUP-' + task + '.md';
-    const g = /Gate (\S+) \(written before you start\): (PASS when [^]*?)(?:;|\.\s|\n\n)/.exec(read(fu));
-    need(g, fu + ' states no gate');
+  cite(LEDG, 'gate G33 part (a) (the external note\'s Route B cuts, measured): MEASURED');
+  /* the lane's state between 26 Nov and 9 Dec, from the field map's timeline (the control room's own dated rows) */
+  const STATE = [
+    { at: '2026-12-05', what: 'Frozen on the operator’s word until there is money for compute; the working files went to private storage. The page stayed live on its committed records.', needle: "['5 Dec','part','frozen','Lane frozen until there is money for compute; files to private storage.']" },
+    { at: '2026-12-08', what: 'The replay pack for the 283 non-regular exclusions released on an outside researcher’s request (the catalogue and the audit programs, in a release of the public repository).', needle: "['8 Dec','pass','released','Replay pack for the 283 exclusions published on an outside researcher" },
+    { at: '2026-12-09T04:04Z', what: 'Resumed on the operator’s word: four Astra lines on the Mac, no rented machine.', needle: "['9 Dec 04:04','run','resumed','On the operator" },
+    { at: '2026-12-09T15:28Z', what: 'Round 8, a course change: no third gate on a dead pattern; every new idea must name the phantom it kills.', needle: "['9 Dec 15:28','run','course change','Round 8: no third gate on a dead pattern. Every new idea must name the phantom it kills." }];
+  for (const s of STATE) { cite(FMAP, s.needle); delete s.needle; s.src = FMAP; }
+  /* what runs now: every Astra session of round 8 whose run file's last start/resume/end line is a start or a resume,
+     with the gate of the brief it was last given; and the Claude second programs the path ledger names as started
+     whose folder holds no report yet */
+  const running = [];
+  for (const d of fs.readdirSync(path.join(LANE, 'round8'), { withFileTypes: true }).filter((x) => x.isDirectory() && /^astra-/.test(x.name)).map((x) => x.name).sort()) {
+    const dir = 'round8/' + d, f = path.join(LANE, dir, 'RUN.txt');
+    if (!fs.existsSync(f)) continue;
+    const L = read(dir + '/RUN.txt').split('\n').filter((l) => /^(?:start|resume|end) /.test(l));
+    const last = L[L.length - 1] || '';
+    if (/^end /.test(last) || !last) continue;
+    const m = /^resume (\d+) (\S+Z) /.exec(last), st = /^start (\S+Z) /.exec(last);
+    need(m || st, dir + ': a run line I cannot read: ' + last);
+    const brief = dir + '/' + (m ? 'FOLLOWUP-' + m[1] + '.md' : 'TASK.md');
+    const g = /Gate (\S+?)(?: \(written before you start\))?: (PASS when [^]*?)(?:;|\.\s|\n\n)/.exec(read(brief));
+    need(g, brief + ' states no gate');
     const cond = g[2].replace(/\s+/g, ' ').trim();
-    cite(fu, cond);
-    const bud = /Budget: ([^\n]+)\./.exec(read(fu));
-    if (x) {
-      need(has(read(LEDG), 'No verdict for G33, H4 or W1j') && ['G33', 'H4', 'W1j'].includes(g[1]), dir + ' stopped on ' + g[1] + ', which the ledger’s stop entry does not name');
-      stopped++;
-      return { line: 'Astra ' + line, folder: dir, running: false, stopped: true, gate: g[1], task, resumed, ended: x[2], exit: Number(x[3]), brief: fu, condition: cond, budget: bud ? bud[1] : null,
-        work: dir + '/work/' + g[1].toLowerCase(), why: 'the ChatGPT account’s usage limit', src: LEDG };
-    }
-    /* the session's own newest checkpoint for this gate, if it has written one yet */
-    const cdir = path.join(LANE, dir, 'work', g[1].toLowerCase());
-    let checkpoint = null;
-    if (fs.existsSync(cdir)) {
-      const cps = fs.readdirSync(cdir).filter((f) => /^CHECKPOINT-\d{4}\.md$/.test(f)).sort();
-      if (cps.length) {
-        const cpRel = dir + '/work/' + g[1].toLowerCase() + '/' + cps[cps.length - 1];
-        const v = new RegExp('^' + g[1] + ': .*$', 'm').exec(read(cpRel));
-        if (v) { cite(cpRel, v[0]); const hhmm = cps[cps.length - 1].slice(11, 15); checkpoint = { file: cpRel, hhmm_utc: hhmm.slice(0, 2) + ':' + hhmm.slice(2), line: v[0] }; }
-      }
-    }
-    return { line: 'Astra ' + line, folder: dir, running: true, gate: g[1], task, resumed: m[2], brief: fu, condition: cond, budget: bud ? bud[1] : null, checkpoint };
-  });
+    cite(brief, cond);
+    running.push({ line: 'Astra', folder: dir, running: true, gate: g[1], since: m ? m[2] : st[1], brief, condition: cond });
+  }
+  for (const [id, dir, needle] of [['N40', 'round8/claude-fork2-recheck', 'Second program for the 23 theorem and the counting: Claude started 2026-12-09T18:04Z']]) {
+    if (fs.existsSync(path.join(LANE, dir, 'REPORT.md'))) continue;
+    need(fs.existsSync(path.join(LANE, dir)), 'the second program’s folder is gone: ' + dir);
+    cite(PATHSF, needle);
+    running.push({ line: 'Claude', folder: dir, running: true, gate: id + ', second program', since: '2026-12-09T18:04Z', brief: PATHSF, condition: 'the second program re-derives the 23 fork theorem and the count N2 ≥ 40 at 40 from the statement alone' });
+  }
   /* round 6's source: an external note from a ChatGPT chat with the operator, triaged by the control room */
   const NOTE = 'round6/external-note-2026-11-25/r310-novas-rotas-calculos.md', TRI = 'round6/TRIAGE-2026-11-26.md';
   cite(NOTE, 'Autor da síntese:** ChatGPT, em colaboração com Carlos Toledo.');
@@ -795,8 +794,8 @@ function processRec() {
   early.unshift({ n: 1, heading: '~00:40 UTC: the log opens; checks by cert-machine with its own code; messages for the two model tracks' });
   const tally = {};
   for (const g of gates) tally[g.outcome] = (tally[g.outcome] || 0) + 1;
-  return { what: 'The whole process of the R(3,10) lane in order: the control room’s rounds of 22 and 23 November (C35, Case R(7), Case R(6)), then the attack on 40 (rounds 1 to 6, 23 to 26 November) and the 41 side, every gate with its pass condition as written before the run (or the ledger’s words when it was sent in a message), its outcome as the control room ruled it, its key count and what it ruled out; the sessions running or stopped at the records’ minute, read from their own run files; and round 6’s external note, with what was kept and what was parked. A checkpoint is the session’s own words, not a ruling.',
-    rounds, gates, tally, running, stopped: stopped ? STOP : null, external_note: ext, early: { src: LOG, rounds: early } };
+  return { what: 'The whole process of the R(3,10) lane in order: the control room’s rounds of 22 and 23 November (C35, Case R(7), Case R(6)), then the attack on 40 (rounds 1 to 8, 23 November to 9 December) and the 41 side, every gate with its pass condition as written before the run (or the ledger’s words when it was sent in a message), its outcome as the control room ruled it, its key count and what it ruled out; the sessions running at the records’ minute, read from their own run files (round 8’s Astra lines, and the Claude second programs the path ledger names as started with no report yet); the lane’s state from 26 Nov to 9 Dec (the stop of 26 Nov, the freeze of 5 Dec, the resumption and round 8 of 9 Dec); and round 6’s external note, with what was kept and what was parked. A checkpoint is the session’s own words, not a ruling.',
+    rounds, gates, tally, running, stop_26nov: STOP, state: STATE, external_note: ext, early: { src: LOG, rounds: early } };
 }
 
 /* ------------------------------------------------------------------ the path ledger, parsed */
@@ -806,21 +805,38 @@ function pathsRec() {
     need(c.length >= 4, rel + ': a row with fewer than four cells: ' + l.slice(0, 40));
     return c;
   });
-  const cls = (st) => /^DEAD/.test(st) ? 'dead' : /^(RUNNING|QUEUED)/.test(st) ? (/^QUEUED/.test(st) ? 'queued' : 'running')
+  const cls = (st) => /^DEAD/.test(st) ? 'dead' : /^(RUNNING|QUEUED|RUN:)/.test(st) ? (/^QUEUED/.test(st) ? 'queued' : 'running')
+    : /^PASS/.test(st) ? (/PARKED/.test(st) ? 'open' : 'stands')
     : /^(PROVED|ANSWERED|DONE|REPRODUCED|STAGE 1 DONE|G16 CONFIRMED)/.test(st) ? 'stands' : /^FAIL/.test(st) ? 'dead' : 'open';
-  const rows = parse(PATHSF, /^\| (F|N)\d+ \|/).map((c) => ({ id: c[0], family: c[1], path: c.slice(2, c.length - 2).join(' | '), status: c[c.length - 2], by: c[c.length - 1] }));
+  /* the 41 side: the last word of the status that rules (a row is rewritten in place as its gates report) */
+  const cls41 = (st) => { const w = (st.match(/\b(QUEUED|STARTED|RUNNING|PASS|FAIL|DONE|PARKED|DEAD)\b/g) || []).pop();
+    return w === 'PASS' || w === 'DONE' ? 'stands' : w === 'FAIL' || w === 'PARKED' || w === 'DEAD' ? 'dead' : w === 'QUEUED' ? 'queued' : w ? 'running' : 'open'; };
+  /* rows before the "Round 8" heading: | id | family | the path | status | by what |; from it on (9 Dec):
+     | id | family | the path | the phantom it kills | status | (RULE 8.1). Two rows parked on the operator's word of 9 Dec
+     are left off the page for now (OFF). */
+  const OFF = ['N35', 'N37'];
+  const R8 = read(PATHSF).indexOf('## Round 8');
+  need(R8 > 0, 'the path ledger has no Round 8 section');
+  const before = read(PATHSF).slice(0, R8), after = read(PATHSF).slice(R8);
+  const rowsOf = (text, rx) => text.split('\n').filter((l) => rx.test(l)).map((l) => l.replace(/^\|\s*/, '').replace(/\s*\|\s*$/, '').split(' | '));
+  const RX = /^\| (F|N)\d+[a-z]? \|/;
+  const rows = rowsOf(before, RX).map((c) => ({ id: c[0], family: c[1], path: c.slice(2, c.length - 2).join(' | '), status: c[c.length - 2], by: c[c.length - 1] }))
+    .concat(rowsOf(after, RX).map((c) => { need(c.length >= 5, PATHSF + ': a round-8 row with fewer than five cells: ' + c[0]);
+      return { id: c[0], round: '8', family: c[1], path: c.slice(2, c.length - 2).join(' | '), phantom: c[c.length - 2], status: c[c.length - 1], by: '' }; }))
+    .filter((r) => !OFF.includes(r.id));
   /* two rows whose status the path ledger did not update after a later ruling: the ledger's ruling beside them */
   const LATER = { N16: ['the monovariant M1 (gate M1) FAILED at 02:50 UTC on 25 Nov: as a bounded-move monovariant this path is dead through moves of size 4', 'N16 as a bounded-move monovariant is DEAD through r = 4 on (3,7;22)'],
-    N21: ['G14 then passed at 0 roots (the twin (18,5) excluded without the independence clause) and G15 showed both local windows at 40 non-empty', 'G15 (the local window at 40): PASS — both windows are NON-EMPTY'] };
+    N21: ['G14 then passed at 0 roots (the twin (18,5) excluded without the independence clause) and G15 showed both local windows at 40 non-empty', 'G15 (the local window at 40): PASS — both windows are NON-EMPTY'],
+    N31: ['its gate failed with a lead (a triple-counting proof at 18), which N31b took up; with N31b, the second failed gate of the triple-counting family, now parked', 'With N31 this is the second failed gate of the triple-counting family: PARKED (rule 8.3).'] };
   for (const r of rows) {
     r.class = cls(r.status);
-    if (LATER[r.id]) { cite(LEDG, LATER[r.id][1]); r.later = LATER[r.id][0]; if (r.id === 'N16') r.class = 'dead'; }
+    if (LATER[r.id]) { cite(r.id === 'N31' ? PATHSF : LEDG, LATER[r.id][1]); r.later = LATER[r.id][0]; if (r.id === 'N16' || r.id === 'N31') r.class = 'dead'; }
   }
   need(rows.length >= 36, 'the path ledger has ' + rows.length + ' rows');
   const ids = rows.map((r) => r.id);
   need(new Set(ids).size === ids.length, 'a path id repeats');
-  const side41 = parse('lane41/LANE.md', /^\| A\d+b? \|/).map((c) => ({ id: c[0], path: c[1], status: c.slice(2, c.length - 1).join(' | '), by: c[c.length - 1] }));
-  for (const r of side41) r.class = cls(r.status);
+  const side41 = parse('lane41/LANE.md', /^\| A\d+[a-z]? \|/).map((c) => ({ id: c[0], path: c[1], status: c.slice(2, c.length - 1).join(' | '), by: c[c.length - 1] }));
+  for (const r of side41) r.class = cls41(r.status);
   const A2 = side41.find((r) => r.id === 'A2');
   if (A2 && /^RUNNING/.test(A2.status)) { cite(LEDG, 'lane 41, gate A2 (as amended): FAIL — no witness; Cayley graphs of order 40 EXCLUDED with LRAT'); A2.class = 'open';
     A2.later = 'gate A2 FAILED at 08:25 UTC on 25 Nov (no witness); its exclusions stand: none of the 258 known 39-vertex graphs extends, and no Cayley graph of order 40 is a (3,10;40)-graph'; }
@@ -828,8 +844,8 @@ function pathsRec() {
   cite(PATHSF, 'a path SURVIVES only after a second, independent program reproduces its first result');
   const tally = {};
   for (const r of rows) tally[r.class] = (tally[r.class] || 0) + 1;
-  return { what: 'The path ledger of the attack on 40 (round5/PATHS.md, opened 24 Nov 16:35 UTC), row by row as the control room keeps it: a path gets a row before anybody works on it; it is dead only with the number that killed it; it survives only after a second program reproduces it. The class (dead, stands, open, running, queued) is read from the status’s first word; two rows not updated after a later ruling carry the ledger’s ruling beside them. Then the 41 side (lane41/LANE.md).',
-    src: PATHSF, rows, tally, side41: { src: 'lane41/LANE.md', rows: side41 } };
+  return { what: 'The path ledger of the attack on 40 (round5/PATHS.md, opened 24 Nov 16:35 UTC), row by row as the control room keeps it: a path gets a row before anybody works on it; it is dead only with the number that killed it; it survives only after a second program reproduces it. The class (dead, stands, open, running, queued) is read from the status’s first word (a pass the ledger parks reads open); rows from round 8 on carry the phantom each must kill; three rows not updated after a later ruling carry the ledger’s ruling beside them. Then the 41 side (lane41/LANE.md), each row classed by the last verdict word of its status.',
+    src: PATHSF, rows, tally, omitted: { ids: OFF, why: 'parked on the operator’s word of 9 Dec 2026; left off the page for now' }, side41: { src: 'lane41/LANE.md', rows: side41 } };
 }
 
 /* ------------------------------------------------------------------ the field map's explanatory content */
@@ -881,7 +897,7 @@ function fieldmapRec() {
     ['Gates written first', 'What counts as pass or fail is written and timestamped before the run, then ruled by its own words.'], ['The path ledger', 'A row before any work. Dead only with the number that killed it. Alive only after a second program.'],
     ['Claimbox', 'End of the funnel: a surviving lemma becomes a decidable object over a pinned catalogue.'], ['One Mac', '8 cores, no rented machines. Any route ending in thousands of CPU-hours is out by rule.']].map(([b, t]) => { F(b); F(t.split('. ')[0].replace(/’/g, "'").replace(/[“”]/g, '"')); return { b, t }; });
   const questions = [
-    ['What flips between 22 and 23?', 'Ten regular graphs exist on 22 points; none on 23. Every count we can write is satisfied on both sides. Something that is not a count separates them. At 18 points the answer is now known: the counts are forced to a single table, every local piece is a real graph, and still the pieces cannot be assembled into one graph, even ignoring the ten-set rule. At 23 they can be assembled, so something more breaks there. Name it, and it is the thing to carry up to 40.'],
+    ['What flips between 22 and 23?', 'Ten regular graphs exist on 22 points; none on 23. Every count we can write is satisfied on both sides. Something that is not a count separates them. At 18 points the answer is now known: the counts are forced to a single table, every local piece is a real graph, and still the pieces cannot be assembled into one graph, even ignoring the ten-set rule. At 23 they can be assembled, so something more breaks there.'],
     ['What is the smallest statement about two views agreeing?', 'Each point sees 30 others outside its neighbours. Two joined points share 22 of those. A proof must use that overlap. Listing all overlaps is the brute force we ruled out; a single inequality about them is what is missing.'],
     ['Why do extreme graphs end 8, 5, 2, 0?', 'In every solved case, a graph at the limit contains unconnected sets whose untouched parts are a fixed 8-point graph, then a 5-cycle, then a single line. All 477,142 graphs one rung down do. At 40 only the last step is proved. Counting cannot prove the next; it would need 45 points.'],
     ['Is the regular case the whole problem?', 'In every catalogue, whenever a graph exists, one with the maximum possible number of lines exists too. If that held at 40, a counterexample would exist only if a 9-regular one did, and half the map would vanish. No proof is known at any size.'],
@@ -899,31 +915,64 @@ function fieldmapRec() {
   glossary.push({ word: 'second program', def: 'Code written from the statement alone by another session, without reading the first program; “independent” on this page means that and nothing more.', src: FMAP });
   /* the lane's own map of where a counterexample could hide, at the records' minute (the field map's figures of
      25 Nov 01:56 UTC, brought up to the ledger's last entries) */
+  const C6M3R = 'round7/astra-c6cuts/REPORT-3.md', LANE41 = 'lane41/LANE.md';
   const strata = [
     { k: 'Not regular', what: 'Some vertex has 6, 7 or 8 neighbours.', state: 'reduced, open', done: 283, of: 519, unit: 'degree distributions excluded',
-      text: '283 of the 519 distributions left after five integer rays are excluded at published edge floors, every one by two programs: at most two vertices of degree 6 (two routes), then (0,16,0,24), (0,4,28,8) and a degree-7 floor of 109 with its 8 keys. 236 survive. The floor 110 is not proved: G31 and G32 closed 30 of its 59 root types, and G33 stopped without a verdict.', needles: [[LEDG, 'STANDING: 283 of 519 excluded, every one of the ten beyond G16\'s 273 now re-derived by a second program'], [LEDG, 'THEOREM, NOW ON TWO PROGRAMS: a maximal triangle-free graph on 40 vertices with α ≤ 9 has AT MOST TWO VERTICES OF'], [LEDG, 'gate G32 (f7 >= 110, the 60-edge exteriors): FAIL, 30 of 59 root types closed'], [LEDG, 'No verdict for G33, H4 or W1j']] },
-    { k: 'Codegree 3', what: 'Regular; no two unjoined vertices share more than 3.', state: 'reduced, open', done: null,
-      text: 'Covered by 7 rooted configurations (two programs), none closed. Its local window looks rigid: every symmetric member found is one graph G, which has an independent 10-set. Proved with LRAT: no member other than G has a symmetry of order 5, 7 or a prime ≥ 11, a fixed-point-free involution, or an involution fixing exactly two, four or six vertices; the involution types 2^14 1^12 and loopless 2^13 1^14 remain (W1j stopped without a verdict); the asymmetric case is priced at 298 core-hours or more and parked.', needles: [[LEDG, 'With W1c (5^8 = {G}): the involution type 2^20 is DECIDED.'], [LEDG, 'No member of W(40,9,3) admits an involution fixing exactly two vertices'], [LEDG, 'No member of W(40,9,3) has an involution fixing exactly four vertices'], [LEDG, 'No member of W(40,9,3) admits an involution fixing exactly six vertices.'], [LEDG, 'Open involution types: 2^14 1^12 and 2^13 1^14 (loopless).'], [LEDG, 'at least ~298 core-hours, probably far more']] },
+      text: '283 of the 519 distributions left after five integer rays are excluded at published edge floors, every one by two programs; 236 survive. The route through a sharper floor for a degree-7 vertex (110 edges outside instead of 109) closed 30 of 59 root types and then nothing more for six gates, to 9 Dec: parked. A direct test of 20 patterns excluded none, twice.', needles: [[LEDG, 'STANDING: 283 of 519 excluded, every one of the ten beyond G16\'s 273 now re-derived by a second program'], [FMAP, 'closed 30 of 59 root types and stopped there for six gates; parked.'], [FMAP, 'Not regular, direct pattern test: 0 of 20 excluded (again at 08:01).']] },
+    { k: 'Codegree 3', what: 'Regular; no two unjoined vertices share more than 3.', state: 'reduced, open', done: 6860, of: 10298, unit: 'charts of the asymmetric case excluded (two programs)',
+      text: 'Covered by 7 rooted configurations (two programs), none closed. Every member of its local window with a symmetry of order two is decided, to 9 Dec: only the rigid graph, which has an independent 10-set (second programs agree; some rows rest on one program). Members with no symmetry: two counting inequalities exclude 6,860 of 10,298 local charts (two programs), a test closes 173 more, and four further tests decided none; this family is parked.', needles: [[LEDG, 'Two checks now stand behind the cover (Astra; a Claude agent). All seven profiles are open.'], [FMAP, 'Every graph here with a symmetry of order two is decided'], [FMAP, 'some rows rest on one program'], [FMAP, 'of 10,298 local charts (two programs), a test closes 173 more'], [FMAP, 'this family is parked.'], ['round7/claude-w1n-recheck/REPORT.md', 'W1n RECHECK: CONFIRMED']] },
     { k: 'Codegree 4', what: 'Regular; the largest shared neighbourhood is 4.', state: 'reduced, open', done: 9, of: 69, unit: 'profiles closed',
       text: '69 six-row profiles, 9 closed by short arguments a person can read (two derivations), 60 open. A rigid 2K₂ root is forced at every maximum pair (confirmed), but a real 40-vertex graph satisfies all of its one- and two-point cards.', needles: [[LEDG, 'G7 CONFIRMED by a second derivation'], [LEDG, 'has a 2K_2 root J whose one-point and two-point cards are ALL legal']] },
-    { k: 'Codegree 5', what: 'Regular; the largest is 5.', state: 'open', done: 0, of: 1957, unit: 'profiles (single-source count)',
-      text: '1,839 + 118 profiles before any exclusion (one session’s count); none excluded. Round 6 took the graph H5 joining two unjoined vertices with exactly 5 common neighbours: in any 9-regular candidate it has no K4, so no K5 (H1, H2: one session’s proofs, two checkers, accepted as reported); its triangles are open (H3 failed).', needles: [[LEDG, 'c* = 5: 1,839 + 118 profiles before exclusion'], [LEDG, 'With H1: H5 has no K4 and so no K5. Open: triangles in H5.'], [LEDG, 'Accepted as reported. All 14'], [LEDG, 'gate H3 (triangles in H5): FAIL, 0 of 3 patterns decided']] },
+    { k: 'Codegree 5', what: 'Regular; the largest is 5.', state: 'reduced, open', done: 0, of: 1957, unit: 'profiles (single-source count)',
+      text: '1,839 + 118 profiles before any exclusion (one session’s count); none excluded as a whole. The graph H5 joining two unjoined vertices with exactly 5 common neighbours has no K4, so no K5 (two gates). Its triangles come in three patterns; in the middle one, to 9 Dec, the 60-edge case is closed (138,730 of 138,730) and the 59-edge case with two groups of one kind (1,237,720 of 1,237,720 pairs), each on one program and conditional on earlier gates whose second programs are partial or running. The line was closed there and not extended.', needles: [[LEDG, 'c* = 5: 1,839 + 118 profiles before exclusion'], [LEDG, 'With H1: H5 has no K4 and so no K5. Open: triangles in H5.'], [FMAP, 'in the middle one the 60-line case is closed (138,730 of 138,730), so at most 59 lines remain, if two earlier gates hold; their second programs are partial or running.'], [PATHSF, 'H-line closed at H7 (PASS 1,237,720 of 1,237,720, single source, conditional on H4–H6) and not extended']] },
     { k: 'Codegree 6', what: 'Regular; the largest is 6.', state: 'one branch computed', done: 1, of: 7, unit: 'cross-edge branches computed',
-      text: 'The three-edge branch: all 23,409 cores excluded under six premises (box 3). The four-edge branch: a 20-core cost pilot only. Five to nine cross-edges: not run.', needles: [[R6, 'It does not decide R(3,10), and it does not close Case R(6).']] },
+      text: 'The three-edge branch: all 23,409 cores excluded under six premises (box 3). The four-edge branch has 216,151 cores: a 20-core cost pilot ran, and on 9 Dec a cache cut its CPU by 86.69% on ten cores with byte-identical output, which brings its projected price from about US$3,100 to about US$412. Not bought. Five to nine cross-edges: not run.', needles: [[R6, 'It does not decide R(3,10), and it does not close Case R(6).'], [C6M3R, 'C6M3: PASS — net saving 86.69%; price US$412.46 / US$71.65'], [FMAP, 'from about US$3,100 to about US$412']] },
     { k: 'Codegree 7', what: 'Regular; the largest is 7.', state: 'excluded', done: 1, of: 1, unit: 'computed twice',
       text: 'Excluded: 977,008 configurations, every one refuted; first by Chen’s run, then by ours (box 2).', needles: [[PROD, 'All 977,008 configurations ended CERTIFIED-UNSAT.']] }];
-  for (const st of strata) { for (const [rel, nd] of st.needles) cite(rel, nd); st.src = st.needles.map((n) => n[0]); delete st.needles; }
+  for (const st of strata) { for (const [rel, nd] of st.needles) cite(rel, nd); st.src = [...new Set(st.needles.map((n) => n[0]))]; delete st.needles; }
+  /* round 8 (opened 9 Dec 15:28 UTC on the operator's word): the course change, its three rules, the five phantoms, the
+     results with their standing in words, what failed and is parked. Each sentence carries a needle in its source. */
+  const R8 = (text, ...nd) => { for (const [rel, n] of nd) cite(rel, n); return { text, src: [...new Set(nd.map((x) => x[0]))] }; };
+  const FK = 'round8/claude-fork23-recheck/REPORT.md', DT = 'round8/claude-dtrace23-recheck/REPORT.md';
+  const round8 = {
+    opened: '2026-12-09T15:28Z',
+    why: R8('On 9 Dec the operator asked for new ways in, not more of the same: two routes had stopped at the same walls. Round 8 changed the rules for every new idea.', [PATHSF, 'Round 8 — beat the wall (opened 2026-12-09T15:27:56Z on the operator\'s word of 9 Dec: "be more creative, research more, find new ways")']),
+    rules: [
+      Object.assign({ n: '8.1', name: 'Phantom first' }, R8('A new idea enters only with one sentence saying which named phantom it kills, and why. No sentence, no row.', [PATHSF, 'RULE 8.1 (phantom first; binding for every new row from now on)'], [PATHSF, 'No sentence, no row.'])),
+      Object.assign({ n: '8.2', name: 'Rehearse at 28' }, R8('The bench is 22 possible and 23 impossible; then the regular case at 28 (slack 5) closed with no list below; only then 40 (slack 13).', [PATHSF, 'RULE 8.2 (rehearse at 28): the bench is 22 possible / 23 impossible, THEN the regular case at 28 (slack 5) closed with'])),
+      Object.assign({ n: '8.3', name: 'No third gate on a dead pattern' }, R8('Two gates in a row of one family that each exclude nothing park the family; a new gate there needs a new idea first.', [PATHSF, 'RULE 8.3 (no third gate on a dead pattern): two consecutive gates of one family that each exclude 0 park the family;']))],
+    phantoms: [
+      Object.assign({ id: 'P1', name: 'one view' }, R8('One real 30-point outside graph repeated at every point, or a blend of about seven.', [PATHSF, 'P1 one-view (one real 30-vertex card repeated, or a blend of ~7)'])),
+      Object.assign({ id: 'P2', name: 'pair table' }, R8('A table of pairs, each consistent, never asked to agree on a third point.', [PATHSF, 'P2 pair table (pairs never asked to agree on a third point)'])),
+      Object.assign({ id: 'P3', name: 'scale' }, R8('A real graph with our proportions: 320 points, 72 neighbours each, independence number 72.', [PATHSF, 'P3 scale (320-vertex, 72-regular, alpha 72)'])),
+      Object.assign({ id: 'P4', name: 'assembly' }, R8('Real local pieces that do not glue into one graph: at 18 points, and the local-rule assemblies at 23.', [PATHSF, 'P4 assembly (real local pieces that do not glue: G14 at (18,5), the alpha-8/9 witnesses at (23,6,3)/(23,6,4))'])),
+      Object.assign({ id: 'P5', name: 'the zero-density point' }, R8('A point of the sum-of-squares run with no independent 7-set at all, which survives at 23 and 28; found in round 8 and named the fifth phantom.', [PATHSF, 'a new rational point with 7-set density exactly 0 passes all 48 level-8 PSD blocks'], [FMAP, 'That surviving point is now the fifth phantom']))],
+    results: [
+      Object.assign({ id: 'N33', title: 'The fork lemma closes the regular 23 case', standing: 'two programs' }, R8('At 23 points, two unjoined points in no independent 7-set that share exactly one neighbour force that neighbour into one. With a two-line count this empties the regular 23 case with no list of smaller graphs. A Claude second program, written from the statement alone, re-derived it: confirmed, with its caveats (the answer rests on symmetry breaking, argued in writing, not formally proved; the encoder is not formally verified). It does not carry to 28 as it stands.', [PATHSF, 'At 23 the FORK LEMMA: in a 6-regular triangle-free 23-graph, two good nonadjacent tips with exactly one common neighbour s force an independent 7-set through s'], [PATHSF, 'it CLOSES the regular (23,7) case with no catalogue below'], [FK, 'FORK23 RECHECK: CONFIRMED'], [FK, 'The UNSAT depends on symmetry breaking.'], [FK, 'The encoder is not formally verified.'])),
+      Object.assign({ id: 'N38', title: 'The double-trace rule: what flips between 22 and 23', standing: 'two programs' }, R8('Stand on a point and take two of its neighbours. If some outside point touches the neighbourhood exactly at those two, it is the only one, and their private outside neighbours must all be joined; otherwise three unjoined points replace two. The rule holds on 1,598,369 real graphs, rejects every false 23- and 28-point graph tested and both known 40-point window graphs, and closes the regular 18 and 23 cases with no list below. A Claude second program confirmed the 23 closure, with its caveats (the cap-3 step relies on a program listing every 12-point interior; two small Ramsey numbers are assumed; three hand steps are reasoned).', [PATHSF, 'THE DOUBLE-TRACE RULE.'], [PATHSF, 'Zero violations on 1,598,369 catalogue graphs (two implementations)'], [PATHSF, 'Regular 18 and 23 CLOSE with no catalogue below'], [DT, 'DTRACE23 RECHECK: CONFIRMED'], [DT, 'The cap-3 closure relies on nauty geng listing every possible 12-vertex interior D.'], [DT, 'Two small Ramsey numbers are assumed, not machine-checked here.'])),
+      Object.assign({ id: 'N30b, N41', title: 'Two more closures of 23', standing: 'one program each' }, R8('Every point is in an independent 7-set or has two outside points touching its neighbourhood at the same single neighbour; and, by exchange distance, every false 23-point graph has a neighbourhood that one swap turns into a larger unjoined set, while no real graph has one. Each closes the regular 23 case with no list below, on one program.', [PATHSF, 'Also a third catalogue-free closure of regular 23: every root is in a 7-set or has two exterior vertices with the same singleton trace'], [PATHSF, 'Fourth catalogue-free closure of regular 23 (one swap: two exterior vertices with the same single contact a'])),
+      Object.assign({ id: 'N30b', title: 'The matching lemma', standing: 'a two-line proof, one program' }, R8('Pairs that share exactly one neighbour s pair up inside the neighbourhood of s without overlaps, so there are at most n·⌊d/2⌋ of them: N1 ≤ 160 at 40 and 84 at 28. It kills two pair-table phantoms.', [PATHSF, 'New MATCHING LEMMA (REASONED, two lines): codegree-one pairs with the same unique common neighbour s form a matching in N(s)'], [PATHSF, 'so N1 <= n*floor(d/2): kills both A5-saturated P2 points (40: 180 > 160; 28: 98 > 84)'])),
+      Object.assign({ id: 'N40', title: 'The count that turns 40 into one statement', standing: 'reported; a second program running' }, R8('With the matching lemma and the count of two-step paths, a clean regular candidate needs at least 40 unjoined pairs sharing exactly two neighbours at 40 (N2 ≥ 40), and at least 84 at 28 (N2 ≥ 84). Showing there can be at most 39 at 40, or 83 at 28, would close the regular case there. The fork for two shared neighbours holds at 23 (one program); the control room checked the count by hand; a Claude second program is running.', [PATHSF, 'force N2 >= 84 at 28 and N2 >= 40 at 40 (checked by the control room by hand: 40: 600 nonedges, 1,440 two-paths, N1 <= 160 => N2 >= 40)'], [PATHSF, 'So U2 <= 83 at 28, or U2 <= 39 at 40, closes the regular case.'], [PATHSF, 'Second program for the 23 theorem and the counting: Claude started 2026-12-09T18:04Z']))],
+    failed: [
+      Object.assign({ id: 'N31b', title: 'Triple counting' }, R8('Six rounds at 23: five tables cut, the sixth pays every demand the method can state. It never reached 28. Second failed gate of its family: parked.', [PATHSF, 'FAIL 2026-12-09T17:00:32Z "N31b: FAIL 6 rounds, last table B06"'], [PATHSF, 'Never reached 28.'])),
+      Object.assign({ id: 'N32b', title: 'Whole numbers inside the sum-of-squares run' }, R8('They close 18 with a 39-row certificate, but a point with no independent 7-set survives at 23 and at 28 (the fifth phantom). Second failed gate of its family: parked.', [PATHSF, 'TIR closes 18 at level 6 with a 39-row integer certificate'], [PATHSF, 'With N11 this is the second failed gate of the fixed-n SOS family: PARKED (rule 8.3).'])),
+      Object.assign({ id: 'N34b', title: 'Linear algebra over the whole numbers and parity' }, R8('The 18-point pieces stay consistent through width five over both rings, and 23 too: a forbidden five-point piece is cancelled by plus and minus copies of its 63 smaller pieces. Its next test is not queued.', [PATHSF, '"(18,5,2) stayed consistent through width five over both rings"'], [PATHSF, 'its next test (common-neighbour labels agreeing across bags) is NOT queued now'])),
+      Object.assign({ id: 'N43', title: 'The new rules as counting rows' }, R8('They close 18 and 23, but whole-number points survive at 28 (caps 3 and 4) and at 40: the views must agree on actual points, not only on counts.', [PATHSF, 'FAIL 2026-12-09T18:02:17Z "FAIL at 28, caps 3 and 4"'], [PATHSF, 'but integer points survive at 28 cap 3 (56,140,84) and cap 4 (56,168,28,28) and at 40 caps 3-7'])),
+      Object.assign({ id: 'N16c', title: 'The missing step of the rebuilding move' }, R8('A proved rebuild covers all 24,862 stuck catalogue graphs, but only 15,287 of 31,450 saved 39-point graphs and none of the 3 near-misses at 40. Measurements, not a proof route: parked until the regular half is decided.', [PATHSF, 'works on 24,862 of 24,862 saturated catalogue inputs, but on only 15,287 of 31,450 eligible saved 39s and repairs 0 of the 3 saturated nonregular 40 near-misses'], [PATHSF, 'PARKED: measurements, not a proof route; reopen when the regular half is decided.']))],
+    not_moved: R8('Nothing in round 8 closes the regular case at 28 or touches 40: the count at 40 is a target, not a result, and the lane’s forecast did not move on new ideas.', [FMAP, 'New ideas are not evidence, so round 8 moves nothing yet.'])
+  };
   const settled = 'Also settled: a vertex with 4 or 5 neighbours is impossible; codegree above 7 is impossible; codegree 1 and 2 are excluded (the second conditionally).';
   F('a point with 4 or 5 neighbours is impossible; codegree above 7 is impossible; codegree 1 and 2 are excluded (the second conditionally).');
   /* forecasts: the field map's numbers, never a fact */
-  const forecasts = { at: '2026-11-25T01:56Z', src: FMAP, items: [
-    { value: '≈ 80%', what: 'that the answer is 40' }, { value: '20–25%', what: 'that anyone gives a complete, checked answer within a year' }, { value: '≈ 7%', what: 'that this lane alone settles it within a year (up from 5% on two confirmed gates)' }],
-    moves: 'The lane’s number moves up if something closes the 23-point regular case without the list below it, and again if the same thing bites at 40. It moves down if all three attempts on that case fail the same way.' };
-  F('The answer is 40. Unmoved by today.'); F('Anyone gives a complete, checked answer within a year.'); F('This lane alone does. Up from 5% on two confirmed gates.');
-  F('It moves down if all three attempts on that case fail the same way.');
-  F('state at 01:56 UTC, 25 Nov 2026');
-  return { what: 'The explanatory content of the lane’s private field map (round5/dashboard/r310-field-map.html, state at 01:56 UTC on 25 Nov 2026), rebuilt as data with a needle per sentence and number: the ladder of R(3,k), the nested structure, the slack, the reach of methods, the three phantoms, the funnel and its tools, six open questions, a glossary, the lane’s own map of strata brought up to the ledger’s last entries, and the field map’s forecasts, kept apart as forecasts.',
-    src: FMAP, ladder, nested, slack, methods, published, phantoms, fourth, not_fooled: notFooled, funnel, bench, tools, questions, glossary, strata, settled, forecasts };
+  const forecasts = { at: '2026-12-09T18:47Z', src: FMAP, items: [
+    { value: '≈ 80%', what: 'that the answer is 40 (unmoved: our failed search for a 40-point graph is weaker than the published ones)' }, { value: '20–25%', what: 'that anyone gives a complete, checked answer within a year' }, { value: '≈ 5%', what: 'that this lane alone settles it within a year (down from 7% on 25 Nov: two routes hit walls)' }],
+    moves: 'Re-read on 9 Dec. New ideas are not evidence, so round 8 moves nothing yet. Up to about 10% if a round-8 statement closes 23 and 28 with no list below; about 15% if it also cuts at 40. Down to about 3% if round 8’s lines all end on the same phantoms.' };
+  F('The answer is 40. Unmoved: our failed search for a 40-point graph is weaker than the published ones.'); F('Anyone gives a complete, checked answer within a year.'); F('This lane alone does. Down from 7% on 25 Nov: two routes hit walls');
+  F('New ideas are not evidence, so round 8 moves nothing yet. Up to about 10% if a round-8 statement closes 23 and 28 with no list below; about 15% if it also cuts at 40.');
+  F("Down to about 3% if round 8's lines all end on the same phantoms.");
+  F('state at 18:47 UTC, 9 Dec 2026');
+  return { what: 'The explanatory content of the lane’s private field map (round5/dashboard/r310-field-map.html, its live copy at 18:47 UTC on 9 Dec 2026), rebuilt as data with a needle per sentence and number: the ladder of R(3,k), the nested structure, the slack, the reach of methods, the three phantoms, the funnel and its tools, six open questions, a glossary, the lane’s own map of strata to 9 Dec, round 8 (its rules, the five phantoms, its results with their standing, what failed and is parked), and the field map’s forecasts, kept apart as forecasts.',
+    src: FMAP, ladder, nested, slack, methods, published, phantoms, fourth, not_fooled: notFooled, funnel, bench, tools, questions, glossary, strata, settled, forecasts, round8 };
 }
 
 /* ------------------------------------------------------------------ the sources, published with a redaction pass */
@@ -933,7 +982,10 @@ const HOLD = [[/^audit\/gr2013\//, 'a published paper’s text (Goedgebeur and R
   [/CHEN-NOTE/, 'a draft of a note to Zhiyang Chen: correspondence with a person, not republished (its facts are cited in the records)']];
 const REDACT = [[/ssh -i|root@|\b\d{1,3}(?:\.\d{1,3}){3}\b/, 'an ssh host or a network address'], [/id_ed25519|api[_ -]?key|password|secret key|token=/i, 'a credential'],
   [/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}/, 'an e-mail address'],
-  [/\bsequent\b|outreach\/|\bplumb\b|sagui|atalaia|null-edit|job appl|Patrick White/i, 'another private project or private correspondence']];
+  [/\bsequent\b|outreach\/|\bplumb\b|sagui|atalaia|null-edit|job appl|Patrick White/i, 'another private project or private correspondence'],
+  [/\/Users\/|\/home\/[a-z]/, 'a home path beyond the repository'],
+  [/^\| N3[57] \||external outreach|BENCH-CHALLENGE/, 'a row parked on the operator’s word of 9 Dec 2026, not public for now'],
+  [/US\$58\b|58\.02/, 'the operator’s compute budget, not public']];
 function publishSources() {
   const dest = path.join(OUT, 'sources');
   const files = [];
@@ -961,7 +1013,7 @@ async function all() {
   recs['cases.json'].sources = [...SRC.entries()].sort().map(([rel, h]) => ({ file: rel, sha256_12: h }));
   const pub = publishSources();
   recs['sources/MANIFEST.json'] = { what: 'The lane files the records of /r310/ cite, as published here: each with the sha256 of the original; a public copy (corpus/r310-live/sources/<path>) when it may be published, with every line withheld from it named with its reason (the original keeps every line; the published copy’s sha256 is given); or the reason it is not republished. Third-party texts are linked, not copied; big data is named by its sha256.',
-    published_on: '2026-11-25', updated_on: '2026-11-27', files: pub.files.map((f) => { const o = Object.assign({}, f); delete o._out; return o; }) };
+    published_on: '2026-11-25', updated_on: '2026-12-09', files: pub.files.map((f) => { const o = Object.assign({}, f); delete o._out; return o; }) };
   recs._sourceBytes = pub.files.filter((f) => f.published).map((f) => [f.path, f._out]);
   return recs;
 }

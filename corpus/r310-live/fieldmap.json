@@ -1,5 +1,5 @@
 {
- "what": "The explanatory content of the lane’s private field map (round5/dashboard/r310-field-map.html, state at 01:56 UTC on 25 Nov 2026), rebuilt as data with a needle per sentence and number: the ladder of R(3,k), the nested structure, the slack, the reach of methods, the three phantoms, the funnel and its tools, six open questions, a glossary, the lane’s own map of strata brought up to the ledger’s last entries, and the field map’s forecasts, kept apart as forecasts.",
+ "what": "The explanatory content of the lane’s private field map (round5/dashboard/r310-field-map.html, its live copy at 18:47 UTC on 9 Dec 2026), rebuilt as data with a needle per sentence and number: the ladder of R(3,k), the nested structure, the slack, the reach of methods, the three phantoms, the funnel and its tools, six open questions, a glossary, the lane’s own map of strata to 9 Dec, round 8 (its rules, the five phantoms, its results with their standing, what failed and is parked), and the field map’s forecasts, kept apart as forecasts.",
  "src": "round5/dashboard/r310-field-map.html",
  "ladder": [
   {
@@ -295,7 +295,7 @@
  "questions": [
   {
    "q": "What flips between 22 and 23?",
-   "text": "Ten regular graphs exist on 22 points; none on 23. Every count we can write is satisfied on both sides. Something that is not a count separates them. At 18 points the answer is now known: the counts are forced to a single table, every local piece is a real graph, and still the pieces cannot be assembled into one graph, even ignoring the ten-set rule. At 23 they can be assembled, so something more breaks there. Name it, and it is the thing to carry up to 40."
+   "text": "Ten regular graphs exist on 22 points; none on 23. Every count we can write is satisfied on both sides. Something that is not a count separates them. At 18 points the answer is now known: the counts are forced to a single table, every local piece is a real graph, and still the pieces cannot be assembled into one graph, even ignoring the ten-set rule. At 23 they can be assembled, so something more breaks there."
   },
   {
    "q": "What is the smallest statement about two views agreeing?",
@@ -383,27 +383,24 @@
    "done": 283,
    "of": 519,
    "unit": "degree distributions excluded",
-   "text": "283 of the 519 distributions left after five integer rays are excluded at published edge floors, every one by two programs: at most two vertices of degree 6 (two routes), then (0,16,0,24), (0,4,28,8) and a degree-7 floor of 109 with its 8 keys. 236 survive. The floor 110 is not proved: G31 and G32 closed 30 of its 59 root types, and G33 stopped without a verdict.",
+   "text": "283 of the 519 distributions left after five integer rays are excluded at published edge floors, every one by two programs; 236 survive. The route through a sharper floor for a degree-7 vertex (110 edges outside instead of 109) closed 30 of 59 root types and then nothing more for six gates, to 9 Dec: parked. A direct test of 20 patterns excluded none, twice.",
    "src": [
     "round1/LEDGER.md",
-    "round1/LEDGER.md",
-    "round1/LEDGER.md",
-    "round1/LEDGER.md"
+    "round5/dashboard/r310-field-map.html"
    ]
   },
   {
    "k": "Codegree 3",
    "what": "Regular; no two unjoined vertices share more than 3.",
    "state": "reduced, open",
-   "done": null,
-   "text": "Covered by 7 rooted configurations (two programs), none closed. Its local window looks rigid: every symmetric member found is one graph G, which has an independent 10-set. Proved with LRAT: no member other than G has a symmetry of order 5, 7 or a prime ≥ 11, a fixed-point-free involution, or an involution fixing exactly two, four or six vertices; the involution types 2^14 1^12 and loopless 2^13 1^14 remain (W1j stopped without a verdict); the asymmetric case is priced at 298 core-hours or more and parked.",
+   "done": 6860,
+   "of": 10298,
+   "unit": "charts of the asymmetric case excluded (two programs)",
+   "text": "Covered by 7 rooted configurations (two programs), none closed. Every member of its local window with a symmetry of order two is decided, to 9 Dec: only the rigid graph, which has an independent 10-set (second programs agree; some rows rest on one program). Members with no symmetry: two counting inequalities exclude 6,860 of 10,298 local charts (two programs), a test closes 173 more, and four further tests decided none; this family is parked.",
    "src": [
     "round1/LEDGER.md",
-    "round1/LEDGER.md",
-    "round1/LEDGER.md",
-    "round1/LEDGER.md",
-    "round1/LEDGER.md",
-    "round1/LEDGER.md"
+    "round5/dashboard/r310-field-map.html",
+    "round7/claude-w1n-recheck/REPORT.md"
    ]
   },
   {
@@ -415,23 +412,21 @@
    "unit": "profiles closed",
    "text": "69 six-row profiles, 9 closed by short arguments a person can read (two derivations), 60 open. A rigid 2K₂ root is forced at every maximum pair (confirmed), but a real 40-vertex graph satisfies all of its one- and two-point cards.",
    "src": [
-    "round1/LEDGER.md",
     "round1/LEDGER.md"
    ]
   },
   {
    "k": "Codegree 5",
    "what": "Regular; the largest is 5.",
-   "state": "open",
+   "state": "reduced, open",
    "done": 0,
    "of": 1957,
    "unit": "profiles (single-source count)",
-   "text": "1,839 + 118 profiles before any exclusion (one session’s count); none excluded. Round 6 took the graph H5 joining two unjoined vertices with exactly 5 common neighbours: in any 9-regular candidate it has no K4, so no K5 (H1, H2: one session’s proofs, two checkers, accepted as reported); its triangles are open (H3 failed).",
+   "text": "1,839 + 118 profiles before any exclusion (one session’s count); none excluded as a whole. The graph H5 joining two unjoined vertices with exactly 5 common neighbours has no K4, so no K5 (two gates). Its triangles come in three patterns; in the middle one, to 9 Dec, the 60-edge case is closed (138,730 of 138,730) and the 59-edge case with two groups of one kind (1,237,720 of 1,237,720 pairs), each on one program and conditional on earlier gates whose second programs are partial or running. The line was closed there and not extended.",
    "src": [
     "round1/LEDGER.md",
-    "round1/LEDGER.md",
-    "round1/LEDGER.md",
-    "round1/LEDGER.md"
+    "round5/dashboard/r310-field-map.html",
+    "round5/PATHS.md"
    ]
   },
   {
@@ -441,9 +436,11 @@
    "done": 1,
    "of": 7,
    "unit": "cross-edge branches computed",
-   "text": "The three-edge branch: all 23,409 cores excluded under six premises (box 3). The four-edge branch: a 20-core cost pilot only. Five to nine cross-edges: not run.",
+   "text": "The three-edge branch: all 23,409 cores excluded under six premises (box 3). The four-edge branch has 216,151 cores: a 20-core cost pilot ran, and on 9 Dec a cache cut its CPU by 86.69% on ten cores with byte-identical output, which brings its projected price from about US$3,100 to about US$412. Not bought. Five to nine cross-edges: not run.",
    "src": [
-    "reveal-draft/r6-2026-11-24/REVEAL-R6.md"
+    "reveal-draft/r6-2026-11-24/REVEAL-R6.md",
+    "round7/astra-c6cuts/REPORT-3.md",
+    "round5/dashboard/r310-field-map.html"
    ]
   },
   {
@@ -461,22 +458,197 @@
  ],
  "settled": "Also settled: a vertex with 4 or 5 neighbours is impossible; codegree above 7 is impossible; codegree 1 and 2 are excluded (the second conditionally).",
  "forecasts": {
-  "at": "2026-11-25T01:56Z",
+  "at": "2026-12-09T18:47Z",
   "src": "round5/dashboard/r310-field-map.html",
   "items": [
    {
     "value": "≈ 80%",
-    "what": "that the answer is 40"
+    "what": "that the answer is 40 (unmoved: our failed search for a 40-point graph is weaker than the published ones)"
    },
    {
     "value": "20–25%",
     "what": "that anyone gives a complete, checked answer within a year"
    },
    {
-    "value": "≈ 7%",
-    "what": "that this lane alone settles it within a year (up from 5% on two confirmed gates)"
+    "value": "≈ 5%",
+    "what": "that this lane alone settles it within a year (down from 7% on 25 Nov: two routes hit walls)"
    }
   ],
-  "moves": "The lane’s number moves up if something closes the 23-point regular case without the list below it, and again if the same thing bites at 40. It moves down if all three attempts on that case fail the same way."
+  "moves": "Re-read on 9 Dec. New ideas are not evidence, so round 8 moves nothing yet. Up to about 10% if a round-8 statement closes 23 and 28 with no list below; about 15% if it also cuts at 40. Down to about 3% if round 8’s lines all end on the same phantoms."
+ },
+ "round8": {
+  "opened": "2026-12-09T15:28Z",
+  "why": {
+   "text": "On 9 Dec the operator asked for new ways in, not more of the same: two routes had stopped at the same walls. Round 8 changed the rules for every new idea.",
+   "src": [
+    "round5/PATHS.md"
+   ]
+  },
+  "rules": [
+   {
+    "n": "8.1",
+    "name": "Phantom first",
+    "text": "A new idea enters only with one sentence saying which named phantom it kills, and why. No sentence, no row.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   },
+   {
+    "n": "8.2",
+    "name": "Rehearse at 28",
+    "text": "The bench is 22 possible and 23 impossible; then the regular case at 28 (slack 5) closed with no list below; only then 40 (slack 13).",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   },
+   {
+    "n": "8.3",
+    "name": "No third gate on a dead pattern",
+    "text": "Two gates in a row of one family that each exclude nothing park the family; a new gate there needs a new idea first.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   }
+  ],
+  "phantoms": [
+   {
+    "id": "P1",
+    "name": "one view",
+    "text": "One real 30-point outside graph repeated at every point, or a blend of about seven.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   },
+   {
+    "id": "P2",
+    "name": "pair table",
+    "text": "A table of pairs, each consistent, never asked to agree on a third point.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   },
+   {
+    "id": "P3",
+    "name": "scale",
+    "text": "A real graph with our proportions: 320 points, 72 neighbours each, independence number 72.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   },
+   {
+    "id": "P4",
+    "name": "assembly",
+    "text": "Real local pieces that do not glue into one graph: at 18 points, and the local-rule assemblies at 23.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   },
+   {
+    "id": "P5",
+    "name": "the zero-density point",
+    "text": "A point of the sum-of-squares run with no independent 7-set at all, which survives at 23 and 28; found in round 8 and named the fifth phantom.",
+    "src": [
+     "round5/PATHS.md",
+     "round5/dashboard/r310-field-map.html"
+    ]
+   }
+  ],
+  "results": [
+   {
+    "id": "N33",
+    "title": "The fork lemma closes the regular 23 case",
+    "standing": "two programs",
+    "text": "At 23 points, two unjoined points in no independent 7-set that share exactly one neighbour force that neighbour into one. With a two-line count this empties the regular 23 case with no list of smaller graphs. A Claude second program, written from the statement alone, re-derived it: confirmed, with its caveats (the answer rests on symmetry breaking, argued in writing, not formally proved; the encoder is not formally verified). It does not carry to 28 as it stands.",
+    "src": [
+     "round5/PATHS.md",
+     "round8/claude-fork23-recheck/REPORT.md"
+    ]
+   },
+   {
+    "id": "N38",
+    "title": "The double-trace rule: what flips between 22 and 23",
+    "standing": "two programs",
+    "text": "Stand on a point and take two of its neighbours. If some outside point touches the neighbourhood exactly at those two, it is the only one, and their private outside neighbours must all be joined; otherwise three unjoined points replace two. The rule holds on 1,598,369 real graphs, rejects every false 23- and 28-point graph tested and both known 40-point window graphs, and closes the regular 18 and 23 cases with no list below. A Claude second program confirmed the 23 closure, with its caveats (the cap-3 step relies on a program listing every 12-point interior; two small Ramsey numbers are assumed; three hand steps are reasoned).",
+    "src": [
+     "round5/PATHS.md",
+     "round8/claude-dtrace23-recheck/REPORT.md"
+    ]
+   },
+   {
+    "id": "N30b, N41",
+    "title": "Two more closures of 23",
+    "standing": "one program each",
+    "text": "Every point is in an independent 7-set or has two outside points touching its neighbourhood at the same single neighbour; and, by exchange distance, every false 23-point graph has a neighbourhood that one swap turns into a larger unjoined set, while no real graph has one. Each closes the regular 23 case with no list below, on one program.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   },
+   {
+    "id": "N30b",
+    "title": "The matching lemma",
+    "standing": "a two-line proof, one program",
+    "text": "Pairs that share exactly one neighbour s pair up inside the neighbourhood of s without overlaps, so there are at most n·⌊d/2⌋ of them: N1 ≤ 160 at 40 and 84 at 28. It kills two pair-table phantoms.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   },
+   {
+    "id": "N40",
+    "title": "The count that turns 40 into one statement",
+    "standing": "reported; a second program running",
+    "text": "With the matching lemma and the count of two-step paths, a clean regular candidate needs at least 40 unjoined pairs sharing exactly two neighbours at 40 (N2 ≥ 40), and at least 84 at 28 (N2 ≥ 84). Showing there can be at most 39 at 40, or 83 at 28, would close the regular case there. The fork for two shared neighbours holds at 23 (one program); the control room checked the count by hand; a Claude second program is running.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   }
+  ],
+  "failed": [
+   {
+    "id": "N31b",
+    "title": "Triple counting",
+    "text": "Six rounds at 23: five tables cut, the sixth pays every demand the method can state. It never reached 28. Second failed gate of its family: parked.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   },
+   {
+    "id": "N32b",
+    "title": "Whole numbers inside the sum-of-squares run",
+    "text": "They close 18 with a 39-row certificate, but a point with no independent 7-set survives at 23 and at 28 (the fifth phantom). Second failed gate of its family: parked.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   },
+   {
+    "id": "N34b",
+    "title": "Linear algebra over the whole numbers and parity",
+    "text": "The 18-point pieces stay consistent through width five over both rings, and 23 too: a forbidden five-point piece is cancelled by plus and minus copies of its 63 smaller pieces. Its next test is not queued.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   },
+   {
+    "id": "N43",
+    "title": "The new rules as counting rows",
+    "text": "They close 18 and 23, but whole-number points survive at 28 (caps 3 and 4) and at 40: the views must agree on actual points, not only on counts.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   },
+   {
+    "id": "N16c",
+    "title": "The missing step of the rebuilding move",
+    "text": "A proved rebuild covers all 24,862 stuck catalogue graphs, but only 15,287 of 31,450 saved 39-point graphs and none of the 3 near-misses at 40. Measurements, not a proof route: parked until the regular half is decided.",
+    "src": [
+     "round5/PATHS.md"
+    ]
+   }
+  ],
+  "not_moved": {
+   "text": "Nothing in round 8 closes the regular case at 28 or touches 40: the count at 40 is a target, not a result, and the lane’s forecast did not move on new ideas.",
+   "src": [
+    "round5/dashboard/r310-field-map.html"
+   ]
+  }
  }
 }

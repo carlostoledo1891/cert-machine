@@ -1469,3 +1469,23 @@ cores as stated (G3); independent-set ILP without constraints (G4); codegree-reg
   H4 or W1j; their partial work stays in work/g33 (round4/astra-nonregular), work/h4 (round6/astra-h5k5) and work/w1j
   (round5/astra-reach), with checkpoints. Nothing is accepted from them until a line reports. Resume each with its own
   FOLLOWUP (the gate texts stand) after the limit resets, or move the gates to Claude agents on the operator's word.
+
+## Added 2026-11-28 11:22 UTC — Claude agents continue three gates while the ChatGPT limit holds; one CPU pod (control room)
+
+- The operator's word (28 Nov): "anything on 3,10 we could do with the pods credit … go". Pod 73r9wyz3ry3b77 (cpu5c 32 vCPU /
+  64 GB, US$1.12/h, EUR-IS-1, created 11:22:34 UTC; cap US$12 of the US$12.95 balance → delete by 21:52 UTC). Fresh
+  Claude agents continue H4 (then H3's t = 5 case) and W1j from Astra's checkpoints on the pod, with the gate texts
+  unchanged (round6/astra-h5k5/FOLLOWUP-4.md, round5/astra-reach/FOLLOWUP-16.md), and G33 part (a) on the Mac
+  (round4/astra-nonregular/FOLLOWUP-13.md). They write in their own folders (round6/claude-h4/, round5/claude-w1j/,
+  round4/claude-g33a/). Nothing they report is accepted before a second reading by another model family (Astra, after
+  the limit resets on 1 Dec): their verdicts enter this ledger as PENDING SECOND READING.
+- 2026-11-28 13:30 UTC — the operator: delete the pod now. Pod 73r9wyz3ry3b77 DELETED (list-pods empty); it only installed the SAT tools, no gate work ran on it; balance US$10.14 after (US$12.95 before). H4, H3 t = 5 and W1j wait for Astra (the ChatGPT limit resets 1 Dec 13:59). G33 part (a) continues on the Mac (round4/claude-g33a/), PENDING SECOND READING.
+
+## Added 2026-11-28 13:53 UTC — gate G33 part (a) (the external note's Route B cuts, measured): MEASURED — the cuts add nothing to line D's inner-card models; PENDING SECOND READING (control room)
+
+- round4/claude-g33a/REPORT.md (a Claude agent standing in for line D; two programs agree; ~1.9 core-hours on the Mac).
+  On line D's frozen batch of 464 cells (16 kernels x 29 open types), every removal in the pre-registered scope comes from
+  the multiplicity bound B0; patterns A/B and C remove nothing beyond it. REASONED: in that scope the whole cut system is
+  exactly alpha(H) <= 8, which line D's models already enforce. A DEAD END for the inner-card models (kept as such); the
+  outer attachment stage is the only place left where the cuts could help. Controls: zero wrong rejections. Not a
+  certificate (no LRAT for the whole-cell removals). Part (b) of G33 was not attempted.

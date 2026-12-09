@@ -1,12 +1,12 @@
 W1i: PASS — 2^17 1^6 = ∅
 
-**REASONED — scope.** No member of \(W(40,9,3)\) admits an involution fixing exactly six vertices. The Ramsey question remains open. I also cannot certify the broader conclusion that every involution type is decided. The archived W1c table leaves \(2^{14}1^{12}\) and the loopless case of \(2^{13}1^{14}\) open, and I found no subsequent closure certificate for either. [W1c table](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1c/W1c-table.tsv) · [Scope audit](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/SCOPE.md)
+[line 3 withheld from the public copy: a home path beyond the repository]
 
-**REASONED — method.** Moving neighbours of a fixed vertex come in pairs, so its degree in the fixed graph is odd. If two nonadjacent fixed vertices have \(c\) common fixed neighbours and share \(s\) moving fibres, their codegree is \(c+2s\). A fibre meeting three fixed vertices therefore has mates already at the codegree cap. It needs six distinct eligible moving contacts. I applied this test before assigning double partners. The double links form a matching. For each surviving matching, the search enforced the degree and codegree requirements and checked the straight or crossed choices on single links. [Fixed-graph derivation](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/FIXED-GRAPHS.md) · [List, contact and signing proofs](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/REDUCTION.md)
+[line 5 withheld from the public copy: a home path beyond the repository]
 
-**COMPUTED — enumeration and controls.** Two fixed-graph generators agreed on all 181 labelled graphs. Two list generators agreed on all 2,153 lists with the fixed vertices named. Canonical representatives and Burnside counting both gave 113 list orbits. The contact test examined all 86 triple-fibre occurrences. G’s planted quotient returned exactly one normalized signing, with an explicit isomorphism back to G. The six-fixed Cayley control recovered all four labelled completions. The Clebsch and Petersen controls recovered all 32 and four, respectively. [Enumeration counts](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/pre-sign-counts.json) · [G isomorphism](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/new-controls/G-isomorphism.json) · [Planted controls](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/native-plants/results.json)
+[line 7 withheld from the public copy: a home path beyond the repository]
 
-**COMPUTED — branches.** The contact-cut column counts list orbits excluded before matching. Every branch has an empty frontier. [Branch counts](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/W1i-evidence.json) · [Per-branch certificates](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/branch-proofs/graphs.json)
+[line 9 withheld from the public copy: a home path beyond the repository]
 
 | Fixed graph | Labelled graphs | Named lists | List orbits | Contact cuts | Partner skeletons | Members |
 |---|---:|---:|---:|---:|---:|---:|
@@ -17,10 +17,10 @@ W1i: PASS — 2^17 1^6 = ∅
 | \(K_{3,3}\) | 10 | 0 | 0 | 0 | 0 | 0 |
 | **Total** | **181** | **2,153** | **113** | **35** | **15,882** | **0** |
 
-**COMPUTED — certification.** Both `lrat-check` and `cake_lpr` accepted all 1,103 archived CNF/LRAT pairs. The whole-type proof is factored, with its subsidiary certificates named in the index. Independent replay reproduced all 201 quotient-search packets. Of the 10,776 skeletons searched individually, 10,770 also have direct graph-incidence refutations. The other six are closed by their checked quotient proofs. [Whole-type certificate](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/whole-type/result.json) · [Checker acceptance](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/whole-type/conclusion/cake.out) · [Proof inventory](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/proof-paths.json)
+[line 20 withheld from the public copy: a home path beyond the repository]
 
-**COMPUTED — delivery.** The proof runs and both top-level checkers finished within budget. The first report aggregator then failed on the positive-control record format. I rebuilt the index from saved outputs after the wall deadline. The checkpoint record has a gap of unverified cause. [Timing and diagnostic](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/DELIVERY.md) · [Run register](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/RUN-REGISTER.md) · [Verified checksums](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/SHA256SUMS)
+[line 22 withheld from the public copy: a home path beyond the repository]
 
-**REASONED — next experiment.** In the loopless fourteen-fixed branch, pin a moving fibre of maximum support degree and enumerate the fixed-neighbour masks of its neighbours. Earlier exclusions already remove internal and double links, so the pairwise mask intersections and the codegree sum at that root can be tested before signing. [Remaining branch and experiment](/Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/round5/astra-reach/work/w1i/SCOPE.md)
+[line 24 withheld from the public copy: a home path beyond the repository]
 
 W1i: PASS — 2^17 1^6 = ∅

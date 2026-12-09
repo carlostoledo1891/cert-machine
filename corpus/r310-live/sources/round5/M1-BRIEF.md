@@ -1,6 +1,6 @@
 M1 — the switching monovariant: is the regular case the whole problem? (a Claude agent; PRIVATE)
 
-ROOT = /Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21. Work only in ROOT/round5/monovariant/.
+[line 3 withheld from the public copy: a home path beyond the repository]
 date -u before any time; WORKLOG.md every half hour; one heavy process at a time (the Mac is shared and loaded: use
 taskpolicy -b); nothing committed or sent. nauty (geng, labelg, shortg) and cadical are in /opt/homebrew/bin.
 

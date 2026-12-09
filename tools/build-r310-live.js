@@ -529,6 +529,20 @@ const STRATA = C.section({ lab: 'where a counterexample could still hide', title
       + '<p>' + esc(s.text) + '</p></article>').join('') + '</div></div>'
     + '<div class="col">' + C.pRaw(esc(FM.settled)) + '</div>' });
 
+
+/* ---------------------------------------------------------------- round 8 (9 Dec 2026, from 15:28 UTC) */
+const R8 = FM.round8;
+const STAND = (w) => (/^two programs/.test(w) ? 'CONFIRMED' : 'PASS');
+const ROUND8 = C.section({ lab: 'round 8, from ' + utc(R8.opened), title: 'A course change: name the phantom first', id: 'round8', wide: true,
+  bodyRaw: '<div class="col">' + C.pRaw(esc(R8.why.text)) + '</div>'
+    + '<div class="wide"><div class="cardgrid g3">' + R8.rules.map((r) => '<article class="card"><span class="card-k">rule ' + esc(r.n) + '</span><h3>' + esc(r.name) + '</h3><p>' + esc(r.text) + '</p></article>').join('') + '</div></div>'
+    + '<div class="col"><h3 class="lg-h">Five phantoms, each a different blindness</h3>' + C.plainList(R8.phantoms.map((p) => ({ b: p.id + ', ' + p.name + '.', text: p.text }))) + '</div>'
+    + '<div class="col"><h3 class="lg-h">What round 8 found, and how far each result stands</h3>' + C.pRaw('Two programs means a second program, written from the statement alone by another session, reached the same answer; one program means reported once and not yet re-derived.') + '</div>'
+    + '<div class="wide"><div class="cardgrid g2">' + R8.results.map((r) => '<article class="card"><span class="card-k">' + ICON(glyphOut(STAND(r.standing), 11, 9), 22, 18) + esc(r.standing) + '</span><h3>' + esc(r.title) + '</h3><p>' + esc(r.text) + '</p><p class="card-d">' + esc(r.id) + ' · ' + r.src.map((x) => C.breakable(x)).join(' · ') + '</p></article>').join('') + '</div></div>'
+    + '<div class="col"><h3 class="lg-h">What failed, and what is parked</h3></div>'
+    + '<div class="wide"><div class="cardgrid g3">' + R8.failed.map((r) => '<article class="card"><span class="card-k">' + ICON(glyphOut(r.id === 'N16c' ? 'PARTIAL' : 'FAIL', 11, 9), 22, 18) + (r.id === 'N16c' ? 'measured, parked' : 'failed') + '</span><h3>' + esc(r.title) + '</h3><p>' + esc(r.text) + '</p><p class="card-d">' + esc(r.id) + '</p></article>').join('') + '</div></div>'
+    + '<div class="col"><div class="note"><span class="lab">what did not move</span>' + C.pRaw(esc(R8.not_moved.text) + ' What runs now at 28 is listed under the whole process below.') + '</div></div>' });
+
 /* ---------------------------------------------------------------- the whole process */
 const OUTWORD = { PASS: 'pass', FAIL: 'fail', PARTIAL: 'partial', CONFIRMED: 'confirmed', 'NOT CONFIRMED': 'not confirmed', OPEN: 'open', DEAD: 'dead', UNDECIDED: 'undecided', RUNNING: 'running' };
 function glyphOut(o, x0, y0) {   const x = Number(x0), y = Number(y0);   /* an outcome by shape, never by colour: filled = stands, cross = failed, half = partial, ring = open */
@@ -539,27 +553,33 @@ function glyphOut(o, x0, y0) {   const x = Number(x0), y = Number(y0);   /* an o
   if (o === 'PARTIAL') return '<circle cx="' + x + '" cy="' + y + '" r="5" fill="none" ' + st + '/><path d="M' + x + ' ' + (y - 5) + ' A5 5 0 0 1 ' + x + ' ' + (y + 5) + 'Z" fill="var(--ink)"/>';
   return '<circle cx="' + x + '" cy="' + y + '" r="5" fill="none" ' + st + '/>';
 }
-const GT0 = Date.parse('2026-11-24T00:00:00Z'), GT1 = Date.parse('2026-11-26T10:00:00Z');
-function gatesSvg(narrow) {
+/* two windows on one grammar: 24 to 26 November, and 9 December (the lane was stopped or frozen between) */
+const WIN = { nov: { t0: '2026-11-24T00:00:00Z', t1: '2026-11-26T10:00:00Z', label: 'between 24 and 26 November', ticksN: ['2026-11-24T12:00:00Z', '2026-11-25T00:00:00Z', '2026-11-25T12:00:00Z', '2026-11-26T00:00:00Z'], ticksW: ['2026-11-24T06:00:00Z', '2026-11-24T12:00:00Z', '2026-11-24T18:00:00Z', '2026-11-25T00:00:00Z', '2026-11-25T06:00:00Z', '2026-11-25T12:00:00Z', '2026-11-25T18:00:00Z', '2026-11-26T00:00:00Z', '2026-11-26T06:00:00Z'], binN: 5400000, binW: 2400000 },
+  dec: { t0: '2026-12-09T04:00:00Z', t1: '2026-12-09T19:30:00Z', label: 'on 9 December', ticksN: ['2026-12-09T08:00:00Z', '2026-12-09T12:00:00Z', '2026-12-09T16:00:00Z'], ticksW: ['2026-12-09T06:00:00Z', '2026-12-09T08:00:00Z', '2026-12-09T10:00:00Z', '2026-12-09T12:00:00Z', '2026-12-09T14:00:00Z', '2026-12-09T16:00:00Z', '2026-12-09T18:00:00Z'], binN: 2700000, binW: 1200000 } };
+const inWin = (g, k) => Date.parse(g.ruled) >= Date.parse(WIN[k].t0) && Date.parse(g.ruled) <= Date.parse(WIN[k].t1);
+need(PR.gates.every((g) => inWin(g, 'nov') || inWin(g, 'dec')), 'a gate falls outside both windows of the gates figure');
+function gatesSvg(narrow, k) {
+  const GT0 = Date.parse(WIN[k].t0), GT1 = Date.parse(WIN[k].t1), GS = PR.gates.filter((g) => inWin(g, k));
   const w = narrow ? 360 : 1000, L = narrow ? 10 : 20, R = 12, top = 24, lane = narrow ? 13 : 15;
   const X = (iso) => L + (Date.parse(iso) - GT0) / (GT1 - GT0) * (w - L - R);
   const kinds = ['PASS', 'CONFIRMED', 'PARTIAL', 'OPEN', 'UNDECIDED', 'FAIL', 'DEAD', 'NOT CONFIRMED'];
   const bins = {}, marks = [];
   let maxY = 0;
-  for (const g of PR.gates) { const b = Math.round((Date.parse(g.ruled) - GT0) / (narrow ? 5400000 : 2400000)); const k = bins[b] = (bins[b] || 0) + 1; const y = top + 10 + (k - 1) * lane; maxY = Math.max(maxY, y); marks.push([g, X(g.ruled), y]); }
+  for (const g of GS) { const b = Math.round((Date.parse(g.ruled) - GT0) / (narrow ? WIN[k].binN : WIN[k].binW)); const nb = bins[b] = (bins[b] || 0) + 1; const y = top + 10 + (nb - 1) * lane; maxY = Math.max(maxY, y); marks.push([g, X(g.ruled), y]); }
   const h = maxY + 46;
-  const o = ['<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + ea(PR.gates.length + ' gates ruled between 24 and 26 November on a time axis, each drawn by its outcome: ' + Object.entries(PR.tally).map(([k, v]) => v + ' ' + OUTWORD[k]).join(', ')) + '">'];
-  const ticks = narrow ? ['2026-11-24T12:00:00Z', '2026-11-25T00:00:00Z', '2026-11-25T12:00:00Z', '2026-11-26T00:00:00Z'] : ['2026-11-24T06:00:00Z', '2026-11-24T12:00:00Z', '2026-11-24T18:00:00Z', '2026-11-25T00:00:00Z', '2026-11-25T06:00:00Z', '2026-11-25T12:00:00Z', '2026-11-25T18:00:00Z', '2026-11-26T00:00:00Z', '2026-11-26T06:00:00Z'];
-  for (const t of ticks) { const x = X(t), d = new Date(t), lab = d.getUTCHours() === 0 ? d.getUTCDate() + ' Nov' : String(d.getUTCHours()).padStart(2, '0') + ':00';
+  const t = {}; for (const g of GS) t[g.outcome] = (t[g.outcome] || 0) + 1;
+  const o = ['<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + ea(GS.length + ' gates ruled ' + WIN[k].label + ' on a time axis, each drawn by its outcome: ' + Object.entries(t).map(([kk, v]) => v + ' ' + OUTWORD[kk]).join(', ')) + '">'];
+  const ticks = narrow ? WIN[k].ticksN : WIN[k].ticksW;
+  for (const tk of ticks) { const x = X(tk), d = new Date(tk), lab = d.getUTCHours() === 0 ? d.getUTCDate() + ' ' + MON[d.getUTCMonth()] : String(d.getUTCHours()).padStart(2, '0') + ':00';
     o.push('<line x1="' + x.toFixed(1) + '" y1="' + (top - 4) + '" x2="' + x.toFixed(1) + '" y2="' + (h - 30) + '" stroke="var(--rule)" stroke-width="1"/><text x="' + x.toFixed(1) + '" y="' + (h - 14) + '" text-anchor="middle" class="t-ax">' + esc(lab) + '</text>'); }
   for (const [g, x, y] of marks) o.push('<g class="lg-m" tabindex="0" data-cm="' + ea(g.id + ' · ' + utc(g.ruled) + ' · ' + OUTWORD[g.outcome]) + '" data-cmv="' + ea(g.count) + '">' + glyphOut(g.outcome, x.toFixed(1), y) + '</g>');
-  o.push('<text x="' + (w - R) + '" y="' + (h - 2) + '" text-anchor="end" class="t-note">UTC, when the control room ruled</text></svg>');
+  o.push('<text x="' + (w - R) + '" y="' + (h - 2) + '" text-anchor="end" class="t-note">UTC, ' + esc(WIN[k].label) + ', when the control room ruled</text></svg>');
   need(kinds.every((k) => k) && h < 600, 'the gates figure stacks too high');
   return o.join('');
 }
 const gateKey = '<div class="lg-key">' + ['PASS', 'CONFIRMED', 'PARTIAL', 'OPEN', 'FAIL', 'DEAD'].map((k) => '<span>' + ICON(glyphOut(k, 11, 9), 22, 18) + esc(OUTWORD[k]) + (k === 'OPEN' ? ' or undecided' : k === 'FAIL' ? ' or not confirmed' : '') + '</span>').join('') + '</div>';
 const gateCard = (g) => '<li class="gt"><div class="gt-h">' + ICON(glyphOut(g.outcome, 11, 9), 22, 18) + '<b class="m">' + esc(g.id) + '</b><span class="gt-o">' + esc(OUTWORD[g.outcome]) + '</span><span class="gt-t">' + esc(utc(g.ruled)) + '</span></div>'
-  + '<p class="gt-c">' + esc(g.count) + '</p><p class="gt-l"><b>Passes when</b> ' + esc(g.condition) + (g.condition_written_first ? '' : ' <em>(sent in a message, never written to disk: the ledger’s words)</em>') + '</p>'
+  + '<p class="gt-c">' + esc(g.count) + '</p><p class="gt-l"><b>Passes when</b> ' + esc(g.condition) + (g.condition_written_first ? '' : ' <em>(no written brief is cited: the ledger’s words)</em>') + '</p>'
   + '<p class="gt-l"><b>What it ruled</b> ' + esc(g.ruled_out) + '</p><p class="gt-s">' + esc(g.line) + ' · condition: ' + C.breakable(g.condition_src || 'the ledger') + (g.report ? ' · report: ' + C.breakable(g.report) : '') + ' · ruling: ' + C.breakable(g.src) + '</p></li>';
 /* round 6's source, credited as the operator asked: what was kept and what was parked */
 const XN = PR.external_note;
@@ -571,14 +591,12 @@ const roundsHtml = PR.rounds.map((r) => { const gs = PR.gates.filter((g) => g.ro
   const t = {}; for (const g of gs) t[g.outcome] = (t[g.outcome] || 0) + 1;
   return '<details class="more rd"><summary>' + (r.round === '41' ? 'The 41 side' : 'Round ' + esc(r.round)) + ', from ' + esc(r.opened.length > 10 ? utc(r.opened) : r.opened.slice(8, 10).replace(/^0/, '') + ' Nov') + ': ' + esc(r.plain) + (gs.length ? ' <span class="rd-n">' + N(gs.length) + ' gate' + (gs.length === 1 ? '' : 's') + ': ' + Object.entries(t).map(([k, v]) => v + ' ' + OUTWORD[k]).join(', ') + '</span>' : '') + '</summary>'
     + (r.round === '6' ? XNOTE : '') + (gs.length ? '<ol class="gts">' + gs.map(gateCard).join('') + '</ol>' : '<p class="gt-l">No gate is ruled in this round’s rows; its ideas and checks are in the ledger’s first table.</p>') + '</details>'; }).join('');
-const RUNNOW = '<div class="cardgrid g3">' + PR.running.map((r, i) => '<article class="card run"><span class="card-k">' + ICON(glyphOut('OPEN', 11, 9), 22, 18) + (r.running ? 'running now' : r.stopped ? 'stopped, no verdict' : 'idle') + '</span><h3>' + esc(r.line) + (r.running || r.stopped ? ', gate ' + esc(r.gate) : '') + '</h3>'
-  + (r.running ? '<p><b>Passes when</b> ' + esc(r.condition.replace(/^PASS when /, '')) + '.</p><p class="card-d">Task ' + V('process.json', '/running/' + i + '/task') + ' of this session, started ' + esc(utc(r.resumed)) + '; budget ' + esc(r.budget || 'as briefed') + '.</p>'
-    + (r.checkpoint ? '<p class="card-d">Its own newest checkpoint (' + esc(r.checkpoint.hhmm_utc) + ' UTC), not a ruling: <span class="m">' + esc(r.checkpoint.line) + '</span></p>' : '<p class="card-d">No checkpoint written yet for this gate.</p>')
-    : r.stopped ? '<p><b>Would pass when</b> ' + esc(r.condition.replace(/^PASS when /, '')) + '.</p><p class="card-d">Task ' + V('process.json', '/running/' + i + '/task') + ' of this session, started ' + esc(utc(r.resumed)) + '; its run file ends ' + esc(utc(r.ended)) + ' with exit ' + V('process.json', '/running/' + i + '/exit') + ': ' + esc(r.why) + '. Its partial work stays in ' + C.breakable(r.work) + ', not accepted.</p>'
-    : '<p>' + esc(r.last) + '</p>') + '</article>').join('') + '</div>';
-const NRUN = PR.running.filter((r) => r.running).length;
+const RUNNOW = '<div class="cardgrid g3">' + PR.running.map((r, i) => '<article class="card run"><span class="card-k">' + ICON(glyphOut('OPEN', 11, 9), 22, 18) + 'running now</span><h3>' + esc(r.line) + ', ' + esc(r.gate) + '</h3>'
+  + '<p><b>Passes when</b> ' + esc(r.condition.replace(/^PASS when /, '')) + (/[.]$/.test(r.condition) ? '' : '.') + '</p><p class="card-d">Since ' + esc(utc(r.since)) + '; brief ' + C.breakable(r.brief) + '.</p></article>').join('') + '</div>';
+const NRUN = PR.running.length;
 const RUNHEAD = NRUN ? 'Running now' : 'Running now: nothing';
-const RUNINTRO = (PR.stopped ? esc(PR.stopped.text) + ' ' : '') + 'Read from the ' + N(PR.running.length) + ' sessions’ own run files at the records’ minute' + (PR.stopped ? ' and from the ledger (' + esc(PR.stopped.src) + ')' : '') + '. A checkpoint is the session’s own words; a gate counts only when the control room rules it.';
+const RUNINTRO = 'Read from the sessions’ own run files at the records’ minute: round 8’s Astra lines whose run file ends on a start or a resume, and the Claude second programs the path ledger names as started with no report yet. A line counts only when the control room rules its gate.';
+const STATE = '<ol class="early">' + [{ at: PR.stop_26nov.at, what: PR.stop_26nov.text }].concat(PR.state).map((e) => '<li><b class="m">' + esc(e.at.length > 10 ? utc(e.at) : e.at.slice(8, 10).replace(/^0/, '') + ' ' + MON[Number(e.at.slice(5, 7)) - 1]) + '</b> ' + esc(e.what) + '</li>').join('') + '</ol>';
 const FUNNEL = '<ol class="pl">' + FM.funnel.map(([t, d], i) => '<li class="pl-s"><span class="pl-n">' + (i + 1) + '</span><span class="pl-t">' + esc(t) + '</span><span class="pl-d">' + esc(d) + '</span></li>').join('') + '</ol>';
 const EARLY = '<details class="more rd"><summary>Before the attack on 40: the control room’s ' + N(PR.early.rounds.length) + ' rounds of 22 and 23 November (Theorem C35, Case R(7), Case R(6)), as its log heads them</summary><ol class="early">'
   + PR.early.rounds.map((e) => '<li><b class="m">' + e.n + '</b> ' + esc(e.heading) + '</li>').join('') + '</ol><p class="gt-s">Source: ' + esc(PR.early.src) + ', published in the record below.</p></details>';
@@ -586,8 +604,9 @@ const PROCESS = C.section({ lab: 'the whole process', title: 'Every gate, the de
   bodyRaw: '<div class="col">' + C.pRaw('Brute force was ruled out, so ideas are cheap and tests must be cheaper. Every idea gets a row before work starts, is tried first where the answer is known, and is ruled against a gate written before its run. A failed gate leaves with the number that killed it.') + '</div>'
     + '<div class="wide">' + FUNNEL + '</div>'
     + '<div class="col">' + C.pRaw(esc(FM.bench)) + '</div>'
-    + '<div class="col">' + C.pRaw(N(PR.gates.length) + ' gates and measured rows ruled from 24 to 26 November: ' + Object.entries(PR.tally).sort((a, b) => b[1] - a[1]).map(([k, v]) => N(v) + ' ' + esc(OUTWORD[k])).join(', ') + '. Each is shown with its pass condition, its count and what it ruled out; a failure gets the same space as a pass.') + '</div>'
-    + '<div class="wide"><figure><div class="figbox dual"><div class="hv-w">' + gatesSvg(false) + '</div><div class="hv-n">' + gatesSvg(true) + '</div></div>' + figRec('process.json', gateKey + 'Each mark is one gate at the time the control room ruled it; hover or focus one to read its count.') + '</figure></div>'
+    + '<div class="col"><h3 class="lg-h">From 26 November to 9 December</h3>' + STATE + '</div>'
+    + '<div class="col">' + C.pRaw(N(PR.gates.length) + ' gates and measured rows ruled from 24 November to 9 December: ' + Object.entries(PR.tally).sort((a, b) => b[1] - a[1]).map(([k, v]) => N(v) + ' ' + esc(OUTWORD[k])).join(', ') + '. Each is shown with its pass condition, its count and what it ruled out; a failure gets the same space as a pass.') + '</div>'
+    + ['nov', 'dec'].map((k) => '<div class="wide"><figure><div class="figbox dual"><div class="hv-w">' + gatesSvg(false, k) + '</div><div class="hv-n">' + gatesSvg(true, k) + '</div></div>' + figRec('process.json', (k === 'nov' ? gateKey : '') + 'Each mark is one gate ruled ' + esc(WIN[k].label) + ', at the time the control room ruled it; hover or focus one to read its count.') + '</figure></div>').join('')
     + '<div class="col"><h3 class="lg-h">' + esc(RUNHEAD) + '</h3>' + C.pRaw(RUNINTRO) + '</div>'
     + '<div class="wide">' + RUNNOW + '</div>'
     + '<div class="col"><h3 class="lg-h">Round by round</h3></div><div class="wide rds">' + EARLY + roundsHtml + '</div>'
@@ -596,7 +615,7 @@ const PROCESS = C.section({ lab: 'the whole process', title: 'Every gate, the de
 /* ---------------------------------------------------------------- the path ledger */
 const PCLS = { dead: 'dead', stands: 'stands', open: 'open or partial', running: 'running', queued: 'queued' };
 const pathCard = (r) => '<li class="gt"><div class="gt-h">' + ICON(glyphOut(r.class === 'dead' ? 'DEAD' : r.class === 'stands' ? 'PASS' : r.class === 'open' ? 'PARTIAL' : 'OPEN', 11, 9), 22, 18) + '<b class="m">' + esc(r.id) + '</b><span class="gt-o">' + esc(PCLS[r.class]) + '</span>' + (r.family ? '<span class="gt-t">' + esc(r.family) + '</span>' : '') + '</div>'
-  + '<p class="gt-c">' + esc(r.path) + '</p><p class="gt-l"><b>Status</b> ' + esc(r.status) + '</p>' + (r.later ? '<p class="gt-l"><b>Later, in the ledger</b> ' + esc(r.later) + '</p>' : '') + '<p class="gt-s">' + C.breakable(r.by) + '</p></li>';
+  + '<p class="gt-c">' + esc(r.path) + '</p>' + (r.phantom ? '<p class="gt-l"><b>Phantom it kills</b> ' + esc(r.phantom) + '</p>' : '') + '<p class="gt-l"><b>Status</b> ' + esc(r.status) + '</p>' + (r.later ? '<p class="gt-l"><b>Later, in the ledger</b> ' + esc(r.later) + '</p>' : '') + (r.by ? '<p class="gt-s">' + C.breakable(r.by) + '</p>' : '') + '</li>';
 const PATHS = C.section({ lab: 'the path ledger', title: 'Every route tried or queued, and what happened to it', id: 'paths', wide: true,
   bodyRaw: '<div class="col">' + C.pRaw(N(PA.rows.length) + ' paths toward 40: ' + Object.entries(PA.tally).sort((a, b) => b[1] - a[1]).map(([k, v]) => N(v) + ' ' + esc(PCLS[k])).join(', ') + '. A path is dead only with the number that killed it, and survives only after a second program reproduces it. Then ' + N(PA.side41.rows.length) + ' rows on the 41 side: the search for one (3,10;40)-graph, which would make R(3,10) = 41.') + '</div>'
     + '<div class="wide"><details class="more"><summary>The ' + N(PA.rows.length) + ' paths toward 40</summary><ol class="gts">' + PA.rows.map(pathCard).join('') + '</ol></details>'
@@ -646,6 +665,7 @@ const GAPS = '<div class="col"><div class="note ne"><span class="lab">what is no
   { b: 'One person, models of two families, no second party.', text: 'The tracks are AI sessions working for one person. “Own” and “independent” mean code written without reading the other track’s code, nothing more.' },
   { b: 'Case R(6) is not closed.', text: 'One of its branches, three cross-edges, is computed here under six premises, with a second program for the counting only. Of the four-edge branch only a 20-core cost pilot ran; five to nine cross-edges were not run.' },
   { b: 'Most of the attack on 40 failed, and says so.', text: 'Every gate is shown with its outcome. The passes are partial results inside one stratum or another; none closes a stratum of the regular case.' },
+  { b: 'Round 8 closed a rehearsal, not the problem.', text: 'Its results close the regular cases at 18 and 23 points, which were known; the regular case at 28 is open to these methods and 40 has not moved. Several of its results rest on one program.' },
   { b: 'The map is a reading.', text: 'It is the known reduction as read from the sources on a date, not a proof that its cases cover every graph.' }]) + '</div></div>';
 
 /* ---------------------------------------------------------------- why you can trust this (one click down) */
@@ -679,12 +699,12 @@ const CHANGES = C.section({ lab: 'changes', title: 'Changes to this page', id: '
 /* ---------------------------------------------------------------- the page */
 const TITLE = 'R(3,10), in the open';   /* the operator's title and URL, from REVEAL-v2 */
 const HEADER = C.header({ eyebrow: 'Carlos Toledo · live research and its verification', title: TITLE,
-  deck: 'Is there a graph on 40 vertices with no triangle and no 10 vertices pairwise unjoined? If none exists, R(3,10) = 40; if one does, 41. Nobody knows, and nothing on this page decides it. This is the whole lane, shown as it happened: every case of the question and who closed it, three opened boxes, every gate with its dead ends, what runs now, and every error caught on the way.' })
-  + '<div class="col">' + C.scope('A live page, rebuilt from its records; this build reads them up to ' + (() => { const d = new Date([M.as_of].concat(PR.running.filter((r) => r.running).map((r) => r.resumed)).sort().pop());
+  deck: 'Is there a graph on 40 vertices with no triangle and no 10 vertices pairwise unjoined? If none exists, R(3,10) = 40; if one does, 41. Nobody knows, and nothing on this page decides it. This is the whole lane, shown as it happened: every case of the question and who closed it, three opened boxes, every gate with its dead ends, round 8’s change of course, what runs now, and every error caught on the way.' })
+  + '<div class="col">' + C.scope('A live page, rebuilt from its records; this build reads them up to ' + (() => { const d = new Date([M.as_of].concat(PR.running.map((r) => r.since)).sort().pop());
     return utc(d.toISOString(), false) + ' on ' + d.getUTCDate() + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getUTCMonth()] + ' ' + d.getUTCFullYear(); })()
     + '. Nothing on it is refereed. The lane was private until 25 November 2026; that night its seal was opened. How this page updates: it is rebuilt from its records at every phase finish, and its change log at the foot says what changed.') + '</div>';
 const MAPSEC = '<section class="cm-sec" id="map"><div class="col sec-head"><div class="lab">the case map</div><h2>The whole question, case by case</h2></div>' + MAPBLOCK + '</section>';
-let body = [HEADER, GAPS, MAPSEC, EXPLAIN, STRATA, BOXES, PROCESS, PATHS, QUESTIONS, FORECASTS, REPLAY, LEDGER, MACHINE, CREDITS, GLOSSARY, TRUST, CHANGES].join('\n\n');
+let body = [HEADER, GAPS, MAPSEC, EXPLAIN, STRATA, ROUND8, BOXES, PROCESS, PATHS, QUESTIONS, FORECASTS, REPLAY, LEDGER, MACHINE, CREDITS, GLOSSARY, TRUST, CHANGES].join('\n\n');
 /* marketing page: a value's tooltip says its standing's word; the reasons are said once, in the trust layer, by the legend */
 body = body.replace(/(<span class="w-val (w-(decided|computed|chosen|refused))\b[^"]*"[^>]*?) title="[^"]*"/g, (m0, pre, cls, st) => pre + ' title="' + st + '"');
 
@@ -717,8 +737,7 @@ const STYLE = `
 .cm-li{padding-left:calc(var(--d) * var(--s-4));border-left:1px solid var(--rule);padding-top:var(--s-1)}
 .cm-li .cd-h,.cm-li h3,.cm-li .cd-sub,.cm-li .cd-cr{margin-left:var(--s-3)}
 .ne .plain li{padding:var(--s-2) 0}
-.bx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);align-items:start}
-@media (max-width:1000px){.bx-grid{grid-template-columns:minmax(0,1fr)}}
+.bx-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);align-items:start}
 .bx{background:var(--surface);border:1px solid var(--rule-strong);border-radius:var(--radius-m);padding:var(--s-5);min-width:0}
 .bx-sealed{border:2px solid var(--ink);outline:1px solid var(--ink-4);outline-offset:calc(-1 * var(--s-2));background:var(--sunk)}
 .bx-h{display:flex;align-items:center;gap:var(--s-2);font-family:var(--f-mono);font-size:var(--text-eyebrow);letter-spacing:var(--track-loose);text-transform:uppercase;color:var(--ink-3)}

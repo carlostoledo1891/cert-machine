@@ -1,6 +1,6 @@
 A2 — extend the 39s, and the symmetric witnesses (a Claude agent; lane 41, PRIVATE)
 
-ROOT = /Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21. Read ROOT/lane41/LANE.md first.
+[line 3 withheld from the public copy: a home path beyond the repository]
 Work only in ROOT/lane41/a2/. date -u before any time. WORKLOG.md every half hour. One heavy process at a time; the
 Mac is shared with five other runs (keep background QoS: taskpolicy -b or nice where it works). Nothing committed, sent
 or written outside a2/. Tools: geng/labelg/shortg (nauty) and cadical in /opt/homebrew/bin; the proof checkers in

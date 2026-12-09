@@ -3,7 +3,7 @@ PUBLIC (the operator opened it on 25 Nov 2026; its page is https://carlostoledo.
 triangle-free graph on 40 vertices with no independent set of 10 vertices exist? If none does, R(3,10) = 40. Your
 session has no network.
 
-ROOT = /Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/ (READ ONLY for you except your own
+[line 6 withheld from the public copy: a home path beyond the repository]
 working folder). Useful: ROOT/testbed/mckay/ (complete lists, including r35_13 = the unique (3,5;13)-graph and
 r36_17 = the seven (3,6;17)-graphs), ROOT/round1/LEDGER.md (everything confirmed, measured and dead),
 ROOT/round6/TRIAGE-2026-11-26.md and ROOT/round6/external-note-2026-11-25/r310-novas-rotas-calculos.md (an external
@@ -11,7 +11,7 @@ note, in Portuguese, by a ChatGPT chat; its §4 is your subject; treat its claim
 
 Rules (binding):
 - Write ONLY inside your working folder (the current directory). Never overwrite a file you have reported.
-- Never touch /Users/carlostoledo/Projects/sin-mfg. No git commands that write.
+[line 14 withheld from the public copy: a home path beyond the repository]
 - `date -u` before writing any time. ONE heavy process at a time: two other Astra sessions share this Mac (lines D
   and E); no nice inside the sandbox — the control room lowers your priority from outside.
 - Say first what is NOT established. Exact counts. Every number from a file you name. Report every run, including

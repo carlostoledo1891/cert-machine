@@ -3,7 +3,7 @@ The question: does a triangle-free graph on 40 vertices with no independent set 
 R(3,10) = 40 (40 ≤ R(3,10) ≤ 41 is known). The lane is private until the operator says otherwise: nothing leaves this
 machine, and your session has no network.
 
-The lane's folder: /Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/ (call it ROOT).
+[line 6 withheld from the public copy: a home path beyond the repository]
 Earlier work there, all READ ONLY for you: codex-r6-scout/ and codex-r7-scout/ (earlier Astra chats), claude-r6/,
 claude-r7/ (an earlier Claude chat), control-room-checks/ (the control room's audits — read the audit of anything you
 build on), control-room-2026-11-22.md (the control room's log). The R(6) branch: a 9-regular triangle-free graph on
@@ -15,7 +15,7 @@ vertices outside {u,w} ∪ N(u) ∪ N(w); the three-cross-edge branch has 23,409
 Rules (binding):
 - Write ONLY inside your working folder (the current directory; the sandbox enforces it). Never modify, move or
   overwrite any file outside it. Inside it, never overwrite a file you have reported: a revision gets a new name.
-- Never touch /Users/carlostoledo/Projects/sin-mfg (read-only, permanently). No git commands that write.
+[line 18 withheld from the public copy: a home path beyond the repository]
 - Run `date -u` before writing any time into a file; never write a time you have not read from the clock.
 - The Mac is shared: one heavy process at a time, and stay within the CPU budget the task gives. Lean: before any
   Lean build, check with pgrep that no other `lean` or `lake` process runs; never two at once.
@@ -40,7 +40,7 @@ The setting. G is a graph on 40 vertices, no triangle, no independent set of 10 
 degree and e for the number of edges. Zhiyang Chen's counting leaves 524 non-regular degree distributions
 (162 ≤ e ≤ 179); this lane has removed five more by integer rays: 519 are left, 355 of them with n6 ≤ 2.
 
-READ FIRST (ROOT = /Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21):
+[line 43 withheld from the public copy: a home path beyond the repository]
 - ROOT/round1/LEDGER.md — what is confirmed, measured and dead. Do not re-propose a dead end. Note what is
   CONDITIONAL: the 524 rest on Chen's floors f(6,7,8,9) = 118, 104, 97, 88 for e(G − N[v]), which are enumerations
   without certificates; the lemma P66 (no two non-adjacent degree-6 vertices with exactly one common neighbour, which

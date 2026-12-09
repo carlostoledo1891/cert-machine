@@ -1,5 +1,5 @@
 {
- "what": "The path ledger of the attack on 40 (round5/PATHS.md, opened 24 Nov 16:35 UTC), row by row as the control room keeps it: a path gets a row before anybody works on it; it is dead only with the number that killed it; it survives only after a second program reproduces it. The class (dead, stands, open, running, queued) is read from the status’s first word; two rows not updated after a later ruling carry the ledger’s ruling beside them. Then the 41 side (lane41/LANE.md).",
+ "what": "The path ledger of the attack on 40 (round5/PATHS.md, opened 24 Nov 16:35 UTC), row by row as the control room keeps it: a path gets a row before anybody works on it; it is dead only with the number that killed it; it survives only after a second program reproduces it. The class (dead, stands, open, running, queued) is read from the status’s first word (a pass the ledger parks reads open); rows from round 8 on carry the phantom each must kill; three rows not updated after a later ruling carry the ledger’s ruling beside them. Then the 41 side (lane41/LANE.md), each row classed by the last verdict word of its status.",
  "src": "round5/PATHS.md",
  "rows": [
   {
@@ -299,12 +299,231 @@
    "status": "DEAD by arithmetic: 40 f(9) = 7.85 (recursion), 7.36 (closed form); need 10",
    "by": "LEDGER.md 2026-11-25 02:21",
    "class": "dead"
+  },
+  {
+   "id": "N30",
+   "round": "8",
+   "family": "archaeology",
+   "path": "Graver–Yackel 1968 (R(3,7) = 23 by hand): their three-point lemmas restated as a statement about views agreeing, then lifted to k = 10",
+   "phantom": "P2: a three-point condition is exactly what a pair table never asks",
+   "status": "OPEN: Claude research agent",
+   "by": "",
+   "class": "open"
+  },
+  {
+   "id": "N31",
+   "round": "8",
+   "family": "lemma discovery",
+   "path": "search a closed grammar of statements about two- and three-view overlaps; score = true on every real graph in the catalogues, false on the phantoms, short",
+   "phantom": "P1, P2, P4 by construction (each candidate is kept only if a phantom violates it)",
+   "status": "OPEN: Astra line D",
+   "by": "",
+   "class": "dead",
+   "later": "its gate failed with a lead (a triple-counting proof at 18), which N31b took up; with N31b, the second failed gate of the triple-counting family, now parked"
+  },
+  {
+   "id": "N32",
+   "round": "8",
+   "family": "codes",
+   "path": "Delsarte's LP is blind to triples; the cure there was Schrijver's SDP (triples) and triple intersection numbers for distance-regular graphs; transplant to the regular case",
+   "phantom": "P2 (triples); must also say why N11's fixed-n SOS, which saw triples and still failed at 23, is not the same thing",
+   "status": "OPEN: Claude research agent",
+   "by": "",
+   "class": "open"
+  },
+  {
+   "id": "N33",
+   "round": "8",
+   "family": "obstruction anatomy",
+   "path": "the minimal unsatisfiable sub-assembly (group MUS over vertex views and pair constraints) at (18,5,2), then (23,6), then the regular case at 28: name the smallest configuration that does not glue",
+   "phantom": "P4: it is the assembly failure itself, made into an object",
+   "status": "PASS by its words 2026-12-09T16:58:42Z (one program; every CNF/LRAT pair passed lrat-check and cake_lpr): at 18 the exact minimum core is 153 groups (17 degree-5 stars + all 136 codegree-2 caps on a 17-set); every 5-regular triangle-free 18-graph has two endpoint-disjoint pairs of codegree >= 3. At 23 the FORK LEMMA: in a 6-regular triangle-free 23-graph, two good nonadjacent tips with exactly one common neighbour s force an independent 7-set through s (313 exterior boards, 102 completions, 9 rooted types; joint MUS 491 seven-set clauses + 21 degrees + 1 triangle group). With the codegree count (16 non-neighbours, 30 two-paths, so some codegree is 1) it CLOSES the regular (23,7) case with no catalogue below. Controls 16 and 22 SAT. Does NOT lift: at 28 two lazy branches did not close (22,520 and 20,372 cuts) and real 28-graphs break the mechanism (a codegree-one fork needs four exterior vertices); at 40 the test was vacuous on the window graphs (every tip already bad). SECOND PROGRAM: CONFIRMED 2026-12-09T17:37:36Z (Claude, round8/claude-fork23-recheck/REPORT.md): own direct SAT encoding (65,385 clauses, lex-leader symmetry breaking argued sound and implementation-tested on 914 real forks), UNSAT, LRAT verified by lrat-check and cake_lpr; stronger: UNSAT even WITHOUT regularity of the other 21 vertices (only u, v of degree 6); 313 boards and 9 rooted classes coincide with the first program; caveat: the no-symmetry-breaking instance timed out at 1500 s. So the catalogue-free closure of the regular 23 case by the fork lemma now has two programs. Report round8/astra-obstruction/work/REPORT.md",
+   "by": "",
+   "class": "stands"
+  },
+  {
+   "id": "N33b",
+   "round": "8",
+   "family": "the all-good fork at 28",
+   "path": "require both tips AND all their common neighbours good at 28 (codegree 1 or 2); plus the opposite branch: every nonedge codegree >= 2 gives a D matrix of cycles and doubled edges, which D admit a triangle-free square root",
+   "phantom": "P4 (asks the missing fourth view) and P2 (a pair table spends excess without a square root)",
+   "status": "DEAD at 28 2026-12-09T19:19:20Z (gate (b): \"N33b: PASS — a cap-four all-good fork has zero marked eight-sets\", one program; two programs agree on the 11 eight-sets, both checkers verify no eight meets a mark and no nine exists): a 7-regular triangle-free 28-graph, max codegree 4, where tips 4 and 20 with unique common neighbour 19 lie in none of its 11 independent 8-sets. The all-good codegree-one fork cannot close 28; the fork family STOPS at 28 (rule 8.3). Side result: the opposite branch is empty (708 excess cycle types, 6 survive the traces, 0 the alternating-vector bound; both checkers refute the 6 physical formulas): every regular candidate at 28 has a codegree-one pair (agrees with line E's SPECTRUM28.md, derived separately). Report round8/astra-obstruction/REPORT-2.md",
+   "by": "",
+   "class": "dead"
+  },
+  {
+   "id": "N34",
+   "round": "8",
+   "family": "cohomology",
+   "path": "local-consistent / globally impossible: cohomological consistency for CSPs (stronger than k-consistency) and contextuality-style obstructions",
+   "phantom": "P4 (local consistency that fails to glue is what cohomology measures)",
+   "status": "OPEN: Claude research agent (with N32)",
+   "by": "",
+   "class": "open"
+  },
+  {
+   "id": "N36",
+   "round": "8",
+   "family": "agreement microscope",
+   "path": "draw side by side the two-view overlaps of adjacent pairs in the ten real 22s and in the fake 23 assemblies",
+   "phantom": "none by itself: a way to see a P4 pattern before counting it",
+   "status": "OPEN: control room",
+   "by": "",
+   "class": "open"
+  },
+  {
+   "id": "N38",
+   "round": "8",
+   "family": "the flip",
+   "path": "what separates the ten real 6-regular 22s from the local-rule 23s (alpha 8/9)? measured, then proved or certified",
+   "phantom": "P4: the local-rule 23s are exactly the assembly phantom one rung up",
+   "status": "PASS by its words 2026-12-09T17:14:02Z (one program; REASONED proof + LRAT boards, both checkers): THE DOUBLE-TRACE RULE. At a degree-t vertex u with S=N(u), alpha<=t, for p,q in S with P,Q the private tips (trace {p},{q}) and Z the double traces (trace {p,q}): (1) Z nonempty and P or Q nonempty => |Z|=1; (2) Z nonempty => P complete to Q (an induced pentagon). Proof: else three independent vertices replace p,q. Zero violations on 1,598,369 catalogue graphs (two implementations); rejects 9,088 of 9,088 23-vertex window graphs, 2,172 of 2,172 at 28, both 40-vertex window graphs (G: 30 violations; circulant: 160). Regular 18 and 23 CLOSE with no catalogue below (23: max-codegree pair; c=4 by an edge identity f=5>4; c<=2 by G13 parity; c=3: 12 interiors, 24 boards, 568 window assignments, all killed by the rule centred in D; 24 LRATs both checkers). At 28: cap 5 closes by an enumerator (no LRAT); cap 4 near miss shadow1.g6 (alpha 8, passes at 27 of 28 centres), its board closed; caps 3 and 4 open. SPECTRUM28.md: every 7-regular triangle-free 28-graph has a codegree-one pair / private tip (708 cycle partitions, 6 survive the traces, each killed by hand; REASONED, one source). SECOND PROGRAM: CONFIRMED 2026-12-09T18:41:31Z (Claude, round8/claude-dtrace23-recheck/REPORT.md): own encoding with the rule at EVERY centre, no domination, no alpha<=6 clauses; 12 interiors (same as the first program, both via geng; equal to r35_12 as a control) all UNSAT, 12 LRATs verified by both checkers; rule (2) does the work (rule (1) alone SAT); hand steps re-derived (the cap-2 parity uses domination, unstated in the outline). Caveats: relies on geng for the 12 interiors and on R(3,4)=9, R(3,5)=14; the D-free runs did not finish. So the double-trace closure of regular 23 now has two programs. Report round8/astra-flip/REPORT.md, work/PROOF.md",
+   "by": "",
+   "class": "stands"
+  },
+  {
+   "id": "N38b",
+   "round": "8",
+   "family": "double-trace rule at 28",
+   "path": "couple two maximum pairs at 28 caps 4 then 3, the rule at every centre, plus the fork lemma where provable; write the 40 analogue",
+   "phantom": "P4",
+   "status": "RUN: Astra line E resumed 2026-12-09T17:15:19Z; gate in FOLLOWUP-2.md (PASS = cap 4 closes by dual-checked certificates with coverage; counterexample kills it with a number)",
+   "by": "",
+   "class": "running"
+  },
+  {
+   "id": "N16b",
+   "round": "8",
+   "family": "regular reduction",
+   "path": "prove \"a (3,10;40)-graph exists only if a 9-regular one does\", routes measured on every catalogue",
+   "phantom": "a reduction: it removes the non-regular half of the map the phantoms live on",
+   "status": "PASS by its words 2026-12-09T17:15:21Z \"full-edge exterior graft\" (one program, independent Traces replay): every saturated below-ceiling graph in the nine complete catalogues (24,862 of 24,862) grafts to the edge ceiling by rebuilding the two neighbourhoods of a full-degree edge around its fixed exterior; seven other routes fail with named first counterexamples (r36_16 line 34; r37_21 line 720). ONE missing step: every saturated nonregular candidate at 40 has a full-degree edge whose 22-vertex exterior admits a strictly denser completion (352 binary choices per marked edge, BANKS.md). Not a proof at any size. Report round8/astra-regular/REPORT.md",
+   "by": "",
+   "class": "stands"
+  },
+  {
+   "id": "N16c",
+   "round": "8",
+   "family": "the missing step of the graft",
+   "path": "at 22 the 577 remaining orientations by the exact rational system; then a named exterior property that provably guarantees a strictly denser rebuild, checked on all 24,862 saturated inputs and measured on the saved 39/40 legal graphs",
+   "phantom": "none of P1-P4 (moves the nonregular half onto the regular case)",
+   "status": "PASS by its words 2026-12-09T18:46:05Z \"one-star signed quotient cover\" (one program): all 577 remaining orientations at 22 die over the rationals (exact Farkas certificates; 448 + 116 + 13, with the 271 earlier = 848 of 848; 1,320 control orientations keep integer solutions); the one-star signed-quotient rebuild is proved sufficient (PROOF.md) and works on 24,862 of 24,862 saturated catalogue inputs, but on only 15,287 of 31,450 eligible saved 39s and repairs 0 of the 3 saturated nonregular 40 near-misses. Sharper obstacle (REASONED): deleting one vertex from a regular graph pins its missing neighbours by their deficits, so a last graft at 40 must reach a regular graph with genuine symmetry. Side: at 28 two degree-6 vertices nonadjacent with three common neighbours excluded (14 boards). PARKED: measurements, not a proof route; reopen when the regular half is decided. Report round8/astra-regular/REPORT-2.md",
+   "by": "",
+   "class": "open"
+  },
+  {
+   "id": "N39",
+   "round": "8",
+   "family": "the phantom forge",
+   "path": "P1–P4 built as files at 18/23/28/40, a tool that tests any statement against them and searches for new near-graphs; red team for round 8; plus three-vertex entropy inequalities",
+   "phantom": "P2 (entropy couples three views); the forge itself serves RULE 8.1",
+   "status": "PASS by its words 2026-12-09T19:17:47Z \"292 statements attacked, 76 killed\" (one program): the forge holds 157 phantom records (P1-P4 at 18, 23, 28, 40); the true control passes all 1,598,369 catalogue graphs. At 28 a physical P4 witness: tips 4 and 20 with unique common neighbour 19 avoid all 11 independent 8-sets of the graph (kills the all-good codegree-ONE fork implication at 28; bears on N33b). Three attachment counts of a seventh vertex to six marked ones reject all seven named P2 trace-master points (10 regular 22s agree). Cap-3 rosters at 28 agree on 378,008 of 378,008 boards. Entropy earns no separate credit (implied by corner packing). Report round8/astra-phantoms/REPORT.md",
+   "by": "",
+   "class": "stands"
+  },
+  {
+   "id": "N30b",
+   "round": "8",
+   "family": "the GY edge condition",
+   "path": "derive (L) (one isolated vertex per side of every B_pa) at 23 from a bounded family of views; first a what-if: is A5 + pair counting infeasible at 40?",
+   "phantom": "P2 and P4 (kills the G12 pair point and the (23,6,3) assembly witness; research-archaeology §4)",
+   "status": "PASS (b) 2026-12-09T17:27:01Z (one program): A5 + all 35 G12 rows FEASIBLE at 40 (type (9,2,17,2)) and at 28: A5 DROPPED as a route. New MATCHING LEMMA (REASONED, two lines): codegree-one pairs with the same unique common neighbour s form a matching in N(s) (two partners of u plus N(u)-s give d+1 independent), so N1 <= n*floor(d/2): kills both A5-saturated P2 points (40: 180 > 160; 28: 98 > 84), not the original G12 point. Also a third catalogue-free closure of regular 23: every root is in a 7-set or has two exterior vertices with the same singleton trace (3,024 trace types; 304,478-line LRAT and five coverage proofs, both checkers); 18 by 63 LRAT lines. E2 threshold: no separation at 23 (J<=5 UNSAT both, J=6-7 SAT both). Report round8/astra-L/REPORT.md",
+   "by": "",
+   "class": "stands"
+  },
+  {
+   "id": "N31b",
+   "round": "8",
+   "family": "triple-colour counting",
+   "path": "the 18-vertex three-view proof generalised (codegree-coloured non-edges, corner identity for monochromatic independent triples vs triples the neighbourhoods supply) + joint two-trace pricing, as a cutting-plane loop at 23, then 28",
+   "phantom": "P2: counts of independent TRIPLES by colour pattern are what a pair table never carries; P4: the 18 argument explains an assembly failure",
+   "status": "FAIL 2026-12-09T17:00:32Z \"N31b: FAIL 6 rounds, last table B06\" (one program): the cutting loop at 23 removed B01-B05 (B03 is the table that only the trace price kills: it passes N15 and misses the trace bound by 6), then B06 (codegrees 1,2,3 on 46,115,23 nonedges) pays every trace demand, every edge-reversal equation and N15 (486 pentagons); its 23 neighbourhood multisets satisfy all 483 master rows. Controls: 1,598,369 catalogue graphs pass; 16 and 22 stay feasible. Never reached 28. With N31 this is the second failed gate of the triple-counting family: PARKED (rule 8.3). Its proposed next test (do the two ends of a codegree-3 nonedge agree on the identity of the third vertex) is a P4 test and is left to N33/N38. Report round8/astra-lemmas/REPORT-2.md",
+   "by": "",
+   "class": "dead"
+  },
+  {
+   "id": "N32b",
+   "round": "8",
+   "family": "triple integrality in SOS",
+   "path": "the fixed-n flag-SOS (N11) plus integer histograms around each triple (triple intersection numbers) and integer codegree rows; bench 23 then 28",
+   "phantom": "P2 by construction (three points), and the 23 phantom kind: non-integral triple histograms (research-crossfield §3)",
+   "status": "FAIL 2026-12-09T17:02:18Z \"N32b: FAIL — exact zero-density points survive at 23 and 28\" (one program, exact rational replay): calibration reproduced (-6.232013521e-9 at 23 level 8; 18 closes at level 7); TIR closes 18 at level 6 with a 39-row integer certificate (0 >= 7,840) and no PSD caps; TIR removes the archived 23 point, but a new rational point with 7-set density exactly 0 passes all 48 level-8 PSD blocks and all 59,384 regularity identities (codegrees 1..3 only; 23 at levels 8 and 7; 28 at level 8 with TIR and codegree rows also exactly 0). Controls: 16, 17, the 10 real 22s, a 27 profile pass; the red control at 22 fires. With N11 this is the second failed gate of the fixed-n SOS family: PARKED (rule 8.3). Note: the regular 23 case IS closed by the N33 fork lemma, which this SOS does not see (a three-view, 23-vertex statement). Report round8/astra-tir/REPORT.md",
+   "by": "",
+   "class": "dead"
+  },
+  {
+   "id": "N34b",
+   "round": "8",
+   "family": "Z_2 cohomology on assemblies",
+   "path": "the crossfield scout Bench 2 at (18,5,2) and (23,6,3/4)",
+   "phantom": "P4",
+   "status": "FAIL 2026-12-09T17:15:49Z \"(18,5,2) stayed consistent through width five over both rings\" (one program, two deciders: GF(2) elimination and integer Mobius inversion agree; controls 16/17/22 consistent, 5-regular 17 refuted). Reason (REASONED): a five-vertex cap violation is K_{2,3}; its unit weight is replaced by +-1 weights on its 63 proper subgraphs, invisible to every smaller bag. 23 at widths 4 and 5 also consistent. First failed gate of this family; its next test (common-neighbour labels agreeing across bags) is NOT queued now. Report round8/astra-cohom/REPORT.md",
+   "by": "",
+   "class": "dead"
+  },
+  {
+   "id": "N40",
+   "round": "8",
+   "family": "the fork ladder",
+   "path": "from the 23 fork lemma (N33) to a form that can scale: counting at 28 and 40 forces codegree <= 2, never 1, so decide the codegree-2 fork at 23 as a rehearsal, write the exact counting at 28 and 40, test every form on the catalogues and on P5 (line J's zero-density SOS point)",
+   "phantom": "P4 (three views must agree), P5",
+   "status": "PASS by its words 2026-12-09T17:30:04Z (one program): the CODEGREE-TWO FORK at 23 (u, v good, exactly two common neighbours: each common neighbour lies in >= 4 independent 7-sets, >= 10 distinct 7-sets meet them; U2 = 0, no all-good codegree-two fork), 105 proof cases, joint LRAT both checkers; controls 16/22 SAT; red control flips SAT->UNSAT at exterior radius 3. P5 (line J zero-density SOS point) EXCLUDED by the census inequality 4#C4 - 6#K23 <= 203 I7 (P5 left side 154.04 > 0). THE COUNTING TARGET (REASONED): in an all-good d-regular candidate N1 <= n floor(d/2) (matching lemma) and the two-path identity force N2 >= 84 at 28 and N2 >= 40 at 40 (checked by the control room by hand: 40: 600 nonedges, 1,440 two-paths, N1 <= 160 => N2 >= 40). So U2 <= 83 at 28, or U2 <= 39 at 40, closes the regular case. Second program for the 23 theorem and the counting: Claude started 2026-12-09T18:04Z (round8/claude-fork2-recheck). Report round8/astra-forkladder/REPORT.md",
+   "by": "",
+   "class": "stands"
+  },
+  {
+   "id": "N40b",
+   "round": "8",
+   "family": "two forks sharing a tip and a centre at 28",
+   "path": "every all-good 28-root has >= 4 two-element traces on 7 neighbours, so two overlap; certify the shared-tip-and-centre double fork impossible at 28 and write the count that closes regular 28; then the 40 analogue (REASONED)",
+   "phantom": "P4, P2 (line O's surviving 28 points)",
+   "status": "RUN: Astra line L resumed 2026-12-09T18:03:54Z; gate in FOLLOWUP-2.md",
+   "by": "",
+   "class": "running"
+  },
+  {
+   "id": "N41",
+   "round": "8",
+   "family": "exchange distance",
+   "path": "line J's outside idea: from every neighbourhood of the 23-vertex P4 graphs at most two single-vertex exchanges reach an extendable 6-set, never in the ten real 22s; measure on every catalogue and on P4 at 18/23/28, prove the separating statement at 23",
+   "phantom": "P4",
+   "status": "PASS by its words 2026-12-09T17:28:58Z (one program; the 28 side is a measured panel of 2,174 distinct assemblies, not a complete set): every root of every real catalogue graph (16/17, 21/22, 27 complete, 26 and 34 partial, 35) has exchange distance infinity; every 23 assembly (9,095) has a root at distance 0 or 1, every measured 28 assembly a root at distance 1 (2,171) or 2 (3). Fourth catalogue-free closure of regular 23 (one swap: two exterior vertices with the same single contact a; 1,209 cases, joint LRAT both checkers; 18 too). Every-root form FAILS at 28 (a cap-4 graph, alpha 8, with a frozen root). Universal two-exchange bound at 28 open; absorbed into N42 (all r-for-(r+1) rules at every centre), not resumed. Report round8/astra-exchange/REPORT.md",
+   "by": "",
+   "class": "stands"
+  },
+  {
+   "id": "N42",
+   "round": "8",
+   "family": "the trace calculus",
+   "path": "the three 23 closures (double-trace rule, fork lemma, matching lemma / repeated singleton trace) are all r-for-(r+1) replacements in a maximum independent N(u); state the general rule (r<=3), prove it, run ALL rules at every centre on the regular 28 case caps 4 and 3, where each rule alone fails",
+   "phantom": "P4, P2",
+   "status": "RUN: Astra line N (round8/astra-traces) started 2026-12-09T17:28:17Z; gate in its TASK.md",
+   "by": "",
+   "class": "running"
+  },
+  {
+   "id": "N43",
+   "round": "8",
+   "family": "trace rules as counting rows",
+   "path": "turn the trace rules into per-root trace-type counting rows; make the pair-level integer program (G12/N20, feasible at 40 = P2) infeasible at 23 and 28 regular, then report 40 caps 3-7",
+   "phantom": "P2",
+   "status": "FAIL 2026-12-09T18:02:17Z \"FAIL at 28, caps 3 and 4\" (one program; HiGHS points, exact row checks, Z3 confirmation): the trace counting rows close 18 (5P = 936) and 23 caps 3 and 4 (exact dual 0 >= 2, with the certified fork row) and kill the original G12 point (2b = 15 at every root), but integer points survive at 28 cap 3 (56,140,84) and cap 4 (56,168,28,28) and at 40 caps 3-7. At 40 the circulant's missing private-tip edges raise an exact price from 130 to 134 (44-row certificate), payable elsewhere. First failed gate of the counting-rows family. Report round8/astra-tracecount/REPORT.md",
+   "by": "",
+   "class": "dead"
   }
  ],
  "tally": {
-  "dead": 20,
-  "open": 9,
-  "stands": 8
+  "dead": 26,
+  "open": 14,
+  "stands": 15,
+  "running": 3
+ },
+ "omitted": {
+  "ids": [
+   "N35",
+   "N37"
+  ],
+  "why": "parked on the operator’s word of 9 Dec 2026; left off the page for now"
  },
  "side41": {
   "src": "lane41/LANE.md",
@@ -333,17 +552,31 @@
    },
    {
     "id": "A4",
-    "path": "Search inside the 246 non-regular patterns: local search with the degree pattern fixed, energy = number of independent 10-sets",
-    "status": "QUEUED",
-    "by": "—",
-    "class": "queued"
+    "path": "Search inside the 236 surviving non-regular patterns (g27/remaining_keys.tsv): local search with the degree pattern fixed, energy = number of independent 10-sets; 24-row batch by hash; stop rule: nothing below 30 parks it",
+    "status": "STARTED 2026-12-09T06:58:17Z (after A2c FAIL); both calibrations FAILED (C1 best 170 nine-sets in 10 min, C2 best 93 ten-sets in 15 min): main run UNCALIBRATED, 24 rows x 300 s, detached from 07:47 UTC, ends ~09:47. FAIL 2026-12-09T09:48:49Z: best 188 independent 10-sets (row R06, 0/0/6/34), worst row 1,072; no row below 30; STOP RULE: route PARKED (main/TABLE.tsv)",
+    "by": "lane41/a4/ (brief A4-BRIEF.md, sha256 c419a112…)",
+    "class": "dead"
    },
    {
     "id": "A5",
     "path": "A learned proposer (Astra writes and tunes search heuristics; the exact α check is the only judge; FunSearch / PatternBoost style)",
-    "status": "QUEUED, after A1",
-    "by": "—",
-    "class": "queued"
+    "status": "PASS 2026-12-09T10:59:35Z (K1 0.306 s, K2 308.9 s; K2 graph reported distinct from all 258 pool39, unchecked); no witness at 40, best 26 ten-sets on R06; next: exact two-vertex extension of the 38-core R06 minus {3,18}",
+    "by": "lane41/astra-a5/ (TASK.md sha256 8907afab…)",
+    "class": "stands"
+   },
+   {
+    "id": "A5b",
+    "path": "Check A5's K2 (39 vertices) and the exact two-vertex extension of R06's 38-core (R06 minus 3, 18), no degree restriction",
+    "status": "DONE 2026-12-09T13:29Z: K2 is a (3,10;39)-graph (170 edges, 8^11 9^28; two alpha programs) outside our 260 (pool, known39-first, Exoo; census not public, no novelty claim) and does NOT extend to 40; the R06 core has NO two-vertex extension (CaDiCaL LRAT, both checkers; decider2 NONE); controls C1, C2 SAT (C2 recovers K2)",
+    "by": "lane41/a5b/ (GATE sha256 774cb6ff…, REPORT.md)",
+    "class": "stands"
+   },
+   {
+    "id": "A5c",
+    "path": "Exact large-neighbourhood search: every set S of 2 or 3 vertices meeting all independent 10-sets of each of A5's 1,601 unique 40-vertex graphs; exact |S|-vertex re-solve of G - S",
+    "status": "FAIL 2026-12-09T15:30Z: 3,165 of 7,838 (G,S) cores excluded (both checkers; decider 2 agrees on 228 of 228), 4,673 not run at the 2 CPU-h budget, 0 witnesses; PARKED by its stop rule; next on the 41 side needs a new idea row (round 8) ",
+    "by": "lane41/a5c/ (GATE sha256 38f72a93…)",
+    "class": "dead"
    },
    {
     "id": "A6",
@@ -357,6 +590,13 @@
     "path": "9-regular 5^8 / 2^20 at 40 with a C++ propagator",
     "status": "FAIL 09:14 UTC: calibration K1 not found in 10 min; PARKED with the next experiment (deeper cube-and-conquer) named",
     "by": "lane41/a2/b/",
+    "class": "dead"
+   },
+   {
+    "id": "A2c",
+    "path": "Deeper cube-and-conquer on 9-regular 5^8 / 2^20 at 40; K1 blind calibration first (stop rule: K1 not found in 30 min parks the route)",
+    "status": "QUEUED 2026-12-09T05:32:26Z: LANE RESUMED 9 Dec on his word (\"I want the 41 lane back\"); a2/ restored 2026-12-09T05:33:04Z from cold storage r310-2026-12-05 (lane-rest + lane41 archives, GitHub digests matched; 1,349 files sha256-checked, 0 bad); A2c agent STARTED. FAIL 06:57 UTC: blind K1 not found in 30 min (level-2 cube generation unfinished; diagnostic 728 cubes, 30 min, no model); K2 PASS, K3 PASS (SAT 1.8 s); no 40-vertex run; STOP RULE: symmetric-SAT route PARKED (next experiment named in its report: propagation-only cube generator)",
+    "by": "lane41/a2/c/ (brief A2c-BRIEF.md, sha256 7f432914…)",
     "class": "dead"
    }
   ]

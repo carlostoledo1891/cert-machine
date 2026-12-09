@@ -6,7 +6,7 @@ Full reports (read them; quote them when you criticise them):
 - Claude B (structure angle): round1/claude-b/REPORT.md, code in round1/claude-b/
 - Grok (first version; a revision is coming): round1/grok/REPORT.md (no code shipped)
 
-Base folder: /Users/carlostoledo/Projects/cert-machine/notes/ramsey-r310-scout-2026-11-21/
+[line 9 withheld from the public copy: a home path beyond the repository]
 
 | id | who | idea (one line) | their own status |
 |---|---|---|---|
