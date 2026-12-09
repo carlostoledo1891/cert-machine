@@ -1,0 +1,356 @@
+{
+ "format": "cert-machine lane plan 2",
+ "laneId": "nielsen-semita-p-eq-np-2026-12",
+ "route": "formal",
+ "what": "The Lean file that accompanies J. L. Nielsen and Lu Semita's claim 'P = NP in Logic: No Escape from Boundaries on Compact Spaces' (feec95d5): with the file's own definitions, its hypotheses other than Cook-Levin can be met exactly when 3-SAT is in its P, checked by two kernels through Comparator on one pod; the file's own conditional recorded as the implication it states; the file as a proof of P = NP read by hand",
+ "record": "certs/nielsen-semita-pnp.json",
+ "sealed": {
+  "file": "corpus/nielsen-semita-pnp/preregistration.json",
+  "registered": "2026-12-09T01:41:08Z"
+ },
+ "inputs": [
+  "corpus/nielsen-semita-pnp/PROVENANCE.json",
+  "corpus/nielsen-semita-pnp/reading.md",
+  "corpus/nielsen-semita-pnp/spend.json",
+  "corpus/nielsen-semita-pnp/audit/lakefile.lean",
+  "corpus/nielsen-semita-pnp/audit/lean-toolchain",
+  "corpus/nielsen-semita-pnp/audit/AuditHypothesesIff.lean",
+  "corpus/nielsen-semita-pnp/audit/AuditAxioms.lean",
+  "corpus/nielsen-semita-pnp/audit/ComparatorChallenges/HypothesesIff.lean",
+  "corpus/nielsen-semita-pnp/audit/ComparatorChallenges/PlantedNP.lean",
+  "corpus/nielsen-semita-pnp/audit/ComparatorChallenges/HypothesesIff.json",
+  "corpus/nielsen-semita-pnp/audit/ComparatorChallenges/PlantedNP.json",
+  "corpus/nielsen-semita-pnp/audit/ComparatorChallenges/NoAxioms.json",
+  "tools/runpod-nielsen-pnp.sh",
+  "tools/import-runpod-nielsen-pnp.js",
+  "tools/openai-math-kernel-result.py",
+  "corpus/openai-math/nanoda/issue44.patch",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/HypothesesIff/comparator.err",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/HypothesesIff/env.txt",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/HypothesesIff/exit.txt",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/HypothesesIff/result.json",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/HypothesesIff/seconds.txt",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/NoAxioms/comparator.err",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/NoAxioms/env.txt",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/NoAxioms/exit.txt",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/NoAxioms/result.json",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/NoAxioms/seconds.txt",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/PlantedNP/comparator.err",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/PlantedNP/env.txt",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/PlantedNP/exit.txt",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/PlantedNP/result.json",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/PlantedNP/seconds.txt",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_attempt2-other-files.diff",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_audit-files-attempt1.sha256",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_audit-files-attempt2.sha256",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_audit-sha-attempt1.txt",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_audit-sha-attempt2.txt",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_axioms/axioms.err",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_axioms/axioms.log",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_axioms/exit.txt",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_axioms/seconds.txt",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_claim-build.exit",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_claim-build.log",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_claim-build.seconds",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_claim.sha256",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_done",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_lake-manifest.json",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_nanoda.patch",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_solution-attempt1.exit",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_solution-attempt1.log",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_solution-attempt1.seconds",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_solution-attempt2.exit",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_solution-attempt2.log",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_solution-attempt2.seconds",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_status.json"
+ ],
+ "volatile": [],
+ "methods": {
+  "lean": {
+   "run": [
+    "python3",
+    "-I",
+    "instruments/nielsen-pnp/read_lean.py",
+    "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr",
+    "corpus/nielsen-semita-pnp/reading.md"
+   ],
+   "capSeconds": 120,
+   "code": [
+    "instruments/nielsen-pnp/read_lean.py"
+   ],
+   "kept": "corpus/nielsen-semita-pnp/reader-lean.json",
+   "exposure": "written in the main session after the run, by the author of the pre-registration and of the proof script; it decides nothing: it reports the line of Lean's default kernel, which Comparator ran on the pod, with the facts every item reads"
+  },
+  "nanoda": {
+   "run": [
+    "node",
+    "instruments/nielsen-pnp/read_nanoda.mjs",
+    "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr",
+    "corpus/nielsen-semita-pnp/reading.md"
+   ],
+   "capSeconds": 120,
+   "code": [
+    "instruments/nielsen-pnp/read_nanoda.mjs"
+   ],
+   "kept": "corpus/nielsen-semita-pnp/reader-nanoda.json",
+   "exposure": "written in the main session after the run by the same author, separately from read_lean.py and in another language; it reports the nanoda kernel's line from the same facts. The two readers are not independent of each other: the two decisions are the two kernels' (rule D3), and the readers only report them"
+  }
+ },
+ "controls": [
+  {
+   "id": "R1",
+   "what": "R1, the planted statement: the challenge of lane K with ClassNP in place of ClassP on the right-hand side (audit/ComparatorChallenges/PlantedNP.json). Comparator must refuse it, as a statement the solution does not prove",
+   "blocking": true,
+   "fires": {
+    "lean": [
+     "/controls/R1/fired",
+     "=",
+     true
+    ],
+    "nanoda": [
+     "/controls/R1/fired",
+     "=",
+     true
+    ]
+   }
+  },
+  {
+   "id": "R2",
+   "what": "R2, no permitted axiom (audit/ComparatorChallenges/NoAxioms.json): the challenge of lane K with permitted_axioms []. Comparator must refuse it exactly when lane A's census lists an axiom for Audit.hypotheses_iff_sat3_in_P, and accept it otherwise",
+   "blocking": true,
+   "fires": {
+    "lean": [
+     "/controls/R2/asCensusPredicts",
+     "=",
+     true
+    ],
+    "nanoda": [
+     "/controls/R2/asCensusPredicts",
+     "=",
+     true
+    ]
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "K1",
+   "statement": {
+    "text": "Audit.hypotheses_iff_sat3_in_P: with the definitions of NielsenSemita_P_eq_NP.lean at feec95d5, every hypothesis of NielsenSemitaLogic.StandardTM_P_eq_NP_conditional except h_cl (Cook-Levin) holds for some choice of the parameters G, L, E, C, H, S and conn if and only if SAT3Language ∈ ClassP StandardTMModel. Decided as: the claimant's file builds at the chosen pins (lane B), and Comparator accepts this audit's proof of the challenge, with only propext, Quot.sound and Classical.choice, in Lean's kernel and in nanoda (lane K).",
+    "source": {
+     "file": "corpus/nielsen-semita-pnp/audit/ComparatorChallenges/HypothesesIff.lean",
+     "where": "the theorem, as the pre-registration's 'decided' states it"
+    }
+   },
+   "at": {
+    "lean": "",
+    "nanoda": ""
+   },
+   "bind": [
+    [
+     "/statement/theorem",
+     "=",
+     "Audit.hypotheses_iff_sat3_in_P"
+    ],
+    [
+     "/statement/challengeSha256",
+     "=",
+     "872d8d8c2833937858a9376a341a86bc62863193f13dc890f9a1896fcfc60ddd"
+    ],
+    [
+     "/statement/permittedAxioms",
+     "=",
+     [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ]
+    ],
+    [
+     "/statement/enableNanoda",
+     "=",
+     true
+    ],
+    [
+     "/laneB/claimSha256",
+     "=",
+     "005bfa878e5364ffea5496eb4e6983635414cfc2a343c2e4d1472f5c8b1f0aea"
+    ],
+    [
+     "/solution/otherFilesAsAttempt1",
+     "=",
+     true
+    ]
+   ],
+   "agree": [
+    "/laneB/claimSha256",
+    "/laneB/buildExit",
+    "/statement/challengeSha256",
+    "/solution/built",
+    "/K/exit",
+    "/K/okay",
+    "/census/Audit.hypotheses_iff_sat3_in_P"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/laneB/buildExit",
+      "=",
+      0
+     ],
+     [
+      "/K/exit",
+      "=",
+      0
+     ],
+     [
+      "/K/okay",
+      "=",
+      true
+     ],
+     [
+      "/kernel/accepts",
+      "=",
+      true
+     ]
+    ]
+   },
+   "fails": [
+    "/K/negationProved",
+    "=",
+    true
+   ],
+   "keep": [
+    "/kernel/line",
+    "/solution/attempts",
+    "/solution/built",
+    "/census/Audit.hypotheses_iff_sat3_in_P"
+   ]
+  },
+  {
+   "id": "A1",
+   "statement": {
+    "text": "NielsenSemitaLogic.StandardTM_P_eq_NP_conditional (NielsenSemita_P_eq_NP.lean at feec95d5, line 754), recorded as the implication it states (rule D6): h_cl (Cook-Levin), h_br (UniformCollapse L → SAT3Language ∈ ClassP StandardTMModel), hT, conn and h_no_inv, with the data L, E, C, H, S and G, imply PEqNP StandardTMModel. Decided as: the claimant's file builds at the chosen pins (Lean's kernel checks each declaration the build elaborates), lane A's census lists only propext, Classical.choice and Quot.sound for it, and the lemmas of its chain that lane K's proof uses (propertyT_forces_contraction, contraction_discharges_boundary, charged_boundary_gives_no_escape, no_boundary_escape_gives_collapse) were replayed by both kernels through lane K. The theorem itself was not exported to nanoda.",
+    "source": {
+     "file": "corpus/nielsen-semita-pnp/PROVENANCE.json",
+     "where": "the claimant's file, pinned by sha256 and URL, line 754 (not copied: its repository carries no licence)"
+    }
+   },
+   "at": {
+    "lean": "",
+    "nanoda": ""
+   },
+   "bind": [
+    [
+     "/laneB/claimSha256",
+     "=",
+     "005bfa878e5364ffea5496eb4e6983635414cfc2a343c2e4d1472f5c8b1f0aea"
+    ]
+   ],
+   "agree": [
+    "/laneB/claimSha256",
+    "/laneB/buildExit",
+    "/census/NielsenSemitaLogic.StandardTM_P_eq_NP_conditional",
+    "/K/okay"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/laneB/buildExit",
+      "=",
+      0
+     ],
+     [
+      "/census/NielsenSemitaLogic.StandardTM_P_eq_NP_conditional",
+      "=",
+      [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     ],
+     [
+      "/K/okay",
+      "=",
+      true
+     ],
+     [
+      "/kernel/accepts",
+      "=",
+      true
+     ]
+    ]
+   },
+   "fails": [
+    "/K/negationProved",
+    "=",
+    true
+   ],
+   "keep": [
+    "/census/NielsenSemitaLogic.StandardTM_P_eq_NP_conditional",
+    "/census/NielsenSemitaLogic.P_equals_NP_conditional"
+   ]
+  },
+  {
+   "id": "P1",
+   "statement": {
+    "text": "P = NP, as the claim states it ('We prove P = NP', the paper's abstract), through its Lean file: a theorem of NielsenSemita_P_eq_NP.lean at feec95d5 concluding PEqNP StandardTMModel with no hypothesis. Decided as: lane F's reading by hand (corpus/nielsen-semita-pnp/reading.md) lists such a theorem. A reading is not a decision: a reading that lists none leaves the item REFUSED for statement, as the pre-registration says, never REFUTED.",
+    "source": {
+     "file": "corpus/nielsen-semita-pnp/preregistration.json",
+     "where": "claim.words and decided.alsoRecorded"
+    }
+   },
+   "at": {
+    "lean": "",
+    "nanoda": ""
+   },
+   "bind": [
+    [
+     "/laneB/claimSha256",
+     "=",
+     "005bfa878e5364ffea5496eb4e6983635414cfc2a343c2e4d1472f5c8b1f0aea"
+    ]
+   ],
+   "agree": [
+    "/reading/concludePEqNP",
+    "/reading/withNoHypothesis",
+    "/reading/theorems"
+   ],
+   "holds": [
+    "/reading/hasUnconditional",
+    "=",
+    true
+   ],
+   "fails": {
+    "all": [
+     [
+      "/reading/hasUnconditional",
+      "=",
+      false
+     ],
+     [
+      "/reading/decidedByKernel",
+      "=",
+      true
+     ]
+    ]
+   },
+   "keep": [
+    "/reading/concludePEqNP",
+    "/reading/withNoHypothesis",
+    "/reading/theorems"
+   ]
+  }
+ ],
+ "revisions": [
+  {
+   "revision": 1,
+   "standing": "as sealed"
+  }
+ ],
+ "notDecided": [
+  "Whether P = NP. The paper (its Section 7 geometry, the Hopf encoding of 3-SAT, the irrational holonomy, the spectral contraction) is not read for correctness here.",
+  "Whether the file's StandardTMModel, ClassP and ClassNP agree with the textbook classes, and Cook-Levin for that model: K1 is about the file's own definitions, which is the point.",
+  "Any later commit of the claimant's repository: 5b6a234d (2026-12-09T01:48:58Z, after the seal) changes the Lean file; it is read in reading.md and not built here."
+ ]
+}

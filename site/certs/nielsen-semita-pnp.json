@@ -1,0 +1,288 @@
+{
+ "format": "cert-machine lane record 3",
+ "what": "The Lean file that accompanies J. L. Nielsen and Lu Semita's claim 'P = NP in Logic: No Escape from Boundaries on Compact Spaces' (feec95d5): with the file's own definitions, its hypotheses other than Cook-Levin can be met exactly when 3-SAT is in its P, checked by two kernels through Comparator on one pod; the file's own conditional recorded as the implication it states; the file as a proof of P = NP read by hand",
+ "laneId": "nielsen-semita-p-eq-np-2026-12",
+ "route": "formal",
+ "plan": {
+  "file": "corpus/nielsen-semita-pnp/lane.plan.json",
+  "sha256": "44aa2d363fb8aabe5d0e9c8bf0ca38b622de5d4129942608b4611c08719cdba4",
+  "format": "cert-machine lane plan 2",
+  "sealed": {
+   "file": "corpus/nielsen-semita-pnp/preregistration.json",
+   "registered": "2026-12-09T01:41:08Z"
+  },
+  "revisions": 1,
+  "asSealed": "revision 1 is the plan as sealed, and its outcome is printed first",
+  "outcomesPrinted": null
+ },
+ "attempt": {
+  "started": "2026-12-09T01:57:28.279Z",
+  "finished": "2026-12-09T01:57:28.391Z",
+  "earlier": [],
+  "methods": {
+   "lean": {
+    "receipt": {
+     "method": "lean",
+     "argv": [
+      "python3",
+      "-I",
+      "instruments/nielsen-pnp/read_lean.py",
+      "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr",
+      "corpus/nielsen-semita-pnp/reading.md"
+     ],
+     "capSeconds": 120,
+     "ended": "finished",
+     "outputSha256": "d2c1f46550b6c8040088d9357a1cebff980634cf392d597a7225bce95d83c2e9",
+     "receiptSha256": "f401cf5714b8af09ef80e6d58a0652acce03678aaf9cb1066706d4b17a780b6b"
+    },
+    "seconds": 0.07,
+    "code": [
+     "instruments/nielsen-pnp/read_lean.py"
+    ],
+    "exposure": "written in the main session after the run, by the author of the pre-registration and of the proof script; it decides nothing: it reports the line of Lean's default kernel, which Comparator ran on the pod, with the facts every item reads",
+    "keptOutput": {
+     "file": "corpus/nielsen-semita-pnp/reader-lean.json",
+     "fresh": "equal outside the volatile keys"
+    }
+   },
+   "nanoda": {
+    "receipt": {
+     "method": "nanoda",
+     "argv": [
+      "node",
+      "instruments/nielsen-pnp/read_nanoda.mjs",
+      "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr",
+      "corpus/nielsen-semita-pnp/reading.md"
+     ],
+     "capSeconds": 120,
+     "ended": "finished",
+     "outputSha256": "7d28c7140b58936b16f1a0c6336de67da20f0e075a0f90cac7178ff5747f17b6",
+     "receiptSha256": "4d57db1e283a09ff16d60f699f310a609727301953a09f4d0a5605651c1fc054"
+    },
+    "seconds": 0.029,
+    "code": [
+     "instruments/nielsen-pnp/read_nanoda.mjs"
+    ],
+    "exposure": "written in the main session after the run by the same author, separately from read_lean.py and in another language; it reports the nanoda kernel's line from the same facts. The two readers are not independent of each other: the two decisions are the two kernels' (rule D3), and the readers only report them",
+    "keptOutput": {
+     "file": "corpus/nielsen-semita-pnp/reader-nanoda.json",
+     "fresh": "equal outside the volatile keys"
+    }
+   }
+  }
+ },
+ "outcomes": [
+  {
+   "revision": 1,
+   "standing": "as sealed",
+   "plan": {
+    "file": "corpus/nielsen-semita-pnp/lane.plan.json",
+    "sha256": "44aa2d363fb8aabe5d0e9c8bf0ca38b622de5d4129942608b4611c08719cdba4"
+   },
+   "amendments": [],
+   "items": [
+    {
+     "id": "K1",
+     "required": true,
+     "statement": {
+      "text": "Audit.hypotheses_iff_sat3_in_P: with the definitions of NielsenSemita_P_eq_NP.lean at feec95d5, every hypothesis of NielsenSemitaLogic.StandardTM_P_eq_NP_conditional except h_cl (Cook-Levin) holds for some choice of the parameters G, L, E, C, H, S and conn if and only if SAT3Language ∈ ClassP StandardTMModel. Decided as: the claimant's file builds at the chosen pins (lane B), and Comparator accepts this audit's proof of the challenge, with only propext, Quot.sound and Classical.choice, in Lean's kernel and in nanoda (lane K).",
+      "source": {
+       "file": "corpus/nielsen-semita-pnp/audit/ComparatorChallenges/HypothesesIff.lean",
+       "where": "the theorem, as the pre-registration's 'decided' states it"
+      },
+      "sha256": "1edac3a28b6c0eb846ae9005e03a44599f52a2d1f6655d5c73184bfa52246591"
+     },
+     "policySha256": "5912af54ad49da0bf34c1f16d65baea3b70f9f330bb800c747dced1d4ae0b54f",
+     "methods": [
+      "lean",
+      "nanoda"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/kernel/line": {
+       "lean": "Lean default kernel accepts the solution",
+       "nanoda": "nanoda kernel accepts the solution"
+      },
+      "/solution/attempts": 2,
+      "/solution/built": [
+       2
+      ],
+      "/census/Audit.hypotheses_iff_sat3_in_P": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     }
+    },
+    {
+     "id": "A1",
+     "required": true,
+     "statement": {
+      "text": "NielsenSemitaLogic.StandardTM_P_eq_NP_conditional (NielsenSemita_P_eq_NP.lean at feec95d5, line 754), recorded as the implication it states (rule D6): h_cl (Cook-Levin), h_br (UniformCollapse L → SAT3Language ∈ ClassP StandardTMModel), hT, conn and h_no_inv, with the data L, E, C, H, S and G, imply PEqNP StandardTMModel. Decided as: the claimant's file builds at the chosen pins (Lean's kernel checks each declaration the build elaborates), lane A's census lists only propext, Classical.choice and Quot.sound for it, and the lemmas of its chain that lane K's proof uses (propertyT_forces_contraction, contraction_discharges_boundary, charged_boundary_gives_no_escape, no_boundary_escape_gives_collapse) were replayed by both kernels through lane K. The theorem itself was not exported to nanoda.",
+      "source": {
+       "file": "corpus/nielsen-semita-pnp/PROVENANCE.json",
+       "where": "the claimant's file, pinned by sha256 and URL, line 754 (not copied: its repository carries no licence)"
+      },
+      "sha256": "9299edecf171dde4c9d2993252ac76e297edd781b0543a299296cd79acc635eb"
+     },
+     "policySha256": "23d6aef5bececafa8bc67ec0350a77647fe0e156ff1ee9b95aa8fd6ea10d338e",
+     "methods": [
+      "lean",
+      "nanoda"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/census/NielsenSemitaLogic.StandardTM_P_eq_NP_conditional": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "/census/NielsenSemitaLogic.P_equals_NP_conditional": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     }
+    },
+    {
+     "id": "P1",
+     "required": true,
+     "statement": {
+      "text": "P = NP, as the claim states it ('We prove P = NP', the paper's abstract), through its Lean file: a theorem of NielsenSemita_P_eq_NP.lean at feec95d5 concluding PEqNP StandardTMModel with no hypothesis. Decided as: lane F's reading by hand (corpus/nielsen-semita-pnp/reading.md) lists such a theorem. A reading is not a decision: a reading that lists none leaves the item REFUSED for statement, as the pre-registration says, never REFUTED.",
+      "source": {
+       "file": "corpus/nielsen-semita-pnp/preregistration.json",
+       "where": "claim.words and decided.alsoRecorded"
+      },
+      "sha256": "083e141ca5c3dd701830b1b4a886d2a66cec137f50725f87b9c2e18b089a7104"
+     },
+     "policySha256": "f8b2e927816246b5efbc965dc9639562db1e4802310a99060be5b470a52772e2",
+     "methods": [
+      "lean",
+      "nanoda"
+     ],
+     "verdict": "REFUSED",
+     "kind": "statement",
+     "rule": 11,
+     "why": [
+      "the decided values fit neither the item as registered nor its registered failure"
+     ],
+     "decided": {
+      "/reading/concludePEqNP": 5,
+      "/reading/withNoHypothesis": 0,
+      "/reading/theorems": [
+       "P_eq_NP_via_no_boundary_escape",
+       "discharge",
+       "discharge_from_propertyT",
+       "P_equals_NP_conditional",
+       "StandardTM_P_eq_NP_conditional"
+      ]
+     }
+    }
+   ],
+   "controls": [
+    {
+     "id": "R1",
+     "what": "R1, the planted statement: the challenge of lane K with ClassNP in place of ClassP on the right-hand side (audit/ComparatorChallenges/PlantedNP.json). Comparator must refuse it, as a statement the solution does not prove",
+     "blocking": true,
+     "fired": {
+      "lean": true,
+      "nanoda": true
+     }
+    },
+    {
+     "id": "R2",
+     "what": "R2, no permitted axiom (audit/ComparatorChallenges/NoAxioms.json): the challenge of lane K with permitted_axioms []. Comparator must refuse it exactly when lane A's census lists an axiom for Audit.hypotheses_iff_sat3_in_P, and accept it otherwise",
+     "blocking": true,
+     "fired": {
+      "lean": true,
+      "nanoda": true
+     }
+    }
+   ],
+   "composed": [],
+   "verdicts": {
+    "certified": 2,
+    "refuted": 0,
+    "refused": 1,
+    "refusedByKind": {
+     "statement": 1
+    }
+   }
+  }
+ ],
+ "notDecided": [
+  "Whether P = NP. The paper (its Section 7 geometry, the Hopf encoding of 3-SAT, the irrational holonomy, the spectral contraction) is not read for correctness here.",
+  "Whether the file's StandardTMModel, ClassP and ClassNP agree with the textbook classes, and Cook-Levin for that model: K1 is about the file's own definitions, which is the point.",
+  "Any later commit of the claimant's repository: 5b6a234d (2026-12-09T01:48:58Z, after the seal) changes the Lean file; it is read in reading.md and not built here."
+ ],
+ "contract": "instruments/recorder/CONTRACT-v3.md",
+ "replayCommand": "node tools/record-lane-v3.js --check certs/nielsen-semita-pnp.json",
+ "pins": {
+  "corpus/nielsen-semita-pnp/PROVENANCE.json": "e309484c7d658a65ccac03e1c2fef9100dd22c58a179117f31e74af1f136291b",
+  "corpus/nielsen-semita-pnp/audit/AuditAxioms.lean": "30fca53fe698b9077bd4ebc178287678b2aec5ccf40d4d28da3810c68eb84256",
+  "corpus/nielsen-semita-pnp/audit/AuditHypothesesIff.lean": "e3fd72d3bd656c379d551190d3b9249ade6f648d4f5037d14c589c1401d7bebc",
+  "corpus/nielsen-semita-pnp/audit/ComparatorChallenges/HypothesesIff.json": "c75f1a99f5fc9e46c917acb6ff56bd94c0fc68aeb818286b378458822fd6a3d9",
+  "corpus/nielsen-semita-pnp/audit/ComparatorChallenges/HypothesesIff.lean": "872d8d8c2833937858a9376a341a86bc62863193f13dc890f9a1896fcfc60ddd",
+  "corpus/nielsen-semita-pnp/audit/ComparatorChallenges/NoAxioms.json": "fd0a49e591c8e550b674128c1373dc52245ad1e6b14c6b0dc0659c7f305a83eb",
+  "corpus/nielsen-semita-pnp/audit/ComparatorChallenges/PlantedNP.json": "45e42090431a3665842f901f4a1d2e6153777ebdf5641ba0eac83489940e3d3b",
+  "corpus/nielsen-semita-pnp/audit/ComparatorChallenges/PlantedNP.lean": "aa86e6d82d7a23c2070019be1acd17e0675a24c3665f1a3606568a75710ac9fe",
+  "corpus/nielsen-semita-pnp/audit/lakefile.lean": "e4c25c6f535564faf63a89ab9ec631c8d064c87e2c9929a6fcb0d122a555056a",
+  "corpus/nielsen-semita-pnp/audit/lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+  "corpus/nielsen-semita-pnp/lane.plan.json": "44aa2d363fb8aabe5d0e9c8bf0ca38b622de5d4129942608b4611c08719cdba4",
+  "corpus/nielsen-semita-pnp/preregistration.json": "7122d6c6814dce1824688fff40eb95ec247aa51cf3631c1482c5305c7ce0fdf6",
+  "corpus/nielsen-semita-pnp/reader-lean.json": "b2122dd3a28e14db24dce572ec2ac8c0f69f61df6cd0fe0c4246a7d0214868fe",
+  "corpus/nielsen-semita-pnp/reader-nanoda.json": "045ca24a9b956ceb87abec211cb4a141a1ee6966671ffc053e75469d15e2e9ea",
+  "corpus/nielsen-semita-pnp/reading.md": "bfc2916d396acb04ff5af4da5a0e4b1b1c7e5f179b183fe58b3751d3015aa77b",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/HypothesesIff/comparator.err": "24346c7ed1b11717277c49adcde42c4977391e3f6233741680060d9a3f5ddd66",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/HypothesesIff/env.txt": "83498e7986c0be7e7c8e83c45ee594e6a96a7f4b300cea2a38a7c1bf344ebba9",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/HypothesesIff/exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/HypothesesIff/result.json": "05d07a0032f87ce71d7ea29a86c14ab8e29762f943b9ceb99b5e4e6b7589a4cf",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/HypothesesIff/seconds.txt": "076320a2a08267b4c026d06573bba408ea68841e73cdc20e62cce59de165ece3",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/NoAxioms/comparator.err": "e746d2489ab870032b7d08dd66271e1270e9be133ca2fa0f29be05a8d1108331",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/NoAxioms/env.txt": "c2c691dfa231fe36a54be7ee92304989f226fd813c6134434267f4747957f933",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/NoAxioms/exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/NoAxioms/result.json": "feecb11391fbac0acf2d2a47b68cdc6d59c668e05a00551fdc7c99acf6d212a8",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/NoAxioms/seconds.txt": "a9742eb8ee320e006666aef25ae9aeed948247f3125c9cafa7cf97b7e7467dd5",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/PlantedNP/comparator.err": "97c1bcd7cd9ae8c203614406fda5a266aae0edf7eefdb2c5351a2794e7216698",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/PlantedNP/env.txt": "260904cc96175eee6cd00e3c8e64bf74706560a85396ebcc8c5aa00f9969741b",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/PlantedNP/exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/PlantedNP/result.json": "0d5152b919ba58c17ab8dec308260599b9fb5b311c9c925941102c661d1dbeb1",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/PlantedNP/seconds.txt": "a9742eb8ee320e006666aef25ae9aeed948247f3125c9cafa7cf97b7e7467dd5",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_attempt2-other-files.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_audit-files-attempt1.sha256": "ed2e229d50a5718b9ea2cf32055c55b9c41eaf512cd754c6138e7dd3917df4a1",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_audit-files-attempt2.sha256": "2fef35b4390fbc34e5dd884536a07de6e8c24108b3438b6b87a93902b2b21786",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_audit-sha-attempt1.txt": "e687e73e5064a10b8529c502c22dc730affa01bcdc51cca1c79dfd352c48caa4",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_audit-sha-attempt2.txt": "25c0392a9bf9c6b4dabb9eebf83ac820131eec2a6aebc9306e0d6708fb9c60c4",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_axioms/axioms.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_axioms/axioms.log": "9652cabf80fbdd01585e6252b45e5adf1b5e42ef908c23fcda5d0df3afd46246",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_axioms/exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_axioms/seconds.txt": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_claim-build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_claim-build.log": "62347f865ff0c628f7c99918e8957bed3e5a3cb2d5511f5b5fb5dd08e077113f",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_claim-build.seconds": "10159baf262b43a92d95db59dae1f72c645127301661e0a3ce4e38b295a97c58",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_claim.sha256": "d0e661d35cb671d4cb5846a062b45a02fc3cf664bcaae1679e918c435cd49e9e",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_done": "b50d98aff9caab5cefa428098f2edbe0e2000376a77817a8880a3ccc46a01803",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_lake-manifest.json": "c6a3405d22b5858bc76273812fd2ef91405564c33a83618689a124316145f112",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_nanoda.patch": "53aad55db796330fdbcd7a75f54acd2249b124c21c6473663c0c556322de3780",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_solution-attempt1.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_solution-attempt1.log": "edc180801b0d2cd4322921ebeadd54582149c27c8ac2c27dadacc6173a1af84b",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_solution-attempt1.seconds": "10159baf262b43a92d95db59dae1f72c645127301661e0a3ce4e38b295a97c58",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_solution-attempt2.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_solution-attempt2.log": "41b2042a90f97539d8a86998d71534c8b8f9760009297a5807d0320b5f4d2ea8",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_solution-attempt2.seconds": "10159baf262b43a92d95db59dae1f72c645127301661e0a3ce4e38b295a97c58",
+  "corpus/nielsen-semita-pnp/runs/runpod-juq46ae3rcj2sr/_status.json": "d0d2b5b99b4438cb927d9b5c89ad13aff5f4cc90496e4f73333e98c47b9460d6",
+  "corpus/nielsen-semita-pnp/spend.json": "4105cca7d0941647bba853014dcc891d05ff1a1a8598c1d8343cb75c4d0a5e8c",
+  "corpus/openai-math/nanoda/issue44.patch": "3939d228619a28d7437bad82c1d41fe1fd4597a7ea55b849840c0f7caa7d0ee5",
+  "instruments/nielsen-pnp/read_lean.py": "fecb3eade55c07ddb4410c942feaa71060f807a63d59ead3132f0109049413a0",
+  "instruments/nielsen-pnp/read_nanoda.mjs": "7f6282e5899274068c77bf2da182387bc3752d3c7c6eb5178781e7dbfc577b32",
+  "instruments/recorder/CONTRACT-v3.md": "c889ed72c8b6e09784dd06dcaf7568442708242fc87b02c5a450e53ff0ac8c59",
+  "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18",
+  "tools/import-runpod-nielsen-pnp.js": "49453267bf94b2a60b083685725f82d4fc7192aa4985228547cbc11ca6a4d323",
+  "tools/lib/recorder-v3.js": "8b557832bdc49a9eb91c2383fa76f9002077a9a99938a19070002ed9fe8a8c2f",
+  "tools/openai-math-kernel-result.py": "6f560a3bb1a0692055bf4f66f2d202611fa6687487e093509827a78ae46c6255",
+  "tools/record-lane-v3.js": "e25a8a0195772f38ff093756c50fd882606d16228847a87aca02f030dc2bfbfd",
+  "tools/runpod-nielsen-pnp.sh": "200ff722de7812494cf5abe648a9d7c75ffaa7a067495e97675bf42d242f5e9e"
+ }
+}

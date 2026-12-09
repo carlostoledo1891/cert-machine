@@ -1,0 +1,77 @@
+{
+ "K": {
+  "exit": 0,
+  "negationProved": false,
+  "okay": true
+ },
+ "census": {
+  "Audit.hypotheses_iff_sat3_in_P": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "NielsenSemitaLogic.P_equals_NP_conditional": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "NielsenSemitaLogic.StandardTM_P_eq_NP_conditional": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "controls": {
+  "R1": {
+   "exit": 1,
+   "fired": true,
+   "statementMismatch": true
+  },
+  "R2": {
+   "asCensusPredicts": true,
+   "censusListsAxioms": true,
+   "exit": 1,
+   "illegalAxiom": true
+  }
+ },
+ "kernel": {
+  "accepts": true,
+  "line": "nanoda kernel accepts the solution",
+  "name": "nanoda"
+ },
+ "laneB": {
+  "buildExit": 0,
+  "claimSha256": "005bfa878e5364ffea5496eb4e6983635414cfc2a343c2e4d1472f5c8b1f0aea"
+ },
+ "method": "nanoda",
+ "reading": {
+  "concludePEqNP": 5,
+  "decidedByKernel": false,
+  "hasUnconditional": false,
+  "theorems": [
+   "P_eq_NP_via_no_boundary_escape",
+   "discharge",
+   "discharge_from_propertyT",
+   "P_equals_NP_conditional",
+   "StandardTM_P_eq_NP_conditional"
+  ],
+  "withNoHypothesis": 0
+ },
+ "solution": {
+  "attempts": 2,
+  "built": [
+   2
+  ],
+  "otherFilesAsAttempt1": true
+ },
+ "statement": {
+  "challengeSha256": "872d8d8c2833937858a9376a341a86bc62863193f13dc890f9a1896fcfc60ddd",
+  "enableNanoda": true,
+  "permittedAxioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "theorem": "Audit.hypotheses_iff_sat3_in_P"
+ }
+}

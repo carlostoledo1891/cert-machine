@@ -320,6 +320,21 @@ const CARDS = {
       o.push('</svg>');
       return o.join('');
     })() },
+  /* ART card for the note on the P = NP claim's Lean file (2026-12-09, on the operator's word "Also a short note
+     page"): LIGHT, no number, no label. Five solid points in a row (the file's five conditional theorems), each with a
+     line up to one hollow circle: the hypothesis every one of them needs and none of them proves. */
+  'nielsen-semita-pnp': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · Lean replay', path: '/reports/nielsen-semita-pnp.html',
+    title: 'A Lean file for a P = NP claim: its hypotheses hold exactly when 3-SAT is in P',
+    alt: 'Five solid points in a row, each joined by a line to one hollow circle above them.',
+    svgRaw: (() => {
+      const o = ['<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Five solid points joined to one hollow circle" style="position:absolute;left:0;top:0">'];
+      const top = [600, 214], xs = [360, 480, 600, 720, 840], y = 452;
+      for (const x of xs) o.push('<line x1="' + x + '" y1="' + y + '" x2="' + top[0] + '" y2="' + (top[1] + 34) + '" stroke="var(--ink-3)" stroke-width="2.4"/>');
+      o.push('<circle cx="' + top[0] + '" cy="' + top[1] + '" r="34" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="2.4"/>');
+      for (const x of xs) o.push('<circle cx="' + x + '" cy="' + y + '" r="14" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/>');
+      o.push('</svg>');
+      return o.join('');
+    })() },
   'qldpc-ibm-exact': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · quantum codes', path: '/reports/qldpc-ibm-exact.html',
     title: 'IBM’s exact quantum-code distances, re-decided at proof level',
     alt: 'A wide grid of small squares, nearly all solid, three hollow.',

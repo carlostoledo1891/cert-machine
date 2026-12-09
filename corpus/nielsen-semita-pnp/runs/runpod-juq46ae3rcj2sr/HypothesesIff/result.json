@@ -1,0 +1,54 @@
+{
+ "challenge": "HypothesesIff",
+ "ran": true,
+ "exit": 0,
+ "seconds": 23,
+ "cacheSeconds": null,
+ "okay": true,
+ "kernels": [
+  "Lean default kernel accepts the solution",
+  "nanoda kernel accepts the solution"
+ ],
+ "buildJobs": [
+  8925,
+  8926
+ ],
+ "maxRssKB": 6653680,
+ "env": [
+  "kernel: 6.8.0-147-generic",
+  "landlock: ",
+  "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "lean4export rev: 076e8e57707e813375e8f9da8bf989799ace9680",
+  "nanoda build: issue44-stack1g",
+  "config: {\"challenge_module\":\"ComparatorChallenges.HypothesesIff\",\"solution_module\":\"AuditHypothesesIff\",\"theorem_names\":[\"Audit.hypotheses_iff_sat3_in_P\"],\"definition_names\":[],\"permitted_axioms\":[\"propext\",\"Quot.sound\",\"Classical.choice\"],\"enable_nanoda\":true}",
+  "runner: runpod 08fa50a21ca9 (16 vCPU, 503 GB RAM)"
+ ],
+ "logTail": [
+  "info: NielsenSemita_P_eq_NP.lean:913:0: 'NielsenSemitaLogic.charged_boundary_gives_no_escape' depends on axioms: [propext, Quot.sound]",
+  "info: NielsenSemita_P_eq_NP.lean:914:0: 'NielsenSemitaLogic.contraction_discharges_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "info: NielsenSemita_P_eq_NP.lean:915:0: 'NielsenSemitaLogic.discharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "info: NielsenSemita_P_eq_NP.lean:916:0: 'NielsenSemitaLogic.propertyT_forces_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "info: NielsenSemita_P_eq_NP.lean:917:0: 'NielsenSemitaLogic.propertyT_gives_all_boundary_charged' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "info: NielsenSemita_P_eq_NP.lean:918:0: 'NielsenSemitaLogic.discharge_from_propertyT' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "info: NielsenSemita_P_eq_NP.lean:919:0: 'NielsenSemitaLogic.polynomial_floor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "info: NielsenSemita_P_eq_NP.lean:920:0: 'NielsenSemitaLogic.P_equals_NP_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "info: NielsenSemita_P_eq_NP.lean:921:0: 'NielsenSemitaLogic.StandardTM_P_eq_NP_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "info: NielsenSemita_P_eq_NP.lean:922:0: 'NielsenSemitaLogic.no_witness_for_initialSegments' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "info: NielsenSemita_P_eq_NP.lean:923:0: 'NielsenSemitaLogic.no_almost_inv_connection_for_initialSegments' depends on axioms: [propext,",
+  " Classical.choice,",
+  " Quot.sound]",
+  "info: NielsenSemita_P_eq_NP.lean:924:0: 'NielsenSemitaLogic.admissibility_self_sealing' depends on axioms: [propext, Quot.sound]",
+  "info: NielsenSemita_P_eq_NP.lean:925:0: 'NielsenSemitaLogic.holonomy_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "info: NielsenSemita_P_eq_NP.lean:926:0: 'NielsenSemitaLogic.absence_does_not_refute' does not depend on any axioms",
+  "info: NielsenSemita_P_eq_NP.lean:927:0: 'NielsenSemitaLogic.absence_does_not_prove' does not depend on any axioms",
+  "info: NielsenSemita_P_eq_NP.lean:928:0: 'NielsenSemitaLogic.absence_settles_nothing' does not depend on any axioms",
+  "Build completed successfully (8926 jobs).",
+  "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Audit.hypotheses_iff_sat3_in_P, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from AuditHypothesesIff",
+  "Running nanoda kernel on solution",
+  "nanoda kernel accepts the solution",
+  "Running Lean default kernel on solution.",
+  "Lean default kernel accepts the solution",
+  "Your solution is okay!"
+ ],
+ "errTail": []
+}

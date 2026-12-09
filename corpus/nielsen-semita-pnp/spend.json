@@ -1,0 +1,19 @@
+{
+ "what": "The one pod of the nielsen-semita-pnp lane: what it was, when it ran, and what it cost. Written by hand from the RunPod reads of this session; not a decider.",
+ "written": "2026-12-09T01:57:22Z",
+ "pod": {
+  "id": "juq46ae3rcj2sr",
+  "kind": "RunPod CPU pod cpu5g, 16 vCPU, 150 GB disk, ubuntu:24.04, data centre EUR-IS-1",
+  "usdPerHour": 0.736,
+  "created": "2026-12-09T01:44:27Z",
+  "createdAsReported": "2026-12-09T01:44:27.907Z",
+  "deletedBy": "the date -u read in the command after delete-pod returned 204",
+  "deleted": "2026-12-09T01:49:42Z",
+  "upSeconds": 315
+ },
+ "spendUsd": 0.06,
+ "spendIs": "computed from the creation and deletion times at the hourly rate; the pod billing read at 2026-12-09T02:00Z had no record of the pod yet",
+ "capMinutes": 90,
+ "capUsd": 1.1,
+ "notes": "Solution attempt 1 failed to build (failed to compile definition: noncomputable); attempt 2 (commit ee4165ec) built and ran lane K, lane A and both red controls; the pod reported complete at 01:49:09Z and was deleted after the import."
+}
