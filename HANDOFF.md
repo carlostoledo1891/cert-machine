@@ -12,7 +12,7 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-08, 22:55 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
+Updated 2026-12-09, 03:09 UTC (9 Dec: the P = NP lane done and its note live; pilot 3 paused; the six qLDPC codes decided and the page at 376 of 376, every battery green: 278, 268 green, 10 skipped, 0 red). Before that, 2026-12-08, 22:55 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
 recorded, the second read of the recorder and its third version, the four notes, pilot 2 recorded; earlier the same day a review
 session: repair-record v1.1, quantum phase 5 published as /reports/qldpc-ibm-exact.html; see the private handoff
 for the rest).
@@ -80,7 +80,7 @@ battery green before the push. Step 4 DONE (drafted, NOTHING SEALED, untracked):
 dataset, its orbit counts). It proposes a cyclic (465,145,45) difference set, union of orbits of ⟨4⟩, three arms at
 equal dollars; five picks wait for him (the box, H, the model arm's key and ceiling, the budget, a third arm). **PAUSED
 9 Dec on his word ("Make a pause before start pilot 3"): nothing of pilot 3 starts until he says resume.** **Next:**
-the six qLDPC codes (below). **Later:** the `site/certs/` copies of seven public records are untracked
+nothing in hand; the six qLDPC codes are DONE and on the page (below). **Later:** the `site/certs/` copies of seven public records are untracked
 (multiplier-conjecture, -2, planted-intake-1, its recount, promislow-unit, recorder-pilot-1, smooth-poincare): add
 them in their own commit after a look at each.
 **Waiting for him:** the reply about the R(3,10) replay files, which he sends (below). The two private pages that
@@ -190,12 +190,21 @@ the lower-bound CNFs). Pod spend US$ 1.13 of a US$ 10 ceiling, pod deleted. X po
 8 Dec 06:12 UTC (https://x.com/_carlos_toledo_/status/2130183604965605744, text in
 `notes/x/qldpc-ibm-exact-2026-12-08-final.txt`). His reply to @guangyicheng's question on it (which verified checker,
 what blocked the 6) was sent by him from the app on 8 Dec (text in `notes/x/2026-12-08-qldpc-reply-checker.txt`). No issue,
-nothing else sent. Waits for his word: whether to tell IBM. **The six REFUSED codes, his picks and go by popup on
-8 Dec, to start after the four picks of pilot 2:** the 3 refused for control (C00352, C02007, C00457: distances
-decided, no valid wrong code under the sealed rule) by a numbered amendment that widens the wrong-code rule, sealed
-before a rerun on the Mac; the 3 over the 4 GiB proof cap (C02369, C02370, C02371, [[144,12,12]], d ≤ 12 certified) by
-an amendment with a larger cap, run on a pod under a US$ 10 ceiling (pod deleted after; quote the hourly price in the
-amendment). No plan was written before 8 Dec; the work is in the private repository, its result exported as now.
+nothing else sent. **The six REFUSED codes: DONE 9 Dec and ON THE PAGE (his "update qLDPC page, and commit after").**
+In the private repository, on his picks of 8 Dec and his "Pod, new amendment N17": amendments A3 (a wider wrong-code
+rule for C00352, C02007, C00457; written after their proofs and other controls were seen, and it says so) and A4 (a
+32 GiB proof cap for C02369, C02370, C02371) sealed 8 Dec 23:58:45Z; A5 (A3's three on the same pod, the Mac short of
+disk) sealed 9 Dec 00:21:53Z; one pod, deleted, about US$ 1.43 of a US$ 10 ceiling; all six CERTIFIED; a note
+written after every outcome (N18) only finished a pull's home-side check. Exported into a NEW folder
+`corpus/qldpc-ibm-exact-376/` (rule I6: the 8 Dec folder and record stay as they were), record
+`certs/qldpc-ibm-exact-376.json` (`tools/record-qldpc-ibm-exact-376.js --check`, a battery row, a shelf row; it requires
+the 8 Dec record unchanged and lists the six that moved): 376 of 376 codes and 557 of 557 claim rows CERTIFIED, none
+REFUTED, pod spend US$ 2.56 in all. The page reads it ("all 376 proved, none found wrong"; A3's after-seen admission
+and N18 are in its limits); title, hub card and share card (all solid now) updated. **His, drafted, NOT sent:** the
+GitHub issue to IBM (in the private repository's outreach folder, `ISSUE-DRAFT-ibm-376-exact.md`) and the X reply under
+his 8 Dec post (`notes/x/qldpc-ibm-exact-376-reply-2026-12-09.txt`, untracked). **Owed by him:** `git add
+tools/build-site.js` (the privacy hook stops the desk from staging it): it holds the hub cards of this page and of the
+P = NP note, which the committed `site/` already shows; then the desk commits it.
 
 **Done 6 Dec, on his word ("Publicar já"):** `/reports/qldpc-c447.html` is LIVE AND LISTED (reports index, sitemap,
 share card): IBM Research's PBB [[360,12]] code c447dcb2d101746f, catalogued d = 24, has 13 ≤ d ≤ 20 (a weight-20

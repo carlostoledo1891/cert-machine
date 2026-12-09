@@ -246,9 +246,9 @@ const CARDS = {
       return o.join('');
     } },
   /* an ART card for /reports/qldpc-ibm-exact.html (2026-12-08): the page's hero without its words — a wide grid of small
-     cells, nearly all solid (decided), a few hollow (not decided here); none crossed out, because no claim was refuted.
-     The share of hollow cells is the record's, rounded: 6 of 376 codes is 2.7 of these 168 cells, so 3 are hollow.
-     LIGHT theme, no number, no label */
+     cells, solid where decided, hollow where not decided here; none crossed out, because no claim was refuted. The share
+     of hollow cells is the record's, rounded: on 8 December 6 of 376 codes (3 of these 168 cells); from 9 December
+     (certs/qldpc-ibm-exact-376.json) none, so every cell is solid. LIGHT theme, no number, no label */
   /* ART cards for the four notes of 8 December 2026 (2026-12-08, on the operator's word "A note for each"). LIGHT, no
      number, no label. planted-intake: the 48 statements as two rows of solid squares (faithful) over two rows of hollow
      ones (planted). multiplier-conjecture: a difference set drawn as solid points on a circle of points, joined by chords.
@@ -337,10 +337,10 @@ const CARDS = {
     })() },
   'qldpc-ibm-exact': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · quantum codes', path: '/reports/qldpc-ibm-exact.html',
     title: 'IBM’s exact quantum-code distances, re-decided at proof level',
-    alt: 'A wide grid of small squares, nearly all solid, three hollow.',
+    alt: 'A wide grid of small squares, all solid.',
     svgRaw: (() => {
-      const o = ['<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="A grid of small squares, nearly all solid, a few hollow" style="position:absolute;left:0;top:0">'];
-      const hollow = new Set([40, 113, 151]);
+      const o = ['<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="A grid of small squares, all solid" style="position:absolute;left:0;top:0">'];
+      const hollow = new Set([]);
       for (let r = 0; r < 7; r++) for (let c = 0; c < 24; c++) {
         const i = r * 24 + c, x = 156 + c * 37, y = 268 + r * 37;
         o.push('<rect x="' + x + '" y="' + y + '" width="30" height="30" rx="4" ' + (hollow.has(i) ? 'fill="var(--surface)" stroke="var(--ink-3)"' : 'fill="var(--ink)" stroke="var(--ink)"') + ' stroke-width="2.4"/>');
