@@ -200,11 +200,13 @@ written after every outcome (N18) only finished a pull's home-side check. Export
 `certs/qldpc-ibm-exact-376.json` (`tools/record-qldpc-ibm-exact-376.js --check`, a battery row, a shelf row; it requires
 the 8 Dec record unchanged and lists the six that moved): 376 of 376 codes and 557 of 557 claim rows CERTIFIED, none
 REFUTED, pod spend US$ 2.56 in all. The page reads it ("all 376 proved, none found wrong"; A3's after-seen admission
-and N18 are in its limits); title, hub card and share card (all solid now) updated. **His, drafted, NOT sent:** the
-GitHub issue to IBM (in the private repository's outreach folder, `ISSUE-DRAFT-ibm-376-exact.md`) and the X reply under
-his 8 Dec post (`notes/x/qldpc-ibm-exact-376-reply-2026-12-09.txt`, untracked). **Owed by him:** `git add
-tools/build-site.js` (the privacy hook stops the desk from staging it): it holds the hub cards of this page and of the
-P = NP note, which the committed `site/` already shows; then the desk commits it.
+and N18 are in its limits); title, hub card and share card (all solid now) updated; the hub's source committed in
+e5327879. **Issue OPENED on his word ("Open the issue"; exact text approved by popup after one correction: the three
+campaign-4 rows as GitHub lines 325, 327, 249, not 0-based records):** qiskit-community/qcode-discovery#24, 9 Dec 03:18
+UTC, read back identical; logged in `corpus/outreach.json` and `tools/sweep-claims.js`. Beside it, #23 (9 Dec, another
+group: exact distances for the 389 NON-exact weight-five classes) touches none of the 376. **His to send by hand:** the
+X reply under his 8 Dec post (`notes/x/qldpc-ibm-exact-376-reply-2026-12-09.txt`, untracked; given to him in the chat
+9 Dec). Owed: watch #22 and #24 for a reply.
 
 **Done 6 Dec, on his word ("Publicar já"):** `/reports/qldpc-c447.html` is LIVE AND LISTED (reports index, sitemap,
 share card): IBM Research's PBB [[360,12]] code c447dcb2d101746f, catalogued d = 24, has 13 ≤ d ≤ 20 (a weight-20

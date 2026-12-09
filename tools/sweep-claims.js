@@ -278,7 +278,9 @@ for (const [repo, num, label] of [
   ['carlostoledo1891/cert-machine', 1, 'cert-machine #1 (maximusrufus: the N(6) re-run note we owe, the Ramsey graphs)'],
   /* the quantum-code threads of 2026-12-06 (added 2026-12-08) */
   ['qiskit-community/qcode-discovery', 22, 'qcode-discovery #22 (ours, 2026-12-06: c447, 13 ≤ d ≤ 20; our correction 01:07 UTC and catalogue follow-up 09:38 UTC)'],
-  ['unitaryfoundation/qldpc-challenge', 8461, 'qldpc-challenge #8461 (ours, 2026-12-06: trivial certificates marking the other side exact, 7 entries)']]) {
+  ['unitaryfoundation/qldpc-challenge', 8461, 'qldpc-challenge #8461 (ours, 2026-12-06: trivial certificates marking the other side exact, 7 entries)'],
+  /* the 376 exact distances, all proved (added 2026-12-09) */
+  ['qiskit-community/qcode-discovery', 24, 'qcode-discovery #24 (ours, 2026-12-09: all 376 distances marked exact hold at proof level)']]) {
   let out = null;
   try { out = execFileSync('gh', ['api', 'repos/' + repo + '/issues/' + num, '--jq', '[.comments, .state] | @tsv'], { timeout: 30000 }).toString().trim(); } catch (e) { out = null; }
   if (out === null) { say(label + ': gh api failed (transient)'); continue; }
