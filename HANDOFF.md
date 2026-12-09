@@ -12,12 +12,30 @@ never stacked; a session that changes the state of a task edits its line in the 
 **First, every session:** `date -u` · list the RunPod pods (none should run) · `pmset -g batt` · free disk
 (`df -h /`; remove merged agent worktrees under `.claude/worktrees/` first).
 
-Updated 2026-12-09, 03:09 UTC (9 Dec: the P = NP lane done and its note live; pilot 3 paused; the six qLDPC codes decided and the page at 376 of 376, every battery green: 278, 268 green, 10 skipped, 0 red). Before that, 2026-12-08, 22:55 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
+Updated 2026-12-09, 03:28 UTC (9 Dec: the P = NP lane done and its note live; pilot 3 paused; the six qLDPC codes decided and the page at 376 of 376, every battery green: 278, 268 green, 10 skipped, 0 red; issue qcode-discovery#24 opened). Before that, 2026-12-08, 22:55 UTC (the 2.0 session: rulebook 1.1, pilot 1 recorded, the planted-statement test run and
 recorded, the second read of the recorder and its third version, the four notes, pilot 2 recorded; earlier the same day a review
 session: repair-record v1.1, quantum phase 5 published as /reports/qldpc-ibm-exact.html; see the private handoff
 for the rest).
 
-**START HERE (handoff of 8 Dec, 16:55 UTC, at his "handoff to continue next session").** The day's work here was
+**START HERE (handoff of 9 Dec, 03:28 UTC, at his "handoff again").** Nothing is running: no pod (list-pods empty at
+03:26 UTC), no agent, no build; main is pushed and no tracked change is left uncommitted. Free disk 20 GiB, at the
+floor. **Done 9 Dec, each on his word, each in its block below:** the Nielsen–Semita P = NP lane and its note; pilot 3
+PAUSED ("Make a pause before start pilot 3"); the six qLDPC codes decided and /reports/qldpc-ibm-exact.html at 376 of
+376 (record `certs/qldpc-ibm-exact-376.json`; the 8 Dec record kept); the hub's source `tools/build-site.js` committed
+(e5327879); issue qiskit-community/qcode-discovery#24 opened 03:18 UTC (his "Open the issue"). **Next:** nothing in
+hand. **Waiting for him:** (1) the X reply under his 8 Dec post, text in `notes/x/qldpc-ibm-exact-376-reply-2026-12-09.txt`
+(untracked), given to him in the chat; he posts it by hand; (2) a private name in four older outreach notes on /about/
+(public since November; the detail is in the newest private handoff): his word 9 Dec "not yet"; touch nothing until he
+says; (3) pilot 3 resume; (4) the older waits below (the R(3,10) reply). **Found by the claim sweep, 9 Dec 03:27 UTC,
+NOT yet read** (the sweep had not run since 18 Nov; `corpus/claims-seen.json` now holds this state): qldpc-challenge
+#8461 (ours, 6 Dec) was CLOSED on 8 Dec 14:41 UTC by a maintainer's merged fix, "certs: do not report the unproved side
+of an exact certificate as exact (#8461) (#8832)", with no comment: log it in `corpus/outreach.json` (still owed; the
+status word "merged" fits) and check whether it credits anyone before any line about it. New comments on erdosproblems
+#179 (1) and #164 (2), optimizationproblems #184 (2), con-leche #21 (1), diophantine-z-q #6 (2), cert-machine #1 (7),
+#4 (2) and #6 (2), cslib-frontier #739 (1), lm_understand-logs #4 (8), alphaevolve problems #6 (1) and #12 (1). Read
+each before answering anything; any reply is his (rule R1). qcode-discovery #22 and #24: no reply yet.
+
+**Earlier START HERE (handoff of 8 Dec, 16:55 UTC, at his "handoff to continue next session").** The day's work here was
 cert-machine 2.0. Nothing is running: no pod (the one pod of the day was deleted; list them to be sure), no agent,
 no build; main is pushed and this session left no uncommitted tracked change. Where 2.0 stands: the rulebook is
 done (v1.1) and pilot 1 is done and recorded, with the recorder in its second version after an independent read
