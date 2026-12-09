@@ -156,6 +156,8 @@ search arm usually holds, so pilot 3 is registered expecting no difference; stat
 wrong statements was not found anywhere and has the most room. The plan itself is
 `notes/cert-machine-2.0-2026-12-08/PLAN-2.0.md` (untracked).
 
+**In hand 9 Dec, on his picks ("Row + exact check"; "Our pins, else REFUSED"; "90 min, ~US$1.10"; "Up to 5 fixes"; "Also a short note page"):** the Nielsen–Semita P = NP claim. Scouted (`corpus/targets.json`, OPEN): its Lean file proves only conditionals. Sealed: `corpus/nielsen-semita-pnp/preregistration.json`, the check that the file's hypotheses other than Cook–Levin can be met exactly when 3-SAT is in its P, run by `tools/runpod-nielsen-pnp.sh` on one pod (90-minute cap); the claimant's files are pinned by digest, not copied (no licence). Next: the run, the record, the note.
+
 **In hand 8 Dec, on his go for four scouted targets (pod ceiling US$ 10):** (1) the multiplier conjecture is
 RECORDED, no page: `certs/multiplier-conjecture.json` (`tools/record-multiplier-conjecture.js --check`, a battery
 row): FKSX's (765,192,48) set and four members of Kölsch's family, 5 CERTIFIED by two deciders that share no code

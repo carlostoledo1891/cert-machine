@@ -1,0 +1,17 @@
+{
+ "what": "The claimant's files this lane reads, pinned by sha256 at one commit of their repository. They are NOT copied into this repository: the repository carries no licence (GitHub's licence endpoint answers 404), so the files are linked, not republished (rule D12). The pod fetches the Lean file at the pinned commit and refuses to build if its sha256 differs.",
+ "fetched": "2026-12-09T01:40:28Z (GitHub contents API, raw, at the branch head, which was the pinned commit)",
+ "repository": "https://github.com/startigerjln/P-vs-NP-where-P-NP---Nielsen-with-work-from-Semita",
+ "commit": "feec95d52cd42f1dee20d79fd010d13c5e72eb05",
+ "commitDate": "2026-12-09T01:16:45Z",
+ "commitMessage": "Document quantifier gap and three resolution paths in Lean + paper",
+ "repositoryCreated": "2026-12-08T17:07:54Z",
+ "files": [
+  { "path": "NielsenSemita_P_eq_NP.lean", "bytes": 43438, "sha256": "005bfa878e5364ffea5496eb4e6983635414cfc2a343c2e4d1472f5c8b1f0aea",
+    "raw": "https://raw.githubusercontent.com/startigerjln/P-vs-NP-where-P-NP---Nielsen-with-work-from-Semita/feec95d52cd42f1dee20d79fd010d13c5e72eb05/NielsenSemita_P_eq_NP.lean" },
+  { "path": "Nielsen_Semita_P_eq_NP.tex", "bytes": 129422, "sha256": "3c89a859d48bc585aa3a78fb8d83c3e0906ceb6343f78b1c4692169f3abfd793" },
+  { "path": "Nielsen_Semita_P_eq_NP.pdf", "bytes": 511791, "gitBlob": "6419e62f4836636249c937ae474da036ab6be475" },
+  { "path": "No Escape.pdf", "bytes": 378633, "gitBlob": "5eca474c8dc0c0a958ab8aed16a27f4f342c03b3" }
+ ],
+ "alsoNamed": "https://philpapers.org/rec/NIENEF, the operator's link; it answered 403 to every automated fetch on 2026-12-09, so it was not read and nothing here rests on it."
+}

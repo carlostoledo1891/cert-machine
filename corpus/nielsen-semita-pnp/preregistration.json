@@ -1,0 +1,51 @@
+{
+ "what": "Pre-registration of an exact check of the Lean file that accompanies J. L. Nielsen and Lu Semita's claim 'P = NP in Logic: No Escape from Boundaries on Compact Spaces', written before any of it was built or run here",
+ "registered": "2026-12-09T01:41:08Z",
+ "operatorGo": "Popups of 2026-12-09: 'Row + exact check'; then 'Our pins, else REFUSED (Recommended)', '90 min, ~US$1.10 (Recommended)', 'Up to 5 fixes (Recommended)', 'Also a short note page'",
+ "claim": {
+  "words": "The paper's abstract (Nielsen_Semita_P_eq_NP.tex at the pinned commit) opens 'We prove $\\Pcls = \\NPcls$.' and its title adds 'A Resolution of the Clay Millennium Problem'. The abstract says the Lean formalization 'machine-checks the complete deductive chain from geometric hypotheses to $\\Pcls = \\NPcls$', and that 'The geometric hypotheses ... are discharged by the paper (\\S\\ref{sec:coupled}), from published, peer-reviewed theorems.'",
+  "leanScope": "The Lean file's header: 'the Lean kernel certifies the conditional reduction `StandardTM_P_eq_NP_conditional` (and its polymorphic form `P_equals_NP_conditional`). Formalizing Cook-Levin for `StandardTMModel`, the concrete Levin bridge, and the Section 7 geometric construction for 3-SAT remain outside this file.'",
+  "authorsOwnRemark": "The Lean file at the pinned commit (added by the commit 'Document quantifier gap and three resolution paths in Lean + paper', 2026-12-09T01:16:45Z) says of the paper's verification of `SpectralConnection` for compact G: 'conn is true iff its antecedent |λ(x)| ≥ 1 is false ... The Lean chain then reads: (|λ| < 1) → (|λ| < 1). Valid but tautological.'",
+  "where": "https://github.com/startigerjln/P-vs-NP-where-P-NP---Nielsen-with-work-from-Semita at feec95d52cd42f1dee20d79fd010d13c5e72eb05 (corpus/nielsen-semita-pnp/PROVENANCE.json); also named: https://philpapers.org/rec/NIENEF (not read: 403)"
+ },
+ "decided": {
+  "theorem": "Audit.hypotheses_iff_sat3_in_P (corpus/nielsen-semita-pnp/audit/ComparatorChallenges/HypothesesIff.lean): with the claimant's own definitions, every hypothesis of NielsenSemitaLogic.StandardTM_P_eq_NP_conditional except h_cl (Cook-Levin) holds for some choice of the parameters G, L, E, C, H, S, conn if and only if SAT3Language ∈ ClassP StandardTMModel.",
+  "inWords": "The hypotheses the Lean file assumes, taken together, can be met exactly when 3-SAT is in P in the file's own Turing-machine model. If CERTIFIED, the Lean file proves P = NP from '3-SAT is in P' and Cook-Levin, and nothing towards it; whether the paper's own choice of the parameters meets them is the question 'is 3-SAT in P' again.",
+  "alsoRecorded": [
+   "D6: the claimant's NielsenSemitaLogic.StandardTM_P_eq_NP_conditional is recorded as the implication it states (hypotheses imply PEqNP StandardTMModel), through lane A's census and the kernels' replay of the lemmas this audit's proof uses; its unconditional P = NP keeps its own row.",
+   "The Lean file as a proof of P = NP: REFUSED (statement), by lane F's reading: no theorem of the file states PEqNP StandardTMModel without hypotheses, and the file's header says so."
+  ]
+ },
+ "pins": {
+  "claimantCommit": "feec95d52cd42f1dee20d79fd010d13c5e72eb05",
+  "claimantLeanSha256": "005bfa878e5364ffea5496eb4e6983635414cfc2a343c2e4d1472f5c8b1f0aea",
+  "leanToolchain": "leanprover/lean4:v4.34.1 (CHOSEN: the claimant pins none; the operator's pick 'Our pins, else REFUSED')",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612 (CHOSEN, as above)",
+  "tools": "Comparator d03acab1, lean4export 076e8e57, landrun 811cfff5, nanoda_lib 3a240721 with the ammkrn/nanoda_lib#44 patch and a 1 GiB stack: the pins of the smooth-poincare lane, calibrated there (D2)",
+  "auditFiles": "corpus/nielsen-semita-pnp/audit/ at the commit the pod fetches (lakefile.lean, lean-toolchain, AuditHypothesesIff.lean, AuditAxioms.lean, ComparatorChallenges/*.lean and *.json)"
+ },
+ "lanes": {
+  "B": "The claimant's NielsenSemita_P_eq_NP.lean, fetched at the pinned commit with its sha256 checked, builds at the chosen pins. If it does not, the lane is REFUSED (data: the claimant pins no Lean or Mathlib version) and stops; no other version is tried.",
+  "K": "Comparator on ComparatorChallenges/HypothesesIff.json with enable_nanoda true: the statement compared with the solution's (AuditHypothesesIff), the axioms checked against propext, Quot.sound and Classical.choice, and the exported proof replayed by Lean's kernel and by nanoda (D3: two kernels).",
+  "A": "The axiom census: '#print axioms' of Audit.hypotheses_iff_sat3_in_P, NielsenSemitaLogic.StandardTM_P_eq_NP_conditional and NielsenSemitaLogic.P_equals_NP_conditional (AuditAxioms.lean), after the build.",
+  "R": "Two red controls through the same Comparator (I9): R1, ComparatorChallenges/PlantedNP.json, the same statement with ClassNP in place of ClassP on the right-hand side, must be REFUSED (the solution does not prove it); R2, ComparatorChallenges/NoAxioms.json, the challenge of lane K with no permitted axioms, must be refused if lane A lists any axiom for Audit.hypotheses_iff_sat3_in_P, and accepted if it lists none (R2 fires when Comparator and the census disagree).",
+  "F": "A reading by hand of the claimant's file (no build): every theorem whose conclusion is PEqNP of a model, with its hypotheses, written to corpus/nielsen-semita-pnp/reading.md after the run."
+ },
+ "fixes": "The proof script AuditHypothesesIff.lean (this audit's, not the claimant's) may be revised after a failed build of it, at most 5 attempts in all, each attempt kept with the error that prompted the next (D8). The statement (ComparatorChallenges/HypothesesIff.lean), the planted challenge, the three configs, the census file, the pins and the verdict rule may not change; a change to any of them is a numbered amendment that says what had been seen.",
+ "where": "One RunPod CPU pod (cpu5g: 16 vCPU, 64 GB, US$ 0.736 an hour), tools/runpod-nielsen-pnp.sh fetched at a fixed commit of this repository; the pod holds no credential and the claimant's Lean runs nowhere else (I10). A hard wall cap of 90 minutes from the pod's creation, about US$ 1.10 (the operator's pick); at the cap the pod is deleted, finished or not, and whatever has not finished is REFUSED (resources).",
+ "verdicts": "Lane K CERTIFIED when lane B builds, Comparator exits 0 on HypothesesIff with both kernels accepting, R1 is refused and R2 behaves as lane A predicts. REFUSED (data) when lane B fails; REFUSED (resources) when the cap or 5 failed proof attempts stop it, naming which; REFUSED (control) when R1 is accepted or R2 disagrees with lane A; NOT ACCEPTED, with Comparator's words, when Comparator rejects the challenge of lane K after the solution built. If Lean's kernel accepts and nanoda does not finish, the record says CERTIFIED by one kernel and REFUSED (resources) for the second, not CERTIFIED.",
+ "expectations": {
+  "the claimant's file builds at the chosen pins": 0.75,
+  "the solution builds on attempt 1": 0.5,
+  "the solution builds within 5 attempts (given lane B)": 0.9,
+  "Lean's kernel accepts (given the solution builds)": 0.97,
+  "nanoda accepts (given the export finishes)": 0.85,
+  "the axioms of Audit.hypotheses_iff_sat3_in_P are exactly propext, Classical.choice and Quot.sound": 0.8,
+  "the claimant's two conditional theorems use only those three": 0.9,
+  "R1 refused": 0.97,
+  "R2 behaves as lane A predicts": 0.95,
+  "done inside the 90-minute cap": 0.8
+ },
+ "notDecided": "Whether P = NP. The paper's prose (its Section 7 geometry, the Hopf encoding of 3-SAT, the irrational holonomy, the spectral contraction) is not read for correctness here. Whether the claimant's StandardTMModel, ClassP and ClassNP agree with the textbook classes (the theorem is about the claimant's definitions, which is the point). Cook-Levin for the claimant's model.",
+ "notRun": "Nothing of the claimant's runs on this Mac: their Lean file is built only on the pod, at the pinned commit, by Lake and Comparator."
+}
