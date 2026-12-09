@@ -50,7 +50,7 @@ theorem trivE_no_boundary (x : trivE.Space)
     (hne : ∀ φ : {φ : Formula3CNF // IsSatisfiable φ}, trivE.encode φ ≠ x) : False :=
   hne ⟨trivialSatFormula, trivialSatFormula_sat⟩ (by cases x; rfl)
 
-abbrev trivConn : @SpectralConnection {φ : Formula3CNF // IsSatisfiable φ} trivL trivE trivC trivH trivS Unit _ where
+noncomputable abbrev trivConn : @SpectralConnection {φ : Formula3CNF // IsSatisfiable φ} trivL trivE trivC trivH trivS Unit _ where
   HilbertSpace := ℝ
   nacg := inferInstance
   ns := inferInstance
