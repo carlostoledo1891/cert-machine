@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;480;530;550;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
-/* @site-css sheet=report grammar=0 */
+/* @site-css sheet=report grammar=1 */
 :root{
   color-scheme:dark;
   --paper:#0a0a0c;
@@ -740,6 +740,92 @@ a.ccd-btn:hover{border-color:var(--ink)}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:5px;border:2px solid var(--paper)}
 ::-webkit-scrollbar-track{background:transparent}
+
+/* ---- WARRANT (playground/warrant.js): stroke pattern carries standing. A REFUSED mark has no stroke at all; the
+   void is a hatched field, never a line. TONE IS MONOTONE IN STANDING (D9, ruled 2026-10-29: until then chosen took
+   --ink-2, brighter than computed's --ink-3, the weaker standing reading stronger):
+   decided --ink, computed --ink-2, chosen --ink-3, asserted by design/battery.js W1 from the tokens. ---- */
+.w-decided { stroke: var(--ink); }
+.w-computed { stroke: var(--ink-2); }
+.w-chosen { stroke: var(--ink-3); }
+/* THE SAME CLASSES IN HTML: on a word they set a voice, and the voice uses THE SAME DASH PATTERN as the line. Decided
+   carries no mark: it is the voice the rest of the site is written in. The underline does the work and brightness
+   only supports it, because dimness alone reads as low confidence and standing is not confidence. */
+.w-val { text-underline-offset: 0.24em; text-decoration-thickness: from-font; }
+.w-decided { color: var(--ink); }
+.w-computed { color: var(--ink-2); text-decoration: underline dashed var(--ink-4); }
+.w-chosen { color: var(--ink-2); text-decoration: underline dotted var(--ink-4); }
+.w-refused { color: var(--ink-4); font-style: normal; }
+span.w-refused::before { content: "\2205\00a0"; color: var(--ink-5); }
+/* R22 (2026-10-30): a section's reasons, said once in words where a value's reason was only a tooltip (design/reasons.js) */
+.w-why { grid-column: 1 / -1; margin-top: var(--s-5); border-top: 1px solid var(--rule); padding-top: var(--s-3); }
+.w-why .k { font-family: var(--f-mono); font-size: var(--text-eyebrow); letter-spacing: var(--track-loose); text-transform: uppercase; color: var(--ink-4); }
+div.w-why ul { list-style: none; padding: 0; margin: var(--s-2) 0 0; }
+div.w-why ul li { margin-left: 0; padding-left: 0; font-size: var(--text-small); color: var(--ink-3); padding-top: var(--s-1); padding-bottom: var(--s-1); }
+div.w-why ul li::before { content: none; }
+/* .w-void is deliberately NOT here: the void is a hatch, a hatch is an SVG <pattern>, and a pattern is addressed by
+   an id that lives in the figure that defines it. */
+/* ---- the standing legend; its column count comes from design/grid.js keyed on data-n ---- */
+.w-legend { display: grid; gap: var(--s-3) var(--s-6); margin-top: var(--s-5);
+  grid-template-columns: minmax(0, 1fr); align-items: start; }
+.w-legend .item { display: grid; grid-template-columns: 46px minmax(0, 1fr);
+  gap: var(--s-3); align-items: center; }
+.w-legend svg { display: block; width: 46px; height: 14px; overflow: visible; }
+.w-legend .k { font-family: var(--font-mono); font-size: var(--text-eyebrow);
+  letter-spacing: var(--track-loose); text-transform: uppercase; color: var(--ink); }
+.w-legend .g { font-size: var(--text-small); color: var(--ink-4); line-height: var(--leading-snug); margin-top: var(--s-1); }
+/* THE ONE ACCENT (design/tokens.js --witness): only ever on a × glyph beside words */
+.wx { color: var(--witness); font-weight: var(--weight-strong); }
+.w-wx { stroke: var(--witness); }
+/* the compact legend: held to a short measure so its items stay narrower than anything the layout ruler measures */
+.w-legend.compact { max-width: 17rem; }
+/* ---- MODELS AS PREMISES (v2.1): the grade is a word and a ladder in ink; brightness supports, never carries ---- */
+.w-premises { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; gap: var(--s-2); }
+.w-premises li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--s-3); align-items: baseline; }
+.w-premises .ev { color: var(--ink-3); }
+.w-grade { display: inline-flex; align-items: center; gap: var(--s-2); font-family: var(--font-mono); font-size: var(--text-eyebrow);
+  letter-spacing: var(--track-loose); text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.w-grade svg { width: 13px; height: 9px; flex: none; }
+/* D11: a pair whose bit is off wraps the bit's word under the rung's, aligned past the glyph */
+.w-grade.v0 { display: inline-grid; grid-template-columns: auto 1fr; column-gap: var(--s-2); align-items: center; }
+.w-grade .bit { grid-column: 2; color: var(--ink-4); }
+.w-grade rect.on { fill: currentColor; }
+.w-grade rect.off { fill: none; stroke: currentColor; stroke-width: 0.8; opacity: 0.45; }
+.w-grade.g3 { color: var(--ink); }
+.w-grade.g0 { color: var(--ink-4); }
+.w-meet { margin: var(--s-3) 0 0; color: var(--ink-2); }
+@media (min-width: 700px) {
+.w-legend[data-n="1"]{grid-template-columns:repeat(1,minmax(0,1fr))}
+.w-legend[data-n="1"] .item:nth-child(n+1):nth-child(-n+1){grid-column:span 1}
+.w-legend[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.w-legend[data-n="2"] .item:nth-child(n+1):nth-child(-n+2){grid-column:span 1}
+.w-legend[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.w-legend[data-n="3"] .item:nth-child(n+1):nth-child(-n+3){grid-column:span 1}
+.w-legend[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.w-legend[data-n="4"] .item:nth-child(n+1):nth-child(-n+4){grid-column:span 1}
+.w-legend[data-n="5"]{grid-template-columns:repeat(6,minmax(0,1fr))}
+.w-legend[data-n="5"] .item:nth-child(n+1):nth-child(-n+3){grid-column:span 2}
+.w-legend[data-n="5"] .item:nth-child(n+4):nth-child(-n+5){grid-column:span 3}
+.w-legend[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.w-legend[data-n="6"] .item:nth-child(n+1):nth-child(-n+6){grid-column:span 1}
+.w-legend[data-n="7"]{grid-template-columns:repeat(12,minmax(0,1fr))}
+.w-legend[data-n="7"] .item:nth-child(n+1):nth-child(-n+4){grid-column:span 3}
+.w-legend[data-n="7"] .item:nth-child(n+5):nth-child(-n+7){grid-column:span 4}
+.w-legend[data-n="8"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.w-legend[data-n="8"] .item:nth-child(n+1):nth-child(-n+8){grid-column:span 1}
+.w-legend[data-n="9"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.w-legend[data-n="9"] .item:nth-child(n+1):nth-child(-n+9){grid-column:span 1}
+.w-legend[data-n="10"]{grid-template-columns:repeat(12,minmax(0,1fr))}
+.w-legend[data-n="10"] .item:nth-child(n+1):nth-child(-n+4){grid-column:span 3}
+.w-legend[data-n="10"] .item:nth-child(n+5):nth-child(-n+10){grid-column:span 4}
+.w-legend[data-n="11"]{grid-template-columns:repeat(12,minmax(0,1fr))}
+.w-legend[data-n="11"] .item:nth-child(n+1):nth-child(-n+8){grid-column:span 3}
+.w-legend[data-n="11"] .item:nth-child(n+9):nth-child(-n+11){grid-column:span 4}
+.w-legend[data-n="12"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.w-legend[data-n="12"] .item:nth-child(n+1):nth-child(-n+12){grid-column:span 1}
+.w-legend.compact { max-width: 34rem; }
+}
+
 /* @/site-css */
 /* @site-util */
 
@@ -895,6 +981,102 @@ a.ccd-btn:hover{border-color:var(--ink)}
   </div>
 <ul class="plain"><li><b>The mathematics is not checked here.</b> A kernel replay says the Lean proof term checks against the statement. It does not read the six manuscripts, and the release itself says its Lean proof differs from the arguments in them.</li><li><b>What the statement means rests on one reading by hand.</b> I read the statement against Mathlib’s own form before the run, and found no loophole: it is the conjecture as usually stated, in a slightly stronger form. No second reader checked that reading.</li><li><b>The checkers are as old as their pins.</b> Lean 4.34.1, the release’s own toolchain, and a nanoda of 22 September 2026 with a third party’s patch; that nanoda’s upstream is 39 commits ahead. The standalone Comparator used here has since been merged into Lean as lake comparator. No third kernel was run.</li><li><b>One run.</b> The acceptance was not repeated. Mathlib’s compiled files came from its cache, and the export the kernels replayed was not kept. Whether the sandbox was in force on the rented machine is not known.</li><li><b>The challenge is the release’s own file.</b> It imports Mathlib only. No challenge was written here from Mathlib alone, and the statement was not compared with the one in Google DeepMind’s formal-conjectures, from which the file says it is adapted.</li></ul>
 </section>
+
+<section class="col" id="statement">
+  <div class="sec-head">
+    <div class="lab">the statement</div>
+    <h2>What the theorem says</h2>
+  </div>
+<p>The challenge, as the release states it (<a href="https://github.com/carlostoledo1891/cert-machine/blob/main/corpus/smooth-poincare/sources/SmoothPoincare.lean"><span class="m">its pinned copy</span></a>). It imports Mathlib only.</p><pre class="code">def SmoothConjectureFor (n : ℕ) : Prop :=
+  ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [ChartedSpace (ℝ^n) M]
+    [IsManifold (𝓡 n) ∞ M], M ≃ₕ 𝕊ⁿ → Nonempty (M ≃ₘ⟮𝓡 n, 𝓡 n⟯ 𝕊ⁿ)
+
+theorem smooth_dimension_four_false : ¬ SmoothConjectureFor.{u} 4</pre><ul class="plain"><li><span class="m">∀ (M : Type u)</span> for every space M, in any universe u,</li><li><span class="m">[TopologicalSpace M] [T2Space M]</span> with a Hausdorff topology,</li><li><span class="m">[ChartedSpace (ℝ^n) M] [IsManifold (𝓡 n) ∞ M]</span> and a smooth (C^∞) atlas on ℝⁿ: a smooth n-manifold,</li><li><span class="m">M ≃ₕ 𝕊ⁿ →</span> if M is homotopy equivalent to the n-sphere (Mathlib’s unit sphere in ℝⁿ⁺¹),</li><li><span class="m">Nonempty (M ≃ₘ⟮𝓡 n, 𝓡 n⟯ 𝕊ⁿ)</span> then M is diffeomorphic to it.</li><li><span class="m">¬ SmoothConjectureFor.{u} 4</span> The theorem: this fails for n = 4. Some smooth 4-manifold is homotopy equivalent to the 4-sphere and not diffeomorphic to it.</li></ul><p>The glosses are my reading, written before the run. Against Mathlib’s own form of the conjecture, this one has the same sphere, the same model and the same smoothness, and adds that M is Hausdorff, so the negation asks for a little more than a counterexample to Mathlib’s form would. Comparator, not this reading, decided that OpenAI’s solution states exactly this.</p>
+</section>
+
+<section class="col" id="paths">
+  <div class="sec-head">
+    <div class="lab">the run</div>
+    <h2>Where each challenge went</h2>
+  </div>
+<p>Each challenge went through the same Comparator on the same machine. Select a box on the figure for what happened at that step.</p>
+</section>
+
+<div class="wide"><figure class="mach">
+  <div class="figbox">
+    <div class="mach-ro"><div class="k" data-ro-k>three challenges</div><div class="d" data-ro-d>Select a box for what happened at that step.</div></div>
+    <svg viewBox="0 0 480 276" role="img" aria-label="Three rows, one per challenge, each going through Comparator. The release’s challenge passes Comparator’s comparison of statement and axioms, and both kernels, nanoda and Lean’s, accept it. Red control R1, dimension 5, is stopped by Comparator because the statements differ; no kernel runs. Red control R2, the same statement with Classical.choice forbidden, is stopped by Comparator for an illegal axiom; no kernel runs.">
+      <defs><marker id="mfa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink-3)"/></marker><pattern id="mach-void" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink-5)" stroke-width="1"/></pattern></defs>
+      <path class="ed" d="M148 46 L167 46" marker-end="url(#mfa)"/>
+      <circle class="ed-f" r="2.2"><animateMotion dur="3.4s" repeatCount="indefinite" path="M148 46 L167 46"/></circle>
+      <path class="ed" d="M312 46 L331 46" marker-end="url(#mfa)"/>
+      <circle class="ed-f" r="2.2"><animateMotion dur="3.4s" repeatCount="indefinite" path="M312 46 L331 46"/></circle>
+      <path class="ed" d="M148 138 L167 138" marker-end="url(#mfa)"/>
+      <circle class="ed-f" r="2.2"><animateMotion dur="3.4s" repeatCount="indefinite" path="M148 138 L167 138"/></circle>
+      <path class="ed" d="M312 138 L331 138" marker-end="url(#mfa)"/>
+      <path class="ed" d="M148 230 L167 230" marker-end="url(#mfa)"/>
+      <circle class="ed-f" r="2.2"><animateMotion dur="3.4s" repeatCount="indefinite" path="M148 230 L167 230"/></circle>
+      <path class="ed" d="M312 230 L331 230" marker-end="url(#mfa)"/>
+      <g class="nd" tabindex="0" role="button" aria-label="the release’s challenge" data-t="the release’s challenge" data-d="The release’s own challenge file: it imports Mathlib only and states ¬ SmoothConjectureFor 4. Its solution is OpenAI’s proof, unchanged.">
+        <rect class="nd-box" x="6" y="14" width="140" height="64" rx="5"/>
+        <rect class="acc-sig" x="6" y="14" width="3" height="64" rx="1.5"/>
+        <text class="nd-k" x="20" y="32">THE CLAIM</text>
+        <text class="nd-v" x="20" y="67">release · d = 4</text>
+      </g>
+      <g class="nd" tabindex="0" role="button" aria-label="Comparator, on the release" data-t="Comparator, on the release" data-d="Comparator built and exported both sides, found the solution’s statement equal to the challenge’s, and found only the permitted axioms: propext, Quot.sound, Classical.choice.">
+        <rect class="nd-box w-decided" x="170" y="14" width="140" height="64" rx="5"/>
+        <rect class="acc-sig" x="170" y="14" width="3" height="64" rx="1.5"/>
+        <text class="nd-k" x="184" y="32">COMPARATOR</text>
+        <text class="nd-v" x="184" y="67">all checks pass</text>
+      </g>
+      <g class="nd" tabindex="0" role="button" aria-label="the two kernels" data-t="the two kernels" data-d="nanoda and Lean’s own kernel each replayed the exported proof and accepted it. Comparator: “Your solution is okay!”, exit 0, after 23 min.">
+        <rect class="nd-box w-decided" x="334" y="14" width="140" height="64" rx="5"/>
+        <rect class="acc-sig" x="334" y="14" width="3" height="64" rx="1.5"/>
+        <text class="nd-k" x="348" y="32">BOTH KERNELS</text>
+        <text class="nd-v" x="348" y="67">both accept</text>
+      </g>
+      <g class="nd" tabindex="0" role="button" aria-label="red control R1" data-t="red control R1" data-d="Planted here: the release’s challenge with dimension 4 changed to 5. The release’s proof does not prove it, so Comparator must refuse it.">
+        <rect class="nd-box" x="6" y="106" width="140" height="64" rx="5"/>
+        <rect class="acc-warn" x="6" y="106" width="3" height="64" rx="1.5"/>
+        <text class="nd-k" x="20" y="124">RED CONTROL R1</text>
+        <text class="nd-v" x="20" y="159">planted · d = 5</text>
+      </g>
+      <g class="nd" tabindex="0" role="button" aria-label="Comparator, on R1" data-t="Comparator, on R1" data-d="Comparator: “Challenge and solution theorem statement do not match: &#39;OAI.Geometry.SmoothPoincare.smooth_dimension_four_false&#39;”. Refused, exit 1, after 113 s.">
+        <rect class="nd-box w-decided" x="170" y="106" width="140" height="64" rx="5"/>
+        <rect class="acc-warn" x="170" y="106" width="3" height="64" rx="1.5"/>
+        <text class="nd-k" x="184" y="124">COMPARATOR</text>
+        <text class="nd-v" x="184" y="159">wrong statement</text>
+      </g>
+      <g class="nd" tabindex="0" role="button" aria-label="no kernel ran" data-t="no kernel ran" data-d="Comparator stopped before the kernels, as it must for a wrong statement. Neither nanoda nor Lean’s kernel was asked anything.">
+        <rect class="nd-box nd-void w-void" x="334" y="106" width="140" height="64" rx="5"/>
+        <rect class="acc-warn" x="334" y="106" width="3" height="64" rx="1.5"/>
+        <text class="nd-k" x="348" y="124">∅ NO KERNEL RAN</text>
+        <text class="nd-v" x="348" y="159">refused · exit 1</text>
+      </g>
+      <g class="nd" tabindex="0" role="button" aria-label="red control R2" data-t="red control R2" data-d="Planted here: the release’s statement byte for byte, with Classical.choice removed from the permitted axioms. The proof uses it, so Comparator must refuse.">
+        <rect class="nd-box" x="6" y="198" width="140" height="64" rx="5"/>
+        <rect class="acc-warn" x="6" y="198" width="3" height="64" rx="1.5"/>
+        <text class="nd-k" x="20" y="216">RED CONTROL R2</text>
+        <text class="nd-v" x="20" y="251">choice removed</text>
+      </g>
+      <g class="nd" tabindex="0" role="button" aria-label="Comparator, on R2" data-t="Comparator, on R2" data-d="Comparator: “Illegal axiom detected: &#39;Classical.choice&#39;”. Refused, exit 1, after 114 s.">
+        <rect class="nd-box w-decided" x="170" y="198" width="140" height="64" rx="5"/>
+        <rect class="acc-warn" x="170" y="198" width="3" height="64" rx="1.5"/>
+        <text class="nd-k" x="184" y="216">COMPARATOR</text>
+        <text class="nd-v" x="184" y="251">illegal axiom</text>
+      </g>
+      <g class="nd" tabindex="0" role="button" aria-label="no kernel ran" data-t="no kernel ran" data-d="Comparator stopped before the kernels, as it must for a forbidden axiom. Neither nanoda nor Lean’s kernel was asked anything.">
+        <rect class="nd-box nd-void w-void" x="334" y="198" width="140" height="64" rx="5"/>
+        <rect class="acc-warn" x="334" y="198" width="3" height="64" rx="1.5"/>
+        <text class="nd-k" x="348" y="216">∅ NO KERNEL RAN</text>
+        <text class="nd-v" x="348" y="251">refused · exit 1</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption data-record="certs/smooth-poincare.json@36fb252a4acb">The same Comparator, three challenges. The release’s own challenge passed the comparison of statement and axioms, and both kernels accepted it. Each red control was stopped at the comparison, before any kernel ran, with the reason Comparator printed.<span class="fig-rec">Record: <span class="m">certs/smooth-poincare.json</span> · sha256 36fb252a4acb</span></figcaption>
+  <div class="w-legend compact" data-n="2" data-from="data"><div class="item" data-s="decided"><svg viewBox="0 0 46 14" aria-hidden="true"><line x1="1" y1="7" x2="45" y2="7" class="w-decided" fill="none" stroke-width="2.4"/></svg><div><div class="k">decided</div><div class="g">exact arithmetic backs it</div></div></div><div class="item" data-s="refused"><svg viewBox="0 0 46 14" aria-hidden="true"><defs><pattern id="w-legend-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink-5)" stroke-width="1"/></pattern></defs><rect x="0" y="1" width="46" height="12" class="w-void" fill="url(#w-legend-hatch)" stroke="var(--rule-strong)" stroke-width="1"/></svg><div><div class="k">refused</div><div class="g">no mark — the void is drawn</div></div></div></div>
+</figure></div>
+<script>(function(){var f=document.querySelector("figure.mach");if(!f)return;var k=f.querySelector("[data-ro-k]"),d=f.querySelector("[data-ro-d]");function on(g){var o=f.querySelector("g.nd.on");if(o)o.classList.remove("on");g.classList.add("on");k.textContent=g.getAttribute("data-t");d.textContent=g.getAttribute("data-d");}f.querySelectorAll("g.nd").forEach(function(g){g.addEventListener("click",function(){on(g)});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();on(g)}});});})();</script>
 
 <section class="col" id="method">
   <div class="sec-head">

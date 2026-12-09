@@ -15,6 +15,8 @@ const C = require(path.join(ROOT, 'design', 'components.js'));
 const TPL = require(path.join(ROOT, 'design', 'template.js'));
 const CH = require(path.join(ROOT, 'design', 'charts.js'));
 const OG = require(path.join(ROOT, 'tools', 'build-og-report.js'));
+const W = require(path.join(ROOT, 'playground', 'warrant.js'));
+const crypto = require('crypto');
 const die = (m) => { console.error('SMOOTH-POINCARE NOTE REFUSED: ' + m); process.exit(1); };
 const REC = 'certs/smooth-poincare.json';
 const R = JSON.parse(fs.readFileSync(path.join(ROOT, REC), 'utf8'));
@@ -55,6 +57,58 @@ const HERO = C.figure({ hero: true, svgRaw: barsOf(900, false), svgNarrowRaw: ba
   stop: 'either kernel did not accept the release’s challenge, or a planted challenge was not refused',
   caption: 'Comparator checks that the proof proves exactly the challenge’s statement, using only the permitted axioms, and hands the proof to the kernels. The two planted challenges are red controls: one changes 4 to 5, one removes an axiom the proof uses. Both were refused.' });
 
+/* the statement: the release's challenge file, read from its pinned copy (PROVENANCE.json gives its sha256), and a gloss
+   of each part taken from the reading written before the run (corpus/smooth-poincare/reading.md). */
+const PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'corpus/smooth-poincare/PROVENANCE.json'), 'utf8'));
+const STMT_REL = 'corpus/smooth-poincare/sources/SmoothPoincare.lean';
+const STMT_PIN = PROV.files.find((f) => f.file === 'sources/SmoothPoincare.lean') || die('PROVENANCE.json no longer pins the challenge file');
+const STMT_BYTES = fs.readFileSync(path.join(ROOT, STMT_REL));
+if (crypto.createHash('sha256').update(STMT_BYTES).digest('hex') !== STMT_PIN.sha256) die('the challenge file is not the bytes PROVENANCE.json pins');
+const STMT_SRC = STMT_BYTES.toString('utf8');
+const DEF = (/def SmoothConjectureFor \(n : ℕ\) : Prop :=\n[\s\S]*?𝕊ⁿ\)\n/.exec(STMT_SRC) || die('the definition is not in the challenge file'))[0].trimEnd();
+const THM = (/theorem smooth_dimension_four_false : [^\n]*?(?= := by)/.exec(STMT_SRC) || die('the theorem is not in the challenge file'))[0];
+if (THM !== R.claim.theorem.replace(/^OAI\.Geometry\.SmoothPoincare\./, 'theorem ')) die('the record’s theorem is not the one in the challenge file');
+const GLOSS = [
+  ['∀ (M : Type u)', 'for every space M, in any universe u,'],
+  ['[TopologicalSpace M] [T2Space M]', 'with a Hausdorff topology,'],
+  ['[ChartedSpace (ℝ^n) M] [IsManifold (𝓡 n) ∞ M]', 'and a smooth (C^∞) atlas on ℝⁿ: a smooth n-manifold,'],
+  ['M ≃ₕ 𝕊ⁿ →', 'if M is homotopy equivalent to the n-sphere (Mathlib’s unit sphere in ℝⁿ⁺¹),'],
+  ['Nonempty (M ≃ₘ⟮𝓡 n, 𝓡 n⟯ 𝕊ⁿ)', 'then M is diffeomorphic to it.'],
+  ['¬ SmoothConjectureFor.{u} 4', 'The theorem: this fails for n = 4. Some smooth 4-manifold is homotopy equivalent to the 4-sphere and not diffeomorphic to it.']];
+for (const [lean] of GLOSS) if (!(DEF + '\n' + THM).replace(/\s+/g, ' ').includes(lean)) die('the gloss quotes “' + lean + '”, which the challenge file does not say');
+const STATEMENT = C.code(DEF + '\n\n' + THM)
+  + C.plainList(GLOSS.map(([lean, words]) => ({ raw: m(lean) + e(' ' + words) })));
+
+/* the path of each challenge through the same Comparator: what Comparator decided, and whether the kernels ran. Every
+   word in a box is read from the record's run.challenges. */
+const says = (c) => String(c.comparatorSays || '').replace(/^uncaught exception: /, '');
+if (!(REL.ranNanoda && REL.exit === 0 && REL.comparatorSays === null && REL.kernelLines.length === 2
+  && REL.kernelLines.some((l) => /^nanoda kernel accepts/.test(l)) && REL.kernelLines.some((l) => /^Lean default kernel accepts/.test(l)))) die('the release’s path is not both kernels accepting after Comparator');
+if (!/^Challenge and solution theorem statement do not match/.test(says(P5))) die('R1 was not stopped at the statement');
+if (!/^Illegal axiom detected: 'Classical\.choice'/.test(says(NOC))) die('R2 was not stopped at the axiom');
+for (const c of [P5, NOC]) if (c.ranNanoda || c.kernelLines.length || c.exit === 0) die(c.name + ' reached a kernel');
+const RX = [6, 170, 334], RY = [14, 106, 198], BW = 140, BH = 64;
+const box = (col, row, o) => Object.assign({ x: RX[col], y: RY[row], w: BW, h: BH }, o);
+const SCH_NODES = [
+  box(0, 0, { id: 'rel', role: 'sig', k: 'THE CLAIM', v: 'release · d = 4', t: 'the release’s challenge', d: 'The release’s own challenge file: it imports Mathlib only and states ¬ SmoothConjectureFor 4. Its solution is OpenAI’s proof, unchanged.' }),
+  box(1, 0, { id: 'relc', role: 'sig', standing: W.DECIDED, k: 'COMPARATOR', v: 'all checks pass', t: 'Comparator, on the release', d: 'Comparator built and exported both sides, found the solution’s statement equal to the challenge’s, and found only the permitted axioms: ' + REL.census.permittedAxioms.join(', ') + '.' }),
+  box(2, 0, { id: 'relk', role: 'sig', standing: W.DECIDED, k: 'BOTH KERNELS', v: 'both accept', t: 'the two kernels', d: 'nanoda and Lean’s own kernel each replayed the exported proof and accepted it. Comparator: “Your solution is okay!”, exit 0, after ' + MIN(REL.seconds) + '.' }),
+  box(0, 1, { id: 'r1', role: 'warn', k: 'RED CONTROL R1', v: 'planted · d = 5', t: 'red control R1', d: 'Planted here: the release’s challenge with dimension 4 changed to 5. The release’s proof does not prove it, so Comparator must refuse it.' }),
+  box(1, 1, { id: 'r1c', role: 'warn', standing: W.DECIDED, k: 'COMPARATOR', v: 'wrong statement', t: 'Comparator, on R1', d: 'Comparator: “' + says(P5) + '”. Refused, exit ' + P5.exit + ', after ' + P5.seconds + ' s.' }),
+  box(2, 1, { id: 'r1k', role: 'warn', standing: W.REFUSED, k: '∅ NO KERNEL RAN', v: 'refused · exit ' + P5.exit, t: 'no kernel ran', d: 'Comparator stopped before the kernels, as it must for a wrong statement. Neither nanoda nor Lean’s kernel was asked anything.' }),
+  box(0, 2, { id: 'r2', role: 'warn', k: 'RED CONTROL R2', v: 'choice removed', t: 'red control R2', d: 'Planted here: the release’s statement byte for byte, with Classical.choice removed from the permitted axioms. The proof uses it, so Comparator must refuse.' }),
+  box(1, 2, { id: 'r2c', role: 'warn', standing: W.DECIDED, k: 'COMPARATOR', v: 'illegal axiom', t: 'Comparator, on R2', d: 'Comparator: “' + says(NOC) + '”. Refused, exit ' + NOC.exit + ', after ' + NOC.seconds + ' s.' }),
+  box(2, 2, { id: 'r2k', role: 'warn', standing: W.REFUSED, k: '∅ NO KERNEL RAN', v: 'refused · exit ' + NOC.exit, t: 'no kernel ran', d: 'Comparator stopped before the kernels, as it must for a forbidden axiom. Neither nanoda nor Lean’s kernel was asked anything.' })];
+const SCH_EDGES = [];
+for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) {
+  const y = RY[r] + BH / 2;
+  SCH_EDGES.push({ d: 'M' + (RX[c] + BW + 2) + ' ' + y + ' L' + (RX[c + 1] - 3) + ' ' + y, flow: r === 0 || c === 0 });
+}
+const PATHS = C.flow({ w: 480, h: RY[2] + BH + 14, nodes: SCH_NODES, edges: SCH_EDGES, record: REC,
+  alt: 'Three rows, one per challenge, each going through Comparator. The release’s challenge passes Comparator’s comparison of statement and axioms, and both kernels, nanoda and Lean’s, accept it. Red control R1, dimension 5, is stopped by Comparator because the statements differ; no kernel runs. Red control R2, the same statement with Classical.choice forbidden, is stopped by Comparator for an illegal axiom; no kernel runs.',
+  readout: { k: 'three challenges', d: 'Select a box for what happened at that step.' },
+  caption: 'The same Comparator, three challenges. The release’s own challenge passed the comparison of statement and axioms, and both kernels accepted it. Each red control was stopped at the comparison, before any kernel ran, with the reason Comparator printed.' });
+
 const O = [];
 O.push(C.header({
   eyebrow: 'cert-machine · note · generated from the records',
@@ -85,6 +139,19 @@ O.push(C.section({
     { b: 'The challenge is the release’s own file.', text: 'It imports Mathlib only. No challenge was written here from Mathlib alone, and the statement was not compared with the one in Google DeepMind’s formal-conjectures, from which the file says it is adapted.' }
   ])
 }));
+
+O.push(C.section({
+  lab: 'the statement', title: 'What the theorem says', id: 'statement',
+  bodyRaw: C.pRaw(e('The challenge, as the release states it (') + rec(STMT_REL, 'its pinned copy') + e('). It imports Mathlib only.'))
+    + STATEMENT
+    + C.p('The glosses are my reading, written before the run. Against Mathlib’s own form of the conjecture, this one has the same sphere, the same model and the same smoothness, and adds that M is Hausdorff, so the negation asks for a little more than a counterexample to Mathlib’s form would. Comparator, not this reading, decided that OpenAI’s solution states exactly this.')
+}));
+
+O.push(C.section({
+  lab: 'the run', title: 'Where each challenge went', id: 'paths',
+  bodyRaw: C.p('Each challenge went through the same Comparator on the same machine. Select a box on the figure for what happened at that step.')
+}));
+O.push(PATHS);
 
 O.push(C.section({
   lab: 'the method', title: 'How it was run', id: 'method',

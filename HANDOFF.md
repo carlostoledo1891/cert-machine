@@ -55,7 +55,7 @@ version's items, values, controls and composed row. Nine undone fixes were each 
 the third version. **The four notes are BUILT and COMMITTED** (20:41 UTC; served after the push): /reports/planted-intake.html,
 /reports/multiplier-conjecture.html, /reports/smooth-poincare.html, /reports/promislow-unit.html, each built by
 `tools/build-report-<name>.js` from its records (it stops if a verdict or a count changes), with a share card and a
-card on the reports hub; the other family's reader in the planted test is not named. Every battery green before the
+card on the reports hub; the other family's reader in the planted test is not named. On 9 December, on his word, the smooth Poincaré note got two more blocks: the statement read from its pinned copy with a gloss of each part, and a schematic of where each of the three challenges went in Comparator. Every battery green before the
 push (21:03 UTC). **Pilot 2 is DONE and RECORDED** (sealed 21:03:46 UTC, the go covers it; no page):
 `certs/petersen-ramsey.json`, written by `tools/record-lane-v3.js` from `corpus/petersen-ramsey/lane.plan.json`, 4
 CERTIFIED (T1 no Petersen subgraph in the Sachs graph of order 21, T2 none in its complement, T3 self-complementary,
