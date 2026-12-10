@@ -1,0 +1,151 @@
+STATEMENT	net.ind_def	as written
+⊢ ∀x. ind x = if x then 1 else 0
+
+STATEMENT	net.G_def	as written
+⊢ ∀t. G t ⇔ 0 < t ∧ t ≤ 1
+
+STATEMENT	net.D_def	as written
+⊢ ∀b d z. D b d z = if z ≤ b then 0 else exp (-(z − b) / d)
+
+STATEMENT	net.H_def	as written
+⊢ ∀b d g th z. H b d g th z ⇔ g * D b d z ≥ th
+
+STATEMENT	net.ball_def	as written
+⊢ ∀r b1 b2 y.
+    ball r b1 b2 y ⇔ abs (FST y − ind b1) ≤ r ∧ abs (SND y − ind b2) ≤ r
+
+STATEMENT	net.q_def	as written
+⊢ ∀s. q s ⇔ G (s − 1 / 2)
+
+STATEMENT	net.dot_def	as written
+⊢ ∀n v x. dot n v x = sum (0,n) (λi. v i * x i)
+
+STATEMENT	net.leaves_def	as written
+⊢ (∀i. leaves (Leaf i) = [i]) ∧ ∀l r. leaves (Node l r) = leaves l ⧺ leaves r
+
+STATEMENT	net.nodes_def	as written
+⊢ (∀i. nodes (Leaf i) = 0) ∧ ∀l r. nodes (Node l r) = nodes l + nodes r + 1
+
+STATEMENT	net.teval_def	as written
+⊢ (∀x i. teval x (Leaf i) ⇔ x i) ∧
+  ∀x l r. teval x (Node l r) ⇔ G (ind (teval x l) + ind (teval x r) − 1 / 2)
+
+STATEMENT	net.xorl_def	as written
+⊢ (∀x. xorl x [] ⇔ F) ∧ ∀x i is. xorl x (i::is) ⇔ (x i ⇎ xorl x is)
+
+STATEMENT	net.reval_def	as written
+⊢ (∀y i. reval y (Leaf i) ⇔ q (y i)) ∧
+  ∀y l r. reval y (Node l r) ⇔ G (ind (reval y l) + ind (reval y r) − 1 / 2)
+
+STATEMENT	net.rgates_def	as written
+⊢ (∀i. rgates (Leaf i) = 1) ∧
+  ∀l r. rgates (Node l r) = rgates l + rgates r + 1
+
+STATEMENT	net.N1a	as written
+⊢ ∀b d g th z.
+    0 < d ∧ 0 < g ∧ 0 < th ∧ th < g ⇒
+    (H b d g th z ⇔ b < z ∧ z ≤ b + d * ln (g / th))
+
+STATEMENT	net.N1b	as written
+⊢ ∀b d g th z. 0 < d ∧ 0 < g ∧ th ≥ g ⇒ ¬H b d g th z
+
+STATEMENT	net.N1c	as written
+⊢ ∀b d g th z. 0 < d ∧ 0 < g ∧ th ≤ 0 ⇒ H b d g th z
+
+STATEMENT	net.N2a	as written
+⊢ ∀b d g th u.
+    0 < th ∧ th < g ∧ 0 < d ∧ u = b + d * ln (g / th) ⇒
+    ∀z. H b d g th z ⇔ G ((z − b) / (u − b))
+
+STATEMENT	net.N2b	as written
+⊢ ∀b d g th.
+    0 < th ∧ th < g ∧ 0 < d ⇒
+    (∀n v c. ∃v' c'. ∀x. H b d g th (dot n v x + c) ⇔ G (dot n v' x + c')) ∧
+    ∀n v' c'. ∃v c. ∀x. H b d g th (dot n v x + c) ⇔ G (dot n v' x + c')
+
+STATEMENT	net.N3	as written
+⊢ ∀b d g.
+    0 < b ∧ 0 < d ∧ 0 < g ⇒
+    ∀a1 a2 th.
+      (∀x1 x2. H b d g th (a1 * ind x1 + a2 * ind x2) ⇔ (x1 ⇎ x2)) ⇔
+      a1 > b ∧ a2 > b ∧ g * exp (-(a1 + a2 − b) / d) < th ∧
+      th ≤ g * exp (-(max a1 a2 − b) / d)
+
+STATEMENT	net.N3n	as written
+⊢ ∀b d g.
+    0 < b ∧ 0 < d ∧ g ≤ 0 ⇒
+    ¬∃a1 a2 th. ∀x1 x2. H b d g th (a1 * ind x1 + a2 * ind x2) ⇔ (x1 ⇎ x2)
+
+STATEMENT	netexp.N4	as written
+⊢ ∀a1 a2 b d g th e.
+    159 / 4 ≤ a1 ∧ a1 ≤ 161 / 4 ∧ 159 / 4 ≤ a2 ∧ a2 ≤ 161 / 4 ∧ 77 / 2 ≤ b ∧
+    b ≤ 79 / 2 ∧ 11 ≤ d ∧ d ≤ 25 / 2 ∧ 9 / 10 ≤ g ∧ g ≤ 11 / 10 ∧
+    9 / 20 ≤ th ∧ th ≤ 11 / 20 ∧ (∀x1 x2. abs (e x1 x2) ≤ 1 / 10) ⇒
+    ∀x1 x2. g * D b d (a1 * ind x1 + a2 * ind x2) + e x1 x2 ≥ th ⇔ (x1 ⇎ x2)
+
+STATEMENT	net.N5	as written
+⊢ ∀r. 0 ≤ r ∧ r < 1 / 4 ⇒
+      ∀b1 b2 y. ball r b1 b2 y ⇒ (G (FST y + SND y − 1 / 2) ⇔ (b1 ⇎ b2))
+
+STATEMENT	net.N6	as written
+⊢ ¬∃w1 w2 c. ∀b1 b2 y.
+    ball (1 / 4) b1 b2 y ⇒ (G (w1 * FST y + w2 * SND y + c) ⇔ (b1 ⇎ b2))
+
+STATEMENT	net.N7	as written
+⊢ ∀r. 0 ≤ r ∧ r < 1 / 2 ⇒
+      ∀b1 b2 y.
+        ball r b1 b2 y ⇒
+        (G (ind (q (FST y)) + ind (q (SND y)) − 1 / 2) ⇔ (b1 ⇎ b2))
+
+STATEMENT	net.N8	as written
+⊢ ∀r. r ≥ 1 / 2 ⇒ ¬∃f. ∀b1 b2 y. ball r b1 b2 y ⇒ (f y ⇔ (b1 ⇎ b2))
+
+STATEMENT	net.N9a	as written
+⊢ ∀t x. teval x t ⇔ xorl x (leaves t)
+
+STATEMENT	net.N9b	as written
+⊢ ∀t. nodes t = LENGTH (leaves t) − 1
+
+STATEMENT	net.N9c	as written
+⊢ ∀r. 0 ≤ r ∧ r < 1 / 2 ⇒
+      ∀t x y.
+        (∀i. abs (y i − ind (x i)) ≤ r) ⇒ (reval y t ⇔ xorl x (leaves t))
+
+STATEMENT	net.N9c_gates	as written
+⊢ ∀t. rgates t = 2 * LENGTH (leaves t) − 1
+
+STATEMENT	netexp.N10	as written
+⊢ ∀b1 b2 y.
+    ball (9 / 200) b1 b2 y ⇒
+    (H 39 (117 / 10) 1 (1 / 2) (43 * (FST y + SND y)) ⇔ (b1 ⇎ b2))
+
+STATEMENT	netexp.N11	as written
+⊢ 4710982201255012 / 100000000000000 < 39 + 117 / 10 * ln 2 ∧
+  39 + 117 / 10 * ln 2 < 4710982201255138 / 100000000000000
+
+STATEMENT	netredneg.red1_N1a_strict_false	as written
+⊢ ¬∀b d g th z.
+    0 < d ∧ 0 < g ∧ 0 < th ∧ th < g ⇒
+    (H b d g th z ⇔ b < z ∧ z < b + d * ln (g / th))
+
+STATEMENT	netredneg.red2_N5_quarter_false	as written
+⊢ ¬∀b1 b2 y. ball (1 / 4) b1 b2 y ⇒ (G (FST y + SND y − 1 / 2) ⇔ (b1 ⇎ b2))
+
+STATEMENT	netredneg.red3_N7_half_false	as written
+⊢ ¬∀b1 b2 y.
+    ball (1 / 2) b1 b2 y ⇒
+    (G (ind (q (FST y)) + ind (q (SND y)) − 1 / 2) ⇔ (b1 ⇎ b2))
+
+STATEMENT	netredneg.red4_N3_le_false	as written
+⊢ ¬∀b d g.
+    0 < b ∧ 0 < d ∧ 0 < g ⇒
+    ∀a1 a2 th.
+      (∀x1 x2. H b d g th (a1 * ind x1 + a2 * ind x2) ⇔ (x1 ⇎ x2)) ⇔
+      a1 > b ∧ a2 > b ∧ g * exp (-(a1 + a2 − b) / d) ≤ th ∧
+      th ≤ g * exp (-(max a1 a2 − b) / d)
+
+DECIMAL	4710982201255012 / 100000000000000	exact
+DECIMAL	4710982201255138 / 100000000000000	exact
+stmtcheck: 35 statements, 0 not as written
+stmtcheck exit=0
+stmtcheck process exit=0

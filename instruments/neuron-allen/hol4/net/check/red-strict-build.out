@@ -1,0 +1,20 @@
+Scanning ../..
+Scanned 2 directories
+Building 1 theory file
+Starting work on netredstrictTheory
+netredstrictTheory                                          (9s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** netredstrictTheory (status 1)
+ <<HOL message: Created theory "netredstrict">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in netredstrict)>>
+ Proof of 
+ 
+ ∀b d g th z.
+   0 < d ∧ 0 < g ∧ 0 < th ∧ th < g ⇒
+   (H b d g th z ⇔ b < z ∧ z < b + d * ln (g / th))
+ 
+ failed.
+ Tactic failure proving "N1a_strict"; heap saved to netredstrict.N1a_strict.dumpedheap.
+ Resume with: bin/hol --holstate=netredstrict.N1a_strict.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/net/red/strict/.hol/logs/netredstrictTheory
+red strict holmake exit=1

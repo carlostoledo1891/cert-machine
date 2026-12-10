@@ -1,0 +1,12 @@
+started 2026-12-10T20:05:52Z
+build net netexp	exit=0	expected=0	as-expected
+tagcheck net netexp	exit=0	expected=0	as-expected
+stmtcheck	exit=0	expected=0	as-expected
+stmtcheck red (N5 with r <= 1/4 must read DIFFERS)	exit=1	expected=1	as-expected
+red (1)-(4) build red/neg (negations proved)	exit=0	expected=0	as-expected
+red (1)-(4) tagcheck red/neg	exit=0	expected=0	as-expected
+red (1) build red/strict (N1 proof on the strict variant must fail)	exit=1	expected=nonzero	as-expected
+red (5) build red/cheat	exit=0	expected=0	as-expected
+red (5) tagcheck red/cheat (must catch the cheat)	exit=1	expected=1	as-expected
+finished 2026-12-10T20:12:39Z
+run exit=0
