@@ -126,3 +126,101 @@ finish, then the W1 family needs a new idea row.
 | N42 | the trace calculus | the three 23 closures (double-trace rule, fork lemma, matching lemma / repeated singleton trace) are all r-for-(r+1) replacements in a maximum independent N(u); state the general rule (r<=3), prove it, run ALL rules at every centre on the regular 28 case caps 4 and 3, where each rule alone fails | PASS by its words 2026-12-09T19:50:45Z (one program, line N): the same 3,297 cap-4 and 378,008 cap-3 boards closed by the general trace rule (radius one suffices at cap 4: 13,725,822 completions on 2,656 boards, each with two singleton tips at one anchor), 712 CNF/LRAT pairs both checkers; 477,142 order-27 controls pass; 11 order-16 and 10 order-22 regular plants SAT. Agrees with N38b by another route; cap 5 rests on line E's enumerator. Rule: for R in S=N(u), |R|=r<=3, the outside vertices whose traces lie in R have alpha <= r. Claude second program owed (D3). Report round8/astra-traces/REPORT.md | RUN: Astra line N (round8/astra-traces) started 2026-12-09T17:28:17Z; gate in its TASK.md |
 | N43 | trace rules as counting rows | turn the trace rules into per-root trace-type counting rows; make the pair-level integer program (G12/N20, feasible at 40 = P2) infeasible at 23 and 28 regular, then report 40 caps 3-7 | P2 | FAIL 2026-12-09T18:02:17Z "FAIL at 28, caps 3 and 4" (one program; HiGHS points, exact row checks, Z3 confirmation): the trace counting rows close 18 (5P = 936) and 23 caps 3 and 4 (exact dual 0 >= 2, with the certified fork row) and kill the original G12 point (2b = 15 at every root), but integer points survive at 28 cap 3 (56,140,84) and cap 4 (56,168,28,28) and at 40 caps 3-7. At 40 the circulant's missing private-tip edges raise an exact price from 130 to 134 (44-row certificate), payable elsewhere. First failed gate of the counting-rows family. Report round8/astra-tracecount/REPORT.md |
 | X1 | an outside statement (D9, 6-point sets at 40) | sent by the external reviewer of the 32/108 pack on 9 Dec; their own unpublished, computer-assisted result, conditional on a published classification of 34-vertex cores; its wording is kept privately until they publish it or agree | WAITS 2026-12-09 (not started: no new lines while the law lane runs). PREMISE only, never a gate, until our own second program re-derives it | outside-replay-2026-12-09/RECORD.md |
+
+- 2026-12-09T21:13Z: the round-8 idea generator reported. Its file is round8/ideas-2026-12-09/IDEAS.md
+  (sha256 8179057b…25b0). It found 12 ideas that are not in this ledger:
+  - 7 toward a 40-vertex witness: W1–W7;
+  - 5 attacking 40 directly: D1–D5.
+
+  First runs. Each is one program with no proof log, so none of them is an exclusion:
+  - **W1, generalized Cayley graphs of order 40.** It covered the 3 abelian groups × 64 involutive automorphisms and
+    found no graph with independence number ≤ 9. The closest has 240 independent 10-sets. Controls: C35 and the 38s
+    are recovered, and nothing is found at 39. The 11 nonabelian groups need GAP.
+  - **W2, circulant core plus SAT-added vertices.** The 24 maximal 34-cores fail to extend by 6. Control: C35+4
+    finds a 39. Weak spot: C35+5 was undecided after 50 s.
+  - **D1, the cost of porting the method that closed regular 28.**
+    - Affordable at maximum codegree 6: about 10^6–10^8 outside graphs, starting from the published 62 + 1,625
+      minimal (3,8;26)-graphs.
+    - Out of reach at codegree 3, unless a lemma forces a maximum pair with few edges between the private
+      neighbourhoods.
+  - **W4 and W5** were demoted (calibration failed, and simple spectra respectively).
+
+  Next, started 2026-12-09 at about 21:10Z:
+  - D5: the trace rules at every independent 9-set, not only at neighbourhoods;
+  - W2 extended: orders 30–37 and non-maximal sets, with LRAT.
+
+- 2026-12-09T21:16Z: the Claude second program for the regular-28 closure (round8/claude-reg28-recheck/) reported
+  PARTIAL. It was written from the statement alone and did not open the Astra folders.
+  - Codegree 5 is CONFIRMED by a different route: an exterior edge count with lemma X17 (at least 40 edges), proved
+    with LRAT.
+  - The bounds 3 ≤ c ≤ 5 are confirmed by hand.
+  - c=4 is PARTIAL: k = 0, 1, 2, 8, 9 refuted.
+  - c=3 is PARTIAL: k = 0–3 and 13–16 refuted.
+  - It was resumed on the remaining cubes the same evening.
+
+  **Checker finding (I reproduced it myself).** tools-bin/lrat-check (sha256 4aeadfcf…) prints "c VERIFIED" and
+  exits 0 for a satisfiable CNF given the one-line proof "2 0 0". The cause: an empty clause whose hints give no
+  conflict falls into the RAT branch. cake_lpr rejects these proofs, but it exits 0 even when it fails, so only its
+  "s VERIFIED UNSAT" line counts. The scripts I sampled read that line. An exposure audit of every script and of
+  the public records is running (audit-lratcheck-2026-12-09/). Until it reports, "both checkers" in this ledger
+  means cake_lpr by its line plus an lrat-check that is unsound on this one input shape.
+
+- 2026-12-09T21:03Z (read at 22:45Z): **N40b PASS** (Astra, one program; round8/astra-forkladder/REPORT-2.md).
+  - **At 28.** Two codegree-two forks that share a tip and a centre are impossible in a triangle-free 7-regular
+    graph on 28 vertices:
+    - 6 + 649 layouts, 0 survive;
+    - 20,682,228 marked assignments covered;
+    - all 477,142 catalogue graphs stay feasible at 27, and the phantom words are UNSAT.
+  - **Proofs.** All 2,015 were replayed with lrat-check AND cake_lpr's "s VERIFIED UNSAT" line.
+  - **Counting.** An all-good 28 needs at least 140 such double forks, so this is a third rule that closes the
+    regular 28 case. It is a rehearsal: R(3,8) = 28 is known.
+  - **At 40.** N2 ≥ 40 guarantees 0 shared centres from these margins; N2 ≥ 81 would force one. So the 40 analogue
+    does not follow.
+  - **Next it proposes:** two good forks sharing a tip with disjoint common-neighbour sets, at 28.
+  - **Second program:** not yet.
+- 2026-12-09T21:27Z: **D5 done, a negative result** (round8/ideas-2026-12-09/run-d5-w2/d5/RESULTS.md).
+  - On a complete graph the uncentred trace rule at radius 1 is exactly alpha ≤ 9 (a two-line argument). The counts
+    therefore add nothing new on full graphs.
+  - Not measured: whether the rule helps on partial boards (D1).
+  - The two programs agree graph by graph on 1,522 A5 graphs, G40 and Z40.
+- 2026-12-09T22:33Z: **W2 checkpoint.** 243 core classes; 242 are UNSAT with LRAT from both checkers, and K30-022 is
+  still running. Its control reproduces C35 + 5 UNSAT.
+
+[line 189 withheld from the public copy: another lane, held from release on the operator’s word of 9 Dec 2026]
+  - Finish and record: N40c, W2, the regular-28 cubes and the lrat-check audit.
+[line 191 withheld from the public copy: another lane, held from release on the operator’s word of 9 Dec 2026]
+
+- 2026-12-09 ~23:35Z: **the lrat-check audit reported** (audit-lratcheck-2026-12-09/).
+  - **The bug is upstream.** drat-trim master's lrat-check.c is byte-identical to ours. The guard was commented
+    out in 5cd8ac3, and the open issue #42 already reports it.
+  - **No CERTIFIED verdict changes.** C35, the R(7) ledger and the regen-two kit all require cake_lpr's
+    "s VERIFIED UNSAT" line.
+  - **Two published "AGREED" rows rested on lrat-check alone:**
+    - the R(7) own-decider cross-check of 1,000 plus 2;
+    - "our own decider on 24 configurations and 14 controls".
+  - **Re-derived with both checkers:** 290 of the 1,002 rows, all identical. The other 712 were not reached. The
+    24+14 proofs no longer exist.
+  - **The surviving G29/G30 proofs:** 34 of 34 pass both checkers.
+  - **To decide (his call):** the wording on /r310/ and in the released pack (reveal 10, 14–19, PROD-RESULT
+    l.66–70).
+
+- 2026-12-09T23:36Z: **N40c PASS** (Astra, one program; round8/astra-forkladder/REPORT-3.md).
+  - **At 28.** Two codegree-two forks that share a tip and have disjoint centre sets are impossible in a triangle-free
+    7-regular graph on 28 vertices. 957 refutations; both checkers accepted all of them, and cake_lpr printed its exact
+    "s VERIFIED UNSAT" line.
+  - **At 40.** The shared-tip count is at least 40, but the sharp lower bound on pairs with disjoint centres is 0.
+    Excluding both kinds would give N2 ≤ 20 and close the 9-regular case. Excluding only the disjoint kind leaves at
+    least 40 intersecting pairs. The A5 measurement found 0 qualifying squares.
+  - **Second program:** none (the lane is paused).
+- 2026-12-09 ~23:00Z: **W2 final** (round8/ideas-2026-12-09/run-d5-w2/w2/RESULTS.md).
+  - **Excluded.** 242 of 243 symmetric core classes (Cayley, orders 30–37, plus generalized) are not induced subgraphs
+    of any (3,10;40)-graph: LRAT proofs, both checkers, independent CNF audit.
+  - **K30-022 is OPEN.** Five attempts up to 3,520 s each were all undecided.
+  - **Gaps.** 190 classes are also excluded by pack.c, a second decider; the other 52 rest on ext2 alone. 35 UNSATs
+    rest on a lex symmetry argument that is reasoned, not machine-checked. No witness was found.
+- 2026-12-10T00:04Z: **the reg28 second program was stopped** at its budget (round8/claude-reg28-recheck/verdict.txt).
+  - c=5 CONFIRMED, and the strata bounds 3 ≤ c ≤ 5 CONFIRMED.
+  - c=4 cubes k3–7 and c=3 cubes k4–12 UNDECIDED.
+  - Overall PARTIAL: the regular-28 closure (N38b/N42) still has no second program of another family.
+[line 225 withheld from the public copy: another lane, held from release on the operator’s word of 9 Dec 2026]
+  - His choices on the audit: correct the two /r310/ rows and add a page-log note; leave the released pack untouched.

@@ -1621,26 +1621,7 @@
   "UNDECIDED": 1,
   "OPEN": 1
  },
- "running": [
-  {
-   "line": "Astra",
-   "folder": "round8/astra-forkladder",
-   "running": true,
-   "gate": "N40b",
-   "since": "2026-12-09T18:03:54Z",
-   "brief": "round8/astra-forkladder/FOLLOWUP-2.md",
-   "condition": "PASS when the shared-tip-and-centre double fork is certified impossible at 28 AND the counting that this closes the regular 28 case is written (every all-good 28 candidate must contain such a configuration, with the count), and the 27 controls stay feasible"
-  },
-  {
-   "line": "Claude",
-   "folder": "round8/claude-reg28-recheck",
-   "running": true,
-   "gate": "N38b and N42, second program",
-   "since": "2026-12-09T19:56Z",
-   "brief": "round5/PATHS.md",
-   "condition": "the second program re-derives, from the statement alone and with no list of smaller graphs, that no 7-regular triangle-free 28-point graph has independence number at most 7, stratum by stratum (maximum codegree 3, 4 and 5)"
-  }
- ],
+ "running": [],
  "stop_26nov": {
   "at": "2026-11-26T09:07Z",
   "src": "round1/LEDGER.md",
@@ -1671,6 +1652,36 @@
    "at": "2026-12-09T19:50Z",
    "src": "outside-replay-2026-12-09/RECORD.md",
    "what": "External review: the whole replay pack replayed outside. Both audit checkers (G24 and G27) on all 2,104,151 catalogue graphs gave outputs byte-equal to ours (compared here against the published release); the original programs match by the reviewer’s logs. Not replayed: one isomorphism check (its library was missing), the census of the catalogue and the earlier floors, which stay premises."
+  },
+  {
+   "at": "2026-12-09T21:03Z",
+   "src": "round5/PATHS.md",
+   "what": "N40b passed (one program): two forks that share a tip and a centre are impossible at 28, 2,015 proofs read by both checkers. A third closure of the regular 28 case, as a rehearsal; at 40 it forces nothing."
+  },
+  {
+   "at": "2026-12-09T23:36Z",
+   "src": "round5/PATHS.md",
+   "what": "N40c passed (one program): two forks that share a tip with disjoint centres are impossible at 28, 957 refutations read by both checkers. At 40 the disjoint kind can be absent, so 40 is not closed by it."
+  },
+  {
+   "at": "2026-12-09T23:00Z",
+   "src": "round5/PATHS.md",
+   "what": "W2: 242 of 243 symmetric cores (Cayley and generalized, 30 to 37 points) cannot sit inside a 40-point graph; one, K30-022, stays open. 190 of them also by a second decider; 35 rest on a symmetry argument not machine-checked. No 40-point graph found."
+  },
+  {
+   "at": "2026-12-10T00:04Z",
+   "src": "round5/PATHS.md",
+   "what": "The Claude second program for the regular 28 case stopped at its budget: maximum codegree 5 confirmed, codegree 4 and 3 partly decided. The regular 28 closure still waits for a second program of another family."
+  },
+  {
+   "at": "2026-12-09T23:35Z",
+   "src": "round5/PATHS.md",
+   "what": "A checker audit: lrat-check (from drat-trim) accepts a final step with no conflict. No CERTIFIED verdict rested on it; two rows on this page did and are corrected; the released pack is unchanged."
+  },
+  {
+   "at": "2026-12-09T22:51Z",
+   "src": "round5/PATHS.md",
+   "what": "Paused on the operator’s word when the running work finished, to restart after another lane is done. Nothing runs."
   }
  ],
  "external_note": {

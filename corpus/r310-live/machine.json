@@ -1,6 +1,6 @@
 {
  "what": "The machine at work, as of the newest record read: what runs now, the counts of audits and verdicts (deduplicated; our own corrections are never counted as findings), and the money per result.",
- "as_of": "2026-12-09T19:50:45Z",
+ "as_of": "2026-12-09T23:36:42Z",
  "now": {
   "rented": {
    "for": "box 3, the three-edge run",
@@ -22,9 +22,9 @@
    "model": "GPT-6.2 Astra, by command line from the Mac",
    "since": "2026-11-23T03:53:18Z",
    "started": 28,
-   "finished": 27,
-   "running": 1,
-   "tasks": 97
+   "finished": 28,
+   "running": 0,
+   "tasks": 98
   }
  },
  "audits": {
@@ -134,7 +134,7 @@
    {
     "box": "r7",
     "at": "2026-11-22T01:40Z",
-    "what": "our own decider on 24 configurations and 14 controls",
+    "what": "our own decider on 24 configurations and 14 controls. Corrected 9 Dec: their proofs were read by lrat-check alone, a checker that accepts one malformed last step (an upstream bug, drat-trim issue #42), and the proofs no longer exist, so this agreement cannot be re-checked",
     "verdict": "AGREED",
     "src": "control-room-2026-11-22.md"
    },
@@ -155,7 +155,7 @@
    {
     "box": "r7",
     "at": "2026-11-22T08:37Z",
-    "what": "the registered cross-check of 1,000, and the 2 full-CNF configurations",
+    "what": "the registered cross-check of 1,000, and the 2 full-CNF configurations. Corrected 9 Dec: read by lrat-check alone (the upstream bug above); 290 of the 1,002 re-derived on 9 Dec, all accepted by both checkers, the other 712 not reached. No CERTIFIED verdict rested on it: those require the second checker’s own line",
     "verdict": "AGREED",
     "src": "control-room-2026-11-22.md"
    },
