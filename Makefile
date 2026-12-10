@@ -205,6 +205,7 @@ reports:
 	@$(NODE) tools/build-report-promislow-unit.js
 	@$(NODE) tools/build-report-petersen-ramsey.js
 	@$(NODE) tools/build-report-nielsen-semita-pnp.js
+	@$(NODE) tools/build-report-self-rewriting.js
 	@$(NODE) tools/build-report-repair-record.js
 	@$(NODE) tools/build-report-percolation-critical.js
 	@$(NODE) tools/build-report-prime-gap-premises.js

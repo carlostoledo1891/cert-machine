@@ -335,6 +335,24 @@ const CARDS = {
       o.push('</svg>');
       return o.join('');
     })() },
+  /* ART card for the self-rewriting audit (2026-12-10, on the operator's word "Prepare the qwen page"): LIGHT, no
+     number, no label. Three bars of equal length, the base, the model's own edit and Qwen's settings: each solid where
+     its answers finish and hollow where they run out of tokens; the hollow tail shrinks a little, then almost all the
+     way. Proportions only, read from nothing: the page carries the numbers. */
+  'self-rewriting': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · AI audit', path: '/reports/self-rewriting.html',
+    title: 'A model rewrote its own weights. Its whole gain is answers that no longer run out of tokens.',
+    alt: 'Three equal bars, each solid on the left and hollow at its right end; the hollow end shrinks a little in the second bar and almost vanishes in the third.',
+    svgRaw: (() => {
+      const o = ['<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Three bars whose hollow ends shrink" style="position:absolute;left:0;top:0">'];
+      const x0 = 300, x1 = 900, h = 44, tails = [0.34, 0.30, 0.09];
+      tails.forEach((t, i) => {
+        const y = 250 + i * 86, xs = x1 - (x1 - x0) * t;
+        o.push('<rect x="' + x0 + '" y="' + y + '" width="' + (xs - x0 - 6) + '" height="' + h + '" rx="6" fill="var(--ink)"/>');
+        o.push('<rect x="' + xs + '" y="' + y + '" width="' + (x1 - xs) + '" height="' + h + '" rx="6" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="2.4"/>');
+      });
+      o.push('</svg>');
+      return o.join('');
+    })() },
   'qldpc-ibm-exact': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · quantum codes', path: '/reports/qldpc-ibm-exact.html',
     title: 'IBM’s exact quantum-code distances, re-decided at proof level',
     alt: 'A wide grid of small squares, all solid.',

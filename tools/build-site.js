@@ -403,6 +403,14 @@ const REPORTS = [
     title: 'Pálvölgyi’s heptagon and the appendix theorem marked unchecked',
     desc: 'Seven points on a circle that refute Graham’s conjecture, found by Dömötör Pálvölgyi with ChatGPT, and his appendix theorem that almost any seven points on a circle are not Ramsey, labelled unchecked by its author: both decided in Lean through OpenAI’s classification, the rules sealed before any code ran. The pull request that marks the conjecture solved in Google DeepMind’s list links the proof.',
     n: 'five kernels accept · only the standard axioms' },
+  /* the self-rewriting audit (the operator's word "Prepare the qwen page", 10 December): the card's words are read from
+     the Stage 3 record, and the card refuses when the record no longer says what the card does */
+  { g: 'ai', f: 'self-rewriting.html', k: 'AI audit · a model edits its own weights',
+    title: TITLES.entryFor('/reports/self-rewriting.html').title,
+    desc: 'A paper reports that Qwen3.5-27B found an edit to its own weights that made it better at math. The edit, rebuilt from the paper and re-run on 490 problems with two exact graders, does help. Problem by problem, the gain is answers that no longer run out of tokens, the failure the model diagnosed in itself; with no edit, Qwen’s recommended settings gain more than four times as much.',
+    n: (() => { const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'certs', 'qwen-self-rewriting-stage3.json'), 'utf8')), r = P.rows;
+      if (r.B1.verdict !== 'CERTIFIED' || r.C1.verdict !== 'CERTIFIED' || r.C2.verdict !== 'REFUTED') fail('the self-rewriting card would misstate its record');
+      return 'the edit’s gain certified · against Qwen’s settings: refuted · 490 problems, 1,470 answers graded twice'; })() },
   /* IBM's [[360,12]] qLDPC code (2026-12-06, listed on the operator's word): the card's words are read from the record
      and the card refuses if a verdict moved or the interval is not the one it states */
   { g: 'ai', f: 'repair-record.html', k: 'agent records · selective repair',
@@ -2257,7 +2265,7 @@ put('reports/repair-record.pdf', fs.readFileSync(path.join(ROOT, 'reports/repair
 put('reports/repair-record-v1.zip', fs.readFileSync(path.join(ROOT, 'corpus/repair-record/release-v1.zip')));
 put('og-verify.png', fs.readFileSync(path.join(ROOT, 'design', 'assets', 'og-verify.png')));   /* /verify/'s share card: its hero chart, rendered 2026-10-31 (the operator: "a nice OG, very visually catching") */
 /* the reports' own share cards (tools/build-og-report.js, 2026-11-03: a shared report must not carry the landing's card) */
-for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements', 'tesouro-conferido', 'qldpc-c447', 'qldpc-ibm-exact', 'repair-record', 'planted-intake', 'multiplier-conjecture', 'smooth-poincare', 'promislow-unit', 'petersen-ramsey', 'nielsen-semita-pnp']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }
+for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements', 'tesouro-conferido', 'qldpc-c447', 'qldpc-ibm-exact', 'repair-record', 'planted-intake', 'multiplier-conjecture', 'smooth-poincare', 'promislow-unit', 'petersen-ramsey', 'nielsen-semita-pnp', 'self-rewriting']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }
 console.log('contact card: ' + (require(path.join(ROOT, 'design', 'contact.js')).enabled() ? 'on (design/contact.js holds a Web3Forms key)'
   : 'off, every trigger a mailto: (no Web3Forms key in design/contact.js)'));
 put('verify/index.html', Buffer.from(TPL.render({ title: 'Verify · Don’t take the AI’s word for it', bodyRaw: verifyBody, footRaw: verifyFoot, cssRaw: verifyCss, path: '/verify/',

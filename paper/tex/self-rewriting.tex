@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage{certmachine}
+\input{self-rewriting-numbers.tex}
+\hypersetup{pdftitle={A self-edit that lets a model finish: a re-run of one claim of Language Models Can Rewrite Their Own Weights},pdfauthor={Carlos Toledo}}
+\setlength{\emergencystretch}{2em}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-}
+\newcommand{\tagword}[1]{\textsc{\MakeLowercase{#1}}}
+\title{A self-edit that lets a model finish:\\a re-run of one claim of ``Language Models Can Rewrite Their Own Weights''}
+\author{Carlos Toledo\\\small Independent research, cert-machine}
+\date{10 December 2026 \quad$\cdot$\quad Research draft v1.0}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fan et al.\ report that Qwen3.5-27B, in its eighth session on its own weights, raised the time-step bias of all \LinLayers{} linear-attention layers by \EditConst{}, and that on held-out problems its accuracy rose from \PaperBaseAcc\% to \PaperEditAcc\% \cite{fan}. They write that the edit aims at answers that run out of tokens. I rebuilt the edit from the paper's description and ran the base and the edited model on \NProb{} problems of my own fixed draw, one answer each, under a sealed pre-registration, with two exact graders that share no code. The gain is certified: \BUp{} problems newly right and \BDown{} newly wrong, $+\BDelta$ points, exact one-sided $p=\BP$. Split problem by problem, the whole net gain on the strict count is an exchange at the token limit: \SBCutFinUp{} answers that ran out of tokens now finish right, \SBFinCutDown{} right answers now run out, and where both versions finish the edit gains \SBBothUp{} and loses \SBBothDown{}. Among finished answers the model is right \FinAccA\% of the time without the edit and \FinAccB\% with it. The paper's printed numbers imply the same. With no edit, the settings the model card recommends for thinking mode, with \MaxC{} tokens, gain \SCNet{} problems net, \Ratio{} times the edit's gain, and the edit at the paper's settings loses to them. That arm changes the settings and does not test the paper's claim. The edit at the card's settings was not run.
+\end{abstract}
+
+\section{The claim and the question}
+Fan et al.\ give Qwen3.5-27B its own weights and a session in which to change them \cite{fan}. In its eighth session under the paper's second protocol it submits one change: the time-step bias of every linear-attention layer raised by \EditConst. The paper evaluates the edit on \NProb{} held-out problems with \PaperPerProblemWord{} answers each, at answer settings fixed in advance. It reports that the edit ``solves \PaperEditAcc\% against \PaperBaseAcc\%, with \PaperOnlyEdit{} answers right only with the edit against \PaperOnlyBase{} only without it'', with $p<10^{-5}$ (\texttt{app\_protocol2.tex}, lines 65--66). It then says what the edit is for (lines 66--67):
+\begin{quote}\small
+Both edits aim at what the model diagnosed in itself, answers that run out of tokens before they end
+\end{quote}
+and gives the share of answers that run out of tokens: \PaperBaseCut\% for the base model, \PaperEditCut\% with the edit. Its related work sets decoding-time controls apart: ``they act on the output and leave the network unchanged'' (\texttt{app\_related.tex}, lines 53--54).
+
+I asked three questions, fixed before any answer existed. Does the rebuilt edit make the model more accurate on new problems at the paper's settings? Problem by problem, where does the gain come from: from answers that now finish, or from better answers among those that finish both times? And what does the same failure cost to fix from outside the network, with no edit, at the settings the model card recommends \cite{qwen}?
+
+\section{What this does not establish}
+The limits come before the results.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Not the authors' edit or files.} The edited weights are not released. Arm B runs my rebuild of the edit from the paper's one-line description. The paper names no tensor; reading ``time-step bias'' as the \LinLayers{} \texttt{dt\_bias} tensors is my reading (Stage~1, row E1). The paper also states no revision of the base weights; I pinned commit \texttt{\ModelCommit}.
+\item \textbf{Not their \NProb{} problems.} Their held-out split is not published. My draw comes from the same public pool, DeepScaleR \cite{deepscaler}, and is expected to overlap theirs by about \ChanceOverlap{} problems by chance.
+\item \textbf{A subset of problem types.} My graders read numbers, surds, multiples of $\pi$, angles and complex numbers exactly. Problems with such answers are about \PoolClassShare\% of the pool, and the draw keeps only those. The paper graded all its problems with Math-Verify \cite{mathverify}.
+\item \textbf{One answer per problem, not \PaperPerProblemWord.} The standard error of a paired change is about \PairedSE{} points here. A decision is a decision of direction; the size is read only against its interval.
+\item \textbf{The card arm is a different setup.} The paper fixes its answer settings in advance and asks whether a model can fix a cause of its own errors in its weights at those settings. Arm C changes the settings and leaves the weights alone. It does not test that claim. It changes \ChangedCountWord{} settings at once (temperature, presence penalty, budget), so which of them does the work is not decided.
+\item \textbf{Not the card's full budget.} The card suggests \CardMaxTokens{} tokens for competition-level problems. Arm C ran at \MaxC. An answer that needed more counts as run out.
+\item \textbf{Not reproducible to the token.} The paper says so of its own runs: with the same weights and seeds, two answers ``begin alike and then part ways''. A re-run of mine would change some answers.
+\item \textbf{Not run: the edit at the card's settings} (an arm D). Whether the edit adds anything on top of those settings is open.
+\item \textbf{Nothing about the other claims of the paper:} the other sessions, the repair of a damaged copy, the image benchmarks and the smaller models.
+\end{itemize}
+
+\section{Method}
+\paragraph{The edit, from its bytes (Stage 1).} I read the public Qwen3.5-27B weights at commit \texttt{\ModelCommit} \cite{qwen}. The model has \LinLayers{} linear-attention layers and one \texttt{dt\_bias} tensor in each, \EditEntries{} entries in all, stored in bfloat16. Two deciders, one in Python and one in JavaScript, share no code. Each wrote every entry as the bfloat16 rounding of $x+\EditConst$. Their bytes are identical, with the same sha256 (row E4, \tagword{CERTIFIED}, \StageOneDate). For \EditRounded{} entries $x+\EditConst$ is not a bfloat16 number, so the stored change is its rounding; \EditExactHalf{} entries change by exactly \EditConst{} (row E3). On the GPU the edit was applied again from the same specification. A third reader, written with safetensors and torch, found that exactly those \LinLayers{} of the \ShardTensors{} tensors in the shard differ from the base. Two planted errors in the applier, a flipped base byte and a constant of one quarter, were both refused.
+
+\paragraph{Sealed before the run.} The pre-registration was drafted on \PreregDate{} at \PreregTime{} UTC, before any GPU was rented. It fixes the questions, the rows and their thresholds, the draw, the settings, the money and the stop rule. The draw takes the \NProb{} problems with the smallest salted sha256 keys among \Eligible{} eligible rows of the pool's \PoolRows. It excludes empty answers, answer types my graders cannot read exactly, problems that repeat in the pool and MATH-500 problems. Amendments S3-A1 and S3-A2 came before any arm ran: the second reader skips a download-metadata folder, and the desk's watcher sends a plain user agent. One amendment came after the run and is disclosed (S3-A3, \AmendThreeDate{}, \AmendThreeTime{} UTC). The runner writes its seal and then appends two lines to its log; the recorder now accepts that log when the sealed bytes are a line prefix of it. It was changed after the rows' values had been seen. No row's rule, threshold or computation changed.
+
+\paragraph{Three arms on one GPU.} One \Gpu{} ran all three arms on \RunDate{} with vLLM \VllmVersion{} \cite{vllm}. Every arm used the same \NProb{} prompts, the paper's instruction and one seed per problem, the same in every arm. Thinking was on.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{A}: the base at the paper's settings: temperature \TempA, top-$p$ \TopP, top-$k$ \TopK, presence penalty \PresA, \MaxA{} new tokens.
+\item \textbf{B}: the rebuilt edit at the same settings.
+\item \textbf{C}: the base at the card's thinking-mode settings: temperature \TempC, presence penalty \PresC, top-$p$ and top-$k$ unchanged, \MaxC{} new tokens.
+\end{itemize}
+
+\paragraph{Graded exactly, twice.} Two graders, in Python and JavaScript, share no code. Each follows the paper's rule: the thinking ends at the earliest \texttt{</think>}; an answer whose thinking never closes is wrong; the prediction is the last closed \verb|\boxed{}| after it. Each turns the prediction and the reference into an exact object and says right, wrong or refused. They agree on every answer of A and B and differ on \GraderDisagreeCWord{} answer of C (refused against wrong). Math-Verify \MVVersion{}, the paper's grader, ran beside them as a reading and decides nothing.
+
+\paragraph{Exact tests.} For each problem, $d\in\{-1,0,1\}$ is the later arm's score minus the earlier arm's. The paper's test is a one-sided sign-flip permutation test over problems. With one answer per problem it equals the one-sided sign test over the problems where the arms differ, and I computed it exactly, both ways, as rationals: as a binomial tail in Python, and by counting all $2^{\NProb}$ sign vectors on big integers in JavaScript. The two rationals are equal for every row. For B1 the strict count gives $p=\BPNum/\BPDen\approx\BP$. A refused answer is scored twice: wrong on the \emph{strict} count, right on the \emph{generous} count. A row is \tagword{CERTIFIED} only if the gain holds at one-sided $p<\Alpha$ under both graders and both counts, and \tagword{REFUTED} only if the opposite holds the same way.
+
+\section{Results}
+Table~\ref{tab:rows} gives the nine pre-registered rows. The edit makes the model more accurate on my draw (B1). The size, $+\BDelta$ points, has an interval that holds the paper's \PaperDelta{} (B2). The base lands where the paper's base does, on accuracy and on answers cut (A1).
+
+\begin{table}[!h]
+\centering\small
+\caption{The nine rows. Accuracies are on the strict count, Python grader. Counts are problems, of \NProb. Intervals are 95\%. The verdicts hold under both graders and both counts.}\label{tab:rows}
+\begin{tabular}{@{}lp{0.40\linewidth}p{0.36\linewidth}l@{}}\toprule
+Row & Question & Result & Verdict\\\midrule
+A1 & Does my base land where the paper's does? & \AccA\% [\AccALo, \AccAHi], holds \PaperBaseAcc; cut \CutA\% [\CutALo, \CutAHi], holds \PaperBaseCut & \tagword{COMPUTED}\\
+B1 & Does the edit make the model more accurate? & strict $+\BUp$ $-\BDown$, $p=\BP$; generous $+\BUpG$ $-\BDownG$, $p=\BPG$ & \tagword{CERTIFIED}\\
+B2 & How large is the gain? & $+\BDelta$ points [\BCILo, \BCIHi]; holds \PaperDelta & \tagword{COMPUTED}\\
+B3 & Is the gain the share that finishes? & cut \CutA\% $\to$ \CutB\%; \CutOnlyA{} leave the limit, \CutOnlyB{} enter it ($p=\CutP$); right among finished \FinAccA\% $\to$ \FinAccB\% & \tagword{COMPUTED}\\
+C1 & Do the card's settings alone beat the paper's? & $+\CUp$ $-\CDown$, $+\CDelta$ points, $p=\CP$ & \tagword{CERTIFIED}\\
+C2 & Does the edit beat the no-edit card arm? & no: the card arm is right on \CTwoCOnly{} problems the edit misses, the edit on \CTwoBOnly; the card arm leads by \CTwoDelta{} points, $p=\CTwoP$ & \tagword{REFUTED}\\
+C3 & How much of the gain do the card's settings give? & \Ratio{} times the edit's net gain: ``mostly a settings effect'' & \tagword{COMPUTED}\\
+M1 & Math-Verify, as a reading & A \MVA\%, B \MVB\%, C \MVC\% & \tagword{COMPUTED}\\
+L1 & Loops and unclosed thinking & looping A \LoopA, B \LoopB, C \LoopC; thinking never closed A \OpenA, B \OpenB, C \OpenC & \tagword{COMPUTED}\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:split} splits the newly right and newly wrong answers of B and C against A by whether each answer finished before and after. The split is recounted from the record's \NAns{} graded answers, and the script that writes this note's numbers refuses to run if its totals differ from the record's counts under either grader or either count.
+
+\begin{table}[!h]
+\centering\small
+\caption{Where the gain lies: problems newly right ($+$) and newly wrong ($-$) of B (the edit, paper's settings) and C (no edit, card's settings) against A (the base, paper's settings), by whether the answer finished. Strict count (a refused answer is wrong); the two graders give the same split.}\label{tab:split}
+\begin{tabular}{@{}lrrrcrrr@{}}\toprule
+ & \multicolumn{3}{c}{B: the edit} & & \multicolumn{3}{c}{C: card's settings}\\
+\cmidrule(lr){2-4}\cmidrule(l){6-8}
+Answer & $+$ & $-$ & net & & $+$ & $-$ & net\\\midrule
+ran out before, finishes now & \TBCutFinUp & \TBCutFinDown & \TBCutFinNet & & \TCCutFinUp & \TCCutFinDown & \TCCutFinNet\\
+finished before, runs out now & \TBFinCutUp & \TBFinCutDown & \TBFinCutNet & & \TCFinCutUp & \TCFinCutDown & \TCFinCutNet\\
+finished both times & \TBBothUp & \TBBothDown & \TBBothNet & & \TCBothUp & \TCBothDown & \TCBothNet\\
+ran out both times & \TBCutCutUp & \TBCutCutDown & \TBCutCutNet & & \TCCutCutUp & \TCCutCutDown & \TCCutCutNet\\\midrule
+all & \BUp & \BDown & \SBNet & & \CUp & \CDown & \SCNet\\\bottomrule
+\end{tabular}
+\end{table}
+
+On the strict count every net problem the edit gains is an answer that crosses the token limit. Of the \MoveOutB{} answers the edit moves out of the limit, \MoveOutRightB{} are right. Of the \MoveIntoB{} it pushes into the limit, \MoveIntoWasRightB{} had been right. Where both versions finish, the edit gains \SBBothUp{} and loses \SBBothDown. On the generous count the edit nets \GBNet{} problems: \GBFromFin{} from answers that cross the limit and \GBBoth{} where both versions finish ($+\GBBothUp$ $-\GBBothDown$). No answer that ran out of tokens is counted right in any arm, so on the strict count the right answers of an arm are its finished answers times its accuracy among them: \RightA{} of \FinA{} in A, \RightB{} of \FinB{} in B.
+
+The card's settings move \MoveOutC{} answers out of the limit, \MoveOutRightC{} of them right, and push none in. Where both finish they lose \SCBothDown{} and gain \SCBothUp. Among finished answers arm C is right \FinAccC\% of the time, on a larger set of finished answers than A's. On the generous count C nets \GCNet{} (\GCNetJs{} under the JavaScript grader, which reads one answer differently), \GCFromFin{} of them from answers that now finish. Arm C also spends more tokens: \MeanTokC{} per answer on average against \MeanTokA{} for A.
+
+One side effect is recorded in L1. With the edit more answers run out while repeating themselves, \LoopB{} against \LoopA{}, even as fewer answers run out overall. Under the card's settings the count is \LoopC.
+
+\section{The paper's own numbers}
+The paper's printed values already say the same. If no answer that ran out of tokens is right, accuracy among finished answers is the share right divided by the share that finished. Stage~1 computes it from the printed values, with the interval that their rounding allows (row A4): \PaperFinBase\% [\PaperFinBaseLo, \PaperFinBaseHi] for the base model (\PaperBaseAcc{} and \PaperBaseCut) and \PaperFinEdit\% [\PaperFinEditLo, \PaperFinEditHi] with the edit (\PaperEditAcc{} and \PaperEditCut). The two intervals overlap. My own arithmetic on the same values: the edit finishes \PaperFinGap{} points more of the answers, and at the base model's accuracy among finished answers that alone gives \PaperImplied{} points, against the printed \PaperDelta. In my run the assumption holds on the strict count: no answer that ran out of tokens was right.
+
+\section{Discussion}
+\paragraph{What the result says.} At the paper's settings, on my draw and with my rebuild, the edit makes Qwen3.5-27B more accurate, and the direction is certified. The gain comes from the failure the paper says the model diagnosed in itself: answers that run out of tokens. The edit lets more answers finish within the budget, and those answers are right about as often as the answers that already finished. It does not make the model more accurate on the problems it would finish anyway: there the edit gains \SBBothUp{} and loses \SBBothDown. This agrees with the paper's own account of what the edit is for. It does not show a gain in reasoning beyond finishing.
+
+\paragraph{What it does not say.} It says nothing against self-editing as a method. The paper asks whether a model can find a cause of its own errors and fix it in its weights, at answer settings fixed in advance. For this edit, on my problems, B1 answers yes. Arm C answers another question. It measures what the same failure costs to fix from outside the network, with settings that ``act on the output and leave the network unchanged''. On my draw, the card's settings and a longer budget remove more of the failure and gain \Ratio{} times as much, and the edit at the paper's settings loses to them (C2). This compares two costs. It does not refute the paper's claim, which is about the paper's settings. Arm C changes \ChangedCountWord{} settings at once and doubles the budget, so it does not say which of them matters.
+
+\paragraph{What is open.} The edit at the card's settings was not run. If the edit's gain is only that answers finish, it may shrink when few answers run out; if it does something else, it may add to the card's gain. One more arm on the same \NProb{} problems would decide its direction under the same rows.
+
+\section{Reproducibility}
+Every number in this note is a macro written by \texttt{node} \path{tools/paper-numbers/self-rewriting.js} from two records in the cert-machine repository: \path{certs/qwen-self-rewriting-stage3.json} and \path{certs/qwen-self-rewriting-stage1.json}. The script recounts the split of Table~\ref{tab:split} and refuses to run if it disagrees with the record. A planted answer must be caught, and it is.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \texttt{python3 -I tools/qwen-stage3-check.py --check} re-derives the Stage~3 record from the run folder \path{corpus/qwen-self-rewriting/runs/stage3/}\texttt{\PodId}, which holds all \NAns{} answers with every token. It regrades them with both graders and recomputes every exact $p$.
+\item The pre-registration is \path{notes/qwen-self-rewriting-stage3-preregistration-2026-11-26.md}. The record pins its sealed bytes by sha256; amendment S3-A3 and the notes on the run follow them.
+\item The web page \path{reports/self-rewriting.html} is built from the same records by \texttt{node} \path{tools/build-report-self-rewriting.js}, which computes the same split with the same gate.
+\item This note: \texttt{node tools/build-paper-tex.js self-rewriting}.
+\end{itemize}
+The paper, its method and its edit are the work of its authors. The rebuild of the edit, the run, the graders and the record are mine. I did this work with Claude (Anthropic), which wrote the code, the run and the record under my direction. I sent the results to the authors before publishing them. This note is not peer-reviewed, and no one else has re-run it.
+
+\begin{thebibliography}{5}\small
+\bibitem{fan} J. Fan, N. He, C. Yang, A. Mao, X. Zhu, C. Cheng, K. Liang, S. Shen, Z. Li, R. Guo and G. Liu. \href{https://arxiv.org/abs/2611.21885v2}{Language Models Can Rewrite Their Own Weights}. arXiv:2611.21885 v2, November 2026.
+\bibitem{qwen} Qwen Team. \href{https://huggingface.co/Qwen/Qwen3.5-27B}{Qwen3.5-27B}, model card and weights, Hugging Face, revision \texttt{\ModelCommit}.
+\bibitem{deepscaler} M. Luo, S. Tan, J. Wong, X. Shi, W. Y. Tang, M. Roongta, C. Cai, J. Luo, L. E. Li, R. A. Popa and I. Stoica. DeepScaleR: Surpassing O1-Preview with a 1.5B Model by Scaling RL. 2025. Dataset: \href{https://huggingface.co/datasets/agentica-org/DeepScaleR-Preview-Dataset}{agentica-org/DeepScaleR-Preview-Dataset}.
+\bibitem{vllm} W. Kwon, Z. Li, S. Zhuang, Y. Sheng, L. Zheng, C. H. Yu, J. Gonzalez, H. Zhang and I. Stoica. \href{https://doi.org/10.1145/3600006.3613165}{Efficient Memory Management for Large Language Model Serving with PagedAttention}. SOSP 2023, 611--626.
+\bibitem{mathverify} Hugging Face. \href{https://github.com/huggingface/Math-Verify}{Math-Verify}, version \MVVersion.
+\end{thebibliography}
+\end{document}

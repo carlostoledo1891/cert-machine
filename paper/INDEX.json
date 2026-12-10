@@ -46,6 +46,21 @@
  ],
  "papers": [
   {
+   "name": "self-rewriting",
+   "group": "evaluation",
+   "title": "A self-edit that lets a model finish: a re-run of one claim of \u201cLanguage Models Can Rewrite Their Own Weights\u201d",
+   "desc": "Qwen3.5-27B's eighth-session edit to its own weights, rebuilt from the paper's description and re-run on 490 problems of our own draw with two exact graders: the gain is certified, and split problem by problem it is, on the strict count, entirely answers that no longer run out of tokens; the model card's settings with no edit gain 4.6 times as much.",
+   "status": "research draft v1.0 · 2026-12-10 · not peer-reviewed",
+   "form": "article",
+   "venue": null,
+   "report": "/reports/self-rewriting.html",
+   "tex": "paper/tex/self-rewriting.tex",
+   "records": [
+    "certs/qwen-self-rewriting-stage3.json",
+    "certs/qwen-self-rewriting-stage1.json"
+   ]
+  },
+  {
    "name": "repair-record",
    "group": "evaluation",
    "title": "Identifiability of selective repair from partial audit records",
