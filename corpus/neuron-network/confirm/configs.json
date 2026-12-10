@@ -1,0 +1,31 @@
+{
+ "written": "2026-12-10T23:44:25Z",
+ "source": "pilot/out/attempt-1/selection.json",
+ "source_sha256": "29513cee83cdfdc1fb7e442108cbcf7fbbc9952c185cd96483330d11b61e6dec",
+ "configs": {
+  "H-BAND": {
+   "config": "lr=0.01,tau=0.25,init=default",
+   "lr": 0.01,
+   "tau": 0.25,
+   "scale": 1.0,
+   "init": "default",
+   "step_budget": 2330
+  },
+  "H-STEP": {
+   "config": "lr=0.01,tau=0.1,init=calibrated",
+   "lr": 0.01,
+   "tau": 0.1,
+   "scale": 1.0,
+   "init": "calibrated",
+   "step_budget": 2000
+  },
+  "RELU": {
+   "config": "lr=0.003,scale=0.5",
+   "lr": 0.003,
+   "tau": null,
+   "scale": 0.5,
+   "init": "default",
+   "step_budget": 4000
+  }
+ }
+}

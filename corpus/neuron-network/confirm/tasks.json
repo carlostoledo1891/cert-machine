@@ -1,0 +1,47 @@
+{
+ "written": "2026-12-10T23:44:25Z",
+ "tasks": {
+  "parity4": {
+   "n": 4,
+   "rows": 16,
+   "generator": "parity in tasks.py",
+   "row_rule": "row i: x_k = (i >> (k-1)) & 1, x1 the lowest bit",
+   "truth_table_sha256": "4d71db8a4f8815b684774041bffbd7bd822cc98b5122954af2bdac332b0bed5e"
+  },
+  "parity8": {
+   "n": 8,
+   "rows": 256,
+   "generator": "parity in tasks.py",
+   "row_rule": "row i: x_k = (i >> (k-1)) & 1, x1 the lowest bit",
+   "truth_table_sha256": "03004927b02bcefdc97ba7cb3e9e13c1288f347290ebef44c1b67d827cf123aa"
+  },
+  "parity12": {
+   "n": 12,
+   "rows": 4096,
+   "generator": "parity in tasks.py",
+   "row_rule": "row i: x_k = (i >> (k-1)) & 1, x1 the lowest bit",
+   "truth_table_sha256": "92bc26ff067aa4473544c139d1eceaab0ce909bc4a32671bc0f9baed670b9276"
+  },
+  "majority5": {
+   "n": 5,
+   "rows": 32,
+   "generator": "majority in tasks.py",
+   "row_rule": "row i: x_k = (i >> (k-1)) & 1, x1 the lowest bit",
+   "truth_table_sha256": "727981da6f4158ee3b624334ccdd4f2d68a1260b11c6000cc9c1e71db2603d87"
+  },
+  "mux6": {
+   "n": 6,
+   "rows": 64,
+   "generator": "mux6 in tasks.py",
+   "row_rule": "row i: x_k = (i >> (k-1)) & 1, x1 the lowest bit",
+   "truth_table_sha256": "6875dfe142fc24301460ecd6bca3779ef5954f9c4d3c913b5b6ab47db129bb78"
+  },
+  "mixed8": {
+   "n": 8,
+   "rows": 256,
+   "generator": "mixed8 in tasks.py",
+   "row_rule": "row i: x_k = (i >> (k-1)) & 1, x1 the lowest bit",
+   "truth_table_sha256": "21b1d7eeb1de3b9b6b74dd65900e8c676b6cbb05669feacc17f3fa13ceb1acaf"
+  }
+ }
+}
