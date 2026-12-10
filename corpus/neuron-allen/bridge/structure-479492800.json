@@ -1,0 +1,481 @@
+{
+ "file": "notes/neuron-allen-2026-12-10/data/nwb/nwb-496573484.nwb",
+ "sha256": "6e5ce4d42e821e460eecaa4b4f7b544bbe4c40b529ad262a7cc56edd52db6f4c",
+ "h5py": "3.16.0",
+ "hdf5": "2.0.0",
+ "sweeps": {
+  "40": {
+   "Sweep": {
+    "stimulus": {
+     "idx_start": 0,
+     "count": 1204001,
+     "timeseries_name": "/epochs/Sweep_40/stimulus/timeseries",
+     "data": {
+      "dtype": "float32",
+      "shape": [
+       1204001
+      ],
+      "attrs": {
+       "conversion": {
+        "type": "float64",
+        "value": 1.0
+       },
+       "resolution": {
+        "type": "float64",
+        "value": 0.0
+       },
+       "unit": {
+        "type": "bytes_",
+        "bytes": "Amps"
+       }
+      }
+     },
+     "starting_time_attrs": {
+      "rate": {
+       "type": "float64",
+       "value": 200000.0
+      },
+      "unit": {
+       "type": "bytes_",
+       "bytes": "Seconds"
+      }
+     },
+     "timeseries_attrs": {
+      "ancestry": {
+       "type": "ndarray",
+       "bytes_list": [
+        "TimeSeries",
+        "PatchClampSeries",
+        "CurrentClampStimulusSeries"
+       ]
+      },
+      "comments": {
+       "type": "str",
+       "value": ""
+      },
+      "data_link": {
+       "type": "ndarray",
+       "bytes_list": [
+        "/stimulus/presentation/Sweep_39",
+        "/stimulus/templates/C1LSFINEST150112[0]x0.7",
+        "/stimulus/presentation/Sweep_40"
+       ]
+      },
+      "description": {
+       "type": "str",
+       "value": ""
+      },
+      "help": {
+       "type": "str",
+       "value": "Stimulus current applied during current clamp recording"
+      },
+      "neurodata_type": {
+       "type": "str",
+       "value": "TimeSeries"
+      },
+      "source": {
+       "type": "str",
+       "value": ""
+      }
+     }
+    },
+    "response": {
+     "idx_start": 0,
+     "count": 1204001,
+     "timeseries_name": "/epochs/Sweep_40/response/timeseries",
+     "data": {
+      "dtype": "float32",
+      "shape": [
+       1204001
+      ],
+      "attrs": {
+       "conversion": {
+        "type": "float64",
+        "value": 1.0
+       },
+       "resolution": {
+        "type": "float64",
+        "value": 0.0
+       },
+       "unit": {
+        "type": "bytes_",
+        "bytes": "Volts"
+       }
+      }
+     },
+     "starting_time_attrs": {
+      "rate": {
+       "type": "float64",
+       "value": 200000.0
+      },
+      "unit": {
+       "type": "bytes_",
+       "bytes": "Seconds"
+      }
+     },
+     "timeseries_attrs": {
+      "ancestry": {
+       "type": "ndarray",
+       "bytes_list": [
+        "TimeSeries",
+        "PatchClampSeries",
+        "CurrentClampSeries"
+       ]
+      },
+      "comments": {
+       "type": "str",
+       "value": ""
+      },
+      "description": {
+       "type": "bytes_",
+       "bytes": "Current clamp stimulus using Long Square stimulus"
+      },
+      "help": {
+       "type": "str",
+       "value": "Voltage recorded from cell during current-clamp recording"
+      },
+      "neurodata_type": {
+       "type": "str",
+       "value": "TimeSeries"
+      },
+      "source": {
+       "type": "str",
+       "value": ""
+      }
+     }
+    }
+   },
+   "Experiment": {
+    "stimulus": {
+     "idx_start": 150000,
+     "count": 1054001
+    },
+    "response": {
+     "idx_start": 150000,
+     "count": 1054001
+    }
+   },
+   "analysis_spike_times_present": true,
+   "analysis_aibs_spike_times_present": false
+  },
+  "31": {
+   "Sweep": {
+    "stimulus": {
+     "idx_start": 0,
+     "count": 1604001,
+     "timeseries_name": "/epochs/Sweep_31/stimulus/timeseries",
+     "data": {
+      "dtype": "float32",
+      "shape": [
+       1604001
+      ],
+      "attrs": {
+       "conversion": {
+        "type": "float64",
+        "value": 1.0
+       },
+       "resolution": {
+        "type": "float64",
+        "value": 0.0
+       },
+       "unit": {
+        "type": "bytes_",
+        "bytes": "Amps"
+       }
+      }
+     },
+     "starting_time_attrs": {
+      "rate": {
+       "type": "float64",
+       "value": 200000.0
+      },
+      "unit": {
+       "type": "bytes_",
+       "bytes": "Seconds"
+      }
+     },
+     "timeseries_attrs": {
+      "ancestry": {
+       "type": "ndarray",
+       "bytes_list": [
+        "TimeSeries",
+        "PatchClampSeries",
+        "CurrentClampStimulusSeries"
+       ]
+      },
+      "comments": {
+       "type": "str",
+       "value": ""
+      },
+      "data_link": {
+       "type": "ndarray",
+       "bytes_list": [
+        "/stimulus/presentation/Sweep_31",
+        "/stimulus/templates/C1LSCOARSE150216[9]x1"
+       ]
+      },
+      "description": {
+       "type": "str",
+       "value": ""
+      },
+      "help": {
+       "type": "str",
+       "value": "Stimulus current applied during current clamp recording"
+      },
+      "neurodata_type": {
+       "type": "str",
+       "value": "TimeSeries"
+      },
+      "source": {
+       "type": "str",
+       "value": ""
+      }
+     }
+    },
+    "response": {
+     "idx_start": 0,
+     "count": 1604001,
+     "timeseries_name": "/epochs/Sweep_31/response/timeseries",
+     "data": {
+      "dtype": "float32",
+      "shape": [
+       1604001
+      ],
+      "attrs": {
+       "conversion": {
+        "type": "float64",
+        "value": 1.0
+       },
+       "resolution": {
+        "type": "float64",
+        "value": 0.0
+       },
+       "unit": {
+        "type": "bytes_",
+        "bytes": "Volts"
+       }
+      }
+     },
+     "starting_time_attrs": {
+      "rate": {
+       "type": "float64",
+       "value": 200000.0
+      },
+      "unit": {
+       "type": "bytes_",
+       "bytes": "Seconds"
+      }
+     },
+     "timeseries_attrs": {
+      "ancestry": {
+       "type": "ndarray",
+       "bytes_list": [
+        "TimeSeries",
+        "PatchClampSeries",
+        "CurrentClampSeries"
+       ]
+      },
+      "comments": {
+       "type": "str",
+       "value": ""
+      },
+      "description": {
+       "type": "bytes_",
+       "bytes": "Current clamp stimulus using Long Square stimulus"
+      },
+      "help": {
+       "type": "str",
+       "value": "Voltage recorded from cell during current-clamp recording"
+      },
+      "neurodata_type": {
+       "type": "str",
+       "value": "TimeSeries"
+      },
+      "source": {
+       "type": "str",
+       "value": ""
+      }
+     }
+    }
+   },
+   "Experiment": {
+    "stimulus": {
+     "idx_start": 150000,
+     "count": 1454001
+    },
+    "response": {
+     "idx_start": 150000,
+     "count": 1454001
+    }
+   },
+   "analysis_spike_times_present": true,
+   "analysis_aibs_spike_times_present": false
+  },
+  "38": {
+   "Sweep": {
+    "stimulus": {
+     "idx_start": 0,
+     "count": 1604001,
+     "timeseries_name": "/epochs/Sweep_38/stimulus/timeseries",
+     "data": {
+      "dtype": "float32",
+      "shape": [
+       1604001
+      ],
+      "attrs": {
+       "conversion": {
+        "type": "float64",
+        "value": 1.0
+       },
+       "resolution": {
+        "type": "float64",
+        "value": 0.0
+       },
+       "unit": {
+        "type": "bytes_",
+        "bytes": "Amps"
+       }
+      }
+     },
+     "starting_time_attrs": {
+      "rate": {
+       "type": "float64",
+       "value": 200000.0
+      },
+      "unit": {
+       "type": "bytes_",
+       "bytes": "Seconds"
+      }
+     },
+     "timeseries_attrs": {
+      "ancestry": {
+       "type": "ndarray",
+       "bytes_list": [
+        "TimeSeries",
+        "PatchClampSeries",
+        "CurrentClampStimulusSeries"
+       ]
+      },
+      "comments": {
+       "type": "str",
+       "value": ""
+      },
+      "data_link": {
+       "type": "ndarray",
+       "bytes_list": [
+        "/stimulus/presentation/Sweep_38",
+        "/stimulus/templates/C1LSCOARSE150216[16]x1"
+       ]
+      },
+      "description": {
+       "type": "str",
+       "value": ""
+      },
+      "help": {
+       "type": "str",
+       "value": "Stimulus current applied during current clamp recording"
+      },
+      "neurodata_type": {
+       "type": "str",
+       "value": "TimeSeries"
+      },
+      "source": {
+       "type": "str",
+       "value": ""
+      }
+     }
+    },
+    "response": {
+     "idx_start": 0,
+     "count": 1604001,
+     "timeseries_name": "/epochs/Sweep_38/response/timeseries",
+     "data": {
+      "dtype": "float32",
+      "shape": [
+       1604001
+      ],
+      "attrs": {
+       "conversion": {
+        "type": "float64",
+        "value": 1.0
+       },
+       "resolution": {
+        "type": "float64",
+        "value": 0.0
+       },
+       "unit": {
+        "type": "bytes_",
+        "bytes": "Volts"
+       }
+      }
+     },
+     "starting_time_attrs": {
+      "rate": {
+       "type": "float64",
+       "value": 200000.0
+      },
+      "unit": {
+       "type": "bytes_",
+       "bytes": "Seconds"
+      }
+     },
+     "timeseries_attrs": {
+      "ancestry": {
+       "type": "ndarray",
+       "bytes_list": [
+        "TimeSeries",
+        "PatchClampSeries",
+        "CurrentClampSeries"
+       ]
+      },
+      "comments": {
+       "type": "str",
+       "value": ""
+      },
+      "description": {
+       "type": "bytes_",
+       "bytes": "Current clamp stimulus using Long Square stimulus"
+      },
+      "help": {
+       "type": "str",
+       "value": "Voltage recorded from cell during current-clamp recording"
+      },
+      "neurodata_type": {
+       "type": "str",
+       "value": "TimeSeries"
+      },
+      "source": {
+       "type": "str",
+       "value": ""
+      }
+     }
+    }
+   },
+   "Experiment": {
+    "stimulus": {
+     "idx_start": 150000,
+     "count": 1454001
+    },
+    "response": {
+     "idx_start": 150000,
+     "count": 1454001
+    }
+   },
+   "analysis_spike_times_present": true,
+   "analysis_aibs_spike_times_present": false
+  }
+ },
+ "generated_by": {
+  "dtype": "|S9",
+  "shape": [
+   4
+  ],
+  "element_type": "bytes_",
+  "values": [
+   "pipeline",
+   "IVSCC",
+   "version",
+   "1.0"
+  ]
+ }
+}

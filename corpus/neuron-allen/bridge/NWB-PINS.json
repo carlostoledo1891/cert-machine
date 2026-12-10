@@ -1,0 +1,574 @@
+{
+ "what": "Pins for the outcome-blind preflight of the raw-data bridge (notes/neuron-next-2026-12-10/raw-bridge/PREREG-4.draft.md). Allen Institute files are not in this repository (non-commercial terms: linked, not republished); the API responses below were written to notes/neuron-allen-2026-12-10/data/nwb/ (git-ignored).",
+ "written": "2026-12-10T23:13:17Z",
+ "writtenNote": "date -u read in the command that wrote this file",
+ "selectionTool": {
+  "file": "notes/neuron-next-2026-12-10/raw-bridge/select_sweeps.py",
+  "sha256": "89fcef6fa6b3fc8c18092341baabb3f734974baace149d119df3bc54fabcd56f"
+ },
+ "selectionOutputs": {
+  "nonseparating": {
+   "file": "notes/neuron-next-2026-12-10/raw-bridge/selection-nonseparating.json",
+   "sha256": "8205e6211c76983e0b51c6e04fad15814d19f4ee59d9af06ee89a33fec7a1b0f"
+  },
+  "separating": {
+   "file": "notes/neuron-next-2026-12-10/raw-bridge/selection-separating.json",
+   "sha256": "2f2c7582cb1ab17453ba12b798c3c6a5d3863359b7f3dd58e6b32d6db6315206"
+  }
+ },
+ "dataPins": {
+  "file": "corpus/neuron-allen/DATA-PINS.json",
+  "sha256": "d2aa85ae4cd9830c31c76d10d0d367fae81f6da829a099607d8a35ec9f55328e"
+ },
+ "lookupTool": {
+  "file": "notes/neuron-next-2026-12-10/raw-bridge/nwb_urls.py",
+  "sha256": "406376ee7bda69263d400ab8cc067827919e4f221390b05eb23281b6feb24095"
+ },
+ "lookupOutput": {
+  "file": "notes/neuron-next-2026-12-10/raw-bridge/nwb-lookup.json",
+  "sha256": "f345cec410c22db2cb4c54e9c6eb0bce81189eeec1f53c6d4af31b21be740787"
+ },
+ "fetchLog": {
+  "file": "notes/neuron-allen-2026-12-10/data/nwb/FETCH-LOG.txt",
+  "sha256": "2b4f33e7ebfc01aa8f00d5e654a8da665ed916815bed6d2fdde863da4c2c024d",
+  "lines": 24
+ },
+ "selected": [
+  {
+   "specimen_id": 488386504,
+   "model_id": 500862514,
+   "species": "human",
+   "dataPinsIndex": 0,
+   "window": {
+    "start_s": "51/50",
+    "duration_s": "49999/50000",
+    "sweeps_in_window": 25,
+    "long_square_sweeps": 25
+   },
+   "nonseparating_in_window": true,
+   "null": {
+    "sweep_number": 43,
+    "stimulus_amplitude_pA": "129.99999687846",
+    "stimulus_start_s": "1.02",
+    "stimulus_duration_s": "0.99998",
+    "recorded_num_spikes": null,
+    "stimulus_units_label": "Amps"
+   },
+   "onset": {
+    "sweep_number": 35,
+    "stimulus_amplitude_pA": "129.99999687846",
+    "stimulus_start_s": "1.02",
+    "stimulus_duration_s": "0.99998",
+    "recorded_num_spikes": 2,
+    "stimulus_units_label": "Amps"
+   },
+   "clear": {
+    "sweep_number": 42,
+    "stimulus_amplitude_pA": "269.999994584325",
+    "stimulus_start_s": "1.02",
+    "stimulus_duration_s": "0.99998",
+    "recorded_num_spikes": 64,
+    "stimulus_units_label": "Amps"
+   },
+   "sweepsFile": {
+    "file": "sweeps-488386504.json",
+    "sha256": "a9a19b93043cea4464e82a50223e3ee1d9fa3584456dd2b78f453d1b2b53a644"
+   },
+   "ephysSweeps": {
+    "sha256": "681d75de76868d36f89e0f2fa0c397bc91da8ddf0272844b3d33ac63664fde04",
+    "url": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::EphysSweep,rma::criteria,%5Bspecimen_id$eq488386504%5D,rma::options%5Bnum_rows$eqall%5D",
+    "fetched": "2026-12-10T04:43:00Z"
+   },
+   "config": {
+    "sha256": "f0cb43bb308c01542f01f4ee8f631a3e6b28db9381bf38b04bea75641c6da108",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/501139400",
+    "fetched": "2026-12-10T04:04:12Z"
+   },
+   "nwb": {
+    "specimen_id": 488386504,
+    "donor_id": 486909083,
+    "ephys_result_id": 488386502,
+    "ephys_result_failed": false,
+    "well_known_file_id": 618225494,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/618225494",
+    "path_on_server": "/external/humancelltypes/prod4/Ephys_Roi_Result_488386502/488386502_ephys.nwb",
+    "filename": "488386502_ephys.nwb",
+    "bytes_by_HEAD": 30115253,
+    "last_modified_by_HEAD": "Fri, 08 Sep 2017 21:42:28 GMT",
+    "etag_by_HEAD": "\"558b47412a9d2\"",
+    "head_time": "2026-12-10T23:09:59Z",
+    "sha256": "f68947f5ca1899ec69075c7ce3c6ee7629366d2d7947386d5bcf734cc098fef5",
+    "fetched": "2026-12-10T23:28:37Z",
+    "local_path": "notes/neuron-allen-2026-12-10/data/nwb/nwb-618225494.nwb",
+    "apiQuery": {
+     "url": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::Specimen,rma::criteria,%5Bid$eq488386504%5D,ephys_result(well_known_files(well_known_file_type%5Bname$eqNWBDownload%5D)),rma::include,ephys_result(well_known_files(well_known_file_type)),rma::options%5Bnum_rows$eqall%5D",
+     "fetched": "2026-12-10T23:09:58Z",
+     "http": 200,
+     "file": "raw/specimen-nwb-488386504.json",
+     "sha256": "370539b7230bafb227bb73023923b9c4cf2a738f1eea92a177e3a3442cf1187f",
+     "bytes": 1087
+    },
+    "bytes": 30115253,
+    "fetchCompleted": "2026-12-10T23:29:03Z",
+    "fetchRecord": "notes/neuron-allen-2026-12-10/data/nwb/NWB-SHA256.txt (date -u before and after curl, in the same command as the hash)"
+   }
+  },
+  {
+   "specimen_id": 479492800,
+   "model_id": 480068523,
+   "species": "mouse",
+   "dataPinsIndex": 177,
+   "window": {
+    "start_s": "51/50",
+    "duration_s": "199999/200000",
+    "sweeps_in_window": 21,
+    "long_square_sweeps": 21
+   },
+   "nonseparating_in_window": true,
+   "null": {
+    "sweep_number": 40,
+    "stimulus_amplitude_pA": "69.9999988529321",
+    "stimulus_start_s": "1.02",
+    "stimulus_duration_s": "0.999995",
+    "recorded_num_spikes": null,
+    "stimulus_units_label": "Amps"
+   },
+   "onset": {
+    "sweep_number": 31,
+    "stimulus_amplitude_pA": "69.9999988529321",
+    "stimulus_start_s": "1.02",
+    "stimulus_duration_s": "0.999995",
+    "recorded_num_spikes": 4,
+    "stimulus_units_label": "Amps"
+   },
+   "clear": {
+    "sweep_number": 38,
+    "stimulus_amplitude_pA": "209.999989619902",
+    "stimulus_start_s": "1.02",
+    "stimulus_duration_s": "0.999995",
+    "recorded_num_spikes": 22,
+    "stimulus_units_label": "Amps"
+   },
+   "sweepsFile": {
+    "file": "sweeps-479492800.json",
+    "sha256": "c82e06d75c720846e01fe619ac93469fca54fe08bfd5dd4e6f3434e336185fd8"
+   },
+   "ephysSweeps": {
+    "sha256": "0509cf46adca4d97ebc957e537b0409498a1907d0dcbf1cec0209bbdc15ce802",
+    "url": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::EphysSweep,rma::criteria,%5Bspecimen_id$eq479492800%5D,rma::options%5Bnum_rows$eqall%5D",
+    "fetched": "2026-12-10T04:38:56Z"
+   },
+   "config": {
+    "sha256": "736b2062ebe1b5737b386f17040f1c58fb058bb86513a09c11499818d51ef4d1",
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/497541571",
+    "fetched": "2026-12-10T04:09:50Z"
+   },
+   "nwb": {
+    "specimen_id": 479492800,
+    "donor_id": 478728077,
+    "ephys_result_id": 479492798,
+    "ephys_result_failed": false,
+    "well_known_file_id": 496573484,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/496573484",
+    "path_on_server": "/external/mousecelltypes/prod408/Ephys_Specimen_Roi_plan_479492798/479492798_ephys.nwb",
+    "filename": "479492798_ephys.nwb",
+    "bytes_by_HEAD": 110916346,
+    "last_modified_by_HEAD": "Tue, 07 Feb 2017 02:29:34 GMT",
+    "etag_by_HEAD": "\"547e784c3df80\"",
+    "head_time": "2026-12-10T23:10:09Z",
+    "sha256": "6e5ce4d42e821e460eecaa4b4f7b544bbe4c40b529ad262a7cc56edd52db6f4c",
+    "fetched": "2026-12-10T23:29:04Z",
+    "local_path": "notes/neuron-allen-2026-12-10/data/nwb/nwb-496573484.nwb",
+    "apiQuery": {
+     "url": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::Specimen,rma::criteria,%5Bid$eq479492800%5D,ephys_result(well_known_files(well_known_file_type%5Bname$eqNWBDownload%5D)),rma::include,ephys_result(well_known_files(well_known_file_type)),rma::options%5Bnum_rows$eqall%5D",
+     "fetched": "2026-12-10T23:10:08Z",
+     "http": 200,
+     "file": "raw/specimen-nwb-479492800.json",
+     "sha256": "9f5a240dab94d923ffbe0f83567d3d380e46ee85bd4c809d157e5a37540fdade",
+     "bytes": 1107
+    },
+    "bytes": 110916346,
+    "fetchCompleted": "2026-12-10T23:29:13Z",
+    "fetchRecord": "notes/neuron-allen-2026-12-10/data/nwb/NWB-SHA256.txt (date -u before and after curl, in the same command as the hash)"
+   }
+  }
+ ],
+ "replacements": {
+  "rule": "if a selected specimen's NWB cannot be fetched, hashed or opened, or a declared object path is absent, the next specimen of the same species in the same list is used, and the skip is recorded",
+  "nonseparating": {
+   "human": [
+    488386504,
+    488400343,
+    508400236
+   ],
+   "mouse": [
+    479492800,
+    479721491,
+    479722622
+   ]
+  },
+  "separatingVariant": {
+   "human": [
+    488701127,
+    488400701,
+    488392806
+   ],
+   "mouse": [
+    479225294,
+    479179020,
+    479150681
+   ]
+  },
+  "nwb": {
+   "488400343": {
+    "specimen_id": 488400343,
+    "donor_id": 487502058,
+    "ephys_result_id": 488400341,
+    "ephys_result_failed": false,
+    "well_known_file_id": 618225955,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/618225955",
+    "path_on_server": "/external/humancelltypes/prod4/Ephys_Roi_Result_488400341/488400341_ephys.nwb",
+    "filename": "488400341_ephys.nwb",
+    "bytes_by_HEAD": 44907971,
+    "last_modified_by_HEAD": "Mon, 02 Apr 2018 21:38:53 GMT",
+    "etag_by_HEAD": "\"568e46a9b64ab\"",
+    "head_time": "2026-12-10T23:10:13Z",
+    "sha256": null,
+    "fetched": null,
+    "local_path": null,
+    "not_downloaded_because": "h5py is not installed on this Mac (no Python here has it); the brief says stop at the URLs in that case. Download and hash before the seal: the sha256 goes here and into PREREG-4 before any array is read.",
+    "apiQuery": {
+     "url": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::Specimen,rma::criteria,%5Bid$eq488400343%5D,ephys_result(well_known_files(well_known_file_type%5Bname$eqNWBDownload%5D)),rma::include,ephys_result(well_known_files(well_known_file_type)),rma::options%5Bnum_rows$eqall%5D",
+     "fetched": "2026-12-10T23:10:11Z",
+     "http": 200,
+     "file": "raw/specimen-nwb-488400343.json",
+     "sha256": "a3ec13ff4fe5db55ff947729258ceb0c245c6163a4adbd30deb8a72b35a5cf86",
+     "bytes": 1088
+    }
+   },
+   "508400236": {
+    "specimen_id": 508400236,
+    "donor_id": 504921484,
+    "ephys_result_id": 508400234,
+    "ephys_result_failed": false,
+    "well_known_file_id": 616978670,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/616978670",
+    "path_on_server": "/external/humancelltypes/prod18/Ephys_Roi_Result_508400234/508400234_ephys.nwb",
+    "filename": "508400234_ephys.nwb",
+    "bytes_by_HEAD": 37457511,
+    "last_modified_by_HEAD": "Fri, 08 Sep 2017 21:38:41 GMT",
+    "etag_by_HEAD": "\"558b46688949c\"",
+    "head_time": "2026-12-10T23:10:16Z",
+    "sha256": null,
+    "fetched": null,
+    "local_path": null,
+    "not_downloaded_because": "h5py is not installed on this Mac (no Python here has it); the brief says stop at the URLs in that case. Download and hash before the seal: the sha256 goes here and into PREREG-4 before any array is read.",
+    "apiQuery": {
+     "url": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::Specimen,rma::criteria,%5Bid$eq508400236%5D,ephys_result(well_known_files(well_known_file_type%5Bname$eqNWBDownload%5D)),rma::include,ephys_result(well_known_files(well_known_file_type)),rma::options%5Bnum_rows$eqall%5D",
+     "fetched": "2026-12-10T23:10:14Z",
+     "http": 200,
+     "file": "raw/specimen-nwb-508400236.json",
+     "sha256": "ce15a930d8288fd4e411b0fe1416615f6d22eaab4cced420f28272c49e2bf2c5",
+     "bytes": 1088
+    }
+   },
+   "479721491": {
+    "specimen_id": 479721491,
+    "donor_id": 478595246,
+    "ephys_result_id": 479721489,
+    "ephys_result_failed": false,
+    "well_known_file_id": 491202867,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491202867",
+    "path_on_server": "/external/mousecelltypes/prod409/Ephys_Specimen_Roi_plan_479721489/479721489_ephys.nwb",
+    "filename": "479721489_ephys.nwb",
+    "bytes_by_HEAD": 111677639,
+    "last_modified_by_HEAD": "Tue, 07 Feb 2017 02:36:34 GMT",
+    "etag_by_HEAD": "\"547e79dcc9080\"",
+    "head_time": "2026-12-10T23:10:24Z",
+    "sha256": null,
+    "fetched": null,
+    "local_path": null,
+    "not_downloaded_because": "h5py is not installed on this Mac (no Python here has it); the brief says stop at the URLs in that case. Download and hash before the seal: the sha256 goes here and into PREREG-4 before any array is read.",
+    "apiQuery": {
+     "url": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::Specimen,rma::criteria,%5Bid$eq479721491%5D,ephys_result(well_known_files(well_known_file_type%5Bname$eqNWBDownload%5D)),rma::include,ephys_result(well_known_files(well_known_file_type)),rma::options%5Bnum_rows$eqall%5D",
+     "fetched": "2026-12-10T23:10:22Z",
+     "http": 200,
+     "file": "raw/specimen-nwb-479721491.json",
+     "sha256": "aa470e9a7f7314e1e439e52aae7475cad6a7827b02ed1349f00af18afc0ab3aa",
+     "bytes": 1106
+    }
+   },
+   "479722622": {
+    "specimen_id": 479722622,
+    "donor_id": 478595246,
+    "ephys_result_id": 479722620,
+    "ephys_result_failed": false,
+    "well_known_file_id": 491202941,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491202941",
+    "path_on_server": "/external/mousecelltypes/prod409/Ephys_Specimen_Roi_plan_479722620/479722620_ephys.nwb",
+    "filename": "479722620_ephys.nwb",
+    "bytes_by_HEAD": 86239742,
+    "last_modified_by_HEAD": "Tue, 07 Feb 2017 02:36:27 GMT",
+    "etag_by_HEAD": "\"547e79d61c0c0\"",
+    "head_time": "2026-12-10T23:10:27Z",
+    "sha256": null,
+    "fetched": null,
+    "local_path": null,
+    "not_downloaded_because": "h5py is not installed on this Mac (no Python here has it); the brief says stop at the URLs in that case. Download and hash before the seal: the sha256 goes here and into PREREG-4 before any array is read.",
+    "apiQuery": {
+     "url": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::Specimen,rma::criteria,%5Bid$eq479722622%5D,ephys_result(well_known_files(well_known_file_type%5Bname$eqNWBDownload%5D)),rma::include,ephys_result(well_known_files(well_known_file_type)),rma::options%5Bnum_rows$eqall%5D",
+     "fetched": "2026-12-10T23:10:25Z",
+     "http": 200,
+     "file": "raw/specimen-nwb-479722622.json",
+     "sha256": "fa3f9121a3edc4ca608f0493074d206b6804738c093b42c7ed1783b92faed838",
+     "bytes": 1105
+    }
+   },
+   "488701127": {
+    "specimen_id": 488701127,
+    "donor_id": 487505044,
+    "ephys_result_id": 488701125,
+    "ephys_result_failed": false,
+    "well_known_file_id": 616978650,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/616978650",
+    "path_on_server": "/external/humancelltypes/prod4/Ephys_Roi_Result_488701125/488701125_ephys.nwb",
+    "filename": "488701125_ephys.nwb",
+    "bytes_by_HEAD": 27559872,
+    "last_modified_by_HEAD": "Fri, 08 Sep 2017 21:41:35 GMT",
+    "etag_by_HEAD": "\"558b470e7833e\"",
+    "head_time": "2026-12-10T23:10:30Z",
+    "sha256": null,
+    "fetched": null,
+    "local_path": null,
+    "not_downloaded_because": "h5py is not installed on this Mac (no Python here has it); the brief says stop at the URLs in that case. Download and hash before the seal: the sha256 goes here and into PREREG-4 before any array is read.",
+    "apiQuery": {
+     "url": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::Specimen,rma::criteria,%5Bid$eq488701127%5D,ephys_result(well_known_files(well_known_file_type%5Bname$eqNWBDownload%5D)),rma::include,ephys_result(well_known_files(well_known_file_type)),rma::options%5Bnum_rows$eqall%5D",
+     "fetched": "2026-12-10T23:10:28Z",
+     "http": 200,
+     "file": "raw/specimen-nwb-488701127.json",
+     "sha256": "f5124a8e5199a7f920d6693446d2b70f68844aacb8f1e7191e1a000e04879de0",
+     "bytes": 1086
+    }
+   },
+   "488400701": {
+    "specimen_id": 488400701,
+    "donor_id": 487502058,
+    "ephys_result_id": 488400698,
+    "ephys_result_failed": false,
+    "well_known_file_id": 618226571,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/618226571",
+    "path_on_server": "/external/humancelltypes/prod4/Ephys_Roi_Result_488400698/488400698_ephys.nwb",
+    "filename": "488400698_ephys.nwb",
+    "bytes_by_HEAD": 57619698,
+    "last_modified_by_HEAD": "Fri, 08 Sep 2017 21:42:59 GMT",
+    "etag_by_HEAD": "\"558b475ee5b80\"",
+    "head_time": "2026-12-10T23:10:33Z",
+    "sha256": null,
+    "fetched": null,
+    "local_path": null,
+    "not_downloaded_because": "h5py is not installed on this Mac (no Python here has it); the brief says stop at the URLs in that case. Download and hash before the seal: the sha256 goes here and into PREREG-4 before any array is read.",
+    "apiQuery": {
+     "url": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::Specimen,rma::criteria,%5Bid$eq488400701%5D,ephys_result(well_known_files(well_known_file_type%5Bname$eqNWBDownload%5D)),rma::include,ephys_result(well_known_files(well_known_file_type)),rma::options%5Bnum_rows$eqall%5D",
+     "fetched": "2026-12-10T23:10:31Z",
+     "http": 200,
+     "file": "raw/specimen-nwb-488400701.json",
+     "sha256": "760c1830e45c20506c2ff27e153338c780d7ab60987b7f8acab1b7bec4cc7c50",
+     "bytes": 1088
+    }
+   },
+   "488392806": {
+    "specimen_id": 488392806,
+    "donor_id": 487502058,
+    "ephys_result_id": 488392804,
+    "ephys_result_failed": false,
+    "well_known_file_id": 616980129,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/616980129",
+    "path_on_server": "/external/humancelltypes/prod4/Ephys_Roi_Result_488392804/488392804_ephys.nwb",
+    "filename": "488392804_ephys.nwb",
+    "bytes_by_HEAD": 68947160,
+    "last_modified_by_HEAD": "Fri, 08 Sep 2017 21:43:19 GMT",
+    "etag_by_HEAD": "\"558b477224ff0\"",
+    "head_time": "2026-12-10T23:10:36Z",
+    "sha256": null,
+    "fetched": null,
+    "local_path": null,
+    "not_downloaded_because": "h5py is not installed on this Mac (no Python here has it); the brief says stop at the URLs in that case. Download and hash before the seal: the sha256 goes here and into PREREG-4 before any array is read.",
+    "apiQuery": {
+     "url": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::Specimen,rma::criteria,%5Bid$eq488392806%5D,ephys_result(well_known_files(well_known_file_type%5Bname$eqNWBDownload%5D)),rma::include,ephys_result(well_known_files(well_known_file_type)),rma::options%5Bnum_rows$eqall%5D",
+     "fetched": "2026-12-10T23:10:34Z",
+     "http": 200,
+     "file": "raw/specimen-nwb-488392806.json",
+     "sha256": "ae2c0625b71c3d3f531102f45d4b6cfc75b7c88d32a8960c529db257c80014e0",
+     "bytes": 1088
+    }
+   },
+   "479225294": {
+    "specimen_id": 479225294,
+    "donor_id": 478593996,
+    "ephys_result_id": 479225292,
+    "ephys_result_failed": false,
+    "well_known_file_id": 491198544,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491198544",
+    "path_on_server": "/external/mousecelltypes/prod399/Ephys_Specimen_Roi_plan_479225292/479225292_ephys.nwb",
+    "filename": "479225292_ephys.nwb",
+    "bytes_by_HEAD": 86997242,
+    "last_modified_by_HEAD": "Tue, 07 Feb 2017 02:24:27 GMT",
+    "etag_by_HEAD": "\"547e772776cc0\"",
+    "head_time": "2026-12-10T23:10:39Z",
+    "sha256": null,
+    "fetched": null,
+    "local_path": null,
+    "not_downloaded_because": "h5py is not installed on this Mac (no Python here has it); the brief says stop at the URLs in that case. Download and hash before the seal: the sha256 goes here and into PREREG-4 before any array is read.",
+    "apiQuery": {
+     "url": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::Specimen,rma::criteria,%5Bid$eq479225294%5D,ephys_result(well_known_files(well_known_file_type%5Bname$eqNWBDownload%5D)),rma::include,ephys_result(well_known_files(well_known_file_type)),rma::options%5Bnum_rows$eqall%5D",
+     "fetched": "2026-12-10T23:10:37Z",
+     "http": 200,
+     "file": "raw/specimen-nwb-479225294.json",
+     "sha256": "3bd1e9342edd8e745bc599b45e3acfd43819c1134755a1118a2e0faa854fdf47",
+     "bytes": 1108
+    }
+   },
+   "479179020": {
+    "specimen_id": 479179020,
+    "donor_id": 478593996,
+    "ephys_result_id": 479179018,
+    "ephys_result_failed": false,
+    "well_known_file_id": 491198560,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491198560",
+    "path_on_server": "/external/mousecelltypes/prod399/Ephys_Specimen_Roi_plan_479179018/479179018_ephys.nwb",
+    "filename": "479179018_ephys.nwb",
+    "bytes_by_HEAD": 91638665,
+    "last_modified_by_HEAD": "Tue, 07 Feb 2017 02:28:02 GMT",
+    "etag_by_HEAD": "\"547e77f481080\"",
+    "head_time": "2026-12-10T23:10:45Z",
+    "sha256": null,
+    "fetched": null,
+    "local_path": null,
+    "not_downloaded_because": "h5py is not installed on this Mac (no Python here has it); the brief says stop at the URLs in that case. Download and hash before the seal: the sha256 goes here and into PREREG-4 before any array is read.",
+    "apiQuery": {
+     "url": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::Specimen,rma::criteria,%5Bid$eq479179020%5D,ephys_result(well_known_files(well_known_file_type%5Bname$eqNWBDownload%5D)),rma::include,ephys_result(well_known_files(well_known_file_type)),rma::options%5Bnum_rows$eqall%5D",
+     "fetched": "2026-12-10T23:10:43Z",
+     "http": 200,
+     "file": "raw/specimen-nwb-479179020.json",
+     "sha256": "1e5a2c7f52af81c0ea16d81083209e87d09976658d48f36571e9dd1b1234a669",
+     "bytes": 1107
+    }
+   },
+   "479150681": {
+    "specimen_id": 479150681,
+    "donor_id": 478728065,
+    "ephys_result_id": 479150679,
+    "ephys_result_failed": false,
+    "well_known_file_id": 491202506,
+    "url": "https://api.brain-map.org/api/v2/well_known_file_download/491202506",
+    "path_on_server": "/external/mousecelltypes/prod398/Ephys_Specimen_Roi_plan_479150679/479150679_ephys.nwb",
+    "filename": "479150679_ephys.nwb",
+    "bytes_by_HEAD": 48469130,
+    "last_modified_by_HEAD": "Tue, 07 Feb 2017 02:21:43 GMT",
+    "etag_by_HEAD": "\"547e768b0fbc0\"",
+    "head_time": "2026-12-10T23:10:49Z",
+    "sha256": null,
+    "fetched": null,
+    "local_path": null,
+    "not_downloaded_because": "h5py is not installed on this Mac (no Python here has it); the brief says stop at the URLs in that case. Download and hash before the seal: the sha256 goes here and into PREREG-4 before any array is read.",
+    "apiQuery": {
+     "url": "https://api.brain-map.org/api/v2/data/query.json?criteria=model::Specimen,rma::criteria,%5Bid$eq479150681%5D,ephys_result(well_known_files(well_known_file_type%5Bname$eqNWBDownload%5D)),rma::include,ephys_result(well_known_files(well_known_file_type)),rma::options%5Bnum_rows$eqall%5D",
+     "fetched": "2026-12-10T23:10:46Z",
+     "http": 200,
+     "file": "raw/specimen-nwb-479150681.json",
+     "sha256": "9f8bd1bbab9a9b81bb08238e1314fa881879cf19ad8695fc87bd69aaa9ad0f9e",
+     "bytes": 1106
+    }
+   }
+  }
+ },
+ "allensdk": {
+  "commit": "a56bd8ea7613a812334602b64746cdd30c325a96",
+  "commitDate": "2026-07-06T18:13:51Z",
+  "pyprojectVersion": "2.16.2",
+  "requiresPython": ">=3.10",
+  "note": "the commit is 12 commits ahead of tag v2.16.2 (the last PyPI release, 2023-11-30); glif_neuron.py, glif_neuron_methods.py and simulate_neuron.py differ from the tag only in a bare except, two unused lines in a threshold-components helper and a main guard; nwb_data_set.py is byte-identical",
+  "files": [
+   {
+    "path": "allensdk/core/nwb_data_set.py",
+    "sha256": "5b1eb5ecb3d99c7778c097a2677ef02c80fc2146ef62209770d628db4b1ee31c",
+    "url": "https://raw.githubusercontent.com/AllenInstitute/AllenSDK/a56bd8ea7613a812334602b64746cdd30c325a96/allensdk/core/nwb_data_set.py"
+   },
+   {
+    "path": "allensdk/api/queries/cell_types_api.py",
+    "sha256": "473cd0b005fab8ac3029d2efcfe2d19e3a904ebcfa179c33245c8f6610e26a04",
+    "url": "https://raw.githubusercontent.com/AllenInstitute/AllenSDK/a56bd8ea7613a812334602b64746cdd30c325a96/allensdk/api/queries/cell_types_api.py"
+   },
+   {
+    "path": "allensdk/model/glif/glif_neuron.py",
+    "sha256": "12361de0560ca350a8b6f4e32a18bff8c7372ff7c8e008f361a93859574fdcd8",
+    "url": "https://raw.githubusercontent.com/AllenInstitute/AllenSDK/a56bd8ea7613a812334602b64746cdd30c325a96/allensdk/model/glif/glif_neuron.py"
+   },
+   {
+    "path": "allensdk/model/glif/glif_neuron_methods.py",
+    "sha256": "f6df3a9c900c8a60fcb663a86aea1f5270c0ca5caecabbb3c27fdc97972e5106",
+    "url": "https://raw.githubusercontent.com/AllenInstitute/AllenSDK/a56bd8ea7613a812334602b64746cdd30c325a96/allensdk/model/glif/glif_neuron_methods.py"
+   },
+   {
+    "path": "allensdk/model/glif/simulate_neuron.py",
+    "sha256": "7749eb812fca1c1428acc23e1c670cbf3e6ad2061f5a72efa7bce81ad7172bd6",
+    "url": "https://raw.githubusercontent.com/AllenInstitute/AllenSDK/a56bd8ea7613a812334602b64746cdd30c325a96/allensdk/model/glif/simulate_neuron.py"
+   },
+   {
+    "path": "allensdk/core/cell_types_cache.py",
+    "sha256": "462f07e4ceef57b54006b56d6245c6e53496b4f62167593f03f9b266c64e13c5",
+    "url": "https://raw.githubusercontent.com/AllenInstitute/AllenSDK/a56bd8ea7613a812334602b64746cdd30c325a96/allensdk/core/cell_types_cache.py"
+   },
+   {
+    "path": "pyproject.toml",
+    "sha256": "a0afd025b99f5fe8d10a4da23b2e14a4290a7b2f8cb91f9981a159ef2d1da477",
+    "url": "https://raw.githubusercontent.com/AllenInstitute/AllenSDK/a56bd8ea7613a812334602b64746cdd30c325a96/pyproject.toml"
+   }
+  ],
+  "pypiWheel_2_16_2": {
+   "file": "allensdk-2.16.2-py3-none-any.whl",
+   "bytes": 3149663,
+   "sha256": "ecbcac94b720a2909319a741425f8325db9f0c15a9df0db8ceae64345d67fccc"
+  }
+ },
+ "h5py": {
+  "installed": true,
+  "venv": "scratchpad venv-nwb (python3.12, outside the repository)",
+  "pin": "h5py==3.16.0",
+  "hdf5": "2.0.0",
+  "numpy": "2.5.5 (pulled by h5py)"
+ },
+ "h5wasm": {
+  "installed": false,
+  "pin": "h5wasm@0.11.1",
+  "unpackedBytes": 14778228
+ },
+ "pinsUpdated": "2026-12-10T23:33:28Z",
+ "structureRead": {
+  "tool": {
+   "file": "notes/neuron-next-2026-12-10/raw-bridge/nwb_structure.py",
+   "sha256": "32b77b48004bcc5c7aa5e4c4d5cccb05cec8fa5c04ba679ab4ce07dc42dbcc75",
+   "note": "attempt 1 (tool sha256 9d4b8db6b55ecab9a4dd529e0d5aa4ebc2d1cf16fa4f6440f5b724215398947f) failed on both files between 23:29:20Z and 23:29:27Z: TypeError serialising a list-of-bytes attribute, exit 1, no output; the serializer was fixed and attempt 2 ran at 23:29:35Z, exit 0"
+  },
+  "reader": {
+   "h5py": "3.16.0",
+   "hdf5": "2.0.0",
+   "python": "3.12.13 (Homebrew), venv outside the repository"
+  },
+  "outputs": [
+   {
+    "file": "notes/neuron-next-2026-12-10/raw-bridge/structure-488386504.json",
+    "sha256": "0e6210e16f46db43479cb1534284b60aacddc56e3bc1a8b5bca476a512f9d298"
+   },
+   {
+    "file": "notes/neuron-next-2026-12-10/raw-bridge/structure-479492800.json",
+    "sha256": "dfbaa5f904c439aaf40ae5ad3d022d24fb5edc5e3ce54a53343ce9c62dedd833"
+   }
+  ],
+  "readNothingElse": "paths, dtypes, shapes, attributes, epoch idx_start/count, general/generated_by, and the existence (not the shape) of analysis/spike_times/Sweep_n"
+ },
+ "briefB": {
+  "file": "notes/neuron-next-2026-12-10/raw-bridge/BRIEF-B.md",
+  "sha256": "549fd08c2bbbccf5de27212f63c79152c8ad27490658e007d9aac57a3c4d5eb7"
+ }
+}
