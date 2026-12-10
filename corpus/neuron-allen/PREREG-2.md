@@ -100,3 +100,20 @@ plan, each with its own pre-registration. Nothing here is a statement about a li
 are synthetic numbers in model coordinates, not measured biological noise.
 
 Budget: no pod; local Mac only. Writers: two Claude agents (model opus), one per kernel, written apart.
+
+## Amendment 1 (2026-12-10T19:52:00Z, after the Lean writer's report, before the HOL4 writer's)
+
+**What had been seen.** The Lean side's results (every item proved as written, the five red controls fired, nanoda
+and con-leche accept the export and refuse a tampered one); the HOL4 side had not reported.
+
+**Changes.**
+1. **Red control (2) named the wrong point.** At `y = (3/4, 1/4)` the input is `1/2` and `G(1/2) = 1`, the right
+   answer for the vertex (1,0); it is not a counterexample (the Lean side proved that too). The control's statement is
+   unchanged, "N5 at r = 1/4 is false"; its witness is `y = (3/4, −1/4)` in the ball of (1,0), where the input is 0
+   and `G(0) = 0`. The parenthesis above was the lane lead's error, not the writers'.
+2. **Readings the writers had to fix, recorded so they are not read as changes:** `G` and `H` take the values 0 and 1
+   in ℝ, so one gate's output can feed the next (N7, N9); "`H(z)`" as a statement is `H(z) = 1`; "= b₁ xor b₂" is
+   `= ind(b₁ xor b₂)`; in N4 the bound `|e x₁ x₂| ≤ 1/10` holds on all four inputs; in N2(b) `v·x` is `∑ᵢ vᵢxᵢ`;
+   in N9 leaves name positions of any type, a position named by several leaves counts each time, "within r of a
+   Boolean value" means there is a Boolean input `x` with `|y_i − ind x_i| ≤ r` for every `i`, and the restored
+   tree's gate count is one per leaf plus one per internal node.
