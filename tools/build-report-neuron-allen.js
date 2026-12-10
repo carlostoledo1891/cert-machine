@@ -16,6 +16,9 @@
    exact θ·G and its share of steps that agree, shaped by where θ·G falls against the cell's bracket, under the sealed
    reading first and Amendment 1 beside it; press a mark for its sweeps, exact against recorded.
 
+   (4) The gate (added on his word of 10 December 2026): PREREG-2's seventeen items, read from certs/neuron-allen-3.json,
+   which is re-derived first; the noise radii drawn are the record's constants, ordered as drawn or the build stops.
+
    THE GATES. Every number is read from certs/neuron-allen-2.json (re-derived first by tools/record-lane-v3.js --check)
    and from corpus/neuron-allen/RESULTS-A.jsonl, whose sha256 the record pins. The builder re-counts every species
    aggregate from the per-sweep rows, recomputes every bracket and comparison in exact rational arithmetic (BigInt), and
@@ -943,13 +946,84 @@ O.push(C.section({
     ]) + '</div>'
 }));
 
+/* ---- the gate: PREREG-2, read from certs/neuron-allen-3.json (re-derived at build) ---- */
+const REC3 = 'certs/neuron-allen-3.json';
+{
+  const r = cp.spawnSync(process.execPath, ['tools/record-lane-v3.js', '--check', REC3], { cwd: ROOT, encoding: 'utf8' });
+  if (r.status !== 0) die('the gate record does not re-derive: ' + String(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' '));
+}
+const D3 = J(REC3);
+const [G1, G2] = D3.outcomes;
+if (!G1 || !G2 || G1.revision !== 1 || G2.revision !== 2) die('the gate record does not carry revisions 1 and 2');
+const GIDS = ['N1a', 'N1b', 'N1c', 'N2a', 'N2b', 'N3', 'N3n', 'N4', 'N5', 'N6', 'N7', 'N8', 'N9a', 'N9b', 'N9c', 'N10', 'N11'];
+for (const O of [G1, G2]) {
+  if (O.items.map((x) => x.id).join() !== GIDS.join()) die('revision ' + O.revision + ' of the gate record lists other items than the page: ' + O.items.map((x) => x.id).join());
+  for (const x of O.items) if (x.verdict !== 'CERTIFIED') die('gate item ' + x.id + ' is ' + x.verdict + ' in revision ' + O.revision + '; the page says CERTIFIED');
+  for (const c of O.controls) if (c.blocking && !Object.values(c.fired).every((v) => v === true)) die('gate control ' + c.id + ' did not fire in both methods');
+}
+const gk = (id) => item(G2, id).decided['/items/' + id + '/constants'];
+const gth = (id) => item(G2, id).decided.theorems;
+const qv = (s) => { const x = q(s); return Number(x.n) / Number(x.d); };
+const R5 = gk('N5')[0], R6 = gk('N6')[0], R7 = gk('N7')[0], R8 = gk('N8')[0], R10 = gk('N10')[0], E4 = gk('N4')[0];
+if (R5 !== R6 || R7 !== R8) die('the gate record no longer pairs N5 with N6 and N7 with N8 at one radius each');
+if (!(qv(R10) < qv(R5) && qv(R5) < qv(R7))) die('the gate radii are no longer ordered N10 < N5 < N7');
+const N11M = /^N11, u at the nominal point: ([\d.]+) < (.+?) < ([\d.]+)\./.exec(item(G2, 'N11').statement.text) || die('N11 no longer states its enclosure');
+const GW = {
+  N1a: 'Its firing set is an interval: for 0 < θ < g it fires exactly when b < z ≤ b + d·log(g/θ).',
+  N1b: 'For θ ≥ g it never fires.',
+  N1c: 'For θ ≤ 0 it always fires.',
+  N2a: 'Every such unit is a rescaled canonical one: it fires exactly when G((z − b)/(u − b)) does.',
+  N2b: 'So a unit on weighted inputs and a canonical unit on other weights compute the same functions, both ways.',
+  N3: 'With unequal inputs a₁, a₂ one unit computes XOR exactly when a₁, a₂ > b and g·exp(−(a₁ + a₂ − b)/d) < θ ≤ g·exp(−(max(a₁, a₂) − b)/d).',
+  N3n: 'With g ≤ 0 no inputs and no threshold make it compute XOR.',
+  N4: 'A whole box of rational parameters computes XOR, with any output error up to ' + E4 + '.',
+  N5: 'One canonical gate computes XOR when each input is off by less than ' + R5 + '.',
+  N6: 'No single gate, with any weights, does it at ' + R6 + '.',
+  N7: 'Three gates, two of them restoring the inputs, do it below ' + R7 + '.',
+  N8: 'No classifier of any kind does it at ' + R8 + ' or more.',
+  N9a: 'Every binary tree of gates computes the parity of its leaves.',
+  N9b: 'A tree with L leaves has L − 1 gates.',
+  N9c: 'Restoring each leaf keeps the tree right below ' + R7 + ', with 2L − 1 gates.',
+  N10: 'The nominal unit of the plan computes XOR within ' + R10 + ' of every input.',
+  N11: 'Its window ends at u = ' + N11M[2] + ', between ' + N11M[1] + ' and ' + N11M[3] + '.'
+};
+const GFIRED = G2.controls.filter((c) => c.blocking).length;
+const figGate = () => {
+  const X1 = qv(R7) * 1.2, ink = 'var(--ink)';
+  const rows = [
+    { k: 'N10 · nominal unit', segs: [{ x0: 0, x1: qv(R10), token: ink, k: 'N10', v: 'closed ball of radius ' + R10 }] },
+    { k: 'N5 · one gate', segs: [{ x0: 0, x1: qv(R5), token: ink, k: 'N5', v: 'every radius below ' + R5 }], marks: [{ x: qv(R6), t: 'none at ' + R6 + ' (N6)' }] },
+    { k: 'N7 · three gates', segs: [{ x0: 0, x1: qv(R7), token: ink, k: 'N7', v: 'every radius below ' + R7 }], marks: [{ x: qv(R8), t: 'none at ' + R8 + ' (N8)', anchor: 'end' }] }];
+  const ticks = [0, qv(R10), qv(R5), qv(R7)].map((v, i) => ({ v, t: ['0', R10, R5, R7][i] }));
+  const svg = CH.segments({ w: 900, rows, x0: 0, x1: X1, padL: 170, xTicks: ticks, xLabel: 'noise radius around each 0/1 input',
+    alt: 'Three bars of input noise the circuits tolerate, proved in Lean and HOL4: the nominal unit within ' + R10 + '; one canonical gate below ' + R5 + ', and no gate at ' + R6 + '; three gates with restoration below ' + R7 + ', and no classifier of any kind at ' + R8 + '.' });
+  return C.figure({ svgRaw: svg, record: [REC3], stop: 'the gate record does not re-derive, an item is not CERTIFIED in both revisions, or the radii it states are not ordered as drawn',
+    caption: 'Input noise each circuit is proved to survive, in model coordinates: every bar is a theorem in two kernels, and each mark is a proof that nothing does better at that radius. The numbers are synthetic, not noise measured in a cell.' });
+};
+O.push(C.section({
+  lab: 'the neuron as a gate', title: 'The same kind of unit as a logic gate: ' + G2.items.length + ' items, proved in Lean and HOL4', id: 'gate', wide: true,
+  bodyRaw: '<div class="col">' + C.pRaw(e('A second pre-registration, sealed before any proof, took the hard form of a dendritic unit: it fires only while its input stays inside a window, because the dendritic spike shrinks as the input grows. Two Claude agents, one in Lean and one in HOL4, proved every item apart, as written. The mathematics is the point here, not the biology: the parameters are model coordinates.')) + '</div>'
+    + C.stats([
+      { k: 'items proved as sealed', v: G1.items.filter((x) => x.verdict === 'CERTIFIED').length + ' of ' + G1.items.length, n: 'in both Lean and HOL4' },
+      { k: 'one gate, noise', v: '< ' + R5, n: 'and no gate at ' + R6 + ' (N5, N6)' },
+      { k: 'three gates, noise', v: '< ' + R7, n: 'the limit for any classifier (N7, N8)' },
+      { k: 'red controls fired', v: GFIRED + ' of ' + G2.controls.length, n: 'blocking, in both methods' }])
+    + figGate()
+    + '<div class="col">' + C.plainList(GIDS.map((id) => ({ b: id + '.', raw: e(GW[id]) + ' ' + C.tag(item(G2, id).verdict) + '<span class="na-sm">' + e('Lean ' + gth(id).A.join(', ') + ' · HOL4 ' + gth(id).B.join(', ')) + '</span>' }))) + '</div>'
+    + '<div class="col">' + C.plainList([
+      { b: 'What this does not show.', text: 'Nothing here is about a living cell: the box of N4 and the radius of N10 are synthetic numbers. The HOL4 statements are held to the pre-registration mechanically, by a second writing; the Lean statements by reading and by their numeric constants only.' },
+      { b: 'One correction, on the record.', text: 'One red control as sealed named a point that is not a counterexample; Amendment 1 corrected its witness after the Lean side reported, and both revisions are kept: ' + G1.items.length + ' of ' + G1.items.length + ' CERTIFIED in each.' },
+      { b: 'The files.', raw: rec('corpus/neuron-allen/PREREG-2.md', 'The pre-registration') + e(', ') + rec(REC3, 'the record') + e(', ') + rec('instruments/neuron-allen/lean/Neuron/Gate/Circuits.lean', 'the Lean circuits') + e(' and ') + rec('instruments/neuron-allen/hol4/net/netScript.sml', 'the HOL4 theory') + e('; ') + m(D3.replayCommand) + e(' re-derives the record.') }
+    ]) + '</div>'
+}));
+
 O.push(C.section({
   lab: 'check it yourself', title: 'How to replay it', id: 'rerun',
   bodyRaw: C.plainList([
     { b: 'The record.', raw: m(D.replayCommand) + e(' re-derives ') + rec(REC) + e(' from both deciders’ committed outputs and runs their red controls.') },
     { b: 'From Allen’s files.', raw: m('python3 -I instruments/neuron-allen/reproduce.py DATA_DIR') + e(', with DATA_DIR an empty folder outside the repository, fetches Allen’s two model lists and stops if their sha256 differs from ') + rec('corpus/neuron-allen/DATA-PINS.json', 'DATA-PINS.json') + e(', runs fetch_allen.py on them (' + num(DPINS.fetchLog.lines) + ' requests on 10 December 2026), checks every configuration and sweep table against its pin, and re-runs both deciders on them (replay_ab2.py). The new fetch log and manifest are reported as a new acquisition; ') + m('replay_ab.py') + e(' compares them with the logs of 10 December 2026 as well.') },
     { b: 'The proofs.', raw: rec('instruments/neuron-allen/lean/Neuron/Xor.lean', 'Xor.lean') + e(', ') + rec('instruments/neuron-allen/lean/Neuron/Discrete.lean', 'Discrete.lean') + e(' and ') + rec('instruments/neuron-allen/hol4/STATEMENTS.md', 'the HOL4 statements') + e('; ') + m('sh instruments/neuron-allen/kcheck/run.sh') + e(' and ') + m('sh instruments/neuron-allen/hol4/run.sh') + e(' rebuild and re-check them.') },
-    { b: 'The plan.', raw: rec('corpus/neuron-allen/PREREG.md', 'The pre-registration') + e(', sealed before any decider ran, with Amendment 1 at its end.') },
+    { b: 'The plan.', raw: rec('corpus/neuron-allen/PREREG.md', 'The pre-registration') + e(', sealed before any decider ran, with Amendment 1 at its end.') + e(' The gate: ') + rec('corpus/neuron-allen/PREREG-2.md', 'the second pre-registration') + e(', sealed before any proof, with its Amendment 1 at its end.') },
     { b: 'The data’s terms.', raw: rec('corpus/neuron-allen/LICENSE-DATA.md', 'LICENSE-DATA.md') + e(': the Allen data are for non-commercial use; this page shows numbers derived from them and the spike counts Allen recorded, with the citation below.') }
   ])
 }));
