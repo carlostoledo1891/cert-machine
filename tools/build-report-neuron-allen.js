@@ -22,7 +22,9 @@
    refuses the page if one differs from the record or from decider A's row. The unit's formula and the demonstration's
    state (one function each, shipped to the page as their own source) are checked against the proved region on a grid
    with its boundary points. The data shipped to the field are re-counted with the page's own comparison function and
-   must give the record's counts. Six red controls must be caught: a planted recorded count in the rows; a soma that fires
+   must give the record's counts. Amendment 1's equal steps are split (both zero; a recorded spike, and equal; an
+   always-zero predictor) and the split must add up to the record's amended total. Seven red controls must be caught: a
+   planted recorded count in the rows; a split that does not add up; a soma that fires
    on > instead of ≥; a demonstration that scores OR as XOR; one that swaps the inputs; a page function that reads null
    as 0 under the sealed reading; a planted count in the shipped data.
 
@@ -74,6 +76,9 @@ for (const O of [O1, O2]) for (const c of O.controls) if (c.blocking && !(c.fire
 const NCTL = O2.controls.length;
 if (D.pins[RES] !== sha(RES)) die(RES + ' is not the file the record pins');
 if (D.pins[XOR] !== sha(XOR)) die(XOR + ' is not the file the record pins');
+const DPINS = J('corpus/neuron-allen/DATA-PINS.json');
+if (D.pins['corpus/neuron-allen/DATA-PINS.json'] !== sha('corpus/neuron-allen/DATA-PINS.json')) die('corpus/neuron-allen/DATA-PINS.json is not the file the record pins');
+if (!(DPINS.fetchLog.lines > 0) || DPINS.modelLists.length !== 2) die('DATA-PINS.json no longer counts its fetch log or pins two model lists');
 const A1 = O2.amendments.find((x) => x.id === 'A1') || die('revision 2 carries no Amendment 1');
 if (!/made after its numbers were seen/.test(O2.standing)) die('revision 2 no longer says Amendment 1 was made after its numbers were seen');
 
@@ -134,7 +139,7 @@ function bracket(sw, theta, nullAsZero) {
 function recount(rows) {
   const S = {};
   for (const sp of SP) S[sp] = { models: 0, stable: 0, sweeps: 0, sealed: { equal: 0, differ: 0, needsData: 0 }, amended: { equal: 0, differ: 0, needsData: 0 },
-    float: 0, recNull: 0, bSealed: { inside: 0, below: 0, above: 0, 'NEEDS DATA': 0 }, bAmended: { inside: 0, below: 0, above: 0, 'NEEDS DATA': 0 } };
+    float: 0, recNull: 0, split: { pos: 0, posEqual: 0, zeroZero: 0, zeroBase: 0 }, bSealed: { inside: 0, below: 0, above: 0, 'NEEDS DATA': 0 }, bAmended: { inside: 0, below: 0, above: 0, 'NEEDS DATA': 0 } };
   for (const r of rows) {
     const t = S[r.species]; if (!t) throw new Error('a row of species ' + r.species);
     const d = r.decider, M = d.model;
@@ -158,6 +163,11 @@ function recount(rows) {
       if (se !== w.compare || am !== w.compare_null_as_zero) throw new Error('sweep ' + w.sweep_number + ' of model ' + r.model_id + ': the comparison recomputed differs from decider A');
       t.sealed[se === 'NEEDS DATA' ? 'needsData' : se]++; t.amended[am]++;
       if (rv === null) t.recNull++;
+      /* Amendment 1's equal steps, split: Allen recorded at least one spike (and how many of those are equal); Allen
+         recorded null or 0 and the model also counts 0; and a predictor that says 0 on every step, which under the
+         amended reading is equal on every step Allen recorded null or 0 */
+      if (rv !== null && rv > 0) { t.split.pos++; if (rv === x) t.split.posEqual++; }
+      else { t.split.zeroBase++; if (x === 0) t.split.zeroZero++; }
       if (w.float_count !== x || w.float_ne_exact) t.float++;
     }
     for (const [key, nz, out] of [['null_needs_data+all_amps', false, 'bSealed'], ['null_as_zero+all_amps', true, 'bAmended']]) {
@@ -190,8 +200,23 @@ function gate(rows) {
   }
   return S;
 }
+/* the split of Amendment 1's equal steps must add up to the amended total the record states, and its two sides to the
+   species' steps; the baseline's equal steps are the steps Allen recorded null or 0 */
+function splitGate(S) {
+  for (const sp of SP) {
+    const t = S[sp], x = t.split;
+    if (x.posEqual + x.zeroZero !== t.amended.equal) throw new Error(sp + ': the split of the amended equal steps (' + x.posEqual + ' + ' + x.zeroZero + ') does not add up to ' + t.amended.equal);
+    if (x.pos + x.zeroBase !== t.sweeps) throw new Error(sp + ': steps with a recorded spike (' + x.pos + ') and without (' + x.zeroBase + ') do not add up to ' + t.sweeps);
+    if (x.posEqual > x.pos || x.zeroZero > x.zeroBase) throw new Error(sp + ': a part of the split exceeds its whole');
+  }
+}
 let S;
-try { S = gate(ROWS); } catch (err) { die(err.message); }
+try { S = gate(ROWS); splitGate(S); } catch (err) { die(err.message); }
+{ /* red control: a split with one zero-zero step planted must be refused */
+  const PS = JSON.parse(JSON.stringify(S)); PS.human.split.zeroZero += 1;
+  let caught = false; try { splitGate(PS); } catch (err) { caught = true; }
+  if (!caught) die('red control: a split of the amended equal steps that does not add up was not caught');
+}
 { /* red control: one recorded spike count planted +1 on a sweep that compares equal must be refused */
   const PL = ROWS.map((r) => JSON.parse(JSON.stringify(r)));
   const w = PL.find((r) => r.species === 'human').decider.sweeps.find((x) => x.compare === 'equal') || PL.flatMap((r) => r.decider.sweeps).find((x) => x.compare === 'equal');
@@ -200,6 +225,7 @@ try { S = gate(ROWS); } catch (err) { die(err.message); }
   if (!caught) die('red control: a planted recorded spike count was not caught by the recount');
 }
 const H = S.human, Mo = S.mouse;
+const splitWords = (t) => '; of these, ' + num(t.split.zeroZero) + ' are steps where both are zero; on the ' + num(t.split.pos) + ' steps where Allen recorded at least one spike, the counts are equal on ' + num(t.split.posEqual) + '; a predictor that always says zero would be equal on ' + num(t.split.zeroBase);
 const NMOD = H.models + Mo.models, NSW = H.sweeps + Mo.sweeps;
 if (H.bSealed['NEEDS DATA'] !== H.models || Mo.bSealed['NEEDS DATA'] !== Mo.models) die('the sealed bracket is no longer NEEDS DATA for every model, and the page says it is');
 if (H.float || Mo.float) die('a float replay differs from the exact one, and the page says none does');
@@ -667,7 +693,7 @@ const FIELD_HTML = `<div class="nf" id="nf">
   </div>
   <div class="nf-key"><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="var(--ink)"/></svg>θ·G inside the measured range</span><span><svg width="14" height="14" aria-hidden="true"><path d="M7 2.5L11.5 10.5H2.5Z" fill="var(--ink)"/></svg>above it</span><span><svg width="14" height="14" aria-hidden="true"><path d="M7 11.5L11.5 3.5H2.5Z" fill="var(--ink)"/></svg>below it</span><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="var(--ink-3)" stroke-width="1.4"/></svg>NEEDS DATA: no bracket</span><span><svg class="nf-wd" width="22" height="14" aria-hidden="true"><circle cx="11" cy="7" r="5.5" fill="none" ${AT.chosen.replace('fill="none" ', '')}/></svg>your pick</span></div>
   <p class="nf-sum" data-for="sealed">${e('As sealed, a null count is NEEDS DATA, so no bracket can be named for any model, and the model’s count equals the recorded one on ' + num(H.sealed.equal) + ' of ' + num(H.sweeps) + ' human and ' + num(Mo.sealed.equal) + ' of ' + num(Mo.sweeps) + ' mouse steps; ' + num(H.sealed.needsData) + ' and ' + num(Mo.sealed.needsData) + ' steps are NEEDS DATA.')}</p>
-  <p class="nf-sum" data-for="amended" hidden><b>${e('Amendment 1, made after the numbers were seen:')}</b> ${e('null read as 0. Human: above the range ' + H.bAmended.above + ', inside ' + H.bAmended.inside + ', below ' + H.bAmended.below + ', NEEDS DATA ' + H.bAmended['NEEDS DATA'] + '; equal on ' + num(H.amended.equal) + ' of ' + num(H.sweeps) + ' steps. Mouse: above ' + Mo.bAmended.above + ', inside ' + Mo.bAmended.inside + ', below ' + Mo.bAmended.below + ', NEEDS DATA ' + Mo.bAmended['NEEDS DATA'] + '; equal on ' + num(Mo.amended.equal) + ' of ' + num(Mo.sweeps) + '. Brackets under this reading are decider A’s alone.')}</p>
+  <p class="nf-sum" data-for="amended" hidden><b>${e('Amendment 1, made after the numbers were seen:')}</b> ${e('null read as 0. Human: above the range ' + H.bAmended.above + ', inside ' + H.bAmended.inside + ', below ' + H.bAmended.below + ', NEEDS DATA ' + H.bAmended['NEEDS DATA'] + '; equal on ' + num(H.amended.equal) + ' of ' + num(H.sweeps) + ' steps' + splitWords(H) + '. Mouse: above ' + Mo.bAmended.above + ', inside ' + Mo.bAmended.inside + ', below ' + Mo.bAmended.below + ', NEEDS DATA ' + Mo.bAmended['NEEDS DATA'] + '; equal on ' + num(Mo.amended.equal) + ' of ' + num(Mo.sweeps) + splitWords(Mo) + '. Brackets under this reading are decider A’s alone.')}</p>
 </div>`;
 const FIELD_FIG = C.figure({ svgRaw: FIELD_HTML, record: [REC, RES],
   stop: 'the data shipped to this field, compared by the page’s own function, does not give the record’s counts under either reading, a page function that reads null as 0 under the sealed reading or a planted recorded count is not caught, or any count recomputed from the per-sweep rows in exact arithmetic differs from decider A or the record',
@@ -893,7 +919,7 @@ O.push(C.section({
       { k: 'steps where float equals exact', v: num(NSW - H.float - Mo.float), n: 'of ' + num(NSW) + ' long-square steps, spike counts' },
       { k: 'measured bracket, as sealed', vRaw: C.tag('NEEDS DATA'), n: 'for all ' + num(NMOD) + ': Allen never records a spike count of 0' }])
     + FIELD_FIG
-    + '<div class="col">' + C.pRaw('<b>' + e('Amendment 1, made after the numbers were seen.') + '</b> ' + e('Allen’s tables never record a spike count of 0; they record null on ' + num(H.recNull) + ' of ' + num(H.sweeps) + ' human and ' + num(Mo.recNull) + ' of ' + num(Mo.sweeps) + ' mouse steps, and the AllenSDK writes null when a step has no spike. The sealed reading keeps null as NEEDS DATA and is printed first. The amendment reads null as 0 beside it, never in its place: then the exact model count equals the recorded one on ' + num(H.amended.equal) + ' of ' + num(H.sweeps) + ' human and ' + num(Mo.amended.equal) + ' of ' + num(Mo.sweeps) + ' mouse steps. No threshold of good fit was set, so these are counts of agreement, not a verdict on any model’s fit.')) + '</div>'
+    + '<div class="col">' + C.pRaw('<b>' + e('Amendment 1, made after the numbers were seen.') + '</b> ' + e('Allen’s tables never record a spike count of 0; they record null on ' + num(H.recNull) + ' of ' + num(H.sweeps) + ' human and ' + num(Mo.recNull) + ' of ' + num(Mo.sweeps) + ' mouse steps, and the AllenSDK writes null when a step has no spike. The sealed reading keeps null as NEEDS DATA and is printed first. The amendment reads null as 0 beside it, never in its place: then the exact model count equals the recorded one on ' + num(H.amended.equal) + ' of ' + num(H.sweeps) + ' human and ' + num(Mo.amended.equal) + ' of ' + num(Mo.sweeps) + ' mouse steps. Of these, ' + num(H.split.zeroZero) + ' human and ' + num(Mo.split.zeroZero) + ' mouse are steps where both are zero. On the ' + num(H.split.pos) + ' human and ' + num(Mo.split.pos) + ' mouse steps where Allen recorded at least one spike, the counts are equal on ' + num(H.split.posEqual) + ' and ' + num(Mo.split.posEqual) + '. A predictor that always says zero would be equal on ' + num(H.split.zeroBase) + ' human and ' + num(Mo.split.zeroBase) + ' mouse steps. No threshold of good fit was set, so these are counts of agreement, not a verdict on any model’s fit.')) + '</div>'
     + '<div class="col sec-head"><h3>One cell, step by step</h3></div>'
     + '<div class="col">' + C.pRaw(e('The model’s exact threshold θ·G, the current above which its replay spikes (a Lean theorem, Neuron.GLIF1.rheobase_rat), against its cell’s bracket under Amendment 1, and every long-square step: the model’s exact spike count beside the count Allen recorded.')) + '</div>'
     + EXPLORER
@@ -913,7 +939,7 @@ O.push(C.section({
       { b: 'Lean.', text: 'Lean ' + LEANV + ' builds the theorems; their only axioms are propext, Classical.choice and Quot.sound. The export is accepted by two independent kernels, nanoda (' + num(NANODA) + ' declarations) and con-leche (' + num(LECHE) + '), and both reject a copy with one statement changed.' },
       { b: 'HOL4.', text: 'HOL4 ' + HOLV + ' proves the rheobase and the refractory bound again, over its rationals and over the reals; a tag check reads all ' + HOLN + ' theorems from disk: no axiom, no hypothesis, no cheat. Its red controls: two false variants fail to build, and a cheat builds and is caught.' },
       { b: 'Two deciders.', text: 'Decider A (Python, written with Claude) and decider B (Python, written by ' + B2 + ' with no access to A) replay every model; the record compares them field by field. ' + NCTL + ' red controls, each fired in both: an unstable model, a current exactly at θ·G, one unit in the last decimal above it, a planted spike count, a changed last digit, the bracket’s ends, a tampered Lean export, the kernels’ and HOL4’s calibration, and the HOL4 false variants.' },
-      { b: 'This page.', text: 'Its build re-derives the record, re-counts every number above from the per-sweep rows in exact rational arithmetic, checks the live neuron’s formula and its truth table against the proved region on a grid with its edges, and re-counts the data shipped to the replay field with the page’s own comparison; six red controls must be caught, or the page is not written.' }
+      { b: 'This page.', text: 'Its build re-derives the record, re-counts every number above from the per-sweep rows in exact rational arithmetic, checks the live neuron’s formula and its truth table against the proved region on a grid with its edges, re-counts the data shipped to the replay field with the page’s own comparison, and checks that the split of Amendment 1’s equal steps adds up to the recorded total; seven red controls must be caught, or the page is not written.' }
     ]) + '</div>'
 }));
 
@@ -921,7 +947,7 @@ O.push(C.section({
   lab: 'check it yourself', title: 'How to replay it', id: 'rerun',
   bodyRaw: C.plainList([
     { b: 'The record.', raw: m(D.replayCommand) + e(' re-derives ') + rec(REC) + e(' from both deciders’ committed outputs and runs their red controls.') },
-    { b: 'From Allen’s files.', raw: m('python3 -I instruments/neuron-allen/fetch_allen.py') + e(' fetches the configurations and sweep tables, pinned in ') + rec('corpus/neuron-allen/DATA-PINS.json', 'DATA-PINS.json') + e('; ') + m('python3 -I instruments/neuron-allen/replay_ab.py') + e(' re-runs both deciders on them.') },
+    { b: 'From Allen’s files.', raw: m('python3 -I instruments/neuron-allen/reproduce.py DATA_DIR') + e(', with DATA_DIR an empty folder outside the repository, fetches Allen’s two model lists and stops if their sha256 differs from ') + rec('corpus/neuron-allen/DATA-PINS.json', 'DATA-PINS.json') + e(', runs fetch_allen.py on them (' + num(DPINS.fetchLog.lines) + ' requests on 10 December 2026), checks every configuration and sweep table against its pin, and re-runs both deciders on them (replay_ab2.py). The new fetch log and manifest are reported as a new acquisition; ') + m('replay_ab.py') + e(' compares them with the logs of 10 December 2026 as well.') },
     { b: 'The proofs.', raw: rec('instruments/neuron-allen/lean/Neuron/Xor.lean', 'Xor.lean') + e(', ') + rec('instruments/neuron-allen/lean/Neuron/Discrete.lean', 'Discrete.lean') + e(' and ') + rec('instruments/neuron-allen/hol4/STATEMENTS.md', 'the HOL4 statements') + e('; ') + m('sh instruments/neuron-allen/kcheck/run.sh') + e(' and ') + m('sh instruments/neuron-allen/hol4/run.sh') + e(' rebuild and re-check them.') },
     { b: 'The plan.', raw: rec('corpus/neuron-allen/PREREG.md', 'The pre-registration') + e(', sealed before any decider ran, with Amendment 1 at its end.') },
     { b: 'The data’s terms.', raw: rec('corpus/neuron-allen/LICENSE-DATA.md', 'LICENSE-DATA.md') + e(': the Allen data are for non-commercial use; this page shows numbers derived from them and the spike counts Allen recorded, with the citation below.') }
@@ -1037,4 +1063,4 @@ const html = TPL.render({ title: TITLE + ' · cert-machine', bodyRaw: O.join('\n
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, html);
 console.log(path.relative(ROOT, OUT) + ' written · ' + Math.round(html.length / 1024) + ' KB (field data ' + Math.round(FIELD.length / 1024) + ' KB) · X1–X3 CERTIFIED, X4 REFUSED (statement) · ' + NMOD + ' models, ' + NSW + ' sweeps re-counted · amended bracket human '
-  + [H.bAmended.inside, H.bAmended.below, H.bAmended.above, H.bAmended['NEEDS DATA']].join('/') + ', mouse ' + [Mo.bAmended.inside, Mo.bAmended.below, Mo.bAmended.above, Mo.bAmended['NEEDS DATA']].join('/') + ' · all six red controls fired');
+  + [H.bAmended.inside, H.bAmended.below, H.bAmended.above, H.bAmended['NEEDS DATA']].join('/') + ', mouse ' + [Mo.bAmended.inside, Mo.bAmended.below, Mo.bAmended.above, Mo.bAmended['NEEDS DATA']].join('/') + ' · all seven red controls fired');
