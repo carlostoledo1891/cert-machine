@@ -1,0 +1,46 @@
+{
+ "expect_gates": 1,
+ "inputs": [
+  "x1",
+  "x2"
+ ],
+ "kernel": "N5 CERTIFIED (certs/neuron-allen-3.json): XOR on the closed ball of every radius r < 1/4",
+ "label": "CONSTRUCTED",
+ "name": "xor1",
+ "nodes": [
+  {
+   "c": "-1/2",
+   "id": "o",
+   "in": [
+    [
+     "x1",
+     "1"
+    ],
+    [
+     "x2",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  }
+ ],
+ "noise": {
+  "grid": "full5",
+  "radii": [
+   "0",
+   "1/8",
+   "249/1000"
+  ]
+ },
+ "outputs": [
+  "o"
+ ],
+ "source": "one gate G(x1 + x2 - 1/2): PREREG-2.md:45-46 (N5), the node of N7 and N9; Circuits.lean:18 (G_xor), :23 (N5)",
+ "spec": {
+  "args": [
+   "x1",
+   "x2"
+  ],
+  "op": "xor"
+ }
+}

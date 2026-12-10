@@ -1,0 +1,51 @@
+{
+ "expect_gates": 1,
+ "inputs": [
+  "x1",
+  "x2"
+ ],
+ "kernel": "N10 CERTIFIED (certs/neuron-allen-3.json): XOR on the closed ball of radius 9/200",
+ "label": "CONSTRUCTED",
+ "name": "nominal_H_N10",
+ "nodes": [
+  {
+   "c": "0",
+   "id": "o",
+   "in": [
+    [
+     "x1",
+     "43"
+    ],
+    [
+     "x2",
+     "43"
+    ]
+   ],
+   "kind": "H",
+   "params": {
+    "b": "39",
+    "d": "117/10",
+    "g": "1",
+    "theta": "1/2"
+   }
+  }
+ ],
+ "noise": {
+  "grid": "full5",
+  "radii": [
+   "0",
+   "9/200"
+  ]
+ },
+ "outputs": [
+  "o"
+ ],
+ "source": "PREREG-2.md:64-65 (N10): y -> H(43*(y1 + y2)) at b = 39, d = 117/10, g = 1, theta = 1/2; Robust.lean:163",
+ "spec": {
+  "args": [
+   "x1",
+   "x2"
+  ],
+  "op": "xor"
+ }
+}

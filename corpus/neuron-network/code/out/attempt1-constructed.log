@@ -1,0 +1,39 @@
+# attempt 1 of check_constructed.py, run 2026-12-10T23:10:55Z: builder named gates x1, x2, ... colliding with input names
+and_or_not_program52   ok    gates 3/3  rows 4 (boolean 4, noise 0)  A=spec 4  B=spec 4  A=B 4  undecided A 0 B 0
+mixed8_program72       ok    gates 7/7  rows 256 (boolean 256, noise 0)  A=spec 256  B=spec 256  A=B 256  undecided A 0 B 0
+nominal_H_N10          ok    gates 1/1  rows 104 (boolean 4, noise 100)  A=spec 104  B=spec 104  A=B 104  undecided A 0 B 0
+parity12_balanced      FAIL  gates 11/11  rows 4096 (boolean 4096, noise 0)  A=spec 2048  B=spec 4096  A=B 2048  undecided A 0 B 0
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '0', 'x7': '0', 'x8': '0', 'x9': '0', 'x10': '0', 'x11': '0', 'x12': '1'}, 'kind': 'boolean', 'want': [1], 'A': [0], 'B': [1]}
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '0', 'x7': '0', 'x8': '0', 'x9': '0', 'x10': '0', 'x11': '1', 'x12': '1'}, 'kind': 'boolean', 'want': [0], 'A': [1], 'B': [0]}
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '0', 'x7': '0', 'x8': '0', 'x9': '0', 'x10': '1', 'x11': '0', 'x12': '0'}, 'kind': 'boolean', 'want': [1], 'A': [0], 'B': [1]}
+parity16_balanced      FAIL  gates 15/15  rows 65536 (boolean 65536, noise 0)  A=spec 32768  B=spec 65536  A=B 32768  undecided A 0 B 0
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '0', 'x7': '0', 'x8': '0', 'x9': '0', 'x10': '0', 'x11': '0', 'x12': '0', 'x13': '0', 'x14': '0', 'x15': '0', 'x16': '1'}, 'kind': 'boolean', 'want': [1], 'A': [0], 'B': [1]}
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '0', 'x7': '0', 'x8': '0', 'x9': '0', 'x10': '0', 'x11': '0', 'x12': '0', 'x13': '0', 'x14': '0', 'x15': '1', 'x16': '1'}, 'kind': 'boolean', 'want': [0], 'A': [1], 'B': [0]}
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '0', 'x7': '0', 'x8': '0', 'x9': '0', 'x10': '0', 'x11': '0', 'x12': '0', 'x13': '0', 'x14': '1', 'x15': '0', 'x16': '0'}, 'kind': 'boolean', 'want': [1], 'A': [0], 'B': [1]}
+parity2_balanced       FAIL  gates 1/1  rows 4 (boolean 4, noise 0)  A=spec 2  B=spec 4  A=B 2  undecided A 0 B 0
+    failure: {'input': {'x1': '0', 'x2': '1'}, 'kind': 'boolean', 'want': [1], 'A': [0], 'B': [1]}
+    failure: {'input': {'x1': '1', 'x2': '1'}, 'kind': 'boolean', 'want': [0], 'A': [1], 'B': [0]}
+parity4_balanced       FAIL  gates 3/3  rows 16 (boolean 16, noise 0)  A=spec 8  B=spec 16  A=B 8  undecided A 0 B 0
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '1'}, 'kind': 'boolean', 'want': [1], 'A': [0], 'B': [1]}
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '1', 'x4': '1'}, 'kind': 'boolean', 'want': [0], 'A': [1], 'B': [0]}
+    failure: {'input': {'x1': '0', 'x2': '1', 'x3': '0', 'x4': '0'}, 'kind': 'boolean', 'want': [1], 'A': [0], 'B': [1]}
+parity4_restored       FAIL  gates 7/7  rows 10016 (boolean 16, noise 10000)  A=spec 5008  B=spec 10016  A=B 5008  undecided A 0 B 0
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '1', 'x4': '0'}, 'kind': 'boolean', 'want': [1], 'A': [0], 'B': [1]}
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '1', 'x4': '1'}, 'kind': 'boolean', 'want': [0], 'A': [1], 'B': [0]}
+    failure: {'input': {'x1': '0', 'x2': '1', 'x3': '0', 'x4': '0'}, 'kind': 'boolean', 'want': [1], 'A': [0], 'B': [1]}
+parity8_balanced       FAIL  gates 7/7  rows 256 (boolean 256, noise 0)  A=spec 128  B=spec 256  A=B 128  undecided A 0 B 0
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '0', 'x7': '0', 'x8': '1'}, 'kind': 'boolean', 'want': [1], 'A': [0], 'B': [1]}
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '0', 'x7': '1', 'x8': '1'}, 'kind': 'boolean', 'want': [0], 'A': [1], 'B': [0]}
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '1', 'x7': '0', 'x8': '0'}, 'kind': 'boolean', 'want': [1], 'A': [0], 'B': [1]}
+parity8_chain          FAIL  gates 7/7  rows 256 (boolean 256, noise 0)  A=spec 128  B=spec 256  A=B 128  undecided A 0 B 0
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '0', 'x7': '0', 'x8': '1'}, 'kind': 'boolean', 'want': [1], 'A': [0], 'B': [1]}
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '0', 'x7': '1', 'x8': '1'}, 'kind': 'boolean', 'want': [0], 'A': [1], 'B': [0]}
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '1', 'x7': '0', 'x8': '0'}, 'kind': 'boolean', 'want': [1], 'A': [0], 'B': [1]}
+parity8_restored       FAIL  gates 15/15  rows 768 (boolean 256, noise 512)  A=spec 384  B=spec 384  A=B 768  undecided A 0 B 0
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '0', 'x7': '1', 'x8': '0'}, 'kind': 'boolean', 'want': [1], 'A': [0], 'B': [0]}
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '0', 'x7': '1', 'x8': '1'}, 'kind': 'boolean', 'want': [0], 'A': [1], 'B': [1]}
+    failure: {'input': {'x1': '0', 'x2': '0', 'x3': '0', 'x4': '0', 'x5': '0', 'x6': '1', 'x7': '1', 'x8': '0'}, 'kind': 'boolean', 'want': [0], 'A': [1], 'B': [1]}
+xor1                   ok    gates 1/1  rows 204 (boolean 4, noise 200)  A=spec 204  B=spec 204  A=B 204  undecided A 0 B 0
+xor_restored_N7        ok    gates 3/3  rows 304 (boolean 4, noise 300)  A=spec 304  B=spec 304  A=B 304  undecided A 0 B 0
+constructed: A FACT FAILED
+exit 1

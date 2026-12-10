@@ -1,0 +1,73 @@
+{
+ "expect_gates": 3,
+ "inputs": [
+  "x1",
+  "x2",
+  "x3",
+  "x4"
+ ],
+ "kernel": "N9a, N9b CERTIFIED (certs/neuron-allen-3.json): every tree computes the XOR of its leaves on every Boolean input; internal nodes = leaves - 1",
+ "label": "CONSTRUCTED",
+ "name": "parity4_balanced",
+ "nodes": [
+  {
+   "c": "-1/2",
+   "id": "x1",
+   "in": [
+    [
+     "x1",
+     "1"
+    ],
+    [
+     "x2",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-1/2",
+   "id": "x2",
+   "in": [
+    [
+     "x3",
+     "1"
+    ],
+    [
+     "x4",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-1/2",
+   "id": "x3",
+   "in": [
+    [
+     "x1",
+     "1"
+    ],
+    [
+     "x2",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  }
+ ],
+ "noise": null,
+ "outputs": [
+  "x3"
+ ],
+ "source": "PREREG-2.md:57-60 (N9a, N9b): a balanced binary tree of XOR gates; Circuits.lean:130, :139",
+ "spec": {
+  "args": [
+   "x1",
+   "x2",
+   "x3",
+   "x4"
+  ],
+  "op": "xor"
+ }
+}

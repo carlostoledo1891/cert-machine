@@ -1,0 +1,171 @@
+{
+ "expect_gates": 7,
+ "inputs": [
+  "x1",
+  "x2",
+  "x3",
+  "x4",
+  "x5",
+  "x6",
+  "x7",
+  "x8"
+ ],
+ "kernel": "none: not an item of PREREG-2; checked here on its 256 rows only",
+ "label": "CONSTRUCTED",
+ "name": "mixed8_program72",
+ "nodes": [
+  {
+   "c": "-1/2",
+   "id": "a",
+   "in": [
+    [
+     "x1",
+     "1"
+    ],
+    [
+     "x2",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-1/4",
+   "id": "b",
+   "in": [
+    [
+     "x3",
+     "1/2"
+    ],
+    [
+     "x4",
+     "1/2"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-3/2",
+   "id": "c",
+   "in": [
+    [
+     "a",
+     "1"
+    ],
+    [
+     "b",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-3/2",
+   "id": "d",
+   "in": [
+    [
+     "x5",
+     "1"
+    ],
+    [
+     "x6",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-3/2",
+   "id": "e",
+   "in": [
+    [
+     "x7",
+     "1"
+    ],
+    [
+     "x8",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-1/4",
+   "id": "f",
+   "in": [
+    [
+     "d",
+     "1/2"
+    ],
+    [
+     "e",
+     "1/2"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-1/2",
+   "id": "o",
+   "in": [
+    [
+     "c",
+     "1"
+    ],
+    [
+     "f",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  }
+ ],
+ "noise": null,
+ "outputs": [
+  "o"
+ ],
+ "source": "PROGRAM.md section 7.2: ((x1 xor x2) and (x3 or x4)) xor ((x5 and x6) or (x7 and x8)), wired from the section 5.2 gates",
+ "spec": {
+  "args": [
+   {
+    "args": [
+     {
+      "args": [
+       "x1",
+       "x2"
+      ],
+      "op": "xor"
+     },
+     {
+      "args": [
+       "x3",
+       "x4"
+      ],
+      "op": "or"
+     }
+    ],
+    "op": "and"
+   },
+   {
+    "args": [
+     {
+      "args": [
+       "x5",
+       "x6"
+      ],
+      "op": "and"
+     },
+     {
+      "args": [
+       "x7",
+       "x8"
+      ],
+      "op": "and"
+     }
+    ],
+    "op": "or"
+   }
+  ],
+  "op": "xor"
+ }
+}

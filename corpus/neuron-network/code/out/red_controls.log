@@ -1,0 +1,18 @@
+RC1a  FIRED  {'part1_disagree': 1, 'part4_disagree': 936}
+RC1b  FIRED  {'part1_disagree': 1, 'part4_disagree': 1074}
+RC1c  FIRED  {'part2_disagree': 580}
+RC1d  FIRED  {'part1_disagree': 1}
+RC2a  FIRED  {'rows': 256, 'A_wrong': 128, 'B_wrong': 128}
+RC2b  FIRED  {'rows': 256, 'A_wrong': 56, 'B_wrong': 56}
+RC3a  FIRED  {'circuit': 'xor1', 'change': 'o.c -> 1/2', 'rows': 204, 'A_wrong': 153, 'B_wrong': 153}
+RC3b  FIRED  {'circuit': 'xor1', 'change': 'o.c -> -3/2', 'rows': 204, 'A_wrong': 153, 'B_wrong': 153}
+RC3c  FIRED  {'circuit': 'xor_restored_N7', 'change': 'q1.c -> 1/2', 'rows': 304, 'A_wrong': 304, 'B_wrong': 304}
+RC3d  FIRED  {'circuit': 'nominal_H_N10', 'change': 'o.theta -> 3/2', 'rows': 104, 'A_wrong': 52, 'B_wrong': 52}
+RC3e  FIRED  {'circuit': 'nominal_H_N10', 'change': 'o.theta -> -1/2', 'rows': 104, 'A_wrong': 52, 'B_wrong': 52}
+RC4a  FIRED  {'input': '(3/4, -1/4), vertex (1,0)', 'want': [1], 'A': [0], 'B': [0]}
+RC4b  FIRED  {'input': '(1/2, 0), vertex (1,0)', 'want': [1], 'A': [0], 'B': [0]}
+RC5   FIRED  {'float_vs_exact': [('1.0', 1, 0), ('0.0', 0, 1)]}
+RC6   FIRED  {'disagree': 1}
+RC7   FIRED  {'A_at_cap_8': None, 'B_at_cap_4': None, 'A_full': 0, 'B_full': 0}
+RC8   FIRED  {'A_refused': True, 'B_refused': True}
+red controls: 17 of 17 fired

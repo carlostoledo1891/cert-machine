@@ -1,0 +1,123 @@
+{
+ "expect_gates": 7,
+ "inputs": [
+  "x1",
+  "x2",
+  "x3",
+  "x4"
+ ],
+ "kernel": "N9c CERTIFIED (certs/neuron-allen-3.json): XOR within r < 1/2 of a Boolean input; gate count 2*leaves - 1",
+ "label": "CONSTRUCTED",
+ "name": "parity4_restored",
+ "nodes": [
+  {
+   "c": "-1/2",
+   "id": "r1",
+   "in": [
+    [
+     "x1",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-1/2",
+   "id": "r2",
+   "in": [
+    [
+     "x2",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-1/2",
+   "id": "g3",
+   "in": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-1/2",
+   "id": "r4",
+   "in": [
+    [
+     "x3",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-1/2",
+   "id": "r5",
+   "in": [
+    [
+     "x4",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-1/2",
+   "id": "g6",
+   "in": [
+    [
+     "r4",
+     "1"
+    ],
+    [
+     "r5",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-1/2",
+   "id": "g7",
+   "in": [
+    [
+     "g3",
+     "1"
+    ],
+    [
+     "g6",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  }
+ ],
+ "noise": {
+  "grid": "full5",
+  "radii": [
+   "0",
+   "49/100"
+  ]
+ },
+ "outputs": [
+  "g7"
+ ],
+ "source": "PREREG-2.md:61-62 (N9c): the balanced tree with each leaf read through q; Circuits.lean:154",
+ "spec": {
+  "args": [
+   "x1",
+   "x2",
+   "x3",
+   "x4"
+  ],
+  "op": "xor"
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "expect_gates": 3,
+ "inputs": [
+  "x1",
+  "x2"
+ ],
+ "kernel": "N7 CERTIFIED (certs/neuron-allen-3.json): XOR on the closed ball of every radius r < 1/2",
+ "label": "CONSTRUCTED",
+ "name": "xor_restored_N7",
+ "nodes": [
+  {
+   "c": "-1/2",
+   "id": "q1",
+   "in": [
+    [
+     "x1",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-1/2",
+   "id": "q2",
+   "in": [
+    [
+     "x2",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-1/2",
+   "id": "o",
+   "in": [
+    [
+     "q1",
+     "1"
+    ],
+    [
+     "q2",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  }
+ ],
+ "noise": {
+  "grid": "full5",
+  "radii": [
+   "0",
+   "1/4",
+   "49/100",
+   "499/1000"
+  ]
+ },
+ "outputs": [
+  "o"
+ ],
+ "source": "PREREG-2.md:51-52 (N7): G(q(y1) + q(y2) - 1/2) with q(s) = G(s - 1/2); Circuits.lean:63",
+ "spec": {
+  "args": [
+   "x1",
+   "x2"
+  ],
+  "op": "xor"
+ }
+}

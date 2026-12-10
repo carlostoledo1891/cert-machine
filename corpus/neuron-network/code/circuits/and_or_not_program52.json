@@ -1,0 +1,82 @@
+{
+ "expect_gates": 3,
+ "inputs": [
+  "x1",
+  "x2"
+ ],
+ "kernel": "none: these three gates are not items of PREREG-2 and no kernel has checked them",
+ "label": "CONSTRUCTED",
+ "name": "and_or_not_program52",
+ "nodes": [
+  {
+   "c": "-3/2",
+   "id": "and",
+   "in": [
+    [
+     "x1",
+     "1"
+    ],
+    [
+     "x2",
+     "1"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "-1/4",
+   "id": "or",
+   "in": [
+    [
+     "x1",
+     "1/2"
+    ],
+    [
+     "x2",
+     "1/2"
+    ]
+   ],
+   "kind": "G"
+  },
+  {
+   "c": "1/2",
+   "id": "not",
+   "in": [
+    [
+     "x1",
+     "-1"
+    ]
+   ],
+   "kind": "G"
+  }
+ ],
+ "noise": null,
+ "outputs": [
+  "and",
+  "or",
+  "not"
+ ],
+ "source": "PROGRAM.md section 5.2 table: AND = G(x1 + x2 - 3/2), OR = G((x1 + x2)/2 - 1/4), NOT = G(1/2 - x)",
+ "spec": [
+  {
+   "args": [
+    "x1",
+    "x2"
+   ],
+   "op": "and"
+  },
+  {
+   "args": [
+    "x1",
+    "x2"
+   ],
+   "op": "or"
+  },
+  {
+   "args": [
+    "x1"
+   ],
+   "op": "not"
+  }
+ ]
+}
