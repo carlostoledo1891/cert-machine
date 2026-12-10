@@ -1,0 +1,16 @@
+{
+ "what": "The amendments to corpus/neuron-allen/PREREG-2.md, transcribed for the lane recorder from the PREREG's own amendment section (the PREREG is the text that binds; this file repeats its words, joined into one line per paragraph, and adds nothing). PREREG-2 as sealed is commit c63be561 (committed 2026-12-10T19:19:32Z; the PREREG bytes then had sha256 0ca6552fc73d0f79b8307e7d73be59de83932e1fd2f2f201f2ca13ef662c1863) and had no amendment section; Amendment 1 was appended in 59b4dfc3, with the Lean side's results.",
+ "amendments": [
+  {
+   "id": "A1",
+   "title": "Amendment 1 (2026-12-10T19:52:00Z, after the Lean writer's report, before the HOL4 writer's)",
+   "written": "2026-12-10T19:52:00Z",
+   "relativeToResults": "The Lean side's results (every item proved as written, the five red controls fired, nanoda and con-leche accept the export and refuse a tampered one); the HOL4 side had not reported.",
+   "change": "1. Red control (2) named the wrong point. At y = (3/4, 1/4) the input is 1/2 and G(1/2) = 1, the right answer for the vertex (1,0); it is not a counterexample (the Lean side proved that too). The control's statement is unchanged, \"N5 at r = 1/4 is false\"; its witness is y = (3/4, −1/4) in the ball of (1,0), where the input is 0 and G(0) = 0. The parenthesis above was the lane lead's error, not the writers'. 2. Readings the writers had to fix, recorded so they are not read as changes: G and H take the values 0 and 1 in ℝ, so one gate's output can feed the next (N7, N9); \"H(z)\" as a statement is H(z) = 1; \"= b₁ xor b₂\" is = ind(b₁ xor b₂); in N4 the bound |e x₁ x₂| ≤ 1/10 holds on all four inputs; in N2(b) v·x is ∑ᵢ vᵢxᵢ; in N9 leaves name positions of any type, a position named by several leaves counts each time, \"within r of a Boolean value\" means there is a Boolean input x with |y_i − ind x_i| ≤ r for every i, and the restored tree's gate count is one per leaf plus one per internal node.",
+   "source": {
+    "file": "corpus/neuron-allen/PREREG-2.md",
+    "where": "## Amendment 1"
+   }
+  }
+ ]
+}
