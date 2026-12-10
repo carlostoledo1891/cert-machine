@@ -1,0 +1,2206 @@
+{
+ "format": "cert-machine lane plan 2",
+ "laneId": "neuron-allen-2026-12",
+ "route": "recheck",
+ "what": "The Allen Institute's fitted GLIF1 neurons replayed exactly, and a human dendrite that computes XOR (corpus/neuron-allen/PREREG.md): Step 1, stability decided exactly for each of the 174 human and 1,044 mouse GLIF1 models, and the rheobase and refractory bound as instances of Lean theorems checked by two kernels and of the same theorems proved apart in HOL4, the second prover the PREREG names; Step 2, the models set beside each cell's long-square sweeps as counts of agreement, the sealed reading first and Amendment 1's reading beside it; Step 3, XOR in a declared two-compartment abstraction in Lean, and the full-morphology claim refused for statement. Two deciders written apart (A by Claude, B by a GPT agent) agree on every model and every sweep; this record re-derives from their committed outputs. This is the lane's second record: it adds HOL4 and keeps the first, certs/neuron-allen.json (written from corpus/neuron-allen/lane.plan.json, which said HOL4 was not run), unchanged beside it",
+ "record": "certs/neuron-allen-2.json",
+ "sealed": {
+  "file": "corpus/neuron-allen/PREREG.md",
+  "registered": "2026-12-10T03:59:35Z"
+ },
+ "inputs": [
+  "corpus/neuron-allen/RESULTS-A.jsonl",
+  "corpus/neuron-allen/SUMMARY-A.md",
+  "corpus/neuron-allen/B-outputs.tar.gz",
+  "corpus/neuron-allen/DATA-PINS.json",
+  "corpus/neuron-allen/LICENSE-DATA.md",
+  "corpus/neuron-allen/controls/EXPECTED.json",
+  "corpus/neuron-allen/controls/THETA-G-long.txt",
+  "corpus/neuron-allen/controls/cfg-base.json",
+  "corpus/neuron-allen/controls/cfg-long-lastdigit.json",
+  "corpus/neuron-allen/controls/cfg-long.json",
+  "corpus/neuron-allen/controls/cfg-unstable-a-eq-1.json",
+  "corpus/neuron-allen/controls/cfg-unstable-a-gt-1.json",
+  "corpus/neuron-allen/controls/sw-above-rheobase-base.json",
+  "corpus/neuron-allen/controls/sw-above-rheobase-long.json",
+  "corpus/neuron-allen/controls/sw-at-rheobase-base.json",
+  "corpus/neuron-allen/controls/sw-at-rheobase-long.json",
+  "corpus/neuron-allen/controls/sw-bracket-above.json",
+  "corpus/neuron-allen/controls/sw-bracket-below-edge.json",
+  "corpus/neuron-allen/controls/sw-bracket-inside-edge.json",
+  "corpus/neuron-allen/controls/sw-counts-match.json",
+  "corpus/neuron-allen/controls/sw-counts-planted.json",
+  "instruments/neuron-allen/fetch_allen.py",
+  "instruments/neuron-allen/run_a.py",
+  "instruments/neuron-allen/controls_a.py",
+  "instruments/neuron-allen/compare_ab.py",
+  "instruments/neuron-allen/replay_ab.py",
+  "instruments/neuron-allen/kcheck/SHA256SUMS",
+  "instruments/neuron-allen/kcheck/axioms.out",
+  "instruments/neuron-allen/kcheck/build.out",
+  "instruments/neuron-allen/kcheck/decls.txt",
+  "instruments/neuron-allen/kcheck/leche-ktest.out",
+  "instruments/neuron-allen/kcheck/leche-neuron-tampered.out",
+  "instruments/neuron-allen/kcheck/leche-neuron.out",
+  "instruments/neuron-allen/kcheck/nanoda-ktest.json",
+  "instruments/neuron-allen/kcheck/nanoda-ktest.out",
+  "instruments/neuron-allen/kcheck/nanoda-neuron-tampered.json",
+  "instruments/neuron-allen/kcheck/nanoda-neuron-tampered.out",
+  "instruments/neuron-allen/kcheck/nanoda-neuron.json",
+  "instruments/neuron-allen/kcheck/nanoda-neuron.out",
+  "instruments/neuron-allen/kcheck/run.sh",
+  "instruments/neuron-allen/kcheck/tamper.py",
+  "instruments/neuron-allen/kcheck/tamper.txt",
+  "instruments/neuron-allen/lean/Axioms.lean",
+  "instruments/neuron-allen/lean/KTest.lean",
+  "instruments/neuron-allen/lean/Neuron.lean",
+  "instruments/neuron-allen/lean/Neuron/Continuous.lean",
+  "instruments/neuron-allen/lean/Neuron/Discrete.lean",
+  "instruments/neuron-allen/lean/Neuron/Xor.lean",
+  "instruments/neuron-allen/lean/lake-manifest.json",
+  "instruments/neuron-allen/lean/lakefile.toml",
+  "instruments/neuron-allen/lean/lean-toolchain",
+  "instruments/neuron-allen/hol4/glif1Script.sml",
+  "instruments/neuron-allen/hol4/glif1ratScript.sml",
+  "instruments/neuron-allen/hol4/glif1calibScript.sml",
+  "instruments/neuron-allen/hol4/tagcheck.sml",
+  "instruments/neuron-allen/hol4/run.sh",
+  "instruments/neuron-allen/hol4/red/ge/glif1redgeScript.sml",
+  "instruments/neuron-allen/hol4/red/ge/Holmakefile",
+  "instruments/neuron-allen/hol4/red/gap2/glif1redgap2Script.sml",
+  "instruments/neuron-allen/hol4/red/gap2/Holmakefile",
+  "instruments/neuron-allen/hol4/red/cheat/glif1redcheatScript.sml",
+  "instruments/neuron-allen/hol4/red/cheat/Holmakefile",
+  "instruments/neuron-allen/hol4/STATEMENTS.md",
+  "instruments/neuron-allen/hol4/check/SHA256SUMS",
+  "instruments/neuron-allen/hol4/check/hol4-version.txt",
+  "instruments/neuron-allen/hol4/check/build.out",
+  "instruments/neuron-allen/hol4/check/glif1.log",
+  "instruments/neuron-allen/hol4/check/glif1rat.log",
+  "instruments/neuron-allen/hol4/check/glif1calib.log",
+  "instruments/neuron-allen/hol4/check/tagcheck.out",
+  "instruments/neuron-allen/hol4/check/red-ge-build.out",
+  "instruments/neuron-allen/hol4/check/red-gap2-build.out",
+  "instruments/neuron-allen/hol4/check/red-cheat-build.out",
+  "instruments/neuron-allen/hol4/check/red-cheat-tagcheck.out"
+ ],
+ "volatile": [],
+ "methods": {
+  "A": {
+   "run": [
+    "python3",
+    "-I",
+    "instruments/neuron-allen/read_a2.py"
+   ],
+   "capSeconds": 300,
+   "code": [
+    "instruments/neuron-allen/read_a2.py",
+    "instruments/neuron-allen/read_a.py",
+    "instruments/neuron-allen/decider_a.py"
+   ],
+   "exposure": "decider_a.py was written by a Claude agent from the PREREG, the shared sweep-file schema (notes/neuron-allen-2026-12-10/SWEEPS-SCHEMA.md, sha256 c9533505..., untracked) and the AllenSDK source at a56bd8ea; its results on the Allen files are RESULTS-A.jsonl (run_a.py, 2026-12-10T04:44:04Z). read_a.py, which runs decider A's red controls live, reads RESULTS-A.jsonl and reports the nanoda kernel's line from instruments/neuron-allen/kcheck, was written after both deciders had run, by Claude in the session that wrote this plan, apart from read_b.mjs; it decides nothing. read_a2.py, written 2026-12-10 after the HOL4 run by Claude in the session that wrote the HOL4 theories, runs read_a.py unchanged and adds the HOL4 block, read from instruments/neuron-allen/hol4/check apart from read_b2.mjs; it decides nothing"
+  },
+  "B": {
+   "run": [
+    "node",
+    "instruments/neuron-allen/read_b2.mjs"
+   ],
+   "capSeconds": 300,
+   "code": [
+    "instruments/neuron-allen/read_b2.mjs",
+    "instruments/neuron-allen/read_b.mjs",
+    "instruments/neuron-allen/decider_b.py"
+   ],
+   "exposure": "decider_b.py (sha256 baac0114...) was written by a GPT agent on 2026-12-10 between 04:00:01Z and 04:10:16Z from the PREREG, the shared sweep-file schema, the AllenSDK source at a56bd8ea with its licence and one Allen config (model 573430216, the cell the scout computed), with no access to decider A; its bytes are copied unchanged from that agent's folder. Its outputs on the Allen files are B-outputs.tar.gz, repacked without macOS metadata (the members' bytes unchanged: the sorted concatenation of out/*.json has sha256 90c616be..., as recorded when it ran). read_b.mjs runs decider B on the same hand-written control inputs as decider A (decider B's own 18 unit tests need an Allen config, which is not in this repository), reads the outputs and reports the con-leche kernel's line; written by Claude apart from read_a.py, in Node.js; it decides nothing. The two readers are not independent of each other: the decisions are the deciders' and the kernels'. read_b2.mjs, written 2026-12-10 by the same author as read_a2.py, in Node.js and apart from it, runs read_b.mjs unchanged and adds the HOL4 block from the same logs; it decides nothing"
+  }
+ },
+ "controls": [
+  {
+   "id": "c1-unstable",
+   "what": "PREREG red control: a config with dt·G/C ≥ 1 fails (a). Two hand-written configs, dt·G/C = 1 and 4/3 (corpus/neuron-allen/controls/cfg-unstable-a-eq-1.json, cfg-unstable-a-gt-1.json): each decider must say not stable",
+   "blocking": true,
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/controls/unstable/aEq1Stable",
+       "=",
+       false
+      ],
+      [
+       "/controls/unstable/aGt1Stable",
+       "=",
+       false
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/controls/unstable/aEq1Stable",
+       "=",
+       false
+      ],
+      [
+       "/controls/unstable/aGt1Stable",
+       "=",
+       false
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "c1-green",
+   "what": "green twin of c1: the same config with C = 1e-10 (cfg-base.json) is stable",
+   "blocking": true,
+   "fires": {
+    "A": [
+     "/controls/unstable/baseStable",
+     "=",
+     true
+    ],
+    "B": [
+     "/controls/unstable/baseStable",
+     "=",
+     true
+    ]
+   }
+  },
+  {
+   "id": "c2-at-rheobase",
+   "what": "PREREG red control: I = θ·G exactly gives no spike, 160 pA written two ways on cfg-base.json and a 34-digit θ·G on cfg-long.json (THETA-G-long.txt): every exact count 0",
+   "blocking": true,
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/controls/atRheobase/base",
+       "=",
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       "/controls/atRheobase/long",
+       "=",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/controls/atRheobase/base",
+       "=",
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       "/controls/atRheobase/long",
+       "=",
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "c3-one-unit-above",
+   "what": "PREREG red control: I one unit in the last decimal place above θ·G spikes (160.000000000001 pA on cfg-base.json; one unit in the 30th decimal place on cfg-long.json): each exact count not 0",
+   "blocking": true,
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/controls/oneUnitAbove/base",
+       "!=",
+       0
+      ],
+      [
+       "/controls/oneUnitAbove/base",
+       "!=",
+       null
+      ],
+      [
+       "/controls/oneUnitAbove/long",
+       "!=",
+       0
+      ],
+      [
+       "/controls/oneUnitAbove/long",
+       "!=",
+       null
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/controls/oneUnitAbove/base",
+       "!=",
+       0
+      ],
+      [
+       "/controls/oneUnitAbove/base",
+       "!=",
+       null
+      ],
+      [
+       "/controls/oneUnitAbove/long",
+       "!=",
+       0
+      ],
+      [
+       "/controls/oneUnitAbove/long",
+       "!=",
+       null
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "c4-planted-count",
+   "what": "PREREG red control: a planted spike-count change in one sweep's recorded data (sw-counts-planted.json, sweep 4: 46 -> 47) shows as a disagreement there and nowhere else",
+   "blocking": true,
+   "fires": {
+    "A": [
+     "/controls/planted",
+     "=",
+     [
+      "equal",
+      "equal",
+      "equal",
+      "differ",
+      "equal",
+      "equal"
+     ]
+    ],
+    "B": [
+     "/controls/planted",
+     "=",
+     [
+      "equal",
+      "equal",
+      "equal",
+      "differ",
+      "equal",
+      "equal"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c4-green",
+   "what": "green twin of c4: the same sweeps with the model's own counts (sw-counts-match.json) all compare equal",
+   "blocking": true,
+   "fires": {
+    "A": [
+     "/controls/countsMatch",
+     "=",
+     [
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal"
+     ]
+    ],
+    "B": [
+     "/controls/countsMatch",
+     "=",
+     [
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal",
+      "equal"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c5-last-digit",
+   "what": "PREREG red control: a decimal string altered in its last digit changes the exact rheobase (th_inf ...295 -> ...296, cfg-long-lastdigit.json against cfg-long.json)",
+   "blocking": true,
+   "fires": {
+    "A": [
+     "/controls/lastDigit/rheobaseChanged",
+     "=",
+     true
+    ],
+    "B": [
+     "/controls/lastDigit/rheobaseChanged",
+     "=",
+     true
+    ]
+   }
+  },
+  {
+   "id": "c6-bracket-edges",
+   "what": "not in the PREREG, added with decider A's controls before any Allen file was compared: the bracket's ends, (140, 160] holds R = 160 (upper end closed), (160, 170] puts R = 160 below (lower end open), (100, 150] puts it above",
+   "blocking": true,
+   "fires": {
+    "A": [
+     "/controls/bracket",
+     "=",
+     [
+      "inside",
+      "below",
+      "above"
+     ]
+    ],
+    "B": [
+     "/controls/bracket",
+     "=",
+     [
+      "inside",
+      "below",
+      "above"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "k1-tampered-export",
+   "what": "the Lean red control: the export with one statement changed (Neuron.Xor.computesXor_40_half with 1/2 replaced by 2, kcheck/tamper.txt) is refused by the kernel, nanoda in method A and con-leche in method B (a nonzero exit; nanoda's is a failed assertion in its type checker, exit 101)",
+   "blocking": true,
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/controls/kernelTamper/exit",
+       "!=",
+       0
+      ],
+      [
+       "/controls/kernelTamper/exit",
+       "!=",
+       null
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/controls/kernelTamper/exit",
+       "!=",
+       0
+      ],
+      [
+       "/controls/kernelTamper/exit",
+       "!=",
+       null
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "k2-kernel-calibration",
+   "what": "the kernels' calibration (rule D2): KTest.lean (dyadic interval arithmetic, decide by the kernel, a prime) is accepted by nanoda in method A and con-leche in method B",
+   "blocking": true,
+   "fires": {
+    "A": [
+     "/controls/kernelCalibration/exit",
+     "=",
+     0
+    ],
+    "B": [
+     "/controls/kernelCalibration/exit",
+     "=",
+     0
+    ]
+   }
+  },
+  {
+   "id": "h1-false-rheobase",
+   "what": "the HOL4 red control for claim (b): the false variant with >= in place of > (instruments/neuron-allen/hol4/red/ge), whose proof is the proof of glif_rheobase unchanged, fails to build (a nonzero Holmake exit, a tactic failure on that theorem); that the variant is false is proved apart, glif1calib.glif_rheobase_ge_false (at I = theta*G model 573430216 does not spike)",
+   "blocking": true,
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/hol4/red/ge/exit",
+       "!=",
+       0
+      ],
+      [
+       "/hol4/red/ge/exit",
+       "!=",
+       null
+      ],
+      [
+       "/hol4/red/ge/failedProving",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/hol4/red/ge/exit",
+       "!=",
+       0
+      ],
+      [
+       "/hol4/red/ge/exit",
+       "!=",
+       null
+      ],
+      [
+       "/hol4/red/ge/failedProving",
+       "=",
+       true
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "h2-false-gap",
+   "what": "the HOL4 red control for claim (c): the false variant with a gap of n + 2 steps in place of n + 1 (hol4/red/gap2), whose proof is the proof of glif_spike_gap unchanged, fails to build; that it is false is proved apart, glif1calib.glif_spike_gap_plus2_false (model 573430216 at 100 nA spikes at steps 1 and 57, n = 55). The variant with gap n is weaker than claim (c) and true, so it is not a red control",
+   "blocking": true,
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/hol4/red/gap2/exit",
+       "!=",
+       0
+      ],
+      [
+       "/hol4/red/gap2/exit",
+       "!=",
+       null
+      ],
+      [
+       "/hol4/red/gap2/failedProving",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/hol4/red/gap2/exit",
+       "!=",
+       0
+      ],
+      [
+       "/hol4/red/gap2/exit",
+       "!=",
+       null
+      ],
+      [
+       "/hol4/red/gap2/failedProving",
+       "=",
+       true
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "h3-cheat-caught",
+   "what": "the HOL4 red control for the tag check: the false variant of (b) proved with cheat (hol4/red/cheat) builds, Holmake marks it CHEATED, and tagcheck.sml finds the oracle cheat on it and exits 1",
+   "blocking": true,
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/hol4/red/cheat/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/hol4/red/cheat/cheated",
+       "=",
+       true
+      ],
+      [
+       "/hol4/red/cheat/tagcheckExit",
+       "=",
+       1
+      ],
+      [
+       "/hol4/red/cheat/caught",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/hol4/red/cheat/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/hol4/red/cheat/cheated",
+       "=",
+       true
+      ],
+      [
+       "/hol4/red/cheat/tagcheckExit",
+       "=",
+       1
+      ],
+      [
+       "/hol4/red/cheat/caught",
+       "=",
+       true
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "h4-calibration",
+   "what": "the HOL4 calibration (rule D2) on model 573430216, the cell the scout computed: HOL4 computes theta*G from the decimal strings of its config by exact rational arithmetic (glif1calib.m573430216_thetaG) and it equals the decider's exact rheobase for that model, in each method its own decider's",
+   "blocking": true,
+   "fires": {
+    "A": [
+     "/hol4/calibration/agreesWithDecider",
+     "=",
+     true
+    ],
+    "B": [
+     "/hol4/calibration/agreesWithDecider",
+     "=",
+     true
+    ]
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "S1a-human",
+   "statement": {
+    "text": "PREREG Step 1 (a), stability, for the 174 human GLIF1 models (174 of the 508 human neuronal models the Allen API lists): each has 0 < dt·G/C < 1, with θ = coeffs.th_inf·th_inf, G = coeffs.G/R_input and C = coeffs.C·C read as the exact rational of each decimal string in its neuron_config.json. Decided as: both deciders decide every model, find none outside the GLIF1 statement (the six method names of the PREREG, El = 0, no after-spike current at the start), and agree exactly on each model's θ, G, C, dt, n, verdict, θ·G and (n + 1)·dt and on the list of models whose verdicts differ under the binary64 reading of the same strings.",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG.md",
+     "where": "Claims decided per model (Step 1), (a); The models (statement first, D5)"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/species/human/models",
+     "=",
+     174
+    ]
+   ],
+   "agree": [
+    "/species/human/modelIds",
+    "/species/human/step1/perModel",
+    "/species/human/step1/outOfScope",
+    "/species/human/step1/readingsDiffer",
+    "/species/human/step1/notStable"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/species/human/step1/decided",
+      "=",
+      174
+     ],
+     [
+      "/species/human/step1/stable",
+      "=",
+      174
+     ],
+     [
+      "/species/human/step1/outOfScope",
+      "=",
+      []
+     ]
+    ]
+   },
+   "fails": {
+    "all": [
+     [
+      "/species/human/step1/notStable/0",
+      "!=",
+      null
+     ],
+     [
+      "/species/human/step1/outOfScope",
+      "=",
+      []
+     ]
+    ]
+   },
+   "witness": [
+    "/species/human/step1/notStable"
+   ],
+   "keep": [
+    "/species/human/step1/decided",
+    "/species/human/step1/stable",
+    "/species/human/step1/readingsDiffer"
+   ]
+  },
+  {
+   "id": "S1b-human",
+   "statement": {
+    "text": "PREREG Step 1 (b), rheobase, for the 174 human models, as instances of one Lean theorem: Neuron.GLIF1.rheobase_rat (instruments/neuron-allen/lean/Neuron/Discrete.lean) states that for rational C, G, dt, θ and n with C > 0, G > 0, dt > 0, θ > 0 and 0 < dt·G/C < 1, the run from V₀ = 0 under a constant current I (V ↦ V + (dt/C)·(I − G·V); a spike when V > θ, strictly; V reset to 0 and the next n steps skipped) spikes in finitely many steps if and only if I > θ·G. Decided as: both deciders find the five hypotheses true exactly for every one of the 174 models and agree on each model's θ·G, its model rheobase; Lean 4.35.0 builds the theorem, its axioms are propext, Classical.choice and Quot.sound only, and its export is accepted by the nanoda kernel (method A) and by the con-leche kernel (method B). HOL4, the second prover the PREREG names, proves the same claim apart (instruments/neuron-allen/hol4, STATEMENTS.md): glif1rat.glif_rheobase_rat states it over HOL4's rationals, for qCm, qGm, qdt, qth > 0 and 0 < qdt*qGm/qCm < 1, the run from 0 with the strict test, reset to 0 and qncut held steps, and glif1.glif_rheobase over the reals; a clean build of HOL4 trindemossen-2-v10 proves both, and every theorem of the three theories carries the oracle DISK_THM only, no axiom and no hypothesis.",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG.md",
+     "where": "Claims decided per model (Step 1), (b), and the paragraph after it"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/species/human/models",
+     "=",
+     174
+    ],
+    [
+     "/lean/sourcesMatch",
+     "=",
+     true
+    ]
+   ],
+   "agree": [
+    "/species/human/step1/perModel",
+    "/species/human/step1/notHyp",
+    "/lean/exported",
+    "/lean/theorems/Neuron.GLIF1.rheobase_rat",
+    "/lean/buildExit",
+    "/lean/kernel/accepts",
+    "/hol4/sourcesChecked",
+    "/hol4/version",
+    "/hol4/theorems",
+    "/hol4/theoremsChecked"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/species/human/step1/hyp",
+      "=",
+      174
+     ],
+     [
+      "/species/human/step1/notHyp",
+      "=",
+      []
+     ],
+     [
+      "/lean/sourcesMatch",
+      "=",
+      true
+     ],
+     [
+      "/lean/buildExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/exportExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/axiomsExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/kernel/accepts",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.rheobase_rat/exported",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.rheobase_rat/axioms",
+      "=",
+      [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.rheobase_rat/kernelAccepts",
+      "=",
+      true
+     ],
+     [
+      "/hol4/sourcesMatch",
+      "=",
+      true
+     ],
+     [
+      "/hol4/buildExit",
+      "=",
+      0
+     ],
+     [
+      "/hol4/tagcheckExit",
+      "=",
+      0
+     ],
+     [
+      "/hol4/allTagsOk",
+      "=",
+      true
+     ],
+     [
+      "/hol4/oracles",
+      "=",
+      [
+       "DISK_THM"
+      ]
+     ],
+     [
+      "/hol4/theorems/glif1rat.glif_rheobase_rat/tag",
+      "=",
+      "DISK_THM"
+     ],
+     [
+      "/hol4/theorems/glif1rat.glif_rheobase_rat/statement",
+      "=",
+      "as written"
+     ],
+     [
+      "/hol4/theorems/glif1.glif_rheobase/tag",
+      "=",
+      "DISK_THM"
+     ],
+     [
+      "/hol4/theorems/glif1.glif_rheobase/statement",
+      "=",
+      "as written"
+     ]
+    ]
+   },
+   "fails": [
+    "/lean/theorems/Neuron.GLIF1.rheobase_rat/negationDecided",
+    "=",
+    true
+   ],
+   "keep": [
+    "/species/human/step1/hyp",
+    "/species/human/step1/notHyp",
+    "/lean/theorems/Neuron.GLIF1.rheobase_rat/axioms",
+    "/hol4/theoremsChecked",
+    "/hol4/version"
+   ],
+   "keepAs": {
+    "kernelLine": {
+     "A": "/lean/kernel/line",
+     "B": "/lean/kernel/line"
+    }
+   }
+  },
+  {
+   "id": "S1c-human",
+   "statement": {
+    "text": "PREREG Step 1 (c), refractory bound, for the 174 human models, as instances of two Lean theorems: Neuron.GLIF1.spike_gap_rat (for any rational parameters and current, two spikes at steps j < k of the run satisfy k ≥ j + n + 1) and Neuron.GLIF1.spike_gap_time (under the hypotheses of (b), they are at least (n + 1)·dt apart in time). Decided as: the hypotheses hold exactly for every model, as in S1b; both deciders agree on each model's (n + 1)·dt; both theorems are built, use only propext, Classical.choice and Quot.sound, and are accepted by nanoda (method A) and con-leche (method B). HOL4 proves the same apart: glif1rat.glif_spike_gap_rat (no hypothesis, as in Lean) and glif1rat.glif_spike_gap_time_rat (under the hypotheses of (b)) over the rationals, glif1.glif_spike_gap and glif1.glif_spike_gap_time over the reals, with the oracle DISK_THM only; glif1.glif_isi_exact, that the gap n + 1 is attained, is proved and kept, not required.",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG.md",
+     "where": "Claims decided per model (Step 1), (c)"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/species/human/models",
+     "=",
+     174
+    ],
+    [
+     "/lean/sourcesMatch",
+     "=",
+     true
+    ]
+   ],
+   "agree": [
+    "/species/human/step1/perModel",
+    "/species/human/step1/notHyp",
+    "/lean/theorems/Neuron.GLIF1.spike_gap_rat",
+    "/lean/theorems/Neuron.GLIF1.spike_gap_time",
+    "/lean/kernel/accepts",
+    "/hol4/sourcesChecked",
+    "/hol4/version",
+    "/hol4/theorems",
+    "/hol4/theoremsChecked"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/species/human/step1/hyp",
+      "=",
+      174
+     ],
+     [
+      "/species/human/step1/notHyp",
+      "=",
+      []
+     ],
+     [
+      "/lean/sourcesMatch",
+      "=",
+      true
+     ],
+     [
+      "/lean/buildExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/exportExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/axiomsExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/kernel/accepts",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.spike_gap_rat/exported",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.spike_gap_rat/axioms",
+      "=",
+      [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.spike_gap_rat/kernelAccepts",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.spike_gap_time/exported",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.spike_gap_time/axioms",
+      "=",
+      [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.spike_gap_time/kernelAccepts",
+      "=",
+      true
+     ],
+     [
+      "/hol4/sourcesMatch",
+      "=",
+      true
+     ],
+     [
+      "/hol4/buildExit",
+      "=",
+      0
+     ],
+     [
+      "/hol4/tagcheckExit",
+      "=",
+      0
+     ],
+     [
+      "/hol4/allTagsOk",
+      "=",
+      true
+     ],
+     [
+      "/hol4/oracles",
+      "=",
+      [
+       "DISK_THM"
+      ]
+     ],
+     [
+      "/hol4/theorems/glif1rat.glif_spike_gap_rat/tag",
+      "=",
+      "DISK_THM"
+     ],
+     [
+      "/hol4/theorems/glif1rat.glif_spike_gap_rat/statement",
+      "=",
+      "as written"
+     ],
+     [
+      "/hol4/theorems/glif1rat.glif_spike_gap_time_rat/tag",
+      "=",
+      "DISK_THM"
+     ],
+     [
+      "/hol4/theorems/glif1rat.glif_spike_gap_time_rat/statement",
+      "=",
+      "as written"
+     ],
+     [
+      "/hol4/theorems/glif1.glif_spike_gap/tag",
+      "=",
+      "DISK_THM"
+     ],
+     [
+      "/hol4/theorems/glif1.glif_spike_gap/statement",
+      "=",
+      "as written"
+     ],
+     [
+      "/hol4/theorems/glif1.glif_spike_gap_time/tag",
+      "=",
+      "DISK_THM"
+     ],
+     [
+      "/hol4/theorems/glif1.glif_spike_gap_time/statement",
+      "=",
+      "as written"
+     ]
+    ]
+   },
+   "fails": [
+    "/lean/theorems/Neuron.GLIF1.spike_gap_rat/negationDecided",
+    "=",
+    true
+   ],
+   "keep": [
+    "/species/human/step1/hyp",
+    "/lean/theorems/Neuron.GLIF1.spike_gap_rat/axioms",
+    "/lean/theorems/Neuron.GLIF1.spike_gap_time/axioms",
+    "/hol4/theoremsChecked",
+    "/hol4/version"
+   ],
+   "keepAs": {
+    "kernelLine": {
+     "A": "/lean/kernel/line",
+     "B": "/lean/kernel/line"
+    }
+   }
+  },
+  {
+   "id": "S2-human",
+   "statement": {
+    "text": "PREREG Step 2 for the 174 human models, as sealed: a null recorded num_spikes is NEEDS DATA, and the measured bracket is (largest long-square amplitude with no spike, smallest with a spike] over all the cell's long-square amplitudes. Measured: each model's bracket verdict (inside, below, above, NEEDS DATA), and on each of the cell's 4657 long-square sweeps the model's exact spike count over the stimulus window from V₀ = 0 at onset (amplitude and duration from Allen's sweep metadata; N = ceil(duration/dt) steps) set beside the recorded count (equal, differ, NEEDS DATA). Decided as: both deciders replay every sweep and agree on every model's bracket and every sweep's window, exact count and comparison. These are counts of agreement, human and mouse apart; no threshold of good fit is set and none is claimed, so what is certified is the counts, never a fit.",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG.md",
+     "where": "Comparison with the measured cell (Step 2), Rheobase and Spike counts"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/species/human/models",
+     "=",
+     174
+    ],
+    [
+     "/species/human/step2/sweeps",
+     "=",
+     4657
+    ]
+   ],
+   "agree": [
+    "/species/human/step2/sealed/perModelBracket",
+    "/species/human/step2/sealed/perSweep",
+    "/species/human/step2/recordedNull",
+    "/species/human/step2/recordedZero",
+    "/species/human/step2/windowSteps",
+    "/species/human/step2/replayMissing"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/species/human/step2/sealed/complete",
+      "=",
+      true
+     ],
+     [
+      "/species/human/step2/replayed",
+      "=",
+      4657
+     ]
+    ]
+   },
+   "fails": [
+    "/species/human/step2/sealed/negationDecided",
+    "=",
+    true
+   ],
+   "keep": [
+    "/species/human/step2/sealed/bracket",
+    "/species/human/step2/sweeps",
+    "/species/human/step2/sealed/equal",
+    "/species/human/step2/sealed/differ",
+    "/species/human/step2/sealed/needsData",
+    "/species/human/step2/recordedNull",
+    "/species/human/step2/recordedZero",
+    "/species/human/step2/windowSteps",
+    "/species/human/step2/replayMissing"
+   ]
+  },
+  {
+   "id": "S2F-human",
+   "statement": {
+    "text": "PREREG Step 2, float against exact, for the 174 human models: on each of the 4657 long-square sweeps the same replay in binary64 arithmetic (each decider's own float loop, not Allen's code) is set beside the exact count, and every sweep where the two counts differ is listed. Decided as: both deciders replay every sweep in both arithmetics and agree on every count and on the list. A measurement: what is certified is the list, whatever it holds.",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG.md",
+     "where": "Comparison with the measured cell (Step 2), Float against exact"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/species/human/models",
+     "=",
+     174
+    ],
+    [
+     "/species/human/step2/sweeps",
+     "=",
+     4657
+    ]
+   ],
+   "agree": [
+    "/species/human/step2/sealed/perSweep",
+    "/species/human/step2/float/differ"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/species/human/step2/float/complete",
+      "=",
+      true
+     ],
+     [
+      "/species/human/step2/replayed",
+      "=",
+      4657
+     ]
+    ]
+   },
+   "fails": [
+    "/species/human/step2/float/negationDecided",
+    "=",
+    true
+   ],
+   "keep": [
+    "/species/human/step2/float/differCount",
+    "/species/human/step2/float/differ"
+   ]
+  },
+  {
+   "id": "S1a-mouse",
+   "statement": {
+    "text": "PREREG Step 1 (a), stability, for the 1044 mouse GLIF1 models (1044 of the 3590 mouse neuronal models the Allen API lists): each has 0 < dt·G/C < 1, with θ = coeffs.th_inf·th_inf, G = coeffs.G/R_input and C = coeffs.C·C read as the exact rational of each decimal string in its neuron_config.json. Decided as: both deciders decide every model, find none outside the GLIF1 statement (the six method names of the PREREG, El = 0, no after-spike current at the start), and agree exactly on each model's θ, G, C, dt, n, verdict, θ·G and (n + 1)·dt and on the list of models whose verdicts differ under the binary64 reading of the same strings.",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG.md",
+     "where": "Claims decided per model (Step 1), (a); The models (statement first, D5)"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/species/mouse/models",
+     "=",
+     1044
+    ]
+   ],
+   "agree": [
+    "/species/mouse/modelIds",
+    "/species/mouse/step1/perModel",
+    "/species/mouse/step1/outOfScope",
+    "/species/mouse/step1/readingsDiffer",
+    "/species/mouse/step1/notStable"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/species/mouse/step1/decided",
+      "=",
+      1044
+     ],
+     [
+      "/species/mouse/step1/stable",
+      "=",
+      1044
+     ],
+     [
+      "/species/mouse/step1/outOfScope",
+      "=",
+      []
+     ]
+    ]
+   },
+   "fails": {
+    "all": [
+     [
+      "/species/mouse/step1/notStable/0",
+      "!=",
+      null
+     ],
+     [
+      "/species/mouse/step1/outOfScope",
+      "=",
+      []
+     ]
+    ]
+   },
+   "witness": [
+    "/species/mouse/step1/notStable"
+   ],
+   "keep": [
+    "/species/mouse/step1/decided",
+    "/species/mouse/step1/stable",
+    "/species/mouse/step1/readingsDiffer"
+   ]
+  },
+  {
+   "id": "S1b-mouse",
+   "statement": {
+    "text": "PREREG Step 1 (b), rheobase, for the 1044 mouse models, as instances of one Lean theorem: Neuron.GLIF1.rheobase_rat (instruments/neuron-allen/lean/Neuron/Discrete.lean) states that for rational C, G, dt, θ and n with C > 0, G > 0, dt > 0, θ > 0 and 0 < dt·G/C < 1, the run from V₀ = 0 under a constant current I (V ↦ V + (dt/C)·(I − G·V); a spike when V > θ, strictly; V reset to 0 and the next n steps skipped) spikes in finitely many steps if and only if I > θ·G. Decided as: both deciders find the five hypotheses true exactly for every one of the 1044 models and agree on each model's θ·G, its model rheobase; Lean 4.35.0 builds the theorem, its axioms are propext, Classical.choice and Quot.sound only, and its export is accepted by the nanoda kernel (method A) and by the con-leche kernel (method B). HOL4, the second prover the PREREG names, proves the same claim apart (instruments/neuron-allen/hol4, STATEMENTS.md): glif1rat.glif_rheobase_rat states it over HOL4's rationals, for qCm, qGm, qdt, qth > 0 and 0 < qdt*qGm/qCm < 1, the run from 0 with the strict test, reset to 0 and qncut held steps, and glif1.glif_rheobase over the reals; a clean build of HOL4 trindemossen-2-v10 proves both, and every theorem of the three theories carries the oracle DISK_THM only, no axiom and no hypothesis.",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG.md",
+     "where": "Claims decided per model (Step 1), (b), and the paragraph after it"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/species/mouse/models",
+     "=",
+     1044
+    ],
+    [
+     "/lean/sourcesMatch",
+     "=",
+     true
+    ]
+   ],
+   "agree": [
+    "/species/mouse/step1/perModel",
+    "/species/mouse/step1/notHyp",
+    "/lean/exported",
+    "/lean/theorems/Neuron.GLIF1.rheobase_rat",
+    "/lean/buildExit",
+    "/lean/kernel/accepts",
+    "/hol4/sourcesChecked",
+    "/hol4/version",
+    "/hol4/theorems",
+    "/hol4/theoremsChecked"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/species/mouse/step1/hyp",
+      "=",
+      1044
+     ],
+     [
+      "/species/mouse/step1/notHyp",
+      "=",
+      []
+     ],
+     [
+      "/lean/sourcesMatch",
+      "=",
+      true
+     ],
+     [
+      "/lean/buildExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/exportExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/axiomsExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/kernel/accepts",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.rheobase_rat/exported",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.rheobase_rat/axioms",
+      "=",
+      [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.rheobase_rat/kernelAccepts",
+      "=",
+      true
+     ],
+     [
+      "/hol4/sourcesMatch",
+      "=",
+      true
+     ],
+     [
+      "/hol4/buildExit",
+      "=",
+      0
+     ],
+     [
+      "/hol4/tagcheckExit",
+      "=",
+      0
+     ],
+     [
+      "/hol4/allTagsOk",
+      "=",
+      true
+     ],
+     [
+      "/hol4/oracles",
+      "=",
+      [
+       "DISK_THM"
+      ]
+     ],
+     [
+      "/hol4/theorems/glif1rat.glif_rheobase_rat/tag",
+      "=",
+      "DISK_THM"
+     ],
+     [
+      "/hol4/theorems/glif1rat.glif_rheobase_rat/statement",
+      "=",
+      "as written"
+     ],
+     [
+      "/hol4/theorems/glif1.glif_rheobase/tag",
+      "=",
+      "DISK_THM"
+     ],
+     [
+      "/hol4/theorems/glif1.glif_rheobase/statement",
+      "=",
+      "as written"
+     ]
+    ]
+   },
+   "fails": [
+    "/lean/theorems/Neuron.GLIF1.rheobase_rat/negationDecided",
+    "=",
+    true
+   ],
+   "keep": [
+    "/species/mouse/step1/hyp",
+    "/species/mouse/step1/notHyp",
+    "/lean/theorems/Neuron.GLIF1.rheobase_rat/axioms",
+    "/hol4/theoremsChecked",
+    "/hol4/version"
+   ],
+   "keepAs": {
+    "kernelLine": {
+     "A": "/lean/kernel/line",
+     "B": "/lean/kernel/line"
+    }
+   }
+  },
+  {
+   "id": "S1c-mouse",
+   "statement": {
+    "text": "PREREG Step 1 (c), refractory bound, for the 1044 mouse models, as instances of two Lean theorems: Neuron.GLIF1.spike_gap_rat (for any rational parameters and current, two spikes at steps j < k of the run satisfy k ≥ j + n + 1) and Neuron.GLIF1.spike_gap_time (under the hypotheses of (b), they are at least (n + 1)·dt apart in time). Decided as: the hypotheses hold exactly for every model, as in S1b; both deciders agree on each model's (n + 1)·dt; both theorems are built, use only propext, Classical.choice and Quot.sound, and are accepted by nanoda (method A) and con-leche (method B). HOL4 proves the same apart: glif1rat.glif_spike_gap_rat (no hypothesis, as in Lean) and glif1rat.glif_spike_gap_time_rat (under the hypotheses of (b)) over the rationals, glif1.glif_spike_gap and glif1.glif_spike_gap_time over the reals, with the oracle DISK_THM only; glif1.glif_isi_exact, that the gap n + 1 is attained, is proved and kept, not required.",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG.md",
+     "where": "Claims decided per model (Step 1), (c)"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/species/mouse/models",
+     "=",
+     1044
+    ],
+    [
+     "/lean/sourcesMatch",
+     "=",
+     true
+    ]
+   ],
+   "agree": [
+    "/species/mouse/step1/perModel",
+    "/species/mouse/step1/notHyp",
+    "/lean/theorems/Neuron.GLIF1.spike_gap_rat",
+    "/lean/theorems/Neuron.GLIF1.spike_gap_time",
+    "/lean/kernel/accepts",
+    "/hol4/sourcesChecked",
+    "/hol4/version",
+    "/hol4/theorems",
+    "/hol4/theoremsChecked"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/species/mouse/step1/hyp",
+      "=",
+      1044
+     ],
+     [
+      "/species/mouse/step1/notHyp",
+      "=",
+      []
+     ],
+     [
+      "/lean/sourcesMatch",
+      "=",
+      true
+     ],
+     [
+      "/lean/buildExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/exportExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/axiomsExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/kernel/accepts",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.spike_gap_rat/exported",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.spike_gap_rat/axioms",
+      "=",
+      [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.spike_gap_rat/kernelAccepts",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.spike_gap_time/exported",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.spike_gap_time/axioms",
+      "=",
+      [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     ],
+     [
+      "/lean/theorems/Neuron.GLIF1.spike_gap_time/kernelAccepts",
+      "=",
+      true
+     ],
+     [
+      "/hol4/sourcesMatch",
+      "=",
+      true
+     ],
+     [
+      "/hol4/buildExit",
+      "=",
+      0
+     ],
+     [
+      "/hol4/tagcheckExit",
+      "=",
+      0
+     ],
+     [
+      "/hol4/allTagsOk",
+      "=",
+      true
+     ],
+     [
+      "/hol4/oracles",
+      "=",
+      [
+       "DISK_THM"
+      ]
+     ],
+     [
+      "/hol4/theorems/glif1rat.glif_spike_gap_rat/tag",
+      "=",
+      "DISK_THM"
+     ],
+     [
+      "/hol4/theorems/glif1rat.glif_spike_gap_rat/statement",
+      "=",
+      "as written"
+     ],
+     [
+      "/hol4/theorems/glif1rat.glif_spike_gap_time_rat/tag",
+      "=",
+      "DISK_THM"
+     ],
+     [
+      "/hol4/theorems/glif1rat.glif_spike_gap_time_rat/statement",
+      "=",
+      "as written"
+     ],
+     [
+      "/hol4/theorems/glif1.glif_spike_gap/tag",
+      "=",
+      "DISK_THM"
+     ],
+     [
+      "/hol4/theorems/glif1.glif_spike_gap/statement",
+      "=",
+      "as written"
+     ],
+     [
+      "/hol4/theorems/glif1.glif_spike_gap_time/tag",
+      "=",
+      "DISK_THM"
+     ],
+     [
+      "/hol4/theorems/glif1.glif_spike_gap_time/statement",
+      "=",
+      "as written"
+     ]
+    ]
+   },
+   "fails": [
+    "/lean/theorems/Neuron.GLIF1.spike_gap_rat/negationDecided",
+    "=",
+    true
+   ],
+   "keep": [
+    "/species/mouse/step1/hyp",
+    "/lean/theorems/Neuron.GLIF1.spike_gap_rat/axioms",
+    "/lean/theorems/Neuron.GLIF1.spike_gap_time/axioms",
+    "/hol4/theoremsChecked",
+    "/hol4/version"
+   ],
+   "keepAs": {
+    "kernelLine": {
+     "A": "/lean/kernel/line",
+     "B": "/lean/kernel/line"
+    }
+   }
+  },
+  {
+   "id": "S2-mouse",
+   "statement": {
+    "text": "PREREG Step 2 for the 1044 mouse models, as sealed: a null recorded num_spikes is NEEDS DATA, and the measured bracket is (largest long-square amplitude with no spike, smallest with a spike] over all the cell's long-square amplitudes. Measured: each model's bracket verdict (inside, below, above, NEEDS DATA), and on each of the cell's 26211 long-square sweeps the model's exact spike count over the stimulus window from V₀ = 0 at onset (amplitude and duration from Allen's sweep metadata; N = ceil(duration/dt) steps) set beside the recorded count (equal, differ, NEEDS DATA). Decided as: both deciders replay every sweep and agree on every model's bracket and every sweep's window, exact count and comparison. These are counts of agreement, human and mouse apart; no threshold of good fit is set and none is claimed, so what is certified is the counts, never a fit.",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG.md",
+     "where": "Comparison with the measured cell (Step 2), Rheobase and Spike counts"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/species/mouse/models",
+     "=",
+     1044
+    ],
+    [
+     "/species/mouse/step2/sweeps",
+     "=",
+     26211
+    ]
+   ],
+   "agree": [
+    "/species/mouse/step2/sealed/perModelBracket",
+    "/species/mouse/step2/sealed/perSweep",
+    "/species/mouse/step2/recordedNull",
+    "/species/mouse/step2/recordedZero",
+    "/species/mouse/step2/windowSteps",
+    "/species/mouse/step2/replayMissing"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/species/mouse/step2/sealed/complete",
+      "=",
+      true
+     ],
+     [
+      "/species/mouse/step2/replayed",
+      "=",
+      26211
+     ]
+    ]
+   },
+   "fails": [
+    "/species/mouse/step2/sealed/negationDecided",
+    "=",
+    true
+   ],
+   "keep": [
+    "/species/mouse/step2/sealed/bracket",
+    "/species/mouse/step2/sweeps",
+    "/species/mouse/step2/sealed/equal",
+    "/species/mouse/step2/sealed/differ",
+    "/species/mouse/step2/sealed/needsData",
+    "/species/mouse/step2/recordedNull",
+    "/species/mouse/step2/recordedZero",
+    "/species/mouse/step2/windowSteps",
+    "/species/mouse/step2/replayMissing"
+   ]
+  },
+  {
+   "id": "S2F-mouse",
+   "statement": {
+    "text": "PREREG Step 2, float against exact, for the 1044 mouse models: on each of the 26211 long-square sweeps the same replay in binary64 arithmetic (each decider's own float loop, not Allen's code) is set beside the exact count, and every sweep where the two counts differ is listed. Decided as: both deciders replay every sweep in both arithmetics and agree on every count and on the list. A measurement: what is certified is the list, whatever it holds.",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG.md",
+     "where": "Comparison with the measured cell (Step 2), Float against exact"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/species/mouse/models",
+     "=",
+     1044
+    ],
+    [
+     "/species/mouse/step2/sweeps",
+     "=",
+     26211
+    ]
+   ],
+   "agree": [
+    "/species/mouse/step2/sealed/perSweep",
+    "/species/mouse/step2/float/differ"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/species/mouse/step2/float/complete",
+      "=",
+      true
+     ],
+     [
+      "/species/mouse/step2/replayed",
+      "=",
+      26211
+     ]
+    ]
+   },
+   "fails": [
+    "/species/mouse/step2/float/negationDecided",
+    "=",
+    true
+   ],
+   "keep": [
+    "/species/mouse/step2/float/differCount",
+    "/species/mouse/step2/float/differ"
+   ]
+  },
+  {
+   "id": "X1",
+   "statement": {
+    "text": "PREREG Step 3 (i): no single threshold unit [α·x₁ + β·x₂ ≥ γ], with real α, β, γ, computes XOR on {0,1}². Decided as: Neuron.Xor.no_threshold_unit (instruments/neuron-allen/lean/Neuron/Xor.lean) is built by Lean 4.35.0, uses only propext, Classical.choice and Quot.sound, and is accepted by nanoda (method A) and con-leche (method B).",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG.md",
+     "where": "A human dendrite that computes XOR (Step 3)"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/lean/sourcesMatch",
+     "=",
+     true
+    ],
+    [
+     "/xor/model",
+     "=",
+     "the two-compartment abstraction declared in the PREREG, Step 3 (Neuron/Xor.lean)"
+    ]
+   ],
+   "agree": [
+    "/lean/theorems/Neuron.Xor.no_threshold_unit",
+    "/lean/kernel/accepts"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/lean/sourcesMatch",
+      "=",
+      true
+     ],
+     [
+      "/lean/buildExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/exportExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/axiomsExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/kernel/accepts",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.no_threshold_unit/exported",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.no_threshold_unit/axioms",
+      "=",
+      [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.no_threshold_unit/kernelAccepts",
+      "=",
+      true
+     ]
+    ]
+   },
+   "fails": [
+    "/lean/theorems/Neuron.Xor.no_threshold_unit/negationDecided",
+    "=",
+    true
+   ],
+   "keep": [
+    "/lean/theorems/Neuron.Xor.no_threshold_unit/axioms"
+   ],
+   "keepAs": {
+    "kernelLine": {
+     "A": "/lean/kernel/line",
+     "B": "/lean/kernel/line"
+    }
+   }
+  },
+  {
+   "id": "X2",
+   "statement": {
+    "text": "PREREG Step 3 (ii): one explicit rational (a, w, θ_s) for which the declared two-compartment abstraction computes XOR, exp bounded exactly. The abstraction: dendritic input v = vrest + a·(x₁ + x₂), output y = [v > vth]·K(v) with K(v) = min(1, exp(−(v − vth)/((vth − vrest)·D))), vth = −36 mV, vrest = −75 mV, D = 3/10 (the dCaAP rule of Gidon et al. 2020 as written in ModelDB 254217), somatic output [w·y ≥ θ_s]. Decided as: Neuron.Xor.computesXor_rat, the triple (40, 1, 1/2) over ℚ cast to ℝ, and Neuron.Xor.computesXor_40_half, its proof by exp(x) ≥ 1 + x, are built, use only propext, Classical.choice and Quot.sound, and are accepted by nanoda and con-leche; Neuron.Xor.not_computesXor_40_one, the same a with θ_s = 1 not computing XOR, is accepted too.",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG.md",
+     "where": "A human dendrite that computes XOR (Step 3)"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/lean/sourcesMatch",
+     "=",
+     true
+    ],
+    [
+     "/xor/model",
+     "=",
+     "the two-compartment abstraction declared in the PREREG, Step 3 (Neuron/Xor.lean)"
+    ]
+   ],
+   "agree": [
+    "/lean/theorems/Neuron.Xor.computesXor_rat",
+    "/lean/theorems/Neuron.Xor.computesXor_40_half",
+    "/lean/theorems/Neuron.Xor.not_computesXor_40_one",
+    "/lean/kernel/accepts"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/lean/sourcesMatch",
+      "=",
+      true
+     ],
+     [
+      "/lean/buildExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/exportExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/axiomsExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/kernel/accepts",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.computesXor_rat/exported",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.computesXor_rat/axioms",
+      "=",
+      [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.computesXor_rat/kernelAccepts",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.computesXor_40_half/exported",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.computesXor_40_half/axioms",
+      "=",
+      [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.computesXor_40_half/kernelAccepts",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.not_computesXor_40_one/exported",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.not_computesXor_40_one/axioms",
+      "=",
+      [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.not_computesXor_40_one/kernelAccepts",
+      "=",
+      true
+     ]
+    ]
+   },
+   "fails": [
+    "/lean/theorems/Neuron.Xor.computesXor_rat/negationDecided",
+    "=",
+    true
+   ],
+   "keep": [
+    "/lean/theorems/Neuron.Xor.computesXor_rat/axioms"
+   ],
+   "keepAs": {
+    "kernelLine": {
+     "A": "/lean/kernel/line",
+     "B": "/lean/kernel/line"
+    }
+   }
+  },
+  {
+   "id": "X3",
+   "statement": {
+    "text": "PREREG Step 3 (iii): the exact set of (a, θ_s), w = 1, for which the declared abstraction computes XOR: Neuron.Xor.computesXor_iff states that it does if and only if 39 < a and exp((390 − 20a)/117) < θ_s ≤ exp((390 − 10a)/117). Decided as: the theorem is built, uses only propext, Classical.choice and Quot.sound, and is accepted by nanoda (method A) and con-leche (method B).",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG.md",
+     "where": "A human dendrite that computes XOR (Step 3)"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/lean/sourcesMatch",
+     "=",
+     true
+    ],
+    [
+     "/xor/model",
+     "=",
+     "the two-compartment abstraction declared in the PREREG, Step 3 (Neuron/Xor.lean)"
+    ]
+   ],
+   "agree": [
+    "/lean/theorems/Neuron.Xor.computesXor_iff",
+    "/lean/kernel/accepts"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/lean/sourcesMatch",
+      "=",
+      true
+     ],
+     [
+      "/lean/buildExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/exportExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/axiomsExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/kernel/accepts",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.computesXor_iff/exported",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.computesXor_iff/axioms",
+      "=",
+      [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.computesXor_iff/kernelAccepts",
+      "=",
+      true
+     ]
+    ]
+   },
+   "fails": [
+    "/lean/theorems/Neuron.Xor.computesXor_iff/negationDecided",
+    "=",
+    true
+   ],
+   "keep": [
+    "/lean/theorems/Neuron.Xor.computesXor_iff/axioms"
+   ],
+   "keepAs": {
+    "kernelLine": {
+     "A": "/lean/kernel/line",
+     "B": "/lean/kernel/line"
+    }
+   }
+  },
+  {
+   "id": "X4",
+   "statement": {
+    "text": "PREREG Step 3, the claim about the full morphology: a human layer 2/3 pyramidal neuron, as the NEURON model of Gidon et al. 2020 (ModelDB 254217) with its full dendritic morphology, computes XOR. The PREREG records it as REFUSED for statement: what Lean decides (X1 to X3) is the declared two-compartment abstraction, a different statement (rule D5).",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG.md",
+     "where": "A human dendrite that computes XOR (Step 3)"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/xor/model",
+     "=",
+     "the full NEURON morphology of Gidon et al. 2020 (ModelDB 254217)"
+    ]
+   ],
+   "agree": [
+    "/xor/model",
+    "/lean/theorems/Neuron.Xor.computesXor_iff"
+   ],
+   "holds": {
+    "all": [
+     [
+      "/lean/sourcesMatch",
+      "=",
+      true
+     ],
+     [
+      "/lean/buildExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/exportExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/axiomsExit",
+      "=",
+      0
+     ],
+     [
+      "/lean/kernel/accepts",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.computesXor_iff/exported",
+      "=",
+      true
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.computesXor_iff/axioms",
+      "=",
+      [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     ],
+     [
+      "/lean/theorems/Neuron.Xor.computesXor_iff/kernelAccepts",
+      "=",
+      true
+     ]
+    ]
+   },
+   "fails": [
+    "/xor/morphology/negationDecided",
+    "=",
+    true
+   ],
+   "keep": [
+    "/xor/model"
+   ]
+  }
+ ],
+ "revisions": [
+  {
+   "revision": 1,
+   "standing": "as sealed: Step 2 under the sealed reading, a null recorded spike count is NEEDS DATA"
+  },
+  {
+   "revision": 2,
+   "standing": "Amendment 1, made after its numbers were seen: Step 2 also read with a null recorded spike count read as 0, beside the sealed reading and never in its place; Step 1, the float comparison and Step 3 unchanged",
+   "amendment": {
+    "file": "corpus/neuron-allen/amendments.json",
+    "id": "A1"
+   },
+   "items": {
+    "S2-human": {
+     "statement": {
+      "text": "PREREG Step 2 for the 174 human models under Amendment 1, a second reading beside the sealed one (revision 1), made after its numbers were seen: a null recorded num_spikes is read as 0 (AllenSDK core_feature_extract.py at a56bd8ea writes None when its spike list is empty), all long-square amplitudes. Measured: on each of the 4657 long-square sweeps the exact model count against the recorded count with null read as 0; and each model's bracket under that reading, computed by decider A alone (decider B's outputs carry no amplitudes and read null only as missing). The amendment decides nothing the sealed reading leaves open; no threshold of good fit is set and none is claimed.",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG.md",
+       "where": "Amendments, Amendment 1"
+      }
+     },
+     "agree": [
+      "/species/human/step2/sealed/perSweep",
+      "/species/human/step2/amended/perSweep",
+      "/species/human/step2/recordedNull",
+      "/species/human/step2/windowSteps",
+      "/species/human/step2/amended/bracketBy"
+     ],
+     "holds": {
+      "all": [
+       [
+        "/species/human/step2/amended/complete",
+        "=",
+        true
+       ],
+       [
+        "/species/human/step2/replayed",
+        "=",
+        4657
+       ]
+      ]
+     },
+     "fails": [
+      "/species/human/step2/amended/negationDecided",
+      "=",
+      true
+     ],
+     "keep": [
+      "/species/human/step2/sweeps",
+      "/species/human/step2/amended/equal",
+      "/species/human/step2/amended/differ",
+      "/species/human/step2/amended/needsData",
+      "/species/human/step2/amended/bracketBy"
+     ],
+     "keepAs": {
+      "amendedBracket": {
+       "A": "/species/human/step2/amended/bracket",
+       "B": "/species/human/step2/amended/bracket"
+      }
+     }
+    },
+    "S2-mouse": {
+     "statement": {
+      "text": "PREREG Step 2 for the 1044 mouse models under Amendment 1, a second reading beside the sealed one (revision 1), made after its numbers were seen: a null recorded num_spikes is read as 0 (AllenSDK core_feature_extract.py at a56bd8ea writes None when its spike list is empty), all long-square amplitudes. Measured: on each of the 26211 long-square sweeps the exact model count against the recorded count with null read as 0; and each model's bracket under that reading, computed by decider A alone (decider B's outputs carry no amplitudes and read null only as missing). The amendment decides nothing the sealed reading leaves open; no threshold of good fit is set and none is claimed.",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG.md",
+       "where": "Amendments, Amendment 1"
+      }
+     },
+     "agree": [
+      "/species/mouse/step2/sealed/perSweep",
+      "/species/mouse/step2/amended/perSweep",
+      "/species/mouse/step2/recordedNull",
+      "/species/mouse/step2/windowSteps",
+      "/species/mouse/step2/amended/bracketBy"
+     ],
+     "holds": {
+      "all": [
+       [
+        "/species/mouse/step2/amended/complete",
+        "=",
+        true
+       ],
+       [
+        "/species/mouse/step2/replayed",
+        "=",
+        26211
+       ]
+      ]
+     },
+     "fails": [
+      "/species/mouse/step2/amended/negationDecided",
+      "=",
+      true
+     ],
+     "keep": [
+      "/species/mouse/step2/sweeps",
+      "/species/mouse/step2/amended/equal",
+      "/species/mouse/step2/amended/differ",
+      "/species/mouse/step2/amended/needsData",
+      "/species/mouse/step2/amended/bracketBy"
+     ],
+     "keepAs": {
+      "amendedBracket": {
+       "A": "/species/mouse/step2/amended/bracket",
+       "B": "/species/mouse/step2/amended/bracket"
+      }
+     }
+    }
+   }
+  }
+ ],
+ "notDecided": [
+  "HOL4 is now run, as the PREREG asks, and its theorems are what the PREREG states, in HOL4's own definitions (instruments/neuron-allen/hol4/STATEMENTS.md maps each to its Lean counterpart line by line). Differences in form: HOL4 states (b) and (c) over its type rat (glif1rat) by carrying the run over rat into the run over real (glif1) with real_of_rat, where Lean proves one theorem over any Archimedean ordered field and instantiates it at Q; the held steps are a state Held r in HOL4 and a counter in a pair in Lean; claim (c) in steps has no hypothesis in either. The HOL4 author had read the Lean source, statements and proofs, before writing the HOL4 proofs: the tactics are HOL4's own, but the route (closed form of the free run, least spike step, the held steps after a spike, restart from rest) is the same mathematics, so the two provers are independent as kernels and as proof scripts, not as proof plans.",
+  "HOL4 is not run again by --check: trindemossen-2-v10 (commit 9783a499...) with Poly/ML 5.9.2 ran once on the Mac on 2026-12-10 (instruments/neuron-allen/hol4/run.sh, a clean build in about 10 s); the record reads its logs in hol4/check, and each reader re-hashes the HOL4 sources against check/SHA256SUMS. The tag check (tagcheck.sml) is HOL4 code run by HOL4: the record reads its printout, it does not re-derive the tags.",
+  "The kernels are not run again by --check: Lean 4.35.0, nanoda and con-leche ran once on the Mac on 2026-12-10 (instruments/neuron-allen/kcheck/run.sh); the record reads their logs, and each reader re-hashes the Lean sources against kcheck/SHA256SUMS. The exports themselves were deleted after the run; their sha256 stay in SHA256SUMS.",
+  "The Allen files are not in this repository. --check re-derives the record from the two deciders' committed outputs (RESULTS-A.jsonl, B-outputs.tar.gz), not from the Allen files; instruments/neuron-allen/replay_ab.py re-derives those outputs from the Allen files, re-hashes them against corpus/neuron-allen/DATA-PINS.json and decodes the sweep tables again, and exits 77 (skipped) on a machine without them.",
+  "The shared decoder. Both deciders read sweep files written by instruments/neuron-allen/fetch_allen.py from Allen's EphysSweep records (rule D4: named here). It takes stimulus_absolute_amplitude as pA and drops the stimulus_units field: 1,072 of the 1,218 specimens label their long-square stimulus 'Amps', and neither decider sees that label. replay_ab.py decodes the raw records again apart from fetch_allen.py and counts the labels; no control of this record challenges the unit itself.",
+  "The window. Allen's long-square durations are 0.99998 s and 0.999995 s, and dt is 1/20000 s for every model, so duration/dt is never an integer. Both deciders read the window as the steps k·dt < duration, N = ceil(duration/dt) = 20000 (decider A's reading W, decider B's sample_count, settled by each from the AllenSDK source apart): a reading of ours, since the AllenSDK does not build the stimulus vector from the metadata.",
+  "The measured bracket under the sealed reading is NEEDS DATA for every model: Allen's sweep tables never record a spike count of 0, so no sweep without a spike can be named. Under Amendment 1 (revision 2) the bracket is decider A's alone.",
+  "No threshold of good fit is set: the Step 2 items certify counts, not that any model fits its cell. GLIF2 to GLIF5 and Allen's biophysical models are not covered. Allen's cell-feature threshold (ef__threshold_i_long_square), seen for one cell in the scout, is not used.",
+  "The correspondence between the Lean model (Neuron.GLIF1.run: strict spike test, reset to 0, n steps skipped, from V₀ = 0), the HOL4 model (glif1.glif_run, the same reading) and the AllenSDK's glif_neuron at a56bd8ea is argued by reading the source, by both deciders' authors apart, not mechanically. Step 1 (b) is from V₀ = 0, as the PREREG states; init_voltage is 0 in the configs decider A read.",
+  "The continuous-time LIF theorems (Neuron.LIF.*: uniqueness by Gronwall, decay to rest, threshold crossing iff I > θ·G, first passage, rate below 1/r) were built and accepted by both kernels with the rest of the export; the PREREG registered no item for them and this record decides none.",
+  "The seal. The PREREG was committed as 261a2326 at 2026-12-10T03:59:35Z, before any decider ran (decider B started at 04:00:01Z, the Allen fetch at 04:03:24Z); main carries it as f02978c8, a rebase with the same PREREG bytes (sha256 0c8bc5ac...) and author date, whose commit date is 09:49:36Z. Nothing is pushed; a commit date is not an outside timestamp. One cell (model 573430216) was computed in the scout before the seal, as the PREREG declares.",
+  "This record supersedes nothing by editing: certs/neuron-allen.json, the lane's first record, its plan corpus/neuron-allen/lane.plan.json and its readers read_a.py and read_b.mjs are kept byte for byte (rule I6), and its --check still holds; this plan is a new file because the recorder's --replace keeps a later attempt of the same plan file, and the plan had to change to read HOL4."
+ ]
+}

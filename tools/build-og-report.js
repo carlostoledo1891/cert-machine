@@ -353,6 +353,32 @@ const CARDS = {
       o.push('</svg>');
       return o.join('');
     })() },
+  /* ART card for /reports/neuron-allen.html (2026-12-10, the operator's word "build the neuron page"): LIGHT, no number,
+     no label. The page's own neuron (tools/lib/neuron-shape.js): one input on, its dendrite's tuft haloed, the soma
+     solid and its output lit; beside it the XOR pattern as four squares, the two that answer 1 solid. */
+  'neuron-allen': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · neurons', path: '/reports/neuron-allen.html',
+    title: 'With the human dendritic spike, a two-compartment neuron computes XOR. Proved in Lean.',
+    alt: 'A neuron drawn in ink: one input fibre on, the dendrite above the cell body haloed, the cell body solid; beside it four squares in a two-by-two grid, the two off the diagonal solid.',
+    svgRaw: (() => {
+      const N = require(path.join(ROOT, 'tools', 'lib', 'neuron-shape.js')), sc = 0.56, X = (x) => (470 + (x - 300) * sc).toFixed(1), Y = (y) => (148 + y * sc).toFixed(1);
+      const P = (pts) => pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]) + ' ' + Y(p[1])).join('');
+      const o = ['<svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="A neuron with one input on and its dendrite haloed, beside four squares in the XOR pattern" style="position:absolute;left:0;top:0">'];
+      for (const n of N.NEURITES) if (n.part === 'dend') o.push('<path d="' + P(n.pts) + '" fill="none" stroke="var(--rule-strong)" stroke-width="' + (n.w0 * sc + 14).toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+      N.INPUTS.forEach((b, i) => {
+        o.push('<path d="M' + X(b.p0[0]) + ' ' + Y(b.p0[1]) + 'C' + X(b.c1[0]) + ' ' + Y(b.c1[1]) + ' ' + X(b.c2[0]) + ' ' + Y(b.c2[1]) + ' ' + X(b.p3[0]) + ' ' + Y(b.p3[1]) + '" fill="none" stroke="' + (i ? 'var(--ink-3)' : 'var(--ink)') + '" stroke-width="2"/>');
+        o.push('<circle cx="' + X(b.p0[0]) + '" cy="' + Y(b.p0[1]) + '" r="10" fill="' + (i ? 'var(--surface)' : 'var(--ink)') + '" stroke="' + (i ? 'var(--ink-3)' : 'var(--ink)') + '" stroke-width="2"/>');
+      });
+      for (const n of N.NEURITES) o.push('<path d="' + P(n.pts) + '" fill="none" stroke="var(--ink)" stroke-width="' + Math.max(1.4, (n.w0 + n.w1) / 2 * sc * 1.25).toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+      o.push('<path d="' + P(N.SOMA) + 'Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/>');
+      o.push('<circle cx="' + X(N.OUT[0]) + '" cy="' + Y(N.OUT[1]) + '" r="9" fill="var(--ink)"/>');
+      const gx = 780, gy = 236, sz = 64, gap = 14;
+      for (const [r, c] of [[0, 0], [0, 1], [1, 0], [1, 1]]) {
+        const on = (r ^ c) === 1;
+        o.push('<rect x="' + (gx + c * (sz + gap)) + '" y="' + (gy + r * (sz + gap)) + '" width="' + sz + '" height="' + sz + '" rx="6" fill="' + (on ? 'var(--ink)' : 'var(--surface)') + '" stroke="var(--ink)" stroke-width="2.4"/>');
+      }
+      o.push('</svg>');
+      return o.join('');
+    })() },
   'qldpc-ibm-exact': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · quantum codes', path: '/reports/qldpc-ibm-exact.html',
     title: 'IBM’s exact quantum-code distances, re-decided at proof level',
     alt: 'A wide grid of small squares, all solid.',

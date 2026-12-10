@@ -27,6 +27,8 @@ const NEEDS = {
   'tools/zq-v4.js': () => [V4()],
   'tools/zq-freer.js': () => [path.join(process.env.ZQ_FREER_DIR || scout('freer-2026-11-08'), 'zq.git')],
   'tools/zq-freer-rows.js': () => [process.env.ZQ_FREER_ROWS_DIR || scout('freer-rows-2026-11-11')],
+  /* not a clone: the Allen Institute files of corpus/neuron-allen, linked and pinned, never committed (non-commercial terms) */
+  'instruments/neuron-allen/replay_ab.py': () => [path.join(process.env.NEURON_ALLEN_DATA || path.join(__dirname, '..', '..', 'notes', 'neuron-allen-2026-12-10', 'data'), 'manifest.json')],
   /* not a clone but the same rule: the print kit's own venv (`make warrant-mpl-venv` builds it) */
   'kits/warrant-mpl/tests/test_kit.py': () => [path.join(__dirname, '..', '..', 'kits', 'warrant-mpl', '.venv', 'bin', 'python')],
 };

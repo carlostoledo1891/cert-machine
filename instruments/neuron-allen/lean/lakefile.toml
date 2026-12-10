@@ -1,0 +1,17 @@
+name = "neuron"
+version = "0.1.0"
+defaultTargets = ["Neuron"]
+
+# Mathlib at the same pin as c35-lean (the v4.35.0 toolchain bump, 2026-10-13): the newest Mathlib on this Mac
+# whose toolchain (v4.35.0) is installed with leanexport, nanoda_bin and con-leche.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Neuron"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "KTest"

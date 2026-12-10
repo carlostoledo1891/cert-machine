@@ -1,0 +1,17 @@
+{
+ "what": "The amendments to corpus/neuron-allen/PREREG.md, transcribed for the lane recorder from the PREREG's own Amendments section (the PREREG is the text that binds; this file repeats its words, joined into one line per paragraph, and adds nothing). The PREREG as sealed is commit f02978c8 on main (a rebase of 261a2326, committed 2026-12-10T03:59:35Z; the same PREREG bytes, sha256 0c8bc5ace3615039001c9afefbdb3b994088e66a67639204e54ab06e6c348ab7), whose Amendments section read 'None.'; Amendment 1 was committed in 6d974d71.",
+ "amendments": [
+  {
+   "id": "A1",
+   "title": "Amendment 1 (2026-12-10T09:50:59Z, on the operator's word): Allen's null spike count read as zero, beside the sealed reading",
+   "written": "2026-12-10T09:50:59Z",
+   "relativeToResults": "Both deciders had run on all 1,218 GLIF1 models (174 human, 1,044 mouse; 30,868 long-square sweeps) and agree on every field (0 differences; a planted +1 was caught). Their counts were seen: Allen's sweep tables never record a spike count of 0, and record null on 2,394 of 4,657 human and 12,987 of 26,211 mouse sweeps. So under the sealed reading every model's measured bracket is NEEDS DATA (no sweep without a spike can be named), and every sweep with a null count is NEEDS DATA. The counts of the reading below were seen too: with null read as 0, the bracket is inside / below / above / NEEDS DATA for 0 / 0 / 77 / 97 human and 12 / 25 / 521 / 486 mouse models, and the exact model count equals the recorded count on 2,430 of 4,657 human and 12,935 of 26,211 mouse sweeps.",
+   "why": "The AllenSDK source at the pinned commit a56bd8ea (allensdk/internal/ephys/core_feature_extract.py, sha256 0e89c6c39232e8ba180ef0b8cd7c50ae28291901770bcd07724e97d330d84532, lines 103-107) writes a sweep's num_spikes as None when its spike list is empty. A null there is how Allen's pipeline writes zero spikes; it can also be a sweep the pipeline did not analyse, which the tables do not distinguish.",
+   "change": "Step 2 reports a second reading, null read as 0 (all long-square amplitudes, as the sealed text says), beside the sealed reading. The sealed reading (null is NEEDS DATA) stays the primary one and is printed first; the second reading never replaces it, is labelled as an amendment made after its numbers were seen, and decides nothing the sealed reading leaves open. Step 1, the float-against-exact comparison and Step 3 are unchanged.",
+   "source": {
+    "file": "corpus/neuron-allen/PREREG.md",
+    "where": "## Amendments, ### Amendment 1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+Scanning ../..
+Scanned 2 directories
+Building 1 theory file
+Starting work on glif1redgap2Theory
+glif1redgap2Theory                                          (2s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** glif1redgap2Theory (status 1)
+ <<HOL message: Created theory "glif1redgap2">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in glif1redgap2)>>
+ Proof of 
+ 
+ ∀p cur j k.
+   glif_spike p cur j ∧ glif_spike p cur k ∧ j < k ⇒ j + p.ncut + 2 ≤ k
+ 
+ failed.
+ Tactic failure proving "glif_spike_gap_plus2"; heap saved to glif1redgap2.glif_spike_gap_plus2.dumpedheap.
+ Resume with: bin/hol --holstate=glif1redgap2.glif_spike_gap_plus2.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/red/gap2/.hol/logs/glif1redgap2Theory
+red gap2 holmake exit=1

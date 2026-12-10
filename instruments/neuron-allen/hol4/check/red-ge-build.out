@@ -1,0 +1,18 @@
+Scanning ../..
+Scanned 2 directories
+Building 1 theory file
+Starting work on glif1redgeTheory
+glif1redgeTheory                                            (2s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** glif1redgeTheory (status 1)
+ <<HOL message: Created theory "glif1redge">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in glif1redge)>>
+ Proof of 
+ 
+ ∀p cur. glif_hyp p ⇒ ((∃k. glif_spike p cur k) ⇔ p.th * p.Gm ≤ cur)
+ 
+ failed.
+ Tactic failure proving "glif_rheobase_ge"; heap saved to glif1redge.glif_rheobase_ge.dumpedheap.
+ Resume with: bin/hol --holstate=glif1redge.glif_rheobase_ge.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/red/ge/.hol/logs/glif1redgeTheory
+red ge holmake exit=1

@@ -411,6 +411,16 @@ const REPORTS = [
     n: (() => { const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'certs', 'qwen-self-rewriting-stage3.json'), 'utf8')), r = P.rows;
       if (r.B1.verdict !== 'CERTIFIED' || r.C1.verdict !== 'CERTIFIED' || r.C2.verdict !== 'REFUTED') fail('the self-rewriting card would misstate its record');
       return 'the edit’s gain certified · against Qwen’s settings: refuted · 490 problems, 1,470 answers graded twice'; })() },
+  /* the neuron page (the operator's word "build the neuron page … Send live when ready", 10 December): the card's words are
+     read from the lane's second record, and the card refuses when the record no longer says what the card does */
+  { g: 'ground', f: 'neuron-allen.html', k: 'neurons · a dendrite that computes XOR',
+    title: TITLES.entryFor('/reports/neuron-allen.html').title,
+    desc: 'Gidon and colleagues found in 2020 that human cortical neurons fire a dendritic spike that shrinks as the input grows, so one neuron can compute XOR. Toggle the inputs of a two-compartment neuron that uses their rule and watch it; Lean proves exactly where it computes XOR, and the full morphology is refused for statement. Below it, the Allen Institute’s fitted neurons replayed exactly against their recordings.',
+    n: (() => { const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'certs', 'neuron-allen-2.json'), 'utf8')), O = P.outcomes[P.outcomes.length - 1], v = Object.fromEntries(O.items.map((x) => [x.id, x]));
+      const sp = (s) => v['S1a-' + s].decided['/species/' + s + '/step1/decided'];
+      if (O.verdicts.certified !== 13 || O.verdicts.refused !== 1 || O.verdicts.refuted !== 0 || ['X1', 'X2', 'X3'].some((k) => v[k].verdict !== 'CERTIFIED') || v.X4.verdict !== 'REFUSED' || v.X4.kind !== 'statement'
+        || O.controls.some((c) => c.blocking && !(c.fired.A && c.fired.B))) fail('the neuron-allen card would misstate its record');
+      return 'XOR proved in Lean, two kernels · full morphology: refused (statement) · ' + fmt(sp('human') + sp('mouse')) + ' models replayed exactly'; })() },
   /* IBM's [[360,12]] qLDPC code (2026-12-06, listed on the operator's word): the card's words are read from the record
      and the card refuses if a verdict moved or the interval is not the one it states */
   { g: 'ai', f: 'repair-record.html', k: 'agent records · selective repair',
@@ -2265,7 +2275,7 @@ put('reports/repair-record.pdf', fs.readFileSync(path.join(ROOT, 'reports/repair
 put('reports/repair-record-v1.zip', fs.readFileSync(path.join(ROOT, 'corpus/repair-record/release-v1.zip')));
 put('og-verify.png', fs.readFileSync(path.join(ROOT, 'design', 'assets', 'og-verify.png')));   /* /verify/'s share card: its hero chart, rendered 2026-10-31 (the operator: "a nice OG, very visually catching") */
 /* the reports' own share cards (tools/build-og-report.js, 2026-11-03: a shared report must not carry the landing's card) */
-for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements', 'tesouro-conferido', 'qldpc-c447', 'qldpc-ibm-exact', 'repair-record', 'planted-intake', 'multiplier-conjecture', 'smooth-poincare', 'promislow-unit', 'petersen-ramsey', 'nielsen-semita-pnp', 'self-rewriting']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }
+for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements', 'tesouro-conferido', 'qldpc-c447', 'qldpc-ibm-exact', 'repair-record', 'planted-intake', 'multiplier-conjecture', 'smooth-poincare', 'promislow-unit', 'petersen-ramsey', 'nielsen-semita-pnp', 'self-rewriting', 'neuron-allen']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }
 console.log('contact card: ' + (require(path.join(ROOT, 'design', 'contact.js')).enabled() ? 'on (design/contact.js holds a Web3Forms key)'
   : 'off, every trigger a mailto: (no Web3Forms key in design/contact.js)'));
 put('verify/index.html', Buffer.from(TPL.render({ title: 'Verify · Don’t take the AI’s word for it', bodyRaw: verifyBody, footRaw: verifyFoot, cssRaw: verifyCss, path: '/verify/',
