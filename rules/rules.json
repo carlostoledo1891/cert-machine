@@ -182,14 +182,14 @@
       "id": "I10",
       "tier": "INVARIANT",
       "name": "a claimant's code is not run",
-      "rule": "A claimant's program is never run to reproduce its answer; a claimant's proof is built and kernel-checked only as a pinned job on a pod that holds no credential.",
+      "rule": "A claimant's program never runs to reproduce its answer; its proof, or its program run observed-only as the pre-registration names, runs only as a pinned job on a pod holding no credential, and no verdict reads an observed output.",
       "why": "Running their program repeats their mistake and trusts their machine code; a proof term is data for a kernel.",
       "check": {
         "how": "the pod script of a replay lane: pinned commit, no credential in the environment, the pod deleted afterwards"
       },
       "status": "changed",
       "origin": "CLAUDE.md 1.x rule 12 (the two texts contradicted each other)",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-10"
     },
     {
       "id": "I11",
