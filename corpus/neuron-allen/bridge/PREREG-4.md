@@ -283,4 +283,19 @@ generalised from them. This does not certify that the recurrence solves the cont
 
 ## Amendments
 
-None.
+**Amendment 1 (2026-12-10T23:56:33Z), arm S only, written after arm S's first attempt failed and before the lane lead read any output
+of decider A or decider B.** What had been seen: arm S's first pod (python:3.12-slim pinned by digest, entrypoint
+`sleep infinity`, EU-RO-1) never brought its container up (exec answered "container is starting" for 15 minutes,
+one restart), so no step ran and nothing was computed; the pod was deleted (spend about US$0.04). Decider B's run had
+ended (exit 0) and decider A's was in progress; neither output was opened. Changes, both to arm S's job, none to any
+item, decider or verdict:
+1. **Image.** Step 1's image becomes a RunPod-maintained CPU base image from the platform's catalog (the kind earlier
+   pods of this repository started reliably), pinned by digest at launch, with Python 3.12 installed in the job if the
+   image lacks it; the start command is the image's own. The credential step is unchanged (as earlier pod scripts here
+   do: unset RUNPOD_API_KEY and RUNPOD_SECRET_KEY, list the names, stop if one remains).
+2. **Getting outputs off the pod.** No server is opened on the pod. The small outputs (pip freeze, pins, dtypes,
+   pipeline version, dt, spike_time_steps, grid_spike_times, interpolated_spike_times) come off through the platform's
+   exec channel and are checked against the pod's manifest; the large arrays (each stimulus and voltage .npy) stay on
+   the pod and only their sha256, dtype, shape and byte layout come off. "S's voltage array equals arm R's bit for bit"
+   and "S's stimulus equals E2's sample for sample" are then read as equality of sha256 over the same byte layout
+   (little-endian float64 for voltage, float32 for stimulus, C order), which each decider computes for its own arrays.
