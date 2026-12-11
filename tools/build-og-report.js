@@ -39,6 +39,12 @@ function intervalStudyCard(key, alt, draw) {
 }
 
 const CARDS = {
+  'overlap': {
+   "title": "How much is one round of follow-ups worth?",
+   "path": "/reports/overlap.html",
+   "eyebrow": "Carlos Toledo · Learning theory",
+   "deck": "For a family of hidden rules, a learner that pauses once can match the best strategy that adapts after every answer."
+  },
   'repair-record': { art: true, theme: 'light', eyebrow: 'Carlos Toledo · audit records', path: '/reports/repair-record.html',
     title: 'The same audit trail can lead to two different repairs',
     alt: 'A single recorded balance leads to two possible corrected balances, $100 and $120.',

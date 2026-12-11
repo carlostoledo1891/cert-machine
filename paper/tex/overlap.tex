@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage{certmachine}
+\input{overlap-numbers.tex}
+\hypersetup{pdftitle={Two Rounds Suffice for Optimal Exact Learning of Four-Sparse Polynomials over GF(2)},pdfauthor={Carlos Toledo}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\X}{\mathbin{\oplus}}
+\newcommand{\Qad}{Q_{\mathrm{ad}}}
+\newcommand{\Qfix}{Q_{\mathrm{fix}}}
+\newcommand{\V}[2]{V(#1,#2)}
+\title{Two Rounds Suffice for Optimal Exact Learning of Four-Sparse Polynomials over GF(2)}
+\author{Carlos Toledo\\\small Independent research, cert-machine}
+\date{11 December 2026 \quad$\cdot$\quad Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+A learner may ask for the value of an unknown Boolean polynomial at any binary input. How much is gained by choosing each query after seeing the preceding answers? For at most four multilinear terms over $\F$ and $n\ge2$, I show that two batches attain the fully adaptive deterministic optimum of $\binom n2+2n-1$. The decoder uses pairwise moments to choose at most $n-2$ triples. A decision-tree argument forces the full cost on one input path. I also give matching exponents for every fixed sparsity cap $T$, with adaptive query complexity $\Theta_T(n^{\lfloor\log_2(T+1)\rfloor})$. The four-term lower bound is formalized in Lean.
+\end{abstract}
+
+\section{One opportunity to adapt}
+Consider a device with $n$ switches and up to four hidden lists of switches. Each list fires when all its members are on. Lists may overlap arbitrarily. The output is the parity of the number of lists that fire. Four lists suffice to produce a single exceptional setting. For distinct $a,b$ the polynomial
+\[
+  \left(\prod_{i\notin\{a,b\}}x_i\right)(1+x_a)(1+x_b)
+\]
+expands into four products over $\F$ and fires exactly when switches $a,b$ alone are off. A learner has to distinguish every such exception from the zero function.
+
+Formally, the class $\mathcal C_{n,T}$ consists of all multilinear polynomials over $\F$ with at most $T$ nonzero coefficients, including a possible constant term. The empty sum is allowed. We know $n,T$. Each query chooses a word and returns its value without noise. The learner must identify the entire function with certainty and receives no counterexamples. Write $\Qad(n,T)$ for the minimum worst-case number of queries for deterministic learners, and $\Qfix(n,T)$ for the corresponding one-batch cost.
+
+\begin{theorem}\label{main}
+For every $n\ge 2$,
+\[
+  \Qad(n,4)=1+n+\binom n2+(n-2).
+\]
+Two batches suffice. Fixing every query in advance adds $\binom n3-(n-2)$ queries.
+
+\end{theorem}
+
+At $n=\ovInputs$ the fixed optimum is \ovFixed{} \cite{roth}. One round of follow-ups reduces it to \ovAdaptive{}. Allowing a new choice after \emph{every} answer yields no further worst-case saving.
+\newpage
+\section{Why every strategy pays the full cost}
+In one batch the learner commits to every query before seeing any label. In two batches the entire second list may depend on the first set of answers. The cost counts labels, including repeated requests. Computation is free.
+
+Index a word by the set $D\subseteq[n]$ of its zeros. Let $\delta_D$ be the indicator of this one word. Index a product by the set $p$ of variables it \emph{omits}. The expansion
+\[
+ \delta_D(x)=\prod_{i\notin D}x_i\prod_{i\in D}(1+x_i)
+          =\bigoplus_{p\subseteq D}\prod_{i\notin p} x_i
+\]
+has $2^{|D|}$ terms. Thus the coefficient support of $\delta_D$ in omitted-variable coordinates is the power set of $D$.
+
+\begin{proof}[Lower bound in Theorem~\ref{main}]
+Run a correct decision tree on the zero function. It must query each two-element set $P$, since otherwise $\delta_P$ gives the same transcript. Choose the pair $P$ whose \emph{first} occurrence is last among all pairs. Now run the tree on $\delta_P$. Up to and including the query at $P$, the questions agree with the zero run. Consequently \emph{every pair} occurs on the new path.
+
+The path for $\delta_P$ must also query each $D$ for which $\delta_P\X\delta_D$ is in the class. That competitor differs only at $D$. Counting the terms left after cancellation gives
+\[
+ |\supp(\delta_P\X\delta_D)|=4+2^{|D|}-2\cdot 2^{|P\cap D|}.
+\]
+This is at most four for the empty set, every singleton, and every triple containing $P$. Those sets are disjoint from the pair layer and contribute $1+n+(n-2)$ more queries. The argument counts distinct questions on the same path, including any triples asked early. It places no restriction on query order.
+\end{proof}
+
+\section{Decoding from two batches}
+Let $p_1,\ldots,p_t$ be the distinct omitted-variable sets for the unknown polynomial, with $0\le t\le4$. Use the same symbol for the indicator vector of a set. In these coordinates the observed label is a parity moment
+\[
+  y(D)=\bigoplus_{k=1}^t\prod_{i\in D}p_{ki}.
+\]
+Query all $D$ of size at most two. Let $A$ be the matrix with columns $(1,p_k)^\top$. Its Gram matrix $M=AA^\top$ is known. Use index $*$ for the constant row. Then $M_{**}=y(\varnothing)$, $M_{*i}=y(\{i\})$ and $M_{ij}=y(\{i,j\})$, including the diagonal.
+
+\paragraph{Classification.}
+Any dependence of the columns of $A$ uses an even number of them. Distinctness excludes dependence of size two. If the columns are independent and $t>0$, $A^\top$ is surjective and $A$ is injective. Hence $M$ has rank $t$ and its constant row is nonzero. If there is a dependence, the four points have XOR zero. They form a translate of a two-dimensional subspace. This case has zero constant row and a nonzero pair entry, as shown next. Thus $M=0$ singles out the empty polynomial.
+
+\newpage
+\paragraph{Four points in an affine plane.}
+The two independent directions of the plane have a nonsingular projection on some coordinate pair $a,b$. The four projected points are $00,01,10,11$, so $y(\{a,b\})=1$. Conversely, every coordinate pair with this moment works. A projection of lower rank has even multiplicity at each image point. Choose any working pair from $M$.
+
+For each remaining $j$ ask $y(\{a,b,j\})$. Across the four projected points the unknown values of coordinate $j$ have four inner products with the functions $1,p_a,p_b,p_ap_b$. Three are known from the first batch and the fourth is the new answer. These four functions are a basis on the two-bit cube. Inverting the resulting binary matrix recovers the column of values. This costs exactly $n-2$ additional labels.
+
+\paragraph{Independent columns.}
+Extend the constant row of $M$ to a basis of its row space by choosing a set $I$ of $t-1$ ordinary rows. A relation among the corresponding rows of $A$ would give the same relation in $M$ after multiplication by $A^\top$. The selected $t$-by-$t$ submatrix of $A$ is therefore invertible. Its columns are distinct, so the $t$ points remain distinct on $I$. For each $u\subseteq I$ their incidence indicator is
+\[
+  b(u)=\bigoplus_{u\subseteq D\subseteq I}y(D).
+\]
+Indeed a point with projection $v\supseteq u$ contributes $2^{|v\setminus u|}$ times, which is odd only for $v=u$. At most one moment is missing, namely $y(I)$ when $|I|=3$. Request it. For any other coordinate $j$ the first moments and the pair moments with $I$ give its inner products against the chosen row basis of $A$. Invert this $t$-by-$t$ system to recover all the remaining coordinates. Finally complement the recovered sets to obtain the products.
+
+\begin{proof}[Upper bound in Theorem~\ref{main}]
+The initial label at the all-on word, $n$ single deletions and $\binom n2$ double deletions determine the branch and the entire second batch. The independent case needs at most one new label, and can need one only when $n\ge3$. The plane case needs $n-2$. Together with the preceding lower bound this proves the adaptive equality. The fixed cost follows from the next section.
+\end{proof}
+
+\paragraph{Two rules that agree on every initial answer.}
+Choose a triple $D$. Split its eight subsets into the four of size at most one and the four of size at least two. Use each half as the omitted-variable sets of a rule. The two rules differ only at $D$. Their projected points are affinely independent, and the additional question is exactly $D$. For the saved example the off switches are 7, 42 and 58. The two answers are 0 and 1. If the learner knew this pair of hypotheses in advance, asking at $D$ would suffice. The lower bound in Theorem~\ref{main} concerns the entire class.
+
+\paragraph{How to find the triple.}
+In this example the constant row has ones precisely at the three selected switches. All rows outside the triple vanish. The four remaining rows are independent, so any extension of the constant row to a basis selects exactly those three switches. The learner discovers the test from the first answers without being told the two candidate rules.
+
+\newpage
+\section{Other sparsity caps}
+Write $\V{n}{k}=\sum_{j=0}^{\min(k,n)}\binom nj$. For $1\le T\le2^n$ put
+$r=\lfloor\log_2(T+1)\rfloor$ and $s=1+\lfloor\log_2 T\rfloor$.
+
+\begin{lemma}\label{moment}
+A nonempty set of distinct binary points with all parity moments through degree $k$ equal to zero has at least $2^{k+1}$ points.
+\end{lemma}
+\begin{proof}
+At degree zero the set has even size. For $k>0$ choose a varying coordinate $i$, possible by even size and distinctness. Each nonempty slice has vanishing moments through degree $k-1$ on the remaining coordinates. Multiply a test monomial by $p_i$ or $1+p_i$ to see this. Apply induction to both slices and add.
+\end{proof}
+
+\begin{theorem}\label{other}
+The fixed-panel cost is $\Qfix(n,T)=\V{n}{s}$ \cite[Thm.~2.1]{roth}. For the adaptive cost,
+\[
+ \V{n}{r}\ \le\ \Qad(n,T)\ \le\
+ \min\{\V{n}{s},(2T-1)2^{T-1}\V{n}{r}\}.
+\]
+Thus $\Qad(n,T)=\Theta_T(n^r)$ for fixed $T$ as $n$ grows. The two exponents coincide for $T=2^j-1$ and otherwise differ by one.
+\end{theorem}
+\begin{proof}
+For the fixed lower bound, every $\delta_D$ with $|D|\le s$ splits into two polynomials of at most $T$ terms each, since $2^s\le 2T$. The two differ only at $D$. Sufficiency follows from Lemma~\ref{moment} applied to a symmetric difference of size at most $2T<2^{s+1}$.
+
+For the adaptive lower bound use the target $\delta_\varnothing$, the product of all variables. For every $|D|\le r$, toggling $\delta_D$ leaves $2^{|D|}-1\le T$ terms. Thus all these questions occur on the same path.
+
+For the upper bound recover the unknown set of points recursively. At a node fix some coordinates to one on $U$ and zero on $Z$. For every free $D$ with $|D|\le r$, compute the moment within the node by summing $y(D\cup U\cup W)$ over $W\subseteq Z$. This expands the indicator of the slice. Distinct points in a slice remain distinct on the free coordinates.
+
+If the parity of the slice is even, try the empty set. If it is odd, try the singleton whose coordinates are the first moments. Agreement on all tested moments certifies the guess by Lemma~\ref{moment}, since the difference has size at most $T+1<2^{r+1}$. Otherwise take a smallest mismatching $D$. Every $i\in D$ varies. A constant zero would kill both moments. A constant one would allow deleting $i$ while preserving the mismatch. Split on one such $i$. Both children are nonempty. There are at most $2T-1$ nodes, depth at most $T-1$, and at most $2^{T-1}\V{n}{r}$ queries per node. The empty root also obeys this bound. This recursion may take more than two batches.
+\end{proof}
+
+\newpage
+\section{Application to window networks}
+The preceding results concern exact identification. A related problem in neural computation asks whether a learned rule can be compiled into a network whose output stays fixed on a box around each binary input. This section treats a separate family.
+
+For even $n\ge6$, consider a second class. Add an unknown perfect matching $M$ of quadratic terms to the hidden rule. Require each extra product to have degree at least three. Both endpoints of an edge may occur together in any number of products. The target is
+\[
+    f(x)=\bigoplus_{\{i,j\}\in M}x_ix_j\X h(x),\qquad h\in\mathcal C_{n,4}.
+\]
+Query all words with exactly two ones in the first batch. On these words only a matching term can fire. Subtract the recovered matching from every other answer and use the preceding decoder for $h$. This yields a two-batch upper bound of $\binom n2+\Qad(n,4)$, or \ovCombined{} labels at $n=\ovInputs$. Optimality for the combined class remains open here.
+
+\paragraph{Compilation.}
+Read each matched pair consecutively. At each prefix, use the residual polynomial on unread bits as the state. For the next variable $x_i$, write the residual as $u+x_i v$ and move to $u$ or $u+v$. Equal polynomials share a state. The parity of completed pairs, the value of one unfinished input and four bits marking products still able to fire suffice, hence the width is at most $2^6$. This bound concerns this reading order.
+
+Represent each state by a binary register. To produce a bit with truth values $(a,b)$ for the two possible values of the next input, use a selector for the current code $s$,
+\[
+ G\big(z/2+\beta_{ab}-2\,d_H(w,s)\big),\qquad
+ G(v)=\mathbf 1\{0<v\le1\}.
+\]
+Here $w$ is the incoming register, $z$ the noisy raw bit and $d_H$ Hamming distance. In order $00,01,10,11$ the offsets are $-1,-1/4,3/4,1/4$. For $|z-x_i|<1/2$ the matching selector gives the desired bit and the others vanish. Hamming distance to a fixed code is affine. Apply $G$ to the sum of the mutually exclusive outputs minus $1/4$ to implement their OR. With a one-bit register, directly interpolate the two offsets. Induction keeps every register exact throughout the input box.
+
+\paragraph{A failure beyond the promise.}
+At $n=\ovInputs$, an earlier design for one restricted product used \ovOld{} probes. It tested the all-on word and six balanced words encoding bit positions of switch indices, plus all one-bit changes to each. No probe has exactly two zeros. Thus it misses every two-zero spike, each outside the earlier promise. The expanded decoder catches all of them. Conversely, an eight-term spike at a three-zero word returns zero throughout the initial batch. The decoder then returns zero. Exactness requires the sparsity promise. Robustness of a compiled network concerns its raw inputs, while every learning label here must be noiseless.
+
+\newpage
+\section{Evidence and verification scope}
+Three different checks address three different claims. The proof of optimality combines the decision-tree lower bound with the constructive decoder in Section 3.
+
+\paragraph{Lower bound for every dimension.}
+The Lean theorem \texttt{Adaptive.lower} quantifies over finite binary decision trees. Leaves specify output functions. A correct tree on all coefficient sets of cardinality at most four has a two-zero spike on which its trace is at least the length in Theorem~\ref{main}. A finite worst-case strategy induces such a tree by truncating unreachable branches. The specialization \texttt{Adaptive.sixtyFour} gives the number \ovAdaptive{}. Two external checkers, Nanoda and \texttt{con-leche}, checked the exported terms. Both rejected a control in which the type of the specialization had been replaced by False. The upper bound and Theorem~\ref{other} have ordinary mathematical proofs.
+
+\paragraph{Two-batch implementation.}
+I enumerated every eligible coefficient set at two through five inputs. A separate truth-table computation provided the labels. The decoder returned the correct coefficients in each case. It always used the same initial questions, and identical first transcripts led to identical follow-up lists, including their order.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Inputs & Targets & First transcripts & Maximum queries\\
+\midrule
+\ovExhaustive
+\bottomrule
+\end{tabular}
+\end{center}
+
+The separate recursion in Theorem~\ref{other} passed \ovGeneral{} target--cap tests for caps one through six on four inputs. Targets recur across caps.
+
+\paragraph{Constructed network cases.}
+For each of 16 generated matchings on \ovInputs{} inputs I used nine residuals, including zero, four nested random cases, a pair spike, the two halves of a three-zero spike and a translated plane. Each residual was learned alone and over its matching. Counts describe this panel only.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Follow-ups & Cases & Residual alone & With matching\\
+\midrule
+\ovRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+A JavaScript checker compared all \ovPanel{} machine polynomials reconstructed backwards from terminal states with the targets. It checked \ovTransitions{} transitions with exact scaled integers over unclipped input boxes of radius $3/8$. It detected both a damaged gate bias and a flipped terminal table. These checks concern the saved networks.
+
+\newpage
+\section{Relation to earlier work}
+This is exact concept learning from membership queries in the sense of Angluin \cite{angluin}. In the language of interpolation, a query evaluates a multilinear polynomial at a point of the binary cube. Every evaluation returns one bit.
+
+\paragraph{Which comparison is being made?}
+Clausen et al.~\cite{clausen} studied zero-testing and interpolation over finite fields. Roth and Benedek \cite[Thm.~2.1 and the discussion immediately following]{roth} establish the fixed evaluation set and give an adaptive lower bound by following the zero function. D\"ur and Grabmeier \cite{dur} describe the binary case via Reed--Muller decoding. The vanishing-moment argument in Section 4 is a direct way to obtain the corresponding minimum-distance bound.
+
+For four terms, the fixed cost is $\V{n}{3}$. The zero path forces $\V{n}{2}$ questions. Section 2 changes the target at the last new pair and forces another $n-2$ on a single run. Section 3 attains that count. The comparison of \ovFixed{} with \ovAdaptive{} at \ovInputs{} inputs is between two query models. The passage from cubic to quadratic growth holds for this fixed sparsity cap. The constants in the general recursion depend on $T$.
+
+\paragraph{Different information and error models.}
+Schapire and Sellie \cite{sellie} also use equivalence queries, which can supply counterexamples. Bshouty \cite{bshouty} treats approximation under the uniform distribution. Erginbas et al.~\cite{erginbas} study adaptive queries to real-valued functions in the AND basis. Our binary answers allow cancellations and we require agreement at every input. The comparisons identify the assumptions behind the bounds. I make no claim of publication priority.
+
+\paragraph{Reproduction and disclosure.}
+The accompanying archive contains \texttt{replay.sh}, \texttt{Adaptive.lean}, the exported proof and the saved models. I developed this study with substantial AI assistance in the mathematical arguments, code and writing. This preprint has not been peer reviewed.
+
+\begingroup\small
+\begin{thebibliography}{7}
+\bibitem{angluin} D. Angluin. \href{https://doi.org/10.1007/BF00116828}{Queries and concept learning}. \emph{Machine Learning} 2, 319--342, 1988.
+\bibitem{clausen} M. Clausen, A. W. M. Dress, J. Grabmeier and M. Karpinski. \href{https://doi.org/10.1016/0304-3975(91)90157-W}{On zero-testing and interpolation of $k$-sparse multivariate polynomials over finite fields}. \emph{Theor. Comput. Sci.} 84, 151--164, 1991.
+\bibitem{roth} R. M. Roth and G. M. Benedek. \href{https://doi.org/10.1137/0220019}{Interpolation and approximation of sparse multivariate polynomials over GF(2)}. \emph{SIAM J. Comput.} 20, 291--314, 1991.
+\bibitem{dur} A. D\"ur and J. Grabmeier. \href{https://doi.org/10.1137/0222046}{Applying coding theory to sparse interpolation}. \emph{SIAM J. Comput.} 22, 695--704, 1993.
+\bibitem{sellie} R. E. Schapire and L. M. Sellie. \href{https://doi.org/10.1006/jcss.1996.0017}{Learning sparse multivariate polynomials over a field with queries and counterexamples}. \emph{J. Comput. Syst. Sci.} 52, 201--213, 1996.
+\bibitem{bshouty} N. H. Bshouty. \href{https://doi.org/10.4230/LIPIcs.STACS.2023.16}{Non-adaptive proper learning polynomials}. \emph{STACS}, article 16, 2023.
+\bibitem{erginbas} Y. E. Erginbas, J. S. Kang, E. Polito and K. Ramchandran. \href{https://arxiv.org/abs/2602.06246}{Adaptive sparse M\"obius transforms for learning polynomials}. arXiv:2602.06246, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
