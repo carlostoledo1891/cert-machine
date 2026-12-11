@@ -92,6 +92,12 @@ function checkGates(inp, tables, r, baseDir) {
         if (rs === Q.str(r)) atR = chk;
       }
       if (atR === null) { status.set(k, { status: 'MISSING', reason: `no certificate at radius ${Q.str(r)}` }); continue; }
+      // Amendment 1 (gate queries only): a ball whose REFUTED certificate B accepts decides "gate k is not
+      // that function on the whole ball", even when other balls of gate k are absent (A stops a gate's
+      // queries at the first refuted ball, TRUNCATION.md 3). Every supplied certificate was already
+      // checked above (any REJECT threw). The robustness standings (circ_b.standingOf) are unchanged.
+      const refuted = atR.slots.find((s) => s.res && s.res.result === 'ACCEPT' && s.res.verdict === 'REFUTED');
+      if (refuted) { status.set(k, { status: 'NOT CONST', reason: `witness at vertex (${C.vkey(refuted.b)}) accepted by B (amendment 1)`, vertex: refuted.b, witness: refuted.res.witness }); continue; }
       const st = C.standingOf(atR);
       if (st.standing === 'CERTIFIED') status.set(k, { status: 'CONST', reason: st.reason });
       else if (st.standing === 'REFUTED') status.set(k, { status: 'NOT CONST', reason: st.reason, vertex: st.vertex, witness: st.witness });

@@ -1,27 +1,27 @@
-2026-12-11T05:04:44Z checker B on side A's outputs; node v24.14.1; controls dir ../circ/controls-a
-2026-12-11T05:04:44Z sha256 of B's files used:
+2026-12-11T05:07:06Z checker B on side A's outputs; node v24.14.1; controls dir ../circ/controls-a
+2026-12-11T05:07:06Z sha256 of B's files used:
     0e478a12e56fcf2389dbfabca3eac4e52a5d3eae7e3f6da167880d61b6e39d62  circ_b.js
     fc61c06371399bea13b5c10360987733a6d6b33c7b1b03cdf672d58a92aa096f  circuit_b.js
-    84ec1c3d0aa712f8c1dc1335759a04081f8f7d60e50fb98e26fc431574e4d902  match_b.js
+    08b9f8ec84857df43c39faa38f551860857027639bc7fbae510cc0befdb3d87d  match_b.js
     15077378199e5e5309752f329dd41323cf49ada2270ef4cd2526f5d87e2a32cb  count_b.js
     372025a07c4e50914a336eb0904e88b569716a8dbd5c5fcea70601fc201b9c8d  adapt_a.js
     5514d770f244d527134967e95f529b036a72b0cd78d3bca1e23d899d41dd6d40  run_a_check3.js
-    819038db00d2efd808df806b80f58ad562ccb43d8e1f8f43a4b33c5aa4686124  run-a.sh
-2026-12-11T05:04:44Z start decision-files-fixed: shasum -a 256 -c -
+    f79d933921f907aab7abb0e1cea68c9d8861f1f8f545818bab96a3d57c33ef03  run-a.sh
+2026-12-11T05:07:06Z start decision-files-fixed: shasum -a 256 -c -
     circ_b.js: OK
     circuit_b.js: OK
     match_b.js: OK
     count_b.js: OK
-2026-12-11T05:04:44Z end decision-files-fixed: exit 0 (as required)
-2026-12-11T05:04:44Z start frozen: node -e 
+2026-12-11T05:07:06Z end decision-files-fixed: exit 0 (as required)
+2026-12-11T05:07:06Z start frozen: node -e 
 const fs = require("fs"), c = require("crypto");
 const F = JSON.parse(fs.readFileSync("../rv/FROZEN.json", "utf8")).checker_B;
 let bad = 0;
 for (const [p, h] of Object.entries(F)) { const f = p.replace("../checkb/", ""); if (c.createHash("sha256").update(fs.readFileSync(f)).digest("hex") !== h) { bad++; console.log("DIFFERS " + f); } }
 console.log(`frozen: ${Object.keys(F).length} files, ${bad} differ`); process.exitCode = bad ? 1 : 0;
     frozen: 13 files, 0 differ
-2026-12-11T05:04:44Z end frozen: exit 0 (as required)
-2026-12-11T05:04:44Z sha256 of A's inputs read (controls-a, data only):
+2026-12-11T05:07:06Z end frozen: exit 0 (as required)
+2026-12-11T05:07:06Z sha256 of A's inputs read (controls-a, data only):
     4a5c065a2cb272117e4c01699f6f837b4a199bbb6af7008cc64dcf59d1851ea1  ./attempt-1/check2-planted-standing.json
     785cc5b7bbe7e3d14783206530c2455da5c0eb99ca9a4b59cf50e67681d2e129  ./attempt-1/check3/item1-E1/match-r1-4/b-match.jsonl
     ed2165fdf25bf903894e9c2676396577a60da3b13972860bb86b22da9f04c147  ./attempt-1/check3/item1-E1/match-r1-4/match-a.json
@@ -479,7 +479,7 @@ console.log(`frozen: ${Object.keys(F).length} files, ${bad} differ`); process.ex
     e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s5/verify/robust.certs.jsonl
     de72f278ff5818651e34e0af8a6b745814be09666016e858243e87f152318cf5  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s5/verify/standing.json
     5973384ff091ca29b066120049e66d3d01d365e9ae9da231bcef6eb9f1bed0be  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s5/verify/verify-a.json
-2026-12-11T05:04:44Z start run-a-check3: node run_a_check3.js ../circ/controls-a out-a
+2026-12-11T05:07:06Z start run-a-check3: node run_a_check3.js ../circ/controls-a out-a
     B on side A's outputs (../circ/controls-a):
     attempt-1/item1-E1 (XOR-2, match match-r1-4 r = 1/4):
         B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
@@ -529,8 +529,8 @@ console.log(`frozen: ${Object.keys(F).length} files, ${bad} differ`); process.ex
         B reasons: the gates' vertex functions are not the parities of a growing chain of inputs (or their negations)
     attempt-1/item6-restores-at-vertices (XOR-2, match match-r1-8 r = 1/8):
         B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
-        B class: NOT DECIDED [NOT DECIDED] ; A class: ONE-GATE; CLASS DISAGREEMENT
-        B reasons: candidate i = 1, sign +: gate 1 MISSING (no certificate for 1 ball(s), first (1,1))
+        B class: one-gate [OK] ; A class: ONE-GATE; agree
+        B reasons: gate 1 equals parity{1} at the vertices but not on the ball of (1,0): B accepted A's witness // the output gate reads no gate (no weight on h_1 is listed)
         A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT
     attempt-1/item7-xor-copy (XOR-2, match match-r1-8 r = 1/8):
         B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
@@ -590,8 +590,8 @@ console.log(`frozen: ${Object.keys(F).length} files, ${bad} differ`); process.ex
         B reasons: the gates' vertex functions are not the parities of a growing chain of inputs (or their negations)
     attempt-2/item6-restores-at-vertices (XOR-2, match match-r1-8 r = 1/8):
         B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
-        B class: NOT DECIDED [NOT DECIDED] ; A class: ONE-GATE; CLASS DISAGREEMENT
-        B reasons: candidate i = 1, sign +: gate 1 MISSING (no certificate for 1 ball(s), first (1,1))
+        B class: one-gate [OK] ; A class: ONE-GATE; agree
+        B reasons: gate 1 equals parity{1} at the vertices but not on the ball of (1,0): B accepted A's witness // the output gate reads no gate (no weight on h_1 is listed)
         A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT
     attempt-2/item7-xor-copy (XOR-2, match match-r1-8 r = 1/8):
         B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
@@ -619,9 +619,9 @@ console.log(`frozen: ${Object.keys(F).length} files, ${bad} differ`); process.ex
         XOR-2_s4: B REFUTED / A REFUTED; B class NOT DECIDED [NOT DECIDED] / A not decided (standing at 3/8 is REFUTED) :: the circuit is REFUTED at 3/8; the match is decided only for CERTIFIED circuits
         XOR-2_s5: B REFUSED (control) / A REFUSED (data); B class NOT DECIDED [REJECT] / A not decided (standing at 3/8 is REFUSED (data)) :: robustness: no certificate supplied at radius 3/8, and no smaller radius is REFUTED
     adapter: export bytes identical 26 of 26; red control (one byte changed): fired, every radius REFUSED (control)
-    run_a_check3: 28 rows, 6 with a disagreement, 3 bundles, 2 cells, 0 error(s); exit 0
-2026-12-11T05:04:44Z end run-a-check3: exit 0 (as required)
-2026-12-11T05:04:44Z sha256 of the outputs:
+    run_a_check3: 28 rows, 4 with a disagreement, 3 bundles, 2 cells, 0 error(s); exit 0
+2026-12-11T05:07:07Z end run-a-check3: exit 0 (as required)
+2026-12-11T05:07:07Z sha256 of the outputs:
     b9376b0fb27689c5162bfb59c7dbae87a3b58148e267599d339bddb10eef96b4  ./adapter-checks.json
     20bbf5a42fffaa2b9f25595628d8ee31ed07f7fe5c23b0687cf329a2fbfb0902  ./bundles.jsonl
     65b0afd9c80dc70a70f0d451ae4a9dcb886b12dee2067026be9d770475f65c7c  ./cells.jsonl
@@ -686,6 +686,6 @@ console.log(`frozen: ${Object.keys(F).length} files, ${bad} differ`); process.ex
     c85e2b1de69461b172e498aa1b31be5da87ae1da2d488de92c21770351c52e1b  ./inputs/pipeline-dev-2--attempt-1--XOR-2_s3.json
     37cab1054ef62dabe2075601f63bc341dbe06d14317afedd744b6f952c4f1a1d  ./inputs/pipeline-dev-2--attempt-1--XOR-2_s4.json
     a22bc3b06935b641f18a0ce84ac7d3dd2a5bcfbc610a7f42749fab30a2b8ff7d  ./inputs/pipeline-dev-2--attempt-1--XOR-2_s5.json
-    16a1ca7405781984bc045f8dc51f5e5ad1aa3837cd55dc4ceb8d147ce66f8d96  ./items.jsonl
-    9e442c1a4b405bc91530d29ab22bfbb3f155d92b2f2ebb22d059ada35469d4ca  ./run-a-check3.stdout
-2026-12-11T05:04:44Z run-a.sh: every step exited as required: exit 0
+    0d323afe835646312f272750bdba7ae5a6658dec01178d8c3a0ec514f4fcc6df  ./items.jsonl
+    5b81728ef839f2b0a43b1ebce6f0ea4912895235b9958cdb77156513636611ea  ./run-a-check3.stdout
+2026-12-11T05:07:07Z run-a.sh: every step exited as required: exit 0

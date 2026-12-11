@@ -1,5 +1,5 @@
-2026-12-11T04:56:47Z checker B circuits run; node v24.14.1; dir ~/Projects/cert-machine/corpus/neuron-network-r2/code/checkb
-2026-12-11T04:56:47Z sha256 of B's sources (frozen, then new):
+2026-12-11T05:06:59Z checker B circuits run; node v24.14.1; dir ~/Projects/cert-machine/corpus/neuron-network-r2/code/checkb
+2026-12-11T05:06:59Z sha256 of B's sources (frozen, then new):
     05edc18d3b18ec11e1eaa7713ca0d417f79053c023bc4b3e7dd8ae6252009e3d  rat.js
     57bf1dced04b3ac2846385725440201abc9d7ae7c03d65c4581cba7672d91c24  net.js
     35d580951e98baa5dd0e560449c58f109f6781ef6403d1131f1d8e34caeece84  forward.js
@@ -15,11 +15,11 @@
     9a4edc2d15a1401b1715bd584356bc5404096bfafc123445527a4df6dbab5ca0  run.sh
     0e478a12e56fcf2389dbfabca3eac4e52a5d3eae7e3f6da167880d61b6e39d62  circ_b.js
     fc61c06371399bea13b5c10360987733a6d6b33c7b1b03cdf672d58a92aa096f  circuit_b.js
-    84ec1c3d0aa712f8c1dc1335759a04081f8f7d60e50fb98e26fc431574e4d902  match_b.js
+    08b9f8ec84857df43c39faa38f551860857027639bc7fbae510cc0befdb3d87d  match_b.js
     15077378199e5e5309752f329dd41323cf49ada2270ef4cd2526f5d87e2a32cb  count_b.js
-    ee39a2cca73a846e3d2e746dc637e1f0733721325703b5ed6c69f786bd408328  circ-controls.js
+    1eae3e81affc913353e1755855abcacde1d6e348ebadcdd9378c3cd4bcd1c7f2  circ-controls.js
     ae134f60d3774ebc68bcf6f614b2cff22523a2dc8761dac918baa762a0439fa4  run-circ.sh
-2026-12-11T04:56:47Z start frozen: node -e 
+2026-12-11T05:06:59Z start frozen: node -e 
 const fs = require("fs"), c = require("crypto");
 const F = JSON.parse(fs.readFileSync("../rv/FROZEN.json", "utf8")).checker_B;
 let bad = 0;
@@ -35,67 +35,67 @@ process.exitCode = bad ? 1 : 0;
     same handtest.js
     same run.sh
     frozen: 13 files, 0 differ
-2026-12-11T04:56:47Z end frozen: exit 0 (as required)
-2026-12-11T04:56:47Z start circ-controls: node circ-controls.js out-circ
+2026-12-11T05:06:59Z end frozen: exit 0 (as required)
+2026-12-11T05:06:59Z start circ-controls: node circ-controls.js out-circ
     ok   CP: R = 0 upper end = 1 - 0.025^(1/100) (closed form): true
     ok   CP: R = 50 of 100, outward to 6 decimals: ["0.398321","0.601679"]
     ok   CP: R = 10 of 100, outward to 6 decimals: ["0.049004","0.176223"]
-    circ-controls: 81 controls, 0 failure(s); exit 0
-2026-12-11T04:56:49Z end circ-controls: exit 0 (as required)
-2026-12-11T04:56:49Z start cli-circuit-c3: node circuit_b.js out-circ/inputs/C3-E1.json out-circ/inputs/C3-E1prime.json out-circ/inputs/C3-ANDpair.json out-circ/inputs/C3-E4perm-L4.json out-circ/inputs/C3-PAR3planted.json --out out-circ/cli-c3.standings.jsonl
+    circ-controls: 88 controls, 0 failure(s); exit 0
+2026-12-11T05:07:04Z end circ-controls: exit 0 (as required)
+2026-12-11T05:07:04Z start cli-circuit-c3: node circuit_b.js out-circ/inputs/C3-E1.json out-circ/inputs/C3-E1prime.json out-circ/inputs/C3-ANDpair.json out-circ/inputs/C3-E4perm-L4.json out-circ/inputs/C3-PAR3planted.json --out out-circ/cli-c3.standings.jsonl
     C3-ANDpair: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 PASS
     C3-E4perm-L4: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 PASS
     C3-PAR3planted: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 PASS
     circuit_b: 5 circuit(s); exit 0
-2026-12-11T04:56:49Z end cli-circuit-c3: exit 0 (as required)
-2026-12-11T04:56:49Z start cli-match-c3: node match_b.js out-circ/inputs/C3-E1.json out-circ/inputs/C3-E1prime.json out-circ/inputs/C3-ANDpair.json out-circ/inputs/C3-E4perm-L4.json out-circ/inputs/C3-PAR3planted.json --out out-circ/cli-c3.match.jsonl
+2026-12-11T05:07:05Z end cli-circuit-c3: exit 0 (as required)
+2026-12-11T05:07:05Z start cli-match-c3: node match_b.js out-circ/inputs/C3-E1.json out-circ/inputs/C3-E1prime.json out-circ/inputs/C3-ANDpair.json out-circ/inputs/C3-E4perm-L4.json out-circ/inputs/C3-PAR3planted.json --out out-circ/cli-c3.match.jsonl
     C3-ANDpair: one-gate [OK]: the output gate reads no gate (no weight on h_1 is listed)
     C3-E4perm-L4: MATCH chain [OK]: gate k equals parity of b_pi(1..1); parity of b_pi(1..2); parity of b_pi(1..3); parity of b_pi(1..4) on every ball: B accepted every certificate (gates 1..3 by A's gate queries, gate 4 by the robustness certificates)
     C3-PAR3planted: robust, other structure [OK]: the gates' vertex functions are not the parities of a growing chain of inputs (or their negations)
     match_b: 5 circuit(s); exit 0
-2026-12-11T04:56:49Z end cli-match-c3: exit 0 (as required)
-2026-12-11T04:56:49Z start cli-match-reject: node match_b.js out-circ/inputs/X-E1-anet-full.json
+2026-12-11T05:07:05Z end cli-match-c3: exit 0 (as required)
+2026-12-11T05:07:05Z start cli-match-reject: node match_b.js out-circ/inputs/X-E1-anet-full.json
     {"id":"X-E1-anet-full","arm":"XOR-2","r":"3/8","standing_at_r":"CERTIFIED","class":"NOT DECIDED","result":"REJECT","detail":null,"vertex_functions":[{"gate":1,"table":"0011","form":"parity{1}"},{"gate":2,"table":"0110","form":"parity{1,2}"}],"gate_status":{},"certificates_checked":0,"reasons":["gate 1: A's query network differs from B's (the export's units 1..1, output circuit)"],"a_claimed":null,"agree":null}
     X-E1-anet-full: NOT DECIDED [REJECT]: gate 1: A's query network differs from B's (the export's units 1..1, output circuit)
     match_b: 1 circuit(s); exit 1
-2026-12-11T04:56:49Z end cli-match-reject: exit 1 (as required)
-2026-12-11T04:56:49Z start cli-match-undecided: node match_b.js out-circ/inputs/X-E1-gate-missing.json
+2026-12-11T05:07:05Z end cli-match-reject: exit 1 (as required)
+2026-12-11T05:07:05Z start cli-match-undecided: node match_b.js out-circ/inputs/X-E1-gate-missing.json
     {"id":"X-E1-gate-missing","arm":"XOR-2","r":"3/8","standing_at_r":"CERTIFIED","class":"NOT DECIDED","result":"NOT DECIDED","detail":null,"vertex_functions":[{"gate":1,"table":"0011","form":"parity{1}"},{"gate":2,"table":"0110","form":"parity{1,2}"}],"gate_status":{},"certificates_checked":0,"reasons":["candidate i = 1, sign +: gate 1 MISSING (A supplied no certificate for gate 1)"],"a_claimed":null,"agree":null}
     X-E1-gate-missing: NOT DECIDED [NOT DECIDED]: candidate i = 1, sign +: gate 1 MISSING (A supplied no certificate for gate 1)
     match_b: 1 circuit(s); exit 2
-2026-12-11T04:56:49Z end cli-match-undecided: exit 2 (as required)
-2026-12-11T04:56:49Z start cli-circuit-tampered: node circuit_b.js out-circ/inputs/Y-E1-tampered.json
+2026-12-11T05:07:05Z end cli-match-undecided: exit 2 (as required)
+2026-12-11T05:07:05Z start cli-circuit-tampered: node circuit_b.js out-circ/inputs/Y-E1-tampered.json
     {"id":"Y-E1-tampered","arm":"XOR-2","r":"3/8","fit":"ok","export_sha256":"b68ad23980722d1baac7a16d20e0cf606f1523620d46305140bc33185af400fa","standings":[{"r":"1/8","by":"certificates","checked":4,"standing":"CERTIFIED","reason":"B accepted all 4 certificates"},{"r":"1/4","by":"certificates","checked":4,"standing":"CERTIFIED","reason":"B accepted all 4 certificates"},{"r":"3/8","by":"certificates","checked":4,"standing":"REFUSED","kind":"control","reason":"B rejected: root_bounds[1] = [134217727/1073741824, 7/8] differs from B's [1/8, 7/8]"},{"r":"7/16","by":"certificates","checked":4,"standing":"CERTIFIED","reason":"B accepted all 4 certificates"},{"r":"15/32","by":"certificates","checked":4,"standing":"CERTIFIED","reason":"B accepted all 4 certificates"},{"r":"1/2","by":"certificates","checked":4,"standing":"REFUTED","vertex":[0,1],"witness":["-1/2","1/2"],"reason":"witness at vertex (0,1) accepted by B"}],"check2":"PASS","midpoint":{"witness":["1/2","0"],"vertex":[1,0],"output":0,"b_accepts":true},"warnings":[]}
     Y-E1-tampered: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 REFUSED (control); 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 PASS
     circuit_b: 1 circuit(s); exit 1
-2026-12-11T04:56:49Z end cli-circuit-tampered: exit 1 (as required)
-2026-12-11T04:56:49Z start cli-circuit-refused: node circuit_b.js out-circ/inputs/Y-E1-refused.json
+2026-12-11T05:07:05Z end cli-circuit-tampered: exit 1 (as required)
+2026-12-11T05:07:05Z start cli-circuit-refused: node circuit_b.js out-circ/inputs/Y-E1-refused.json
     {"id":"Y-E1-refused","arm":"XOR-2","r":"3/8","fit":"ok","export_sha256":"b68ad23980722d1baac7a16d20e0cf606f1523620d46305140bc33185af400fa","standings":[{"r":"1/8","by":"certificates","checked":4,"standing":"CERTIFIED","reason":"B accepted all 4 certificates"},{"r":"1/4","by":"certificates","checked":4,"standing":"CERTIFIED","reason":"B accepted all 4 certificates"},{"r":"3/8","by":"certificates","checked":4,"standing":"REFUSED","kind":"resources","reason":"A refused (resources) at vertex (1,1); no ball refuted"},{"r":"7/16","by":"certificates","checked":4,"standing":"CERTIFIED","reason":"B accepted all 4 certificates"},{"r":"15/32","by":"certificates","checked":4,"standing":"CERTIFIED","reason":"B accepted all 4 certificates"},{"r":"1/2","by":"certificates","checked":4,"standing":"REFUTED","vertex":[0,1],"witness":["-1/2","1/2"],"reason":"witness at vertex (0,1) accepted by B"}],"check2":"PASS","midpoint":{"witness":["1/2","0"],"vertex":[1,0],"output":0,"b_accepts":true},"warnings":[]}
     Y-E1-refused: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 REFUSED (resources); 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 PASS
     circuit_b: 1 circuit(s); exit 2
-2026-12-11T04:56:49Z end cli-circuit-refused: exit 2 (as required)
-2026-12-11T04:56:49Z start cli-count-R50: node count_b.js out-circ/e2e-R50.standings.jsonl
+2026-12-11T05:07:05Z end cli-circuit-refused: exit 2 (as required)
+2026-12-11T05:07:05Z start cli-count-R50: node count_b.js out-circ/e2e-R50.standings.jsonl
      },
      "ci_Sminus_count": null
     }
     count_b: R = 50 of 100; S+ CERTIFIED; S- REFUTED; reading S+; CI 0.398321 to 0.601679; exit 0
-2026-12-11T04:56:49Z end cli-count-R50: exit 0 (as required)
-2026-12-11T04:56:49Z start cli-count-R10: node count_b.js out-circ/e2e-R10.standings.jsonl
+2026-12-11T05:07:05Z end cli-count-R50: exit 0 (as required)
+2026-12-11T05:07:05Z start cli-count-R10: node count_b.js out-circ/e2e-R10.standings.jsonl
      },
      "ci_Sminus_count": null
     }
     count_b: R = 10 of 100; S+ REFUTED; S- CERTIFIED; reading S-; CI 0.049004 to 0.176223; exit 0
-2026-12-11T04:56:49Z end cli-count-R10: exit 0 (as required)
-2026-12-11T04:56:49Z start cli-count-control: node count_b.js out-circ/e2e-R59-1control.standings.jsonl
+2026-12-11T05:07:05Z end cli-count-R10: exit 0 (as required)
+2026-12-11T05:07:05Z start cli-count-control: node count_b.js out-circ/e2e-R59-1control.standings.jsonl
      },
      "ci_Sminus_count": null
     }
     count_b: R = 59 of 100; S+ REFUSED; S- REFUSED; reading REFUSED (control); CI 0.487144 to 0.687381; exit 1
-2026-12-11T04:56:49Z end cli-count-control: exit 1 (as required)
-2026-12-11T04:56:49Z sha256 of the outputs:
+2026-12-11T05:07:06Z end cli-count-control: exit 1 (as required)
+2026-12-11T05:07:06Z sha256 of the outputs:
     610ab5e5252a47e4901b6e54d3ceeadc2d1e76ccb2b19becb3857b634ff9196d  cli-c3.match.jsonl
     c7b9879497089b79cc7433fa38ff2c49432b0ab3514026a7999e621d8c034ba3  cli-c3.standings.jsonl
-    028cb42363f8fdc5bbb5310c0322e0b13bceb0bed99b1e291ba5262e864f200a  controls.jsonl
+    00eed174ba052628171c0f4959acf5de370edd41637c88358f65011ac9824d79  controls.jsonl
     c560ded53fbb86a26c38ef41119f252e1563929c02bcc1761279d8a53d77d963  e2e-R10-1refused.standings.jsonl
     873446ffa3c240bbf68cdf545f94d3bb8ca4c5d0d9beead97becb93e0b4c0f3b  e2e-R10.standings.jsonl
     06d2da8890909d34c976d1e723ab1eebc8bd8e3aa718b41eaaf8a92c717862a0  e2e-R11.standings.jsonl
@@ -103,8 +103,8 @@ process.exitCode = bad ? 1 : 0;
     3a671542ddc8e31bfbfc227305345a4ca019cba5aa43ce4957272a75e5b95966  e2e-R50-1refused.standings.jsonl
     f17179968b5ce8439ef6fb30b9e01f194bd101da6e64bd148f614463de149858  e2e-R50.standings.jsonl
     c76939e3b82131deda80c41fddf1f5ddf8b3cbcccd0d8308449e7a4c2def06e5  e2e-R59-1control.standings.jsonl
-    9c7b15930647e34cde48baefa96307481be8edebf8414572efdd0c458762b43f  match-controls.jsonl
-    e13e516c10cf7331f673add3ab0f7006bea8a6652497ca07db1cee3aa9de8b14  circ-controls.stdout
+    fcd282ba3ab85eea76c358c7f467029e4b74f9ee279b39ca218ca096b2e5202a  match-controls.jsonl
+    a2070e79a7228bbfb05e0b28aa7989136df5f557bcb5939358e34fd75402f888  circ-controls.stdout
     8d40390f293110d1a12e41992454ae1516890072e107a6fbe6eb84dbbd63edf5  cli-circuit-c3.stdout
     8ba95867ae1a33ffa7ebe63c9a455693e5e0c8a7d4a1d5072bbeb8b1ff93ecdf  cli-circuit-refused.stdout
     e4dec3ca4ea59a4618ed1abee6fad917ef0e678a87fe4eec4967e80f9c4504a3  cli-circuit-tampered.stdout
@@ -115,6 +115,10 @@ process.exitCode = bad ? 1 : 0;
     3967d9119298fec35d62820c7813676b147df9899b4091df2848e1a764fe1c7d  cli-match-reject.stdout
     d82a7f95e6ca6efc2b29d2c44d77878967780ff353e583a75126ea849112718c  cli-match-undecided.stdout
     6f6598a3aa35a6e2dc31abf40ecf148b7b8f85933cb6825c694fe863d234d65c  frozen.stdout
+    899722145368cb98a111fe599393c6935b8933b8aa2002bf5ee104f0784ab478  inputs/AM1-first-ball-refuted-tampered.json
+    e3200f25493fcb429050516e3571da84e24be0d7d7145d984ac670cbbe4cd3df  inputs/AM1-first-ball-refuted.json
+    ac9fd1f01f05df15c016ece9ffb66c3fa8b69e68823c26e13ab1d9ae0b3016c8  inputs/AM1-item6-shape.json
+    3a0a01e9186e4c95fc52cdf607dbb993492fb64c463d56aa221e2d53ebfed01c  inputs/AM1-missing-no-witness.json
     574617c23e39beedebe78271965a81c8d9777c87084dc0fdd464307c0e80fab9  inputs/C3-ANDpair-cell.json
     8204e3deec4a687744d934edf7f8fc3277163de715aae2e1c5e7cb7ffc388a88  inputs/C3-ANDpair.json
     e4a59f0fd153adb859109aef1f14cdb6d41772c2406b07549117fa347c621078  inputs/C3-E1.json
@@ -152,4 +156,4 @@ process.exitCode = bad ? 1 : 0;
     5c18ba9d25633bdb02d7a4e77ff0df36d326e0492a0a4d232bd0377d0ab32fb1  inputs/Y-E1-wrong-label.json
     e8f5ab176e22bb36ce36c384b9808bc98e69d76e97d07c6a49779c629d528d40  inputs/Y-check4-moved-bias-direct.json
     dbe4df71db5676c818aa34f64fda419754bf47d348e6a69ad00d905ebef67e2a  inputs/Y-check4-moved-bias.json
-2026-12-11T04:56:49Z run-circ.sh: every step exited as required: exit 0
+2026-12-11T05:07:06Z run-circ.sh: every step exited as required: exit 0

@@ -47,8 +47,8 @@ attempt-1/item5-planted-3gate (PAR-3, match match-r1-8 r = 1/8):
     B reasons: the gates' vertex functions are not the parities of a growing chain of inputs (or their negations)
 attempt-1/item6-restores-at-vertices (XOR-2, match match-r1-8 r = 1/8):
     B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
-    B class: NOT DECIDED [NOT DECIDED] ; A class: ONE-GATE; CLASS DISAGREEMENT
-    B reasons: candidate i = 1, sign +: gate 1 MISSING (no certificate for 1 ball(s), first (1,1))
+    B class: one-gate [OK] ; A class: ONE-GATE; agree
+    B reasons: gate 1 equals parity{1} at the vertices but not on the ball of (1,0): B accepted A's witness // the output gate reads no gate (no weight on h_1 is listed)
     A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT
 attempt-1/item7-xor-copy (XOR-2, match match-r1-8 r = 1/8):
     B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
@@ -108,8 +108,8 @@ attempt-2/item5-planted-3gate (PAR-3, match match-r1-8 r = 1/8):
     B reasons: the gates' vertex functions are not the parities of a growing chain of inputs (or their negations)
 attempt-2/item6-restores-at-vertices (XOR-2, match match-r1-8 r = 1/8):
     B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
-    B class: NOT DECIDED [NOT DECIDED] ; A class: ONE-GATE; CLASS DISAGREEMENT
-    B reasons: candidate i = 1, sign +: gate 1 MISSING (no certificate for 1 ball(s), first (1,1))
+    B class: one-gate [OK] ; A class: ONE-GATE; agree
+    B reasons: gate 1 equals parity{1} at the vertices but not on the ball of (1,0): B accepted A's witness // the output gate reads no gate (no weight on h_1 is listed)
     A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT
 attempt-2/item7-xor-copy (XOR-2, match match-r1-8 r = 1/8):
     B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
@@ -137,4 +137,4 @@ cell pipeline-dev-2/attempt-1: B R = 2, A R = 2; B M = 2, A M = 2; B reading REF
     XOR-2_s4: B REFUTED / A REFUTED; B class NOT DECIDED [NOT DECIDED] / A not decided (standing at 3/8 is REFUTED) :: the circuit is REFUTED at 3/8; the match is decided only for CERTIFIED circuits
     XOR-2_s5: B REFUSED (control) / A REFUSED (data); B class NOT DECIDED [REJECT] / A not decided (standing at 3/8 is REFUSED (data)) :: robustness: no certificate supplied at radius 3/8, and no smaller radius is REFUTED
 adapter: export bytes identical 26 of 26; red control (one byte changed): fired, every radius REFUSED (control)
-run_a_check3: 28 rows, 6 with a disagreement, 3 bundles, 2 cells, 0 error(s); exit 0
+run_a_check3: 28 rows, 4 with a disagreement, 3 bundles, 2 cells, 0 error(s); exit 0

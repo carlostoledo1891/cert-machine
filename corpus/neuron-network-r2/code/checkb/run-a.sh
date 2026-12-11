@@ -3,7 +3,7 @@
 # unchanged (circuit_b.js, match_b.js, count_b.js and the frozen checker).
 #   bash run-a.sh [controls-a dir]      default ../circ/controls-a
 # Writes out-a/ and logs/run-a.log ($HOME written as ~, every time read from date -u in the line that
-# writes it). Exit 0 iff: B's decision files have the sha256 reported on 2026-12-11, the frozen files
+# writes it). Exit 0 iff: B's decision files have the sha256 reported on 2026-12-11 (match_b.js: after amendment 1), the frozen files
 # equal code/rv/FROZEN.json, and run_a_check3.js processed every item (exit 0). Disagreements between
 # A and B are reported in the log and in out-a/items.jsonl; they are not an exit status.
 set -u
@@ -31,7 +31,7 @@ shasum -a 256 circ_b.js circuit_b.js match_b.js count_b.js adapt_a.js run_a_chec
 step 0 decision-files-fixed shasum -a 256 -c - <<'SUMS'
 0e478a12e56fcf2389dbfabca3eac4e52a5d3eae7e3f6da167880d61b6e39d62  circ_b.js
 fc61c06371399bea13b5c10360987733a6d6b33c7b1b03cdf672d58a92aa096f  circuit_b.js
-84ec1c3d0aa712f8c1dc1335759a04081f8f7d60e50fb98e26fc431574e4d902  match_b.js
+08b9f8ec84857df43c39faa38f551860857027639bc7fbae510cc0befdb3d87d  match_b.js
 15077378199e5e5309752f329dd41323cf49ada2270ef4cd2526f5d87e2a32cb  count_b.js
 SUMS
 step 0 frozen node -e '

@@ -1,0 +1,82 @@
+ok   check3 E1 is MATCH (i = 1, +): ["MATCH E1","OK"]
+ok   check3 E1 candidate: {"i":1,"sign":"+"}
+ok   check3 E1prime is MATCH (i = 2, -): ["MATCH E1","OK"]
+ok   check3 E1prime candidate: {"i":2,"sign":"-"}
+ok   check3 AND pair at 1/8 is NOT MATCH (B: one-gate): ["one-gate","OK"]
+ok   check3 AND pair gate 1 is AND at the vertices: "0001"
+ok   check3 E4 chain permuted (3,1,4,2) at L = 4 is MATCH: ["MATCH chain","OK"]
+ok   check3 E4 permuted pi: {"pi":[3,1,4,2],"signs":["+","+","+","+"]}
+ok   check3 planted 3-gate parity at 1/8 is NOT MATCH (robust, other structure): ["robust, other structure","OK"]
+ok   check3 planted parity gate 1 form: "parity{1,2}"
+ok   check3 E1 CERTIFIED on the whole ladder, REFUTED at 1/2: ["CERTIFIED","CERTIFIED","CERTIFIED","CERTIFIED","CERTIFIED","REFUTED"]
+ok   check3 E1prime CERTIFIED on the whole ladder, REFUTED at 1/2: ["CERTIFIED","CERTIFIED","CERTIFIED","CERTIFIED","CERTIFIED","REFUTED"]
+ok   check3 E4 permuted CERTIFIED on the whole ladder, REFUTED at 1/2: ["CERTIFIED","CERTIFIED","CERTIFIED","CERTIFIED","CERTIFIED","REFUTED"]
+ok   check3 AND pair: CERTIFIED at 1/8, REFUTED from 1/4 (nested above): ["CERTIFIED","REFUTED","REFUTED","REFUTED","REFUTED","REFUTED"]
+ok   check3 planted parity: CERTIFIED at 1/8, REFUTED from 1/4: ["CERTIFIED","REFUTED","REFUTED","REFUTED","REFUTED","REFUTED"]
+ok   check3 C3-E1: check 2 PASS and B's own midpoint accepted: ["PASS",true]
+ok   check3 C3-E1prime: check 2 PASS and B's own midpoint accepted: ["PASS",true]
+ok   check3 C3-ANDpair: check 2 PASS and B's own midpoint accepted: ["PASS",true]
+ok   check3 C3-E4perm-L4: check 2 PASS and B's own midpoint accepted: ["PASS",true]
+ok   check3 C3-PAR3planted: check 2 PASS and B's own midpoint accepted: ["PASS",true]
+ok   own: E4 chain unpermuted as CHAIN-4 is MATCH (identity): ["MATCH chain","OK"]
+ok   own: CHAIN-4 pi: [1,2,3,4]
+ok   own: chain with a negated middle gate (CHAIN-3) is MATCH, signs + - +: ["MATCH chain","OK"]
+ok   own: CHAIN-3 negated signs: {"pi":[1,2,3],"signs":["+","-","+"]}
+ok   own: chain with gate 2 certificates missing is NOT DECIDED: ["NOT DECIDED","NOT DECIDED"]
+ok   own: gate 1 restores y1 at the vertices only: robust, other structure (A's witness accepted): ["robust, other structure","OK"]
+ok   own: gate 1 constant on every ball: one-gate: ["one-gate","OK"]
+ok   own: gate 1 constant, no gate-1 certificates: NOT DECIDED: ["NOT DECIDED","NOT DECIDED"]
+ok   own: E1 without gate-1 certificates: NOT DECIDED: ["NOT DECIDED","NOT DECIDED"]
+ok   own: A's gate-1 network is the whole circuit: REJECT: ["NOT DECIDED","REJECT"]
+ok   own: A's gate-1 network has another bias: REJECT: ["NOT DECIDED","REJECT"]
+ok   own: a gate-1 certificate with a root bound moved by 2^-30: REJECT: ["NOT DECIDED","REJECT"]
+ok   own: a gate-1 certificate REFUSED (resources): NOT DECIDED: ["NOT DECIDED","NOT DECIDED"]
+ok   own: a gate-1 query whose label is not the gate's vertex value (true witness): REJECT: ["NOT DECIDED","REJECT"]
+ok   own: A claims another class: B keeps its own, agree = false: ["MATCH E1","OK"]
+ok   own: disagreement reported: false
+ok   own: A claims the same class: agree = true: ["MATCH E1","OK"]
+ok   own: agreement reported: true
+ok   own: a CHAIN-3 export outside its mask (gate 1 reads y2): REJECT: ["NOT DECIDED","REJECT"]
+ok   own: E1 REFUSED (resources) on one ball at 3/8: no class (NOT DECIDED): ["NOT DECIDED","NOT DECIDED"]
+ok   own: the AND pair at 3/8 (REFUTED there): NOT DECIDED, no class: ["NOT DECIDED","NOT DECIDED"]
+ok   circuit_b: a tampered certificate at 3/8 makes 3/8 REFUSED (control): "REFUSED control"
+ok   circuit_b: the other radii keep CERTIFIED: ["CERTIFIED","CERTIFIED"]
+ok   circuit_b: a REFUSED (resources) ball, none refuted: REFUSED (resources): "REFUSED (resources)"
+ok   circuit_b: a query with the wrong label (its witness is true): REFUSED (control), not REFUTED: "REFUSED (control)"
+ok   circuit_b: a missing ball: REFUSED (control): "REFUSED (control)"
+ok   circuit_b: a query centred off a vertex: REFUSED (control): "REFUSED (control)"
+ok   circuit_b: a clipped ball: REFUSED (control): "REFUSED (control)"
+ok   circuit_b: every 1/2 ball REFUSED: check 2 NOT SHOWN: "NOT SHOWN"
+ok   circuit_b: a planted CERTIFIED at 1/2 is rejected: 1/2 REFUSED (control), check 2 NOT SHOWN: ["REFUSED (control)","NOT SHOWN"]
+ok   circuit_b: AND pair without 1/2 certificates: 1/2 REFUTED by nesting, check 2 PASS: ["REFUTED","nesting","PASS"]
+ok   circuit_b (check 4 form): E1 with gate 1 bias moved to -7/8 is REFUTED at 3/8 with a witness B accepts: "REFUTED"
+ok   circuit_b (check 4 form): the same, queried at 3/8 directly: REFUTED by a certificate B accepts: ["REFUTED","certificates"]
+ok   own: E1 in the r = 1/8 cell is MATCH E1, not one-gate (MATCH is tested first): ["MATCH E1","OK"]
+ok   circuit_b: a fit error is REFUSED (resources) at every radius: ["REFUSED (resources)"]
+ok   circuit_b: a non-finite fit is NO CIRCUIT: ["NO CIRCUIT"]
+ok   check6 R = 50: S+ holds: ["CERTIFIED","REFUTED","S+"]
+ok   check6 R = 49: S+ does not: ["REFUTED","REFUTED","neither"]
+ok   check6 R = 10: S- holds: ["REFUTED","CERTIFIED","S-"]
+ok   check6 R = 11: S- does not: ["REFUTED","REFUTED","neither"]
+ok   check6 R = 50 with one robust seed REFUSED (resources): S+ moves to not holding: ["REFUTED","REFUTED","neither"]
+ok   check6 R = 10 with one non-robust seed REFUSED (resources): S- moves to not holding: ["REFUTED","REFUTED","neither"]
+ok   check6 a REFUSED (resources) does not move S+ when R = 50 stays: ["CERTIFIED","REFUTED","S+"]
+ok   check6 a REFUSED (resources) does not move S- when R + refused = 10: ["REFUTED","CERTIFIED","S-"]
+ok   check6 one REFUSED (control) seed: S+ and S- REFUSED (control): ["REFUSED","REFUSED","REFUSED (control)"]
+ok   check6 one circuit CERTIFIED at 1/2 (check 2 FAIL): REFUSED (control): ["REFUSED","REFUSED","REFUSED (control)"]
+ok   check6 99 seeds: REFUSED (data): ["REFUSED","REFUSED","REFUSED (data)"]
+ok   check6 a repeated seed id: REFUSED (data): ["REFUSED","REFUSED","REFUSED (data)"]
+ok   check6 S+ REFUTED there is marked as depending on the refusal: true
+ok   check6 end to end R50 (circuit_b on hand certificates, then count_b): ["CERTIFIED","REFUTED","S+"]
+ok   check6 end to end R49 (circuit_b on hand certificates, then count_b): ["REFUTED","REFUTED","neither"]
+ok   check6 end to end R50-1refused (circuit_b on hand certificates, then count_b): ["REFUTED","REFUTED","neither"]
+ok   check6 end to end R10 (circuit_b on hand certificates, then count_b): ["REFUTED","CERTIFIED","S-"]
+ok   check6 end to end R11 (circuit_b on hand certificates, then count_b): ["REFUTED","REFUTED","neither"]
+ok   check6 end to end R10-1refused (circuit_b on hand certificates, then count_b): ["REFUTED","REFUTED","neither"]
+ok   check6 end to end: one seed with a certificate B rejects: REFUSED (control): ["REFUSED","REFUSED","REFUSED (control)"]
+ok   CP: every end, R = 0..100 of 100, inside a float bisection's root (1e-9): 101
+ok   CP: symmetry p_L(R) = 1 - p_U(100 - R) for every R: 101
+ok   CP: R = 0 upper end = 1 - 0.025^(1/100) (closed form): true
+ok   CP: R = 50 of 100, outward to 6 decimals: ["0.398321","0.601679"]
+ok   CP: R = 10 of 100, outward to 6 decimals: ["0.049004","0.176223"]
+circ-controls: 81 controls, 0 failure(s); exit 0

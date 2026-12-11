@@ -311,6 +311,7 @@ count_b 0, 0, 1.
 | `adapt_a.js` | the adapter from A's output files to `circ-b/1` (orchestration; decides nothing) |
 | `run_a_check3.js` | B on A's check-3 items, bundles and pseudo cells, through the adapter; the report |
 | `run-a.sh`, `logs/run-a.log`, `out-a/` | that run, its log and its outputs |
+| `out-circ-attempt-1/`, `out-a-attempt-1/`, `logs/run-*-attempt-1.log`, `SHA256SUMS-CIRC-attempt-1` | attempt 1, before amendment 1 (D8) |
 | `SHA256SUMS-CIRC` | sha256 of every file above |
 
 Run: `bash run-circ.sh` (about 4 seconds on the Mac).
@@ -404,3 +405,47 @@ In the standings, C is CERTIFIED and R is REFUTED. Check 2 is PASS in B wherever
 
 No ONE-GATE item of A's depends on gate 1 being certified constant, so the two readings were not separated by these
 items.
+
+## Amendment 1: a refuted gate ball decides, even when the gate's later balls are absent
+
+Written 2026-12-11T05:07:37Z (date -u read in the command that wrote this line), on the coordinator's instruction. The amendment
+text in PREREG-CIRC is the operator's to write.
+
+**What had been seen.**
+- Attempt 1 of these files, with the bug, is committed in 7dd05633.
+- A's check-3 outputs (code/circ/controls-a/) and B's run on them, above.
+- The 100 primary fits had been **trained**. No trained circuit had been queried by A or B.
+
+**The bug.** `match_b.checkGates` took a gate's status from `circ_b.standingOf`, which puts a missing ball before an
+accepted witness. A stops a gate's queries at the first refuted ball (TRUNCATION.md 3), so a refuted candidate came
+out MISSING, and the class NOT DECIDED.
+
+**The change, in `match_b.js` only.** For gate queries only, a ball whose REFUTED certificate B accepts makes the gate
+NOT CONST ("not that function on the whole ball"), even when other balls of that gate are absent.
+- Every supplied certificate is still checked first, and any REJECT still makes the match REJECT.
+- Missing balls with no accepted witness still give MISSING, which is NOT DECIDED.
+
+**Unchanged, byte for byte.** `circ_b.js` (so `standingOf`, the robustness rule), `circuit_b.js` (standings and check
+2), `count_b.js`, and the 13 frozen files.
+
+**Attempts kept (D8).** Attempt 1's outputs are now `out-circ-attempt-1/`, `out-a-attempt-1/`,
+`logs/run-circ-attempt-1.log`, `logs/run-a-attempt-1.log` and `SHA256SUMS-CIRC-attempt-1`. That last file lists
+attempt 1's outputs under their old paths. `out-circ/`, `out-a/`, `logs/run-circ.log` and `logs/run-a.log` are
+attempt 2.
+
+**Results of attempt 2.**
+- `run-circ.sh` exits 0, with 88 controls and 0 failures. These are the 81 controls of attempt 1, each with the
+  same result, and 7 new ones:
+  - a gate bundle with its first ball refuted (gate 1 `G(−4y₁ + 1)` at r = 1/8, witness at (0,0)) and the rest
+    absent gives "robust, other structure", with gate 1 NOT CONST;
+  - the same bundle with its witness moved outside the ball by 2⁻³⁰ gives REJECT;
+  - A's item-6 shape (3 balls, the last refuted, one absent) gives robust, other structure;
+  - E1 with 3 CERTIFIED balls, one absent and no witness, gives MISSING and NOT DECIDED.
+- Byte-identical to attempt 1: every circuit_b output (`cli-c3.standings.jsonl`, `cli-circuit-tampered.stdout`,
+  `cli-circuit-refused.stdout`), every count_b output (`cli-count-*.stdout`), every `e2e-*.standings.jsonl` and
+  `cli-c3.match.jsonl`.
+- `run-a.sh` exits 0, after its match_b pin was updated to the amended sha256. On all 28 rows, B's standings and check
+  2 equal attempt 1's, and the pseudo-cell results are identical. The only class change: **item6 goes from NOT
+  DECIDED to one-gate, in both A attempts, and now agrees with A's ONE-GATE.**
+- The disagreements left are item4b (CHAIN-4 label outside the CHAIN mask) and item8 (one unit), twice each. Both are
+  readings, not bugs.

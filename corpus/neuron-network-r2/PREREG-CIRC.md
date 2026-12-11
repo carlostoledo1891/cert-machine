@@ -308,4 +308,23 @@ when their cells finish (R4).
 
 ## Amendments
 
-None.
+**Amendment 1 (2026-12-11T05:08:17Z): side B's gate-query ordering.**
+- *What changed.* code/checkb/match_b.js (84ec1c3d… as written before any matrix fit, committed unfixed in 7dd05633; now
+  08b9f8ec…). For a gate query of the match only, a ball whose REFUTED certificate B accepts makes that gate "not that
+  function on the whole ball" even when the gate's other balls are absent: side A stops a gate's queries at its first
+  refuted ball (code/circ/TRUNCATION.md). Before the fix B read the absent balls first and gave NOT DECIDED.
+- *What did not change.* Robustness standings, check 2 and the count (circ_b.js, circuit_b.js, count_b.js are
+  byte-identical); the frozen verifier and checker; every earlier control's output.
+- *How it was found.* By B run through the adapter (code/checkb/adapt_a.js, orchestration, decides nothing) on side
+  A's check-3 certificates of hand-built circuits (item 6). New controls: a gate bundle refuted at its first ball with
+  the rest absent gives "not that function"; the same bundle with its witness moved outside the ball gives REJECT.
+  run-circ.sh (88 controls) and run-a.sh exit 0; re-run by the session from a copy, exit 0.
+- *What had been seen.* The 100 primary fits had been trained (run_matrix.py, 05:01:32Z to 05:03:58Z): every fit ran
+  the full 5,000 steps, none stopped early, training accuracy 897 to 970 of 1,024 (median 935), fidelity PASS for all
+  100. The 13 secondary cells were being trained. No trained circuit had been queried by verifier A or checker B, and
+  no gate value of a trained circuit had been read. The match class carries no verdict.
+- *Also recorded, not changed.* Two reading differences of the controls, not of trained runs: A's extra item 4b labels
+  a circuit CHAIN-4 whose gate 1 reads an input outside the CHAIN mask (B refuses it as CHAIN-4 and agrees with A as
+  PAR-4); A's item 8 is a one-unit export used for r* only, which B does not read as an XOR-2 circuit. The one-gate
+  class is read differently by the two sides (A: the output is unchanged on every ball with gate 1 held constant; B:
+  the output lists no weight on gate 1, or gate 1 is certified constant). Both are reported side by side.

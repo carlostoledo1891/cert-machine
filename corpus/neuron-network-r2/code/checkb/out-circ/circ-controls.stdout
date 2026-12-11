@@ -51,6 +51,13 @@ ok   circuit_b: a planted CERTIFIED at 1/2 is rejected: 1/2 REFUSED (control), c
 ok   circuit_b: AND pair without 1/2 certificates: 1/2 REFUTED by nesting, check 2 PASS: ["REFUTED","nesting","PASS"]
 ok   circuit_b (check 4 form): E1 with gate 1 bias moved to -7/8 is REFUTED at 3/8 with a witness B accepts: "REFUTED"
 ok   circuit_b (check 4 form): the same, queried at 3/8 directly: REFUTED by a certificate B accepts: ["REFUTED","certificates"]
+ok   amendment 1: the maker refuted the first gate-1 ball: ["REFUTED"]
+ok   amendment 1: gate bundle with its first ball refuted and the rest absent: not that function (robust, other structure): ["robust, other structure","OK"]
+ok   amendment 1: gate 1 status NOT CONST: {"1":"NOT CONST"}
+ok   amendment 1: the same bundle with its witness moved outside the ball by 2^-30: REJECT: ["NOT DECIDED","REJECT"]
+ok   amendment 1: A's item-6 shape (3 balls, the last refuted, one absent): robust, other structure: ["robust, other structure","OK"]
+ok   amendment 1: missing balls with no accepted witness still give MISSING, NOT DECIDED: ["NOT DECIDED","NOT DECIDED"]
+ok   amendment 1: gate 1 status MISSING: {"1":"MISSING"}
 ok   own: E1 in the r = 1/8 cell is MATCH E1, not one-gate (MATCH is tested first): ["MATCH E1","OK"]
 ok   circuit_b: a fit error is REFUSED (resources) at every radius: ["REFUSED (resources)"]
 ok   circuit_b: a non-finite fit is NO CIRCUIT: ["NO CIRCUIT"]
@@ -79,4 +86,4 @@ ok   CP: symmetry p_L(R) = 1 - p_U(100 - R) for every R: 101
 ok   CP: R = 0 upper end = 1 - 0.025^(1/100) (closed form): true
 ok   CP: R = 50 of 100, outward to 6 decimals: ["0.398321","0.601679"]
 ok   CP: R = 10 of 100, outward to 6 decimals: ["0.049004","0.176223"]
-circ-controls: 81 controls, 0 failure(s); exit 0
+circ-controls: 88 controls, 0 failure(s); exit 0

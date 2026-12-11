@@ -1,0 +1,140 @@
+B on side A's outputs (../circ/controls-a):
+attempt-1/item1-E1 (XOR-2, match match-r1-4 r = 1/4):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+    B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+attempt-1/item1-E1 (XOR-2, match match-r1-8 r = 1/8):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+    B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+attempt-1/item1-E1 (XOR-2, match match-r15-32 r = 15/32):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+    B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+attempt-1/item1-E1 (XOR-2, match match-r3-8 r = 3/8):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+    B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+attempt-1/item1-E1 (XOR-2, match match-r7-16 r = 7/16):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+    B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+attempt-1/item2-E1prime (XOR-2, match match-r3-8 r = 3/8):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH E1 [OK] {"i":2,"sign":"-"}; A class: MATCH; agree
+    B reasons: gate 1 restores y_2, negated: B accepted every gate-1 certificate
+attempt-1/item3-AND-pair (XOR-2, match match-r1-8 r = 1/8):
+    B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: one-gate [OK] ; A class: ONE-GATE; agree
+    B reasons: the output gate reads no gate (no weight on h_1 is listed)
+    A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT
+attempt-1/item4-E4-perm-L4 (PAR-4, match match-r3-8 r = 3/8):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH chain [OK] {"pi":[3,1,4,2],"signs":["+","+","+","+"]}; A class: MATCH; agree
+    B reasons: gate k equals parity of b_pi(1..1); parity of b_pi(1..2); parity of b_pi(1..3); parity of b_pi(1..4) on every ball: B accepted every certificate (gates 1..3 by A's gate queries, gate 4 by the robustness certificates)
+attempt-1/item4b-E4-perm-neg (CHAIN-4, match match-r3-8 r = 3/8):
+    B standings: input REJECTED: structure: the export is not a circuit of CHAIN-4: CHAIN mask: gate 1 reads a raw input other than y_1; check 2 B NOT SHOWN / A fired (REFUTED at 1/2)
+    STANDING DISAGREEMENT: 1/8 B REFUSED (control) / A CERTIFIED | 1/4 B REFUSED (control) / A CERTIFIED | 3/8 B REFUSED (control) / A CERTIFIED | 7/16 B REFUSED (control) / A CERTIFIED | 15/32 B REFUSED (control) / A CERTIFIED | 1/2 B REFUSED (control) / A REFUTED
+    B class: NOT DECIDED [REJECT] ; A class: MATCH; CLASS DISAGREEMENT
+    B reasons: structure: the export is not a circuit of CHAIN-4: CHAIN mask: gate 1 reads a raw input other than y_1
+attempt-1/item4b-E4-perm-neg [arm read as PAR-4 (A labels it CHAIN-4; its wiring is outside the CHAIN mask)] (PAR-4, match match-r3-8 r = 3/8):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH chain [OK] {"pi":[3,1,4,2],"signs":["-","+","+","+"]}; A class: MATCH; agree
+    B reasons: gate k equals not parity of b_pi(1..1); parity of b_pi(1..2); parity of b_pi(1..3); parity of b_pi(1..4) on every ball: B accepted every certificate (gates 1..3 by A's gate queries, gate 4 by the robustness certificates)
+attempt-1/item5-planted-3gate (PAR-3, match match-r1-8 r = 1/8):
+    B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: robust, other structure [OK] ; A class: OTHER; agree
+    B reasons: the gates' vertex functions are not the parities of a growing chain of inputs (or their negations)
+attempt-1/item6-restores-at-vertices (XOR-2, match match-r1-8 r = 1/8):
+    B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: NOT DECIDED [NOT DECIDED] ; A class: ONE-GATE; CLASS DISAGREEMENT
+    B reasons: candidate i = 1, sign +: gate 1 MISSING (no certificate for 1 ball(s), first (1,1))
+    A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT
+attempt-1/item7-xor-copy (XOR-2, match match-r1-8 r = 1/8):
+    B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: robust, other structure [OK] ; A class: OTHER; agree
+    B reasons: gate 1 at the vertices is parity{1,2}: not a restoration of one input
+    A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 REFUTED ACCEPT, onegate-v=1 REFUTED ACCEPT
+attempt-1/item8-rstar-open (XOR-2, match - r = 1/8):
+    B standings: input REJECTED: structure: the export is not a circuit of XOR-2: 1 units, the arm XOR-2 has 2 gates; check 2 B NOT SHOWN / A fired (REFUTED at 1/2)
+    STANDING DISAGREEMENT: 1/8 B REFUSED (control) / A CERTIFIED | 1/4 B REFUSED (control) / A REFUTED | 3/8 B REFUSED (control) / A REFUTED | 7/16 B REFUSED (control) / A REFUTED | 15/32 B REFUSED (control) / A REFUTED | 1/2 B REFUSED (control) / A REFUTED
+    B class: NOT DECIDED [REJECT] ; A class: null; no A class
+    B reasons: structure: the export is not a circuit of XOR-2: 1 units, the arm XOR-2 has 2 gates
+attempt-2/item1-E1 (XOR-2, match match-r1-4 r = 1/4):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+    B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+attempt-2/item1-E1 (XOR-2, match match-r1-8 r = 1/8):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+    B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+attempt-2/item1-E1 (XOR-2, match match-r15-32 r = 15/32):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+    B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+attempt-2/item1-E1 (XOR-2, match match-r3-8 r = 3/8):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+    B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+attempt-2/item1-E1 (XOR-2, match match-r7-16 r = 7/16):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+    B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+attempt-2/item2-E1prime (XOR-2, match match-r3-8 r = 3/8):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH E1 [OK] {"i":2,"sign":"-"}; A class: MATCH; agree
+    B reasons: gate 1 restores y_2, negated: B accepted every gate-1 certificate
+attempt-2/item3-AND-pair (XOR-2, match match-r1-8 r = 1/8):
+    B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: one-gate [OK] ; A class: ONE-GATE; agree
+    B reasons: the output gate reads no gate (no weight on h_1 is listed)
+    A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT
+attempt-2/item4-E4-perm-L4 (PAR-4, match match-r3-8 r = 3/8):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH chain [OK] {"pi":[3,1,4,2],"signs":["+","+","+","+"]}; A class: MATCH; agree
+    B reasons: gate k equals parity of b_pi(1..1); parity of b_pi(1..2); parity of b_pi(1..3); parity of b_pi(1..4) on every ball: B accepted every certificate (gates 1..3 by A's gate queries, gate 4 by the robustness certificates)
+attempt-2/item4b-E4-perm-neg (CHAIN-4, match match-r3-8 r = 3/8):
+    B standings: input REJECTED: structure: the export is not a circuit of CHAIN-4: CHAIN mask: gate 1 reads a raw input other than y_1; check 2 B NOT SHOWN / A fired (REFUTED at 1/2)
+    STANDING DISAGREEMENT: 1/8 B REFUSED (control) / A CERTIFIED | 1/4 B REFUSED (control) / A CERTIFIED | 3/8 B REFUSED (control) / A CERTIFIED | 7/16 B REFUSED (control) / A CERTIFIED | 15/32 B REFUSED (control) / A CERTIFIED | 1/2 B REFUSED (control) / A REFUTED
+    B class: NOT DECIDED [REJECT] ; A class: MATCH; CLASS DISAGREEMENT
+    B reasons: structure: the export is not a circuit of CHAIN-4: CHAIN mask: gate 1 reads a raw input other than y_1
+attempt-2/item4b-E4-perm-neg [arm read as PAR-4 (A labels it CHAIN-4; its wiring is outside the CHAIN mask)] (PAR-4, match match-r3-8 r = 3/8):
+    B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: MATCH chain [OK] {"pi":[3,1,4,2],"signs":["-","+","+","+"]}; A class: MATCH; agree
+    B reasons: gate k equals not parity of b_pi(1..1); parity of b_pi(1..2); parity of b_pi(1..3); parity of b_pi(1..4) on every ball: B accepted every certificate (gates 1..3 by A's gate queries, gate 4 by the robustness certificates)
+attempt-2/item5-planted-3gate (PAR-3, match match-r1-8 r = 1/8):
+    B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: robust, other structure [OK] ; A class: OTHER; agree
+    B reasons: the gates' vertex functions are not the parities of a growing chain of inputs (or their negations)
+attempt-2/item6-restores-at-vertices (XOR-2, match match-r1-8 r = 1/8):
+    B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: NOT DECIDED [NOT DECIDED] ; A class: ONE-GATE; CLASS DISAGREEMENT
+    B reasons: candidate i = 1, sign +: gate 1 MISSING (no certificate for 1 ball(s), first (1,1))
+    A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT
+attempt-2/item7-xor-copy (XOR-2, match match-r1-8 r = 1/8):
+    B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+    B class: robust, other structure [OK] ; A class: OTHER; agree
+    B reasons: gate 1 at the vertices is parity{1,2}: not a restoration of one input
+    A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 REFUTED ACCEPT, onegate-v=1 REFUTED ACCEPT
+attempt-2/item8-rstar-open (XOR-2, match - r = 1/8):
+    B standings: input REJECTED: structure: the export is not a circuit of XOR-2: 1 units, the arm XOR-2 has 2 gates; check 2 B NOT SHOWN / A fired (REFUTED at 1/2)
+    STANDING DISAGREEMENT: 1/8 B REFUSED (control) / A CERTIFIED | 1/4 B REFUSED (control) / A REFUTED | 3/8 B REFUSED (control) / A REFUTED | 7/16 B REFUSED (control) / A REFUTED | 15/32 B REFUSED (control) / A REFUTED | 1/2 B REFUSED (control) / A REFUTED
+    B class: NOT DECIDED [REJECT] ; A class: null; no A class
+    B reasons: structure: the export is not a circuit of XOR-2: 1 units, the arm XOR-2 has 2 gates
+bundle attempt-1/red-tampered-match: {"REJECT":1,"ACCEPT":3} HAND-item1-E1|trunc-k=0|r=3/8|b=00: root_bounds[0] = [-7/8, 7/8] differs from B's [-7/8, -1/8]
+bundle attempt-2/red-tampered-match: {"REJECT":1,"ACCEPT":3} HAND-item1-E1|trunc-k=0|r=3/8|b=00: root_bounds[0] = [-7/8, 7/8] differs from B's [-7/8, -1/8]
+bundle check4-dev-1: {"ACCEPT":4} 
+cell pipeline-dev-1/attempt-1: B R = 2, A R = 2; B M = 2, A M = 2; B reading REFUSED (control); B CI 0.052744 to 0.853368, A CI 0.0527 to 0.8534
+    XOR-2_s1: B CERTIFIED / A CERTIFIED; B class MATCH E1 [OK] / A MATCH
+    XOR-2_s2: B CERTIFIED / A CERTIFIED; B class MATCH E1 [OK] / A MATCH
+    XOR-2_s3: B REFUTED / A REFUTED; B class NOT DECIDED [NOT DECIDED] / A not decided (standing at 3/8 is REFUTED) :: the circuit is REFUTED at 3/8; the match is decided only for CERTIFIED circuits
+    XOR-2_s4: B REFUTED / A REFUTED; B class NOT DECIDED [NOT DECIDED] / A not decided (standing at 3/8 is REFUTED) :: the circuit is REFUTED at 3/8; the match is decided only for CERTIFIED circuits
+    XOR-2_s5: B REFUSED (control) / A REFUSED (data); B class NOT DECIDED [REJECT] / A not decided (standing at 3/8 is REFUSED (data)) :: robustness: no certificate supplied at radius 3/8, and no smaller radius is REFUTED
+cell pipeline-dev-2/attempt-1: B R = 2, A R = 2; B M = 2, A M = 2; B reading REFUSED (control); B CI 0.052744 to 0.853368, A CI 0.0527 to 0.8534
+    XOR-2_s1: B CERTIFIED / A CERTIFIED; B class MATCH E1 [OK] / A MATCH
+    XOR-2_s2: B CERTIFIED / A CERTIFIED; B class MATCH E1 [OK] / A MATCH
+    XOR-2_s3: B REFUTED / A REFUTED; B class NOT DECIDED [NOT DECIDED] / A not decided (standing at 3/8 is REFUTED) :: the circuit is REFUTED at 3/8; the match is decided only for CERTIFIED circuits
+    XOR-2_s4: B REFUTED / A REFUTED; B class NOT DECIDED [NOT DECIDED] / A not decided (standing at 3/8 is REFUTED) :: the circuit is REFUTED at 3/8; the match is decided only for CERTIFIED circuits
+    XOR-2_s5: B REFUSED (control) / A REFUSED (data); B class NOT DECIDED [REJECT] / A not decided (standing at 3/8 is REFUSED (data)) :: robustness: no certificate supplied at radius 3/8, and no smaller radius is REFUTED
+adapter: export bytes identical 26 of 26; red control (one byte changed): fired, every radius REFUSED (control)
+run_a_check3: 28 rows, 6 with a disagreement, 3 bundles, 2 cells, 0 error(s); exit 0

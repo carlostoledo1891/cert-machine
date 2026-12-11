@@ -297,6 +297,29 @@ mExpect('own: the AND pair at 3/8 (REFUTED there): NOT DECIDED, no class', Objec
   const at2 = standingAt(s2, '3/8');
   expect('circuit_b (check 4 form): the same, queried at 3/8 directly: REFUTED by a certificate B accepts', [at2.standing, at2.by], ['REFUTED', 'certificates'], { witness: at2.witness, vertex: at2.vertex });
 }
+// Amendment 1 controls: a gate bundle cut at its first refuted ball, as A writes them.
+// NEGV: gate 1 = G(-4 y1 + 1) is 1 - b1 at the vertices (a negated restoration) but 0 at y = (-1/8, 0)
+// in the ball of (0,0); the output G(y1 + y2 - 1/2 + h/16) is robust at 1/8.
+const NEGV = [U([[0, '-4']], [], '1'), U([[0, '1'], [1, '1']], [[0, '1/16']], '-1/2')];
+{
+  const inp = buildInput({ id: 'AM1-first-ball-refuted', arm: 'XOR-2', r: '1/8', n: 2, units: NEGV, gates: [1] });
+  inp.gates[0].balls = inp.gates[0].balls.filter((x) => x.query.x.join('') === '00');
+  expect('amendment 1: the maker refuted the first gate-1 ball', inp.gates[0].balls.map((x) => x.cert.verdict), ['REFUTED']);
+  mExpect('amendment 1: gate bundle with its first ball refuted and the rest absent: not that function (robust, other structure)', inp, 'robust, other structure', 'OK', (m) => expect('amendment 1: gate 1 status NOT CONST', m.gate_status, { 1: 'NOT CONST' }));
+  const bad = clone(inp); bad.id = 'AM1-first-ball-refuted-tampered';
+  bad.gates[0].balls[0].cert.witness[0] = Q.str(Q.sub(P(bad.gates[0].balls[0].cert.witness[0]), Q.mk(1n, 1n << 30n)));
+  mExpect('amendment 1: the same bundle with its witness moved outside the ball by 2^-30: REJECT', bad, 'NOT DECIDED', 'REJECT');
+}
+{
+  const inp = buildInput({ id: 'AM1-item6-shape', arm: 'XOR-2', r: '1/8', n: 2, units: RESTV, gates: [1] });
+  inp.gates[0].balls = inp.gates[0].balls.filter((x) => x.query.x.join('') !== '11'); // 00, 01 CERTIFIED; 10 REFUTED; 11 absent
+  mExpect('amendment 1: A\'s item-6 shape (3 balls, the last refuted, one absent): robust, other structure', inp, 'robust, other structure', 'OK');
+}
+{
+  const inp = clone(c3.E1); inp.id = 'AM1-missing-no-witness';
+  inp.gates[0].balls = inp.gates[0].balls.filter((x) => x.query.x.join('') !== '11'); // 3 CERTIFIED, one absent, no witness
+  mExpect('amendment 1: missing balls with no accepted witness still give MISSING, NOT DECIDED', inp, 'NOT DECIDED', 'NOT DECIDED', (m) => expect('amendment 1: gate 1 status MISSING', m.gate_status, { 1: 'MISSING' }));
+}
 mExpect('own: E1 in the r = 1/8 cell is MATCH E1, not one-gate (MATCH is tested first)', buildInput({ id: 'X-E1-at-1-8', arm: 'XOR-2', r: '1/8', n: 2, units: E1, gates: [1] }), 'MATCH E1', 'OK');
 {
   const s1 = circuitStandings(C.readInput({ format: 'circ-b/1', id: 'Y-fit-error', arm: 'XOR-2', r: '3/8', fit: 'error' }, INP));
