@@ -1,0 +1,11 @@
+m=10: flint matvec 0.2 ms, flint solve 10x10 0.5 ms (denominator 270 bits), Fraction matvec 8 ms
+m=30: flint matvec 0.6 ms, flint solve 30x30 1.2 ms (denominator 878 bits), Fraction matvec 25 ms
+m=60: flint matvec 1.4 ms, flint solve 60x60 2.5 ms (denominator 1868 bits), Fraction matvec 53 ms
+w=32 H-BAND: 0.97 ms/step, 20 epochs of 60k at batch 128 = 9 s
+w=32 RELU: 0.25 ms/step, 20 epochs of 60k at batch 128 = 2 s
+w=64 H-BAND: 0.44 ms/step, 20 epochs of 60k at batch 128 = 4 s
+w=64 RELU: 0.29 ms/step, 20 epochs of 60k at batch 128 = 3 s
+w=128 H-BAND: 0.59 ms/step, 20 epochs of 60k at batch 128 = 5 s
+w=128 RELU: 0.38 ms/step, 20 epochs of 60k at batch 128 = 4 s
+python-flint==0.9.0
+2026-12-11T02:48:53Z

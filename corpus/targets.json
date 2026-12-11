@@ -2599,6 +2599,26 @@
    "next": "Seal PREREG-6; calibrate W1 and W2; the proposer (2 h per radius) and two kernel writers apart.",
    "cost": "Local Mac only; no pod.",
    "source": "corpus/neuron-allen/PREREG-6.md"
+  },
+  {
+   "id": "neuron-network-r2-cost-2026-12",
+   "name": "Network round 2: the cost of proving window-unit (H-BAND) and ReLU networks robust at matched accuracy, Fashion-MNIST, exact verifiers",
+   "scouted": "2026-12-11",
+   "verdict": "OPEN: pre-registered in corpus/neuron-network-r2/DEV-PROTOCOL-R2.md (PREREG-R2.md sealed after the pilot); not run",
+   "finding": "The operator's goal of 2026-12-11 (verification cost at matched accuracy), from the research plan notes/neuron-network-2026-12-10/PROGRAM.md (sections 8.3, 9 N05, 10) and round 1 (certs/neuron-network.json, inconclusive). Primary: the process CPU seconds that an exact rational branch-and-bound verifier spends deciding L-infinity robustness at eps = 1/255 on 50 test images per seed, for H-BAND against RELU at widths matched by validation accuracy. V+ and V- each need a factor of 2 on 9 of 10 seeds, within 1 point of accuracy; a second timing pass is a blocking check. Checker B is written apart in Node.js and checks every certificate. Prior art was not scouted in this session beyond PROGRAM.md's list. To check against the sources before the PREREG-R2 seal (D13; named from memory, unverified): exact SAT or MILP verification of binarized networks (Narodytska et al. 2018; Cheng, Nuehrenberg, Ruess 2018), complete MILP verification of ReLU networks (Tjeng, Xiao, Tedrake 2019), and the unsoundness of float verifiers (Jia and Rinard 2021). Whether any of them compares exact verification cost across unit types at matched accuracy is not known here.",
+   "next": "Build and calibrate the shared verifier (DEV-PROTOCOL-R2 section 5); seal PREREG-CIRC; run the pilot; seal PREREG-R2; run the confirmation.",
+   "cost": "Local Mac: primary worst case 16.7 h under the caps (both timing passes); pilot about 2 h; secondary cells may use pods inside the operator's ceiling of US$25, shared with the circuits experiment.",
+   "source": "corpus/neuron-network-r2/DEV-PROTOCOL-R2.md"
+  },
+  {
+   "id": "neuron-circuits-trained-2026-12",
+   "name": "Can surrogate-gradient training find the proved robust window-unit circuits (two gates for noisy XOR, the L-gate parity chain)?",
+   "scouted": "2026-12-11",
+   "verdict": "OPEN: pre-registered in corpus/neuron-network-r2/PREREG-CIRC.md (sealed after the verifier calibration, before any circuit is trained); not run",
+   "finding": "The operator's goal of 2026-12-11. The proved circuits are PREREG-5's E1 (two gates, every input-noise radius below 1/2) and E4 (the serial parity chain), CERTIFIED in Lean 4 and HOL4 (certs/neuron-allen-6.json). Primary: of 100 seeds, how many 7-parameter two-gate XOR circuits, trained with round 1's surrogate on noise of radius 3/8, are CERTIFIED robust on all four closed balls of radius 3/8. The check is an exact region-enumeration verifier, with certificates checked apart. S+ is R >= 50 and S- is R <= 10. The behavioural match to E1 up to symmetry is reported beside it, with no verdict. Prior art was not scouted in this session. To check against the sources before the seal (D13; named from memory, unverified): differentiable logic-gate networks (Petersen et al. 2022) and the literature on learning Boolean or threshold circuits by gradient descent. Whether any of them verifies noise-robustness of the learned circuit exactly is not known here.",
+   "next": "Seal after the verifier calibration; run on the Mac.",
+   "cost": "Local Mac: training under 2 h; primary verification at most 67 min worst case; secondary L = 8 cells at most about 10 h on 8 cores (worst case).",
+   "source": "corpus/neuron-network-r2/PREREG-CIRC.md"
   }
  ]
 }
