@@ -1,0 +1,259 @@
+{
+ "note": "timing smoke of verifier A on random untrained 784-w-w-10 networks (make784.py), 5 synthetic inputs, eps = 1/255, clipped, 30 s CPU cap; engineering only, before the freeze; no verdict here bears on any claim; run-2 (engine v5, run alone) is the reference, run-1 (engine v3) ran partly beside scratch profiling",
+ "runs": {
+  "run-1": {
+   "by_net": {
+    "H-BAND-w16": {
+     "capped": 0,
+     "cpu_ms": [
+      6,
+      27,
+      17,
+      18,
+      259
+     ],
+     "median_ms": 18,
+     "verdicts": {
+      "CERTIFIED": 2,
+      "REFUTED": 3
+     }
+    },
+    "H-BAND-w64": {
+     "capped": 2,
+     "cpu_ms": [
+      3698,
+      30001,
+      422,
+      30001,
+      189
+     ],
+     "median_ms": 3698,
+     "verdicts": {
+      "REFUSED": 2,
+      "REFUTED": 3
+     }
+    },
+    "H-STEP-w16": {
+     "capped": 0,
+     "cpu_ms": [
+      8,
+      7,
+      19,
+      711,
+      292
+     ],
+     "median_ms": 19,
+     "verdicts": {
+      "CERTIFIED": 2,
+      "REFUTED": 3
+     }
+    },
+    "H-STEP-w64": {
+     "capped": 1,
+     "cpu_ms": [
+      66,
+      30001,
+      4130,
+      26,
+      215
+     ],
+     "median_ms": 215,
+     "verdicts": {
+      "REFUSED": 1,
+      "REFUTED": 4
+     }
+    },
+    "HAT-w16": {
+     "capped": 2,
+     "cpu_ms": [
+      30002,
+      1763,
+      30005,
+      1014,
+      1000
+     ],
+     "median_ms": 1763,
+     "verdicts": {
+      "CERTIFIED": 3,
+      "REFUSED": 2
+     }
+    },
+    "HAT-w64": {
+     "capped": 4,
+     "cpu_ms": [
+      30122,
+      30394,
+      30068,
+      30054,
+      7220
+     ],
+     "median_ms": 30068,
+     "verdicts": {
+      "REFUSED": 4,
+      "REFUTED": 1
+     }
+    },
+    "RELU-w16": {
+     "capped": 2,
+     "cpu_ms": [
+      113,
+      465,
+      30003,
+      4296,
+      30008
+     ],
+     "median_ms": 4296,
+     "verdicts": {
+      "CERTIFIED": 3,
+      "REFUSED": 2
+     }
+    },
+    "RELU-w64": {
+     "capped": 5,
+     "cpu_ms": [
+      30038,
+      30006,
+      30018,
+      30021,
+      30044
+     ],
+     "median_ms": 30021,
+     "verdicts": {
+      "REFUSED": 5
+     }
+    }
+   },
+   "capped": 16,
+   "queries": 40,
+   "ties_at_x": 0
+  },
+  "run-2": {
+   "by_net": {
+    "H-BAND-w16": {
+     "capped": 0,
+     "cpu_ms": [
+      7,
+      23,
+      14,
+      15,
+      203
+     ],
+     "median_ms": 15,
+     "verdicts": {
+      "CERTIFIED": 2,
+      "REFUTED": 3
+     }
+    },
+    "H-BAND-w64": {
+     "capped": 2,
+     "cpu_ms": [
+      2399,
+      30001,
+      335,
+      30004,
+      157
+     ],
+     "median_ms": 2399,
+     "verdicts": {
+      "REFUSED": 2,
+      "REFUTED": 3
+     }
+    },
+    "H-STEP-w16": {
+     "capped": 0,
+     "cpu_ms": [
+      5,
+      5,
+      15,
+      496,
+      212
+     ],
+     "median_ms": 15,
+     "verdicts": {
+      "CERTIFIED": 2,
+      "REFUTED": 3
+     }
+    },
+    "H-STEP-w64": {
+     "capped": 1,
+     "cpu_ms": [
+      66,
+      30001,
+      3338,
+      23,
+      168
+     ],
+     "median_ms": 168,
+     "verdicts": {
+      "REFUSED": 1,
+      "REFUTED": 4
+     }
+    },
+    "HAT-w16": {
+     "capped": 2,
+     "cpu_ms": [
+      30001,
+      930,
+      30004,
+      608,
+      671
+     ],
+     "median_ms": 930,
+     "verdicts": {
+      "CERTIFIED": 3,
+      "REFUSED": 2
+     }
+    },
+    "HAT-w64": {
+     "capped": 4,
+     "cpu_ms": [
+      30056,
+      30034,
+      30029,
+      30018,
+      1759
+     ],
+     "median_ms": 30029,
+     "verdicts": {
+      "REFUSED": 4,
+      "REFUTED": 1
+     }
+    },
+    "RELU-w16": {
+     "capped": 2,
+     "cpu_ms": [
+      90,
+      287,
+      30003,
+      715,
+      30003
+     ],
+     "median_ms": 715,
+     "verdicts": {
+      "CERTIFIED": 3,
+      "REFUSED": 2
+     }
+    },
+    "RELU-w64": {
+     "capped": 4,
+     "cpu_ms": [
+      30009,
+      23885,
+      30006,
+      30007,
+      30017
+     ],
+     "median_ms": 30007,
+     "verdicts": {
+      "REFUSED": 4,
+      "REFUTED": 1
+     }
+    }
+   },
+   "capped": 15,
+   "queries": 40,
+   "ties_at_x": 0
+  }
+ },
+ "written": "2026-12-11T04:22:57Z (date -u in the command that wrote this file)"
+}

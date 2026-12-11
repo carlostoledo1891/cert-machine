@@ -1,0 +1,20 @@
+{
+ "what": "the software of verifier A (code/rv/): python-flint 0.9.0 on Homebrew Python, pinned by the sha256 of the wheel installed (DEV-PROTOCOL-R2 section 7, training contract: python-flint is added and pinned in PINS.json before the first fit)",
+ "written": "2026-12-11T03:31:03Z",
+ "writtenNote": "date -u read in the command that wrote this file (D9)",
+ "python": "3.12.13",
+ "pythonInterpreter": "Homebrew python3.12, venv outside the repository (scratchpad venv-r2), no other package but pip",
+ "pip": "pip 26.1.2",
+ "platform": "macOS-27.0-arm64-arm-64bit",
+ "installCommand": "the venv was made during the outcome-blind preflight of 2026-12-11 (python3.12 -m venv, per its pyvenv.cfg); its installed python_flint-0.9.0.dist-info/RECORD equals, line for line (bytecode lines aside), the RECORD inside the pinned wheel, checked when this file was written",
+ "packages": [
+  {
+   "name": "python-flint",
+   "version": "0.9.0",
+   "wheel": "python_flint-0.9.0-cp310-abi3-macosx_11_0_arm64.whl",
+   "sha256": "025fd4e77f2cbbf40f63b9cd7571aad3803deb57aecd72e7c397480fe84921a0",
+   "matchesPreflight": "DEV-PROTOCOL-R2 section 1 names sha256 025fd4e7...21a0 for this wheel"
+  }
+ ],
+ "node": "checker B (Node.js v24.14.1) is pinned by B's own writer, not here"
+}

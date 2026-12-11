@@ -1,0 +1,62 @@
+{
+ "what": "The verifier freeze of network round 2 (DEV-PROTOCOL-R2, sealed in commit 4eeb7f59, order step 2 and section 4.5). After this commit a change to a file listed here is allowed only to fix a bug shown by a calibration or a red control, logged and disclosed as an amendment; no change for speed once any trained network has been timed.",
+ "frozen_at": "2026-12-11T04:26:31Z",
+ "engine": "lpexact v5 (bounded-variable primal simplex over flint fmpq, Bland's rule with free variables first in one fixed order; no float warm start)",
+ "verifier_A": {
+  "decision_code": {
+   "units.py": "2c112e89c00ebad519cf4a1e13710b2e0bea1a083b34b32f6dd9d86ab2679548",
+   "qnum.py": "630c9314df6aae20b9904e7aa9fb599b3898ae4df4046f207b3e5099eec89bfb",
+   "netform.py": "535f175f203f2abcedbce549537aa00d12862479acd03550d10bcdab62a50dc8",
+   "forward.py": "e58b5668591966a4e562bb8425333b0d015fb25e79adc1f720e62a622457bfc6",
+   "lpexact.py": "64143950ea888fbeade40605cd026f393dfe0d8ea10b1491ef08cf2baa144755",
+   "wva.py": "4863e7c4311f3f4f9ac97de081ea55440ab72f4f5ec31d4826f29e5299c37e6e",
+   "rva.py": "793585fa4da6a85808b86122040b362fb41bda5388053a835c2f2cc113c1057f",
+   "verify.py": "a4e2c7340cd80f6c4a4451ef0005eafc2e091aa5b427cd3f1bf3f300689be5c3",
+   "cost.py": "7724312c16889205f6962606a1e2adda1fcb1a26600829dba4bc2cbb7950a439"
+  },
+  "other": {
+   "selfcheck.py": "5f38abc3bbf1578a50d75fefe0c1c53c57500acb50077652ee155a701c9a17a8",
+   "static_check.py": "67dcae6f18a0406c3fb700b8dfff15ec8b1b01a962c88f5ba097bc4dd8c227e8",
+   "run.sh": "58fe1168b557d6ea7f3172b686880c2a8d05a8752c0967c633e891407653b526",
+   "CALIB.md": "6c822079269ff1b9d899c715ac284bd9dbe771ba9f8650caa9b294b472277389",
+   "CERT-FORMAT.md": "f34300105e4ad031dc49e954b7e7d9b96e56b00e6f41f9fad2264ffb6d6d762e",
+   "PINS.json": "66549e3298150263747c49f84aad9c42286af167d6e72d01e866a89120f9bda3",
+   "calib/nets.py": "70efd7ffe1b3534bf01a2d60ca488f7d7147ccd2ffc7ff8bb15e23e72fd4307d",
+   "calib/run_calib.py": "511aa716a4e34cd59ddcbeeabdd44aa24b3f5013b51177de2f396d60ef0d7dc4",
+   "calib/red_a.py": "3c9a65e8a923c5229def9251a92c3807686c45e8d8427b6f5e2527f1ac11f680",
+   "calib/k10.py": "c0166c607aee52d22b3092c93c843a9c54d6dae4ca9a0eeff81a01f3592c4ebb",
+   "calib/stress.py": "03c8c99ac94c0aae0fbd44ccc127a37adaec990563b0fa62d8b9c930d7450333",
+   "smoke/make784.py": "3f8a7522c38e42e66334fe3bea8352d4c6ee8156035636a7f30970f16022035a",
+   "smoke/run784.py": "dfcf13c2e46acb8b4cfeefbb93d0219f301ca249007b70aea22d22c6dcfb52e1"
+  }
+ },
+ "checker_B": {
+  "../checkb/rat.js": "05edc18d3b18ec11e1eaa7713ca0d417f79053c023bc4b3e7dd8ae6252009e3d",
+  "../checkb/net.js": "57bf1dced04b3ac2846385725440201abc9d7ae7c03d65c4581cba7672d91c24",
+  "../checkb/forward.js": "35d580951e98baa5dd0e560449c58f109f6781ef6403d1131f1d8e34caeece84",
+  "../checkb/tree.js": "f91b5aab0b7d2e92fdf3232b3d700015b704fcb02fbb5d1dd400f3f5b1e57b83",
+  "../checkb/wv.js": "da204f9f7c99a4e44bcb53bd166ecc1361819e0bc52df4510c071dea263b8271",
+  "../checkb/rv.js": "e7e17ea1a4880c78655186e520abfe994bbe611da2a787b5b82f7a808002fbd7",
+  "../checkb/check.js": "527d70922ac14bb3380130eb4f10f8e0c8a78638b09d49eec8a8ecdb4de4e7f5",
+  "../checkb/checkb.js": "1b1804ef8f79902821a7ed44c5e302e0b07f25f967c0460dd62f183c6864be33",
+  "../checkb/forward-images.js": "784400fcfb47bf4b21b7be3dd8482dba9bb51ed536ee0cd7ab8c99b5f5a6b60c",
+  "../checkb/compare.js": "2534d05d2f0fd1b98be60ee8fdba781a6dab4fc4f150c8775a33596737dc3cc9",
+  "../checkb/selftest.js": "d5c8626c1af6cb06c686909c9e293974a5259a01358c799adfeb91395056134e",
+  "../checkb/handtest.js": "b7be5d8dff5078701471c4970ef26bd42f1f77fcdb0c4894c4c0924cbe355e6f",
+  "../checkb/run.sh": "9a4edc2d15a1401b1715bd584356bc5404096bfafc123445527a4df6dbab5ca0"
+ },
+ "calibration": {
+  "A": "calib/out/attempt-7 (archive calib/out/attempt-7.tar.gz, file list attempt-7.files.sha256): K1-K9 as known, red controls of A fired (RC2, RC3, RC5, RC10, RC12, RC16), K10 1,000 queries (447 CERTIFIED, 553 REFUTED), static check passed; run.sh exit 0",
+  "A_reproduced": "re-run by the session from a copy at 2026-12-11T04:25:15Z to 04:25:34Z: exit 0; every certificate of K1-K10 identical to attempt-7's outside cert.stats (CPU times)",
+  "B_on_attempt_7": "checkb/run.sh on attempt-7, 2026-12-11T04:24-04:25:08Z: K1-K10 6,602 ACCEPT, 0 REJECT, 0 disagreements; RC4, RC6, RC7, RC8, RC9 rejected (each original accepted); selftest 0 failures; exit 0 (checkb/logs/run-attempt-7.log, checkb/out-attempt-7/)",
+  "B_on_attempt_4": "checkb/run.sh on attempt-4 (engine v1, the bundle B was first given): same counts, exit 0 (checkb/logs/run.log); re-run by the session from a copy, exit 0",
+  "attempts": "1-7 kept (D8): calib/out/attempt-N.tar.gz with attempt-N.files.sha256, ARCHIVES.sha256, runs.log; engine changes v2-v5 between attempts 4 and 7 were for speed, before the freeze (section 4.5); no K1-K10 verdict moved"
+ },
+ "seen_before_this_freeze": "A timing smoke on UNTRAINED random-initialised 784->w->w->10 networks (H-BAND, RELU, H-STEP, HAT; w in {16, 64}; 5 synthetic inputs each; eps = 1/255; 30 s cap; no Fashion-MNIST fetched): calib/out/smoke-784/. Under engine v5, 4 of 20 queries capped at w = 16 and 11 of 20 at w = 64. To be listed under 'seen before the seal' in PREREG-R2.",
+ "gaps": [
+  "A and B were written by the same model (Claude, opus); they share no code and may share blind spots.",
+  "Branch, Motzkin and Farkas paths are exercised only by K10 and red controls RC4/RC6; every K1-K9 certificate is a covered root.",
+  "Section 5's table says K7 needs a branch; by hand none is needed (the triangle relaxation closes it at the root). A table slip, not a disagreement.",
+  "B's image forward (forward-images.js) has not run on real data."
+ ]
+}

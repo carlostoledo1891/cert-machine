@@ -1,0 +1,19 @@
+attempt-1 K1-K9 run_calib 2026-12-11T03:39:42Z to 2026-12-11T03:39:45Z exit=0
+attempt-1 red_a 2026-12-11T03:41:10Z to 2026-12-11T03:41:11Z exit=0
+attempt-1 k10 2026-12-11T03:41:46Z to 2026-12-11T03:41:47Z exit=0
+attempt-2 run.sh 2026-12-11T03:42:33Z to 2026-12-11T03:42:48Z with Python 3.12.13 flint 0.9.0: K1-K9=0 red_a=0 k10=0 static=0
+attempt-3 run.sh 2026-12-11T03:44:44Z to 2026-12-11T03:45:01Z with Python 3.12.13 flint 0.9.0: K1-K9=0 red_a=0 k10=0 static=0
+attempt-4 run.sh 2026-12-11T03:45:33Z to 2026-12-11T03:45:50Z with Python 3.12.13 flint 0.9.0: K1-K9=0 red_a=0 k10=0 static=0
+stress-1 stress.py 3000 0 4 6 2026-12-11T03:46:51Z to 2026-12-11T03:46:51Z exit=1
+stress-1 stress.py 1500 100000 6 14 2026-12-11T03:46:51Z to 2026-12-11T03:46:51Z exit=1
+stress-1 stress.py 3000 0 4 6 2026-12-11T03:46:57Z to 2026-12-11T03:47:01Z exit=0
+stress-1 stress.py 1500 100000 6 14 2026-12-11T03:47:01Z to 2026-12-11T03:47:15Z exit=0
+attempt-5 run.sh 2026-12-11T03:55:24Z to 2026-12-11T03:55:42Z with Python 3.12.13 flint 0.9.0: K1-K9=0 red_a=0 k10=0 static=0
+archived attempts 1-3 as attempt-N.tar.gz (inner files listed in attempt-N.files.sha256, archives in ARCHIVES.sha256; extracted and compared before the folders were removed) 2026-12-11T03:57:19Z
+smoke-784 run-1 2026-12-11T03:56:03Z to 2026-12-11T04:05:04Z exit=0
+attempt-1 run.sh 2026-12-11T04:12:54Z to 2026-12-11T04:13:07Z with Python 3.12.13 flint 0.9.0: K1-K9=0 red_a=0 k10=0 static=0
+correction 2026-12-11T04:13:17Z: the line above labelled attempt-1 (04:12:54Z to 04:13:07Z) is attempt 6, engine v5; run.sh numbered it 1 because the attempt-1 folder had been archived; the folder was renamed attempt-6 and run.sh now also skips a number whose .tar.gz exists
+smoke-784 run-2 2026-12-11T04:13:46Z to 2026-12-11T04:22:19Z exit=0
+attempt-7 run.sh 2026-12-11T04:22:34Z to 2026-12-11T04:22:47Z with Python 3.12.13 flint 0.9.0: K1-K9=0 red_a=0 k10=0 static=0
+attempt-7 is engine v5 plus the pivot count of lpexact.solve (both phases); K1-K10 certificates identical to attempt-6 outside stats
+archived attempts 5 and 6 the same way as 1-3 (attempt-N.tar.gz, attempt-N.files.sha256, ARCHIVES.sha256), 2026-12-11T04:23:10Z; attempt-4 (B's inputs) and attempt-7 (the current engine) stay plain

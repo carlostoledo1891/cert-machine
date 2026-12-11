@@ -1,0 +1,22 @@
+stress.py 3000 0 4 6 2026-12-11T03:46:51Z to 2026-12-11T03:46:51Z exit=1
+Traceback (most recent call last):
+  File "~/Projects/cert-machine/corpus/neuron-network-r2/code/rv/calib/stress.py", line 66, in <module>
+    N=int(sys.argv[1]); off=int(sys.argv[2]); NMAX=int(sys.argv[3]); MMAX=int(sys.argv[4])
+      ^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '3000 0 4 6'
+stress.py 1500 100000 6 14 2026-12-11T03:46:51Z to 2026-12-11T03:46:51Z exit=1
+Traceback (most recent call last):
+  File "~/Projects/cert-machine/corpus/neuron-network-r2/code/rv/calib/stress.py", line 66, in <module>
+    N=int(sys.argv[1]); off=int(sys.argv[2]); NMAX=int(sys.argv[3]); MMAX=int(sys.argv[4])
+      ^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '1500 100000 6 14'
+stress.py 3000 0 4 6 2026-12-11T03:46:57Z to 2026-12-11T03:47:01Z exit=0
+{('WV-A', 'REFUTED'): 997, ('RV-A', 'REFUTED'): 1243, ('WV-A', 'CERTIFIED'): 503, ('RV-A', 'CERTIFIED'): 257}
+[(0, 2819), (5, 154), (10, 17), (15, 6), (20, 2), (25, 2)]
+bad 0 []
+secs 3
+stress.py 1500 100000 6 14 2026-12-11T03:47:01Z to 2026-12-11T03:47:15Z exit=0
+{('WV-A', 'REFUTED'): 602, ('RV-A', 'REFUTED'): 696, ('WV-A', 'CERTIFIED'): 148, ('RV-A', 'CERTIFIED'): 54}
+[(0, 1300), (5, 125), (10, 34), (15, 8), (20, 6), (25, 1), (30, 4), (35, 2), (40, 4), (45, 2), (50, 14)]
+bad 0 []
+secs 14

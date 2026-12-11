@@ -1,0 +1,23 @@
+smoke-784 make784.py 2026-12-11T03:50:02Z to 2026-12-11T03:50:04Z exit=0 (torch 2.15.0, untrained)
+2026-12-11T03:56:03Z (date -u in this command) scratch probes before run-1, input x0 only, w = 16, kept here as denominators (D8):
+  engine v1 (as calibrated in attempts 1-4): H-BAND CERTIFIED 5 ms (1 node); RELU CERTIFIED 5,563 ms (9 LPs, 3,627 pivots); H-STEP CERTIFIED 6 ms; HAT REFUSED at the 30 s cap at the root (3 LPs, 2,589 pivots)
+  profile: all time in the simplex loop; about 655 pivots per LP, almost all bound flips of the 784 box variables, each with a full recomputation
+  engine v2 (cost-sign start, cheap bound flips, one phase 1 per RV node with the objectives warm-started): RELU 1,263 ms (1,669 pivots); HAT REFUSED (4 nodes, 9,566 pivots)
+  engine v3 (v2 plus incremental duals and basic values, the Bland scan resuming after a flip, a full recomputation checked at every optimum): RELU 132 ms (1,669 pivots, about 10 basis changes); HAT REFUSED (5 nodes, 11,846 pivots)
+  attempt-5 (run.sh with engine v3): K1-K9 PASS, red controls PASS, K10 0 verdict changes against attempt-4 (3 witnesses, 4 trees differ: another LP start)
+engine for run-1: lpexact.py=96b98ec338b2e4c4 rva.py=793585fa4da6a858 wva.py=4863e7c4311f3f4f 
+run-1 run784.py (engine v3) 2026-12-11T03:56:03Z to 2026-12-11T04:05:04Z exit=0
+2026-12-11T04:12:51Z (date -u in this command) after run-1, kept as denominators (D8):
+  note on run-1: scratch profiling processes (one to four at a time, on the same Mac) ran during part of run-1, so its times carry that load; run-2 is run alone
+  profile of the capped queries (captured root LPs, scratch only): RELU-w16 x2 root LP, 24 rows x 792 columns, took 3,917 phase-1 pivots and 3,487 phase-2 pivots (36 s) under engine v3, almost every pivot a box variable y entering and another y leaving
+  engine v4 (Bland's order puts the free variables first, then the other structural variables, slacks, artificials): the same LP takes 5 + 504 pivots (about 1.5 s), same optimal value
+  RELU-w64 x0 root LP (99 rows x 817 columns) under v4: 21 + 1,046 pivots, 25 s, of which 21 s in the leaving row times G (a dense 1 x 99 by 99 x 817 fmpq_mat product)
+  engine v5 (v4 plus: the leaving row times G summed over the nonzero entries of that row only): the same LP 5 s, same pivots
+  tried and not kept: reduced costs updated as one fmpq_mat (slower, 5.9 s); Bland's order with one-sided variables also first (helps the WV phase 1 a little, phase 2 mixed); orders by |c| or column norm (no clear gain over free-first)
+  probes under v5, four processes at once: RELU-w16 x2 REFUSED (3 nodes, 20 LPs); RELU-w16 x4 REFUSED (root, 8 of 9 LPs); HAT-w16 x0 REFUSED (13 nodes); HAT-w16 x2 REFUSED (5 nodes); RELU-w64 x0 REFUSED (5 LPs); RELU-w64 x1 REFUTED 26.3 s; H-BAND-w64 x1 and x3 REFUSED (WV LPs of 7 rows take 2,000-3,000 pivots, mostly in phase 1)
+attempt-6 (run.sh with engine v5, 04:12:54Z to 04:13:07Z): K1-K9 PASS, red controls PASS, static PASS; against attempt-4: K1-K9 0 verdicts differ (K7 6 witnesses differ, all REFUTED at eps = 1/4), K10 0 verdicts differ, 15 witnesses and 7 trees differ (another LP vertex)
+engine for run-2: lpexact.py=31f873e6bd293e6a rva.py=793585fa4da6a858 wva.py=4863e7c4311f3f4f 
+run-2 run784.py (engine v5, alone on the Mac apart from this session's idle shell) 2026-12-11T04:13:46Z to 2026-12-11T04:22:19Z exit=0
+2026-12-11T04:23:10Z (date -u in this command) after run-2:
+  stats defect found in run-2's WV rows: lpexact.solve returned the phase-2 pivots only when the system was feasible (WV-A's feasibility LPs), so WV pivot counts in run-1 and run-2 are low (often 0); RV-A counted both phases. Fixed in lpexact.solve (stats only; no verdict, witness or multiplier depends on it); attempt-7 (run.sh, 04:22:34Z to 04:22:47Z): K1-K9 PASS, red controls PASS, static PASS, every certificate of K1-K10 identical to attempt-6 outside stats
+  summary by arm and width: summary.json; run-2 capped 15 of 40 (run-1 16 of 40)

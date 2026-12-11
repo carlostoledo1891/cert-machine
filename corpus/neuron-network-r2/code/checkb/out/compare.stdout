@@ -1,0 +1,239 @@
+{
+ "K1": {
+  "cases": 28,
+  "B": {
+   "ACCEPT": 28
+  },
+  "A_verdicts": {
+   "CERTIFIED": 28
+  },
+  "verdict_vs_expect_mismatch": 0,
+  "expected_witness_checked": 0,
+  "A_witness_equals_expected": 0
+ },
+ "K2": {
+  "cases": 4,
+  "B": {
+   "ACCEPT": 4
+  },
+  "A_verdicts": {
+   "CERTIFIED": 1,
+   "REFUTED": 3
+  },
+  "verdict_vs_expect_mismatch": 0,
+  "expected_witness_checked": 0,
+  "A_witness_equals_expected": 0
+ },
+ "K3": {
+  "cases": 8,
+  "B": {
+   "ACCEPT": 8
+  },
+  "A_verdicts": {
+   "CERTIFIED": 5,
+   "REFUTED": 3
+  },
+  "verdict_vs_expect_mismatch": 0,
+  "expected_witness_checked": 3,
+  "A_witness_equals_expected": 3
+ },
+ "K4": {
+  "cases": 3560,
+  "B": {
+   "ACCEPT": 3560
+  },
+  "A_verdicts": {
+   "CERTIFIED": 3557,
+   "REFUTED": 3
+  },
+  "verdict_vs_expect_mismatch": 0,
+  "expected_witness_checked": 0,
+  "A_witness_equals_expected": 0
+ },
+ "K5": {
+  "cases": 1932,
+  "B": {
+   "ACCEPT": 1932
+  },
+  "A_verdicts": {
+   "CERTIFIED": 1932
+  },
+  "verdict_vs_expect_mismatch": 0,
+  "expected_witness_checked": 0,
+  "A_witness_equals_expected": 0
+ },
+ "K6": {
+  "cases": 10,
+  "B": {
+   "ACCEPT": 10
+  },
+  "A_verdicts": {
+   "CERTIFIED": 7,
+   "REFUTED": 3
+  },
+  "verdict_vs_expect_mismatch": 0,
+  "expected_witness_checked": 1,
+  "A_witness_equals_expected": 1
+ },
+ "K7": {
+  "cases": 40,
+  "B": {
+   "ACCEPT": 40
+  },
+  "A_verdicts": {
+   "CERTIFIED": 28,
+   "REFUTED": 12
+  },
+  "verdict_vs_expect_mismatch": 0,
+  "expected_witness_checked": 2,
+  "A_witness_equals_expected": 2
+ },
+ "K8": {
+  "cases": 10,
+  "B": {
+   "ACCEPT": 10
+  },
+  "A_verdicts": {
+   "CERTIFIED": 7,
+   "REFUTED": 3
+  },
+  "verdict_vs_expect_mismatch": 0,
+  "expected_witness_checked": 0,
+  "A_witness_equals_expected": 0
+ },
+ "K9": {
+  "cases": 10,
+  "B": {
+   "ACCEPT": 10
+  },
+  "A_verdicts": {
+   "CERTIFIED": 7,
+   "REFUTED": 3
+  },
+  "verdict_vs_expect_mismatch": 0,
+  "expected_witness_checked": 0,
+  "A_witness_equals_expected": 0
+ },
+ "K10": {
+  "cases": 1000,
+  "B": {
+   "ACCEPT": 1000
+  },
+  "A_verdicts": {
+   "CERTIFIED": 447,
+   "REFUTED": 553
+  },
+  "verdict_vs_expect_mismatch": 0,
+  "expected_witness_checked": 0,
+  "A_witness_equals_expected": 0
+ },
+ "red_for_B": [
+  {
+   "control": "RC4",
+   "id": "RC4-WV/clean",
+   "expected_B": "ACCEPT",
+   "B": "ACCEPT",
+   "reason": "tree of 7 nodes"
+  },
+  {
+   "control": "RC4",
+   "id": "RC4-WV/tampered",
+   "expected_B": "REJECT",
+   "B": "REJECT",
+   "reason": "root_bounds[0] = [-268435455/1073741824, 1/4] differs from B's [-1/4, 1/4]"
+  },
+  {
+   "control": "RC4",
+   "id": "RC4-RV/clean",
+   "expected_B": "ACCEPT",
+   "B": "ACCEPT",
+   "reason": "tree of 1 nodes"
+  },
+  {
+   "control": "RC4",
+   "id": "RC4-RV/tampered",
+   "expected_B": "REJECT",
+   "B": "REJECT",
+   "reason": "root_bounds[0] = [1/4, 805306367/1073741824] differs from B's [1/4, 3/4]"
+  },
+  {
+   "control": "RC6",
+   "id": "RC6/clean",
+   "expected_B": "ACCEPT",
+   "B": "ACCEPT",
+   "reason": "tree of 7 nodes"
+  },
+  {
+   "control": "RC6",
+   "id": "RC6/tampered",
+   "expected_B": "REJECT",
+   "B": "REJECT",
+   "reason": "node 3 motzkin: does not prove the region empty (M = -1/4, R = 0, strict weight = 2)"
+  },
+  {
+   "control": "RC7",
+   "id": "RC7-RELU/clean",
+   "expected_B": "ACCEPT",
+   "B": "ACCEPT",
+   "reason": "tree of 1 nodes"
+  },
+  {
+   "control": "RC7",
+   "id": "RC7-RELU/tampered",
+   "expected_B": "REJECT",
+   "B": "REJECT",
+   "reason": "node 0 dual 0: not feasible on t, h (variable 1 has 1/1073741824)"
+  },
+  {
+   "control": "RC7",
+   "id": "RC7-HAT/clean",
+   "expected_B": "ACCEPT",
+   "B": "ACCEPT",
+   "reason": "tree of 1 nodes"
+  },
+  {
+   "control": "RC7",
+   "id": "RC7-HAT/tampered",
+   "expected_B": "REJECT",
+   "B": "REJECT",
+   "reason": "node 0 dual 0: not feasible on t, h (variable 4 has 1/1073741824)"
+  },
+  {
+   "control": "RC8",
+   "id": "RC8/clean",
+   "expected_B": "ACCEPT",
+   "B": "ACCEPT",
+   "reason": "witness inside the box and wrong by B's forward"
+  },
+  {
+   "control": "RC8",
+   "id": "RC8/tampered",
+   "expected_B": "REJECT",
+   "B": "REJECT",
+   "reason": "witness outside the box at coordinate 1: -274877906945/1099511627776 not in [-1/4, 1/4]"
+  },
+  {
+   "control": "RC9",
+   "id": "RC9/clean",
+   "expected_B": "ACCEPT",
+   "B": "ACCEPT",
+   "reason": "tree of 1 nodes"
+  },
+  {
+   "control": "RC9",
+   "id": "RC9/stale-hash",
+   "expected_B": "REJECT",
+   "B": "REJECT",
+   "reason": "network hash differs from the certificate's (export dde563d69f0d9e52001219e7fa4e6fd19e34adcfaf4c56eb82c6815eb1904217)"
+  },
+  {
+   "control": "RC9",
+   "id": "RC9/stale-rehashed",
+   "expected_B": "REJECT",
+   "B": "REJECT",
+   "reason": "root_bounds[1] = [1/4, 3/4] differs from B's [11/32, 29/32]"
+  }
+ ],
+ "disagreements": []
+}
+compare: 0 disagreement(s)
