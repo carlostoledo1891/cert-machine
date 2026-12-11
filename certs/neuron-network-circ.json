@@ -1,0 +1,1278 @@
+{
+ "format": "cert-machine lane record 3",
+ "what": "Can training find the proved robust circuits? (corpus/neuron-network-r2/PREREG-CIRC.md; its primary: XOR-2 trained at r = 3/8 on 100 seeds, S+ R >= 50 and S- R <= 10, R the circuits CERTIFIED robust at 3/8): each circuit's robustness decided ball by ball by verifier A and the frozen checker B (DEV-PROTOCOL-R2, code/rv/FROZEN.json), the sides written apart. This record reads the committed outputs, one reader per side (method A side A's files, in Python; method B side B's, in Node.js), each recomputing every standing, re-checking every refuting witness in exact arithmetic and applying S+ and S- apart, and runs no trainer, verifier or checker. The 13 secondary cells, M, the classes and r* are printed with no verdict",
+ "laneId": "neuron-circuits-trained-2026-12",
+ "route": "recheck",
+ "plan": {
+  "file": "corpus/neuron-network-r2/circ.plan.json",
+  "sha256": "99c7c49e94b46224139d99d853e18e16442898a01819a49d894435b4a1e09919",
+  "format": "cert-machine lane plan 2",
+  "sealed": {
+   "file": "corpus/neuron-network-r2/PREREG-CIRC.md",
+   "registered": "2026-12-11T04:41:14Z"
+  },
+  "revisions": 1,
+  "asSealed": "revision 1 is the plan as sealed, and its outcome is printed first",
+  "outcomesPrinted": null
+ },
+ "attempt": {
+  "started": "2026-12-11T08:11:46.570Z",
+  "finished": "2026-12-11T08:11:49.706Z",
+  "earlier": [
+   {
+    "file": "certs/neuron-network-circ.attempt-1.json",
+    "sha256": "23777ef0e0ddac0f269b72000f5c96de17fff726a10581358d7f3a2220de3983"
+   }
+  ],
+  "methods": {
+   "A": {
+    "receipt": {
+     "method": "A",
+     "argv": [
+      "python3",
+      "-I",
+      "instruments/neuron-network-r2/read_circ_a.py"
+     ],
+     "capSeconds": 120,
+     "ended": "finished",
+     "outputSha256": "ead387374d8c8e17f661c610a9b4c70549add0d2b3dfbe3f87f86cab93918e26",
+     "receiptSha256": "0c336bb6ac7574e871fbbf26374dd362e9b751ee1e3c31ae943921c419adb9db"
+    },
+    "seconds": 2.55,
+    "code": [
+     "instruments/neuron-network-r2/read_circ_a.py"
+    ],
+    "exposure": "read_circ_a.py was written on 2026-12-11 by Claude (the AI model), after both sides had reported, in the session that wrote this plan, apart from read_circ_b.mjs, with which it shares no code. It reads side A's files (code/circ: the primary cell's attempt-2 ball files with the frozen checker's verdicts, standing.json, summary.json and match.json; its count and controls files; check 4's run; controls-a attempt 3; the smoke; the check-7 seed files; the 14 cells' committed per-fit files and fit.json; verifier A's calibration summary and FROZEN.json; the frozen checker's own stdout of calibration attempt 7's red controls) and decides nothing: the decisions are verifier A's and the frozen checker B's, applied by the rule PREREG-CIRC states, which this reader applies apart. Side A (verifier A's circuits pipeline) was written by a Claude agent (model opus) from PREREG-CIRC"
+   },
+   "B": {
+    "receipt": {
+     "method": "B",
+     "argv": [
+      "node",
+      "instruments/neuron-network-r2/read_circ_b.mjs"
+     ],
+     "capSeconds": 120,
+     "ended": "finished",
+     "outputSha256": "dcbe928f25ea4bb36340b4e082ae0b8717875a2de08dbceada96e9d8ab135732",
+     "receiptSha256": "b0d30a259874dda45d1275a98ebc0296d86dd03c8dcd6037078cf4f67c7aa0c2"
+    },
+    "seconds": 0.532,
+    "code": [
+     "instruments/neuron-network-r2/read_circ_b.mjs"
+    ],
+    "exposure": "read_circ_b.mjs was written on 2026-12-11 by the same author in the same session, in Node.js, apart from read_circ_a.py, with which it shares no code. It reads side B's files (code/checkb: out-primary with its 100 input bundles, out-cells, logs, out-circ, the sha256 lists; the committed exports the bundles name; check 4's moved export and the frozen checker's verdict on it; the smoke logs and the check-7 seed files) and decides nothing: the decisions are the frozen checker B's and B's circuit, match and count files, written apart from verifier A by a fresh Claude agent (model opus) from PREREG-CIRC and CERT-FORMAT.md; this record does not measure that separation"
+   }
+  }
+ },
+ "outcomes": [
+  {
+   "revision": 1,
+   "standing": "as sealed (2026-12-11T04:41:14Z, commit 225a9dfc, on origin 7b3be111), read with amendments 1 (2026-12-11T05:08:17Z: side B's gate-query ordering in match_b.js), 2 (2026-12-11T05:14:00Z: side A's r* made non-blocking and its distance LP fixed in verify_circ.py and count_a.py) and 3 (2026-12-11T08:10:43Z: the reading under which check 4 ran, at r = 1/8), all three in PREREG-CIRC.md itself. None changed S+, S-, R, the standing rule or what a check tests; what each had seen is in notDecided. The items and controls of this plan are the PREREG's as sealed",
+   "plan": {
+    "file": "corpus/neuron-network-r2/circ.plan.json",
+    "sha256": "99c7c49e94b46224139d99d853e18e16442898a01819a49d894435b4a1e09919"
+   },
+   "amendments": [],
+   "items": [
+    {
+     "id": "Splus",
+     "required": true,
+     "statement": {
+      "text": "S+ (training usually finds a robust two-gate circuit): R >= 50, where R is the number of the 100 confirmation seeds of the primary cell (XOR-2, full DAG, two gates, 7 trainable values, trained at r_train = r = 3/8 by round 1's surrogate gradient with PREREG-CIRC's settings) whose trained circuit is CERTIFIED robust at r = 3/8 on all four closed, unclipped balls; a circuit REFUSED (resources) counts as not robust. Decided as: method A recomputes each circuit's standing from side A's certificates and the frozen checker B's verdict on each, method B from checker B's own standings lines; both re-check every refuting witness in exact arithmetic, both count R and apply the rule apart, and they must agree on every circuit's standing at every radius. CERTIFIED or REFUTED only when both readers agree and every control fired (PREREG-CIRC, Verdicts)",
+      "source": {
+       "file": "corpus/neuron-network-r2/PREREG-CIRC.md",
+       "where": "## Primary effect and decision rule (fixed before any circuit is trained), S+"
+      },
+      "sha256": "54c9ecc876d7358a97b5aa828e1ce3c043a2de035d513e345815e61ac7f0da9c"
+     },
+     "policySha256": "bbdcae3adfd595a11be827e05c6a0a8dbbd555ccd74afd047552a723999178f1",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "REFUTED",
+     "rule": 9,
+     "witness": {
+      "/primary/R": 0,
+      "/primary/RforSplus": 0,
+      "/primary/refutationsRechecked": 100
+     },
+     "decided": {
+      "/primary/R": 0,
+      "/primary/RforSplus": 0,
+      "/primary/byRadius": {
+       "1/2": {
+        "REFUTED": 100
+       },
+       "1/4": {
+        "REFUTED": 100
+       },
+       "1/8": {
+        "CERTIFIED": 99,
+        "REFUTED": 1
+       },
+       "15/32": {
+        "REFUTED": 100
+       },
+       "3/8": {
+        "REFUTED": 100
+       },
+       "7/16": {
+        "REFUTED": 100
+       }
+      },
+      "/primary/check2": {
+       "REFUTED": 100
+      },
+      "/primary/refutationsRechecked": 100,
+      "intervalAsEachSideCounts": {
+       "A": [
+        "0.0000",
+        "0.0363"
+       ],
+       "B": [
+        "0.000000",
+        "0.036217"
+       ]
+      },
+      "countFileOfEachSide": {
+       "A": {
+        "M": 0,
+        "R": 0,
+        "SminusSideA": "CERTIFIED",
+        "SplusSideA": "REFUTED",
+        "agrees": true,
+        "byStatus": {
+         "REFUTED": 100
+        },
+        "controlProblems": []
+       },
+       "B": {
+        "R": 0,
+        "Sminus": "CERTIFIED",
+        "Splus": "REFUTED",
+        "agrees": true,
+        "counts": {
+         "CERTIFIED": 0,
+         "NO CIRCUIT": 0,
+         "REFUSED (control)": 0,
+         "REFUSED (resources)": 0,
+         "REFUTED": 100,
+         "check2_not_shown": 0
+        },
+        "problems": []
+       }
+      }
+     }
+    },
+    {
+     "id": "Sminus",
+     "required": true,
+     "statement": {
+      "text": "S- (training rarely finds a robust two-gate circuit): R <= 10, R as for S+ on the same 100 seeds of XOR-2 at r = 3/8, with a circuit REFUSED (resources) counted as robust. Decided as for S+, each reader applying the rule apart. CERTIFIED or REFUTED only when both readers agree and every control fired (PREREG-CIRC, Verdicts). M, the match classes, the 13 secondary cells, the one-gate readings and r* are printed beside it with no verdict",
+      "source": {
+       "file": "corpus/neuron-network-r2/PREREG-CIRC.md",
+       "where": "## Primary effect and decision rule (fixed before any circuit is trained), S-"
+      },
+      "sha256": "dc1d312a225479750660ed80fe50901f534d88bb4686b0a1d37a2ee8c58ee689"
+     },
+     "policySha256": "fee43060ee1a08869f6c11e9b8eb0fb93d14bb317ce7065c90c8d63e5d55e7b2",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/primary/R": 0,
+      "/primary/RforSminus": 0,
+      "/primary/M": 0,
+      "/primary/refutationsRechecked": 100,
+      "/cellsRM": {
+       "CHAIN-3_r3-8": {
+        "M": 0,
+        "R": 0,
+        "check2RefutedAtHalf": 100
+       },
+       "CHAIN-4_r3-8": {
+        "M": 0,
+        "R": 0,
+        "check2RefutedAtHalf": 100
+       },
+       "CHAIN-5_r3-8": {
+        "M": 0,
+        "R": 0,
+        "check2RefutedAtHalf": 100
+       },
+       "CHAIN-6_r3-8": {
+        "M": 0,
+        "R": 0,
+        "check2RefutedAtHalf": 100
+       },
+       "CHAIN-8_r3-8": {
+        "M": 0,
+        "R": 0,
+        "check2RefutedAtHalf": 100
+       },
+       "PAR-3_r3-8": {
+        "M": 0,
+        "R": 0,
+        "check2RefutedAtHalf": 100
+       },
+       "PAR-4_r3-8": {
+        "M": 0,
+        "R": 0,
+        "check2RefutedAtHalf": 100
+       },
+       "PAR-5_r3-8": {
+        "M": 0,
+        "R": 0,
+        "check2RefutedAtHalf": 100
+       },
+       "PAR-6_r3-8": {
+        "M": 0,
+        "R": 0,
+        "check2RefutedAtHalf": 100
+       },
+       "PAR-8_r3-8": {
+        "M": 0,
+        "R": 0,
+        "check2RefutedAtHalf": 100
+       },
+       "XOR-2_r1-4": {
+        "M": 3,
+        "R": 3,
+        "check2RefutedAtHalf": 100
+       },
+       "XOR-2_r1-8": {
+        "M": 14,
+        "R": 87,
+        "check2RefutedAtHalf": 100
+       },
+       "XOR-2_r3-8": {
+        "M": 0,
+        "R": 0,
+        "check2RefutedAtHalf": 100
+       },
+       "XOR-2_r7-16": {
+        "M": 0,
+        "R": 0,
+        "check2RefutedAtHalf": 100
+       }
+      },
+      "/oneGateA": [
+       "XOR-2_r1-8_s1128890736",
+       "XOR-2_r1-8_s1193221428",
+       "XOR-2_r1-8_s1237544047",
+       "XOR-2_r1-8_s1378363779",
+       "XOR-2_r1-8_s1424067618",
+       "XOR-2_r1-8_s1437823233",
+       "XOR-2_r1-8_s1503019598",
+       "XOR-2_r1-8_s1545957773",
+       "XOR-2_r1-8_s1568870968",
+       "XOR-2_r1-8_s1655429326",
+       "XOR-2_r1-8_s1673202130",
+       "XOR-2_r1-8_s1873520438",
+       "XOR-2_r1-8_s1902666237",
+       "XOR-2_r1-8_s1956964993",
+       "XOR-2_r1-8_s2000440673",
+       "XOR-2_r1-8_s2000578092",
+       "XOR-2_r1-8_s2006444939",
+       "XOR-2_r1-8_s2062172740",
+       "XOR-2_r1-8_s2069136758",
+       "XOR-2_r1-8_s2097527678",
+       "XOR-2_r1-8_s2131933007",
+       "XOR-2_r1-8_s482398945",
+       "XOR-2_r1-8_s524185313",
+       "XOR-2_r1-8_s602945397",
+       "XOR-2_r1-8_s641597398",
+       "XOR-2_r1-8_s73429480"
+      ],
+      "intervalAsEachSideCounts": {
+       "A": [
+        "0.0000",
+        "0.0363"
+       ],
+       "B": [
+        "0.000000",
+        "0.036217"
+       ]
+      },
+      "classesAmongCertifiedNoVerdict": {
+       "A": {},
+       "B": {}
+      },
+      "secondaryCellsNoVerdict": {
+       "A": {
+        "CHAIN-3_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedA": {},
+         "countFileAgrees": true,
+         "intervalSideA": [
+          "0.0000",
+          "0.0363"
+         ],
+         "training": {
+          "accuracyMax": "1261/2048",
+          "accuracyMedian": "1/2",
+          "allCorrect": 0,
+          "exactlyHalfAndLossWithin1e3OfLn2": 76,
+          "exactlyHalfCorrect": 89,
+          "fits": 100,
+          "status": {
+           "budget": 100
+          }
+         }
+        },
+        "CHAIN-4_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedA": {},
+         "countFileAgrees": true,
+         "intervalSideA": [
+          "0.0000",
+          "0.0363"
+         ],
+         "training": {
+          "accuracyMax": "1067/2048",
+          "accuracyMedian": "1/2",
+          "allCorrect": 0,
+          "exactlyHalfAndLossWithin1e3OfLn2": 89,
+          "exactlyHalfCorrect": 94,
+          "fits": 100,
+          "status": {
+           "budget": 100
+          }
+         }
+        },
+        "CHAIN-5_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedA": {},
+         "countFileAgrees": true,
+         "intervalSideA": [
+          "0.0000",
+          "0.0363"
+         ],
+         "training": {
+          "accuracyMax": "1065/2048",
+          "accuracyMedian": "1/2",
+          "allCorrect": 0,
+          "exactlyHalfAndLossWithin1e3OfLn2": 69,
+          "exactlyHalfCorrect": 76,
+          "fits": 100,
+          "status": {
+           "budget": 100
+          }
+         }
+        },
+        "CHAIN-6_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedA": {},
+         "countFileAgrees": true,
+         "intervalSideA": [
+          "0.0000",
+          "0.0363"
+         ],
+         "training": {
+          "accuracyMax": "2125/4096",
+          "accuracyMedian": "1/2",
+          "allCorrect": 0,
+          "exactlyHalfAndLossWithin1e3OfLn2": 81,
+          "exactlyHalfCorrect": 84,
+          "fits": 100,
+          "status": {
+           "budget": 100
+          }
+         }
+        },
+        "CHAIN-8_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedA": {},
+         "countFileAgrees": true,
+         "intervalSideA": [
+          "0.0000",
+          "0.0363"
+         ],
+         "training": {
+          "accuracyMax": "8323/16384",
+          "accuracyMedian": "1/2",
+          "allCorrect": 0,
+          "exactlyHalfAndLossWithin1e3OfLn2": 84,
+          "exactlyHalfCorrect": 84,
+          "fits": 100,
+          "status": {
+           "budget": 100
+          }
+         }
+        },
+        "PAR-3_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedA": {},
+         "countFileAgrees": true,
+         "intervalSideA": [
+          "0.0000",
+          "0.0363"
+         ],
+         "training": {
+          "accuracyMax": "1875/2048",
+          "accuracyMedian": "3263/4096",
+          "allCorrect": 0,
+          "exactlyHalfAndLossWithin1e3OfLn2": 0,
+          "exactlyHalfCorrect": 0,
+          "fits": 100,
+          "status": {
+           "budget": 100
+          }
+         }
+        },
+        "PAR-4_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedA": {},
+         "countFileAgrees": true,
+         "intervalSideA": [
+          "0.0000",
+          "0.0363"
+         ],
+         "training": {
+          "accuracyMax": "1687/2048",
+          "accuracyMedian": "6047/8192",
+          "allCorrect": 0,
+          "exactlyHalfAndLossWithin1e3OfLn2": 0,
+          "exactlyHalfCorrect": 0,
+          "fits": 100,
+          "status": {
+           "budget": 100
+          }
+         }
+        },
+        "PAR-5_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedA": {},
+         "countFileAgrees": true,
+         "intervalSideA": [
+          "0.0000",
+          "0.0363"
+         ],
+         "training": {
+          "accuracyMax": "811/1024",
+          "accuracyMedian": "2881/4096",
+          "allCorrect": 0,
+          "exactlyHalfAndLossWithin1e3OfLn2": 0,
+          "exactlyHalfCorrect": 0,
+          "fits": 100,
+          "status": {
+           "budget": 100
+          }
+         }
+        },
+        "PAR-6_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedA": {},
+         "countFileAgrees": true,
+         "intervalSideA": [
+          "0.0000",
+          "0.0363"
+         ],
+         "training": {
+          "accuracyMax": "743/1024",
+          "accuracyMedian": "5361/8192",
+          "allCorrect": 0,
+          "exactlyHalfAndLossWithin1e3OfLn2": 0,
+          "exactlyHalfCorrect": 0,
+          "fits": 100,
+          "status": {
+           "budget": 100
+          }
+         }
+        },
+        "PAR-8_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedA": {},
+         "countFileAgrees": true,
+         "intervalSideA": [
+          "0.0000",
+          "0.0363"
+         ],
+         "training": {
+          "accuracyMax": "10449/16384",
+          "accuracyMedian": "18989/32768",
+          "allCorrect": 0,
+          "exactlyHalfAndLossWithin1e3OfLn2": 0,
+          "exactlyHalfCorrect": 1,
+          "fits": 100,
+          "status": {
+           "budget": 100
+          }
+         }
+        },
+        "XOR-2_r1-4": {
+         "M": 3,
+         "R": 3,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedA": {
+          "MATCH": 3
+         },
+         "countFileAgrees": true,
+         "intervalSideA": [
+          "0.0062",
+          "0.0852"
+         ],
+         "training": {
+          "accuracyMax": "1",
+          "accuracyMedian": "63/64",
+          "allCorrect": 11,
+          "exactlyHalfAndLossWithin1e3OfLn2": 0,
+          "exactlyHalfCorrect": 1,
+          "fits": 100,
+          "status": {
+           "budget": 94,
+           "early_stop": 6
+          }
+         }
+        },
+        "XOR-2_r1-8": {
+         "M": 14,
+         "R": 87,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedA": {
+          "MATCH": 14,
+          "ONE-GATE": 26,
+          "OTHER": 47
+         },
+         "countFileAgrees": true,
+         "intervalSideA": [
+          "0.7879",
+          "0.9290"
+         ],
+         "training": {
+          "accuracyMax": "1",
+          "accuracyMedian": "1",
+          "allCorrect": 94,
+          "exactlyHalfAndLossWithin1e3OfLn2": 0,
+          "exactlyHalfCorrect": 0,
+          "fits": 100,
+          "status": {
+           "budget": 6,
+           "early_stop": 94
+          }
+         }
+        },
+        "XOR-2_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedA": {},
+         "countFileAgrees": true,
+         "intervalSideA": [
+          "0.0000",
+          "0.0363"
+         ],
+         "training": {
+          "accuracyMax": "485/512",
+          "accuracyMedian": "935/1024",
+          "allCorrect": 0,
+          "exactlyHalfAndLossWithin1e3OfLn2": 0,
+          "exactlyHalfCorrect": 0,
+          "fits": 100,
+          "status": {
+           "budget": 100
+          }
+         }
+        },
+        "XOR-2_r7-16": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedA": {},
+         "countFileAgrees": true,
+         "intervalSideA": [
+          "0.0000",
+          "0.0363"
+         ],
+         "training": {
+          "accuracyMax": "929/1024",
+          "accuracyMedian": "443/512",
+          "allCorrect": 0,
+          "exactlyHalfAndLossWithin1e3OfLn2": 1,
+          "exactlyHalfCorrect": 1,
+          "fits": 100,
+          "status": {
+           "budget": 100
+          }
+         }
+        }
+       },
+       "B": {
+        "CHAIN-3_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedB": {},
+         "countFileAgrees": true,
+         "intervalSideB": [
+          "0.000000",
+          "0.036217"
+         ],
+         "outputConstantOnVertices": 93,
+         "refutationsRecheckedAtR": 100,
+         "refutedAtR": 100
+        },
+        "CHAIN-4_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedB": {},
+         "countFileAgrees": true,
+         "intervalSideB": [
+          "0.000000",
+          "0.036217"
+         ],
+         "outputConstantOnVertices": 99,
+         "refutationsRecheckedAtR": 100,
+         "refutedAtR": 100
+        },
+        "CHAIN-5_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedB": {},
+         "countFileAgrees": true,
+         "intervalSideB": [
+          "0.000000",
+          "0.036217"
+         ],
+         "outputConstantOnVertices": 93,
+         "refutationsRecheckedAtR": 100,
+         "refutedAtR": 100
+        },
+        "CHAIN-6_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedB": {},
+         "countFileAgrees": true,
+         "intervalSideB": [
+          "0.000000",
+          "0.036217"
+         ],
+         "outputConstantOnVertices": 97,
+         "refutationsRecheckedAtR": 100,
+         "refutedAtR": 100
+        },
+        "CHAIN-8_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedB": {},
+         "countFileAgrees": true,
+         "intervalSideB": [
+          "0.000000",
+          "0.036217"
+         ],
+         "outputConstantOnVertices": 97,
+         "refutationsRecheckedAtR": 100,
+         "refutedAtR": 100
+        },
+        "PAR-3_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedB": {},
+         "countFileAgrees": true,
+         "intervalSideB": [
+          "0.000000",
+          "0.036217"
+         ],
+         "outputConstantOnVertices": 1,
+         "refutationsRecheckedAtR": 100,
+         "refutedAtR": 100
+        },
+        "PAR-4_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedB": {},
+         "countFileAgrees": true,
+         "intervalSideB": [
+          "0.000000",
+          "0.036217"
+         ],
+         "outputConstantOnVertices": 1,
+         "refutationsRecheckedAtR": 100,
+         "refutedAtR": 100
+        },
+        "PAR-5_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedB": {},
+         "countFileAgrees": true,
+         "intervalSideB": [
+          "0.000000",
+          "0.036217"
+         ],
+         "outputConstantOnVertices": 0,
+         "refutationsRecheckedAtR": 100,
+         "refutedAtR": 100
+        },
+        "PAR-6_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedB": {},
+         "countFileAgrees": true,
+         "intervalSideB": [
+          "0.000000",
+          "0.036217"
+         ],
+         "outputConstantOnVertices": 0,
+         "refutationsRecheckedAtR": 100,
+         "refutedAtR": 100
+        },
+        "PAR-8_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedB": {},
+         "countFileAgrees": true,
+         "intervalSideB": [
+          "0.000000",
+          "0.036217"
+         ],
+         "outputConstantOnVertices": 2,
+         "refutationsRecheckedAtR": 100,
+         "refutedAtR": 100
+        },
+        "XOR-2_r1-4": {
+         "M": 3,
+         "R": 3,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedB": {
+          "MATCH E1": 3
+         },
+         "countFileAgrees": true,
+         "intervalSideB": [
+          "0.006229",
+          "0.085177"
+         ],
+         "outputConstantOnVertices": 0,
+         "refutationsRecheckedAtR": 97,
+         "refutedAtR": 97
+        },
+        "XOR-2_r1-8": {
+         "M": 14,
+         "R": 87,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedB": {
+          "MATCH E1": 14,
+          "NOT DECIDED": 13,
+          "robust, other structure": 60
+         },
+         "countFileAgrees": true,
+         "intervalSideB": [
+          "0.787959",
+          "0.928927"
+         ],
+         "outputConstantOnVertices": 0,
+         "refutationsRecheckedAtR": 13,
+         "refutedAtR": 13
+        },
+        "XOR-2_r3-8": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedB": {},
+         "countFileAgrees": true,
+         "intervalSideB": [
+          "0.000000",
+          "0.036217"
+         ],
+         "outputConstantOnVertices": 0,
+         "refutationsRecheckedAtR": 100,
+         "refutedAtR": 100
+        },
+        "XOR-2_r7-16": {
+         "M": 0,
+         "R": 0,
+         "check2RefutedAtHalf": 100,
+         "classesAmongCertifiedB": {},
+         "countFileAgrees": true,
+         "intervalSideB": [
+          "0.000000",
+          "0.036217"
+         ],
+         "outputConstantOnVertices": 1,
+         "refutationsRecheckedAtR": 100,
+         "refutedAtR": 100
+        }
+       }
+      },
+      "oneGateSideBySideNoVerdict": {
+       "A": [
+        "XOR-2_r1-8_s1128890736",
+        "XOR-2_r1-8_s1193221428",
+        "XOR-2_r1-8_s1237544047",
+        "XOR-2_r1-8_s1378363779",
+        "XOR-2_r1-8_s1424067618",
+        "XOR-2_r1-8_s1437823233",
+        "XOR-2_r1-8_s1503019598",
+        "XOR-2_r1-8_s1545957773",
+        "XOR-2_r1-8_s1568870968",
+        "XOR-2_r1-8_s1655429326",
+        "XOR-2_r1-8_s1673202130",
+        "XOR-2_r1-8_s1873520438",
+        "XOR-2_r1-8_s1902666237",
+        "XOR-2_r1-8_s1956964993",
+        "XOR-2_r1-8_s2000440673",
+        "XOR-2_r1-8_s2000578092",
+        "XOR-2_r1-8_s2006444939",
+        "XOR-2_r1-8_s2062172740",
+        "XOR-2_r1-8_s2069136758",
+        "XOR-2_r1-8_s2097527678",
+        "XOR-2_r1-8_s2131933007",
+        "XOR-2_r1-8_s482398945",
+        "XOR-2_r1-8_s524185313",
+        "XOR-2_r1-8_s602945397",
+        "XOR-2_r1-8_s641597398",
+        "XOR-2_r1-8_s73429480"
+       ],
+       "B": {
+        "cell": [
+         "XOR-2_r1-8"
+        ],
+        "fits": 26,
+        "pairs": {
+         "A ONE-GATE / B NOT DECIDED": 13,
+         "A ONE-GATE / B robust, other structure": 13
+        }
+       }
+      },
+      "primaryTrainingNoVerdict": {
+       "A": {
+        "max": "485/512",
+        "median": "935/1024",
+        "min": "897/1024"
+       },
+       "B": 100
+      },
+      "rstarVerifierAOnlyNoVerdict": {
+       "A": {
+        "attained": 53,
+        "label": "verifier A only, one implementation, no verdict",
+        "status": {
+         "computed": 100
+        }
+       },
+       "B": "not read by method B: r* is verifier A alone, one implementation, no verdict"
+      },
+      "rstarPerCellVerifierAOnlyNoVerdict": {
+       "A": {
+        "CHAIN-3_r3-8": {
+         "median4dpDown": "0.0000",
+         "status": {
+          "computed": 100
+         }
+        },
+        "CHAIN-4_r3-8": {
+         "median4dpDown": "0.0000",
+         "status": {
+          "computed": 100
+         }
+        },
+        "CHAIN-5_r3-8": {
+         "median4dpDown": "0.0000",
+         "status": {
+          "computed": 100
+         }
+        },
+        "CHAIN-6_r3-8": {
+         "median4dpDown": "0.0000",
+         "status": {
+          "computed": 100
+         }
+        },
+        "CHAIN-8_r3-8": {
+         "median4dpDown": "0.0000",
+         "status": {
+          "computed": 100
+         }
+        },
+        "PAR-3_r3-8": {
+         "median4dpDown": "0.0342",
+         "status": {
+          "computed": 100
+         }
+        },
+        "PAR-4_r3-8": {
+         "median4dpDown": "0.0000",
+         "status": {
+          "computed": 100
+         }
+        },
+        "PAR-5_r3-8": {
+         "median4dpDown": "0.0000",
+         "status": {
+          "computed": 100
+         }
+        },
+        "PAR-6_r3-8": {
+         "median4dpDown": "0.0000",
+         "status": {
+          "computed": 100
+         }
+        },
+        "PAR-8_r3-8": {
+         "median4dpDown": "0.0000",
+         "status": {
+          "computed": 100
+         }
+        },
+        "XOR-2_r1-4": {
+         "median4dpDown": "0.1856",
+         "status": {
+          "computed": 100
+         }
+        },
+        "XOR-2_r1-8": {
+         "median4dpDown": "0.1735",
+         "status": {
+          "computed": 100
+         }
+        },
+        "XOR-2_r3-8": {
+         "median4dpDown": "0.1985",
+         "status": {
+          "computed": 100
+         }
+        },
+        "XOR-2_r7-16": {
+         "median4dpDown": "0.1974",
+         "status": {
+          "computed": 100
+         }
+        }
+       },
+       "B": "not read by method B: r* is verifier A alone, one implementation, no verdict"
+      }
+     }
+    }
+   ],
+   "controls": [
+    {
+     "id": "C1-calibration-K1-K5",
+     "what": "PREREG-CIRC check 1: the calibration K1 to K5 of DEV-PROTOCOL-R2 section 5 passed before the seal, on the verifiers as frozen. Method A reads verifier A's calibration attempt 7 (rv/calib/out/attempt-7/summary.json: pass, no miss, K1 28, K2 4, K3 8, K4 3,560, K5 1,932 queries, every certificate accepted by A's own self-check) and re-hashes verifier A's 22 frozen files against rv/FROZEN.json; method B reads checker B's run on the same attempt (checkb/logs/run-attempt-7.log: K1 to K5 every case ACCEPT, each step exit 0 as required, run.sh exit 0) and re-hashes checker B's 13 frozen files against rv/FROZEN.json, with both of B's matrix runs printing 'frozen: 13 files, 0 differ'",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "C2-every-circuit-refuted-at-half",
+     "what": "PREREG-CIRC check 2 (N8 at r = 1/2), read as side A read 'the whole run': every one of the 1,400 trained circuits of the 14 cells is REFUTED at r = 1/2; a CERTIFIED at 1/2 would make S+ and S- REFUSED (control). Method A: the primary's standing at 1/2 recomputed from the ball lines, every cell's per-fit standing.json, and side A's run-wide file check2-run-wide-1.json with the 14 count files it names re-hashed. Method B: every per-fit line of B's 14 cells (check 2 PASS and REFUTED at 1/2 on a witness B accepted), and B's runwide-check2-b.json",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "C3-match-classifiers-on-hand-circuits",
+     "what": "PREREG-CIRC check 3: each side's match classifier gives PREREG-CIRC's classes on the hand-built circuits of CALIB-MATCH.md (E1 MATCH, E1' MATCH, the planted AND pair NOT MATCH, the permuted E4 chain MATCH, the planted 3-gate parity NOT MATCH). Method A: side A's controls attempt 3 (controls-a/attempt-3/controls.json: ok, 116 of 116 expectations, among them the five classes MATCH, MATCH, ONE-GATE, MATCH, OTHER). Method B: checker B's controls after amendment 1 (logs/run-circ.log: 'circ-controls: 88 controls, 0 failure(s); exit 0', run-circ.sh exit 0; out-circ/circ-controls.stdout 88 lines 'ok'), and B on side A's check-3 outputs (logs/run-a.log, run-a.sh exit 0). The class names differ by side and carry no verdict",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "C4-moved-weight-at-one-eighth",
+     "what": "PREREG-CIRC check 4, under the reading PREREG-CIRC's amendment 3 states, at r = 1/8 (check4_eighth.py; no primary circuit is CERTIFIED at 3/8, so the check could not run there): the first fit in seeds-circ.json's order CERTIFIED at 1/8 (seed 1038170283, read again by method A from its recomputed standings), gate 1's bias moved by the first entry of the list fixed in the file (1/8, -1/8, 1/4, ...) that makes verifier A refute a ball: +1/4; REFUTED at vertex (1,0) with witness (7/8, 1/8), frozen checker B ACCEPT, no B rejection. Both readers re-check the witness in exact arithmetic on the moved export, and that the moved export differs from the trained one in gate 1's bias only, by +1/4; method B also reads B's own form of the check on hand-built E1 (circ-controls.stdout)",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "C5-fidelity",
+     "what": "PREREG-CIRC check 5: every export reproduces, through the exact forward, the hard outputs the framework gave on its training samples, and a planted mutation fires the check. Method A: the 100 primary fidelity.json files (PASS, 0 mismatches, the export hashed as frozen), the primary manifest (fidelity_PASS 100, REFUSED 0), the 14 manifests (1,400 PASS, 0 REFUSED), and the planted mutations M1, M2, M3 fired in smoke attempts 1 and 2. Method B: the primary manifest's counts and the two smoke logs, parsed apart. The planted mutations ran in the smoke (XOR-2 at r_train = 0), NOT in the matrix run: run_matrix.py ran fidelity.py's check only",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "C6-rule-edges-of-both-counts",
+     "what": "PREREG-CIRC check 6: R = 50 gives S+ and 49 does not; R = 10 gives S- and 11 does not; one REFUSED circuit moves each in the stated direction; both implementations change their answer. Method A: count_a.py's 12 rule and Clopper-Pearson cases in side A's controls attempt 3, all ok. Method B: count_b.js's 20 'check6' lines in circ-controls.stdout, all ok, and its command line at R = 50 (S+ CERTIFIED, S- REFUTED) and R = 10 (S+ REFUTED, S- CERTIFIED) in run-circ.log",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "C7-data",
+     "what": "PREREG-CIRC check 7, both halves: a byte changed in a stored training set (the .f32 and its header) is refused by sha256 in smoke attempts 1 and 2; a byte changed in the seed file is refused by run_matrix.py (check7-seedfile.log, run by the session on a scratch copy at 2026-12-11T05:17:41Z: 'refused (data): seeds-circ.json sha256 differs from the pinned one', exit 1, nothing written). Each reader compares the kept changed copy with the pinned seeds-circ.json byte by byte (exactly one byte differs; sha256 cc748ab2... and 9a308834...); neither runs run_matrix.py again",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "C8-checker-rejects-tampering",
+     "what": "PREREG-CIRC check 8 (shared with DEV-PROTOCOL-R2 section 10): the frozen checker B rejects a tampered certificate or a moved witness. Calibration attempt 7's red controls RC4, RC6, RC7, RC8 and RC9: method A reads the checker's own stdout files (out-attempt-7/red-RC*.stdout: 2, 1, 2, 1, 2 REJECT, each exit 1); method B reads run-attempt-7.log (the same REJECT lines, each step 'exit 1 (as required)')",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "k1-each-side-count-and-controls-file",
+     "what": "not a PREREG-CIRC check: what each side wrote as its own count and controls holds to what this record recomputes. Method A: side A's controls file count-with-controls-2/controls.json has all ten entries true and fired, side A's count names its sha256; of its 44 distinct evidence files, two have changed since it was written and are named: controls-a/runs.log grew by appended lines (the bytes it hashed are the file's first 2,168), and checkb/README-CIRC.md was rewritten after (the version it hashed, 398d002f..., is not kept in git; the file now adds B's primary and cell sections); the other 42 re-hash. Method B: B's comparison with side A's count, written after B's count (compare.json): R agrees, no disagreement, the six standings of all 100 fits agree",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "p1-primary-read-clean",
+     "what": "not a PREREG-CIRC check: each reader read the primary cell without a problem (no ball out of step, no export other than the frozen one, no standing of the side that differs from the recomputed one, no witness that fails to re-check), and its side's count file agrees with the recomputation. Method A also re-derives the 100 seeds from seeds-circ.json's rule and checks the 100 fidelity files; method B checks that each of the 100 exports it read hashes to the sha256 B states",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "d1-decision-files",
+     "what": "not a PREREG-CIRC check: the deciders are the files the PREREG and its amendments name. Method A: every file of circ/SHA256SUMS-SIDE-A (41) and of the training code's circ/SHA256SUMS (58, the file itself cf8030325f... as PREREG-CIRC pins it) re-hashes; verify_circ.py de477fd8 and count_a.py d29e2579 as amendment 2 states, their superseded versions a9a50339 and b2304277 kept. Method B: B's four decision files re-hash to SHA256SUMS-CIRC and were held fixed on both matrix runs (decision-files-fixed.stdout, four OK each)",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "a12-amendments",
+     "what": "not a PREREG-CIRC check: each amendment changed what it says and nothing else. Amendment 2 (method A): side A's first pass (attempt-1, stopped on 63 fits) and its second (attempt-2) carry the same frozen-checker lines for all 100 fits and the same certificates outside their CPU statistics; attempt-1's 37 summaries give the standings attempt-2 gives. Amendment 1 (method B): of B's decision files only match_b.js changed (84ec1c3d as written before any fit, 08b9f8ec now); circ_b.js, circuit_b.js and count_b.js are byte for byte as written (SHA256SUMS-CIRC-attempt-1)",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "s1-sealed-first",
+     "what": "not a PREREG-CIRC check: the order rule I8 asks. PREREG-CIRC was sealed at 2026-12-11T04:41:14Z (commit 225a9dfc). Method A: both smoke attempts ended before it; every one of the 14 cells began training after it (first 05:01:32Z) under seal commit 225a9dfc; every primary export was frozen (last 05:03:42Z) before verifier A's first query (05:09:08Z). Method B: checker B's circuits extension first ran at 04:56:47Z, after the seal and before the first training; B wrote its primary count before it opened side A's (run-primary.log); run-primary.sh and run-cells.sh exit 0",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "f1-files-rehashed",
+     "what": "not a PREREG-CIRC check: every file each reader read re-hashes to the list that names it (method A: the 14 INVENTORY files, SHA256SUMS-SIDE-A, circ/SHA256SUMS, rv/SHA256SUMS, SHA256SUMS-CIRC; method B: SHA256SUMS-CIRC, out-cells/a-inputs.sha256 for the 1,400 exports, INVENTORY-XOR-2_r3-8, circ/SHA256SUMS, rv/SHA256SUMS, checkb/SHA256SUMS); the few files no list names are named here, and this plan pins each of them. Two files that side A's controls file hashed are not held to that file here, and are said plainly: it hashed the first 2,168 bytes of circ/controls-a/runs.log (sha256 bf3d935c2732f3ede9ef15440cff672a441f76b6e9b6b24ca5757402d2ae1ca1; the file has since grown by appended lines to 2,912 bytes, and method A re-hashes that prefix), and it hashed checkb/README-CIRC.md as 398d002f5790d1b1fd00e585581e1e52c605862844ba929b6f5dc8f2e509309a, a version that is not in git and cannot be re-hashed from the repository (the file was rewritten after, adding B's primary and cell sections; its present bytes, 2c7c0258..., are pinned by this plan). Side A's files are not changed",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "e1-readers-rule-edges",
+     "what": "the readers apply S+ and S- apart (PREREG-CIRC, Deciders), so each reader's own rule is held at the edges, live at every --check: R = 50 gives S+, 49 does not; R = 10 gives S-, 11 does not; 49 CERTIFIED and one REFUSED (resources) is not S+; 10 CERTIFIED and one REFUSED (resources) is not S-; R = 0 is S-; one REFUSED (control) refuses both",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rr-readers",
+     "what": "the readers' own red controls, run live at every --check: each reader copies one file, plants one failure in the copy, reads the copy in place of the original and must report the failure. Method A: one frozen-checker line of fit s101806996 made REJECT (that fit REFUSED (control) at 1/4, S+ and S- not decided); its refuting witness moved by +1 (600 of 601 witnesses re-check, a problem raised); a query label made not the parity (a problem raised); side A's count file made to say R = 1 (R stays 0, the copy disagrees); one fidelity.json made FAIL (99 PASS); check4_moved_weight made false in the controls file (not all ten true); the kept seed-file copy replaced by the pinned bytes (0 bytes differ); check 4's witness moved outside the ball (not wrong there); one summary.json byte changed (named as not as inventoried). Method B: a CERTIFIED planted at 3/8 above B's REFUTED at 1/4 (that fit REFUSED (control), S+ and S- not decided); a witness moved by +1 (500 of 501 re-check); an export changed in B's input (99 as hashed); B's count made to say R = 1 (disagrees); a CERTIFIED planted at 1/2 (99 REFUTED at 1/2, S+ and S- not decided); a frozen-checker hash changed in FROZEN.json (rat.js named); a failure planted in run-circ.log (1 failure); RC8's step made exit 0 (exit 0, not as required); M2 made 'not fired' in smoke attempt 2 (M1 and M3 only); check 4's witness moved outside the ball (not re-checked)",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "x1-cells-no-verdict",
+     "what": "not a control of any item, so not blocking: the 14 cells, reported with no verdict. Method A: each cell's side-A count file agrees with R, M and the classes recomputed from side A's per-fit files. Method B: each cell's count-b.json agrees with R recomputed from B's per-fit lines; every refutation at the cell's radius (1,310 across the 14 cells; R + refuted = 100 in each cell) re-checked against the committed export; B's comparison of the 14 cells: R and M agree in all 14, and no disagreement other than the 26 one-gate readings at XOR-2 r = 1/8; B's rerun of the primary among the cells gives the same standings",
+     "blocking": false,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    }
+   ],
+   "composed": [],
+   "verdicts": {
+    "certified": 1,
+    "refuted": 1,
+    "refused": 0,
+    "refusedByKind": {}
+   }
+  }
+ ],
+ "notDecided": [
+  "Gaps first. The answer is about one training method. PREREG-CIRC's own words: 'The answer is about one training method: round 1's surrogate gradient with the settings below, at these sizes, radii and seeds. Another surrogate, optimizer, initialization or noise distribution could reach the circuits more or less often. A low rate does not prove that the circuits are hard to learn.' S- CERTIFIED says that this method, at these settings, reached a circuit robust at 3/8 on none of 100 seeds; it says nothing about whether such circuits are hard to reach in general.",
+  "Training collapsed in most fits of the chain cells, and full parity was learned only partially. Read from fit.json by method A: the fits that ended with exactly half of their training samples correct are 89, 94, 76, 84 and 84 of 100 in CHAIN-3, -4, -5, -6 and -8 (76 to 94 in 100); of those, the final loss lies within 1e-3 of ln 2 in 76, 89, 69, 81 and 84. Read from checker B's vertex functions by method B: the output gate is constant on all 2^L vertices in 93, 99, 93, 97 and 97 of them. No CHAIN or PAR fit classified every training sample correctly; PAR-L's median training accuracy falls from 3263/4096 at L = 3 to about 0.58 at L = 8. The per-sample hard outputs of the secondary cells are not in git, so 'constant on the training set' is not shown here; 'exactly half correct' and 'constant on the vertices' are. So the zeros of the chain and parity cells say 'this training method did not get there', not that the circuits are unreachable. Reading 1 of PREREG-CIRC (CHAIN's mask: each gate's default initialisation uses its own fan-in, 1 for gate 1 and 2 after) is a possible contributor that nothing here tested.",
+  "Amendment 1 (2026-12-11T05:08:17Z) fixed side B's gate-query ordering in match_b.js (84ec1c3d to 08b9f8ec): a gate whose refuted ball B accepts is 'not that function' even when its other balls are absent (side A stops a gate's queries at its first refuted ball). Robustness standings, check 2 and the count were unchanged (circ_b.js, circuit_b.js, count_b.js byte-identical, checked by method B). Already seen then: the 100 primary fits had been trained (every fit 5,000 steps, none stopped early, training accuracy 897 to 970 of 1,024, fidelity PASS for all 100); no trained circuit had been queried.",
+  "Amendment 2 (2026-12-11T05:14:00Z) made side A's r* non-blocking and fixed its distance LP (verify_circ.py a9a50339 to de477fd8, count_a.py b2304277 to d29e2579): side A's first pass had stopped on 63 of 100 primary fits because r* raised an error, so their standings were not derived. Already seen then: side A's first pass ball by ball (at 1/8, 399 CERTIFIED and 1 REFUTED; at 1/4, 196 CERTIFIED and 200 REFUTED; at 1/2, 400 REFUTED), so it was known that no primary circuit was CERTIFIED at 3/8, before the amendment was written. Method A checks that the robustness lines are the same in both passes (100 of 100, certificates equal outside CPU statistics). The amendments (1, 2 and 3) are recorded in revision 1's standing and here, not as recorder amendments: 1 and 2 changed the lane's deciders and 3 states a check's reading, none this plan's items, controls or readers. The outcome under the code as sealed, which would have derived no standing for 63 fits, is not assessed.",
+  "Check 4 ran under a stated reading. The primary had no circuit CERTIFIED at 3/8, so the check (a trained primary circuit with gate 1's bias moved so that some ball fails) was run at r = 1/8, on the first fit in seeds-circ.json's order CERTIFIED there (seed 1038170283), with the list of bias moves fixed in check4_eighth.py before any fit was looked at (SIDE-A.md). The reading itself was taken at 05:17Z, after side A's passes had shown that no primary circuit was CERTIFIED at 3/8. It is written down as PREREG-CIRC's amendment 3 (2026-12-11T08:10:43Z), which was written after this record's first run (08:08:50Z) and says what had been seen: the text of check 4 names neither the circuit nor the radius; no verdict depends on which circuit or radius check 4 uses.",
+  "Check 5's planted mutations (M1 the output bias moved, M2 a recorded output flipped, M3 an export byte changed) fired in the smoke, attempts 1 and 2 (XOR-2 at r_train = 0, development seeds), not in the matrix run: run_matrix.py ran fidelity.py's check only. On the matrix every export passed (100 primary fidelity files read by method A; 1,400 PASS by the 14 manifests). The smoke's loss was changed between attempts 1 and 2 (a clamped p replaced by the log form), as PREREG-CIRC states, found by reading the code; attempt 1 is kept.",
+  "The secondary cells' certificates (robust.* and match.* files), verify-a.json, training sets and per-fit logs are pinned by the INVENTORY files but are not in git (787 MB on the operator's Mac). For those cells method A reads side A's committed per-fit standing.json, summary.json and match.json, and method B checker B's per-fit lines; method B re-checks every refutation at each cell's radius against the committed export (1,210 in the 13 secondary cells), but the 90 secondary circuits CERTIFIED at their cell's radius (87 at XOR-2 r = 1/8, 3 at 1/4) rest on certificates that cannot be re-checked from the repository. fidelity.json is committed for the primary cell's 100 fits only (as the matrix README now says, corrected after this record's first run; it had said every fit's); for the secondary cells the fidelity standing rests on the 13 manifests' counts (1,300 PASS, 0 REFUSED), and the files are pinned by the inventories.",
+  "The secondary cells, the match counts M and the classes carry no verdict (PREREG-CIRC, Reported with no verdict). Side B's count files print S+ or S- words for each secondary cell (S+ at XOR-2 r = 1/8, where R = 87; S- elsewhere): those words are not verdicts of this record. Only the primary cell carries S+ and S-. The one-gate class at XOR-2 r = 1/8 is read differently by the two sides: side A labels 26 robust circuits ONE-GATE (gate 1 can be held constant on every ball without changing the output); side B gives 13 of them NOT DECIDED (gate 1 constant at the vertices, but side A supplied no gate-1 certificate) and 13 'robust, other structure' (gate 1 not a restoration of one input). Both are printed side by side.",
+  "r* is verifier A's alone, one implementation, and carries no verdict: on the primary it was computed for 100 of 100 fits, 53 infima attained.",
+  "The same model wrote every part: the training code, verifier A, checker B, both sides' match classifiers and counts, and both readers of this record, Claude (the AI model; the sides by agents of model opus written apart, the readers by this session). Independence is of code and process, not of model; it is not measured here.",
+  "What the readers do not do. No training, verifier or checker runs under --check: the readers read committed outputs. Neither runs checker B on any certificate: a CERTIFIED standing rests on the frozen checker's logged acceptance. At the primary none is needed for the verdicts: every one of the 100 circuits is REFUTED at 3/8 by nesting from a smaller radius (99 from 1/4, 1 from 1/8), and both readers re-check each refuting witness in exact rational arithmetic, so R = 0 rests on 100 exact counterexamples. Check 7's seed-file half was run by the session on a scratch copy after the primary had been trained and queried; the readers compare the kept copy with the pinned file and read the log, and do not re-run run_matrix.py. Two of side A's evidence files changed after its controls file was written, and are not held to it: its hash of circ/controls-a/runs.log covers the file's first 2,168 bytes only (the rest was appended later), and its hash of checkb/README-CIRC.md (398d002f...) names a version that is not in git, so that file's earlier bytes cannot be checked from the repository (controls k1 and f1 name both; side A's files are left as they are). Method B does not re-derive the seeds; method A does, with Python's random."
+ ],
+ "contract": "instruments/recorder/CONTRACT-v3.md",
+ "replayCommand": "node tools/record-lane-v3.js --check certs/neuron-network-circ.json",
+ "pins": {
+  "corpus/neuron-network-r2/DEV-PROTOCOL-R2.md": "465888527be77107e56bf65def1d58cf827bf13c2bcaf30c0ae9e7b9cddcbd09",
+  "corpus/neuron-network-r2/LICENSE-DATA.md": "42069f35c08a82a85d179f2c27799abbe49ce31c95115134ab270a02dd750c6d",
+  "corpus/neuron-network-r2/PREREG-CIRC.md": "b5066eab151be39edace4d011374f8a29f5f919e97d0ea1261992b240375fcaa",
+  "corpus/neuron-network-r2/circ.plan.json": "99c7c49e94b46224139d99d853e18e16442898a01819a49d894435b4a1e09919",
+  "corpus/neuron-network-r2/code/checkb/README-CIRC.md": "2c7c0258b2534e667b028175bba67608fc3627618dec9689a1e9b357da5d6df7",
+  "corpus/neuron-network-r2/code/checkb/SHA256SUMS": "36b05b5cfe4ab2ef95bb833dc0847f53cb4a5603767d3033786868d4094052c0",
+  "corpus/neuron-network-r2/code/checkb/SHA256SUMS-CIRC": "3e964019827f42abed9cecb214ab86635655323198d0f2c138e187ec8118c31b",
+  "corpus/neuron-network-r2/code/checkb/SHA256SUMS-CIRC-attempt-1": "a96310a7cd7ca810b14c90b732b433de9d22a3bde9d886ed8dbb54165af38a04",
+  "corpus/neuron-network-r2/code/checkb/circ_b.js": "0e478a12e56fcf2389dbfabca3eac4e52a5d3eae7e3f6da167880d61b6e39d62",
+  "corpus/neuron-network-r2/code/checkb/circuit_b.js": "fc61c06371399bea13b5c10360987733a6d6b33c7b1b03cdf672d58a92aa096f",
+  "corpus/neuron-network-r2/code/checkb/count_b.js": "15077378199e5e5309752f329dd41323cf49ada2270ef4cd2526f5d87e2a32cb",
+  "corpus/neuron-network-r2/code/checkb/logs/run-a.log": "8d4bfa55a2954689800c31c4301f83bd28f64bcd08424de6014ce3caa0b63005",
+  "corpus/neuron-network-r2/code/checkb/logs/run-attempt-7.log": "7b614749a6839e6a2b28c49c5685bb184e49dcb9b5eeb6e5448cfaf006882ac7",
+  "corpus/neuron-network-r2/code/checkb/logs/run-cells.log": "cf1ae2bc9f3ca5079d2bbd4f9d3771dd01b682549c422505bfb7b15756ac1cb5",
+  "corpus/neuron-network-r2/code/checkb/logs/run-circ-attempt-1.log": "1e47157e2fc79d536a5c0d99a6a6ba2e41d2d42297e1235e13390069c3ef5652",
+  "corpus/neuron-network-r2/code/checkb/logs/run-circ.log": "c71adf443211a012efa11b24f5659ced5780c57516a2355b0bb45f2c2a903b9e",
+  "corpus/neuron-network-r2/code/checkb/logs/run-primary.log": "f8d516a15b1c3744f02d80f5a8b7ebb07fd04dc77d16bc6048eea036491fb3d8",
+  "corpus/neuron-network-r2/code/checkb/match_b.js": "08b9f8ec84857df43c39faa38f551860857027639bc7fbae510cc0befdb3d87d",
+  "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC4.stdout": "50bb2bb2ede81d64c4df8aa2d4611d44f5a4923a8e0a493974a0055f50e52230",
+  "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC6.stdout": "7ea0eb49504366679ac9744e733a93c9ed0f2e709359001eaa81a35da210a7f7",
+  "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC7.stdout": "cc9e5a0283af495baedc55f3a3182ad60da704eb9ada0451303530f3d3d4f28b",
+  "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC8.stdout": "1a26f45974f0dc5b7318f90a18fd46cffabc82f61f80242de165eb87eb04ae7a",
+  "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC9.stdout": "2f9b0d3b371ac873709218e884e323ac37f73476a031e74d27009880525a5690",
+  "corpus/neuron-network-r2/code/checkb/out-cells/CHAIN-3_r3-8/count-b.json": "bbf6761ef7db032dca90d6045d3f387976039f3a8c7f48c36103a3492fea3ed8",
+  "corpus/neuron-network-r2/code/checkb/out-cells/CHAIN-4_r3-8/count-b.json": "85468da967f0ead35d792628bc8797a93aef748ee6e64db3a42a355f03afdcff",
+  "corpus/neuron-network-r2/code/checkb/out-cells/CHAIN-5_r3-8/count-b.json": "c18364b50f9f803552b50d38db35783a49c6c55bf025268fd7738384e37ceb0d",
+  "corpus/neuron-network-r2/code/checkb/out-cells/CHAIN-6_r3-8/count-b.json": "0f6550477661f9c55dbf4506ee46497af1094f054fe5226f4245624ea29cc751",
+  "corpus/neuron-network-r2/code/checkb/out-cells/CHAIN-8_r3-8/count-b.json": "04e9de31445b167641467f4a5589fd97c04d32797d2422e7057023df0ce544e6",
+  "corpus/neuron-network-r2/code/checkb/out-cells/PAR-3_r3-8/count-b.json": "40441c55e3b6247f4f98c44604abacff8aae43222afc5b35a14251a575a58d33",
+  "corpus/neuron-network-r2/code/checkb/out-cells/PAR-4_r3-8/count-b.json": "e099ee2cde8ba901fba6f645fc40bdab9c95c656517ce164176007c0969cea3c",
+  "corpus/neuron-network-r2/code/checkb/out-cells/PAR-5_r3-8/count-b.json": "5e0f8548c4401238d4788f7ba52e87e1a96b70592571cb8142436dfdd0979944",
+  "corpus/neuron-network-r2/code/checkb/out-cells/PAR-6_r3-8/count-b.json": "f21bf5f5f38f55144690df0860803b72f90179b53ddf1d4cb9201f8239960360",
+  "corpus/neuron-network-r2/code/checkb/out-cells/PAR-8_r3-8/count-b.json": "0c3254b134ecb593fccf6ed4a763e1bd7fe2b22d204060c90ebee069bf1c1b5b",
+  "corpus/neuron-network-r2/code/checkb/out-cells/XOR-2_r1-4/count-b.json": "c74e05eab0149effbcceb0e137928f7f8f97315cc24ea8a6260b1181bc4a7f81",
+  "corpus/neuron-network-r2/code/checkb/out-cells/XOR-2_r1-8/count-b.json": "2741ddd1bbc0e1abb8d2c3d4d56fa5601a0343cc27b27a2c456be0ea2ace1e34",
+  "corpus/neuron-network-r2/code/checkb/out-cells/XOR-2_r3-8/count-b.json": "6a1d4f053b8008fa27fe1f4e831e7c46b1fd67eb7c1c64a8a8e07c5113a2cf86",
+  "corpus/neuron-network-r2/code/checkb/out-cells/XOR-2_r7-16/count-b.json": "26c8df73b662094bb9031400b058c4ff92410bff7c0f9cb3e8db7da7cb69c4fd",
+  "corpus/neuron-network-r2/code/checkb/out-cells/a-inputs.sha256": "d4517a401c3331ef25e16d4f995d52eb77ba209de8d50313762fee0e43a2c7c3",
+  "corpus/neuron-network-r2/code/checkb/out-cells/compare-cells.jsonl": "db79b227b3a70466727c22ba0e5d944ea3a3a5c10f0dde82c77b18a5a1db9a3d",
+  "corpus/neuron-network-r2/code/checkb/out-cells/compare.stdout": "46b913eb421a73bf77a28017e1d2471f539162e364e6ed7827a4f84ef6ef19d4",
+  "corpus/neuron-network-r2/code/checkb/out-cells/decision-files-fixed.stdout": "5793994016ceb90cef613d9babb22357864652d32bbfd60d2fe939a5b9d19b0a",
+  "corpus/neuron-network-r2/code/checkb/out-cells/disagreements.jsonl": "3b5374426fdb0190278c3dc607a3216da7f15858cbfa270489f076972aa836ae",
+  "corpus/neuron-network-r2/code/checkb/out-cells/frozen.stdout": "8605d4548d076ebbcb14a29302b16513efbd981c5bf2dbbfab41a370259cfffc",
+  "corpus/neuron-network-r2/code/checkb/out-cells/onegate-side-by-side.jsonl": "af6fb5c17eabe6d40f610be37a3a1e7c37ace6c7d131b531a9ace0af6edaf5d1",
+  "corpus/neuron-network-r2/code/checkb/out-cells/runwide-check2-b.json": "6066e5ba97f44207e4e1c2729b955be6fba68c66e1749f777f4c8d78cc6abfd1",
+  "corpus/neuron-network-r2/code/checkb/out-cells/summary-b.jsonl": "e9a69bad7cfb3dc9c111adab3d1428ce4b87a6fa7d83a0325646c56abec5db50",
+  "corpus/neuron-network-r2/code/checkb/out-circ/circ-controls.stdout": "a2070e79a7228bbfb05e0b28aa7989136df5f557bcb5939358e34fd75402f888",
+  "corpus/neuron-network-r2/code/checkb/out-primary/b-side.stdout": "9c53ec2a726efc143aa120b851b01e5d0829160ef24ecb6970d8ed713bb21b48",
+  "corpus/neuron-network-r2/code/checkb/out-primary/compare.json": "94c6a0be28481a726c53acd1da8a2ea526cbbb4b67caa69c03a45fe65e71cefa",
+  "corpus/neuron-network-r2/code/checkb/out-primary/compare.stdout": "b87bef7b9f88fda70550ab4e42b7268e386761ee2557c36386e6da37f6e8463a",
+  "corpus/neuron-network-r2/code/checkb/out-primary/count-b.json": "647d76e3e148b4ff1e4784f8997cc28d73936f5b5a647cd0ef141a13be70ad4a",
+  "corpus/neuron-network-r2/code/checkb/out-primary/decision-files-fixed.stdout": "5793994016ceb90cef613d9babb22357864652d32bbfd60d2fe939a5b9d19b0a",
+  "corpus/neuron-network-r2/code/checkb/out-primary/frozen.stdout": "8605d4548d076ebbcb14a29302b16513efbd981c5bf2dbbfab41a370259cfffc",
+  "corpus/neuron-network-r2/code/checkb/out-primary/match-b.jsonl": "ae38bbd5e64e0d6cb87beaca6c9f96d542d555b36e0e25d6541837984e906cb8",
+  "corpus/neuron-network-r2/code/checkb/out-primary/standings-b.jsonl": "eb11bf4b212e466719c92a76c8c0189a8858281d59d0d52060c9108de324c0e3",
+  "corpus/neuron-network-r2/code/circ/CALIB-MATCH.md": "89564f0b7708c15f96e4b1eef3417ee5c52c1dd6923633dc5efed0b43bd4a13a",
+  "corpus/neuron-network-r2/code/circ/README.md": "f8201a65acde86a80d288bfcfa62fe01527a999f1aadbe84ea9dc5eb5812c17c",
+  "corpus/neuron-network-r2/code/circ/SHA256SUMS": "cf8030325f8a920334961525c2d9ed5474b6a6a7ecbbe75402618c25c78b70a5",
+  "corpus/neuron-network-r2/code/circ/SHA256SUMS-SIDE-A": "4a3bfac428713955be29247283682c729605dd9ddb03bc863d6853858f464caf",
+  "corpus/neuron-network-r2/code/circ/SIDE-A.md": "f4d53399bfbfe08af63c8c4bdd64f4c20e4b047fbb331015923d4c50691ff3b6",
+  "corpus/neuron-network-r2/code/circ/TRUNCATION.md": "e1ded434efa5e3895b46744240c1345c560f9657701c54faeb9ba12a50b88045",
+  "corpus/neuron-network-r2/code/circ/check4_eighth.py": "21554327421fdbc65f267236168ddc27909cd89d253b17225504b8c7ca6375ba",
+  "corpus/neuron-network-r2/code/circ/controls-a/attempt-3/controls.json": "456855fcc3c9e5ef7f59e649d6ff6d1a4f6561c87956184f2f089e79d4533c5e",
+  "corpus/neuron-network-r2/code/circ/controls-a/runs.log": "d6120ea7c6c37b05094970afb3098489762d88731eb4389f760c42c1899f2622",
+  "corpus/neuron-network-r2/code/circ/controls-check7-seedfile/check7-seedfile.log": "42c6c702f16434eb4dab2e1bae34fb54ce3301e08232e13d1b2a09cc5d54599a",
+  "corpus/neuron-network-r2/code/circ/controls-check7-seedfile/seeds-circ.one-byte-changed.json": "9a308834cb0e0ac459c80a4572342eda216224ea96634bc6c2cac9e803571160",
+  "corpus/neuron-network-r2/code/circ/count_a.py": "d29e2579f30c7f334b1db8ed7d663634b453002517343c99e319a76986f9cc55",
+  "corpus/neuron-network-r2/code/circ/match_a.py": "12cc784a549f537362a090665c03af683e6211fb6539a705daa95da1661cad17",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-CHAIN-3_r3-8.sha256": "61c095325892144c99a9036900f5e9034c38bc11c7893f9abab958649b19a06c",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-CHAIN-4_r3-8.sha256": "30c890d26e821793b27d1776b80c918a76bf1d557d83051858506569fea38d4c",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-CHAIN-5_r3-8.sha256": "d9a8824a98b8e3d9cfc8d89bacddc73e6763fcc9a2dcbfa642c1337e920a818d",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-CHAIN-6_r3-8.sha256": "f8f89702423e44cebfdbe2f708fd504fbdb924bc89c2a6d3321b6c040ad12d87",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-CHAIN-8_r3-8.sha256": "5568a8b7ee6bc4362e11ac105fa8ecef4018331c48f02fbc69f1551413bba5ba",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-PAR-3_r3-8.sha256": "55b64c9c108589a38a3d06df5ae2ade5a284d2dec51489664bcf7593c9fe6dec",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-PAR-4_r3-8.sha256": "763cda0bb28928284337b87b483ca2669f9b825d97aa08d480540329daea9582",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-PAR-5_r3-8.sha256": "49890530843cb4af45a21c898ffe97d7981f86efffe436127274eb9794199cd1",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-PAR-6_r3-8.sha256": "431c57c6da85b276bc64fe8407bb0ab4b02c3c7538266f1d6d1df75130f5d81a",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-PAR-8_r3-8.sha256": "edc631b695ff9aaef464a56b4750e169875780a2688303fe88f202b23af00aa2",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-XOR-2_r1-4.sha256": "d74122e492165e6c609e789797170a2c5cbab1f08c69fbd67855ef4d50dbdffa",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-XOR-2_r1-8.sha256": "5863c8bceef629c418034e1f84bc6210f356cd10662c6a5aadc052e7d7551b5c",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-XOR-2_r3-8.sha256": "6e9475dc3ebd028f26ca11ee2de40b043a25cc94e4ae7c72fda5d92f2bb5f97f",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-XOR-2_r7-16.sha256": "0e3be612947c0510b43c5eb0c36fc44f89eaf8931b3222e96e5871f75e9a81f9",
+  "corpus/neuron-network-r2/code/circ/matrix/README.md": "0202a963452737c930e8b35734b40e3c77776029ae52b9a301342c12889e7781",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/frozen-cell.json": "269b9983760b3667e14dcc68d4117f5f18040163aea0098ded1b2a28f2fcfb4f",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/manifest.json": "67498dd7b039ac9211edd0eceb4ee17d85682d861b8c05fd921cfe52e5c6fcbe",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-1/count-a.json": "04b44df51bcbd68295b6fd62be43f5ae4df830db8b1e1b1a96f61e7f5d9454a4",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-1/pipeline.log": "8a3ec52d07389794dde829075734cba0daacda39d86c866aff7df296b6769cf1",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-2/count-a.json": "b8371d944e0fb281eeedf2383f8de528c3b2555a57cbd42e58205dd4b1bfeba4",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-2/pipeline.log": "f26d118298fa501968e8f87fbdc153c21373f0165c2a8040195583f7860bd189",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/check4-eighth-1/check4.json": "d5571451925dae34d7cc9bd85a816a3fd7b587ecbf03641142320175f4173ba6",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/check4-eighth-1/move-2/b-check4.jsonl": "0f4d420dee92f53cce0771e07a88c248784e4edfb0f792137406a04cdc1e7f23",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/check4-eighth-1/move-2/check4.certs.jsonl": "d7a0924184e1f18c9e75572d14345b31cd417f0127e489a5775a074dc5670c8c",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/check4-eighth-1/move-2/moved-export.json": "17e28607727049f03ed1c3b8a5aff1bf37d622a921b8c7dde0630272dade6779",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/count-with-controls-2/controls.json": "a9879cc8fc615cff18c3ea0f89bb2a35b97ec251ced1abdb05f5fa34b250f0b9",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/count-with-controls-2/count-a.json": "7b242d0a9fa371642ad6a743ad75c74eb7cef3efb0e0fbcc3dfba60f05c7a3f0",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/count-with-controls-2/latest-attempts.txt": "cdd8874529eecb047b82259939e9f28bf85f2eb9a8bebf083d9246a678281eed",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/count-with-controls-2/write_controls2.py": "84076326501e150e2f21e421663ebd62d08cb3eb883bde73269fc753750b4d6c",
+  "corpus/neuron-network-r2/code/circ/matrix/check2-run-wide-1.json": "0b73214b79a5350960ce46b0a41f2b8ce503ebdf0220aa91fb31d1d201186a75",
+  "corpus/neuron-network-r2/code/circ/matrix/side-a-cells-1.json": "54175f1662e67f661e2b541f03c15efedfc65f4d031882d2e03d1cbbf43065af",
+  "corpus/neuron-network-r2/code/circ/matrix/side-a-latest-attempts.txt": "cdd8874529eecb047b82259939e9f28bf85f2eb9a8bebf083d9246a678281eed",
+  "corpus/neuron-network-r2/code/circ/seeds-circ.json": "cc748ab24b2ebf121c719ab810bcfe91fec55d07726f1534d3cdfe51f7b301fa",
+  "corpus/neuron-network-r2/code/circ/side_a_lib.py": "c36fa2b7031d4c70cf6b6d3c040af23c4afb0bcd039fed39c8ee855c491d50a3",
+  "corpus/neuron-network-r2/code/circ/smoke/attempt-1/smoke.log": "5e322c0a11df1ce846d434fc58dff74f9462f55f6feb395445a10952e4d4a1c4",
+  "corpus/neuron-network-r2/code/circ/smoke/attempt-1/summary.json": "b3f223343736506c156ce965abd1af8ab29b84a1e3606e68eea79a15f867fb53",
+  "corpus/neuron-network-r2/code/circ/smoke/attempt-2/smoke.log": "00062dd769ec479c5b6ef1d5cac18c093a8a5342f02b0ee53dbcf645a1a39524",
+  "corpus/neuron-network-r2/code/circ/smoke/attempt-2/summary.json": "3d94978a46454c4c42c1aaa9351e11fbc7f294bfd832b23626f27747475e349c",
+  "corpus/neuron-network-r2/code/circ/smoke/runs.log": "0475b122cf12a3db0367225449a4b1c233f8ada5e903aa51caf70be20389b012",
+  "corpus/neuron-network-r2/code/circ/verify_circ.py": "de477fd8ff169a2cb9664429710911785446e78ee3949040a0bbd26d2a36cd7f",
+  "corpus/neuron-network-r2/code/rv/CERT-FORMAT.md": "f34300105e4ad031dc49e954b7e7d9b96e56b00e6f41f9fad2264ffb6d6d762e",
+  "corpus/neuron-network-r2/code/rv/FROZEN.json": "699a1143efde6cbe69bf813630dca3d7d2836cfaf3faaa18dd7e7b8033956c0e",
+  "corpus/neuron-network-r2/code/rv/SHA256SUMS": "629f1fd958ef40534ba39b2719759f80c50f1abc4a0d05f9dfc9a7f549c81a22",
+  "corpus/neuron-network-r2/code/rv/calib/out/attempt-7/summary.json": "3a1ae1f1c974438e6d9f3ab566b7df7036fd958afcaec79c5be1d3ebf45b0a6b",
+  "instruments/neuron-network-r2/read_circ_a.py": "b543c83a51fe38c54fe754f180aecac16ffa7ad18ba57632710de34b38edee50",
+  "instruments/neuron-network-r2/read_circ_b.mjs": "b93206edab871df1bd5b827a15ce26b7f3865cc8d49a886a9c76d614ec6fe0f7",
+  "instruments/recorder/CONTRACT-v3.md": "c889ed72c8b6e09784dd06dcaf7568442708242fc87b02c5a450e53ff0ac8c59",
+  "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18",
+  "tools/lib/recorder-v3.js": "8b557832bdc49a9eb91c2383fa76f9002077a9a99938a19070002ed9fe8a8c2f",
+  "tools/record-lane-v3.js": "e25a8a0195772f38ff093756c50fd882606d16228847a87aca02f030dc2bfbfd"
+ }
+}

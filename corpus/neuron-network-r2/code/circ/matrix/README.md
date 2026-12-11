@@ -8,8 +8,8 @@ files is listed with its sha256 in INVENTORY-<cell>.sha256, one per cell, so not
 - **Everything is committed for the primary cell,** XOR-2 at r = 3/8 (XOR-2_r3-8.attempt-1/): training data,
   exports, every certificate, both side-A attempts and the controls files.
 - **For the 13 secondary cells, only these are committed:** per cell, manifest.json, frozen-cell.json and the side-A
-  count and pipeline log; per fit, fit.json, export.json, frozen.json, fidelity.json, standing.json, summary.json and
-  match.json.
+  count and pipeline log; per fit, fit.json, export.json, frozen.json, standing.json, summary.json and match.json.
+  (fidelity.json is committed for the primary cell only; for the others it is pinned by the inventory.)
 - **Left out, held on the operator's Mac and pinned by the inventories:** the training sets (*.f32), the robustness
   and match certificates (robust.* and match.* jsonl), verify-a.json (r* detail) and the per-fit logs.
 - **Re-deriving them.** The training sets re-derive with make_data.py. The certificates re-derive with verify_circ.py:

@@ -346,3 +346,14 @@ when their cells finish (R4).
 - *What had been seen.* Side A's first pass on the primary cell, ball by ball: at 1/8, 399 CERTIFIED and 1 REFUTED; at
   1/4, 196 CERTIFIED and 200 REFUTED; at 1/2, 400 REFUTED; so no primary circuit was CERTIFIED at 3/8. The secondary
   cells XOR-2 at 1/8, 1/4 and 7/16 had been trained (training counts only); none had been queried.
+
+**Amendment 3 (2026-12-11T08:10:43Z): the reading under which check 4 ran.**
+- *The gap in the text.* Check 4 says "a copy of one trained primary circuit, with gate 1's bias moved so that some ball
+  fails, must be REFUTED with a witness that B accepts". It names neither the circuit nor the radius.
+- *The reading taken* at 05:17Z: the first primary fit in seeds-circ.json order whose standing is CERTIFIED at r = 1/8
+  (seed 1038170283); gate 1's bias moved by the first entry of the list +1/8, −1/8, +1/4, −1/4, +1/2, −1/2, +1, −1
+  (fixed in code/circ/check4_eighth.py before any fit was looked at) that makes a ball at 1/8 fail. It fired: +1/4,
+  REFUTED at vertex (1,0) with witness (7/8, 1/8), accepted by checker B.
+- *What had been seen.* Side A's passes on the primary cell: no primary circuit was CERTIFIED at 3/8, so check 4 could
+  not be run at the cell's radius. The reading was taken after that was known. No verdict depends on which circuit or
+  radius check 4 uses; it tests that a moved weight is caught.

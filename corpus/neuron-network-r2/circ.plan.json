@@ -1,0 +1,1622 @@
+{
+ "format": "cert-machine lane plan 2",
+ "laneId": "neuron-circuits-trained-2026-12",
+ "route": "recheck",
+ "what": "Can training find the proved robust circuits? (corpus/neuron-network-r2/PREREG-CIRC.md; its primary: XOR-2 trained at r = 3/8 on 100 seeds, S+ R >= 50 and S- R <= 10, R the circuits CERTIFIED robust at 3/8): each circuit's robustness decided ball by ball by verifier A and the frozen checker B (DEV-PROTOCOL-R2, code/rv/FROZEN.json), the sides written apart. This record reads the committed outputs, one reader per side (method A side A's files, in Python; method B side B's, in Node.js), each recomputing every standing, re-checking every refuting witness in exact arithmetic and applying S+ and S- apart, and runs no trainer, verifier or checker. The 13 secondary cells, M, the classes and r* are printed with no verdict",
+ "record": "certs/neuron-network-circ.json",
+ "sealed": {
+  "file": "corpus/neuron-network-r2/PREREG-CIRC.md",
+  "registered": "2026-12-11T04:41:14Z"
+ },
+ "inputs": [
+  "corpus/neuron-network-r2/DEV-PROTOCOL-R2.md",
+  "corpus/neuron-network-r2/LICENSE-DATA.md",
+  "corpus/neuron-network-r2/code/circ/README.md",
+  "corpus/neuron-network-r2/code/circ/SIDE-A.md",
+  "corpus/neuron-network-r2/code/circ/CALIB-MATCH.md",
+  "corpus/neuron-network-r2/code/circ/TRUNCATION.md",
+  "corpus/neuron-network-r2/code/circ/SHA256SUMS",
+  "corpus/neuron-network-r2/code/circ/SHA256SUMS-SIDE-A",
+  "corpus/neuron-network-r2/code/circ/seeds-circ.json",
+  "corpus/neuron-network-r2/code/circ/check4_eighth.py",
+  "corpus/neuron-network-r2/code/circ/verify_circ.py",
+  "corpus/neuron-network-r2/code/circ/count_a.py",
+  "corpus/neuron-network-r2/code/circ/match_a.py",
+  "corpus/neuron-network-r2/code/circ/side_a_lib.py",
+  "corpus/neuron-network-r2/code/circ/controls-a/attempt-3/controls.json",
+  "corpus/neuron-network-r2/code/circ/controls-a/runs.log",
+  "corpus/neuron-network-r2/code/circ/controls-check7-seedfile/check7-seedfile.log",
+  "corpus/neuron-network-r2/code/circ/controls-check7-seedfile/seeds-circ.one-byte-changed.json",
+  "corpus/neuron-network-r2/code/circ/smoke/runs.log",
+  "corpus/neuron-network-r2/code/circ/smoke/attempt-1/smoke.log",
+  "corpus/neuron-network-r2/code/circ/smoke/attempt-1/summary.json",
+  "corpus/neuron-network-r2/code/circ/smoke/attempt-2/smoke.log",
+  "corpus/neuron-network-r2/code/circ/smoke/attempt-2/summary.json",
+  "corpus/neuron-network-r2/code/circ/matrix/README.md",
+  "corpus/neuron-network-r2/code/circ/matrix/check2-run-wide-1.json",
+  "corpus/neuron-network-r2/code/circ/matrix/side-a-cells-1.json",
+  "corpus/neuron-network-r2/code/circ/matrix/side-a-latest-attempts.txt",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-XOR-2_r3-8.sha256",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-XOR-2_r1-8.sha256",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-XOR-2_r1-4.sha256",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-XOR-2_r7-16.sha256",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-PAR-3_r3-8.sha256",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-PAR-4_r3-8.sha256",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-PAR-5_r3-8.sha256",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-PAR-6_r3-8.sha256",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-PAR-8_r3-8.sha256",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-CHAIN-3_r3-8.sha256",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-CHAIN-4_r3-8.sha256",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-CHAIN-5_r3-8.sha256",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-CHAIN-6_r3-8.sha256",
+  "corpus/neuron-network-r2/code/circ/matrix/INVENTORY-CHAIN-8_r3-8.sha256",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/manifest.json",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/frozen-cell.json",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/count-with-controls-2/controls.json",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/count-with-controls-2/count-a.json",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/count-with-controls-2/latest-attempts.txt",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/count-with-controls-2/write_controls2.py",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-1/count-a.json",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-1/pipeline.log",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-2/count-a.json",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-2/pipeline.log",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/check4-eighth-1/check4.json",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/check4-eighth-1/move-2/moved-export.json",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/check4-eighth-1/move-2/check4.certs.jsonl",
+  "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/check4-eighth-1/move-2/b-check4.jsonl",
+  "corpus/neuron-network-r2/code/rv/FROZEN.json",
+  "corpus/neuron-network-r2/code/rv/CERT-FORMAT.md",
+  "corpus/neuron-network-r2/code/rv/SHA256SUMS",
+  "corpus/neuron-network-r2/code/rv/calib/out/attempt-7/summary.json",
+  "corpus/neuron-network-r2/code/checkb/README-CIRC.md",
+  "corpus/neuron-network-r2/code/checkb/SHA256SUMS",
+  "corpus/neuron-network-r2/code/checkb/SHA256SUMS-CIRC",
+  "corpus/neuron-network-r2/code/checkb/SHA256SUMS-CIRC-attempt-1",
+  "corpus/neuron-network-r2/code/checkb/circ_b.js",
+  "corpus/neuron-network-r2/code/checkb/circuit_b.js",
+  "corpus/neuron-network-r2/code/checkb/match_b.js",
+  "corpus/neuron-network-r2/code/checkb/count_b.js",
+  "corpus/neuron-network-r2/code/checkb/logs/run-attempt-7.log",
+  "corpus/neuron-network-r2/code/checkb/logs/run-circ-attempt-1.log",
+  "corpus/neuron-network-r2/code/checkb/logs/run-circ.log",
+  "corpus/neuron-network-r2/code/checkb/logs/run-a.log",
+  "corpus/neuron-network-r2/code/checkb/logs/run-primary.log",
+  "corpus/neuron-network-r2/code/checkb/logs/run-cells.log",
+  "corpus/neuron-network-r2/code/checkb/out-circ/circ-controls.stdout",
+  "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC4.stdout",
+  "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC6.stdout",
+  "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC7.stdout",
+  "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC8.stdout",
+  "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC9.stdout",
+  "corpus/neuron-network-r2/code/checkb/out-primary/count-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-primary/compare.json",
+  "corpus/neuron-network-r2/code/checkb/out-primary/compare.stdout",
+  "corpus/neuron-network-r2/code/checkb/out-primary/standings-b.jsonl",
+  "corpus/neuron-network-r2/code/checkb/out-primary/match-b.jsonl",
+  "corpus/neuron-network-r2/code/checkb/out-primary/frozen.stdout",
+  "corpus/neuron-network-r2/code/checkb/out-primary/decision-files-fixed.stdout",
+  "corpus/neuron-network-r2/code/checkb/out-primary/b-side.stdout",
+  "corpus/neuron-network-r2/code/checkb/out-cells/a-inputs.sha256",
+  "corpus/neuron-network-r2/code/checkb/out-cells/compare-cells.jsonl",
+  "corpus/neuron-network-r2/code/checkb/out-cells/compare.stdout",
+  "corpus/neuron-network-r2/code/checkb/out-cells/runwide-check2-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-cells/onegate-side-by-side.jsonl",
+  "corpus/neuron-network-r2/code/checkb/out-cells/summary-b.jsonl",
+  "corpus/neuron-network-r2/code/checkb/out-cells/disagreements.jsonl",
+  "corpus/neuron-network-r2/code/checkb/out-cells/frozen.stdout",
+  "corpus/neuron-network-r2/code/checkb/out-cells/decision-files-fixed.stdout",
+  "corpus/neuron-network-r2/code/checkb/out-cells/XOR-2_r3-8/count-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-cells/XOR-2_r1-8/count-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-cells/XOR-2_r1-4/count-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-cells/XOR-2_r7-16/count-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-cells/PAR-3_r3-8/count-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-cells/PAR-4_r3-8/count-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-cells/PAR-5_r3-8/count-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-cells/PAR-6_r3-8/count-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-cells/PAR-8_r3-8/count-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-cells/CHAIN-3_r3-8/count-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-cells/CHAIN-4_r3-8/count-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-cells/CHAIN-5_r3-8/count-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-cells/CHAIN-6_r3-8/count-b.json",
+  "corpus/neuron-network-r2/code/checkb/out-cells/CHAIN-8_r3-8/count-b.json"
+ ],
+ "volatile": [],
+ "methods": {
+  "A": {
+   "run": [
+    "python3",
+    "-I",
+    "instruments/neuron-network-r2/read_circ_a.py"
+   ],
+   "capSeconds": 120,
+   "code": [
+    "instruments/neuron-network-r2/read_circ_a.py"
+   ],
+   "exposure": "read_circ_a.py was written on 2026-12-11 by Claude (the AI model), after both sides had reported, in the session that wrote this plan, apart from read_circ_b.mjs, with which it shares no code. It reads side A's files (code/circ: the primary cell's attempt-2 ball files with the frozen checker's verdicts, standing.json, summary.json and match.json; its count and controls files; check 4's run; controls-a attempt 3; the smoke; the check-7 seed files; the 14 cells' committed per-fit files and fit.json; verifier A's calibration summary and FROZEN.json; the frozen checker's own stdout of calibration attempt 7's red controls) and decides nothing: the decisions are verifier A's and the frozen checker B's, applied by the rule PREREG-CIRC states, which this reader applies apart. Side A (verifier A's circuits pipeline) was written by a Claude agent (model opus) from PREREG-CIRC"
+  },
+  "B": {
+   "run": [
+    "node",
+    "instruments/neuron-network-r2/read_circ_b.mjs"
+   ],
+   "capSeconds": 120,
+   "code": [
+    "instruments/neuron-network-r2/read_circ_b.mjs"
+   ],
+   "exposure": "read_circ_b.mjs was written on 2026-12-11 by the same author in the same session, in Node.js, apart from read_circ_a.py, with which it shares no code. It reads side B's files (code/checkb: out-primary with its 100 input bundles, out-cells, logs, out-circ, the sha256 lists; the committed exports the bundles name; check 4's moved export and the frozen checker's verdict on it; the smoke logs and the check-7 seed files) and decides nothing: the decisions are the frozen checker B's and B's circuit, match and count files, written apart from verifier A by a fresh Claude agent (model opus) from PREREG-CIRC and CERT-FORMAT.md; this record does not measure that separation"
+  }
+ },
+ "controls": [
+  {
+   "id": "C1-calibration-K1-K5",
+   "blocking": true,
+   "what": "PREREG-CIRC check 1: the calibration K1 to K5 of DEV-PROTOCOL-R2 section 5 passed before the seal, on the verifiers as frozen. Method A reads verifier A's calibration attempt 7 (rv/calib/out/attempt-7/summary.json: pass, no miss, K1 28, K2 4, K3 8, K4 3,560, K5 1,932 queries, every certificate accepted by A's own self-check) and re-hashes verifier A's 22 frozen files against rv/FROZEN.json; method B reads checker B's run on the same attempt (checkb/logs/run-attempt-7.log: K1 to K5 every case ACCEPT, each step exit 0 as required, run.sh exit 0) and re-hashes checker B's 13 frozen files against rv/FROZEN.json, with both of B's matrix runs printing 'frozen: 13 files, 0 differ'",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/controls/c1/pass",
+       "=",
+       true
+      ],
+      [
+       "/controls/c1/misses",
+       "=",
+       0
+      ],
+      [
+       "/controls/c1/misses15",
+       "=",
+       0
+      ],
+      [
+       "/controls/c1/selfcheckNotAccept",
+       "=",
+       0
+      ],
+      [
+       "/controls/c1/queries",
+       "=",
+       {
+        "K1": 28,
+        "K2": 4,
+        "K3": 8,
+        "K4": 3560,
+        "K5": 1932
+       }
+      ],
+      [
+       "/controls/c1/frozenA",
+       "=",
+       {
+        "files": 22,
+        "differ": []
+       }
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/controls/c1/K",
+       "=",
+       {
+        "K1": {
+         "cases": 28,
+         "accept": 28,
+         "exit": 0,
+         "asRequired": true
+        },
+        "K2": {
+         "cases": 4,
+         "accept": 4,
+         "exit": 0,
+         "asRequired": true
+        },
+        "K3": {
+         "cases": 8,
+         "accept": 8,
+         "exit": 0,
+         "asRequired": true
+        },
+        "K4": {
+         "cases": 3560,
+         "accept": 3560,
+         "exit": 0,
+         "asRequired": true
+        },
+        "K5": {
+         "cases": 1932,
+         "accept": 1932,
+         "exit": 0,
+         "asRequired": true
+        }
+       }
+      ],
+      [
+       "/controls/c1/runExit0",
+       "=",
+       true
+      ],
+      [
+       "/controls/c1/frozenB",
+       "=",
+       {
+        "files": 13,
+        "differ": []
+       }
+      ],
+      [
+       "/controls/c1/frozenStdout",
+       "=",
+       {
+        "primary": "frozen: 13 files, 0 differ",
+        "cells": "frozen: 13 files, 0 differ"
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "C2-every-circuit-refuted-at-half",
+   "blocking": true,
+   "what": "PREREG-CIRC check 2 (N8 at r = 1/2), read as side A read 'the whole run': every one of the 1,400 trained circuits of the 14 cells is REFUTED at r = 1/2; a CERTIFIED at 1/2 would make S+ and S- REFUSED (control). Method A: the primary's standing at 1/2 recomputed from the ball lines, every cell's per-fit standing.json, and side A's run-wide file check2-run-wide-1.json with the 14 count files it names re-hashed. Method B: every per-fit line of B's 14 cells (check 2 PASS and REFUTED at 1/2 on a witness B accepted), and B's runwide-check2-b.json",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/controls/c2/fits",
+       "=",
+       1400
+      ],
+      [
+       "/controls/c2/notRefutedAtHalf",
+       "=",
+       []
+      ],
+      [
+       "/controls/c2/primaryRecomputed",
+       "=",
+       {
+        "REFUTED": 100
+       }
+      ],
+      [
+       "/controls/c2/runWide",
+       "=",
+       {
+        "holds": true,
+        "certifiedAtHalf": [],
+        "notShown": [],
+        "countsRehashed": true,
+        "cells": 14
+       }
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/controls/c2/fits",
+       "=",
+       1400
+      ],
+      [
+       "/controls/c2/passAtHalf",
+       "=",
+       1400
+      ],
+      [
+       "/controls/c2/primary",
+       "=",
+       100
+      ],
+      [
+       "/controls/c2/runWide",
+       "=",
+       {
+        "circuits": 1400,
+        "refutedAtHalf": 1400,
+        "notRefuted": []
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "C3-match-classifiers-on-hand-circuits",
+   "blocking": true,
+   "what": "PREREG-CIRC check 3: each side's match classifier gives PREREG-CIRC's classes on the hand-built circuits of CALIB-MATCH.md (E1 MATCH, E1' MATCH, the planted AND pair NOT MATCH, the permuted E4 chain MATCH, the planted 3-gate parity NOT MATCH). Method A: side A's controls attempt 3 (controls-a/attempt-3/controls.json: ok, 116 of 116 expectations, among them the five classes MATCH, MATCH, ONE-GATE, MATCH, OTHER). Method B: checker B's controls after amendment 1 (logs/run-circ.log: 'circ-controls: 88 controls, 0 failure(s); exit 0', run-circ.sh exit 0; out-circ/circ-controls.stdout 88 lines 'ok'), and B on side A's check-3 outputs (logs/run-a.log, run-a.sh exit 0). The class names differ by side and carry no verdict",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/controls/c3/ok",
+       "=",
+       true
+      ],
+      [
+       "/controls/c3/results",
+       "=",
+       116
+      ],
+      [
+       "/controls/c3/allOk",
+       "=",
+       true
+      ],
+      [
+       "/controls/c3/classes",
+       "=",
+       {
+        "item1-E1 class at 3/8": "MATCH",
+        "item2-E1prime class at 3/8": "MATCH",
+        "item3-AND-pair class at 1/8": "ONE-GATE",
+        "item4-E4-perm-L4 class at 3/8": "MATCH",
+        "item5-planted-3gate class at 1/8": "OTHER"
+       }
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/controls/c3/controls",
+       "=",
+       88
+      ],
+      [
+       "/controls/c3/failures",
+       "=",
+       0
+      ],
+      [
+       "/controls/c3/exit",
+       "=",
+       0
+      ],
+      [
+       "/controls/c3/runCircExit0",
+       "=",
+       true
+      ],
+      [
+       "/controls/c3/runAExit0",
+       "=",
+       true
+      ],
+      [
+       "/controls/c3/stdoutOk",
+       "=",
+       88
+      ],
+      [
+       "/controls/c3/stdoutOther",
+       "=",
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "C4-moved-weight-at-one-eighth",
+   "blocking": true,
+   "what": "PREREG-CIRC check 4, under the reading PREREG-CIRC's amendment 3 states, at r = 1/8 (check4_eighth.py; no primary circuit is CERTIFIED at 3/8, so the check could not run there): the first fit in seeds-circ.json's order CERTIFIED at 1/8 (seed 1038170283, read again by method A from its recomputed standings), gate 1's bias moved by the first entry of the list fixed in the file (1/8, -1/8, 1/4, ...) that makes verifier A refute a ball: +1/4; REFUTED at vertex (1,0) with witness (7/8, 1/8), frozen checker B ACCEPT, no B rejection. Both readers re-check the witness in exact arithmetic on the moved export, and that the moved export differs from the trained one in gate 1's bias only, by +1/4; method B also reads B's own form of the check on hand-built E1 (circ-controls.stdout)",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/controls/c4/fired",
+       "=",
+       true
+      ],
+      [
+       "/controls/c4/radius",
+       "=",
+       "1/8"
+      ],
+      [
+       "/controls/c4/seed",
+       "=",
+       1038170283
+      ],
+      [
+       "/controls/c4/firstCertifiedAtEighth",
+       "=",
+       1038170283
+      ],
+      [
+       "/controls/c4/movesAsInCode",
+       "=",
+       true
+      ],
+      [
+       "/controls/c4/chosenMove",
+       "=",
+       "1/4"
+      ],
+      [
+       "/controls/c4/firstRefutingMoveIsChosen",
+       "=",
+       true
+      ],
+      [
+       "/controls/c4/bRejectedAny",
+       "=",
+       false
+      ],
+      [
+       "/controls/c4/movedDiffersOnlyInGate1Bias",
+       "=",
+       true
+      ],
+      [
+       "/controls/c4/movedShaAsStated",
+       "=",
+       true
+      ],
+      [
+       "/controls/c4/witnesses",
+       "=",
+       [
+        {
+         "bAccepts": true,
+         "vertex": [
+          1,
+          0
+         ],
+         "witness": [
+          "7/8",
+          "1/8"
+         ],
+         "wrongHere": true
+        }
+       ]
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/controls/c4/radius",
+       "=",
+       "1/8"
+      ],
+      [
+       "/controls/c4/bLines",
+       "=",
+       4
+      ],
+      [
+       "/controls/c4/bAllAccept",
+       "=",
+       true
+      ],
+      [
+       "/controls/c4/biasShift",
+       "=",
+       "1/4"
+      ],
+      [
+       "/controls/c4/movedOnlyGate1Bias",
+       "=",
+       true
+      ],
+      [
+       "/controls/c4/checkerFormControl",
+       "=",
+       true
+      ],
+      [
+       "/controls/c4/refuted",
+       "=",
+       [
+        {
+         "bAccepts": true,
+         "rechecked": true,
+         "vertex": [
+          1,
+          0
+         ],
+         "witness": [
+          "7/8",
+          "1/8"
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "C5-fidelity",
+   "blocking": true,
+   "what": "PREREG-CIRC check 5: every export reproduces, through the exact forward, the hard outputs the framework gave on its training samples, and a planted mutation fires the check. Method A: the 100 primary fidelity.json files (PASS, 0 mismatches, the export hashed as frozen), the primary manifest (fidelity_PASS 100, REFUSED 0), the 14 manifests (1,400 PASS, 0 REFUSED), and the planted mutations M1, M2, M3 fired in smoke attempts 1 and 2. Method B: the primary manifest's counts and the two smoke logs, parsed apart. The planted mutations ran in the smoke (XOR-2 at r_train = 0), NOT in the matrix run: run_matrix.py ran fidelity.py's check only",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/controls/c5/matrixPass",
+       "=",
+       100
+      ],
+      [
+       "/controls/c5/matrixMismatches",
+       "=",
+       0
+      ],
+      [
+       "/controls/c5/manifestPass",
+       "=",
+       100
+      ],
+      [
+       "/controls/c5/manifestRefused",
+       "=",
+       0
+      ],
+      [
+       "/controls/c5/allCells",
+       "=",
+       {
+        "fidelityPass": 1400,
+        "fidelityRefused": 0,
+        "fits": 1400
+       }
+      ],
+      [
+       "/controls/c5/plantedMutationsFired",
+       "=",
+       {
+        "attempt-1": [
+         "M1",
+         "M2",
+         "M3"
+        ],
+        "attempt-2": [
+         "M1",
+         "M2",
+         "M3"
+        ]
+       }
+      ],
+      [
+       "/controls/c5/smokeFitsPass",
+       "=",
+       3
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/controls/c5/manifestFidelityPass",
+       "=",
+       100
+      ],
+      [
+       "/controls/c5/manifestFidelityRefused",
+       "=",
+       0
+      ],
+      [
+       "/controls/c5/fits",
+       "=",
+       100
+      ],
+      [
+       "/controls/c5/mutationsFiredInSmoke",
+       "=",
+       {
+        "attempt-1": [
+         "M1",
+         "M2",
+         "M3"
+        ],
+        "attempt-2": [
+         "M1",
+         "M2",
+         "M3"
+        ]
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "C6-rule-edges-of-both-counts",
+   "blocking": true,
+   "what": "PREREG-CIRC check 6: R = 50 gives S+ and 49 does not; R = 10 gives S- and 11 does not; one REFUSED circuit moves each in the stated direction; both implementations change their answer. Method A: count_a.py's 12 rule and Clopper-Pearson cases in side A's controls attempt 3, all ok. Method B: count_b.js's 20 'check6' lines in circ-controls.stdout, all ok, and its command line at R = 50 (S+ CERTIFIED, S- REFUTED) and R = 10 (S+ REFUTED, S- CERTIFIED) in run-circ.log",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/controls/c6/cases",
+       "=",
+       12
+      ],
+      [
+       "/controls/c6/allOk",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/controls/c6/lines",
+       "=",
+       20
+      ],
+      [
+       "/controls/c6/ok",
+       "=",
+       20
+      ],
+      [
+       "/controls/c6/cliR50",
+       "=",
+       true
+      ],
+      [
+       "/controls/c6/cliR10",
+       "=",
+       true
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "C7-data",
+   "blocking": true,
+   "what": "PREREG-CIRC check 7, both halves: a byte changed in a stored training set (the .f32 and its header) is refused by sha256 in smoke attempts 1 and 2; a byte changed in the seed file is refused by run_matrix.py (check7-seedfile.log, run by the session on a scratch copy at 2026-12-11T05:17:41Z: 'refused (data): seeds-circ.json sha256 differs from the pinned one', exit 1, nothing written). Each reader compares the kept changed copy with the pinned seeds-circ.json byte by byte (exactly one byte differs; sha256 cc748ab2... and 9a308834...); neither runs run_matrix.py again",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/controls/c7/trainingSetRefusals",
+       "=",
+       {
+        "attempt-1": 2,
+        "attempt-2": 2
+       }
+      ],
+      [
+       "/controls/c7/seedFile",
+       "=",
+       {
+        "bytesDiffer": 1,
+        "pinnedSha256": "cc748ab24b2ebf121c719ab810bcfe91fec55d07726f1534d3cdfe51f7b301fa",
+        "copySha256": "9a308834cb0e0ac459c80a4572342eda216224ea96634bc6c2cac9e803571160",
+        "logNamesBoth": true,
+        "refusedForData": true,
+        "exit": 1,
+        "fired": true
+       }
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/controls/c7/trainingSet",
+       "=",
+       {
+        "attempt-1": 2,
+        "attempt-2": 2
+       }
+      ],
+      [
+       "/controls/c7/seedFile",
+       "=",
+       {
+        "differingBytes": 1,
+        "pinned": "cc748ab24b2ebf121c719ab810bcfe91fec55d07726f1534d3cdfe51f7b301fa",
+        "copy": "9a308834cb0e0ac459c80a4572342eda216224ea96634bc6c2cac9e803571160",
+        "refusedData": true,
+        "exit1": true,
+        "fired": true
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "C8-checker-rejects-tampering",
+   "blocking": true,
+   "what": "PREREG-CIRC check 8 (shared with DEV-PROTOCOL-R2 section 10): the frozen checker B rejects a tampered certificate or a moved witness. Calibration attempt 7's red controls RC4, RC6, RC7, RC8 and RC9: method A reads the checker's own stdout files (out-attempt-7/red-RC*.stdout: 2, 1, 2, 1, 2 REJECT, each exit 1); method B reads run-attempt-7.log (the same REJECT lines, each step 'exit 1 (as required)')",
+   "fires": {
+    "A": [
+     "/controls/c8",
+     "=",
+     {
+      "RC4": {
+       "accept": 2,
+       "exit": 1,
+       "reject": 2
+      },
+      "RC6": {
+       "accept": 1,
+       "exit": 1,
+       "reject": 1
+      },
+      "RC7": {
+       "accept": 2,
+       "exit": 1,
+       "reject": 2
+      },
+      "RC8": {
+       "accept": 1,
+       "exit": 1,
+       "reject": 1
+      },
+      "RC9": {
+       "accept": 1,
+       "exit": 1,
+       "reject": 2
+      }
+     }
+    ],
+    "B": [
+     "/controls/c8",
+     "=",
+     {
+      "RC4": {
+       "rejects": 2,
+       "exit": 1,
+       "asRequired": true
+      },
+      "RC6": {
+       "rejects": 1,
+       "exit": 1,
+       "asRequired": true
+      },
+      "RC7": {
+       "rejects": 2,
+       "exit": 1,
+       "asRequired": true
+      },
+      "RC8": {
+       "rejects": 1,
+       "exit": 1,
+       "asRequired": true
+      },
+      "RC9": {
+       "rejects": 2,
+       "exit": 1,
+       "asRequired": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "k1-each-side-count-and-controls-file",
+   "blocking": true,
+   "what": "not a PREREG-CIRC check: what each side wrote as its own count and controls holds to what this record recomputes. Method A: side A's controls file count-with-controls-2/controls.json has all ten entries true and fired, side A's count names its sha256; of its 44 distinct evidence files, two have changed since it was written and are named: controls-a/runs.log grew by appended lines (the bytes it hashed are the file's first 2,168), and checkb/README-CIRC.md was rewritten after (the version it hashed, 398d002f..., is not kept in git; the file now adds B's primary and cell sections); the other 42 re-hash. Method B: B's comparison with side A's count, written after B's count (compare.json): R agrees, no disagreement, the six standings of all 100 fits agree",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/controls/sideAControlsFile/allTenTrue",
+       "=",
+       true
+      ],
+      [
+       "/controls/sideAControlsFile/countNamesThisFile",
+       "=",
+       true
+      ],
+      [
+       "/controls/sideAControlsFile/evidenceChangedSince",
+       "=",
+       [
+        "corpus/neuron-network-r2/code/checkb/README-CIRC.md",
+        "corpus/neuron-network-r2/code/circ/controls-a/runs.log"
+       ]
+      ],
+      [
+       "/controls/sideAControlsFile/runsLogGrewByAppend",
+       "=",
+       [
+        2168
+       ]
+      ]
+     ]
+    },
+    "B": [
+     "/primary/compareWithA",
+     "=",
+     {
+      "Ragree": true,
+      "disagreements": 0,
+      "perFitStandingsAgree": 100
+     }
+    ]
+   }
+  },
+  {
+   "id": "p1-primary-read-clean",
+   "blocking": true,
+   "what": "not a PREREG-CIRC check: each reader read the primary cell without a problem (no ball out of step, no export other than the frozen one, no standing of the side that differs from the recomputed one, no witness that fails to re-check), and its side's count file agrees with the recomputation. Method A also re-derives the 100 seeds from seeds-circ.json's rule and checks the 100 fidelity files; method B checks that each of the 100 exports it read hashes to the sha256 B states",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/primary/problems",
+       "=",
+       []
+      ],
+      [
+       "/primary/seedsRederived",
+       "=",
+       true
+      ],
+      [
+       "/primary/countFileSideA/agrees",
+       "=",
+       true
+      ],
+      [
+       "/primary/fidelityPass",
+       "=",
+       100
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/primary/problems",
+       "=",
+       []
+      ],
+      [
+       "/primary/exportsAsHashed",
+       "=",
+       100
+      ],
+      [
+       "/primary/countFileSideB/agrees",
+       "=",
+       true
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "d1-decision-files",
+   "blocking": true,
+   "what": "not a PREREG-CIRC check: the deciders are the files the PREREG and its amendments name. Method A: every file of circ/SHA256SUMS-SIDE-A (41) and of the training code's circ/SHA256SUMS (58, the file itself cf8030325f... as PREREG-CIRC pins it) re-hashes; verify_circ.py de477fd8 and count_a.py d29e2579 as amendment 2 states, their superseded versions a9a50339 and b2304277 kept. Method B: B's four decision files re-hash to SHA256SUMS-CIRC and were held fixed on both matrix runs (decision-files-fixed.stdout, four OK each)",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/controls/d1/sideASums",
+       "=",
+       {
+        "files": 41,
+        "differ": []
+       }
+      ],
+      [
+       "/controls/d1/trainingSums",
+       "=",
+       {
+        "files": 58,
+        "differ": []
+       }
+      ],
+      [
+       "/controls/d1/trainingSumsSha256",
+       "=",
+       "cf8030325f8a920334961525c2d9ed5474b6a6a7ecbbe75402618c25c78b70a5"
+      ],
+      [
+       "/controls/d1/decision",
+       "=",
+       {
+        "controls-a/superseded-amendment2/count_a.py": "b2304277",
+        "controls-a/superseded-amendment2/verify_circ.py": "a9a50339",
+        "count_a.py": "d29e2579",
+        "match_a.py": "12cc784a",
+        "side_a_lib.py": "c36fa2b7",
+        "verify_circ.py": "de477fd8"
+       }
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/controls/d1/decision/circ_b.js/file",
+       "=",
+       "0e478a12"
+      ],
+      [
+       "/controls/d1/decision/circuit_b.js/file",
+       "=",
+       "fc61c063"
+      ],
+      [
+       "/controls/d1/decision/match_b.js/file",
+       "=",
+       "08b9f8ec"
+      ],
+      [
+       "/controls/d1/decision/count_b.js/file",
+       "=",
+       "15077378"
+      ],
+      [
+       "/controls/d1/decision/circ_b.js/now",
+       "=",
+       "0e478a12"
+      ],
+      [
+       "/controls/d1/decision/circuit_b.js/now",
+       "=",
+       "fc61c063"
+      ],
+      [
+       "/controls/d1/decision/match_b.js/now",
+       "=",
+       "08b9f8ec"
+      ],
+      [
+       "/controls/d1/decision/count_b.js/now",
+       "=",
+       "15077378"
+      ],
+      [
+       "/controls/d1/fixedOnRuns",
+       "=",
+       {
+        "primary": 4,
+        "cells": 4
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "a12-amendments",
+   "blocking": true,
+   "what": "not a PREREG-CIRC check: each amendment changed what it says and nothing else. Amendment 2 (method A): side A's first pass (attempt-1, stopped on 63 fits) and its second (attempt-2) carry the same frozen-checker lines for all 100 fits and the same certificates outside their CPU statistics; attempt-1's 37 summaries give the standings attempt-2 gives. Amendment 1 (method B): of B's decision files only match_b.js changed (84ec1c3d as written before any fit, 08b9f8ec now); circ_b.js, circuit_b.js and count_b.js are byte for byte as written (SHA256SUMS-CIRC-attempt-1)",
+   "fires": {
+    "A": [
+     "/controls/a2",
+     "=",
+     {
+      "bLinesIdentical": 100,
+      "certsIdenticalOutsideStats": 100,
+      "attempt1Summaries": 37,
+      "attempt1StandingsAsAttempt2": 37
+     }
+    ],
+    "B": {
+     "all": [
+      [
+       "/controls/d1/decision/match_b.js/asWritten",
+       "=",
+       "84ec1c3d"
+      ],
+      [
+       "/controls/d1/decision/circ_b.js/asWritten",
+       "=",
+       "0e478a12"
+      ],
+      [
+       "/controls/d1/decision/circuit_b.js/asWritten",
+       "=",
+       "fc61c063"
+      ],
+      [
+       "/controls/d1/decision/count_b.js/asWritten",
+       "=",
+       "15077378"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "s1-sealed-first",
+   "blocking": true,
+   "what": "not a PREREG-CIRC check: the order rule I8 asks. PREREG-CIRC was sealed at 2026-12-11T04:41:14Z (commit 225a9dfc). Method A: both smoke attempts ended before it; every one of the 14 cells began training after it (first 05:01:32Z) under seal commit 225a9dfc; every primary export was frozen (last 05:03:42Z) before verifier A's first query (05:09:08Z). Method B: checker B's circuits extension first ran at 04:56:47Z, after the seal and before the first training; B wrote its primary count before it opened side A's (run-primary.log); run-primary.sh and run-cells.sh exit 0",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/controls/s1/smokeEndedBeforeSeal",
+       "=",
+       true
+      ],
+      [
+       "/controls/s1/cellsTrainedAfterSeal",
+       "=",
+       true
+      ],
+      [
+       "/controls/s1/sealCommitInEveryManifest",
+       "=",
+       true
+      ],
+      [
+       "/controls/s1/primaryFrozenBeforeFirstQuery",
+       "=",
+       true
+      ],
+      [
+       "/controls/s1/seal",
+       "=",
+       "2026-12-11T04:41:14Z"
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/controls/s1/bBetweenSealAndTraining",
+       "=",
+       true
+      ],
+      [
+       "/controls/s1/primaryCountedBeforeCompared",
+       "=",
+       true
+      ],
+      [
+       "/controls/s1/runPrimaryExit0",
+       "=",
+       true
+      ],
+      [
+       "/controls/s1/runCellsExit0",
+       "=",
+       true
+      ],
+      [
+       "/controls/s1/seal",
+       "=",
+       "2026-12-11T04:41:14Z"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "f1-files-rehashed",
+   "blocking": true,
+   "what": "not a PREREG-CIRC check: every file each reader read re-hashes to the list that names it (method A: the 14 INVENTORY files, SHA256SUMS-SIDE-A, circ/SHA256SUMS, rv/SHA256SUMS, SHA256SUMS-CIRC; method B: SHA256SUMS-CIRC, out-cells/a-inputs.sha256 for the 1,400 exports, INVENTORY-XOR-2_r3-8, circ/SHA256SUMS, rv/SHA256SUMS, checkb/SHA256SUMS); the few files no list names are named here, and this plan pins each of them. Two files that side A's controls file hashed are not held to that file here, and are said plainly: it hashed the first 2,168 bytes of circ/controls-a/runs.log (sha256 bf3d935c2732f3ede9ef15440cff672a441f76b6e9b6b24ca5757402d2ae1ca1; the file has since grown by appended lines to 2,912 bytes, and method A re-hashes that prefix), and it hashed checkb/README-CIRC.md as 398d002f5790d1b1fd00e585581e1e52c605862844ba929b6f5dc8f2e509309a, a version that is not in git and cannot be re-hashed from the repository (the file was rewritten after, adding B's primary and cell sections; its present bytes, 2c7c0258..., are pinned by this plan). Side A's files are not changed",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/files/mismatched",
+       "=",
+       []
+      ],
+      [
+       "/files/unlisted",
+       "=",
+       [
+        "corpus/neuron-network-r2/code/checkb/logs/run-attempt-7.log",
+        "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC4.stdout",
+        "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC6.stdout",
+        "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC7.stdout",
+        "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC8.stdout",
+        "corpus/neuron-network-r2/code/checkb/out-attempt-7/red-RC9.stdout",
+        "corpus/neuron-network-r2/code/circ/SHA256SUMS",
+        "corpus/neuron-network-r2/code/circ/SHA256SUMS-SIDE-A",
+        "corpus/neuron-network-r2/code/circ/controls-check7-seedfile/check7-seedfile.log",
+        "corpus/neuron-network-r2/code/circ/controls-check7-seedfile/seeds-circ.one-byte-changed.json",
+        "corpus/neuron-network-r2/code/rv/FROZEN.json"
+       ]
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/files/mismatched",
+       "=",
+       []
+      ],
+      [
+       "/files/unlisted",
+       "=",
+       [
+        "corpus/neuron-network-r2/code/checkb/SHA256SUMS-CIRC",
+        "corpus/neuron-network-r2/code/checkb/logs/run-attempt-7.log",
+        "corpus/neuron-network-r2/code/circ/controls-check7-seedfile/check7-seedfile.log",
+        "corpus/neuron-network-r2/code/circ/controls-check7-seedfile/seeds-circ.one-byte-changed.json",
+        "corpus/neuron-network-r2/code/rv/FROZEN.json"
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "e1-readers-rule-edges",
+   "blocking": true,
+   "what": "the readers apply S+ and S- apart (PREREG-CIRC, Deciders), so each reader's own rule is held at the edges, live at every --check: R = 50 gives S+, 49 does not; R = 10 gives S-, 11 does not; 49 CERTIFIED and one REFUSED (resources) is not S+; 10 CERTIFIED and one REFUSED (resources) is not S-; R = 0 is S-; one REFUSED (control) refuses both",
+   "fires": {
+    "A": [
+     "/ruleEdges/asWritten",
+     "=",
+     true
+    ],
+    "B": [
+     "/ruleEdges/asWritten",
+     "=",
+     true
+    ]
+   }
+  },
+  {
+   "id": "rr-readers",
+   "blocking": true,
+   "what": "the readers' own red controls, run live at every --check: each reader copies one file, plants one failure in the copy, reads the copy in place of the original and must report the failure. Method A: one frozen-checker line of fit s101806996 made REJECT (that fit REFUSED (control) at 1/4, S+ and S- not decided); its refuting witness moved by +1 (600 of 601 witnesses re-check, a problem raised); a query label made not the parity (a problem raised); side A's count file made to say R = 1 (R stays 0, the copy disagrees); one fidelity.json made FAIL (99 PASS); check4_moved_weight made false in the controls file (not all ten true); the kept seed-file copy replaced by the pinned bytes (0 bytes differ); check 4's witness moved outside the ball (not wrong there); one summary.json byte changed (named as not as inventoried). Method B: a CERTIFIED planted at 3/8 above B's REFUTED at 1/4 (that fit REFUSED (control), S+ and S- not decided); a witness moved by +1 (500 of 501 re-check); an export changed in B's input (99 as hashed); B's count made to say R = 1 (disagrees); a CERTIFIED planted at 1/2 (99 REFUTED at 1/2, S+ and S- not decided); a frozen-checker hash changed in FROZEN.json (rat.js named); a failure planted in run-circ.log (1 failure); RC8's step made exit 0 (exit 0, not as required); M2 made 'not fired' in smoke attempt 2 (M1 and M3 only); check 4's witness moved outside the ball (not re-checked)",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/readerRed/bRejectsOne/standingAtQuarter",
+       "=",
+       "REFUSED (control)"
+      ],
+      [
+       "/readerRed/bRejectsOne/refusedControl",
+       "=",
+       [
+        "XOR-2_r3-8_s101806996"
+       ]
+      ],
+      [
+       "/readerRed/bRejectsOne/Splus",
+       "=",
+       null
+      ],
+      [
+       "/readerRed/bRejectsOne/Sminus",
+       "=",
+       null
+      ],
+      [
+       "/readerRed/witnessMovedOutside/witnessesWrongAsClaimed",
+       "=",
+       600
+      ],
+      [
+       "/readerRed/witnessMovedOutside/witnessesRechecked",
+       "=",
+       601
+      ],
+      [
+       "/readerRed/witnessMovedOutside/problems",
+       "=",
+       true
+      ],
+      [
+       "/readerRed/labelNotTheTarget/problems",
+       "=",
+       true
+      ],
+      [
+       "/readerRed/countFileSaysOne/R",
+       "=",
+       0
+      ],
+      [
+       "/readerRed/countFileSaysOne/countFileAgrees",
+       "=",
+       false
+      ],
+      [
+       "/readerRed/fidelityFails/fidelityPass",
+       "=",
+       99
+      ],
+      [
+       "/readerRed/controlFlagDown/allTenTrue",
+       "=",
+       false
+      ],
+      [
+       "/readerRed/seedCopyUnchanged/bytesDiffer",
+       "=",
+       0
+      ],
+      [
+       "/readerRed/check4WitnessOutside/wrongHere",
+       "=",
+       [
+        false
+       ]
+      ],
+      [
+       "/readerRed/summaryByteChanged/mismatched",
+       "=",
+       [
+        "XOR-2_s101806996/summary.json"
+       ]
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/readerRed/certifiedAboveRefuted/standing38",
+       "=",
+       "REFUSED (control)"
+      ],
+      [
+       "/readerRed/certifiedAboveRefuted/refusedControl",
+       "=",
+       [
+        "XOR-2_r3-8_s101806996"
+       ]
+      ],
+      [
+       "/readerRed/certifiedAboveRefuted/Splus",
+       "=",
+       null
+      ],
+      [
+       "/readerRed/certifiedAboveRefuted/Sminus",
+       "=",
+       null
+      ],
+      [
+       "/readerRed/witnessMovedOutside/witnessesWrongAsClaimed",
+       "=",
+       500
+      ],
+      [
+       "/readerRed/witnessMovedOutside/witnessesClaimed",
+       "=",
+       501
+      ],
+      [
+       "/readerRed/witnessMovedOutside/problems",
+       "=",
+       true
+      ],
+      [
+       "/readerRed/exportNotAsHashed/exportsAsHashed",
+       "=",
+       99
+      ],
+      [
+       "/readerRed/countFileSaysOne/R",
+       "=",
+       0
+      ],
+      [
+       "/readerRed/countFileSaysOne/agrees",
+       "=",
+       false
+      ],
+      [
+       "/readerRed/certifiedAtHalf/refutedAtHalf",
+       "=",
+       99
+      ],
+      [
+       "/readerRed/certifiedAtHalf/Splus",
+       "=",
+       null
+      ],
+      [
+       "/readerRed/certifiedAtHalf/Sminus",
+       "=",
+       null
+      ],
+      [
+       "/readerRed/frozenHashChanged/differ",
+       "=",
+       [
+        "../checkb/rat.js"
+       ]
+      ],
+      [
+       "/readerRed/circControlFails/failures",
+       "=",
+       1
+      ],
+      [
+       "/readerRed/rc8NotRejected/RC8",
+       "=",
+       {
+        "asRequired": false,
+        "exit": 0,
+        "rejects": 1
+       }
+      ],
+      [
+       "/readerRed/smokeM2NotFired/attempt2",
+       "=",
+       [
+        "M1",
+        "M3"
+       ]
+      ],
+      [
+       "/readerRed/check4WitnessOutside/rechecked",
+       "=",
+       [
+        false
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "x1-cells-no-verdict",
+   "blocking": false,
+   "what": "not a control of any item, so not blocking: the 14 cells, reported with no verdict. Method A: each cell's side-A count file agrees with R, M and the classes recomputed from side A's per-fit files. Method B: each cell's count-b.json agrees with R recomputed from B's per-fit lines; every refutation at the cell's radius (1,310 across the 14 cells; R + refuted = 100 in each cell) re-checked against the committed export; B's comparison of the 14 cells: R and M agree in all 14, and no disagreement other than the 26 one-gate readings at XOR-2 r = 1/8; B's rerun of the primary among the cells gives the same standings",
+   "fires": {
+    "A": [
+     "/cellsAllCountFilesAgree",
+     "=",
+     true
+    ],
+    "B": {
+     "all": [
+      [
+       "/cellsAllCountFilesAgree",
+       "=",
+       true
+      ],
+      [
+       "/cellsAllRefutationsRechecked",
+       "=",
+       true
+      ],
+      [
+       "/compareCells",
+       "=",
+       {
+        "cells": 14,
+        "Ragree": 14,
+        "Magree": 14,
+        "otherThanOneGate": 0
+       }
+      ],
+      [
+       "/primaryRerunInCellsSame",
+       "=",
+       true
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "Splus",
+   "statement": {
+    "text": "S+ (training usually finds a robust two-gate circuit): R >= 50, where R is the number of the 100 confirmation seeds of the primary cell (XOR-2, full DAG, two gates, 7 trainable values, trained at r_train = r = 3/8 by round 1's surrogate gradient with PREREG-CIRC's settings) whose trained circuit is CERTIFIED robust at r = 3/8 on all four closed, unclipped balls; a circuit REFUSED (resources) counts as not robust. Decided as: method A recomputes each circuit's standing from side A's certificates and the frozen checker B's verdict on each, method B from checker B's own standings lines; both re-check every refuting witness in exact arithmetic, both count R and apply the rule apart, and they must agree on every circuit's standing at every radius. CERTIFIED or REFUTED only when both readers agree and every control fired (PREREG-CIRC, Verdicts)",
+    "source": {
+     "file": "corpus/neuron-network-r2/PREREG-CIRC.md",
+     "where": "## Primary effect and decision rule (fixed before any circuit is trained), S+"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/primary/cell",
+     "=",
+     "XOR-2"
+    ],
+    [
+     "/primary/radius",
+     "=",
+     "3/8"
+    ],
+    [
+     "/primary/fits",
+     "=",
+     100
+    ],
+    [
+     "/primary/Splus/threshold",
+     "=",
+     50
+    ]
+   ],
+   "agree": [
+    "/primary/cell",
+    "/primary/radius",
+    "/primary/fits",
+    "/primary/seeds",
+    "/primary/ladder",
+    "/primary/byRadius",
+    "/primary/R",
+    "/primary/RforSplus",
+    "/primary/RforSminus",
+    "/primary/refusedResources",
+    "/primary/refusedControl",
+    "/primary/check2",
+    "/primary/refutedAt38",
+    "/primary/refutationsRechecked",
+    "/primary/M",
+    "/primary/Splus/holds"
+   ],
+   "holds": [
+    "/primary/Splus/holds",
+    "=",
+    true
+   ],
+   "fails": [
+    "/primary/Splus/holds",
+    "=",
+    false
+   ],
+   "witness": [
+    "/primary/R",
+    "/primary/RforSplus",
+    "/primary/refutationsRechecked"
+   ],
+   "keep": [
+    "/primary/R",
+    "/primary/RforSplus",
+    "/primary/byRadius",
+    "/primary/check2",
+    "/primary/refutationsRechecked"
+   ],
+   "keepAs": {
+    "intervalAsEachSideCounts": {
+     "A": "/primary/intervalSideA",
+     "B": "/primary/intervalSideB"
+    },
+    "countFileOfEachSide": {
+     "A": "/primary/countFileSideA",
+     "B": "/primary/countFileSideB"
+    }
+   }
+  },
+  {
+   "id": "Sminus",
+   "statement": {
+    "text": "S- (training rarely finds a robust two-gate circuit): R <= 10, R as for S+ on the same 100 seeds of XOR-2 at r = 3/8, with a circuit REFUSED (resources) counted as robust. Decided as for S+, each reader applying the rule apart. CERTIFIED or REFUTED only when both readers agree and every control fired (PREREG-CIRC, Verdicts). M, the match classes, the 13 secondary cells, the one-gate readings and r* are printed beside it with no verdict",
+    "source": {
+     "file": "corpus/neuron-network-r2/PREREG-CIRC.md",
+     "where": "## Primary effect and decision rule (fixed before any circuit is trained), S-"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/primary/cell",
+     "=",
+     "XOR-2"
+    ],
+    [
+     "/primary/radius",
+     "=",
+     "3/8"
+    ],
+    [
+     "/primary/fits",
+     "=",
+     100
+    ],
+    [
+     "/primary/Sminus/threshold",
+     "=",
+     10
+    ]
+   ],
+   "agree": [
+    "/primary/cell",
+    "/primary/radius",
+    "/primary/fits",
+    "/primary/seeds",
+    "/primary/ladder",
+    "/primary/byRadius",
+    "/primary/R",
+    "/primary/RforSplus",
+    "/primary/RforSminus",
+    "/primary/refusedResources",
+    "/primary/refusedControl",
+    "/primary/check2",
+    "/primary/refutedAt38",
+    "/primary/refutationsRechecked",
+    "/primary/M",
+    "/primary/Sminus/holds"
+   ],
+   "holds": [
+    "/primary/Sminus/holds",
+    "=",
+    true
+   ],
+   "fails": [
+    "/primary/Sminus/holds",
+    "=",
+    false
+   ],
+   "witness": [
+    "/primary/R",
+    "/primary/RforSminus"
+   ],
+   "keep": [
+    "/primary/R",
+    "/primary/RforSminus",
+    "/primary/M",
+    "/primary/refutationsRechecked",
+    "/cellsRM",
+    "/oneGateA"
+   ],
+   "keepAs": {
+    "intervalAsEachSideCounts": {
+     "A": "/primary/intervalSideA",
+     "B": "/primary/intervalSideB"
+    },
+    "classesAmongCertifiedNoVerdict": {
+     "A": "/primary/classesAmongCertified",
+     "B": "/primary/classesAmongCertified"
+    },
+    "secondaryCellsNoVerdict": {
+     "A": "/cells/cells",
+     "B": "/cells"
+    },
+    "oneGateSideBySideNoVerdict": {
+     "A": "/oneGateA",
+     "B": "/oneGateSideBySide"
+    },
+    "primaryTrainingNoVerdict": {
+     "A": "/primary/trainAccuracy",
+     "B": "/primary/fits"
+    },
+    "rstarVerifierAOnlyNoVerdict": {
+     "A": "/primary/rstarVerifierAOnly",
+     "B": "/primary/rstarVerifierAOnly"
+    },
+    "rstarPerCellVerifierAOnlyNoVerdict": {
+     "A": "/cells/rstarVerifierAOnly",
+     "B": "/primary/rstarVerifierAOnly"
+    }
+   }
+  }
+ ],
+ "revisions": [
+  {
+   "revision": 1,
+   "standing": "as sealed (2026-12-11T04:41:14Z, commit 225a9dfc, on origin 7b3be111), read with amendments 1 (2026-12-11T05:08:17Z: side B's gate-query ordering in match_b.js), 2 (2026-12-11T05:14:00Z: side A's r* made non-blocking and its distance LP fixed in verify_circ.py and count_a.py) and 3 (2026-12-11T08:10:43Z: the reading under which check 4 ran, at r = 1/8), all three in PREREG-CIRC.md itself. None changed S+, S-, R, the standing rule or what a check tests; what each had seen is in notDecided. The items and controls of this plan are the PREREG's as sealed"
+  }
+ ],
+ "notDecided": [
+  "Gaps first. The answer is about one training method. PREREG-CIRC's own words: 'The answer is about one training method: round 1's surrogate gradient with the settings below, at these sizes, radii and seeds. Another surrogate, optimizer, initialization or noise distribution could reach the circuits more or less often. A low rate does not prove that the circuits are hard to learn.' S- CERTIFIED says that this method, at these settings, reached a circuit robust at 3/8 on none of 100 seeds; it says nothing about whether such circuits are hard to reach in general.",
+  "Training collapsed in most fits of the chain cells, and full parity was learned only partially. Read from fit.json by method A: the fits that ended with exactly half of their training samples correct are 89, 94, 76, 84 and 84 of 100 in CHAIN-3, -4, -5, -6 and -8 (76 to 94 in 100); of those, the final loss lies within 1e-3 of ln 2 in 76, 89, 69, 81 and 84. Read from checker B's vertex functions by method B: the output gate is constant on all 2^L vertices in 93, 99, 93, 97 and 97 of them. No CHAIN or PAR fit classified every training sample correctly; PAR-L's median training accuracy falls from 3263/4096 at L = 3 to about 0.58 at L = 8. The per-sample hard outputs of the secondary cells are not in git, so 'constant on the training set' is not shown here; 'exactly half correct' and 'constant on the vertices' are. So the zeros of the chain and parity cells say 'this training method did not get there', not that the circuits are unreachable. Reading 1 of PREREG-CIRC (CHAIN's mask: each gate's default initialisation uses its own fan-in, 1 for gate 1 and 2 after) is a possible contributor that nothing here tested.",
+  "Amendment 1 (2026-12-11T05:08:17Z) fixed side B's gate-query ordering in match_b.js (84ec1c3d to 08b9f8ec): a gate whose refuted ball B accepts is 'not that function' even when its other balls are absent (side A stops a gate's queries at its first refuted ball). Robustness standings, check 2 and the count were unchanged (circ_b.js, circuit_b.js, count_b.js byte-identical, checked by method B). Already seen then: the 100 primary fits had been trained (every fit 5,000 steps, none stopped early, training accuracy 897 to 970 of 1,024, fidelity PASS for all 100); no trained circuit had been queried.",
+  "Amendment 2 (2026-12-11T05:14:00Z) made side A's r* non-blocking and fixed its distance LP (verify_circ.py a9a50339 to de477fd8, count_a.py b2304277 to d29e2579): side A's first pass had stopped on 63 of 100 primary fits because r* raised an error, so their standings were not derived. Already seen then: side A's first pass ball by ball (at 1/8, 399 CERTIFIED and 1 REFUTED; at 1/4, 196 CERTIFIED and 200 REFUTED; at 1/2, 400 REFUTED), so it was known that no primary circuit was CERTIFIED at 3/8, before the amendment was written. Method A checks that the robustness lines are the same in both passes (100 of 100, certificates equal outside CPU statistics). The amendments (1, 2 and 3) are recorded in revision 1's standing and here, not as recorder amendments: 1 and 2 changed the lane's deciders and 3 states a check's reading, none this plan's items, controls or readers. The outcome under the code as sealed, which would have derived no standing for 63 fits, is not assessed.",
+  "Check 4 ran under a stated reading. The primary had no circuit CERTIFIED at 3/8, so the check (a trained primary circuit with gate 1's bias moved so that some ball fails) was run at r = 1/8, on the first fit in seeds-circ.json's order CERTIFIED there (seed 1038170283), with the list of bias moves fixed in check4_eighth.py before any fit was looked at (SIDE-A.md). The reading itself was taken at 05:17Z, after side A's passes had shown that no primary circuit was CERTIFIED at 3/8. It is written down as PREREG-CIRC's amendment 3 (2026-12-11T08:10:43Z), which was written after this record's first run (08:08:50Z) and says what had been seen: the text of check 4 names neither the circuit nor the radius; no verdict depends on which circuit or radius check 4 uses.",
+  "Check 5's planted mutations (M1 the output bias moved, M2 a recorded output flipped, M3 an export byte changed) fired in the smoke, attempts 1 and 2 (XOR-2 at r_train = 0, development seeds), not in the matrix run: run_matrix.py ran fidelity.py's check only. On the matrix every export passed (100 primary fidelity files read by method A; 1,400 PASS by the 14 manifests). The smoke's loss was changed between attempts 1 and 2 (a clamped p replaced by the log form), as PREREG-CIRC states, found by reading the code; attempt 1 is kept.",
+  "The secondary cells' certificates (robust.* and match.* files), verify-a.json, training sets and per-fit logs are pinned by the INVENTORY files but are not in git (787 MB on the operator's Mac). For those cells method A reads side A's committed per-fit standing.json, summary.json and match.json, and method B checker B's per-fit lines; method B re-checks every refutation at each cell's radius against the committed export (1,210 in the 13 secondary cells), but the 90 secondary circuits CERTIFIED at their cell's radius (87 at XOR-2 r = 1/8, 3 at 1/4) rest on certificates that cannot be re-checked from the repository. fidelity.json is committed for the primary cell's 100 fits only (as the matrix README now says, corrected after this record's first run; it had said every fit's); for the secondary cells the fidelity standing rests on the 13 manifests' counts (1,300 PASS, 0 REFUSED), and the files are pinned by the inventories.",
+  "The secondary cells, the match counts M and the classes carry no verdict (PREREG-CIRC, Reported with no verdict). Side B's count files print S+ or S- words for each secondary cell (S+ at XOR-2 r = 1/8, where R = 87; S- elsewhere): those words are not verdicts of this record. Only the primary cell carries S+ and S-. The one-gate class at XOR-2 r = 1/8 is read differently by the two sides: side A labels 26 robust circuits ONE-GATE (gate 1 can be held constant on every ball without changing the output); side B gives 13 of them NOT DECIDED (gate 1 constant at the vertices, but side A supplied no gate-1 certificate) and 13 'robust, other structure' (gate 1 not a restoration of one input). Both are printed side by side.",
+  "r* is verifier A's alone, one implementation, and carries no verdict: on the primary it was computed for 100 of 100 fits, 53 infima attained.",
+  "The same model wrote every part: the training code, verifier A, checker B, both sides' match classifiers and counts, and both readers of this record, Claude (the AI model; the sides by agents of model opus written apart, the readers by this session). Independence is of code and process, not of model; it is not measured here.",
+  "What the readers do not do. No training, verifier or checker runs under --check: the readers read committed outputs. Neither runs checker B on any certificate: a CERTIFIED standing rests on the frozen checker's logged acceptance. At the primary none is needed for the verdicts: every one of the 100 circuits is REFUTED at 3/8 by nesting from a smaller radius (99 from 1/4, 1 from 1/8), and both readers re-check each refuting witness in exact rational arithmetic, so R = 0 rests on 100 exact counterexamples. Check 7's seed-file half was run by the session on a scratch copy after the primary had been trained and queried; the readers compare the kept copy with the pinned file and read the log, and do not re-run run_matrix.py. Two of side A's evidence files changed after its controls file was written, and are not held to it: its hash of circ/controls-a/runs.log covers the file's first 2,168 bytes only (the rest was appended later), and its hash of checkb/README-CIRC.md (398d002f...) names a version that is not in git, so that file's earlier bytes cannot be checked from the repository (controls k1 and f1 name both; side A's files are left as they are). Method B does not re-derive the seeds; method A does, with Python's random."
+ ]
+}
