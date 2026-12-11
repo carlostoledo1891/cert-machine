@@ -299,3 +299,17 @@ item, decider or verdict:
    the pod and only their sha256, dtype, shape and byte layout come off. "S's voltage array equals arm R's bit for bit"
    and "S's stimulus equals E2's sample for sample" are then read as equality of sha256 over the same byte layout
    (little-endian float64 for voltage, float32 for stimulus, C order), which each decider computes for its own arrays.
+
+**Amendment 2 (2026-12-11T00:01:14Z), red control 2 only, written AFTER both deciders' outputs were seen by the lane lead.** What had
+been seen: every verdict and value of decider A (run of record exit 0, all five controls fired) and of decider B (run
+exit 0; control 2 did not fire under its reading, so 42 of its 81 readings were REFUSED for control); the two agree on
+every measured value (units, windows, every arm's counts and spike lists, D0 and D1, Allen's counts). The text of
+control 2, "a fixture with a spike at the last step of W must change count", was read two ways: as the last step of
+the planted window W′ (decider A, reading A18; then the spike lies outside W and inside W′, and the count changes) and
+as the last step of the true W (decider B, reading 10; then the spike lies inside both, and the count cannot change,
+so the control cannot fire). Change: the fixture's spike is placed at the last step of the planted window W′ (start
+i0 + 1, length L + 2 samples as each decider built it), which lies outside W; the control fires when the count in W′
+exceeds the count in W by one. Revision 1 of the record keeps the sealed text and its consequence (decider B's
+control 2 did not fire: the items it guards are REFUSED for control in revision 1); revision 2 applies this
+amendment, re-running control 2 only, in both deciders; no item, arm or other control changes.
+
