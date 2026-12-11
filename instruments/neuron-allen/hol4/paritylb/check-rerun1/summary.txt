@@ -1,0 +1,17 @@
+started 2026-12-11T04:19:44Z
+build paritylb (P0-P4) on net and twogate	exit=0	expected=0	as-expected
+tagcheck net twogate paritylb	exit=0	expected=0	as-expected
+stmtcheck (items, witnesses, negations, definitions)	exit=0	expected=0	as-expected
+R7 stmtcheck red (P1 with r <= 1/4, P2- with 1/5: must read DIFFERS)	exit=1	expected=1	as-expected
+R7 stmtcheck red: statements on disk reading DIFFERS	exit=2	expected=2	as-expected
+R5 R6 negations: build red/neg	exit=0	expected=0	as-expected
+R5 R6 negations: tagcheck red/neg	exit=0	expected=0	as-expected
+R5 red/rc5 engine identical to paritylbScript.sml's	exit=0	expected=0	as-expected
+R5 build red/rc5 (the P2- proof with 1/5 for 1/4)	exit=1	expected=nonzero	as-expected
+R5 red/rc5 fails at the proof of P2minus_fifth	exit=0	expected=0	as-expected
+R6 build red/rc6 (witness theorem at R2's circuit, r = 1/4)	exit=1	expected=nonzero	as-expected
+R6 red/rc6 fails at the proof of R6_wit_quarter	exit=0	expected=0	as-expected
+R7 build red/cheat	exit=0	expected=0	as-expected
+R7 tagcheck red/cheat (must catch the cheat)	exit=1	expected=1	as-expected
+finished 2026-12-11T04:32:55Z
+run exit=0

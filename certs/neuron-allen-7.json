@@ -1,0 +1,854 @@
+{
+ "format": "cert-machine lane record 3",
+ "what": "Can two gates compute noisy 3-bit parity? (corpus/neuron-allen/PREREG-6.md, items P0(a), P0(b), P1, P2-, P3-, P4-; P2+, P3+, P4+ as composed claims; P5 not entered, as its condition does not hold): each item proved as written in two kernels written apart, Lean 4 (with the external kernels nanoda and con-leche on its export) and HOL4, with the PREREG's calibration C1 to C5 and red controls R1 to R7 fired, R1 to R4 and C1 to C5 in two exact checkers written apart (W1, W2) and R5 to R7 in each kernel. This record reads the committed logs, one reader per kernel side (method A the Lean side, in Python; method B the HOL4 side, in Node.js), each also reading the checkers' and the proposer's logs apart, and runs no prover, checker or proposer. It is the lane's seventh record; the earlier ones stay unchanged beside it",
+ "laneId": "neuron-allen-2026-12",
+ "route": "formal",
+ "plan": {
+  "file": "corpus/neuron-allen/lane7.plan.json",
+  "sha256": "32e2b4eacefada48866e7b1302887be2882ac09f887996c012a048f1ff590b73",
+  "format": "cert-machine lane plan 2",
+  "sealed": {
+   "file": "corpus/neuron-allen/PREREG-6.md",
+   "registered": "2026-12-11T03:07:39Z"
+  },
+  "revisions": 1,
+  "asSealed": "revision 1 is the plan as sealed, and its outcome is printed first",
+  "outcomesPrinted": null
+ },
+ "attempt": {
+  "started": "2026-12-11T05:42:05.854Z",
+  "finished": "2026-12-11T05:42:07.570Z",
+  "earlier": [],
+  "methods": {
+   "A": {
+    "receipt": {
+     "method": "A",
+     "argv": [
+      "python3",
+      "-I",
+      "instruments/neuron-allen/read_a7.py"
+     ],
+     "capSeconds": 120,
+     "ended": "finished",
+     "outputSha256": "deac9a43df75690923b5adb3c080e7f58e5673e6d44bd3ca415acb825f83b0d5",
+     "receiptSha256": "e82eabc200bf7cc46327f2edb2317b6bf43d04f29d18a8c1fbe0da73f4252a54"
+    },
+    "seconds": 1.01,
+    "code": [
+     "instruments/neuron-allen/read_a7.py"
+    ],
+    "exposure": "read_a7.py was written on 2026-12-11 by Claude (the AI model), after every side had reported, in the session that wrote this plan, apart from read_b7.mjs, with which it shares no code. It reads the Lean side (the logs check6/run6.sh wrote, with the work-start line and the exploration index of its attempts folder, and the session's re-run in check6-rerun1; the Lean sources under Neuron/ParityLB; Neuron/Gate and Neuron/TwoGate only through check6/SHA256SUMS; the first lane's kcheck/SHA256SUMS for the tools' identity) and the logs of W1, W2 and the proposer under corpus/neuron-allen/parity-lb; it decides nothing. The decisions are Lean's kernel (lake build), nanoda's and con-leche's on the export, #print axioms, and, for the calibration and red controls C1 to C5 and R1 to R4, W1 and W2. The Lean proofs were written by a Claude agent (model opus) from PREREG-6, PREREG-2, PREREG-5 and the Lean sources under Neuron/Gate and Neuron/TwoGate, as PREREG-6 assigns them; the Lean statements were held to the PREREG by reading, and this reader checks of them mechanically only their non-integer constants, gate-count bounds, P0(a)'s one-gate clause and the binders P2- denies"
+   },
+   "B": {
+    "receipt": {
+     "method": "B",
+     "argv": [
+      "node",
+      "instruments/neuron-allen/read_b7.mjs"
+     ],
+     "capSeconds": 120,
+     "ended": "finished",
+     "outputSha256": "5f227cf51e585c0dd411fd332ca24f45e1d338628e8663868b87583a16a56915",
+     "receiptSha256": "eaa56624711705491e6dea03d607bcad40b766352513b6af087d6d2cf0f293ea"
+    },
+    "seconds": 0.597,
+    "code": [
+     "instruments/neuron-allen/read_b7.mjs"
+    ],
+    "exposure": "read_b7.mjs was written on 2026-12-11 by the same author in the same session, in Node.js, apart from read_a7.py, with which it shares no code. It reads the HOL4 side (the logs paritylb/run.sh wrote in paritylb/check, with named files of its attempts folder, and the session's re-run in paritylb/check-rerun1; the HOL4 scripts under hol4/paritylb; the lane's second record's hol4/check/hol4-version.txt for HOL4's identity) and the logs of W1, W2 and the proposer under corpus/neuron-allen/parity-lb; it decides nothing. The decisions are HOL4's kernel (Holmake), its tag check (tagcheck.sml) and its statement check (stmtcheck.sml), HOL4 code run by HOL4 whose printouts are read here, and, for C1 to C5 and R1 to R4, W1 and W2. The HOL4 proofs were written by a second Claude agent (model opus) from PREREG-6, PREREG-2, PREREG-5 and hol4/net, hol4/twogate, apart from the Lean proofs, as PREREG-6 assigns them; this record does not measure that separation"
+   }
+  }
+ },
+ "outcomes": [
+  {
+   "revision": 1,
+   "standing": "as sealed (2026-12-11T03:07:39Z, commit 60fd74d8): the items, calibration C1 to C5 and red controls R1 to R7 as written; PREREG-6 carries no amendment",
+   "plan": {
+    "file": "corpus/neuron-allen/lane7.plan.json",
+    "sha256": "32e2b4eacefada48866e7b1302887be2882ac09f887996c012a048f1ff590b73"
+   },
+   "amendments": [],
+   "items": [
+    {
+     "id": "P0a",
+     "required": true,
+     "statement": {
+      "text": "P0(a) · normal form: every circuit of one or two gates under PREREG-5's convention has, for some reals a, c, u, v, d, the same output as TwoGate(a, c, u, v, d)(y) = G(u·y + v·G(a·y + c) + d) on every y in R^3 (one gate: v = 0). Decided as: method A reads the Lean side, Neuron.ParityLB.P0a (instruments/neuron-allen/lean/Neuron/ParityLB/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, paritylb.P0a (instruments/neuron-allen/hol4/paritylb) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net and PREREG-5's twogate, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry no non-integer constant, as the PREREG's carries none; both bound the gate count to one or two (Lean 1 <= C.length <= 2; HOL4 the lists [g] and [g1; g2]) and both put v = 0 for one gate, read from the Lean source and from HOL4's printout; and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking control fired (PREREG-6, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-6.md",
+       "where": "## The items, P0 · normal form and monotonicity, (a)"
+      },
+      "sha256": "3a62c6ea65e6a672cb651d911b65bcb5d629ac72409aabba5cbb8ff27e6712a5"
+     },
+     "policySha256": "9579d179d5616e89dfc8c41470bffd3ed8a260e23b85d52e0e7c0530076b6660",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/P0a/fractions": [],
+      "theorems": {
+       "A": [
+        "Neuron.ParityLB.P0a"
+       ],
+       "B": [
+        "paritylb.P0a"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem P0a (C : Circuit 3) (h1 : 1 ≤ C.length) (h2 : C.length ≤ 2) : ∃ (a : Fin 3 → ℝ) (c : ℝ) (u : Fin 3 → ℝ) (v d : ℝ), (C.length = 1 → v = 0) ∧ ∀ y : Fin 3 → ℝ, C.eval y = TwoGate a c u v d y",
+       "B": "paritylb.P0a: (∀g. ∃a c u d. ∀y. cout 3 y [g] ⇔ TG a c u 0 d y) ∧ ∀g1 g2. ∃a c u v d. ∀y. cout 3 y [g1; g2] ⇔ TG a c u v d y"
+      }
+     }
+    },
+    {
+     "id": "P0b",
+     "required": true,
+     "statement": {
+      "text": "P0(b) · monotonicity: if a circuit computes 3-bit parity at radius r and 0 <= r' <= r, it computes it at radius r'. Decided as: method A reads the Lean side, Neuron.ParityLB.P0b (instruments/neuron-allen/lean/Neuron/ParityLB/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, paritylb.P0b (instruments/neuron-allen/hol4/paritylb) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net and PREREG-5's twogate, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry no non-integer constant, as the PREREG's carries none, read from the Lean source and from HOL4's printout; and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking control fired (PREREG-6, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-6.md",
+       "where": "## The items, P0 · normal form and monotonicity, (b)"
+      },
+      "sha256": "f3a00d7b5f2949c319e323e53af835d1902b7df550126b8e47b559e6a9bd5575"
+     },
+     "policySha256": "894eb974ec3b7b9489ffb7ae876974cf34fdb963e1be41aa83159b06cfbc2601",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/P0b/fractions": [],
+      "theorems": {
+       "A": [
+        "Neuron.ParityLB.P0b"
+       ],
+       "B": [
+        "paritylb.P0b"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem P0b (C : Circuit 3) (r r' : ℝ) (_h0 : 0 ≤ r') (hle : r' ≤ r) (h : ComputesPar C.eval r) : ComputesPar C.eval r'",
+       "B": "paritylb.P0b: ∀gs r r'. 0 ≤ r' ∧ r' ≤ r ∧ (∀b y. (∀i. 1 ≤ i ∧ i ≤ 3 ⇒ abs (y i − ind (b i)) ≤ r) ⇒ (cout 3 y gs ⇔ par b 3)) ⇒ ∀b y. (∀i. 1 ≤ i ∧ i ≤ 3 ⇒ abs (y i − ind (b i)) ≤ r') ⇒ (cout 3 y gs ⇔ par b 3)"
+      }
+     }
+    },
+    {
+     "id": "P1",
+     "required": true,
+     "statement": {
+      "text": "P1 · below 1/4, two gates suffice (a context item: its outcome was seen by hand before the seal, HAND-NOTES 2): for every 0 <= r < 1/4, G(G(y1 + y2 - 1/2) + y3 - 1/2) computes 3-bit parity at radius r. Decided as: method A reads the Lean side, Neuron.ParityLB.P1 (instruments/neuron-allen/lean/Neuron/ParityLB/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, paritylb.P1 (instruments/neuron-allen/hol4/paritylb) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net and PREREG-5's twogate, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the non-integer constants the PREREG's carries (1/4, 1/2), read from the Lean source and from HOL4's printout; and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking control fired (PREREG-6, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-6.md",
+       "where": "## The items, P1 · below 1/4, two gates suffice"
+      },
+      "sha256": "35eaf6d911abfa6c988aa2058b875c5c1339e103ce29d016384c936aa5bbd1d1"
+     },
+     "policySha256": "dfbc9dbf98abbc8d831ed988dfc5570867d6ce073985cb0b6d83bedff51f4f44",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/P1/fractions": [
+       "1/4",
+       "1/2"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.ParityLB.P1"
+       ],
+       "B": [
+        "paritylb.P1"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem P1 (r : ℝ) (hr0 : 0 ≤ r) (hr : r < 1 / 4) : ComputesPar (fun y => G (G (y 0 + y 1 - 1 / 2) + y 2 - 1 / 2)) r",
+       "B": "paritylb.P1: ∀r. 0 ≤ r ∧ r < 1 / 4 ⇒ ∀b y. (∀i. 1 ≤ i ∧ i ≤ 3 ⇒ abs (y i − ind (b i)) ≤ r) ⇒ (G (ind (G (y 1 + y 2 − 1 / 2)) + y 3 − 1 / 2) ⇔ par b 3)"
+      }
+     }
+    },
+    {
+     "id": "P2minus",
+     "required": true,
+     "statement": {
+      "text": "P2- · the question at r = 1/4, its minus half: there are no reals a, c, u, v, d such that TwoGate(a, c, u, v, d) computes 3-bit parity at radius 1/4. With P0(a) it covers every circuit of one or two gates, so the item holds only with P0(a) proved on the same side. Its plus half, P2+, is the composed claim of the same name, REFUTED when this item is CERTIFIED. Each side also proved the shape of R2 directly (Lean R2_eq, R2 = [0, 1/4); HOL4 R2_shape, for r >= 0 some circuit of one or two gates works iff r < 1/4); it is kept under 'beyondTheItem' and decides nothing here. Printed beside the item and no part of its evidence: the proposer's count at r = 1/4 ('proposerSearchAtQuarterNotEvidence'), reportable as a search only because C5 holds ('c5AcceptedByBoth'). Decided as: method A reads the Lean side, Neuron.ParityLB.P2minus (instruments/neuron-allen/lean/Neuron/ParityLB/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, paritylb.P2minus (instruments/neuron-allen/hol4/paritylb) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net and PREREG-5's twogate, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the non-integer constant the PREREG's carries (1/4) and deny the existence of exactly the five parameters a, c, u, v, d of a TwoGate, read from the Lean source and from HOL4's printout; HOL4's statement check finds the pair P2+/P2- decided on its minus half; and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking control fired (PREREG-6, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-6.md",
+       "where": "## The items, P2 · the question at r = 1/4, P2-"
+      },
+      "sha256": "00f4fcc825d6e43ee583f161f645b1fe97e125f890ece5eb4dba0e1be0daebb6"
+     },
+     "policySha256": "b8dafb7cb955fcf33474096c7712aadfc894b1c9b68d6a061cfba8ad3aa7a3ff",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/P2minus/fractions": [
+       "1/4"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.ParityLB.P2minus"
+       ],
+       "B": [
+        "paritylb.P2minus"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem P2minus : ¬ ∃ (a : Fin 3 → ℝ) (c : ℝ) (u : Fin 3 → ℝ) (v d : ℝ), ComputesPar (TwoGate a c u v d) (1 / 4)",
+       "B": "paritylb.P2minus: ¬∃a c u v d. ∀b y. (∀i. 1 ≤ i ∧ i ≤ 3 ⇒ abs (y i − ind (b i)) ≤ 1 / 4) ⇒ (TG a c u v d y ⇔ par b 3)"
+      },
+      "beyondTheItem": {
+       "A": {
+        "axioms": [
+         "Classical.choice",
+         "Quot.sound",
+         "propext"
+        ],
+        "fractions": [
+         "1/4"
+        ],
+        "proved": true,
+        "statement": "theorem R2_eq : R2 = Set.Ico 0 (1 / 4)",
+        "theorems": [
+         "Neuron.ParityLB.R2_eq"
+        ]
+       },
+       "B": {
+        "fractions": [
+         "1/4"
+        ],
+        "proved": true,
+        "statement": "∀r. 0 ≤ r ⇒ ((∃gs. 1 ≤ LENGTH gs ∧ LENGTH gs ≤ 2 ∧ ∀b y. (∀i. 1 ≤ i ∧ i ≤ 3 ⇒ abs (y i − ind (b i)) ≤ r) ⇒ (cout 3 y gs ⇔ par b 3)) ⇔ r < 1 / 4)",
+        "tag": {
+         "axioms": 0,
+         "hyps": 0,
+         "oracles": "DISK_THM",
+         "statement": "as written",
+         "status": "ok"
+        },
+        "theorems": [
+         "paritylb.R2_shape"
+        ]
+       }
+      },
+      "proposerSearchAtQuarterNotEvidence": {
+       "A": {
+        "accepted": 0,
+        "acceptedCandidate": null,
+        "candidates": 915747,
+        "duplicates": 496321,
+        "finished": "2026-12-11T05:24:25Z",
+        "r": "1/4",
+        "rejected": 419426,
+        "sentToW1": 419426,
+        "standing": "a proposer's count, not a result about any item (PREREG-6)",
+        "started": "2026-12-11T03:29:25Z",
+        "underCap": true,
+        "w1Errors": 0,
+        "wallSeconds": 6900
+       },
+       "B": {
+        "accepted": 0,
+        "acceptedCandidate": null,
+        "candidates": 915747,
+        "duplicates": 496321,
+        "finished": "2026-12-11T05:24:25Z",
+        "r": "1/4",
+        "rejected": 419426,
+        "sentToW1": 419426,
+        "standing": "a proposer's count, not a result about any item (PREREG-6)",
+        "started": "2026-12-11T03:29:25Z",
+        "underCap": true,
+        "w1Errors": 0,
+        "wallSeconds": 6900
+       }
+      },
+      "c5AcceptedByBoth": {
+       "A": [
+        "4fb60f9379562d726440d500f951554d9d192570b40a321eb9b8f460128485ea",
+        "add1681bce64a145038de92cb6e6a4023d2f5b7e8ecec6e79e8d9876df41e3c4"
+       ],
+       "B": [
+        "4fb60f9379562d726440d500f951554d9d192570b40a321eb9b8f460128485ea",
+        "add1681bce64a145038de92cb6e6a4023d2f5b7e8ecec6e79e8d9876df41e3c4"
+       ]
+      }
+     }
+    },
+    {
+     "id": "P3minus",
+     "required": true,
+     "statement": {
+      "text": "P3- · every r in [1/4, 1/2): for every r with 1/4 <= r < 1/2, no circuit of at most two gates computes 3-bit parity at radius r. Proved as stated on each side (from P0 and P2-, which the PREREG lets it import). 'At most two gates' is read by Lean as C.length <= 2, the empty list included, and by HOL4 as 1 <= LENGTH gs <= 2; the upper bound is bound to the claim and the lower bound is printed per side ('fewestGatesInStatement'), with Lean's proof that the empty circuit computes parity at no radius ('emptyCircuitNeverParity'). Its plus half, P3+, is the composed claim of the same name. Decided as: method A reads the Lean side, Neuron.ParityLB.P3minus (instruments/neuron-allen/lean/Neuron/ParityLB/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, paritylb.P3minus (instruments/neuron-allen/hol4/paritylb) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net and PREREG-5's twogate, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the non-integer constants the PREREG's carries (1/4, 1/2) and bound the gate count by 2 from above, read from the Lean source and from HOL4's printout; HOL4's statement check finds the pair P3+/P3- decided on its minus half; and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking control fired (PREREG-6, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-6.md",
+       "where": "## The items, P3 · every r in [1/4, 1/2), P3-"
+      },
+      "sha256": "ac543f959833721fd4dcf9d310fc41adb1869c63bd870a440c5ebf47d028d9a4"
+     },
+     "policySha256": "3f2ad53781c279bfb9244de1d4045a8cb167d39542bbbd0987d7c533b0208c65",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/P3minus/fractions": [
+       "1/4",
+       "1/2"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.ParityLB.P3minus"
+       ],
+       "B": [
+        "paritylb.P3minus"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem P3minus (r : ℝ) (hr1 : 1 / 4 ≤ r) (_hr2 : r < 1 / 2) : ¬ ∃ C : Circuit 3, C.length ≤ 2 ∧ ComputesPar C.eval r",
+       "B": "paritylb.P3minus: ∀r. 1 / 4 ≤ r ∧ r < 1 / 2 ⇒ ¬∃gs. 1 ≤ LENGTH gs ∧ LENGTH gs ≤ 2 ∧ ∀b y. (∀i. 1 ≤ i ∧ i ≤ 3 ⇒ abs (y i − ind (b i)) ≤ r) ⇒ (cout 3 y gs ⇔ par b 3)"
+      },
+      "fewestGatesInStatement": {
+       "A": 0,
+       "B": 1
+      },
+      "emptyCircuitNeverParity": {
+       "A": {
+        "proved": true,
+        "statement": "theorem nil_not_computes (r : ℝ) (hr : 0 ≤ r) : ¬ ComputesPar (eval ([] : Circuit 3)) r",
+        "theorem": "Neuron.ParityLB.nil_not_computes"
+       },
+       "B": null
+      }
+     }
+    },
+    {
+     "id": "P4minus",
+     "required": true,
+     "statement": {
+      "text": "P4- · just above 1/4: no circuit of at most two gates computes 3-bit parity at any radius r > 1/4. The PREREG notes that P2- implies P4- and that P4 is decided on its own only if P2+ is CERTIFIED; here each side proved P4- as stated (from P0 and P2-), and the item is that theorem. 'At most two gates' is read as for P3-. Its plus half, P4+, is the composed claim of the same name. Decided as: method A reads the Lean side, Neuron.ParityLB.P4minus (instruments/neuron-allen/lean/Neuron/ParityLB/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, paritylb.P4minus (instruments/neuron-allen/hol4/paritylb) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net and PREREG-5's twogate, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the non-integer constant the PREREG's carries (1/4) and bound the gate count by 2 from above, read from the Lean source and from HOL4's printout; HOL4's statement check finds the pair P4+/P4- decided on its minus half; and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking control fired (PREREG-6, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-6.md",
+       "where": "## The items, P4 · just above 1/4, P4-"
+      },
+      "sha256": "67936a17abb1bf4fee8d26d3884ec004b30cbef4e5440a498ff75c4ff6daee73"
+     },
+     "policySha256": "d346a70d48370f2fd912af9412c224870db61ffade303326a8b05bef3695f7c2",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/P4minus/fractions": [
+       "1/4"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.ParityLB.P4minus"
+       ],
+       "B": [
+        "paritylb.P4minus"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem P4minus : ¬ ∃ (C : Circuit 3) (r : ℝ), 1 / 4 < r ∧ C.length ≤ 2 ∧ ComputesPar C.eval r",
+       "B": "paritylb.P4minus: ∀r. r > 1 / 4 ⇒ ¬∃gs. 1 ≤ LENGTH gs ∧ LENGTH gs ≤ 2 ∧ ∀b y. (∀i. 1 ≤ i ∧ i ≤ 3 ⇒ abs (y i − ind (b i)) ≤ r) ⇒ (cout 3 y gs ⇔ par b 3)"
+      },
+      "fewestGatesInStatement": {
+       "A": 0,
+       "B": 1
+      },
+      "emptyCircuitNeverParity": {
+       "A": {
+        "proved": true,
+        "statement": "theorem nil_not_computes (r : ℝ) (hr : 0 ≤ r) : ¬ ComputesPar (eval ([] : Circuit 3)) r",
+        "theorem": "Neuron.ParityLB.nil_not_computes"
+       },
+       "B": null
+      }
+     }
+    }
+   ],
+   "controls": [
+    {
+     "id": "C1-P1-circuit-accepted",
+     "what": "PREREG-6 calibration C1: P1's circuit G(G(y1 + y2 - 1/2) + y3 - 1/2) at r = 1/5 and at r = 0 is accepted by W1 (Python fractions, Fourier-Motzkin with strictness, corpus/neuron-allen/parity-lb/w1) and W2 (Node BigInt, an exact simplex on Lemma S, parity-lb/w2), each folder re-hashed against its own SHA256SUMS. Both readers read both checkers' logs, apart: W1's calib-log.jsonl and W2's logs/calibration-20261211T031344Z.log: lines C1a and C1b, W1 accept with all 36 systems infeasible on verified certificates, W2 ACCEPT with 36 systems and none feasible, 'AS REQUIRED' and 'FIRED'",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "C2-no-noise-circuits-accepted",
+     "what": "PREREG-6 calibration C2: the no-noise circuit h = G((y1+y2+y3 - 1)/2), out = G(y1+y2+y3 - 2h) at r = 0 and the centred one h = G((y1+y2+y3 - 3/2)/2), out = G(y1+y2+y3 - 2h - 1/2) at r = 1/7 are accepted by both checkers (lines C2a, C2b; 36 systems each)",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "C3-E1-two-input-accepted",
+     "what": "PREREG-6 calibration C3: in the checkers' two-input mode (L = 2), E1's circuit G(G(y1 - 1/2) + y2 - 1/2) at r = 1/4 and at r = 49/100 is accepted by both (lines C3a, C3b; 18 systems each)",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "C4-window-ends",
+     "what": "PREREG-6 calibration C4: G(G(y1 - 1/2) + y2 - 1/4) at r = 1/4 (L = 2), whose second gate's input reaches both ends of the window exactly, is accepted by both checkers (line C4; 18 systems). It challenges the reading of the half-open window that W1 and W2 share through Lemma R",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "C5-proposer-recall",
+     "what": "PREREG-6 calibration C5: at r = 1/5 the proposer proposes a candidate that W1 and W2 accept. W1 accepted one candidate from the grid (03:29:18Z) and one from the local search (03:37:04Z), c5/c5-accepted-grid.json and c5-accepted-local.json, each the candidate its mode's summary logs, r = 1/5; the all-parameter MILP accepted none in its 900 s. W2 checked both files at 05:26:07Z (logs/candidates.log: ACCEPT, exit 0, each file named by its own sha256, each output saying every Lemma R system infeasible); the files W2 accepted are byte for byte the two W1 accepted. Read by both readers. Without it the r = 1/4 counts would not be reported as a search (PREREG-6)",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "R1-no-noise-at-hundredth",
+     "what": "PREREG-6 red control R1: C2's no-noise circuit at r = 1/100 is rejected by both checkers. W2 names the PREREG's point, ball 000, y = (1/100, 1/100, 1/100), output G(3/100) = 1, not 0, and checks that it lies in a feasible system it built; W1 names another valid failing point of the same ball, y = (1/100, 1/100, -1/100), and W1's point and the PREREG's were each evaluated as failing by calibrate.py's own evaluator",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "R2-P1-circuit-at-quarter",
+     "what": "PREREG-6 red control R2: P1's circuit at r = 1/4 is rejected by both checkers, on the edges of balls (a set of measure zero a sampler would miss). W2 checks the PREREG's three hand points ((3/4, -1/4, 0) in the ball of 100, (3/4, 3/4, 0) in 110, (3/4, 3/4, 1) in 111) each in a feasible system it built and names (-1/4, 3/4, 0) in 010; W1 names (-1/4, 3/4, -1/4) in 010, another valid failing point, and the PREREG's point fails under calibrate.py's evaluator",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "R3-window-end-and-one-gate",
+     "what": "PREREG-6 red control R3 (L = 2): C4's circuit at r = 26/100 and the one gate G(y1 + y2 - 1/2) at r = 1/4 are rejected by both checkers (lines R3a, R3b), each with its hand point checked by W2 and evaluated by calibrate.py for W1",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "R4-E1-at-half",
+     "what": "PREREG-6 red control R4 (L = 2): E1's circuit at r = 1/2 is rejected by both checkers (PREREG-5's control 1), the PREREG's point (1/2, 0) in the ball of 10 checked by W2 and evaluated by calibrate.py for W1",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "R5-P2minus-uses-noise-and-radius",
+     "what": "PREREG-6 red control R5 (kernels): P2- at r = 1/5 is false, its negation proved with P1's circuit as a TwoGate (a = (1, 1, 0), c = -1/2, u = (0, 0, 1), v = 1, d = -1/2); P2- at r = 0 is false, its negation proved with C2's no-noise circuit (a = (1/2, 1/2, 1/2), c = -1/2, u = (1, 1, 1), v = -2, d = 0); and the P2- proof does not close with 1/5 for 1/4. Method A (Lean): red5_fifth_false and red5_zero_false (not P2minusAt 1/5, not P2minusAt 0) built, exported, axioms propext, Classical.choice and Quot.sound only, the export accepted by nanoda and con-leche, the witnesses read from their proofs; P2minusAt r is, read from the source, P2minus's statement with r for 1/4; red5_script_fails builds only because P2core's script, line for line with every ball at radius 1/5 in place of 1/4 (18 balls), fails inside fail_if_success. Method B (HOL4): red/neg's R5_fifth_witness, R5_neg_fifth, R5_zero_witness, R5_neg_zero built, tag DISK_THM only, each statement as written in the statement check, the witnesses read from HOL4's printout, each negation P2minus's printed statement at 1/5 or 0 under a double negation; red/rc5 (P2minus's statement with 1/5 for 1/4, its proof word for word, its engine text identical to paritylbScript.sml's, all compared here) fails to build at a tactic failure on P2minus_fifth",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "R6-witness-at-R2-point",
+     "what": "PREREG-6 red control R6 (kernels): the witness theorem at R2's circuit (P1's circuit) and r = 1/4 does not close, and its negation is proved at R2's point, the ball of (1, 0, 0), y = (3/4, -1/4, 0). Method A: red6_script_fails builds only because the script that proves red5_fifth_false's witness (from its rewrite by twoGate_p1 on, read here, with 1/4 for 1/5) fails on R6Witness, which is, read from the source, ComputesPar of P1's TwoGate at radius 1/4; red6_false (not R6Witness) built, exported, the three axioms only, accepted by both external kernels, its point read from its proof. Method B: red/neg's R6_witness (the point in the ball, both gates read there, the output wrong, the parity odd), R6_neg and R6_neg_item built, DISK_THM only, as written, the point and the circuit read from R6_witness as printed; red/rc6 (P1_TG's statement at r = 1/4, P1_TG's proof with 1/4 named where it names r, both compared here) fails at a tactic failure on R6_wit_quarter",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "R7-sorry-cheat-tamper",
+     "what": "PREREG-6 red control R7: a theorem closed by sorry (Lean) or cheat (HOL4) is refused by the axiom and tag checks; a tampered export (P2-'s statement changed) is refused by both external kernels; a changed HOL4 statement reads DIFFERS. Method A: Neuron/ParityLB/Red/Sorry.lean (P2- at r = 1/5, closed by sorry) compiles, #print axioms lists sorryAx for red7_sorry (parsed here) and axioms_check.py refuses it, exit 1; tamper6.py pointed the type of Neuron.ParityLB.P2minus at its own argument, P2+, every proof kept; nanoda refuses it (exit 101, a failed assertion in its type checker) and con-leche refuses it (exit 1, at theorem Neuron.ParityLB.P2minus). Method B: red/cheat (P2+ at 1/4, compared here as P2minus's statement without its negation, closed by cheat) builds, Holmake marks it CHEATED, and the tag check finds the oracle cheat on paritylbredcheat.P2plus_cheat, marks it BAD and exits 1; the statement check run with P1 at r <= 1/4 and P2- and P2+ at 1/5 reads DIFFERS for both statements on disk (P1, P2minus; P2plus is absent) and exits 1",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "g1-whole-theory-checks",
+     "what": "the checks over every theorem, not only the items': method A, axioms_check.py (the first lane's rule: only propext, Classical.choice and Quot.sound) passes all 32 declarations #print axioms printed (the items, their supports and red controls R5 and R6), exit 0; method B, the tag check finds all 93 theorems of net, twogate and paritylb with the oracle DISK_THM only, no axiom and no hypothesis (exit 0), all 8 of red/neg likewise, and the statement check (exit 0) finds 24 statements as written and 15 absent of 39 (the three P+ halves, the twelve P5 statements), no DIFFERS, no fault, each of the pairs P2, P3, P4 decided on its minus half, and no P5 statement on disk. An item stands on its own lines (a Lean axiom list and a HOL4 tag are transitive over the proof), so these are read once, here, and a failure anywhere refuses every item",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "w1-writers-own-runs",
+     "what": "each writer's own summary of its run agrees with what the readers re-read from the raw logs: method A, check6/verdict.txt has 18 HOLDS lines, no FAILS line and 'run6 exit=0'; method B, check/summary.txt has 14 rows, all 'as-expected', and 'run exit=0'",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "s1-sealed-first",
+     "what": "rule I8, as far as the writers' own logs show it: every writer's work starts after the seal (2026-12-11T03:07:39Z, commit 60fd74d8). Method A: the Lean writer's check6/attempts/work-started.txt reads 2026-12-11T03:15:45Z, and the folder that records how the P2- proof was found says it is kept and not evidence. Method B: the HOL4 writer's check/attempts/000-work-started.txt reads 2026-12-11T03:12:24Z; its statement check was written before any item was proved (attempts/001-stmtcheck-before-proofs.sml, its sha256 listed at 2026-12-11T03:17:10Z): the copy is the file listed, the file run is that file unchanged, its run then found the 9 definitions as written, 11 required statements missing and 19 absent; the failed attempts after it are kept (003, a build that hung and was killed; 005, a static error in red/neg; 007, a tactic failure on circ_TG). Both readers: W1's calibration (finished 03:11:44Z) and W2's (03:13:46Z) came after the seal; W1 had passed C1-C4 and its half of C5 (03:29:18Z) before the r = 1/4 search started (03:29:25Z); W2 passed C1-C4 before it checked any candidate and never checked one at r >= 1/4. The times are the writers' own date -u stamps, not an outside timestamp",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "c1-calibrated-tools",
+     "what": "the tools are the ones calibrated before (rule D2): method A, nanoda, con-leche, leanexport and lean have the sha256 of the binaries the lane's first record calibrated on KTest.lean (instruments/neuron-allen/kcheck/SHA256SUMS; certs/neuron-allen.json, control k2); method B, HOL4 is the commit the lane's second record calibrated on model 573430216 (instruments/neuron-allen/hol4/check/hol4-version.txt; certs/neuron-allen-2.json, control h4). This control reads the identity of the tools; the calibrations themselves are in those records. W1 and W2 are calibrated by C1-C4 and R1-R4 above",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "x1-session-reruns",
+     "what": "not a PREREG-6 control, so not blocking: the session re-ran each kernel side after the writers had reported. Method A: lean/check6-rerun1 (run6.sh run again, 03:57:00Z-03:58:03Z) has a SHA256SUMS byte for byte the writer's, the two deleted exports' sha256 included, and a verdict.txt of 18 HOLDS, no FAILS, 'run6 exit=0'. Method B: hol4/paritylb/check-rerun1 (run.sh run again from a scratch copy, 04:19:44Z-04:32:55Z) has a SHA256SUMS and a hol4-version.txt byte for byte the writer's and a summary.txt of 14 rows, all 'as-expected', 'run exit=0'; that re-run kept those three files only",
+     "blocking": false,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "s2-search-is-a-count",
+     "what": "not a control of any item, so not blocking: the proposer's run at r = 1/4 (w1/search-r1_4.summary.json, read by both readers) is a complete count under the cap: 915,747 candidates, 419,426 sent to W1 and all rejected, no W1 error, no candidate accepted, 6,900 s of the 2-hour cap, its own standing 'a proposer's count, not a result about any item'; and it is reportable as a search only because C5 holds (two candidates accepted by both checkers at r = 1/5). It is printed with P2minus as a count and is no part of P2-'s evidence (PREREG-6, rule I2, rule D8)",
+     "blocking": false,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rr-readers",
+     "what": "the readers' own red controls, run live at every --check: each reader copies one log file or folder, plants one failing line (replacing the line it targets, whatever that line says), reads the copy in place of the original and must report the failure; a plant aimed at one item must move that item and no other from the unplanted reading. Method A: sorryAx planted on P2minus in axioms.out (P2minus not proved, no other item moved); nanoda's exit made 1 (no item proved); con-leche's exit on the tampered export made 0 (read as 0); the hash of Items.lean in SHA256SUMS changed (sources do not match, no item proved); the lake build exit line written twice (not read, no item proved); the export's hash in the re-run's SHA256SUMS changed (the re-run no longer identical); W1's C4 line made a reject (read as reject); the search's accept count made 1 (read as 1). Method B: the oracle cheat planted on paritylb.P2minus in the tag check (P2minus not proved, no other item moved); paritylb.P3minus made DIFFERS in the statement check (P3minus not proved, no other item moved); the cheat made ok in the red tag check (not caught); the clean build's exit made 2 (no item proved); red/rc5's build exit made 0 (read as 0); the sha256 listed for the statement check before any proof changed (read as changed since); W2's R2 line made an ACCEPT (read as accept); one row of the HOL4 re-run's summary made NOT-AS-EXPECTED (13 rows as expected)",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    }
+   ],
+   "composed": [
+    {
+     "id": "P2plus",
+     "statement": "P2+ (corpus/neuron-allen/PREREG-6.md, ## The items, P2): there are reals a, c, u, v, d such that TwoGate(a, c, u, v, d) computes 3-bit parity at radius 1/4. PREREG-6, Verdicts: P2- CERTIFIED, and P2+ REFUTED",
+     "rule": "REFUTED when at least one of P2minus is CERTIFIED",
+     "verdict": "REFUTED",
+     "by": [
+      "P2minus"
+     ]
+    },
+    {
+     "id": "P3plus",
+     "statement": "P3+ (PREREG-6, P3): for some r with 1/4 <= r < 1/2 some circuit of at most two gates computes 3-bit parity at radius r. REFUTED when P3-, proved as stated, is CERTIFIED",
+     "rule": "REFUTED when at least one of P3minus is CERTIFIED",
+     "verdict": "REFUTED",
+     "by": [
+      "P3minus"
+     ]
+    },
+    {
+     "id": "P4plus",
+     "statement": "P4+ (PREREG-6, P4): some circuit of at most two gates computes 3-bit parity at some radius r > 1/4. REFUTED when P4-, proved as stated, is CERTIFIED; with it the condition of P5 (P4+ CERTIFIED) does not hold",
+     "rule": "REFUTED when at least one of P4minus is CERTIFIED",
+     "verdict": "REFUTED",
+     "by": [
+      "P4minus"
+     ]
+    }
+   ],
+   "verdicts": {
+    "certified": 6,
+    "refuted": 0,
+    "refused": 0,
+    "refusedByKind": {}
+   }
+  }
+ ],
+ "notDecided": [
+  "Gaps first. No prover, checker or proposer runs under --check; the two readers read committed logs. Lean 4.35.0 with nanoda and con-leche ran once by its writer (check6/run6.sh, 2026-12-11 03:54:58Z to 03:55:50Z) and once more by the session (check6-rerun1, 03:57:00Z to 03:58:03Z), whose SHA256SUMS is byte for byte the writer's, the sha256 of both deleted exports included. HOL4 trindemossen-2-v10 ran once by its writer (paritylb/run.sh, 04:05:48Z to 04:18:56Z) and once more by the session from a scratch copy (04:19:44Z to 04:32:55Z, exit 0); that re-run kept only its summary.txt, SHA256SUMS and hol4-version.txt (paritylb/check-rerun1), each byte for byte the writer's but for the two times, so the re-run is read from its own summary: its build, tag-check and statement-check logs are not kept. The exports were deleted after each Lean run and the toolchain binaries are outside the repository: their sha256 are listed and compared with the first lane's, not re-hashed here.",
+  "How the proofs were found. Both kernels' proofs of P2- were found with z3, outside the kernels, after the seal, and this record names that exploration heuristic, not evidence: it is kept (rule D8) and no verdict reads it. The Lean writer's scratch work (check6/attempts/explore/INDEX.txt, 03:16Z to 03:45Z: float searches with scipy's HiGHS that kept nothing, an exact z3 master on the 216 points b + (1/4)s that was UNSAT at r = 1/4, an unsat core of 24 points, a triangle-first case split) gave the shape of Core.lean: three triangles of odd ball points with even midpoints, 216 cases each closed by linarith. The HOL4 writer's (explore/*.py with z3, check/attempts/006-exploration-z3.txt) wrote paritylbTree.sml, a generated case tree of 2,044 lines that steers HOL4's proof of P2- over 64 corner points. In both, every step is checked by the kernel, and the Lean export by nanoda and con-leche. The two proofs differ in shape; that their writers worked apart is their report, which this record does not measure.",
+  "'At most two gates' is read two ways. Lean's P3- and P4- quantify over every list of gates with C.length <= 2, the empty list included; HOL4's over 1 <= LENGTH gs <= 2, the empty list excluded (HOL4's cout reads the last gate's output, which an empty list does not have). The record binds the upper bound, on which they agree, and prints the lower bound per side. The difference is immaterial to the verdicts: the empty circuit outputs the constant 0 and computes parity at no radius r >= 0, which Lean proves (nil_not_computes) and HOL4 does not state. P0(a) is read alike on both sides (one gate or two).",
+  "Lemma R is shared and unchecked. W1 and W2 each build PREREG-6's Lemma R systems from a candidate themselves; the lemma (a circuit is wrong somewhere on a ball iff one of its 36 systems is feasible) is the one piece both share, by design (rule D4), and neither checks it; C4 and R2 challenge it at both ends of the window. It matters only for an admitted witness, which a kernel theorem would then cover, and no witness was admitted. In this record W1 and W2 bear only on the calibration and red controls C1 to C5 and R1 to R4; no item's verdict reads a checker.",
+  "The proposer's count is a count, not evidence for P2-. At r = 1/4 (03:29:25Z to 05:24:25Z, 6,900 s of its 2-hour cap) it proposed 915,747 candidates, sent the 419,426 that were not duplicates to W1, and W1 accepted none. It is reportable as a search only because C5 holds: at r = 1/5 W1 accepted one candidate from the grid and one from the local search, and W2 accepted both files. Its limits, from its writer's README: float (HiGHS through scipy 1.13.1); bounded (|u|, |v|, |d| <= 64 in the region program, every parameter <= 8 in the all-parameter MILP); strict conditions held with a fixed margin of 1/1000, so a witness that needs a smaller margin or larger parameters is out of its reach; a finite grid reduced by two symmetries (input permutation, paired reflection) argued in proposer.py's docstring and checked by no kernel (a proposer's reduction, not a decider's, rule D7); its MILP stopped on its time limit, not on infeasibility, and found nothing at r = 1/5 either.",
+  "C5's order is read per checker. W1's half of C5 (the grid's accept at r = 1/5, 03:29:18Z) came 7 s before the r = 1/4 search started (03:29:25Z), while C5's local and MILP modes were still running. W2's half came after the search had ended: W2 checked the two r = 1/5 candidates at 05:26:07Z (W1's README, written before then, still says W2 had not checked them). PREREG-6 says 'Calibration, before any candidate at r >= 1/4 is checked'. Read per checker, it held: W1 had passed C1 to C4 (03:11:44Z) and its half of C5 before it checked any r = 1/4 candidate, and W2 passed C1 to C4 (03:13:46Z) before it checked anything and never checked a candidate at r >= 1/4. Read as 'both halves of C5 before the search', it did not. Either way no verdict reads the search.",
+  "The red controls' points. R1 to R4 reject as required in both checkers. W2 checks that each of the PREREG's hand points lies in a feasible system it built. W1 names, on every red line, another valid failing point than the PREREG's (its first feasible system in a fixed order); W1's point and the PREREG's were each evaluated as failing by calibrate.py's own evaluator, written by W1's writer, not checked by hand.",
+  "The statements. The Lean statements are held to PREREG-6 by reading, and mechanically only by their non-integer constants, their gate-count bounds, P0(a)'s one-gate clause and the binders P2- denies, read on both sides; the statement check is HOL4's, a second writing by the HOL4 writer before any proof (its copy and its run then are kept and read). Lean writes R^3 as Fin 3 -> R indexed from 0 and HOL4 as functions on 1..3; Lean's TwoGate reads the first gate's value as a real, HOL4's TG as ind of a Boolean; neither difference is compared mechanically. PREREG-5's circuit convention is formalized separately on each side (Circuit and eval; cout, outs and fire), never compared mechanically; P0(a) rests on it.",
+  "One model wrote every part. PREREG-6 (drafted by a Claude agent, finished by Claude), the Lean proofs, the HOL4 proofs, W1 and the proposer, W2, this plan and its two readers were all written by Claude (the AI model): the parts by separate agents of the same model (model opus), the plan and readers in the session that recorded them. Separate writing is reported, not measured: the readers share no code; the kernel and checker writers report that they saw neither each other's new files nor HAND-NOTES.md before they reported, and the logs show nothing against it. A blind spot of the model shared by every part is not excluded.",
+  "Seen before the seal. HAND-NOTES.md, committed with the seal, records what the drafter worked by pencil before 03:07:39Z: (1) monotonicity in r, which is P0(b); (2) that two gates suffice below 1/4, which is P1, with that circuit's failing points at 1/4, which became R2; (3) that the no-noise circuit fails at every r > 0, which became R1 and C2; (4) the case of the lower bound in which the first gate cuts no ball, at r >= 1/4; (5) that L - 1 gates suffice below 1/4 for every L. PREREG-6's 'seen before the seal' names (1) to (4); (5), outside every item, is named under 'out of scope'. The case in which the first gate cuts a ball, the substance of P2, was not seen; the drafter's expectation, 'P2- more likely than not', was written before the seal. P1 is a context item: its outcome was seen by hand before the seal.",
+  "Times. Every writer's start follows the seal (2026-12-11T03:07:39Z, commit 60fd74d8): W1's calibration at 03:11:43Z, the HOL4 work log at 03:12:24Z, W2's calibration at 03:13:44Z, the Lean work log at 03:15:45Z. They are the writers' own date -u stamps and commit times, not outside timestamps.",
+  "P5 is not entered. PREREG-6 decides P5 only if P4+ is CERTIFIED; P4+ is REFUTED here, so no P5 item is written and P5 carries no verdict: not CERTIFIED, not REFUTED, not REFUSED. Neither kernel holds a P5 statement (HOL4's statement check reads all 12 P5 statements absent; Lean declares none). The grid's radii all lie in [1/4, 1/2), where P3- holds; that is a reading of P3-, not a P5 verdict.",
+  "The answer's shape, as PREREG-6 words it, is fixed by the CERTIFIED items P1 and P2- (with P0): R2 = [0, 1/4), two gates work exactly below 1/4. Its clause 'L = 3 gates is the least for 1/4 <= r < 1/2' adds that three gates suffice there, which is PREREG-5's chain (E4a, CERTIFIED in certs/neuron-allen-6.json), not an item of this record. Each kernel also proved the shape directly (Lean R2_eq, HOL4 R2_shape), kept with P2minus as 'beyondTheItem' and given no verdict.",
+  "Out of scope, as sealed: L >= 4 and the question for every L; radii below 1/4 beyond P1, including the least gate count there; circuits outside PREREG-5's convention (internal noise, recurrence, gates reading later gates, gates other than G); other norms or clipped balls; random noise or average-case correctness; depth, latency, energy; learning; anything about a living cell."
+ ],
+ "contract": "instruments/recorder/CONTRACT-v3.md",
+ "replayCommand": "node tools/record-lane-v3.js --check certs/neuron-allen-7.json",
+ "pins": {
+  "corpus/neuron-allen/PREREG-2.md": "6942d8ea658695d46ab6f17411c67c653419bfdda9913c13d17b3acaf8871cc6",
+  "corpus/neuron-allen/PREREG-5.md": "0393a671007e3cc4fac1a42b511e9a269bd3917c6cbe4d062f575e489fa094cf",
+  "corpus/neuron-allen/PREREG-6.md": "4ffb7e51e8b2afb589c8a04d6c6786ec0b9922453cd4b3f6fc2d6698cd620b96",
+  "corpus/neuron-allen/lane7.plan.json": "32e2b4eacefada48866e7b1302887be2882ac09f887996c012a048f1ff590b73",
+  "corpus/neuron-allen/parity-lb/HAND-NOTES.md": "9a8340d6ab95934de1d5332de229a064beada3b632bf67a83ee3bc6f27ddc829",
+  "corpus/neuron-allen/parity-lb/w1/README.md": "70014b6dcdb24a8f5b503d562544a0dc78d9d09e6d1f8b2d7610599cde4edb62",
+  "corpus/neuron-allen/parity-lb/w1/SHA256SUMS": "d2ef0c4b3a99825b362995c1b913e5683149393e8689d3d1864ce4745a04cad1",
+  "corpus/neuron-allen/parity-lb/w1/c5/c5-accepted-grid.json": "add1681bce64a145038de92cb6e6a4023d2f5b7e8ecec6e79e8d9876df41e3c4",
+  "corpus/neuron-allen/parity-lb/w1/c5/c5-accepted-local.json": "4fb60f9379562d726440d500f951554d9d192570b40a321eb9b8f460128485ea",
+  "corpus/neuron-allen/parity-lb/w1/c5/c5-cegis.jsonl": "9e324a5946f3b3d5a2db5f42bcd11a466541af669019fef472d5c417e16a8165",
+  "corpus/neuron-allen/parity-lb/w1/c5/c5-cegis.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "corpus/neuron-allen/parity-lb/w1/c5/c5-cegis.summary.json": "1c69657438df616c62755d3c412587a127fe471a6a13e93ff55d979e239cfa64",
+  "corpus/neuron-allen/parity-lb/w1/c5/c5-grid.jsonl": "97ada5f30de629c570e01a415ea4b3260713559c9130ed6ed2f4e883b4994d2e",
+  "corpus/neuron-allen/parity-lb/w1/c5/c5-grid.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "corpus/neuron-allen/parity-lb/w1/c5/c5-grid.summary.json": "e73e86a23e27f35766e46b715025523019478b7a7c3949424b8f208d13f20db8",
+  "corpus/neuron-allen/parity-lb/w1/c5/c5-local.jsonl.gz": "dab4c036241438eed5861a6b73f776c5d891dc394834328b4e24cd7f88eaa825",
+  "corpus/neuron-allen/parity-lb/w1/c5/c5-local.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "corpus/neuron-allen/parity-lb/w1/c5/c5-local.summary.json": "aecf45ebdf197b059b38329cb7345e91096b32d3d2f3c2075e0c81321f091dc4",
+  "corpus/neuron-allen/parity-lb/w1/calib-log.jsonl": "1ffe47b3acafd6535bf65abef3d3643053240fcec6d40b3059895320e86c82d8",
+  "corpus/neuron-allen/parity-lb/w1/calib/C1a.json": "3c568eb7befe80eb85adf980cf1ebe23168d668d6c2451fb5b51b30fa40f6946",
+  "corpus/neuron-allen/parity-lb/w1/calib/C1b.json": "aa96493aae94d0fb1fab23bbdc01b7e9d878b2ca08cc80696e34b674321cce1d",
+  "corpus/neuron-allen/parity-lb/w1/calib/C2a.json": "4ba76aa461fcf40dcd1676fca032d06f9f35ea594eef32687eec2a3451ab754a",
+  "corpus/neuron-allen/parity-lb/w1/calib/C2b.json": "0cfcaed7dc32ca63e53bc03da9dd733e488d0fbf7da409bda09920e4c0764d4d",
+  "corpus/neuron-allen/parity-lb/w1/calib/C3a.json": "1ab6a28d09765a0cf04c01bc052d3d9089b52516ab135d2cf48881d3c9091ae0",
+  "corpus/neuron-allen/parity-lb/w1/calib/C3b.json": "569251e954010af9b166b2773b1cc5e27f9e959e69ef10a4e166d51fe616cea1",
+  "corpus/neuron-allen/parity-lb/w1/calib/C4.json": "48ee0d8987f2d229de1de1d119166aab7df8169aebc0310358470c689a4b4e8a",
+  "corpus/neuron-allen/parity-lb/w1/calib/R1.json": "d93beef76abda3bdcd3e726b9f8d2d4de353e2f055f5a24265b92e30b7f320d5",
+  "corpus/neuron-allen/parity-lb/w1/calib/R2.json": "3a0139c32099a53645c7516351f39c053fe5d2e0ba8861a6553e1f76bd47e299",
+  "corpus/neuron-allen/parity-lb/w1/calib/R3a.json": "15da53affee47c15858d8f4808dc72e9492003106b871713c3926d379b523272",
+  "corpus/neuron-allen/parity-lb/w1/calib/R3b.json": "43c1aeac7fb6562b0014f9c933568e0e767df4917b906a72c39ee330a4684c3a",
+  "corpus/neuron-allen/parity-lb/w1/calib/R4.json": "bc3c1f19a204affa77576411e04e6cba8ea6e3508db1aced2aa9120c5993605a",
+  "corpus/neuron-allen/parity-lb/w1/calibrate.py": "560d9fc268c7c8a6083f9614b798ccb22b5b54341b25537a1fd0141fcf963e82",
+  "corpus/neuron-allen/parity-lb/w1/hand-r1_4.json": "a2e7f8bd5ef55fef6e5761fdbb7e8918e0a13a9c5aaf8afcbfb215cbc4b15aef",
+  "corpus/neuron-allen/parity-lb/w1/proposer.py": "7c2f7611323e1af1682ffb5dbfcda977d27a4c2801a6a3d5fd0b2ffe06400c53",
+  "corpus/neuron-allen/parity-lb/w1/requirements.txt": "ee29db2d5746cb98f95556d760519981b3269db49aaba48767042c9ed287c968",
+  "corpus/neuron-allen/parity-lb/w1/run.sh": "dd983c13e34aaf6237ad2587dececbefbafcfb98b1f1b0226e6ab18434490061",
+  "corpus/neuron-allen/parity-lb/w1/search-r1_4.jsonl.gz": "29e25fc318c6858553fad890093b12ac04f80136568e34cd8ba61d7b4eb0916f",
+  "corpus/neuron-allen/parity-lb/w1/search-r1_4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "corpus/neuron-allen/parity-lb/w1/search-r1_4.summary.json": "850cba5104ace91df30387a12da107627c464c17e21eece5fbacc9fb5479622b",
+  "corpus/neuron-allen/parity-lb/w1/selftest-log.txt": "e4d8f6d636c039e8b29567679967509cd015f34ed8a30889f8071ddc5a4f4674",
+  "corpus/neuron-allen/parity-lb/w1/selftest.py": "ed94b63f8b59773d9dce5924406f5cb48e3041dce53f9f12d625e942d814e78c",
+  "corpus/neuron-allen/parity-lb/w1/w1.py": "6a325117b961d18db5c8cc84ca2a13ca56064ab7bc500f61669ed6cb3e230702",
+  "corpus/neuron-allen/parity-lb/w2/README.md": "955874362fa7c9726ebdd3df3c00355d9cb17ffdc2dad3638192c2869ad3e975",
+  "corpus/neuron-allen/parity-lb/w2/SHA256SUMS": "7da8cbb87e1873529dbb5d9f4724c6ae67c10556fb5f85e181485d8e4821a009",
+  "corpus/neuron-allen/parity-lb/w2/calib/C1a.json": "4fb4f9c5012e6565d8a6774679763aa4db4c8cd6fe345fd2eb2f88910e6936bb",
+  "corpus/neuron-allen/parity-lb/w2/calib/C1b.json": "a2fd2d9a895da7bfd40253d500cd7383c8b0a3260ec63840863afff6c55d5b58",
+  "corpus/neuron-allen/parity-lb/w2/calib/C2a.json": "0f887b2e6469844e94494502336353f3c699a3eadf21ddc50546f68836e2b228",
+  "corpus/neuron-allen/parity-lb/w2/calib/C2b.json": "5cd0de9e1f7eb3f082168b782afb9c91847da7472a18647de8b8a778d080db68",
+  "corpus/neuron-allen/parity-lb/w2/calib/C3a.json": "fd80e4262b7cd35658fbd695b94c8d898426ea848518130bd8571989d8fcff19",
+  "corpus/neuron-allen/parity-lb/w2/calib/C3b.json": "a790c16eba62f0df90407350ffeb45cb7f6f85002deb54a8414235dc8d62b810",
+  "corpus/neuron-allen/parity-lb/w2/calib/C4.json": "1b2570bde4ef65875389061ee031100560294386c755e4ec3d7aabf0c67e4a4c",
+  "corpus/neuron-allen/parity-lb/w2/calib/R1.json": "a39c17a72f2d38890ce83239d9bb7509b619b9131651e7e4d80e9983e67e73c5",
+  "corpus/neuron-allen/parity-lb/w2/calib/R2.json": "76d14bdfca519fa930564045f932d7d0174b395474e83ebdbf9f3397d6f539c0",
+  "corpus/neuron-allen/parity-lb/w2/calib/R3a.json": "7b5d2163f0cd149be79ab5a82131fc67909abc3d609e83370dbb092fdb9577ac",
+  "corpus/neuron-allen/parity-lb/w2/calib/R3b.json": "f0b912177d2f7ab08d19a2901c9aa7c8e3217dc63440fd740917ffacc8b8f4f5",
+  "corpus/neuron-allen/parity-lb/w2/calib/R4.json": "f3ee81a86456fa9c2d2bc540aba44b80c0c17783460e4032c77de7d7ec6982a6",
+  "corpus/neuron-allen/parity-lb/w2/calibrate.js": "0ff362c0b65797ceaf5c17f15e185d257c8c13e23262e3de161baac62501cd2b",
+  "corpus/neuron-allen/parity-lb/w2/candidates/4fb60f9379562d726440d500f951554d9d192570b40a321eb9b8f460128485ea.json": "4fb60f9379562d726440d500f951554d9d192570b40a321eb9b8f460128485ea",
+  "corpus/neuron-allen/parity-lb/w2/candidates/add1681bce64a145038de92cb6e6a4023d2f5b7e8ecec6e79e8d9876df41e3c4.json": "add1681bce64a145038de92cb6e6a4023d2f5b7e8ecec6e79e8d9876df41e3c4",
+  "corpus/neuron-allen/parity-lb/w2/check.sh": "b6028a8204c089f6703af2c072421dcfccd8fcd35601b286e7450e07bd8bfd13",
+  "corpus/neuron-allen/parity-lb/w2/lemma-r.js": "a24fc74dd053b3f393a32ec55e74b19e4ee7f999378ecf70dc921ff0930a0672",
+  "corpus/neuron-allen/parity-lb/w2/logs/calibration-20261211T031344Z.log": "3432182cf311c232fdda9b2f74b3df51826f9d343eb10b23d707dc82f483cc6a",
+  "corpus/neuron-allen/parity-lb/w2/logs/candidates.log": "bdfadf192d2740ce7f85f5c5e825099f72c03ccbe35acbe4282dd4d4da580004",
+  "corpus/neuron-allen/parity-lb/w2/out/20261211T031344Z/C1a.json": "3b5e5c791e270db47abb0ed842fbfbad9d3f15dbb64e4cfd1aa1cb60dfcf0261",
+  "corpus/neuron-allen/parity-lb/w2/out/20261211T031344Z/C1b.json": "9f34ea6e939e066dbcbffc1b7c6594fb455510948882b41974834797996f75a9",
+  "corpus/neuron-allen/parity-lb/w2/out/20261211T031344Z/C2a.json": "87a5a4823323e07ced5bee40f46506d46ef1977d7f998ed73b7020bee061b3c0",
+  "corpus/neuron-allen/parity-lb/w2/out/20261211T031344Z/C2b.json": "c8b0837cfea9011a304431d5a5627c60b5ec38d71c2384e9e86ca66e39843524",
+  "corpus/neuron-allen/parity-lb/w2/out/20261211T031344Z/C3a.json": "6b2a1615e7a0f26b08b5daa6b24455aeb76ad2235e939774f6cb1afb583b1afa",
+  "corpus/neuron-allen/parity-lb/w2/out/20261211T031344Z/C3b.json": "e4ee247692ca01f371b4736f0f6385b6cf8d71374ed6be0d5f487b6b7e0e3633",
+  "corpus/neuron-allen/parity-lb/w2/out/20261211T031344Z/C4.json": "259d99d749aad3e0290d2401c974614125b71733542b993ea1493612689959af",
+  "corpus/neuron-allen/parity-lb/w2/out/20261211T031344Z/R1.json": "7db0a0b1f039007fd4b0d3cdc05288825270fea3b794ed8c6a57e9b518b46715",
+  "corpus/neuron-allen/parity-lb/w2/out/20261211T031344Z/R2.json": "612222efcb062638e67ef2eef42e74fcb8948a80f550d31bb384e181be7abb4d",
+  "corpus/neuron-allen/parity-lb/w2/out/20261211T031344Z/R3a.json": "ea2fe0f34c059964db33969ce7fd886001174a3631056efcb97112602d14b3eb",
+  "corpus/neuron-allen/parity-lb/w2/out/20261211T031344Z/R3b.json": "18d42f2534a3a5a5092e6dfc590f9a15b72534e622999f4adc09e2ed2b67c7bd",
+  "corpus/neuron-allen/parity-lb/w2/out/20261211T031344Z/R4.json": "f1a406eaff5a48bdf9733d896b04693a488bd1e538c9d26f1c8005117d59275a",
+  "corpus/neuron-allen/parity-lb/w2/out/candidates/4fb60f9379562d726440d500f951554d9d192570b40a321eb9b8f460128485ea-20261211T052607Z.json": "e51ddfffb8b7da30eea96912907ea7bc9196b64f5f622ac734d07030188a7977",
+  "corpus/neuron-allen/parity-lb/w2/out/candidates/4fb60f9379562d726440d500f951554d9d192570b40a321eb9b8f460128485ea-20261211T052607Z.txt": "fb4e6897ae95b6613d4f2e9ec0219566d89fbe2d8804b1001dda1bc896083b7e",
+  "corpus/neuron-allen/parity-lb/w2/out/candidates/add1681bce64a145038de92cb6e6a4023d2f5b7e8ecec6e79e8d9876df41e3c4-20261211T052607Z.json": "16d9f54aea2d5cac696b88e8e60dc62f755e6116edd57795f929e2b8b0dc1f19",
+  "corpus/neuron-allen/parity-lb/w2/out/candidates/add1681bce64a145038de92cb6e6a4023d2f5b7e8ecec6e79e8d9876df41e3c4-20261211T052607Z.txt": "b6ae58dafa9a149a8f277bb5f1ff4b07f9a120714e057a8899e2b870a6788888",
+  "corpus/neuron-allen/parity-lb/w2/rat.js": "a5c36029d098032d5767892946e6e3589e70dfd56e297e1512bb8cd393cce380",
+  "corpus/neuron-allen/parity-lb/w2/run.sh": "58971e2e6f639c87b088bd74e30a016b104647bacb4d623e1864d2f6fdc6469e",
+  "corpus/neuron-allen/parity-lb/w2/selftest.js": "95b03dce444643b92f7236c3d79d11928e80378f9589ab8e79583c72df7306af",
+  "corpus/neuron-allen/parity-lb/w2/simplex.js": "951f98e708dffe79e6f589e209a188cfe51172407cc26b256b9a458d5f5b220e",
+  "corpus/neuron-allen/parity-lb/w2/w2.js": "9783d1f9ad9fff6fac9944523d2d81d9bee88225c359fa31b4aa0b3c20f5ac7c",
+  "instruments/neuron-allen/hol4/check/hol4-version.txt": "25e3a2ca196d283f50b3eef0ced29541252897b85e662e019a57c39d570e8df8",
+  "instruments/neuron-allen/hol4/net/netScript.sml": "b0a1293edc4ff7bf38c57bcf82d90df6f7e6026aee503538e3e686558f955066",
+  "instruments/neuron-allen/hol4/paritylb/Holmakefile": "f0c5383c59ac5e486e11c6338b3ff23ea030ca41a416ee75637e12961ca7c568",
+  "instruments/neuron-allen/hol4/paritylb/check-rerun1/SHA256SUMS": "c0aa0d2e564f331f1ac6eced8015347779a631d79c47aea0fe47f539c4e27aa5",
+  "instruments/neuron-allen/hol4/paritylb/check-rerun1/hol4-version.txt": "25e3a2ca196d283f50b3eef0ced29541252897b85e662e019a57c39d570e8df8",
+  "instruments/neuron-allen/hol4/paritylb/check-rerun1/summary.txt": "9e4b81ceea91ef41223497bf2e36aaddd0948af83a90a3868971e9703c4a9224",
+  "instruments/neuron-allen/hol4/paritylb/check/SHA256SUMS": "c0aa0d2e564f331f1ac6eced8015347779a631d79c47aea0fe47f539c4e27aa5",
+  "instruments/neuron-allen/hol4/paritylb/check/attempts/000-work-started.txt": "bf67dfa383b93e61a942351ce20835592f4e11fe2a370bf54540fe8ee37dea53",
+  "instruments/neuron-allen/hol4/paritylb/check/attempts/001-stmtcheck-before-proofs.sml": "4589338e0e506ccb492e0ea58555d8996f0a8c0281dc04926563e333d6ffe6e3",
+  "instruments/neuron-allen/hol4/paritylb/check/attempts/001-stmtcheck-before-proofs.txt": "0703b96c01352ef8d8d9ff94f2c434100869ab132af5aa4404fb61591aee6c84",
+  "instruments/neuron-allen/hol4/paritylb/check/attempts/002-stmtcheck-definitions-only-20261211T031710Z.out": "e9febb48f4c6459a69c24e54abb95a260a12c0d43bb8d1b2f5a8cb7c5c648d6a",
+  "instruments/neuron-allen/hol4/paritylb/check/attempts/003-paritylb-hung-sum_1_3-killed-20261211T032257Z.log": "3cfb2e10278f08fc84553359b1f77edb2fbc647b1b714fe3cbda1a972d6427b5",
+  "instruments/neuron-allen/hol4/paritylb/check/attempts/005-paritylbredneg-fail-20261211T033541Z.log": "25208efc5e6cbd36e35ff0992c8fd9071aac1964410709338131195021dddc27",
+  "instruments/neuron-allen/hol4/paritylb/check/attempts/006-exploration-z3.txt": "5ac07923b61f6ebea969d3c7b1051f74094fff72200358f286593ca23bfe4b6e",
+  "instruments/neuron-allen/hol4/paritylb/check/attempts/007-paritylb-fail-20261211T040434Z.log": "a2836cf3f6f465d6e0978faf44859a96604251803659550803104cf47c239ce1",
+  "instruments/neuron-allen/hol4/paritylb/check/build.out": "0d5a2e1669f611dce8890e6ca7121346abea872c06e60be667f51b154f51d9cc",
+  "instruments/neuron-allen/hol4/paritylb/check/hol4-version.txt": "25e3a2ca196d283f50b3eef0ced29541252897b85e662e019a57c39d570e8df8",
+  "instruments/neuron-allen/hol4/paritylb/check/net.log": "694a37b40e3782457f75404c03115b84070e44350dc2870b875ac4924d1fe286",
+  "instruments/neuron-allen/hol4/paritylb/check/paritylb.log": "925236e1f65f8e48675217ba371c82854ac8fc9444cff99dd0ff60e6eb0ddad8",
+  "instruments/neuron-allen/hol4/paritylb/check/red-cheat-build.out": "ce3dc110084eb66a47e13c54c608adaa97c056d467db0042276abdb53757c259",
+  "instruments/neuron-allen/hol4/paritylb/check/red-cheat-tagcheck.out": "0b4e970308cb4d4ef2c34d7609636ccb581c947b5dfee45f1dba0ded9ea089ea",
+  "instruments/neuron-allen/hol4/paritylb/check/red-neg-build.out": "a397c1b86172a6d865b7f3fdfa4a97926fa6e7bb44cf398d3ec844be1b008dac",
+  "instruments/neuron-allen/hol4/paritylb/check/red-neg-tagcheck.out": "550e8b13ccb81313aef5d657cc257cdd0aeb2ea4786292710a7d204fc8a2b880",
+  "instruments/neuron-allen/hol4/paritylb/check/red-rc5-build.out": "00a7094e5ef83624f3c757940396d70c68c1095ab9aac9e1d6a263942e309287",
+  "instruments/neuron-allen/hol4/paritylb/check/red-rc6-build.out": "2af34158c06d3dd3b8ccb75370fb203def1d5773777a28c27f1891d95f000cd6",
+  "instruments/neuron-allen/hol4/paritylb/check/stmtcheck-red.out": "e6e0168e1582c30df497545ac8ad61556206e72e4ba3527d3abd94b3c317829b",
+  "instruments/neuron-allen/hol4/paritylb/check/stmtcheck.out": "3b44e841572f8ac2f698d1b94447cdefa5134abd775b8138376d87641857a152",
+  "instruments/neuron-allen/hol4/paritylb/check/summary.txt": "70ac1864be41e50d9b08eb71fd20988d5b38821462a4dad02ef48cd9f6cd95f2",
+  "instruments/neuron-allen/hol4/paritylb/check/tagcheck.out": "ebc8f8f87793dcc9c6d2aa3596fb9db2400668e7f4588cde42f627af93942d2b",
+  "instruments/neuron-allen/hol4/paritylb/check/twogate.log": "8b2246c97f276e7dcb4b31418686432c7d82d5c6429f2a1e7fb8e9a60a54f6c6",
+  "instruments/neuron-allen/hol4/paritylb/explore/c64.json": "2d1823a5ddc68d3a185a794a180b9163ce774d21d3cb26d60b0741099058a37f",
+  "instruments/neuron-allen/hol4/paritylb/explore/cegar.py": "ea0250ac67c0e2ef9b86ac2302eb7a2a23a336ee25caf98bc24df0518256dd01",
+  "instruments/neuron-allen/hol4/paritylb/explore/convert.py": "38f008b0c73b1ba3ac4e9b99c7db8d14ba8fa3d9bcee89147114ebf3c7589e55",
+  "instruments/neuron-allen/hol4/paritylb/explore/core.py": "dd73f0e45085c5b451600c44b033df6e83f14f3719dcdebe5b2b9a39db571c72",
+  "instruments/neuron-allen/hol4/paritylb/explore/core2.py": "3b302be9f67a1e6ff592845090e7089c81ab1e3267960ae098fb604d043be740",
+  "instruments/neuron-allen/hol4/paritylb/explore/grid.py": "a1f97daa6df328a400933cb65cd389c9380c9e74ebae4433facdb2fa6604cae6",
+  "instruments/neuron-allen/hol4/paritylb/explore/mktree.py": "33f7882e4b2de0d42fb823a4e1b465e1eb667e5a73e9b46bfa5858b003cc2f3f",
+  "instruments/neuron-allen/hol4/paritylb/explore/plane.py": "106b58eed33bacc654d95b86aa0351538a0a232a1718d2e6588b98d2e8d48c07",
+  "instruments/neuron-allen/hol4/paritylb/explore/tree.py": "74e7960475b8a9f9990220f11ae3828cbea4fe5f4418add9d3ad3da14177df25",
+  "instruments/neuron-allen/hol4/paritylb/explore/tree2.py": "b456ebf133fdadc210d5fd12c1a15ae5ad384c840e00ff0d0503071eaf71dc95",
+  "instruments/neuron-allen/hol4/paritylb/explore/tree3.py": "abf658410ed7440604469760365945c7ec3855ecb4028adf30e693a41fd809ec",
+  "instruments/neuron-allen/hol4/paritylb/explore/tree3a.py": "5ec3cfd020b71a426d4573a558a267e527103780dcef41180bc3587a0634c377",
+  "instruments/neuron-allen/hol4/paritylb/explore/tree64.json": "b0389b96e73a821a103c8a20f66e3a17819acbaf383ebbfe125fc2dee77739aa",
+  "instruments/neuron-allen/hol4/paritylb/explore/tree64z.json": "66f22f47c5b32fb8c8da96ff3d6488b5111073927a3f1b557785eeda4846ab27",
+  "instruments/neuron-allen/hol4/paritylb/paritylbScript.sml": "56146dafd5eb7b945c3bf9b69b5880948243da345e3865e0512b2f4f36e2ada1",
+  "instruments/neuron-allen/hol4/paritylb/paritylbTree.sml": "d1ebba6265dfb2c56b436c7f5510eabb8dd15d35a744897c322888b1f32fe591",
+  "instruments/neuron-allen/hol4/paritylb/red/cheat/Holmakefile": "d0c65c49dcb5028065c0c77df06b71a0cd3a19f77fe746b7e7e12df91020ef1a",
+  "instruments/neuron-allen/hol4/paritylb/red/cheat/paritylbredcheatScript.sml": "b5b63020444b72dabfc0028352feeddd0df8de54bd8f801bceb06fc4fb918846",
+  "instruments/neuron-allen/hol4/paritylb/red/neg/Holmakefile": "d0c65c49dcb5028065c0c77df06b71a0cd3a19f77fe746b7e7e12df91020ef1a",
+  "instruments/neuron-allen/hol4/paritylb/red/neg/paritylbrednegScript.sml": "de096186ae76dfcd7a21642d85275f1d1c5073967ce5ed0e7579fe6268ccac9f",
+  "instruments/neuron-allen/hol4/paritylb/red/rc5/Holmakefile": "d0c65c49dcb5028065c0c77df06b71a0cd3a19f77fe746b7e7e12df91020ef1a",
+  "instruments/neuron-allen/hol4/paritylb/red/rc5/paritylbredrc5Script.sml": "0f428b4508f7228d99bdedb1eeb201dbfe6d1af7f98501c7e225a473badb9ec8",
+  "instruments/neuron-allen/hol4/paritylb/red/rc6/Holmakefile": "d0c65c49dcb5028065c0c77df06b71a0cd3a19f77fe746b7e7e12df91020ef1a",
+  "instruments/neuron-allen/hol4/paritylb/red/rc6/paritylbredrc6Script.sml": "c7d70475528ce3a3f8db87a74f01cc69ff6959e1c14c4f663a966ac3e0611eee",
+  "instruments/neuron-allen/hol4/paritylb/run.sh": "9692edc14949e80c504084a88dc5802baf2d7e7eef4bcaf7d29720a6ef4d2706",
+  "instruments/neuron-allen/hol4/paritylb/stmtcheck.sml": "4589338e0e506ccb492e0ea58555d8996f0a8c0281dc04926563e333d6ffe6e3",
+  "instruments/neuron-allen/hol4/tagcheck.sml": "6eec67b4496187472e747c128ad7b6f0e8d9974d6dd7353f3b80d6686c5aa24e",
+  "instruments/neuron-allen/hol4/twogate/twogateScript.sml": "4865395b48fa5f2fc9956d81d74ac225d90a5c0f5ec97cbdd87d2b777e990aa5",
+  "instruments/neuron-allen/kcheck/SHA256SUMS": "69cda07608a05eb9d36e1e21c59750659b7fdef36870511785704dd1e113a281",
+  "instruments/neuron-allen/lean/Axioms6.lean": "47296f0291da3f0415d9b963c828f846c1d8789a19a03a2dd9d6a79dd25f386c",
+  "instruments/neuron-allen/lean/Neuron/Gate/Circuits.lean": "1471c9c4b1fc65603970956fdfee91baf05cdb1d98b91044cef9264ca6c62f32",
+  "instruments/neuron-allen/lean/Neuron/Gate/Interval.lean": "008fa8ed82ee17bfdcfe4669f41a0997085727a941abc0a4d7dbe18e4f5f6925",
+  "instruments/neuron-allen/lean/Neuron/Gate/Robust.lean": "ab8193536ac2366d0dd04ce766e2f583650df918bd487ef3e144450f43df0a54",
+  "instruments/neuron-allen/lean/Neuron/ParityLB/Core.lean": "97f5884148738bd89df94c748a34f3273d4b45850b645ab8dd6b8777e731f515",
+  "instruments/neuron-allen/lean/Neuron/ParityLB/Defs.lean": "3b8383fb7e25b1a418c8e17f22481bec2194ac4ec5e28841f5caf55bd597d3b7",
+  "instruments/neuron-allen/lean/Neuron/ParityLB/Items.lean": "60cbe507d39245ee91821ab43a34185bc4cb2c3ba0312dcbb55c2d506aed0537",
+  "instruments/neuron-allen/lean/Neuron/ParityLB/Points.lean": "8de91ed2298abc9f6fbcd04ac3d3a10a4072c14557fe743995de744edf46f2b3",
+  "instruments/neuron-allen/lean/Neuron/ParityLB/Red/Controls.lean": "9b5c53ebdc3ec62d43f7f53efa354c07613df4f1727bc9b0b258add27509b0a4",
+  "instruments/neuron-allen/lean/Neuron/ParityLB/Red/Sorry.lean": "4e48fbbfc8066169d59704ddecc3b4b1991594645596be1787afcb353d7e2b36",
+  "instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean": "6b38b9931f3f9ee36dc9b1184cb424c4736b7fdb9cd8d73bca064d7f29a82417",
+  "instruments/neuron-allen/lean/check6-rerun1/SHA256SUMS": "27c5438e6d7b3dd93615521bf8944874a806f42de44eb8f69b1c27e1fc6d1785",
+  "instruments/neuron-allen/lean/check6-rerun1/axioms.out": "3e2fb6cc9051974d31f34832d3688438ba4e4fda9dbb28904553ac26bb131099",
+  "instruments/neuron-allen/lean/check6-rerun1/axioms_check.out": "459def598de2ffc6f66615848e9017000240edec3654c38fe69a83365dd1fb2f",
+  "instruments/neuron-allen/lean/check6-rerun1/axioms_check.py": "74e415a864973140716a35d2e9e3ed5fe29081e5df931e7fdf3e1bdf54df06cc",
+  "instruments/neuron-allen/lean/check6-rerun1/build.out": "fdc0a8970b719028cb59e92ff8db286a1002537338458055c4c036c80a52072d",
+  "instruments/neuron-allen/lean/check6-rerun1/decls.txt": "df09c6a5c18fe13dd2bedc37f1cee799c0a07c8a521386f6461cb92e64645e24",
+  "instruments/neuron-allen/lean/check6-rerun1/finished.txt": "b0858748d1f7ae0407b70f5fb7328b3e3ba8b0aae1ebb7479bff15c7928ef081",
+  "instruments/neuron-allen/lean/check6-rerun1/leche-neuron6-red7.out": "b2ba82a756890c933b3fc4107672d2c9ce7f8ae35a6bbee80b2ce98f78424aa4",
+  "instruments/neuron-allen/lean/check6-rerun1/leche-neuron6.out": "0bfd120f1505dd80cec807fc723b84592797b8cca2f868bbebe838be765abd3a",
+  "instruments/neuron-allen/lean/check6-rerun1/nanoda-neuron6-red7.json": "0af951cf62d92a14cca4219e64339436ef70842a699400601b141b7d67889978",
+  "instruments/neuron-allen/lean/check6-rerun1/nanoda-neuron6-red7.out": "eb926614d2ebf50f956b8ca4026a7efe0439d53ee56b3853a79508f1a830d104",
+  "instruments/neuron-allen/lean/check6-rerun1/nanoda-neuron6.json": "fbd2977cccb3d721478435d07a4bbcd16578ca4bcab4e8d259c9b271767227e9",
+  "instruments/neuron-allen/lean/check6-rerun1/nanoda-neuron6.out": "d44af2ad5a985f2e52c07fcaac42b16d78421f2466f213406a1ea059eadadeb8",
+  "instruments/neuron-allen/lean/check6-rerun1/red7-check.out": "35da9db908640d9005ee3d77bf6a8769d6015e9db006ab7459986779fcfbe01a",
+  "instruments/neuron-allen/lean/check6-rerun1/red7-decls.txt": "a169c3cef0555034019ae52706dd6edf91cefd5e40a2199e4bc445d111f4d394",
+  "instruments/neuron-allen/lean/check6-rerun1/red7-sorry.out": "c6dde73b50f832850ee4b0ec3e7b2bb555096d20f1706f17066c8963b494dcd2",
+  "instruments/neuron-allen/lean/check6-rerun1/run6.sh": "aa636f96bb01f0662c8ab7d6aebcf9a774c504e941ad93b061e376ee198a60bb",
+  "instruments/neuron-allen/lean/check6-rerun1/started.txt": "ddc12ccf5910d7124c62a3e0d145a2960a75cb4ce866170fed17c78351f6aed6",
+  "instruments/neuron-allen/lean/check6-rerun1/tamper6.py": "446d78c395f68cb476e50993932490d89c6865e37db970ae559d288cd766e9eb",
+  "instruments/neuron-allen/lean/check6-rerun1/tamper6.txt": "d6061ee8ff484b9bb3f8bf837da179e6d08b0b713c307560f5f2c7ef70bba297",
+  "instruments/neuron-allen/lean/check6-rerun1/verdict.txt": "4711a9a67f12ff6805b120118c1ac74cfa1e2c077185b79d178ea476fa9fad07",
+  "instruments/neuron-allen/lean/check6/SHA256SUMS": "27c5438e6d7b3dd93615521bf8944874a806f42de44eb8f69b1c27e1fc6d1785",
+  "instruments/neuron-allen/lean/check6/attempts/001-Scratch01.out": "cda24840901b1f0e04b1f712094cc9bac256f7fdf3adcc861bff68d15beac8f6",
+  "instruments/neuron-allen/lean/check6/attempts/002-Scratch02.out": "9194156bc03b21cf8323fc0eeec975057a2769c26c96ef580f55443263a80171",
+  "instruments/neuron-allen/lean/check6/attempts/003-Core.out": "dd2d1d93245fd25290b12bef06ecf3fa278cc1d81951a398c9993aa45e50980b",
+  "instruments/neuron-allen/lean/check6/attempts/004-Core.out": "a3706213bd9bac1b18b1b1bacd6b530b02f3715dceba7139851b3c5bce00387e",
+  "instruments/neuron-allen/lean/check6/attempts/Scratch01.lean": "5dc7d14bf96e7254b60bd792b63a2ad563a0d42af116e9ca98504a2b71249099",
+  "instruments/neuron-allen/lean/check6/attempts/Scratch02.lean": "0e97d14f8347cd89f9133e5d3358108eab6b6555db02944a81bf1ec8036f0def",
+  "instruments/neuron-allen/lean/check6/attempts/Scratch03.lean": "060d8ef7947b442036ee9aea409075ee4d833c8ab871a3d6762ae0028ad063ed",
+  "instruments/neuron-allen/lean/check6/attempts/Scratch04.lean": "2aa3e461be8022e17071fab4432fd7047c627160a0d0090a54b3670109640b73",
+  "instruments/neuron-allen/lean/check6/attempts/build-01.out": "124a05377396e15d56adae01b62cd68bd59d39a69ef7ea7796b8d72d0feeecd5",
+  "instruments/neuron-allen/lean/check6/attempts/build-02.out": "68893249eb0a3e9dc3c8d434182b0ec7fddb0d689d42825a338eb225a069cdfb",
+  "instruments/neuron-allen/lean/check6/attempts/build-03.out": "fe46eab745eaff0337526d955ec72c23312e8a242fd0287b9b534e2a63f589cd",
+  "instruments/neuron-allen/lean/check6/attempts/explore/INDEX.txt": "910de6ad1d5890b32e81c494d1b2fe25e2363fd7ed4e0d82f0b2842352cd4aba",
+  "instruments/neuron-allen/lean/check6/attempts/explore/calib.py": "3be5a666bf5d04e8a5e726f708adebbcd4812387288071919b78fad4eb2eee86",
+  "instruments/neuron-allen/lean/check6/attempts/explore/cegar.py": "db09e3ff48035b98ebcd819c9de7f51c74b15d2125c3464ec8cfd012113a234b",
+  "instruments/neuron-allen/lean/check6/attempts/explore/coll5.py": "ebf939fbde2ffe34215b7a00f000f44b0f74e20bbc41a5a61b06fd962f586289",
+  "instruments/neuron-allen/lean/check6/attempts/explore/core24.json": "73173f39383a7b30ea6ff16276f0d1d4ddf561912cf2b035077a27b772c908d8",
+  "instruments/neuron-allen/lean/check6/attempts/explore/fixac.py": "f918e6578eac65e29524418ec7880ac56351cd069ff26957b9ae0a3b07b39c45",
+  "instruments/neuron-allen/lean/check6/attempts/explore/genlean.py": "3cda42870099dda9e8fbeb906473b491649e6b3a976b3745614435446275ea52",
+  "instruments/neuron-allen/lean/check6/attempts/explore/maxr.py": "eb2d5494558925fe7df66f007c020c8ac4c936f4f53f83dd6e409d09bf5271ca",
+  "instruments/neuron-allen/lean/check6/attempts/explore/search.py": "f4fa2e4680a3ac48be73114e56e937494b0485f320c6f21f762824e3411e4db8",
+  "instruments/neuron-allen/lean/check6/attempts/explore/tree.py": "51b2261299bd4f8ab18d0b907e79d7503efb5209323252172ab20b46197e2a48",
+  "instruments/neuron-allen/lean/check6/attempts/explore/tree2.py": "2c8e932aad239a8dcdc3f841618c5192583b760fe916b4a189f3fc452a67c310",
+  "instruments/neuron-allen/lean/check6/attempts/explore/tree_tri.json": "2146e568f889ce7b4cc34bace8804cc3cb914612d076cb00429d3bb85db66f5a",
+  "instruments/neuron-allen/lean/check6/attempts/explore/tri.json": "3f1323de6af3576a2c889ead007a5c0ac92091eee003a73e5de681dfe8baf0d7",
+  "instruments/neuron-allen/lean/check6/attempts/explore/tri.py": "63714e8ce1cd4f6a77c19cc2c0e3fb78ca6d63421a752c57cc42c71ee36b3499",
+  "instruments/neuron-allen/lean/check6/attempts/explore/z_025.log": "e2a09c81bbf32c58f718d4998c8bf369c6f736272e245277f30b17e8ac1ae39d",
+  "instruments/neuron-allen/lean/check6/attempts/explore/zcegar.py": "9c252fc0f4e589286a7ca75e197bf1ef0be2f6898061f0a741d5d51c3fe1f1b9",
+  "instruments/neuron-allen/lean/check6/attempts/explore/zcore.py": "2b6aa71424c1d9c7e3f3ad72cc1d19b80b583ed8c552b80283ac7eaff45005ee",
+  "instruments/neuron-allen/lean/check6/attempts/run6-01.console": "ef223b036acc1050eb3c5822d9d0447712004d0b3a23d016e4293d0965cba5fd",
+  "instruments/neuron-allen/lean/check6/attempts/try.sh": "4ef27812d6da3b307413dfef2352c2922180d9c975b91fa74001d4b3eca64b88",
+  "instruments/neuron-allen/lean/check6/attempts/work-finished.txt": "494d7a07d1a641dc06d87258e475473f6437af1f1fb251e760186ecdb0853a4a",
+  "instruments/neuron-allen/lean/check6/attempts/work-started.txt": "9f9096ac5ce52e53e081675a4ed8c87ab6a2db6ea233cdd84e48f346aa857190",
+  "instruments/neuron-allen/lean/check6/axioms.out": "3e2fb6cc9051974d31f34832d3688438ba4e4fda9dbb28904553ac26bb131099",
+  "instruments/neuron-allen/lean/check6/axioms_check.out": "459def598de2ffc6f66615848e9017000240edec3654c38fe69a83365dd1fb2f",
+  "instruments/neuron-allen/lean/check6/axioms_check.py": "74e415a864973140716a35d2e9e3ed5fe29081e5df931e7fdf3e1bdf54df06cc",
+  "instruments/neuron-allen/lean/check6/build.out": "18e7c87743ea829c5a626aeb8095df5857cdb276eb5b5767f2d33481b9514ab5",
+  "instruments/neuron-allen/lean/check6/decls.txt": "df09c6a5c18fe13dd2bedc37f1cee799c0a07c8a521386f6461cb92e64645e24",
+  "instruments/neuron-allen/lean/check6/finished.txt": "0bff0dcb18f71151b1717230aca8979c65fa1cb865678ead476d211ba97a5bc4",
+  "instruments/neuron-allen/lean/check6/leche-neuron6-red7.out": "d05f04b7596ee4996c55f516b2edfa0abe1e84104df7a6df9a1ec924d4dd295b",
+  "instruments/neuron-allen/lean/check6/leche-neuron6.out": "0bfd120f1505dd80cec807fc723b84592797b8cca2f868bbebe838be765abd3a",
+  "instruments/neuron-allen/lean/check6/nanoda-neuron6-red7.json": "0af951cf62d92a14cca4219e64339436ef70842a699400601b141b7d67889978",
+  "instruments/neuron-allen/lean/check6/nanoda-neuron6-red7.out": "3ed9446022d2489db809df6819c87ee483ea20e850d3eccf8da402e00749f305",
+  "instruments/neuron-allen/lean/check6/nanoda-neuron6.json": "fbd2977cccb3d721478435d07a4bbcd16578ca4bcab4e8d259c9b271767227e9",
+  "instruments/neuron-allen/lean/check6/nanoda-neuron6.out": "d44af2ad5a985f2e52c07fcaac42b16d78421f2466f213406a1ea059eadadeb8",
+  "instruments/neuron-allen/lean/check6/red7-check.out": "35da9db908640d9005ee3d77bf6a8769d6015e9db006ab7459986779fcfbe01a",
+  "instruments/neuron-allen/lean/check6/red7-decls.txt": "a169c3cef0555034019ae52706dd6edf91cefd5e40a2199e4bc445d111f4d394",
+  "instruments/neuron-allen/lean/check6/red7-sorry.out": "c6dde73b50f832850ee4b0ec3e7b2bb555096d20f1706f17066c8963b494dcd2",
+  "instruments/neuron-allen/lean/check6/run6.sh": "aa636f96bb01f0662c8ab7d6aebcf9a774c504e941ad93b061e376ee198a60bb",
+  "instruments/neuron-allen/lean/check6/started.txt": "9a63eb1963cb93125ead9136424b3a304b402e97a347014d6f754b15c4e566a9",
+  "instruments/neuron-allen/lean/check6/tamper6.py": "446d78c395f68cb476e50993932490d89c6865e37db970ae559d288cd766e9eb",
+  "instruments/neuron-allen/lean/check6/tamper6.txt": "d6061ee8ff484b9bb3f8bf837da179e6d08b0b713c307560f5f2c7ef70bba297",
+  "instruments/neuron-allen/lean/check6/verdict.txt": "4711a9a67f12ff6805b120118c1ac74cfa1e2c077185b79d178ea476fa9fad07",
+  "instruments/neuron-allen/lean/lake-manifest.json": "2fc660c5280ed4b2c5d6e28baa335d929f4a6aa988993058e0086ed6b778868a",
+  "instruments/neuron-allen/lean/lakefile.toml": "06df9d43e46b802510cbfb232346eb40e11a5a70acaf14695ed7fa56a5c59245",
+  "instruments/neuron-allen/lean/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+  "instruments/neuron-allen/read_a7.py": "f1bc8085c8b0bcd8b9ceec7c41d0e00e16ab118b7bd009cd979398c7105dff60",
+  "instruments/neuron-allen/read_b7.mjs": "d54eb0db541c741e3ad4e68cc56372ea3b419d9d566d3b13d7e83ac17bf01654",
+  "instruments/recorder/CONTRACT-v3.md": "c889ed72c8b6e09784dd06dcaf7568442708242fc87b02c5a450e53ff0ac8c59",
+  "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18",
+  "tools/lib/recorder-v3.js": "8b557832bdc49a9eb91c2383fa76f9002077a9a99938a19070002ed9fe8a8c2f",
+  "tools/record-lane-v3.js": "e25a8a0195772f38ff093756c50fd882606d16228847a87aca02f030dc2bfbfd"
+ }
+}

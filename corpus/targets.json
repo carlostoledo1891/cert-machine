@@ -2594,9 +2594,9 @@
    "id": "neuron-parity-lb-2026-12",
    "name": "Can two canonical window gates compute 3-bit parity under input noise r >= 1/4? (PREREG-6)",
    "scouted": "2026-12-11",
-   "verdict": "OPEN",
+   "verdict": "CERTIFIED (P2-, both kernels)",
    "finding": "PREREG-5 proved that two gates compute XOR for every input radius below 1/2, and a serial chain of L gates computes L-bit parity there; whether fewer than L gates suffice for L >= 3 is open. By hand: two gates suffice for every r < 1/4 (P1); the answer is monotone in r; the case where the first gate cuts no ball is impossible from PREREG-2's N6. Literature read: Impagliazzo, Paturi and Saks 1997 (half-space gates, Boolean inputs, asymptotic: silent here); two web searches found nothing on window gates under infinity-norm input noise.",
-   "next": "Seal PREREG-6; calibrate W1 and W2; the proposer (2 h per radius) and two kernel writers apart.",
+   "next": "Decided 2026-12-11 in certs/neuron-allen-7.json: no circuit of two gates computes 3-bit parity at r = 1/4 (Lean and HOL4), so R2 = [0, 1/4) and three gates is the least for 1/4 <= r < 1/2; the proposer's 2 h search at 1/4 accepted none of 419,426 (a count). Open: L >= 4.",
    "cost": "Local Mac only; no pod.",
    "source": "corpus/neuron-allen/PREREG-6.md"
   },
