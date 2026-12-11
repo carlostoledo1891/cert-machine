@@ -1,0 +1,41 @@
+Scanning ../../..
+Scanning ../..
+Scanned 3 directories
+Building 1 theory file
+Starting work on windowredrc4Theory
+windowredrc4Theory                                          (5s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** windowredrc4Theory (status 1)
+ <<HOL message: Created theory "windowredrc4">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in windowredrc4)>>
+ Proof of 
+ 
+ ∀p cur k0.
+   q_hyp p ∧ q_spike p cur k0 ∧ (∀i. i < k0 ⇒ ¬q_spike p cur i) ⇒
+   ∀k. q_spike p cur k ⇔ ∃m. k = k0 + m * (p.qncut + k0 − 1)
+ 
+ failed.
+ First unsolved sub-goal is
+ 
+ ∀k. (∃m. k = k0 + m * (p.qncut + k0)) ⇔ ∃m. k = k0 + m * (p.qncut + k0 − 1)
+ 
+ Tactic failure proving "G4b_minus1"; heap saved to windowredrc4.G4b_minus1.dumpedheap.
+ Resume with: bin/hol --holstate=windowredrc4.G4b_minus1.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/window/red/rc4/.hol/logs/windowredrc4Theory
+--- log windowredrc4Theory
+<<HOL message: Created theory "windowredrc4">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in windowredrc4)>>
+Proof of 
+
+∀p cur k0.
+  q_hyp p ∧ q_spike p cur k0 ∧ (∀i. i < k0 ⇒ ¬q_spike p cur i) ⇒
+  ∀k. q_spike p cur k ⇔ ∃m. k = k0 + m * (p.qncut + k0 − 1)
+
+failed.
+First unsolved sub-goal is
+
+∀k. (∃m. k = k0 + m * (p.qncut + k0)) ⇔ ∃m. k = k0 + m * (p.qncut + k0 − 1)
+
+Tactic failure proving "G4b_minus1"; heap saved to windowredrc4.G4b_minus1.dumpedheap.
+Resume with: bin/hol --holstate=windowredrc4.G4b_minus1.dumpedheap
+red rc4 holmake exit=1

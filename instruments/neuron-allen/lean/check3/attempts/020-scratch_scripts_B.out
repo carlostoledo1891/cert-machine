@@ -1,0 +1,107 @@
+2026-12-11T00:11:20Z
+1ec9c483cf2c30a541c581b5579609652907b5ee3a240e30c29e78aa2a8bcc6c  check3/attempts/scratch_scripts_B.lean
+check3/attempts/scratch_scripts_B.lean:10:29: error: Application type mismatch: The argument
+  w
+has type
+  Fin 2 → ℝ
+but is expected to have type
+  Fin 3 → ℝ
+in the application
+  B1a w
+check3/attempts/scratch_scripts_B.lean:11:14: error: Application type mismatch: The argument
+  x
+has type
+  Fin 3 → Bool
+but is expected to have type
+  Fin 2 → Bool
+in the application
+  Exists.intro x
+check3/attempts/scratch_scripts_B.lean:13:29: error: Application type mismatch: The argument
+  w
+has type
+  Fin 2 → ℝ
+but is expected to have type
+  Fin 3 → ℝ
+in the application
+  B1a w
+check3/attempts/scratch_scripts_B.lean:14:14: error: Application type mismatch: The argument
+  x
+has type
+  Fin 3 → Bool
+but is expected to have type
+  Fin 2 → Bool
+in the application
+  Exists.intro x
+check3/attempts/scratch_scripts_B.lean:21:32: error(lean.unknownIdentifier): Unknown identifier `hJ.ordConnected`
+check3/attempts/scratch_scripts_B.lean:40:8: error: unsolved goals
+case false.false.false.true.true.true
+f : Bool → Bool → Bool
+h00 : f false false = false
+h01 : f false true = true
+h10 : f true false = true
+h11 : f true true = true
+⊢ False
+check3/attempts/scratch_scripts_B.lean:40:8: error: unsolved goals
+case false.true.false.true.true.true
+f : Bool → Bool → Bool
+h00 : f false false = false
+h01 : f false true = true
+h10 : f true false = true
+h11 : f true true = true
+⊢ False
+check3/attempts/scratch_scripts_B.lean:40:8: error: unsolved goals
+case true.false.false.true.true.true
+f : Bool → Bool → Bool
+h00 : f false false = false
+h01 : f false true = true
+h10 : f true false = true
+h11 : f true true = true
+⊢ False
+check3/attempts/scratch_scripts_B.lean:40:8: error: unsolved goals
+case true.true.false.true.true.true
+f : Bool → Bool → Bool
+h00 : f false false = false
+h01 : f false true = true
+h10 : f true false = true
+h11 : f true true = true
+⊢ False
+check3/attempts/scratch_scripts_B.lean:46:26: error: Application type mismatch: The argument
+  hn
+has type
+  n ≤ 2 * B + 1
+but is expected to have type
+  n ≤ 2 * B
+in the application
+  parity_core B n hn
+check3/attempts/scratch_scripts_B.lean:51:24: error: unsolved goals
+case «1»
+n : ℕ
+hn : n = 3 ∨ n = 4
+x : Fin n → Bool
+⊢ False
+check3/attempts/scratch_scripts_B.lean:60:11: error: Tactic `unfold` failed to unfold `Denc` in
+  (DencBad b d zl zh).1 ≤ D b d z ∧ D b d z ≤ (DencBad b d zl zh).2
+check3/attempts/scratch_scripts_B.lean:69:11: error: Tactic `unfold` failed to unfold `zlo` in
+  ∑ i, w i * lo i + c ≤ ∑ i, w i * x i + c ∧ ∑ i, w i * x i + c ≤ ∑ i, w i * hi i + c
+check3/attempts/scratch_scripts_B.lean:93:56: error: linarith failed to find a contradiction
+case refine_2
+n B : ℕ
+w : Fin B → Fin n → ℝ
+c b d g : Fin B → ℝ
+θ : ℝ
+hd : ∀ (j : Fin B), 0 < d j
+lo hi : Fin n → ℝ
+hbox : ∀ (i : Fin n), lo i ≤ hi i
+hc :
+  ∀ (x : Fin n → ℝ),
+    (∀ (i : Fin n), lo i ≤ x i) →
+      (∀ (i : Fin n), x i ≤ hi i) → SLO w c b d g lo hi ≤ soma w c b d g x ∧ soma w c b d g x ≤ SHI w c b d g lo hi
+hθ : SHI w c b d g lo hi ≤ θ
+x : Fin n → ℝ
+hlo : ∀ (i : Fin n), lo i ≤ x i
+hhi : ∀ (i : Fin n), x i ≤ hi i
+this : soma w c b d g x ≤ SHI w c b d g lo hi
+a✝ : θ ≤ soma w c b d g x
+⊢ False
+failed
+lean exit=1

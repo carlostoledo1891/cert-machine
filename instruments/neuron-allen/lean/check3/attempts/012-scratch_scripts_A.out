@@ -1,0 +1,97 @@
+2026-12-11T00:02:49Z
+c256185e55e271a948d8038c9ca0bb9ed234c15b75d6e0d7865e0efa4bc9e1c3  check3/attempts/scratch_scripts_A.lean
+check3/attempts/scratch_scripts_A.lean:8:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.23 > ?m.24
+in the target expression
+  p.θ * p.G < I * (1 - decay p ^ N) ↔ I ≥ p.θ * p.G / (1 - decay p ^ N)
+
+p : Params ℚ
+h : Hyp p
+I : ℚ
+N : ℕ
+hN : 1 ≤ N
+⊢ p.θ * p.G < I * (1 - decay p ^ N) ↔ I ≥ p.θ * p.G / (1 - decay p ^ N)
+check3/attempts/scratch_scripts_A.lean:13:61: error(lean.unknownIdentifier): Unknown identifier `hN`
+check3/attempts/scratch_scripts_A.lean:11:26: error: unsolved goals
+p : Params ℚ
+h : Hyp p
+I : ℚ
+N : ℕ
+⊢ p.θ * p.G < I * (1 - decay p ^ N) ↔ p.θ * p.G / (1 - decay p ^ N) < I
+check3/attempts/scratch_scripts_A.lean:31:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - d ≤ -1
+  b ≥ 0
+  a ≥ 1
+  a + c ≥ 0
+  a + b ≥ 1
+  a + b ≥ 1
+where
+ a := ↑K₀
+ b := ↑p.n
+ c := ↑(k - K₀)
+ d := ↑m * ↑(p.n + K₀ + 1)
+check3/attempts/scratch_scripts_A.lean:36:6: error: Type mismatch
+  spike_of_form h hK m
+has type
+  Spike p I (K₀ + m * (p.n + K₀))
+but is expected to have type
+  Spike p I (K₀ + m * (p.n + K₀ + 1))
+check3/attempts/scratch_scripts_A.lean:54:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - d ≤ -1
+  b ≥ 0
+  a ≥ 1
+  a + c ≥ 0
+  a + b ≥ 1
+  a + b ≥ 1
+where
+ a := ↑K₀
+ b := ↑p.n
+ c := ↑(k - K₀)
+ d := ↑m * ↑(p.n + K₀ - 1)
+check3/attempts/scratch_scripts_A.lean:59:6: error: Type mismatch
+  spike_of_form h hK m
+has type
+  Spike p I (K₀ + m * (p.n + K₀))
+but is expected to have type
+  Spike p I (K₀ + m * (p.n + K₀ - 1))
+check3/attempts/scratch_scripts_A.lean:65:4: error: Tactic `rfl` failed: The left-hand side
+  Mcount p.n K₀ N
+is not definitionally equal to the right-hand side
+  if N < K₀ then 0 else 1 + (N - K₀) / (p.n + K₀ + 1)
+
+p : Params ℚ
+h : Hyp p
+I : ℚ
+K₀ : ℕ
+hK : Spike p I K₀ ∧ ∀ i < K₀, ¬Spike p I i
+N : ℕ
+⊢ Mcount p.n K₀ N = if N < K₀ then 0 else 1 + (N - K₀) / (p.n + K₀ + 1)
+check3/attempts/scratch_scripts_A.lean:71:4: error: Tactic `rfl` failed: The left-hand side
+  Mcount p.n K₀ N
+is not definitionally equal to the right-hand side
+  if N - 1 < K₀ then 0 else 1 + (N - 1 - K₀) / (p.n + K₀)
+
+p : Params ℚ
+h : Hyp p
+I : ℚ
+K₀ : ℕ
+hK : Spike p I K₀ ∧ ∀ i < K₀, ¬Spike p I i
+N : ℕ
+⊢ Mcount p.n K₀ N = if N - 1 < K₀ then 0 else 1 + (N - 1 - K₀) / (p.n + K₀)
+check3/attempts/scratch_scripts_A.lean:76:11: error: Tactic `unfold` failed to unfold `sdk` in
+  sdkBad p I N = List.map (fun x => x - 1) (List.filter (fun k => decide (Spike p I k)) (List.range' 1 N))
+check3/attempts/scratch_scripts_A.lean:85:11: error: Application type mismatch: The argument
+  not_lt.mp fun h => hL ((hS L).mpr h)
+has type
+  L ≤ R
+but is expected to have type
+  L < R
+in the application
+  And.intro (not_lt.mp fun h => hL ((hS L).mpr h))
+lean exit=1

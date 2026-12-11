@@ -1,0 +1,59 @@
+<<HOL message: Created theory "window">>
+Saved definition ____ "qdecay_def"
+Saved theorem _______ "qfree_compute"
+Saved definition ____ "qfree_def"
+Saved definition ____ "qR_def"
+Saved definition ____ "qcount_def"
+Saved definition ____ "q_sdk_def"
+Saved theorem _______ "rat_expn_real"
+Saved theorem _______ "rat_div_real"
+Saved theorem _______ "rat_nz_real"
+Saved theorem _______ "q_hyp_facts"
+Saved theorem _______ "qdecay_real"
+Saved theorem _______ "qfree_real"
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in window)>>
+Saved theorem _______ "qden_real"
+Saved theorem _______ "qR_real"
+Saved theorem _______ "qthG_real"
+Saved theorem _______ "q_spike_zero"
+Saved theorem _______ "q_live_of_real"
+Saved theorem _______ "G1a_real"
+Saved theorem _______ "G1a"
+Saved theorem _______ "G1b"
+Saved theorem _______ "q_window_real"
+Saved theorem _______ "G2b"
+Saved theorem _______ "G2a"
+Saved theorem _______ "G2c"
+Saved theorem _______ "G2d"
+Saved theorem _______ "G2e"
+Saved theorem _______ "G3a"
+Saved theorem _______ "G3b"
+Saved theorem _______ "G3c"
+Saved theorem _______ "G3d"
+Saved theorem _______ "G4a"
+Saved theorem _______ "G4b"
+Saved theorem _______ "sched_window"
+Saved theorem _______ "sched_card"
+Saved theorem _______ "G5a"
+Saved theorem _______ "G5b"
+Saved theorem _______ "G5c"
+Saved theorem _______ "G5d"
+Saved theorem _______ "q_restart"
+Saved theorem _______ "genlist_shift"
+Saved theorem _______ "filter_genlist_cons"
+Saved theorem _______ "filter_genlist_skip"
+Saved theorem _______ "sdk_inv"
+Saved theorem _______ "G6a"
+Saved theorem _______ "filter_range_set"
+Saved theorem _______ "G6b"
+Proof of 
+
+∀p cur k0 N.
+  q_hyp p ∧ q_spike p cur k0 ∧ (∀i. i < k0 ⇒ ¬q_spike p cur i) ⇒
+  FILTER (λk. q_spike p cur k) (GENLIST (λi. i + 1) N) =
+  GENLIST (λm. k0 + m * (p.qncut + k0))
+    (if N < k0 then 0 else 1 + (N − k0) DIV (p.qncut + k0))
+
+failed.
+Tactic failure proving "filter_eq_sched"; heap saved to window.filter_eq_sched.dumpedheap.
+Resume with: bin/hol --holstate=window.filter_eq_sched.dumpedheap

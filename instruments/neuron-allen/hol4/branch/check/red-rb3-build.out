@@ -1,0 +1,117 @@
+Scanning ../../../net
+Scanning ../..
+Scanned 3 directories
+Building 1 theory file
+Starting work on branchredrb3Theory
+branchredrb3Theory                                          (6s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** branchredrb3Theory (status 1)
+    tt4 F F F F x1 x2) ∧
+ (∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + 0 * ind x2 + 43) ⇔
+    tt4 T T T T x1 x2) ∧
+ (∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 0 * ind x2 + 0) ⇔
+    tt4 F F T T x1 x2) ∧
+ (∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + 43 * ind x2 + 0) ⇔
+    tt4 F T F T x1 x2) ∧
+ (∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 0 * ind x2 + 43) ⇔
+    tt4 T T F F x1 x2) ∧
+ (∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + -43 * ind x2 + 43) ⇔
+    tt4 T F T F x1 x2) ∧
+ (∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 43 * ind x2 + -43) ⇔
+    tt4 F F F T x1 x2) ∧
+ (∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 43 * ind x2 + 0) ⇔
+    tt4 F T T F x1 x2) ∧
+ (∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 43 * ind x2 + 43) ⇔
+    tt4 T F F T x1 x2) ∧
+ (∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + -43 * ind x2 + 43) ⇔
+    tt4 T F F F x1 x2) ∧
+ (∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + -43 * ind x2 + 0) ⇔
+    tt4 F F T F x1 x2) ∧
+ (∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 43 * ind x2 + 0) ⇔
+    tt4 F T F F x1 x2) ∧
+ (∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (3 * ind x1 + 3 * ind x2 + 44) ⇔
+    tt4 F T T T x1 x2) ∧
+ (∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (-3 * ind x1 + -3 * ind x2 + 44) ⇔
+    tt4 T T T F x1 x2) ∧
+ (∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (3 * ind x1 + -3 * ind x2 + 41) ⇔
+    tt4 T F T T x1 x2) ∧
+ ∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (-3 * ind x1 + 3 * ind x2 + 41) ⇔
+   tt4 T T F T x1 x2
+ 
+ failed.
+ Tactic failure proving "B2a_or44"; heap saved to branchredrb3.B2a_or44.dumpedheap.
+ Resume with: bin/hol --holstate=branchredrb3.B2a_or44.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/branch/red/rb3/.hol/logs/branchredrb3Theory
+--- log branchredrb3Theory
+<<HOL message: Created theory "branchredrb3">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in branchredrb3)>>
+Proof of 
+
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + 0 * ind x2 + 0) ⇔
+   tt4 F F F F x1 x2) ∧
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + 0 * ind x2 + 43) ⇔
+   tt4 T T T T x1 x2) ∧
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 0 * ind x2 + 0) ⇔
+   tt4 F F T T x1 x2) ∧
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + 43 * ind x2 + 0) ⇔
+   tt4 F T F T x1 x2) ∧
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 0 * ind x2 + 43) ⇔
+   tt4 T T F F x1 x2) ∧
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + -43 * ind x2 + 43) ⇔
+   tt4 T F T F x1 x2) ∧
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 43 * ind x2 + -43) ⇔
+   tt4 F F F T x1 x2) ∧
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 43 * ind x2 + 0) ⇔
+   tt4 F T T F x1 x2) ∧
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 43 * ind x2 + 43) ⇔
+   tt4 T F F T x1 x2) ∧
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + -43 * ind x2 + 43) ⇔
+   tt4 T F F F x1 x2) ∧
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + -43 * ind x2 + 0) ⇔
+   tt4 F F T F x1 x2) ∧
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 43 * ind x2 + 0) ⇔
+   tt4 F T F F x1 x2) ∧
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (3 * ind x1 + 3 * ind x2 + 44) ⇔
+   tt4 F T T T x1 x2) ∧
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (-3 * ind x1 + -3 * ind x2 + 44) ⇔
+   tt4 T T T F x1 x2) ∧
+(∀x1 x2.
+   H 39 (117 / 10) 1 (1 / 2) (3 * ind x1 + -3 * ind x2 + 41) ⇔
+   tt4 T F T T x1 x2) ∧
+∀x1 x2.
+  H 39 (117 / 10) 1 (1 / 2) (-3 * ind x1 + 3 * ind x2 + 41) ⇔
+  tt4 T T F T x1 x2
+
+failed.
+Tactic failure proving "B2a_or44"; heap saved to branchredrb3.B2a_or44.dumpedheap.
+Resume with: bin/hol --holstate=branchredrb3.B2a_or44.dumpedheap
+red rb3 holmake exit=1

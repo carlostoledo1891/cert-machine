@@ -1,0 +1,16 @@
+{
+ "what": "The amendments to corpus/neuron-allen/PREREG-3.md, transcribed for the lane recorder from the PREREG's own Amendments section (the PREREG is the text that binds; this file repeats its words, the amendment joined into one line, and adds nothing but the fields title, written and relativeToResults, which quote the amendment's own heading). PREREG-3 as sealed is commit 398881ce (committed 2026-12-10T23:48:58Z; its bytes then had sha256 21fe373bfa98019de712b4d859a64ed7cc7476b87560bb3a6094a10078e25191, and it had no Amendments section); Amendment 1 was appended in commit 5fc13af3 (committed 2026-12-11T01:41:57Z; sha256 after it 5833f6ba7e5ac1d62d47ac3219f37645bc364e17d07b8f3ef326f995ab487f16), and nothing before the appended section changed: the file's bytes up to its '## Amendments' heading are the sealed bytes, which both readers of corpus/neuron-allen/lane5.plan.json check. Amendment 1 is revision 2 of that plan.",
+ "amendments": [
+  {
+   "id": "A1",
+   "title": "Amendment 1 (2026-12-11T01:41:57Z), G10's separation clause only",
+   "written": "2026-12-11T01:41:57Z",
+   "relativeToResults": "written after both G10 implementations had reported and after the lane lead had read their outputs (in both: 77 human and 558 mouse brackets, 1,918 and 12,793 sweeps decided, 0 on an edge, 0 in the band, 0 undecided) and both kernel writers' reports (the amendment's own heading)",
+   "change": "**Amendment 1 (2026-12-11T01:41:57Z), G10's separation clause only, written after both G10 implementations had reported and after the lane lead had read their outputs (in both: 77 human and 558 mouse brackets, 1,918 and 12,793 sweeps decided, 0 on an edge, 0 in the band, 0 undecided) and both kernel writers' reports.** The sealed text asks for G10's two implementations \"apart, from this file alone\". Neither opened the other's folder. Each read more than this file, as its README says: - implementation 1 read decider A's amended bracket (L and U) from RESULTS-A.jsonl, the bracket G10 names. It adopted decider A's readings R1-R14 from the header of decider_a.py, and while learning the file's layout it printed one full record of RESULTS-A.jsonl, with decider A's count and verdict fields; - implementation 2 read PREREG.md with its Amendment 1, SWEEPS-SCHEMA.md, DATA-PINS.json, fetch_allen.py lines 110-175 and decider_a.py lines 1-80. It formed the bracket itself from the decoded sweep tables and calibrated against Amendment 1's published old-verdict counts. Change: for G10 only, \"from this file alone\" is read as \"from this file and the inputs and readings it names (decider A's amended bracket in RESULTS-A.jsonl, the lane's readings R1-R14, the lane's data pins), never opening the other implementation's folder\". Revision 1 keeps the sealed text: G10's items are REFUSED for control. Revision 2 applies this amendment. No kernel item, no control and no other clause changes.",
+   "source": {
+    "file": "corpus/neuron-allen/PREREG-3.md",
+    "where": "## Amendments, Amendment 1"
+   }
+  }
+ ]
+}

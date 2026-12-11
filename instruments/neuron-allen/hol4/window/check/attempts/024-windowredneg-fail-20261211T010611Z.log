@@ -1,0 +1,37 @@
+<<HOL message: Created theory "windowredneg">>
+Saved definition ____ "toy_def"
+Saved definition ____ "q_sdk_bad_def"
+Saved theorem _______ "toy_fields"
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in windowredneg)>>
+Saved theorem _______ "toy_hyp"
+Saved theorem _______ "expn12"
+Saved theorem _______ "toy_expn2"
+Saved theorem _______ "toy_first"
+Saved theorem _______ "toy_sched"
+Saved theorem _______ "rc1_witness"
+Saved theorem _______ "rc1_neg"
+Saved theorem _______ "rc3_witness"
+Saved theorem _______ "rc3_neg"
+Saved theorem _______ "rc4_witness"
+Saved theorem _______ "rc4_neg"
+Saved theorem _______ "toy_count"
+Proof of 
+
+qcount (toy 2) (3 / 4) 6 = 2 ∧
+(if 6 < 2 then 0 else 1 + (6 − 2) DIV (2 + 2 + 1)) = 1
+
+failed.
+First unsolved sub-goal is
+
+(if
+   (if FST (rep_frac (rep_rat (2 − 6))) = 0 then 0
+    else if FST (rep_frac (rep_rat (2 − 6))) < 0 then -1
+    else 1) =
+   1
+ then
+   0
+ else 1) =
+1
+
+Tactic failure proving "rc5i_witness"; heap saved to windowredneg.rc5i_witness.dumpedheap.
+Resume with: bin/hol --holstate=windowredneg.rc5i_witness.dumpedheap

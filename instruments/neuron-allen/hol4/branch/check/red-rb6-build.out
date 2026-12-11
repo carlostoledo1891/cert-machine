@@ -1,0 +1,31 @@
+Scanning ../../../net
+Scanning ../..
+Scanned 3 directories
+Building 1 theory file
+Starting work on branchredrb6Theory
+branchredrb6Theory                                          (5s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** branchredrb6Theory (status 1)
+ <<HOL message: Created theory "branchredrb6">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in branchredrb6)>>
+ Proof of 
+ 
+ ∀b d zl zh z.
+   0 < d ∧ zl ≤ zh ∧ zl ≤ z ∧ z ≤ zh ⇒ D b d zh ≤ D b d z ∧ D b d z ≤ D b d zl
+ 
+ failed.
+ Tactic failure proving "B5b_naive"; heap saved to branchredrb6.B5b_naive.dumpedheap.
+ Resume with: bin/hol --holstate=branchredrb6.B5b_naive.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/branch/red/rb6/.hol/logs/branchredrb6Theory
+--- log branchredrb6Theory
+<<HOL message: Created theory "branchredrb6">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in branchredrb6)>>
+Proof of 
+
+∀b d zl zh z.
+  0 < d ∧ zl ≤ zh ∧ zl ≤ z ∧ z ≤ zh ⇒ D b d zh ≤ D b d z ∧ D b d z ≤ D b d zl
+
+failed.
+Tactic failure proving "B5b_naive"; heap saved to branchredrb6.B5b_naive.dumpedheap.
+Resume with: bin/hol --holstate=branchredrb6.B5b_naive.dumpedheap
+red rb6 holmake exit=1

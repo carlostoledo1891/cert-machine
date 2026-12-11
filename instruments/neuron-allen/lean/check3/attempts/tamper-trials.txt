@@ -1,0 +1,11 @@
+Trials of the external red controls before run3.sh (rule D8), on a scratch export of the same modules
+(scratchpad t.ndjson, 1,315,949 lines; deleted; times UTC 2026-12-11 about 00:12-00:14).
+trial 1, mode a (G3b: R p 1 -> R p 2): nanoda exit 101 "assertion failed: self.def_eq(u, v)" (trial-nanoda-ta.out). Adopted as RC8.
+trial 1, mode b (B3: offset -86 -> -43): nanoda exit 101 "Attempted to insert duplicate Expr": the node -43 already
+  existed in the file, so nanoda refused the file format before type checking; con-leche not run. Rejected as a control
+  of the statement (it tested the file format).
+trial 2, mode b (B3: n = 4 -> n = 5): tamper3.py stopped (AssertionError: no node for (5 : Nat) defined before the
+  line); no file written.
+trial 3, mode b (B3: soma threshold 1/2 -> 1): nanoda exit 101 "assertion failed: self.def_eq(u, v)"
+  (trial-nanoda-tb.out, the last trial's log; trial 1's log was overwritten by it). Adopted as RB10.
+trial-nanoda-t.out: the untampered scratch export, nanoda exit 0.

@@ -1,0 +1,62 @@
+2026-12-11T00:02:09Z
+23800c9fd150c1e88569c22b35d1e3ae5c3a099fbf55eba6049d89b9045e12b9  Neuron/Window/Red/Controls.lean
+Neuron/Window/Red/Controls.lean:52:3: error: unknown tactic
+Neuron/Window/Red/Controls.lean:50:84: error: unsolved goals
+i : ℕ
+hi : i < 2
+⊢ ¬Spike (toy 2) (3 / 4) i
+Neuron/Window/Red/Controls.lean:78:3: error: unknown tactic
+Neuron/Window/Red/Controls.lean:72:38: error: unsolved goals
+hv : RC1Variant ℚ
+hr1 : run (toy 2) (2 / 3) 1 = (2 / 3, 0)
+hr2 : run (toy 2) (2 / 3) 2 = (1, 0)
+k : ℕ
+hk : k ≤ 2
+hs : Spike (toy 2) (2 / 3) k
+⊢ False
+Neuron/Window/Red/Controls.lean:137:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Neuron/Window/Red/Controls.lean:140:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Neuron/Window/Red/Controls.lean:163:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Neuron/Window/Red/Controls.lean:166:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Neuron/Window/Red/Controls.lean:217:5: error: unknown tactic
+Neuron/Window/Red/Controls.lean:216:2: error: unsolved goals
+case mp
+k : ℕ
+hs : Spike (toy 2) (3 / 4) k
+h1 : 1 ≤ k
+h6 : k ≤ 6
+⊢ k = 2 ∨ k = 6
+Neuron/Window/Red/Controls.lean:212:82: error: unsolved goals
+case mpr
+k : ℕ
+⊢ k = 2 ∨ k = 6 → (1 ≤ k ∧ k ≤ 6) ∧ Spike (toy 2) (3 / 4) k
+Neuron/Window/Red/Controls.lean:234:5: error: unknown tactic
+Neuron/Window/Red/Controls.lean:233:2: error: unsolved goals
+case mp
+k : ℕ
+hs : Spike (toy 2) (3 / 4) k
+h1 : 1 ≤ k
+h2 : k ≤ 2
+⊢ k = 2
+Neuron/Window/Red/Controls.lean:229:79: error: unsolved goals
+case mpr
+k : ℕ
+⊢ k = 2 → (1 ≤ k ∧ k ≤ 2) ∧ Spike (toy 2) (3 / 4) k
+Neuron/Window/Red/Controls.lean:292:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Neuron/Window/Red/Controls.lean:293:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Neuron/Window/Red/Controls.lean:294:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+lean exit=1

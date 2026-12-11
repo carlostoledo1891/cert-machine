@@ -1,0 +1,68 @@
+2026-12-11T00:10:30Z
+38251d72b0e4539d94e97f906e51556497397f8291b4f603319e7e385713afd9  Neuron/Branch/Red/Controls.lean
+Neuron/Branch/Red/Controls.lean:131:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  H 39 (117 / 10) 1 (1 / 2) 50
+in the target expression
+  H 39 (117 / 10) 1 (1 / 2)
+      ((B2tableRB3 (false || false) (false || true) (true || false) (true || true)).1 * ind true +
+          (B2tableRB3 (false || false) (false || true) (true || false) (true || true)).2.1 * ind true +
+        (B2tableRB3 (false || false) (false || true) (true || false) (true || true)).2.2) =
+    ind (true || true)
+
+hv : RB3Variant
+this :
+  H 39 (117 / 10) 1 (1 / 2)
+      ((B2tableRB3 (false || false) (false || true) (true || false) (true || true)).1 * ind true +
+          (B2tableRB3 (false || false) (false || true) (true || false) (true || true)).2.1 * ind true +
+        (B2tableRB3 (false || false) (false || true) (true || false) (true || true)).2.2) =
+    ind (true || true)
+⊢ False
+Neuron/Branch/Red/Controls.lean:152:36: error: unsolved goals
+hv : RB4Variant
+hp : par ![true, true, true] = true
+hlt : D 39 (117 / 10) 129 < 1 / 2
+hs :
+  ∑ j,
+      (fun x => 1) j *
+        D ((fun x => 39) j) ((fun x => 117 / 10) j)
+          (∑ i, (fun x x_1 => 43) j i * ind (![true, true, true] i) + -86 * (↑(↑j + 1) - 1)) =
+    D 39 (117 / 10) 129
+this : ¬D 39 (117 / 10) 129 ≥ 1 / 2
+h : 2⁻¹ ≤ D 39 (117 / 10) 129
+⊢ False
+Neuron/Branch/Red/Controls.lean:165:8: warning: This simp argument is unused:
+  this
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Neuron/Branch/Red/Controls.lean:184:36: error: unsolved goals
+hv : RB5Variant
+hp : par ![true, true, false] = false
+hs :
+  ∑ j,
+      (fun x => 1) j *
+        D ((fun x => 39) j) ((fun x => 117 / 10) j)
+          (∑ i, (fun x x_1 => 43) j i * ind (![true, true, false] i) + ![0, -43] j) =
+    D 39 (117 / 10) 86 + D 39 (117 / 10) 43
+h43 : D 39 (117 / 10) 43 ≥ 1 / 2
+h86 : 0 ≤ D 39 (117 / 10) 86
+this : D 39 (117 / 10) 86 + D 39 (117 / 10) 43 ≥ 1 / 2
+h : D 39 (117 / 10) 86 + D 39 (117 / 10) 43 < 2⁻¹
+⊢ False
+Neuron/Branch/Red/Controls.lean:198:8: warning: This simp argument is unused:
+  this
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Neuron/Branch/Red/Controls.lean:301:34: warning: This simp argument is unused:
+  zlo
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [SHI, bencj, benc, Denc, zhi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+lean exit=1

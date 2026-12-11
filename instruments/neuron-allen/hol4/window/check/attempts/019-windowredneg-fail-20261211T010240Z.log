@@ -1,0 +1,17 @@
+<<HOL message: Created theory "windowredneg">>
+Saved definition ____ "toy_def"
+Saved definition ____ "q_sdk_bad_def"
+Saved theorem _______ "toy_fields"
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in windowredneg)>>
+Saved theorem _______ "toy_hyp"
+Proof of 
+
+∀r. rat_expn r 2 = r * r ∧ rat_expn r 1 = r
+
+failed.
+First unsolved sub-goal is
+
+r * (r * &SUC 0) = r * r ∧ r * &SUC 0 = r
+
+Tactic failure proving "expn12"; heap saved to windowredneg.expn12.dumpedheap.
+Resume with: bin/hol --holstate=windowredneg.expn12.dumpedheap

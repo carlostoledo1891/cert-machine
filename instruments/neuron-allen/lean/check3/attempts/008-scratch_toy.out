@@ -1,0 +1,54 @@
+2026-12-11T00:00:43Z
+a2ca37826e790941cda2001d881e48956d368cb8196bfe4097465a1bf0e59a72  check3/attempts/scratch_toy.lean
+check3/attempts/scratch_toy.lean:6:47: error: Tactic `decide` failed to reduce
+  @decide (run (toy 2) (3 / 4) 6 = (9 / 8, 0)) (instDecidableEqProd (run (toy 2) (3 / 4) 6) (9 / 8, 0))
+to `true` or `false`.
+
+After unfolding the instances `decEq`, `instDecidableEqBool`, `instDecidableEqNat`, `instDecidableEqProd`, `instDecidableEqRat`, `Bool.decEq`, `isFalse`, `isTrue`, `Int.decEq`, `Int.decLe`, `Int.decLt`, `Int.decNonneg`, `Int.instDecidableEq`, `LinearOrder.toDecidableLT`, `Nat.decEq`, `Rat.instDecidableLt`, and `instDecidableEqRat.decEq`, reduction got stuck at
+  match
+    (match run (toy 2) (3 / 4) 5 with
+        | (V, 0) =>
+          if (toy 2).θ < V then if (toy 2).n = 0 then (step (toy 2) (3 / 4) 0, 0) else (0, (toy 2).n)
+          else (step (toy 2) (3 / 4) V, 0)
+        | (V, 1) => (step (toy 2) (3 / 4) V, 0)
+        | (V, s.succ.succ) => (V, s + 1)).1.num,
+    (Rat.mul 9 (Rat.inv 8)).num with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | { decide := true, reflects_decide := h } => isTrue ⋯
+    | { decide := false, reflects_decide := h } => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | { decide := true, reflects_decide := h } => isTrue ⋯
+    | { decide := false, reflects_decide := h } => isFalse ⋯
+check3/attempts/scratch_toy.lean:7:38: error: failed to synthesize
+  Decidable (Spike (toy 2) (3 / 4) 6)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+check3/attempts/scratch_toy.lean:8:40: error: failed to synthesize
+  Decidable ¬Spike (toy 2) (3 / 4) 5
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+check3/attempts/scratch_toy.lean:9:45: error: Tactic `decide` failed to reduce
+  @decide (sdk (toy 2) (3 / 4) 6 = [1, 5]) (instDecidableEqList (sdk (toy 2) (3 / 4) 6) [1, 5])
+to `true` or `false`.
+
+After unfolding the instance `instDecidableEqList`, reduction got stuck at
+  match sdk (toy 2) (3 / 4) 6 with
+  | [] =>
+    match [1, 5] with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match [1, 5] with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | { decide := true, reflects_decide := hab } =>
+        match as.hasDecEq bs with
+        | { decide := true, reflects_decide := habs } => isTrue ⋯
+        | { decide := false, reflects_decide := nabs } => isFalse ⋯
+      | { decide := false, reflects_decide := nab } => isFalse ⋯
+lean exit=1

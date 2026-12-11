@@ -1,0 +1,97 @@
+2026-12-10T23:57:22Z
+a43e08cacc36de2292f0c1e75ba39c97a09213fccf39cecd26a1d07d6c0e8ff5  Neuron/Window/Schedule.lean
+Neuron/Window/Schedule.lean:84:21: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  d - e ≤ 0
+  c ≥ 1
+  c - d ≤ 0
+  b ≥ 0
+  a ≥ 1
+  a + d ≥ 0
+  a + b ≥ 1
+  a + b - c ≥ 1
+where
+ a := ↑K₀
+ b := ↑p.n
+ c := ↑(k - K₀) % ↑P
+ d := ↑(k - K₀)
+ e := ↑m * ↑(p.n + K₀)
+Neuron/Window/Schedule.lean:84:32: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  c ≥ 1
+  c - d ≤ 0
+  b ≥ 0
+  a ≥ 1
+  a + d ≥ 0
+  a + b ≥ 1
+  a + b - c ≥ 1
+  a + b - d + e ≤ 0
+where
+ a := ↑K₀
+ b := ↑p.n
+ c := ↑(k - K₀) % ↑P
+ d := ↑(k - K₀)
+ e := ↑m * ↑(p.n + K₀)
+Neuron/Window/Schedule.lean:101:24: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Neuron/Window/Schedule.lean:101:33: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Neuron/Window/Schedule.lean:109:24: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Neuron/Window/Schedule.lean:132:24: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Neuron/Window/Schedule.lean:185:27: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidablePred (Spike p I)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Neuron/Window/Schedule.lean:197:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidablePred (Spike p I)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Neuron/Window/Schedule.lean:204:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidablePred (Spike p I)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Neuron/Window/Schedule.lean:253:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Neuron/Window/Schedule.lean:259:23: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Neuron/Window/Schedule.lean:267:14: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a + b ≥ -1
+where
+ a := ↑t
+ b := ↑(N - (t + 1))
+Neuron/Window/Schedule.lean:268:12: error: No goals to be solved
+Neuron/Window/Schedule.lean:278:23: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Neuron/Window/Schedule.lean:282:19: error: No goals to be solved
+Neuron/Window/Schedule.lean:286:10: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Neuron/Window/Schedule.lean:314:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+lean exit=1

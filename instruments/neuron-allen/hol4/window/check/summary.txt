@@ -1,0 +1,25 @@
+started 2026-12-11T01:17:48Z
+build windowreal window (G1-G8)	exit=0	expected=0	as-expected
+tagcheck windowreal window	exit=0	expected=0	as-expected
+stmtcheck (items, witnesses, negations, definitions)	exit=0	expected=0	as-expected
+RC8 stmtcheck red (G2a with <= must read DIFFERS)	exit=1	expected=1	as-expected
+RC1 RC3-RC6 RC10 negations: build red/neg	exit=0	expected=0	as-expected
+RC1 RC3-RC6 RC10 negations: tagcheck red/neg	exit=0	expected=0	as-expected
+RC1 build red/rc1 (G2a proof on <=)	exit=1	expected=nonzero	as-expected
+RC1 red/rc1 fails at the proof of G2a_le	exit=0	expected=0	as-expected
+RC3 build red/rc3 (G4b proof on n + K + 1)	exit=1	expected=nonzero	as-expected
+RC3 red/rc3 fails at the proof of G4b_plus1	exit=0	expected=0	as-expected
+RC4 build red/rc4 (G4b proof on n + K - 1)	exit=1	expected=nonzero	as-expected
+RC4 red/rc4 fails at the proof of G4b_minus1	exit=0	expected=0	as-expected
+RC5(i) build red/rc5i (G5a proof on n + K + 1)	exit=1	expected=nonzero	as-expected
+RC5(i) red/rc5i fails at the proof of G5a_plus1	exit=0	expected=0	as-expected
+RC5(ii) build red/rc5ii (G5a proof on N - 1)	exit=1	expected=nonzero	as-expected
+RC5(ii) red/rc5ii fails at the proof of G5a_shift	exit=0	expected=0	as-expected
+RC6 build red/rc6 (sdk_inv and G6a proofs on t + n)	exit=1	expected=nonzero	as-expected
+RC6 red/rc6 fails at the proof of sdk_inv_bad	exit=0	expected=0	as-expected
+RC10 build red/rc10 (G7a proof on L < R <= U)	exit=1	expected=nonzero	as-expected
+RC10 red/rc10 fails at the proof of G7a_old	exit=0	expected=0	as-expected
+RC7 build red/cheat	exit=0	expected=0	as-expected
+RC7 tagcheck red/cheat (must catch the cheat)	exit=1	expected=1	as-expected
+finished 2026-12-11T01:19:16Z
+run exit=0

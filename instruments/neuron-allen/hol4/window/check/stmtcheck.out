@@ -1,0 +1,248 @@
+STATEMENT	glif1rat.q_step_def	as written
+⊢ ∀p cur v. q_step p cur v = v + p.qdt / p.qCm * (cur − p.qGm * v)
+
+STATEMENT	glif1rat.q_next_def	as written
+⊢ (∀p cur v.
+     q_next p cur (QLive v) =
+     if p.qth < v then
+       if p.qncut = 0 then QLive (q_step p cur 0) else QHeld p.qncut
+     else QLive (q_step p cur v)) ∧
+  ∀p cur r.
+    q_next p cur (QHeld r) =
+    if r ≤ 1 then QLive (q_step p cur 0) else QHeld (r − 1)
+
+STATEMENT	glif1rat.q_run_def	as written
+⊢ (∀p cur. q_run p cur 0 = QLive 0) ∧
+  ∀p cur k. q_run p cur (SUC k) = q_next p cur (q_run p cur k)
+
+STATEMENT	glif1rat.q_spike_def	as written
+⊢ ∀p cur k. q_spike p cur k ⇔ ∃v. q_run p cur k = QLive v ∧ p.qth < v
+
+STATEMENT	glif1rat.q_hyp_def	as written
+⊢ ∀p. q_hyp p ⇔
+      0 < p.qCm ∧ 0 < p.qGm ∧ 0 < p.qdt ∧ 0 < p.qth ∧
+      0 < p.qdt * p.qGm / p.qCm ∧ p.qdt * p.qGm / p.qCm < 1
+
+STATEMENT	window.qdecay_def	as written
+⊢ ∀p. qdecay p = 1 − p.qdt * p.qGm / p.qCm
+
+STATEMENT	window.qfree_def	as written
+⊢ (∀p cur. qfree p cur 0 = 0) ∧
+  ∀p cur k. qfree p cur (SUC k) = q_step p cur (qfree p cur k)
+
+STATEMENT	window.qR_def	as written
+⊢ ∀p N. qR p N = p.qth * p.qGm / (1 − rat_expn (qdecay p) N)
+
+STATEMENT	window.qcount_def	as written
+⊢ ∀p cur N. qcount p cur N = CARD {k | 1 ≤ k ∧ k ≤ N ∧ q_spike p cur k}
+
+STATEMENT	window.q_sdk_def	as written
+⊢ ∀p cur N.
+    q_sdk p cur N =
+    SND
+      (SND
+         (WHILE (λ(t,v,S). t < N)
+            (λ(t,v,S).
+               if p.qth < q_step p cur v then (t + p.qncut + 1,0,S ⧺ [t])
+               else (t + 1,q_step p cur v,S)) (0,0,[])))
+
+STATEMENT	windowredneg.toy_def	as written
+⊢ ∀n. toy n = <|qCm := 1; qGm := 1 / 2; qdt := 1; qth := 1; qncut := n|>
+
+STATEMENT	windowredneg.q_sdk_bad_def	as written
+⊢ ∀p cur N.
+    q_sdk_bad p cur N =
+    SND
+      (SND
+         (WHILE (λ(t,v,S). t < N)
+            (λ(t,v,S).
+               if p.qth < q_step p cur v then (t + p.qncut,0,S ⧺ [t])
+               else (t + 1,q_step p cur v,S)) (0,0,[])))
+
+STATEMENT	window.G1a	as written
+⊢ ∀p cur k.
+    p.qCm ≠ 0 ∧ p.qGm ≠ 0 ∧ (∀i. i < k ⇒ ¬q_spike p cur i) ⇒
+    q_run p cur k = QLive (cur / p.qGm * (1 − rat_expn (qdecay p) k))
+
+STATEMENT	window.G1a_real	as written
+⊢ ∀p cur k.
+    p.Cm ≠ 0 ∧ p.Gm ≠ 0 ∧ (∀i. i < k ⇒ ¬glif_spike p cur i) ⇒
+    glif_run p cur k =
+    Live (cur / p.Gm * (1 − (1 − p.dt * p.Gm / p.Cm) pow k))
+
+STATEMENT	window.G1b	as written
+⊢ (∀p cur k. q_hyp p ∧ 0 ≤ cur ⇒ qfree p cur k ≤ qfree p cur (k + 1)) ∧
+  ∀p cur k. q_hyp p ∧ 0 < cur ⇒ qfree p cur k < qfree p cur (k + 1)
+
+STATEMENT	window.G2a	as written
+⊢ ∀p cur N.
+    q_hyp p ∧ 1 ≤ N ⇒
+    ((∃k. k ≤ N ∧ q_spike p cur k) ⇔
+     p.qth * p.qGm / (1 − rat_expn (qdecay p) N) < cur)
+
+STATEMENT	window.G2b	as written
+⊢ ∀p cur N.
+    q_hyp p ⇒
+    ((∃k. k ≤ N ∧ q_spike p cur k) ⇔
+     p.qth * p.qGm < cur * (1 − rat_expn (qdecay p) N))
+
+STATEMENT	window.G2c	as written
+⊢ ∀p cur. q_hyp p ⇒ ¬∃k. k ≤ 0 ∧ q_spike p cur k
+
+STATEMENT	window.G2d	as written
+⊢ ∀p cur. q_hyp p ∧ cur ≤ p.qth * p.qGm ⇒ ∀N. ¬∃k. k ≤ N ∧ q_spike p cur k
+
+STATEMENT	window.G2e	as written
+⊢ ∀p cur N.
+    q_hyp p ∧ 1 ≤ N ∧ cur = p.qth * p.qGm / (1 − rat_expn (qdecay p) N) ⇒
+    ¬(∃k. k ≤ N ∧ q_spike p cur k) ∧ q_spike p cur (N + 1)
+
+STATEMENT	window.G3a	as written
+⊢ ∀p N. q_hyp p ∧ 1 ≤ N ⇒ p.qth * p.qGm < qR p N
+
+STATEMENT	window.G3b	as written
+⊢ ∀p. q_hyp p ⇒ qR p 1 = p.qth * p.qCm / p.qdt
+
+STATEMENT	window.G3c	as written
+⊢ ∀p N. q_hyp p ∧ 1 ≤ N ⇒ qR p (N + 1) < qR p N
+
+STATEMENT	window.G3d	as written
+⊢ ∀p e. q_hyp p ∧ 0 < e ⇒ ∃N0. ∀N. N0 ≤ N ⇒ qR p N < p.qth * p.qGm + e
+
+STATEMENT	window.G4a	as written
+⊢ ∀p cur k0.
+    q_hyp p ∧ q_spike p cur k0 ∧ (∀i. i < k0 ⇒ ¬q_spike p cur i) ⇒ 1 ≤ k0
+
+STATEMENT	window.G4b	as written
+⊢ ∀p cur k0.
+    q_hyp p ∧ q_spike p cur k0 ∧ (∀i. i < k0 ⇒ ¬q_spike p cur i) ⇒
+    ∀k. q_spike p cur k ⇔ ∃m. k = k0 + m * (p.qncut + k0)
+
+STATEMENT	window.G5a	as written
+⊢ ∀p cur k0 N.
+    q_hyp p ∧ q_spike p cur k0 ∧ (∀i. i < k0 ⇒ ¬q_spike p cur i) ⇒
+    qcount p cur N = if N < k0 then 0 else 1 + (N − k0) DIV (p.qncut + k0)
+
+STATEMENT	window.G5b	as written
+⊢ ∀p cur N. q_hyp p ∧ cur ≤ p.qth * p.qGm ⇒ qcount p cur N = 0
+
+STATEMENT	window.G5c	as written
+⊢ ∀p cur N. q_hyp p ∧ 1 ≤ N ⇒ (1 ≤ qcount p cur N ⇔ qR p N < cur)
+
+STATEMENT	window.G5d	as written
+⊢ ∀p cur N. q_hyp p ⇒ CARD {k | k ≤ N ∧ q_spike p cur k} = qcount p cur N
+
+STATEMENT	window.G6a	as written
+⊢ ∀p cur N.
+    q_hyp p ⇒
+    q_sdk p cur N =
+    MAP (λk. k − 1) (FILTER (λk. q_spike p cur k) (GENLIST (λi. i + 1) N))
+
+STATEMENT	window.G6b	as written
+⊢ ∀p cur N. q_hyp p ⇒ LENGTH (q_sdk p cur N) = qcount p cur N
+
+STATEMENT	window.G6c	as written
+⊢ ∀p cur k0 N m.
+    q_hyp p ∧ q_spike p cur k0 ∧ (∀i. i < k0 ⇒ ¬q_spike p cur i) ∧
+    k0 + m * (p.qncut + k0) ≤ N ⇒
+    (q_sdk p cur N)❲m❳ = k0 − 1 + m * (p.qncut + k0)
+
+STATEMENT	window.G7a	as written
+⊢ ∀Sp R L U. (∀x. Sp x ⇔ R < x) ∧ ¬Sp L ∧ Sp U ⇒ L ≤ R ∧ R < U
+
+STATEMENT	window.G7b	as written
+⊢ ∀p N L U.
+    q_hyp p ∧ 1 ≤ N ⇒
+    (¬(∃k. k ≤ N ∧ q_spike p L k) ∧ (∃k. k ≤ N ∧ q_spike p U k) ⇔
+     L ≤ qR p N ∧ qR p N < U)
+
+STATEMENT	window.G7c	as written
+⊢ ∀p L U.
+    q_hyp p ⇒
+    (¬(∃k. q_spike p L k) ∧ (∃k. q_spike p U k) ⇔
+     L ≤ p.qth * p.qGm ∧ p.qth * p.qGm < U)
+
+STATEMENT	window.G8a	as written
+⊢ ∀L R U. L < R ∧ R ≤ U ∧ R ≠ U ⇔ L ≤ R ∧ R < U ∧ R ≠ L
+
+STATEMENT	window.G8b	as written
+⊢ ∀p U. q_hyp p ∧ p.qth * p.qGm = U ⇒ ∀N. ¬∃k. k ≤ N ∧ q_spike p U k
+
+STATEMENT	window.G8c	as written
+⊢ ∀p L. q_hyp p ∧ p.qth * p.qGm = L ⇒ ¬∃k. q_spike p L k
+
+STATEMENT	window.G8d	as written
+⊢ ¬∀Sp R L U. (∀x. Sp x ⇔ R < x) ∧ ¬Sp L ∧ Sp U ⇒ L < R ∧ R ≤ U
+
+STATEMENT	windowredneg.rc1_witness	as written
+⊢ q_hyp (toy 2) ∧
+  (toy 2).qth * (toy 2).qGm / (1 − rat_expn (qdecay (toy 2)) 2) ≤ 2 / 3 ∧
+  ¬∃k. k ≤ 2 ∧ q_spike (toy 2) (2 / 3) k
+
+STATEMENT	windowredneg.rc1_neg	as written
+⊢ ¬∀p cur N.
+    q_hyp p ∧ 1 ≤ N ⇒
+    ((∃k. k ≤ N ∧ q_spike p cur k) ⇔
+     p.qth * p.qGm / (1 − rat_expn (qdecay p) N) ≤ cur)
+
+STATEMENT	windowredneg.rc3_witness	as written
+⊢ q_hyp (toy 2) ∧ q_spike (toy 2) (3 / 4) 2 ∧
+  (∀i. i < 2 ⇒ ¬q_spike (toy 2) (3 / 4) i) ∧ q_spike (toy 2) (3 / 4) 6 ∧
+  ¬∃m. 6 = 2 + m * (2 + 2 + 1)
+
+STATEMENT	windowredneg.rc3_neg	as written
+⊢ ¬∀p cur K.
+    q_hyp p ∧ q_spike p cur K ∧ (∀i. i < K ⇒ ¬q_spike p cur i) ⇒
+    ∀k. q_spike p cur k ⇔ ∃m. k = K + m * (p.qncut + K + 1)
+
+STATEMENT	windowredneg.rc4_witness	as written
+⊢ q_hyp (toy 2) ∧ q_spike (toy 2) (3 / 4) 2 ∧
+  (∀i. i < 2 ⇒ ¬q_spike (toy 2) (3 / 4) i) ∧ (∃m. 5 = 2 + m * (2 + 2 − 1)) ∧
+  ¬q_spike (toy 2) (3 / 4) 5
+
+STATEMENT	windowredneg.rc4_neg	as written
+⊢ ¬∀p cur K.
+    q_hyp p ∧ q_spike p cur K ∧ (∀i. i < K ⇒ ¬q_spike p cur i) ⇒
+    ∀k. q_spike p cur k ⇔ ∃m. k = K + m * (p.qncut + K − 1)
+
+STATEMENT	windowredneg.rc5i_witness	as written
+⊢ qcount (toy 2) (3 / 4) 6 = 2 ∧
+  (if 6 < 2 then 0 else 1 + (6 − 2) DIV (2 + 2 + 1)) = 1
+
+STATEMENT	windowredneg.rc5i_neg	as written
+⊢ ¬∀p cur K N.
+    q_hyp p ∧ q_spike p cur K ∧ (∀i. i < K ⇒ ¬q_spike p cur i) ⇒
+    qcount p cur N = if N < K then 0 else 1 + (N − K) DIV (p.qncut + K + 1)
+
+STATEMENT	windowredneg.rc5ii_witness	as written
+⊢ qcount (toy 2) (3 / 4) 2 = 1 ∧
+  (if 2 − 1 < 2 then 0 else 1 + (2 − 1 − 2) DIV (2 + 2)) = 0
+
+STATEMENT	windowredneg.rc5ii_neg	as written
+⊢ ¬∀p cur K N.
+    q_hyp p ∧ q_spike p cur K ∧ (∀i. i < K ⇒ ¬q_spike p cur i) ⇒
+    qcount p cur N =
+    if N − 1 < K then 0 else 1 + (N − 1 − K) DIV (p.qncut + K)
+
+STATEMENT	windowredneg.rc6_witness	as written
+⊢ q_sdk_bad (toy 2) (3 / 4) 6 = [1; 4] ∧
+  MAP (λk. k − 1)
+    (FILTER (λk. q_spike (toy 2) (3 / 4) k) (GENLIST (λi. i + 1) 6)) =
+  [1; 5]
+
+STATEMENT	windowredneg.rc6_neg	as written
+⊢ ¬∀p cur N.
+    q_hyp p ⇒
+    q_sdk_bad p cur N =
+    MAP (λk. k − 1) (FILTER (λk. q_spike p cur k) (GENLIST (λi. i + 1) N))
+
+STATEMENT	windowredneg.rc10_witness	as written
+⊢ (∀x. (λx. 0 < x) x ⇔ 0 < x) ∧ ¬(λx. 0 < x) 0 ∧ (λx. 0 < x) 1 ∧
+  ¬(0 < 0 ∧ 0 ≤ 1)
+
+STATEMENT	windowredneg.rc10_neg	as written
+⊢ ¬∀Sp R L U. (∀x. Sp x ⇔ R < x) ∧ ¬Sp L ∧ Sp U ⇒ L < R ∧ R ≤ U
+
+stmtcheck: 54 statements, 0 not as written
+stmtcheck exit=0
+stmtcheck process exit=0

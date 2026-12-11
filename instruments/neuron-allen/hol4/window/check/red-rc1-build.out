@@ -1,0 +1,33 @@
+Scanning ../../..
+Scanning ../..
+Scanned 3 directories
+Building 1 theory file
+Starting work on windowredrc1Theory
+windowredrc1Theory                                          (5s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** windowredrc1Theory (status 1)
+ <<HOL message: Created theory "windowredrc1">>
+ Proof of 
+ 
+ ∀p cur N.
+   q_hyp p ∧ 1 ≤ N ⇒
+   ((∃k. k ≤ N ∧ q_spike p cur k) ⇔
+    p.qth * p.qGm / (1 − rat_expn (qdecay p) N) ≤ cur)
+ 
+ failed.
+ Tactic failure proving "G2a_le"; heap saved to windowredrc1.G2a_le.dumpedheap.
+ Resume with: bin/hol --holstate=windowredrc1.G2a_le.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/window/red/rc1/.hol/logs/windowredrc1Theory
+--- log windowredrc1Theory
+<<HOL message: Created theory "windowredrc1">>
+Proof of 
+
+∀p cur N.
+  q_hyp p ∧ 1 ≤ N ⇒
+  ((∃k. k ≤ N ∧ q_spike p cur k) ⇔
+   p.qth * p.qGm / (1 − rat_expn (qdecay p) N) ≤ cur)
+
+failed.
+Tactic failure proving "G2a_le"; heap saved to windowredrc1.G2a_le.dumpedheap.
+Resume with: bin/hol --holstate=windowredrc1.G2a_le.dumpedheap
+red rc1 holmake exit=1

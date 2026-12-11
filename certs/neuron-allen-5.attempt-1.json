@@ -1,0 +1,2005 @@
+{
+ "format": "cert-machine lane record 3",
+ "what": "GLIF1 in a finite window and the branched dendritic unit (corpus/neuron-allen/PREREG-3.md: Part A, items G1 to G8 on the lane's own run, the onset threshold, the spike schedule and count, what a bracket means; G10, window against asymptote on the amended bracket of the Allen models; Part B, items B1 to B5): each of G1 to G8 and B1 to B5 proved as written in two kernels written apart, Lean 4 (with the external kernels nanoda and con-leche on its export) and HOL4, with the PREREG's red controls fired in each; G10 counted by two implementations written apart. This record reads the committed logs and outputs, one reader per side (method A the Lean side and G10's first implementation, in Python; method B the HOL4 side and G10's second, in Node.js), and runs neither prover nor either G10 implementation. It is the lane's fifth record; certs/neuron-allen.json, -2, -3 and -4 stay unchanged beside it, and no verdict of theirs changes",
+ "laneId": "neuron-allen-2026-12",
+ "route": "formal",
+ "plan": {
+  "file": "corpus/neuron-allen/lane5.plan.json",
+  "sha256": "aa701ead0cdf067b6cb2331ef216171ebb60bd00ef8b598e107a80c6120d7321",
+  "format": "cert-machine lane plan 2",
+  "sealed": {
+   "file": "corpus/neuron-allen/PREREG-3.md",
+   "registered": "2026-12-10T23:48:58Z"
+  },
+  "revisions": 1,
+  "asSealed": "revision 1 is the plan as sealed, and its outcome is printed first",
+  "outcomesPrinted": null
+ },
+ "attempt": {
+  "started": "2026-12-11T01:37:46.661Z",
+  "finished": "2026-12-11T01:37:47.632Z",
+  "earlier": [],
+  "methods": {
+   "A": {
+    "receipt": {
+     "method": "A",
+     "argv": [
+      "python3",
+      "-I",
+      "instruments/neuron-allen/read_a5.py"
+     ],
+     "capSeconds": 120,
+     "ended": "finished",
+     "outputSha256": "cd6adf50e2eddf8ded1998c1083320ea0581b957825b5c4a16e56791009c2e1e",
+     "receiptSha256": "596e5e2d527d353dc06fa9838caf4335624b936c173ca4de1392703e636cd5e8"
+    },
+    "seconds": 0.642,
+    "code": [
+     "instruments/neuron-allen/read_a5.py"
+    ],
+    "exposure": "read_a5.py was written on 2026-12-11 by Claude (the AI model), after both kernel sides and both G10 implementations had reported, in the session that wrote this plan, apart from read_b5.mjs, with which it shares no code. It reads only the Lean side (the logs check3/run3.sh wrote in instruments/neuron-allen/lean/check3, the Lean sources under Neuron/Window and Neuron/Branch, the first lane's kcheck/SHA256SUMS for the kernels' identity) and G10's first implementation (corpus/neuron-allen/window/g10/impl1); it decides nothing. The decisions are Lean's kernel (lake build), nanoda's and con-leche's on the export, #print axioms, and, for G10, g10.py. The Lean proofs were written by a Claude agent (model opus) from PREREG-3, window/HAND-CALC.md, window/HAND-CALC-B.md, Discrete.lean, Interval.lean and Mathlib, as PREREG-3 assigns them (the Lean files carry no author line; the attribution is the PREREG's and the lane lead's); g10.py was written on 2026-12-11 by a further Claude agent (model opus), apart from the second implementation, whose folder it did not open (its README). The Lean statements were not held to the PREREG by any mechanical check; this reader checks of them only their numeric constants"
+   },
+   "B": {
+    "receipt": {
+     "method": "B",
+     "argv": [
+      "node",
+      "instruments/neuron-allen/read_b5.mjs"
+     ],
+     "capSeconds": 120,
+     "ended": "finished",
+     "outputSha256": "a1cf1742b6a6930c1d1a4831bef4ab2246d3e7938a05237605a6394bd25b1ace",
+     "receiptSha256": "1998a7b65d6bac76319a8c48bab19ab2408d97a2e27de4c79c5ae6ddf24c2c50"
+    },
+    "seconds": 0.234,
+    "code": [
+     "instruments/neuron-allen/read_b5.mjs"
+    ],
+    "exposure": "read_b5.mjs was written on 2026-12-11 by the same author in the same session, in Node.js, apart from read_a5.py, with which it shares no code. It reads only the HOL4 side (the logs window/run.sh and branch/run.sh wrote in instruments/neuron-allen/hol4/window/check and hol4/branch/check, with their attempts folders, the HOL4 scripts under hol4/window and hol4/branch, and the lane's second record's hol4/check/hol4-version.txt for HOL4's identity) and G10's second implementation (corpus/neuron-allen/window/g10/impl2); it decides nothing. The decisions are HOL4's kernel (Holmake), its tag check (tagcheck.sml) and its statement checks (stmtcheck.sml), HOL4 code run by HOL4 whose printouts are read here, and, for G10, g10.mjs. The HOL4 proofs were written by a second Claude agent (model opus, as PREREG-3 assigns; the HOL4 files say 'Claude (the AI model)') from PREREG-3, window/HAND-CALC.md, window/HAND-CALC-B.md, the HOL4 theories glif1, glif1rat, net, netexp and HOL4's libraries, apart from the Lean proofs; this record does not measure that separation. g10.mjs was written on 2026-12-11 by a further Claude agent (model opus), apart from the first implementation (its README: 'I did not open g10-impl1/')"
+   }
+  }
+ },
+ "outcomes": [
+  {
+   "revision": 1,
+   "standing": "as sealed (2026-12-10T23:48:58Z, commit 398881ce): items G1 to G8 (27 sub-items), B1 to B5 (11), G10 (i) and (ii), and their red controls as written; G9 and its control RC9 were dropped before the seal on the operator's pick of 10 December 2026 (G9's outcome had already been seen through both deciders), so nothing here decides them. No amendment of PREREG-3 was written. The HOL4 writer changed its own window statement-check file after the proofs began, adding :num to four red-witness lines (RC3, RC4, RC5(i), RC5(ii)) that HOL4 had read as rat; that is not an amendment of the PREREG and changes no item, definition or negation; this revision reads the file as run, and method B also reads the copy written before any proof and its run (4 DIFFERS, those four) in controls rc3 to rc5ii. B4's HOL4 proof was changed after a build hung on red control RB4; B4 is proved by the changed proof, which RB4 replays word for word",
+   "plan": {
+    "file": "corpus/neuron-allen/lane5.plan.json",
+    "sha256": "aa701ead0cdf067b6cb2331ef216171ebb60bd00ef8b598e107a80c6120d7321"
+   },
+   "amendments": [],
+   "items": [
+    {
+     "id": "G1a",
+     "required": true,
+     "statement": {
+      "text": "G1 (a), the closed form before the first spike: for every C ≠ 0, G ≠ 0, θ, n, I, k, if no step i < k spikes then run k = ((I/G)·(1 − q^k), 0) (HOL4: q_run p cur k = QLive (cur / qGm · (1 − q pow k)) over rat, and the same over real). Decided as: method A reads the Lean side, Neuron.Window.G1a, Neuron.Window.G1a_rat, Neuron.Window.G1a_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G1a, window.G1a_real (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G1 · the closed form before the first spike, and monotonicity, (a)"
+      },
+      "sha256": "c3d53df1df23ddba7b9dbd6d83ad561ce22c1a3b95a4c1f4b74d365c3c3e5070"
+     },
+     "policySha256": "43d717eee123260087146234a015f91cc667b8f61ecece743cc700bd2f70dee8",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G1a/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G1a",
+        "Neuron.Window.G1a_rat",
+        "Neuron.Window.G1a_real"
+       ],
+       "B": [
+        "window.G1a",
+        "window.G1a_real"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G1a (p : Params K) (hC : p.C ≠ 0) (hG : p.G ≠ 0) (I : K) (k : ℕ) (hb : ∀ i < k, ¬ Spike p I i) : run p I k = (I / p.G * (1 - decay p ^ k), 0) | theorem G1a_rat (p : Params ℚ) (hC : p.C ≠ 0) (hG : p.G ≠ 0) (I : ℚ) (k : ℕ) (hb : ∀ i < k, ¬ Spike p I i) : run p I k = (I / p.G * (1 - decay p ^ k), 0) | theorem G1a_real (p : Params ℝ) (hC : p.C ≠ 0) (hG : p.G ≠ 0) (I : ℝ) (k : ℕ) (hb : ∀ i < k, ¬ Spike p I i) : run p I k = (I / p.G * (1 - decay p ^ k), 0)",
+       "B": "window.G1a: ∀p cur k. p.qCm ≠ 0 ∧ p.qGm ≠ 0 ∧ (∀i. i < k ⇒ ¬q_spike p cur i) ⇒ q_run p cur k = QLive (cur / p.qGm * (1 − rat_expn (qdecay p) k)) | window.G1a_real: ∀p cur k. p.Cm ≠ 0 ∧ p.Gm ≠ 0 ∧ (∀i. i < k ⇒ ¬glif_spike p cur i) ⇒ glif_run p cur k = Live (cur / p.Gm * (1 − (1 − p.dt * p.Gm / p.Cm) pow k))"
+      }
+     }
+    },
+    {
+     "id": "G1b",
+     "required": true,
+     "statement": {
+      "text": "G1 (b), monotonicity of the free run: under Hyp and 0 ≤ I, free k ≤ free (k+1) for every k; under Hyp and 0 < I, free k < free (k+1). Decided as: method A reads the Lean side, Neuron.Window.G1b_le, Neuron.Window.G1b_lt, Neuron.Window.G1b_le_rat, Neuron.Window.G1b_lt_rat, Neuron.Window.G1b_le_real, Neuron.Window.G1b_lt_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G1b (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G1, (b)"
+      },
+      "sha256": "b1cc04cf1135a35f5548614e50bdb6c0c8c9d9d42f377edc9c87c152b12f1a19"
+     },
+     "policySha256": "dc8d41cdf3fd34faca52a48b79ab8e886e3746daabeeb796551ba7e3694ac6b7",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G1b/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G1b_le",
+        "Neuron.Window.G1b_lt",
+        "Neuron.Window.G1b_le_rat",
+        "Neuron.Window.G1b_lt_rat",
+        "Neuron.Window.G1b_le_real",
+        "Neuron.Window.G1b_lt_real"
+       ],
+       "B": [
+        "window.G1b"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G1b_le (h : Hyp p) (I : K) (hI : 0 ≤ I) (k : ℕ) : free p I k ≤ free p I (k + 1) | theorem G1b_lt (h : Hyp p) (I : K) (hI : 0 < I) (k : ℕ) : free p I k < free p I (k + 1) | theorem G1b_le_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (hI : 0 ≤ I) (k : ℕ) : free p I k ≤ free p I (k + 1) | theorem G1b_lt_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (hI : 0 < I) (k : ℕ) : free p I k < free p I (k + 1) | theorem G1b_le_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (hI : 0 ≤ I) (k : ℕ) : free p I k ≤ free p I (k + 1) | theorem G1b_lt_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (hI : 0 < I) (k : ℕ) : free p I k < free p I (k + 1)",
+       "B": "window.G1b: (∀p cur k. q_hyp p ∧ 0 ≤ cur ⇒ qfree p cur k ≤ qfree p cur (k + 1)) ∧ ∀p cur k. q_hyp p ∧ 0 < cur ⇒ qfree p cur k < qfree p cur (k + 1)"
+      }
+     }
+    },
+    {
+     "id": "G2a",
+     "required": true,
+     "statement": {
+      "text": "G2 (a), the finite-window firing threshold: under Hyp, for every I and every N ≥ 1, (∃ k ≤ N, Spike k) ↔ I > θ·G / (1 − q^N). Decided as: method A reads the Lean side, Neuron.Window.G2a, Neuron.Window.G2a_rat, Neuron.Window.G2a_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G2a (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G2 · the finite-window firing threshold, (a)"
+      },
+      "sha256": "ea582202f872a9df427e056b6a01aee2d79396c3efe1e22d5f109faeeb8a50a6"
+     },
+     "policySha256": "901f3a287f1b475e6d33c3430b513b56a7f8522a5f8f3aa1572fee81186dae5d",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G2a/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G2a",
+        "Neuron.Window.G2a_rat",
+        "Neuron.Window.G2a_real"
+       ],
+       "B": [
+        "window.G2a"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G2a (h : Hyp p) (I : K) (N : ℕ) (hN : 1 ≤ N) : (∃ k, k ≤ N ∧ Spike p I k) ↔ I > p.θ * p.G / (1 - decay p ^ N) | theorem G2a_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (N : ℕ) (hN : 1 ≤ N) : (∃ k, k ≤ N ∧ Spike p I k) ↔ I > p.θ * p.G / (1 - decay p ^ N) | theorem G2a_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (N : ℕ) (hN : 1 ≤ N) : (∃ k, k ≤ N ∧ Spike p I k) ↔ I > p.θ * p.G / (1 - decay p ^ N)",
+       "B": "window.G2a: ∀p cur N. q_hyp p ∧ 1 ≤ N ⇒ ((∃k. k ≤ N ∧ q_spike p cur k) ⇔ p.qth * p.qGm / (1 − rat_expn (qdecay p) N) < cur)"
+      }
+     }
+    },
+    {
+     "id": "G2b",
+     "required": true,
+     "statement": {
+      "text": "G2 (b), the multiplicative form, for every N (no lower bound): (∃ k ≤ N, Spike k) ↔ θ·G < I·(1 − q^N). Decided as: method A reads the Lean side, Neuron.Window.G2b, Neuron.Window.G2b_rat, Neuron.Window.G2b_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G2b (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G2, (b)"
+      },
+      "sha256": "1256d24054e00eb50c25c57a0844cec413b7c1ac24138a3588307bf38ac5998c"
+     },
+     "policySha256": "a3429d887bb4c0813eb277bebb8ed16132acd2c1410e881b7264bf5767a64a95",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G2b/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G2b",
+        "Neuron.Window.G2b_rat",
+        "Neuron.Window.G2b_real"
+       ],
+       "B": [
+        "window.G2b"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G2b (h : Hyp p) (I : K) (N : ℕ) : (∃ k, k ≤ N ∧ Spike p I k) ↔ p.θ * p.G < I * (1 - decay p ^ N) | theorem G2b_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (N : ℕ) : (∃ k, k ≤ N ∧ Spike p I k) ↔ p.θ * p.G < I * (1 - decay p ^ N) | theorem G2b_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (N : ℕ) : (∃ k, k ≤ N ∧ Spike p I k) ↔ p.θ * p.G < I * (1 - decay p ^ N)",
+       "B": "window.G2b: ∀p cur N. q_hyp p ⇒ ((∃k. k ≤ N ∧ q_spike p cur k) ⇔ p.qth * p.qGm < cur * (1 − rat_expn (qdecay p) N))"
+      }
+     }
+    },
+    {
+     "id": "G2c",
+     "required": true,
+     "statement": {
+      "text": "G2 (c), N = 0: ¬ ∃ k ≤ 0, Spike k. Decided as: method A reads the Lean side, Neuron.Window.G2c, Neuron.Window.G2c_rat, Neuron.Window.G2c_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G2c (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G2, (c)"
+      },
+      "sha256": "8d0961c4a71056fdcfef2dd69210f9851cf7da0af6c06eb2c3215196e2d0015b"
+     },
+     "policySha256": "49ea6ee039e0a08ece0cc518ba95c5fe59f593928ca96cd58974b22bcbc4e54d",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G2c/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G2c",
+        "Neuron.Window.G2c_rat",
+        "Neuron.Window.G2c_real"
+       ],
+       "B": [
+        "window.G2c"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G2c (h : Hyp p) (I : K) : ¬ ∃ k, k ≤ 0 ∧ Spike p I k | theorem G2c_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) : ¬ ∃ k, k ≤ 0 ∧ Spike p I k | theorem G2c_real (p : Params ℝ) (h : Hyp p) (I : ℝ) : ¬ ∃ k, k ≤ 0 ∧ Spike p I k",
+       "B": "window.G2c: ∀p cur. q_hyp p ⇒ ¬∃k. k ≤ 0 ∧ q_spike p cur k"
+      }
+     }
+    },
+    {
+     "id": "G2d",
+     "required": true,
+     "statement": {
+      "text": "G2 (d), if I ≤ θ·G: for every N, ¬ ∃ k ≤ N, Spike k. Decided as: method A reads the Lean side, Neuron.Window.G2d, Neuron.Window.G2d_rat, Neuron.Window.G2d_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G2d (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G2, (d)"
+      },
+      "sha256": "a452fce4734ca3c394d6da44b433062d317881cc728bbc7c297ab2c67a199462"
+     },
+     "policySha256": "325296d7aedd40f5c125db936ee3edd80fc0951d19c5586d9278178d409b2ae5",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G2d/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G2d",
+        "Neuron.Window.G2d_rat",
+        "Neuron.Window.G2d_real"
+       ],
+       "B": [
+        "window.G2d"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G2d (h : Hyp p) (I : K) (hI : I ≤ p.θ * p.G) (N : ℕ) : ¬ ∃ k, k ≤ N ∧ Spike p I k | theorem G2d_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (hI : I ≤ p.θ * p.G) (N : ℕ) : ¬ ∃ k, k ≤ N ∧ Spike p I k | theorem G2d_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (hI : I ≤ p.θ * p.G) (N : ℕ) : ¬ ∃ k, k ≤ N ∧ Spike p I k",
+       "B": "window.G2d: ∀p cur. q_hyp p ∧ cur ≤ p.qth * p.qGm ⇒ ∀N. ¬∃k. k ≤ N ∧ q_spike p cur k"
+      }
+     }
+    },
+    {
+     "id": "G2e",
+     "required": true,
+     "statement": {
+      "text": "G2 (e), the strict boundary: if 1 ≤ N and I = θ·G / (1 − q^N), then ¬ ∃ k ≤ N, Spike k, and Spike (N+1). Decided as: method A reads the Lean side, Neuron.Window.G2e, Neuron.Window.G2e_rat, Neuron.Window.G2e_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G2e (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G2, (e)"
+      },
+      "sha256": "18b1fbc455de305d8e42c988e6dfb5428af576b7c4e084a9e9c1430918035fb7"
+     },
+     "policySha256": "34328fcdcdc72518a008c49e725acdcd81c8ca431d24a9dca030bf65d7533b76",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G2e/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G2e",
+        "Neuron.Window.G2e_rat",
+        "Neuron.Window.G2e_real"
+       ],
+       "B": [
+        "window.G2e"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G2e (h : Hyp p) (I : K) (N : ℕ) (hN : 1 ≤ N) (hI : I = p.θ * p.G / (1 - decay p ^ N)) : (¬ ∃ k, k ≤ N ∧ Spike p I k) ∧ Spike p I (N + 1) | theorem G2e_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (N : ℕ) (hN : 1 ≤ N) (hI : I = p.θ * p.G / (1 - decay p ^ N)) : (¬ ∃ k, k ≤ N ∧ Spike p I k) ∧ Spike p I (N + 1) | theorem G2e_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (N : ℕ) (hN : 1 ≤ N) (hI : I = p.θ * p.G / (1 - decay p ^ N)) : (¬ ∃ k, k ≤ N ∧ Spike p I k) ∧ Spike p I (N + 1)",
+       "B": "window.G2e: ∀p cur N. q_hyp p ∧ 1 ≤ N ∧ cur = p.qth * p.qGm / (1 − rat_expn (qdecay p) N) ⇒ ¬(∃k. k ≤ N ∧ q_spike p cur k) ∧ q_spike p cur (N + 1)"
+      }
+     }
+    },
+    {
+     "id": "G3a",
+     "required": true,
+     "statement": {
+      "text": "G3 (a), the window threshold lies above the rheobase: under Hyp, for every N ≥ 1, θ·G < R_N. Decided as: method A reads the Lean side, Neuron.Window.G3a, Neuron.Window.G3a_rat, Neuron.Window.G3a_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G3a (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G3 · the window threshold falls to the rheobase, (a)"
+      },
+      "sha256": "e8cc6db20ac6f6b2ac8728676ed5548160d326a7393ecb5728d879d493acadfb"
+     },
+     "policySha256": "f5ee0832e3bf03a08cb3c7378e0fd9c57720c24aab70e630fb8bedadcf89e56d",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G3a/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G3a",
+        "Neuron.Window.G3a_rat",
+        "Neuron.Window.G3a_real"
+       ],
+       "B": [
+        "window.G3a"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G3a (h : Hyp p) (N : ℕ) (hN : 1 ≤ N) : p.θ * p.G < R p N | theorem G3a_rat (p : Params ℚ) (h : Hyp p) (N : ℕ) (hN : 1 ≤ N) : p.θ * p.G < R p N | theorem G3a_real (p : Params ℝ) (h : Hyp p) (N : ℕ) (hN : 1 ≤ N) : p.θ * p.G < R p N",
+       "B": "window.G3a: ∀p N. q_hyp p ∧ 1 ≤ N ⇒ p.qth * p.qGm < qR p N"
+      }
+     }
+    },
+    {
+     "id": "G3b",
+     "required": true,
+     "statement": {
+      "text": "G3 (b), R_1 = θ·C / dt. Decided as: method A reads the Lean side, Neuron.Window.G3b, Neuron.Window.G3b_rat, Neuron.Window.G3b_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G3b (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G3, (b)"
+      },
+      "sha256": "60b87fc50be2b71908487705bb89ca6950b974f1fed104b630da476fa6f271dd"
+     },
+     "policySha256": "e25e36c1301428e18dba7a5330503890b9c57a1320a277ac3140eb7dca00b942",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G3b/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G3b",
+        "Neuron.Window.G3b_rat",
+        "Neuron.Window.G3b_real"
+       ],
+       "B": [
+        "window.G3b"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G3b (h : Hyp p) : R p 1 = p.θ * p.C / p.dt | theorem G3b_rat (p : Params ℚ) (h : Hyp p) : R p 1 = p.θ * p.C / p.dt | theorem G3b_real (p : Params ℝ) (h : Hyp p) : R p 1 = p.θ * p.C / p.dt",
+       "B": "window.G3b: ∀p. q_hyp p ⇒ qR p 1 = p.qth * p.qCm / p.qdt"
+      }
+     }
+    },
+    {
+     "id": "G3c",
+     "required": true,
+     "statement": {
+      "text": "G3 (c), for every N ≥ 1, R_{N+1} < R_N. Decided as: method A reads the Lean side, Neuron.Window.G3c, Neuron.Window.G3c_rat, Neuron.Window.G3c_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G3c (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G3, (c)"
+      },
+      "sha256": "56d7ca5d46390c4fb09b624e24493b68e2c4e29c204806fa3910089b1600c175"
+     },
+     "policySha256": "397b5823991a560c629fe0ea7ebddc3ff5b8313a6a6f2f90894c24f18f746143",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G3c/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G3c",
+        "Neuron.Window.G3c_rat",
+        "Neuron.Window.G3c_real"
+       ],
+       "B": [
+        "window.G3c"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G3c (h : Hyp p) (N : ℕ) (hN : 1 ≤ N) : R p (N + 1) < R p N | theorem G3c_rat (p : Params ℚ) (h : Hyp p) (N : ℕ) (hN : 1 ≤ N) : R p (N + 1) < R p N | theorem G3c_real (p : Params ℝ) (h : Hyp p) (N : ℕ) (hN : 1 ≤ N) : R p (N + 1) < R p N",
+       "B": "window.G3c: ∀p N. q_hyp p ∧ 1 ≤ N ⇒ qR p (N + 1) < qR p N"
+      }
+     }
+    },
+    {
+     "id": "G3d",
+     "required": true,
+     "statement": {
+      "text": "G3 (d), over an Archimedean field (HOL4: over rat): for every ε > 0 there is N₀ such that R_N < θ·G + ε for every N ≥ N₀. Decided as: method A reads the Lean side, Neuron.Window.G3d, Neuron.Window.G3d_rat, Neuron.Window.G3d_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G3d (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G3, (d)"
+      },
+      "sha256": "4530034eca86dd014622d1be5405c01940c8dc679e82e9db137d7aebe8ee5435"
+     },
+     "policySha256": "7a4067f4ff3b1effbf12e4d87ab7b8110964945cdf7ca66db779109bba258210",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G3d/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G3d",
+        "Neuron.Window.G3d_rat",
+        "Neuron.Window.G3d_real"
+       ],
+       "B": [
+        "window.G3d"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G3d [Archimedean K] (h : Hyp p) (ε : K) (hε : 0 < ε) : ∃ N₀ : ℕ, 1 ≤ N₀ ∧ ∀ N, N₀ ≤ N → R p N < p.θ * p.G + ε | theorem G3d_rat (p : Params ℚ) (h : Hyp p) (ε : ℚ) (hε : 0 < ε) : ∃ N₀ : ℕ, 1 ≤ N₀ ∧ ∀ N, N₀ ≤ N → R p N < p.θ * p.G + ε | theorem G3d_real (p : Params ℝ) (h : Hyp p) (ε : ℝ) (hε : 0 < ε) : ∃ N₀ : ℕ, 1 ≤ N₀ ∧ ∀ N, N₀ ≤ N → R p N < p.θ * p.G + ε",
+       "B": "window.G3d: ∀p e. q_hyp p ∧ 0 < e ⇒ ∃N0. ∀N. N0 ≤ N ⇒ qR p N < p.qth * p.qGm + e"
+      }
+     }
+    },
+    {
+     "id": "G4a",
+     "required": true,
+     "statement": {
+      "text": "G4 (a), the event schedule: under Hyp, for every I and every K with Spike K and no spike before K, 1 ≤ K. Decided as: method A reads the Lean side, Neuron.Window.G4a, Neuron.Window.G4a_rat, Neuron.Window.G4a_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G4a (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G4 · the event schedule, (a)"
+      },
+      "sha256": "48ac6ea1bd15df32ba8c1a934ff4a7bcacc17d657f51f74dbf77494bd3a919ea"
+     },
+     "policySha256": "53e9892ae2ba8d5d3ef1901e8f4a973408ea0f4d2c23876aabf284ffdcb74cc5",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G4a/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G4a",
+        "Neuron.Window.G4a_rat",
+        "Neuron.Window.G4a_real"
+       ],
+       "B": [
+        "window.G4a"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G4a (h : Hyp p) (I : K) (K₀ : ℕ) (hK : Spike p I K₀ ∧ ∀ i < K₀, ¬ Spike p I i) : 1 ≤ K₀ | theorem G4a_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (K₀ : ℕ) (hK : Spike p I K₀ ∧ ∀ i < K₀, ¬ Spike p I i) : 1 ≤ K₀ | theorem G4a_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (K₀ : ℕ) (hK : Spike p I K₀ ∧ ∀ i < K₀, ¬ Spike p I i) : 1 ≤ K₀",
+       "B": "window.G4a: ∀p cur k0. q_hyp p ∧ q_spike p cur k0 ∧ (∀i. i < k0 ⇒ ¬q_spike p cur i) ⇒ 1 ≤ k0"
+      }
+     }
+    },
+    {
+     "id": "G4b",
+     "required": true,
+     "statement": {
+      "text": "G4 (b), for every k: Spike k ↔ ∃ m : ℕ, k = K + m·(n + K) (the period is n + K). Decided as: method A reads the Lean side, Neuron.Window.G4b, Neuron.Window.G4b_rat, Neuron.Window.G4b_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G4b (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G4, (b)"
+      },
+      "sha256": "af7eaef1b7c0d7b6ee238527c0af66e5807a4b3c16f068ab5614faec7ba4f06d"
+     },
+     "policySha256": "e9fc3cfdc487981b24ab1d017ae003360b385297b50896fc2ea7a148955f18b6",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G4b/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G4b",
+        "Neuron.Window.G4b_rat",
+        "Neuron.Window.G4b_real"
+       ],
+       "B": [
+        "window.G4b"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G4b (h : Hyp p) (I : K) (K₀ : ℕ) (hK : Spike p I K₀ ∧ ∀ i < K₀, ¬ Spike p I i) (k : ℕ) : Spike p I k ↔ ∃ m : ℕ, k = K₀ + m * (p.n + K₀) | theorem G4b_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (K₀ : ℕ) (hK : Spike p I K₀ ∧ ∀ i < K₀, ¬ Spike p I i) (k : ℕ) : Spike p I k ↔ ∃ m : ℕ, k = K₀ + m * (p.n + K₀) | theorem G4b_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (K₀ : ℕ) (hK : Spike p I K₀ ∧ ∀ i < K₀, ¬ Spike p I i) (k : ℕ) : Spike p I k ↔ ∃ m : ℕ, k = K₀ + m * (p.n + K₀)",
+       "B": "window.G4b: ∀p cur k0. q_hyp p ∧ q_spike p cur k0 ∧ (∀i. i < k0 ⇒ ¬q_spike p cur i) ⇒ ∀k. q_spike p cur k ⇔ ∃m. k = k0 + m * (p.qncut + k0)"
+      }
+     }
+    },
+    {
+     "id": "G5a",
+     "required": true,
+     "statement": {
+      "text": "G5 (a), the spike count in a window: for every K as in G4 and every N, count N = if N < K then 0 else 1 + (N − K) / (n + K), where count N = #{k : 1 ≤ k ≤ N ∧ Spike k}. Decided as: method A reads the Lean side, Neuron.Window.G5a, Neuron.Window.G5a_rat, Neuron.Window.G5a_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G5a (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G5 · the spike count in a window, (a)"
+      },
+      "sha256": "5655982e9616616c7749e5b8241e1fbe1d2d1cf09c6f524e4fddba38e754f450"
+     },
+     "policySha256": "6a1f76ca013b2b90acdc369e57c6953e6c3aaf472ba83822e1b971776cfd35a8",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G5a/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G5a",
+        "Neuron.Window.G5a_rat",
+        "Neuron.Window.G5a_real"
+       ],
+       "B": [
+        "window.G5a"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G5a (h : Hyp p) (I : K) (K₀ : ℕ) (hK : Spike p I K₀ ∧ ∀ i < K₀, ¬ Spike p I i) (N : ℕ) : count p I N = if N < K₀ then 0 else 1 + (N - K₀) / (p.n + K₀) | theorem G5a_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (K₀ : ℕ) (hK : Spike p I K₀ ∧ ∀ i < K₀, ¬ Spike p I i) (N : ℕ) : count p I N = if N < K₀ then 0 else 1 + (N - K₀) / (p.n + K₀) | theorem G5a_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (K₀ : ℕ) (hK : Spike p I K₀ ∧ ∀ i < K₀, ¬ Spike p I i) (N : ℕ) : count p I N = if N < K₀ then 0 else 1 + (N - K₀) / (p.n + K₀)",
+       "B": "window.G5a: ∀p cur k0 N. q_hyp p ∧ q_spike p cur k0 ∧ (∀i. i < k0 ⇒ ¬q_spike p cur i) ⇒ qcount p cur N = if N < k0 then 0 else 1 + (N − k0) DIV (p.qncut + k0)"
+      }
+     }
+    },
+    {
+     "id": "G5b",
+     "required": true,
+     "statement": {
+      "text": "G5 (b), if I ≤ θ·G: count N = 0 for every N. Decided as: method A reads the Lean side, Neuron.Window.G5b, Neuron.Window.G5b_rat, Neuron.Window.G5b_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G5b (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G5, (b)"
+      },
+      "sha256": "4590ff6b6e6f542f6f3df2909899bedecd764c996f66b27d5b20bb3914d53917"
+     },
+     "policySha256": "b91993d36718cbb8d9e3b93c039d4f9377158012e8d3b04170304e5a34e0be2a",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G5b/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G5b",
+        "Neuron.Window.G5b_rat",
+        "Neuron.Window.G5b_real"
+       ],
+       "B": [
+        "window.G5b"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G5b (h : Hyp p) (I : K) (hI : I ≤ p.θ * p.G) (N : ℕ) : count p I N = 0 | theorem G5b_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (hI : I ≤ p.θ * p.G) (N : ℕ) : count p I N = 0 | theorem G5b_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (hI : I ≤ p.θ * p.G) (N : ℕ) : count p I N = 0",
+       "B": "window.G5b: ∀p cur N. q_hyp p ∧ cur ≤ p.qth * p.qGm ⇒ qcount p cur N = 0"
+      }
+     }
+    },
+    {
+     "id": "G5c",
+     "required": true,
+     "statement": {
+      "text": "G5 (c), for every N ≥ 1: 1 ≤ count N ↔ I > R_N. Decided as: method A reads the Lean side, Neuron.Window.G5c, Neuron.Window.G5c_rat, Neuron.Window.G5c_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G5c (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G5, (c)"
+      },
+      "sha256": "7d163d6d18fef76b8753d9da2956321233ccec58b5631f2250015a6724b211c6"
+     },
+     "policySha256": "11224fa562dda2be61df965a2bcfce896ce7402d36a3834519d4430b05d935df",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G5c/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G5c",
+        "Neuron.Window.G5c_rat",
+        "Neuron.Window.G5c_real"
+       ],
+       "B": [
+        "window.G5c"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G5c (h : Hyp p) (I : K) (N : ℕ) (hN : 1 ≤ N) : 1 ≤ count p I N ↔ I > R p N | theorem G5c_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (N : ℕ) (hN : 1 ≤ N) : 1 ≤ count p I N ↔ I > R p N | theorem G5c_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (N : ℕ) (hN : 1 ≤ N) : 1 ≤ count p I N ↔ I > R p N",
+       "B": "window.G5c: ∀p cur N. q_hyp p ∧ 1 ≤ N ⇒ (1 ≤ qcount p cur N ⇔ qR p N < cur)"
+      }
+     }
+    },
+    {
+     "id": "G5d",
+     "required": true,
+     "statement": {
+      "text": "G5 (d), for every N: #{k : k ≤ N ∧ Spike k} = count N (counting from step 0 or from step 1 gives the same number). Decided as: method A reads the Lean side, Neuron.Window.G5d, Neuron.Window.G5d_rat, Neuron.Window.G5d_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G5d (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G5, (d)"
+      },
+      "sha256": "ca7a90a9d3ea0fe428077c54bd2715428ee4dc5ee5341888065a158f2cebf2ee"
+     },
+     "policySha256": "6380c7de7e78291b6179f20341369445fa537d72e521bc87b12c7810f1cb8bef",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G5d/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G5d",
+        "Neuron.Window.G5d_rat",
+        "Neuron.Window.G5d_real"
+       ],
+       "B": [
+        "window.G5d"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G5d (h : Hyp p) (I : K) (N : ℕ) : ((Finset.Iic N).filter (Spike p I)).card = count p I N | theorem G5d_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (N : ℕ) : ((Finset.Iic N).filter (Spike p I)).card = count p I N | theorem G5d_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (N : ℕ) : ((Finset.Iic N).filter (Spike p I)).card = count p I N",
+       "B": "window.G5d: ∀p cur N. q_hyp p ⇒ CARD {k | k ≤ N ∧ q_spike p cur k} = qcount p cur N"
+      }
+     }
+    },
+    {
+     "id": "G6a",
+     "required": true,
+     "statement": {
+      "text": "G6 (a), the count against the AllenSDK loop's indexing, on the PREREG's transcription of the loop (shared by both kernels on purpose, rule D4): sdk N is the list, in increasing order, of k − 1 for the k with 1 ≤ k ≤ N and Spike k. Decided as: method A reads the Lean side, Neuron.Window.G6a, Neuron.Window.G6a_rat, Neuron.Window.G6a_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G6a (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G6 · the count against the AllenSDK loop's indexing, (a); The objects, the AllenSDK loop, transcribed"
+      },
+      "sha256": "54a2c3709834a5613c662b5ced909907e9790056fae2f6af26f06df012e529df"
+     },
+     "policySha256": "511f814ee3d9e394f054e382936e18731299779273a4df40a3bbe81f93c3cd96",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G6a/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G6a",
+        "Neuron.Window.G6a_rat",
+        "Neuron.Window.G6a_real"
+       ],
+       "B": [
+        "window.G6a"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G6a (h : Hyp p) (I : K) (N : ℕ) : sdk p I N = ((List.range' 1 N).filter (fun k => decide (Spike p I k))).map (· - 1) | theorem G6a_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (N : ℕ) : sdk p I N = ((List.range' 1 N).filter (fun k => decide (Spike p I k))).map (· - 1) | theorem G6a_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (N : ℕ) : sdk p I N = ((List.range' 1 N).filter (fun k => decide (Spike p I k))).map (· - 1)",
+       "B": "window.G6a: ∀p cur N. q_hyp p ⇒ q_sdk p cur N = MAP (λk. k − 1) (FILTER (λk. q_spike p cur k) (GENLIST (λi. i + 1) N))"
+      }
+     }
+    },
+    {
+     "id": "G6b",
+     "required": true,
+     "statement": {
+      "text": "G6 (b), length (sdk N) = count N. Decided as: method A reads the Lean side, Neuron.Window.G6b, Neuron.Window.G6b_rat, Neuron.Window.G6b_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G6b (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G6, (b)"
+      },
+      "sha256": "096defec509ec08ea21bcb3377c14f49bd0aa858accfac5e5174d156ea210fbb"
+     },
+     "policySha256": "a51c24228b3b5d2bfbe17156203fd52960f427e3a0a83b2fa94a7affb05001ac",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G6b/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G6b",
+        "Neuron.Window.G6b_rat",
+        "Neuron.Window.G6b_real"
+       ],
+       "B": [
+        "window.G6b"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G6b (h : Hyp p) (I : K) (N : ℕ) : (sdk p I N).length = count p I N | theorem G6b_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (N : ℕ) : (sdk p I N).length = count p I N | theorem G6b_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (N : ℕ) : (sdk p I N).length = count p I N",
+       "B": "window.G6b: ∀p cur N. q_hyp p ⇒ LENGTH (q_sdk p cur N) = qcount p cur N"
+      }
+     }
+    },
+    {
+     "id": "G6c",
+     "required": true,
+     "statement": {
+      "text": "G6 (c), for K as in G4, the m-th recorded index (from 0) is K − 1 + m·(n + K) whenever K + m·(n + K) ≤ N. Decided as: method A reads the Lean side, Neuron.Window.G6c, Neuron.Window.G6c_rat, Neuron.Window.G6c_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G6c (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G6, (c)"
+      },
+      "sha256": "7cc225aa65b369ade5ed89bbf5163f78b84d4cffcbe3686b260ebdd0ad04eea2"
+     },
+     "policySha256": "645fd7a3362c0355bd63014117b0412cf9455cb8ae59528f254a3ae336a8abc1",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G6c/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G6c",
+        "Neuron.Window.G6c_rat",
+        "Neuron.Window.G6c_real"
+       ],
+       "B": [
+        "window.G6c"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G6c (h : Hyp p) (I : K) (K₀ : ℕ) (hK : Spike p I K₀ ∧ ∀ i < K₀, ¬ Spike p I i) (N m : ℕ) (hm : K₀ + m * (p.n + K₀) ≤ N) : (sdk p I N)[m]? = some (K₀ - 1 + m * (p.n + K₀)) | theorem G6c_rat (p : Params ℚ) (h : Hyp p) (I : ℚ) (K₀ : ℕ) (hK : Spike p I K₀ ∧ ∀ i < K₀, ¬ Spike p I i) (N m : ℕ) (hm : K₀ + m * (p.n + K₀) ≤ N) : (sdk p I N)[m]? = some (K₀ - 1 + m * (p.n + K₀)) | theorem G6c_real (p : Params ℝ) (h : Hyp p) (I : ℝ) (K₀ : ℕ) (hK : Spike p I K₀ ∧ ∀ i < K₀, ¬ Spike p I i) (N m : ℕ) (hm : K₀ + m * (p.n + K₀) ≤ N) : (sdk p I N)[m]? = some (K₀ - 1 + m * (p.n + K₀))",
+       "B": "window.G6c: ∀p cur k0 N m. q_hyp p ∧ q_spike p cur k0 ∧ (∀i. i < k0 ⇒ ¬q_spike p cur i) ∧ k0 + m * (p.qncut + k0) ≤ N ⇒ (q_sdk p cur N)❲m❳ = k0 − 1 + m * (p.qncut + k0)"
+      }
+     }
+    },
+    {
+     "id": "G7a",
+     "required": true,
+     "statement": {
+      "text": "G7 (a), bracket semantics: in any linear order (HOL4: rat), for every predicate S and every R, L, U, if S x ↔ R < x for every x, ¬ S L and S U, then L ≤ R ∧ R < U. Decided as: method A reads the Lean side, Neuron.Window.G7a (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G7a (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G7 · bracket semantics, (a)"
+      },
+      "sha256": "aa0848cf5bbe804d73294683fd4a883941cd1877627f4218d7c5e3cbb15fc95c"
+     },
+     "policySha256": "2cc508e8489ddfea8fc539ef8a91feceaea1b8f4d3774f28deb45214275ac8ae",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G7a/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G7a"
+       ],
+       "B": [
+        "window.G7a"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G7a {α : Type*} [LinearOrder α] (S : α → Prop) (R L U : α) (hS : ∀ x, S x ↔ R < x) (hL : ¬ S L) (hU : S U) : L ≤ R ∧ R < U",
+       "B": "window.G7a: ∀Sp R L U. (∀x. Sp x ⇔ R < x) ∧ ¬Sp L ∧ Sp U ⇒ L ≤ R ∧ R < U"
+      }
+     }
+    },
+    {
+     "id": "G7b",
+     "required": true,
+     "statement": {
+      "text": "G7 (b), the finite window: under Hyp, for N ≥ 1 and every L, U, (¬ ∃ k ≤ N, Spike_L k) ∧ (∃ k ≤ N, Spike_U k) ↔ L ≤ R_N ∧ R_N < U. Decided as: method A reads the Lean side, Neuron.Window.G7b, Neuron.Window.G7b_rat, Neuron.Window.G7b_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G7b (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G7, (b)"
+      },
+      "sha256": "fe7c171dc8803706728bfa9d2d32c6a33e88451c588e9916715f6bcf1f0073d7"
+     },
+     "policySha256": "e35e956224bc0079f37cf28b09063429f9db925cb5665b118fed038b1fe8701e",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G7b/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G7b",
+        "Neuron.Window.G7b_rat",
+        "Neuron.Window.G7b_real"
+       ],
+       "B": [
+        "window.G7b"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G7b (h : Hyp p) (N : ℕ) (hN : 1 ≤ N) (L U : K) : ((¬ ∃ k, k ≤ N ∧ Spike p L k) ∧ (∃ k, k ≤ N ∧ Spike p U k)) ↔ (L ≤ R p N ∧ R p N < U) | theorem G7b_rat (p : Params ℚ) (h : Hyp p) (N : ℕ) (hN : 1 ≤ N) (L U : ℚ) : ((¬ ∃ k, k ≤ N ∧ Spike p L k) ∧ (∃ k, k ≤ N ∧ Spike p U k)) ↔ (L ≤ R p N ∧ R p N < U) | theorem G7b_real (p : Params ℝ) (h : Hyp p) (N : ℕ) (hN : 1 ≤ N) (L U : ℝ) : ((¬ ∃ k, k ≤ N ∧ Spike p L k) ∧ (∃ k, k ≤ N ∧ Spike p U k)) ↔ (L ≤ R p N ∧ R p N < U)",
+       "B": "window.G7b: ∀p N L U. q_hyp p ∧ 1 ≤ N ⇒ (¬(∃k. k ≤ N ∧ q_spike p L k) ∧ (∃k. k ≤ N ∧ q_spike p U k) ⇔ L ≤ qR p N ∧ qR p N < U)"
+      }
+     }
+    },
+    {
+     "id": "G7c",
+     "required": true,
+     "statement": {
+      "text": "G7 (c), the infinite horizon: under Hyp (Archimedean), (¬ ∃ k, Spike_L k) ∧ (∃ k, Spike_U k) ↔ L ≤ θ·G ∧ θ·G < U. Decided as: method A reads the Lean side, Neuron.Window.G7c, Neuron.Window.G7c_rat, Neuron.Window.G7c_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G7c (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G7, (c)"
+      },
+      "sha256": "306632f24df91ac7058ce1723cf8e4714f6951d6ca095b40bdb617ee07af1b50"
+     },
+     "policySha256": "95393f32d673f241c1566aefddaab98c2ab4d2e3b180081b9693c382f2b7ec7e",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G7c/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G7c",
+        "Neuron.Window.G7c_rat",
+        "Neuron.Window.G7c_real"
+       ],
+       "B": [
+        "window.G7c"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G7c [Archimedean K] (h : Hyp p) (L U : K) : ((¬ ∃ k, Spike p L k) ∧ (∃ k, Spike p U k)) ↔ (L ≤ p.θ * p.G ∧ p.θ * p.G < U) | theorem G7c_rat (p : Params ℚ) (h : Hyp p) (L U : ℚ) : ((¬ ∃ k, Spike p L k) ∧ (∃ k, Spike p U k)) ↔ (L ≤ p.θ * p.G ∧ p.θ * p.G < U) | theorem G7c_real (p : Params ℝ) (h : Hyp p) (L U : ℝ) : ((¬ ∃ k, Spike p L k) ∧ (∃ k, Spike p U k)) ↔ (L ≤ p.θ * p.G ∧ p.θ * p.G < U)",
+       "B": "window.G7c: ∀p L U. q_hyp p ⇒ (¬(∃k. q_spike p L k) ∧ (∃k. q_spike p U k) ⇔ L ≤ p.qth * p.qGm ∧ p.qth * p.qGm < U)"
+      }
+     }
+    },
+    {
+     "id": "G8a",
+     "required": true,
+     "statement": {
+      "text": "G8 (a), what the existing bracket means: for every L, R, U in a linear order, (L < R ∧ R ≤ U ∧ R ≠ U) ↔ (L ≤ R ∧ R < U ∧ R ≠ L). Decided as: method A reads the Lean side, Neuron.Window.G8a (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G8a (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G8 · what the existing bracket means, (a)"
+      },
+      "sha256": "b82afdb4c1a08b2cbbe12f59cf80edf1883d1be770b747c234499627397b873d"
+     },
+     "policySha256": "5c26aa5a8f4c282d51b31e36628fcafa8273c4a9718aa30b551f27992d53d617",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G8a/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G8a"
+       ],
+       "B": [
+        "window.G8a"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G8a {α : Type*} [LinearOrder α] (L R U : α) : (L < R ∧ R ≤ U ∧ R ≠ U) ↔ (L ≤ R ∧ R < U ∧ R ≠ L)",
+       "B": "window.G8a: ∀L R U. L < R ∧ R ≤ U ∧ R ≠ U ⇔ L ≤ R ∧ R < U ∧ R ≠ L"
+      }
+     }
+    },
+    {
+     "id": "G8b",
+     "required": true,
+     "statement": {
+      "text": "G8 (b), the upper end: under Hyp, if θ·G = U then for every N, ¬ ∃ k ≤ N, Spike_U k. Decided as: method A reads the Lean side, Neuron.Window.G8b, Neuron.Window.G8b_rat, Neuron.Window.G8b_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G8b (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G8, (b)"
+      },
+      "sha256": "fe0b0ff9bc91a40eb804bea76d2402bbb6f09883f03d393a928e4a10da96cf72"
+     },
+     "policySha256": "9f7e3b27cf18f5c3aad713450e802c568805dd6cf9995b200e7878a6e3218ff6",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G8b/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G8b",
+        "Neuron.Window.G8b_rat",
+        "Neuron.Window.G8b_real"
+       ],
+       "B": [
+        "window.G8b"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G8b (h : Hyp p) (U : K) (hU : p.θ * p.G = U) (N : ℕ) : ¬ ∃ k, k ≤ N ∧ Spike p U k | theorem G8b_rat (p : Params ℚ) (h : Hyp p) (U : ℚ) (hU : p.θ * p.G = U) (N : ℕ) : ¬ ∃ k, k ≤ N ∧ Spike p U k | theorem G8b_real (p : Params ℝ) (h : Hyp p) (U : ℝ) (hU : p.θ * p.G = U) (N : ℕ) : ¬ ∃ k, k ≤ N ∧ Spike p U k",
+       "B": "window.G8b: ∀p U. q_hyp p ∧ p.qth * p.qGm = U ⇒ ∀N. ¬∃k. k ≤ N ∧ q_spike p U k"
+      }
+     }
+    },
+    {
+     "id": "G8c",
+     "required": true,
+     "statement": {
+      "text": "G8 (c), the lower end: under Hyp, if θ·G = L then ¬ ∃ k, Spike_L k. Decided as: method A reads the Lean side, Neuron.Window.G8c, Neuron.Window.G8c_rat, Neuron.Window.G8c_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G8c (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G8, (c)"
+      },
+      "sha256": "8f82caa67043b29a84f1a4066c8390b0e556e260eb5e480091df86e14c4cb454"
+     },
+     "policySha256": "ed127ce2139ddf2ab4d2fdee16bc27ccfe19848d46aaa6c9784b818485c26807",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G8c/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G8c",
+        "Neuron.Window.G8c_rat",
+        "Neuron.Window.G8c_real"
+       ],
+       "B": [
+        "window.G8c"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G8c (h : Hyp p) (L : K) (hL : p.θ * p.G = L) : ¬ ∃ k, Spike p L k | theorem G8c_rat (p : Params ℚ) (h : Hyp p) (L : ℚ) (hL : p.θ * p.G = L) : ¬ ∃ k, Spike p L k | theorem G8c_real (p : Params ℝ) (h : Hyp p) (L : ℝ) (hL : p.θ * p.G = L) : ¬ ∃ k, Spike p L k",
+       "B": "window.G8c: ∀p L. q_hyp p ∧ p.qth * p.qGm = L ⇒ ¬∃k. q_spike p L k"
+      }
+     }
+    },
+    {
+     "id": "G8d",
+     "required": true,
+     "statement": {
+      "text": "G8 (d), the old reading is not the theorem: 'if ∀ x, S x ↔ R < x, ¬ S L and S U then L < R ∧ R ≤ U' is false; its negation is proved (this is also red control RC10). Decided as: method A reads the Lean side, Neuron.Window.G8d, Neuron.Window.G8d_rat, Neuron.Window.G8d_real (instruments/neuron-allen/lean/Neuron/Window) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, window.G8d (instruments/neuron-allen/hol4/window) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G8, (d)"
+      },
+      "sha256": "774947695e1b058776c224d75996500af83e8ae46f6deddd7081ecafe10b9f72"
+     },
+     "policySha256": "f6698908dcb1d2247331af78fa1f773d4497bdcecd4001c654251ff1a70894b8",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/G8d/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Window.G8d",
+        "Neuron.Window.G8d_rat",
+        "Neuron.Window.G8d_real"
+       ],
+       "B": [
+        "window.G8d"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem G8d : ¬ OldReading K | theorem G8d_rat : ¬ OldReading ℚ | theorem G8d_real : ¬ OldReading ℝ",
+       "B": "window.G8d: ¬∀Sp R L U. (∀x. Sp x ⇔ R < x) ∧ ¬Sp L ∧ Sp U ⇒ L < R ∧ R ≤ U"
+      }
+     }
+    },
+    {
+     "id": "B1a",
+     "required": true,
+     "statement": {
+      "text": "B1 (a), one unit cannot compute 3-bit parity: for every w : Fin 3 → ℝ, c and convex J ⊆ ℝ there is x with ¬ (Σᵢ wᵢ·ind(xᵢ) + c ∈ J ⇔ par x), and the same with ¬ par x. Decided as: method A reads the Lean side, Neuron.Branch.B1a (instruments/neuron-allen/lean/Neuron/Branch) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, branch.B1a (instruments/neuron-allen/hol4/branch) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (3), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "# Part B, ## The items, B1 · one unit cannot compute 3-bit parity, (a)"
+      },
+      "sha256": "2a8342a50b0a2e9107c1d22d6c3a1fa717f197058584099ddcc9f57af36d08de"
+     },
+     "policySha256": "cd461b3a1c9b940e9e2cb826cf7eea86be108414c420fac68b40e85070afc6b7",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/B1a/constants": [
+       "3"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.Branch.B1a"
+       ],
+       "B": [
+        "branch.B1a"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem B1a (w : Fin 3 → ℝ) (c : ℝ) (J : Set ℝ) (hJ : Convex ℝ J) : (∃ x : Fin 3 → Bool, ¬ ((∑ i, w i * ind (x i) + c ∈ J) ↔ par x = true)) ∧ (∃ x : Fin 3 → Bool, ¬ ((∑ i, w i * ind (x i) + c ∈ J) ↔ ¬ par x = true))",
+       "B": "branch.B1a: ∀w c J. (∀y z t. y ∈ J ∧ z ∈ J ∧ y ≤ t ∧ t ≤ z ⇒ t ∈ J) ⇒ (∃x. dot 3 w (λi. ind (x i)) + c ∈ J ⇎ par 3 x) ∧ ∃x. dot 3 w (λi. ind (x i)) + c ∈ J ⇎ ¬par 3 x"
+      }
+     }
+    },
+    {
+     "id": "B1b",
+     "required": true,
+     "statement": {
+      "text": "B1 (b), for every w : Fin 3 → ℝ, c, b, g, θ and d > 0 there is x with H_{b,d,g,θ}(Σᵢ wᵢ·ind(xᵢ) + c) ≠ ind(par x). Decided as: method A reads the Lean side, Neuron.Branch.B1b (instruments/neuron-allen/lean/Neuron/Branch) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, branch.B1b (instruments/neuron-allen/hol4/branch) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (3), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "# Part B, ## The items, B1, (b)"
+      },
+      "sha256": "f2e62260d7d819fd89b0c0a2635e235347ccdf218dfc838db6161cbcebb6052e"
+     },
+     "policySha256": "62f72b6077e0d5e26cadcbe325009c7dc6d76b45ad63be60f22e16a546cda2e1",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/B1b/constants": [
+       "3"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.Branch.B1b"
+       ],
+       "B": [
+        "branch.B1b"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem B1b (w : Fin 3 → ℝ) (c b g θ d : ℝ) (hd : 0 < d) : ∃ x : Fin 3 → Bool, H b d g θ (∑ i, w i * ind (x i) + c) ≠ ind (par x)",
+       "B": "branch.B1b: ∀w c b g th d. 0 < d ⇒ ∃x. H b d g th (dot 3 w (λi. ind (x i)) + c) ⇎ par 3 x"
+      }
+     }
+    },
+    {
+     "id": "B2a",
+     "required": true,
+     "statement": {
+      "text": "B2 (a), one unit computes every function of two inputs at the nominal point: for each of the 16 f : Bool → Bool → Bool, the unit x ↦ H_{39, 117/10, 1, 1/2}(w₁·ind x₁ + w₂·ind x₂ + c) with (w₁, w₂, c) from the PREREG's table computes f. Decided as: method A reads the Lean side, Neuron.Branch.B2a (instruments/neuron-allen/lean/Neuron/Branch) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, branch.B2a (instruments/neuron-allen/hol4/branch) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (1/2, 3, 117/10, 38, 39, 41, 43, 44), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "# Part B, ## The items, B2 · one unit computes every function of one or two inputs, at the nominal point, (a) and its table"
+      },
+      "sha256": "7f5255080728d6be1a03d0eecfc606c95919c68e0fa2f8a1cdb3ca5e61922509"
+     },
+     "policySha256": "49de2c610e1c2b83147822aecd130a06f59850b3e0bb9adc69904403370570a8",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/B2a/constants": [
+       "1/2",
+       "3",
+       "117/10",
+       "38",
+       "39",
+       "41",
+       "43",
+       "44"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.Branch.B2a"
+       ],
+       "B": [
+        "branch.B2a"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem B2a (f : Bool → Bool → Bool) (x₁ x₂ : Bool) : H 39 (117 / 10) 1 (1 / 2) ((B2table (f false false) (f false true) (f true false) (f true true)).1 * ind x₁ + (B2table (f false false) (f false true) (f true false) (f true true)).2.1 * ind x₂ + (B2table (f false false) (f false true) (f true false) (f true true)).2.2) = ind (f x₁ x₂)",
+       "B": "branch.B2a: (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + 0 * ind x2 + 0) ⇔ tt4 F F F F x1 x2) ∧ (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + 0 * ind x2 + 43) ⇔ tt4 T T T T x1 x2) ∧ (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 0 * ind x2 + 0) ⇔ tt4 F F T T x1 x2) ∧ (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + 43 * ind x2 + 0) ⇔ tt4 F T F T x1 x2) ∧ (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 0 * ind x2 + 43) ⇔ tt4 T T F F x1 x2) ∧ (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + -43 * ind x2 + 43) ⇔ tt4 T F T F x1 x2) ∧ (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 43 * ind x2 + -43) ⇔ tt4 F F F T x1 x2) ∧ (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 43 * ind x2 + 0) ⇔ tt4 F T T F x1 x2) ∧ (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 43 * ind x2 + 43) ⇔ tt4 T F F T x1 x2) ∧ (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + -43 * ind x2 + 43) ⇔ tt4 T F F F x1 x2) ∧ (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + -43 * ind x2 + 0) ⇔ tt4 F F T F x1 x2) ∧ (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 43 * ind x2 + 0) ⇔ tt4 F T F F x1 x2) ∧ (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (3 * ind x1 + 3 * ind x2 + 38) ⇔ tt4 F T T T x1 x2) ∧ (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (-3 * ind x1 + -3 * ind x2 + 44) ⇔ tt4 T T T F x1 x2) ∧ (∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (3 * ind x1 + -3 * ind x2 + 41) ⇔ tt4 T F T T x1 x2) ∧ ∀x1 x2. H 39 (117 / 10) 1 (1 / 2) (-3 * ind x1 + 3 * ind x2 + 41) ⇔ tt4 T T F T x1 x2"
+      }
+     }
+    },
+    {
+     "id": "B2b",
+     "required": true,
+     "statement": {
+      "text": "B2 (b), for each of the 4 f : Bool → Bool, x ↦ H_{39, 117/10, 1, 1/2}(w·ind x + c) with (w, c) = (0, 0), (0, 43), (43, 0), (−43, 43) computes f. Decided as: method A reads the Lean side, Neuron.Branch.B2b (instruments/neuron-allen/lean/Neuron/Branch) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, branch.B2b (instruments/neuron-allen/hol4/branch) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (1/2, 117/10, 39, 43), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "# Part B, ## The items, B2, (b)"
+      },
+      "sha256": "22b524386de2610acd5ccb7afe58c704214464c51598e03bb0c6a15418ba5785"
+     },
+     "policySha256": "7934b14768dd4eb96ae3026ae6d63257c9adee74fbcecfc3324e65128e749626",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/B2b/constants": [
+       "1/2",
+       "117/10",
+       "39",
+       "43"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.Branch.B2b"
+       ],
+       "B": [
+        "branch.B2b"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem B2b (f : Bool → Bool) (x : Bool) : H 39 (117 / 10) 1 (1 / 2) ((B2table1 (f false) (f true)).1 * ind x + (B2table1 (f false) (f true)).2) = ind (f x)",
+       "B": "branch.B2b: (∀x. H 39 (117 / 10) 1 (1 / 2) (0 * ind x + 0) ⇔ F) ∧ (∀x. H 39 (117 / 10) 1 (1 / 2) (0 * ind x + 43) ⇔ T) ∧ (∀x. H 39 (117 / 10) 1 (1 / 2) (43 * ind x + 0) ⇔ x) ∧ ∀x. H 39 (117 / 10) 1 (1 / 2) (-43 * ind x + 43) ⇔ ¬x"
+      }
+     }
+    },
+    {
+     "id": "B3",
+     "required": true,
+     "statement": {
+      "text": "B3, two branches compute 3-bit and 4-bit parity: for n ∈ {3, 4}, the branched unit with B = 2, w₁ = w₂ = (43, …, 43), c₁ = 0, c₂ = −86, b = 39, d = 117/10, g = 1 on both branches and θ = 1/2 computes par on {0,1}^n. Decided as: method A reads the Lean side, Neuron.Branch.B3 (instruments/neuron-allen/lean/Neuron/Branch) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, branch.B3 (instruments/neuron-allen/hol4/branch) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (1/2, 2, 3, 4, 117/10, 39, 43, 86), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "# Part B, ## The items, B3 · two branches compute 3-bit and 4-bit parity (B = 2)"
+      },
+      "sha256": "77aa6058693c55f448dd178466a9d249b7030460b1466840c193bd5070a2f1d7"
+     },
+     "policySha256": "590f63c7ab98e462aceaa49f5e195f45162ee8affabfb65dfc179a7a0ddb2dfc",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/B3/constants": [
+       "1/2",
+       "2",
+       "3",
+       "4",
+       "117/10",
+       "39",
+       "43",
+       "86"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.Branch.B3"
+       ],
+       "B": [
+        "branch.B3"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem B3 (n : ℕ) (hn : n = 3 ∨ n = 4) (x : Fin n → Bool) : branched (B := 2) (fun _ _ => (43 : ℝ)) ![0, -86] (fun _ => 39) (fun _ => 117 / 10) (fun _ => 1) (1 / 2) x = ind (par x)",
+       "B": "branch.B3: ∀n. n = 3 ∨ n = 4 ⇒ ∀x. branched 2 n (λj i. 43) (λj. if j = 1 then 0 else -86) (λj. 39) (λj. 117 / 10) (λj. 1) (1 / 2) x ⇔ par n x"
+      }
+     }
+    },
+    {
+     "id": "B4",
+     "required": true,
+     "statement": {
+      "text": "B4, B branches compute parity of every n ≤ 2B bits: for every B ≥ 1 and n ≤ 2B, the branched unit with branch j ∈ {1, …, B} having w_j = (43, …, 43), c_j = −86·(j − 1), b_j = 39, d_j = 117/10, g_j = 1, and θ = 1/2, computes par on {0,1}^n. Decided as: method A reads the Lean side, Neuron.Branch.B4 (instruments/neuron-allen/lean/Neuron/Branch) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, branch.B4 (instruments/neuron-allen/hol4/branch) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (1/2, 2, 117/10, 39, 43, 86), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "# Part B, ## The items, B4 · B branches compute parity of every n ≤ 2B bits"
+      },
+      "sha256": "fd8ec5c11b49bc91e846fe50b6d8f2e896d004e255789507739ebc0083764287"
+     },
+     "policySha256": "feb1b3ef519d1b15e1f28c4fcdd485385c8a5fd8608572c7f9ee7652d7acbb7d",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/B4/constants": [
+       "1/2",
+       "2",
+       "117/10",
+       "39",
+       "43",
+       "86"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.Branch.B4"
+       ],
+       "B": [
+        "branch.B4"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem B4 (B : ℕ) (_hB : 1 ≤ B) (n : ℕ) (hn : n ≤ 2 * B) (x : Fin n → Bool) : branched (B := B) (fun _ _ => (43 : ℝ)) (fun j => -86 * ((((j : ℕ) + 1 : ℕ) : ℝ) - 1)) (fun _ => 39) (fun _ => 117 / 10) (fun _ => 1) (1 / 2) x = ind (par x)",
+       "B": "branch.B4: ∀nb n. 1 ≤ nb ∧ n ≤ 2 * nb ⇒ ∀x. branched nb n (λj i. 43) (λj. -86 * (&j − 1)) (λj. 39) (λj. 117 / 10) (λj. 1) (1 / 2) x ⇔ par n x"
+      }
+     }
+    },
+    {
+     "id": "B5a",
+     "required": true,
+     "statement": {
+      "text": "B5 (a), the interval enclosure of a branch input is sound: for every branch and every real x with lo ≤ x ≤ hi, zlo ≤ Σᵢ wᵢxᵢ + c ≤ zhi. Decided as: method A reads the Lean side, Neuron.Branch.B5a (instruments/neuron-allen/lean/Neuron/Branch) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, branch.B5a (instruments/neuron-allen/hol4/branch) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "# Part B, ## The items, B5 · the interval enclosure of a branch sum is sound; where it is not decisive, (a)"
+      },
+      "sha256": "1572d5e4ad3dfba05ce6f729f4cf4932f197538414eb5b9a05423d649d0436b5"
+     },
+     "policySha256": "ec0aaefe9725ac17783d2eb42b0b86cf6512011541d5ddc59747509feec878d3",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/B5a/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Branch.B5a"
+       ],
+       "B": [
+        "branch.B5a"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem B5a {n : ℕ} (w : Fin n → ℝ) (c : ℝ) (lo hi x : Fin n → ℝ) (hlo : ∀ i, lo i ≤ x i) (hhi : ∀ i, x i ≤ hi i) : zlo w c lo hi ≤ ∑ i, w i * x i + c ∧ ∑ i, w i * x i + c ≤ zhi w c lo hi",
+       "B": "branch.B5a: ∀n w c lo hi x. (∀i. i < n ⇒ lo i ≤ hi i) ∧ (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒ zlo n w c lo hi ≤ dot n w x + c ∧ dot n w x + c ≤ zhi n w c lo hi"
+      }
+     }
+    },
+    {
+     "id": "B5b",
+     "required": true,
+     "statement": {
+      "text": "B5 (b), for every b, d > 0, zlo ≤ zhi and z ∈ [zlo, zhi]: Dlo ≤ D_{b,d}(z) ≤ Dhi (the D enclosure of the PREREG's objects). Decided as: method A reads the Lean side, Neuron.Branch.B5b (instruments/neuron-allen/lean/Neuron/Branch) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, branch.B5b (instruments/neuron-allen/hol4/branch) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "# Part B, ## The items, B5, (b)"
+      },
+      "sha256": "e8680bb24290658316b39e6bab99336998896e9931fb49762a386bbe8e46b19d"
+     },
+     "policySha256": "296bda854f6eef4a170d842b927a108a9ce9085305edb4fac574e7dcb4ca4b18",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/B5b/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Branch.B5b"
+       ],
+       "B": [
+        "branch.B5b"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem B5b (b d : ℝ) (hd : 0 < d) (zl zh : ℝ) (_hz : zl ≤ zh) (z : ℝ) (h1 : zl ≤ z) (h2 : z ≤ zh) : (Denc b d zl zh).1 ≤ D b d z ∧ D b d z ≤ (Denc b d zl zh).2",
+       "B": "branch.B5b: ∀b d zl zh z. 0 < d ∧ zl ≤ zh ∧ zl ≤ z ∧ z ≤ zh ⇒ FST (Denc b d zl zh) ≤ D b d z ∧ D b d z ≤ SND (Denc b d zl zh)"
+      }
+     }
+    },
+    {
+     "id": "B5c",
+     "required": true,
+     "statement": {
+      "text": "B5 (c), for every real x in the box: SLO ≤ Σ_j g_j·D_{b_j,d_j}(w_j·x + c_j) ≤ SHI. Decided as: method A reads the Lean side, Neuron.Branch.B5c (instruments/neuron-allen/lean/Neuron/Branch) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, branch.B5c (instruments/neuron-allen/hol4/branch) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "# Part B, ## The items, B5, (c)"
+      },
+      "sha256": "3fbfe4a57a0fd93c8f81b6621f54548cc2de1e1cb7cc40e37ca8680101baad48"
+     },
+     "policySha256": "e54f7ef22ac3fc02dc6149d1092b08c1fb038344fa728bbf8792d3c9dcb7130c",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/B5c/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Branch.B5c"
+       ],
+       "B": [
+        "branch.B5c"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem B5c {n B : ℕ} (w : Fin B → Fin n → ℝ) (c b d g : Fin B → ℝ) (hd : ∀ j, 0 < d j) (lo hi : Fin n → ℝ) (_hbox : ∀ i, lo i ≤ hi i) (x : Fin n → ℝ) (hlo : ∀ i, lo i ≤ x i) (hhi : ∀ i, x i ≤ hi i) : SLO w c b d g lo hi ≤ soma w c b d g x ∧ soma w c b d g x ≤ SHI w c b d g lo hi",
+       "B": "branch.B5c: ∀nb n ws cs bs ds gs lo hi x. (∀j. 1 ≤ j ∧ j ≤ nb ⇒ 0 < ds j) ∧ (∀i. i < n ⇒ lo i ≤ hi i) ∧ (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒ SLO nb n ws cs bs ds gs lo hi ≤ bsum nb n ws cs bs ds gs x ∧ bsum nb n ws cs bs ds gs x ≤ SHI nb n ws cs bs ds gs lo hi"
+      }
+     }
+    },
+    {
+     "id": "B5d",
+     "required": true,
+     "statement": {
+      "text": "B5 (d), if θ ≤ SLO the soma fires at every real x in the box; if SHI < θ it fires at none; and (c) and (d) hold with SLO, SHI replaced by any L ≤ SLO, U ≥ SHI. Decided as: method A reads the Lean side, Neuron.Branch.B5d (instruments/neuron-allen/lean/Neuron/Branch) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, branch.B5d (instruments/neuron-allen/hol4/branch) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "# Part B, ## The items, B5, (d)"
+      },
+      "sha256": "60417857661f91040163259e11a1bba906672dba727d719f34ed997783c6f261"
+     },
+     "policySha256": "8b5559df7471a701a31a8d4fa5b219083ec47aecba390fa3bccd63864d50e7c2",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/B5d/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.Branch.B5d"
+       ],
+       "B": [
+        "branch.B5d"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem B5d {n B : ℕ} (w : Fin B → Fin n → ℝ) (c b d g : Fin B → ℝ) (θ : ℝ) (hd : ∀ j, 0 < d j) (lo hi : Fin n → ℝ) (hbox : ∀ i, lo i ≤ hi i) : (θ ≤ SLO w c b d g lo hi → ∀ x : Fin n → ℝ, (∀ i, lo i ≤ x i) → (∀ i, x i ≤ hi i) → soma w c b d g x ≥ θ) ∧ (SHI w c b d g lo hi < θ → ∀ x : Fin n → ℝ, (∀ i, lo i ≤ x i) → (∀ i, x i ≤ hi i) → ¬ soma w c b d g x ≥ θ) ∧ (∀ L U : ℝ, L ≤ SLO w c b d g lo hi → SHI w c b d g lo hi ≤ U → (∀ x : Fin n → ℝ, (∀ i, lo i ≤ x i) → (∀ i, x i ≤ hi i) → L ≤ soma w c b d g x ∧ soma w c b d g x ≤ U) ∧ (θ ≤ L → ∀ x : Fin n → ℝ, (∀ i, lo i ≤ x i) → (∀ i, x i ≤ hi i) → soma w c b d g x ≥ θ) ∧ (U < θ → ∀ x : Fin n → ℝ, (∀ i, lo i ≤ x i) → (∀ i, x i ≤ hi i) → ¬ soma w c b d g x ≥ θ))",
+       "B": "branch.B5d: ∀nb n ws cs bs ds gs th lo hi. (∀j. 1 ≤ j ∧ j ≤ nb ⇒ 0 < ds j) ∧ (∀i. i < n ⇒ lo i ≤ hi i) ⇒ (th ≤ SLO nb n ws cs bs ds gs lo hi ⇒ ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒ bsum nb n ws cs bs ds gs x ≥ th) ∧ (SHI nb n ws cs bs ds gs lo hi < th ⇒ ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒ ¬(bsum nb n ws cs bs ds gs x ≥ th)) ∧ ∀L U. L ≤ SLO nb n ws cs bs ds gs lo hi ∧ SHI nb n ws cs bs ds gs lo hi ≤ U ⇒ (∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒ L ≤ bsum nb n ws cs bs ds gs x ∧ bsum nb n ws cs bs ds gs x ≤ U) ∧ (th ≤ L ⇒ ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒ bsum nb n ws cs bs ds gs x ≥ th) ∧ (U < th ⇒ ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒ ¬(bsum nb n ws cs bs ds gs x ≥ th))"
+      }
+     }
+    },
+    {
+     "id": "B5e",
+     "required": true,
+     "statement": {
+      "text": "B5 (e), the enclosure is not complete: for n = 1, B = 2, the box [0, 1], branch 1 w = 1, c = 0, b = −1, branch 2 w = −1, c = 0, b = −2, d = 1 and g = 1 on both, θ = 2/5: the soma fires at every x ∈ [0, 1], yet SLO < θ ≤ SHI (SLO = 2e^{−2}, SHI = 2e^{−1}). Decided as: method A reads the Lean side, Neuron.Branch.B5e (instruments/neuron-allen/lean/Neuron/Branch) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, each theorem's axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, branch.B5e (instruments/neuron-allen/hol4/branch) built by HOL4 trindemossen-2-v10, each tag the oracle DISK_THM only with no axiom and no hypothesis, and each statement equal by term identity to the HOL4 writer's second writing from the PREREG (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (2/5, 2), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-3, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "# Part B, ## The items, B5, (e)"
+      },
+      "sha256": "dbec45fe4c36bb34ff070d7cc0ad3195d7cb9bf30f61f2e4b29a7dcd8a48aa2a"
+     },
+     "policySha256": "6550f078a8a01c09ae7a7055368af40a743264d24a49792171e0ff8c2115494d",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/B5e/constants": [
+       "2/5",
+       "2"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.Branch.B5e"
+       ],
+       "B": [
+        "branch.B5e"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem B5e : (∀ x : Fin 1 → ℝ, (∀ i, (fun _ => (0 : ℝ)) i ≤ x i) → (∀ i, x i ≤ (fun _ => (1 : ℝ)) i) → soma ew ec eb ed eg x ≥ 2 / 5) ∧ SLO ew ec eb ed eg (fun _ => 0) (fun _ => 1) < 2 / 5 ∧ 2 / 5 ≤ SHI ew ec eb ed eg (fun _ => 0) (fun _ => 1) ∧ SLO ew ec eb ed eg (fun _ => 0) (fun _ => 1) = 2 * exp (-2) ∧ SHI ew ec eb ed eg (fun _ => 0) (fun _ => 1) = 2 * exp (-1)",
+       "B": "branch.B5e: (∀x. (∀i. i < 1 ⇒ 0 ≤ x i ∧ x i ≤ 1) ⇒ bsum 2 1 (λj i. if j = 1 then 1 else -1) (λj. 0) (λj. if j = 1 then -1 else -2) (λj. 1) (λj. 1) x ≥ 2 / 5) ∧ SLO 2 1 (λj i. if j = 1 then 1 else -1) (λj. 0) (λj. if j = 1 then -1 else -2) (λj. 1) (λj. 1) (λi. 0) (λi. 1) < 2 / 5 ∧ 2 / 5 ≤ SHI 2 1 (λj i. if j = 1 then 1 else -1) (λj. 0) (λj. if j = 1 then -1 else -2) (λj. 1) (λj. 1) (λi. 0) (λi. 1) ∧ SLO 2 1 (λj i. if j = 1 then 1 else -1) (λj. 0) (λj. if j = 1 then -1 else -2) (λj. 1) (λj. 1) (λi. 0) (λi. 1) = 2 * exp (-2) ∧ SHI 2 1 (λj i. if j = 1 then 1 else -1) (λj. 0) (λj. if j = 1 then -1 else -2) (λj. 1) (λj. 1) (λi. 0) (λi. 1) = 2 * exp (-1)"
+      }
+     }
+    },
+    {
+     "id": "G10i",
+     "required": true,
+     "statement": {
+      "text": "G10 (i), window against asymptote on the amended bracket (outcome not seen before the seal): for each model whose bracket is formed under Amendment 1's reading of the first pre-registration (null read as 0, all amplitudes; the largest amplitude with no spike L below the smallest with a spike U), whether θ·G equals L or U exactly (the endpoint cases of G8), reported as counts, human and mouse apart, beside the old verdicts. Decided as: two implementations written apart after the seal, each in exact rational arithmetic on the pinned Allen files (corpus/neuron-allen/DATA-PINS.json), copied unchanged into corpus/neuron-allen/window/g10: method A reads the first (impl1, Python, g10.py and its out.json: its program, PREREG-3, DATA-PINS.json and RESULTS-A.jsonl held to the sha256 it records, its four calibrations and its four red controls), method B the second (impl2, Node.js, g10.mjs and its out.json: its program, PREREG-3, PREREG.md and DATA-PINS.json held to the sha256 it records, every Allen file matched to its pin, its fourteen control rows). CERTIFIED when the two give the same counts, human and mouse apart, and every control of both fired (PREREG-3, Verdicts: 'G10: the counts are produced by two implementations that agree ... and every control fired'). Neither g10.py nor g10.mjs is run here. G10 inherits Amendment 1's status: made after its numbers were seen, it decides nothing the sealed reading leaves open and changes no old verdict.",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G10 · (outcome NOT seen) window against asymptote on the amended bracket, (i); ## Verdicts"
+      },
+      "sha256": "ed6175befe5aeb995d7b34f57261590b9792ffec8900e76bf6f09d19cff02aa0"
+     },
+     "policySha256": "f17a31f0944d78be9556ed3178cabf801c9753d5deef6891eef5ddd4593aaab9",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/i": {
+       "human": {
+        "brackets": 77,
+        "eqL": 0,
+        "eqU": 0
+       },
+       "mouse": {
+        "brackets": 558,
+        "eqL": 0,
+        "eqU": 0
+       }
+      },
+      "/oldVerdicts": {
+       "human": {
+        "above": 77,
+        "below": 0,
+        "inside": 0
+       },
+       "mouse": {
+        "above": 521,
+        "below": 25,
+        "inside": 12
+       }
+      },
+      "/lists/i": []
+     }
+    },
+    {
+     "id": "G10ii",
+     "required": true,
+     "statement": {
+      "text": "G10 (ii), window against asymptote on the amended bracket (outcome not seen before the seal): for each model with an amended bracket, whether any of the cell's long-square amplitudes A lies in [θ·G, R_{N_A}] (N_A from that sweep's duration, reading W), the only amplitudes at which the asymptotic rheobase and the window threshold of G2 classify the model differently; reported as counts of models and sweeps, human and mouse apart; every sweep decided (none left undecided by either implementation). Decided as: two implementations written apart after the seal, each in exact rational arithmetic on the pinned Allen files (corpus/neuron-allen/DATA-PINS.json), copied unchanged into corpus/neuron-allen/window/g10: method A reads the first (impl1, Python, g10.py and its out.json: its program, PREREG-3, DATA-PINS.json and RESULTS-A.jsonl held to the sha256 it records, its four calibrations and its four red controls), method B the second (impl2, Node.js, g10.mjs and its out.json: its program, PREREG-3, PREREG.md and DATA-PINS.json held to the sha256 it records, every Allen file matched to its pin, its fourteen control rows). CERTIFIED when the two give the same counts, human and mouse apart, and every control of both fired (PREREG-3, Verdicts: 'G10: the counts are produced by two implementations that agree ... and every control fired'). Neither g10.py nor g10.mjs is run here. G10 inherits Amendment 1's status: made after its numbers were seen, it decides nothing the sealed reading leaves open and changes no old verdict.",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-3.md",
+       "where": "## The items, G10 · (outcome NOT seen) window against asymptote on the amended bracket, (ii); ## Verdicts"
+      },
+      "sha256": "16f20c104f78bf27bfb3f0cf2c23aed01fe88784798dadbf15a0f182445392e1"
+     },
+     "policySha256": "8b13fb2bc34875cd829751afa20637065344edce9df95d15047bea4dcb5168db",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/ii": {
+       "human": {
+        "modelsInGap": 0,
+        "sweepsExamined": 1918,
+        "sweepsInGap": 0,
+        "undecided": 0
+       },
+       "mouse": {
+        "modelsInGap": 0,
+        "sweepsExamined": 12793,
+        "sweepsInGap": 0,
+        "undecided": 0
+       }
+      },
+      "/lists/ii": [],
+      "/lists/undecided": []
+     }
+    }
+   ],
+   "controls": [
+    {
+     "id": "rc1-ge",
+     "what": "PREREG-3 red control RC1, ≥ in the window iff: G2(a) with I ≥ θG/(1−q^N) is not proved by G2(a)'s proof, and its negation is proved at n = 2, I = 2/3, N = 2 (I = R_2, no spike by step 2). Method A (Lean): RC1_script_fails builds only because G2(a)'s proof script, run on the variant inside fail_if_success, fails (its lines after the variant's intro are, line for line, lines of G2a's own proof in Threshold.lean, read here), and RC1_false (¬ RC1Variant ℚ) is built, exported, axioms propext, Classical.choice and Quot.sound only, the export accepted by nanoda and con-leche. Method B (HOL4): red/rc1, G2a's proof word for word (compared here between the two scripts) on the variant G2a_le, fails to build with a tactic failure on G2a_le, and windowredneg.rc1_witness and rc1_neg build, tag DISK_THM only, statements as written",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rc2-n-zero",
+     "what": "PREREG-3 red control RC2, N = 0 in the division form (Lean only, as the PREREG says: HOL4's rational division by zero is not used as a witness): G2(a) without 1 ≤ N fails with G2(a)'s proof, and its negation is proved at n = 2, I = 1, N = 0 (Lean's x / 0 = 0 makes the right side 1 > 0; the left side is false). Method A: RC2_script_fails and RC2_false, as for RC1. Method B: the HOL4 side does not run it (no red/rc2 folder; window/run.sh: 'RC2 is Lean only'), which is what the PREREG asks",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rc3-period-plus",
+     "what": "PREREG-3 red control RC3, period p + 1: G4(b) with n + K + 1 fails with G4(b)'s proof, and its negation is proved at n = 2, I = 3/4 (K = 2): Spike 6, and 6 is not 2 + 5m. Method A (Lean): RC3_script_fails (G4b's proof script on the variant, its lines G4b's own) and RC3_false, as for RC1. Method B (HOL4): red/rc3 (G4b's proof word for word) fails with a tactic failure on G4b_plus1; windowredneg.rc3_witness and rc3_neg as written. The HOL4 writer typed m as :num in rc3_witness's statement-check line after the proofs began (as first written, HOL4 read m as rat and the witness claim is false, m = 4/5): method B also reads the copy written before any proof (window/check/attempts/001-stmtcheck-before-proofs.sml, listed at 2026-12-11T00:03:18Z with its sha256), the four lines that differ from the file run (each only adding :num), and that copy's run (attempts/026-...: 54 statements, 4 not as written, exactly rc3, rc4, rc5i and rc5ii's witnesses)",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rc4-period-minus",
+     "what": "PREREG-3 red control RC4, period p − 1: G4(b) with n + K − 1, same witness: 5 = 2 + 3·1, and ¬ Spike 5. Method A: RC4_script_fails and RC4_false, as for RC1. Method B: red/rc4 (G4b's proof word for word) fails with a tactic failure on G4b_minus1; rc4_witness and rc4_neg as written. The statement-check change of rc4_witness (?m:num) is read as for RC3",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rc5i-count-plus",
+     "what": "PREREG-3 red control RC5 (i), the count ±1: G5(a) with (N − K)/(n + K + 1), witness as RC3 at N = 6 (count 2, variant 1). Method A: RC5i_script_fails and RC5i_false. Method B: red/rc5i (G5a's proof word for word) fails with a tactic failure on G5a_plus1; rc5i_witness and rc5i_neg as written; the statement-check change of rc5i_witness ((6:num)) read as for RC3",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rc5ii-window-shift",
+     "what": "PREREG-3 red control RC5 (ii), the window shifted by one: if N − 1 < K then 0 else 1 + (N − 1 − K)/(n + K), at N = 2 (count 1, variant 0). Method A: RC5ii_script_fails and RC5ii_false. Method B: red/rc5ii (G5a's proof word for word) fails with a tactic failure on G5a_shift; rc5ii_witness and rc5ii_neg as written; the statement-check change of rc5ii_witness ((2:num)) read as for RC3",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rc6-sdk-skip",
+     "what": "PREREG-3 red control RC6, the SDK skip mis-read: G6(a) for the loop with t + n in place of t + n + 1, witness as RC3 at N = 6 (that loop returns [1, 4], the run gives [1, 5]). Method A (Lean): RC6_script_fails (G6a's proof script on the variant sdkBad, its lines G6a's own) and RC6_false. Method B (HOL4): red/rc6 replays two true proofs on the variant loop, because G6(a)'s proof is a short appeal to the loop invariant: sdk_inv's proof word for word as sdk_inv_bad (on the loop body with t + p.qncut), and G6a's as G6a_bad (with q_sdk_def and sdk_inv renamed to the variant's, the only lines that differ); the build fails with a tactic failure on sdk_inv_bad, before G6a_bad; windowredneg.rc6_witness and rc6_neg (on q_sdk_bad, defined in red/neg) as written",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rc10-old-convention",
+     "what": "PREREG-3 red control RC10, the old convention is not the theorem: G7(a)'s proof on the conclusion L < R ∧ R ≤ U fails, and G8(d) refutes it at S x :⇔ 0 < x, R = L = 0, U = 1. Method A: RC10_script_fails (G7a's term proof, read as one exact, on OldReading ℚ) and RC10_false (= G8d), built, exported, accepted. Method B: red/rc10 (G7a's proof word for word) fails with a tactic failure on G7a_old; rc10_witness and rc10_neg as written",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rb1-two-bit",
+     "what": "PREREG-3 red control RB1, B1 one size down is false: 'no unit computes 2-bit parity' is refuted by w = (43, 43), c = 0 (z = 0, 43, 43, 86). Method A (Lean): RB1_script_fails builds only because B1b's proof script, run on the variant inside fail_if_success, fails, and RB1_false (the variant's negation at the witness) is built, exported, axioms propext, Classical.choice and Quot.sound only, accepted by nanoda and con-leche. Method B (HOL4): red/rb1, B1b's proof word for word (compared here) on the variant B1b_2bit, fails with a tactic failure on B1b_2bit, and branchredneg.rb1_witness and rb1_neg build, tag DISK_THM only, statements as written",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rb2-no-convexity",
+     "what": "PREREG-3 red control RB2, B1(a) without convexity is false: J = {1, 3}, w = (1, 1, 1), c = 0. In Lean the variant is B1(a)'s first half, so its script is the first half of B1a's proof: every line of it is a line of B1a's proof except one, 'by_contra hcon', which B1a writes inside a bullet. Method A (Lean): RB2_script_fails builds only because B1a's proof script, run on the variant inside fail_if_success, fails, and RB2_false (the variant's negation at the witness) is built, exported, axioms propext, Classical.choice and Quot.sound only, accepted by nanoda and con-leche. Method B (HOL4): red/rb2, B1a's proof word for word (compared here) on the variant B1a_noconv, fails with a tactic failure on B1a_noconv, and branchredneg.rb2_witness and rb2_neg build, tag DISK_THM only, statements as written",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rb3-table-entry",
+     "what": "PREREG-3 red control RB3, a wrong table entry: B2(a) with OR given (3, 3, 44) is false at (T, T) (z = 50, D(50) = e^{−11/11.7} < 1/2). In Lean the variant's table is its own definition, so the one line of B2a's script that names the table, norm_num [B2table, ind], names the variant's (norm_num [B2tableRB3, B2table, ind]); every other line is B2a's. Method A (Lean): RB3_script_fails builds only because B2a's proof script, run on the variant inside fail_if_success, fails, and RB3_false (the variant's negation at the witness) is built, exported, axioms propext, Classical.choice and Quot.sound only, accepted by nanoda and con-leche. Method B (HOL4): red/rb3, B2a's proof word for word (compared here) on the variant B2a_or44, fails with a tactic failure on B2a_or44, and branchredneg.rb3_witness and rb3_neg build, tag DISK_THM only, statements as written",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rb4-one-bit-further",
+     "what": "PREREG-3 red control RB4, B4 one bit further is false: B4 with n ≤ 2B + 1 fails at B = 1, n = 3, x = (T, T, T) (z = 129). B4's HOL4 proof was changed after a build of red/rb4 hung on it (the writer's log, branch/check/attempts/012-redrb4-hung-...: Holmake killed after 200 s, B4's step metis_tac[cnt_le, LESS_EQ_TRANS] did not end on the variant); the proof run, in branchScript.sml, is the changed one, and red/rb4 replays it word for word and fails with a tactic failure. Method A (Lean): RB4_script_fails builds only because B4's proof script, run on the variant inside fail_if_success, fails, and RB4_false (the variant's negation at the witness) is built, exported, axioms propext, Classical.choice and Quot.sound only, accepted by nanoda and con-leche. Method B (HOL4): red/rb4, B4's proof word for word (compared here) on the variant B4_plus1, fails with a tactic failure on B4_plus1, and branchredneg.rb4_witness and rb4_neg build, tag DISK_THM only, statements as written",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rb5-offset-43",
+     "what": "PREREG-3 red control RB5, the offset 43 instead of 86: B3 with c₂ = −43 is false at n = 3, x = (T, T, F). Method A (Lean): RB5_script_fails builds only because B3's proof script, run on the variant inside fail_if_success, fails, and RB5_false (the variant's negation at the witness) is built, exported, axioms propext, Classical.choice and Quot.sound only, accepted by nanoda and con-leche. Method B (HOL4): red/rb5, B3's proof word for word (compared here) on the variant B3_43, fails with a tactic failure on B3_43, and branchredneg.rb5_witness and rb5_neg build, tag DISK_THM only, statements as written",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rb6-d-decreasing",
+     "what": "PREREG-3 red control RB6, D treated as decreasing everywhere: B5(b) with Denc = (D(zhi), D(zlo)) in every case is false at b = 0, d = 1, [zlo, zhi] = [−1, 1], z = 1/2. Method A (Lean): RB6_script_fails builds only because B5b's proof script, run on the variant inside fail_if_success, fails, and RB6_false (the variant's negation at the witness) is built, exported, axioms propext, Classical.choice and Quot.sound only, accepted by nanoda and con-leche. Method B (HOL4): red/rb6, B5b's proof word for word (compared here) on the variant B5b_naive, fails with a tactic failure on B5b_naive, and branchredneg.rb6_witness and rb6_neg build, tag DISK_THM only, statements as written",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rb7-no-sign-split",
+     "what": "PREREG-3 red control RB7, no sign split: B5(a) with (w·lo + c, w·hi + c) is false at n = 1, w = −1, c = 0, box [0, 1], x = 0. Method A (Lean): RB7_script_fails builds only because B5a's proof script, run on the variant inside fail_if_success, fails, and RB7_false (the variant's negation at the witness) is built, exported, axioms propext, Classical.choice and Quot.sound only, accepted by nanoda and con-leche. Method B (HOL4): red/rb7, B5a's proof word for word (compared here) on the variant B5a_nosign, fails with a tactic failure on B5a_nosign, and branchredneg.rb7_witness and rb7_neg build, tag DISK_THM only, statements as written",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rb8-strictness",
+     "what": "PREREG-3 red control RB8, the wrong strictness in the decision: B5(d) with 'SHI ≤ θ decides 0' is false (one branch, w = c = b = 0, d = g = 1, θ = 0: SHI = 0 ≤ 0, but the soma fires). Method A (Lean): RB8_script_fails builds only because B5d's proof script, run on the variant inside fail_if_success, fails, and RB8_false (the variant's negation at the witness) is built, exported, axioms propext, Classical.choice and Quot.sound only, accepted by nanoda and con-leche. Method B (HOL4): red/rb8, B5d's proof word for word (compared here) on the variant B5d_le, fails with a tactic failure on B5d_le, and branchredneg.rb8_witness and rb8_neg build, tag DISK_THM only, statements as written",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rc7-rb9-cheat",
+     "what": "PREREG-3 red controls RC7 and RB9, a cheat is caught: Lean, Neuron/Window/Red/Sorry.lean (RC1's variant closed by sorry) and Neuron/Branch/Red/Sorry.lean, each compiled alone, #print axioms lists sorryAx (parsed here) and axioms_check.py refuses each, exit 1; HOL4, red/cheat in window (G2a_le closed by cheat) and in branch (B4_plus1), each builds, Holmake marks it CHEATED, and the tag check finds the oracle cheat, marks it BAD and exits 1",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rc8-rb10-checkers-refuse",
+     "what": "PREREG-3 red controls RC8 and RB10, the checkers refuse a changed statement. Method A (Lean, the external kernels): one export of both parts, tampered twice by check3/tamper3.py with every proof kept: mode a changes a numeral in the statement of Neuron.Window.G3b (RC8), mode b one in Neuron.Branch.B3 (RB10); nanoda refuses each (exit 101, a failed assertion in its type checker) and con-leche refuses each (exit 1, at the changed theorem). Method B (HOL4, the statement checks): window's stmtcheck.sml run with G2(a) written with ≤ reads DIFFERS for window.G2a and exits 1; branch's with B4 on n ≤ 2B + 1 reads DIFFERS for branch.B4 and exits 1",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "c1-calibrated-tools",
+     "what": "the tools are the ones calibrated before (rule D2): method A, nanoda and con-leche have the sha256 of the binaries the lane's first record calibrated on KTest.lean (instruments/neuron-allen/kcheck/SHA256SUMS; certs/neuron-allen.json, control k2); method B, HOL4 is the commit the lane's second record calibrated on model 573430216 (instruments/neuron-allen/hol4/check/hol4-version.txt; certs/neuron-allen-2.json), for both runs. This control reads the identity of the tools; the calibrations themselves are in those records",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "g1-whole-theory-checks",
+     "what": "the checks over every theorem, not only the items': method A, axioms_check.py (the first lane's rule) passes all 123 declarations #print axioms printed (the items, their instances at Q and R, and both halves of every Lean red control), exit 0, and run3.sh's own verdict file holds 11 facts and no failure (run3 exit=0); method B, the tag checks find every theorem of windowreal and window (69) and of branch (36) with the oracle DISK_THM only, no axiom and no hypothesis (exit 0), and every theorem of red/neg (22 and 18); the statement checks find all 54 and 41 statements as written (exit 0); each run's summary has every row as expected (run exit=0); and branch's statement check is the file written before any proof, unchanged. An item stands on its own lines (a Lean axiom list and a HOL4 tag are transitive over the proof), so these are read once, here, and a failure anywhere refuses every item",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "g10-controls",
+     "what": "G10's own controls, read in the conditions of G10 (i) and (ii), the only items they guard (PREREG-3: 'G10: their own items'), so not blocking here. Method A (impl1): its four red controls fired (RC-G10-1, θ·G planted equal to a model's L and then its U shows in (i); RC-G10-2, an amplitude planted at R_N exactly shows in (ii) and one 10⁻³⁰ pA above does not; RC-G10-3, the bound routine with floor and ceiling swapped breaks the enclosure 1,600 times; RC-G10-4, a pinned config with one byte appended fails its pin) and its four calibrations held. Method B (impl2): its fourteen rows: C1 (θ·G planted at L and at U, two models, 4 of 4), C2 (an amplitude at R_N exactly, two models, with the three guard rows each), C3 (the wrong rounding direction, 1,650 violations; the right one, 0)",
+     "blocking": false,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rr-readers",
+     "what": "the readers' own red controls, run live at every --check: each reader copies what it reads, plants one failing line (replacing the line it targets, whatever that line says), reads the copy and must report the failure; a plant aimed at one item must move that item and no other. Method A: sorryAx planted on Neuron.Window.G5a_rat (G5a not proved, no other item moved) and on Neuron.Branch.B4 (B4 not proved, no other moved); nanoda's exit on the export made 1 (no item proved); con-leche's exit on the RB10 export made 0 (read as 0); one hash in SHA256SUMS changed (sources do not match, no item proved); the lake build exit line written twice (not read, no item proved); impl1's RC-G10-3 made unfired (its controls read as not fired); one mouse count of impl1 raised (read as raised). Method B: the oracle cheat planted on window.G4b (G4b not proved, no other moved); branch.B5c made DIFFERS (B5c not proved, no other moved); the window cheat made ok (not caught); branch's build exit made 2 (no Part B item proved, the 27 of Part A still proved); red/rc1's build exit made 0 (read as 0); impl2's first control made unfired; one human count of impl2 raised",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    }
+   ],
+   "composed": [],
+   "verdicts": {
+    "certified": 40,
+    "refuted": 0,
+    "refused": 0,
+    "refusedByKind": {}
+   }
+  }
+ ],
+ "notDecided": [
+  "Gaps first. No prover and no G10 implementation runs under --check: Lean 4.35.0 with nanoda and con-leche ran once on the Mac, 2026-12-11 00:15:30Z to 00:16:55Z (check3/run3.sh; lake replayed the modules from an earlier build of the same sources, and the two external kernels checked a fresh export); HOL4 trindemossen-2-v10 ran once per part, window 01:17:48Z to 01:19:16Z and branch 01:18:29Z to 01:22:42Z (clean builds, the build products removed after); g10.py ran 00:25:05Z to 00:28:39Z and g10.mjs 00:26:00Z to 00:26:02Z, each in its writer's folder under notes/, and their outputs are copied unchanged into corpus/neuron-allen/window/g10. The record reads those logs and outputs and re-hashes each side's sources against that side's SHA256SUMS. The three Lean exports were deleted after the run (their sha256 stay in check3/SHA256SUMS) and the toolchain binaries are outside the repository: their sha256 are listed, not re-hashed. The copies of g10.py and g10.mjs do not run from the corpus folder as they are (each finds the repository four folders above its own; g10.py takes --repo, g10.mjs does not), and the Allen files they read are pinned by DATA-PINS.json, not republished.",
+  "Nothing here is about a living cell. Part A is about the lane's own discrete GLIF1 run (Discrete.lean, glif1, glif1rat); Part B's nominal point (b = 39, d = 117/10, g = 1, θ = 1/2) is PREREG-2's synthetic model, decided as mathematics; G10 counts where the model's θ·G and window thresholds fall among the Allen cells' long-square amplitudes, and decides no fit and no old verdict.",
+  "G9 (the closed form on the Allen sweeps by a third route) and its red control RC9 were dropped before the seal on the operator's pick of 10 December 2026, because G9's outcome had already been seen through both deciders; PREREG-3 keeps G9's text so the numbering holds, and nothing in this record decides it. RC2 is run in Lean only, as the PREREG says.",
+  "The statement checks are HOL4's alone. stmtcheck.sml holds every HOL4 item, red witness, red negation and definition by term identity to the HOL4 writer's second writing from the PREREG (54 statements in window, 41 in branch); their red controls (RC8, RB10) fired. The Lean statements were held to the PREREG by nothing mechanical: what this record adds is that each Lean statement's numeric constants (with the tables it names, 0 and 1 left out, signs dropped) equal the PREREG's and the HOL4 statement's. In Part A that check is empty: the statements carry no constant other than 0 and 1. A Lean statement with the right numbers and a wrong shape would pass here. The author of this plan read the Lean statements against PREREG-3 once while writing it and found no difference; that reading is not repeated by --check.",
+  "The HOL4 writer amended its own statement-check file for the window part after the proofs began (it calls the change 'Amendment 1' in the file's header; it is not an amendment of PREREG-3): it added :num to four red-witness lines, RC3, RC4, RC5(i) and RC5(ii), in which HOL4 had read a free numeral or the bound m as rat; read as rat, RC3's witness claim 'no m with 6 = 2 + 5m' is false (m = 4/5). The copy written before any proof is window/check/attempts/001-stmtcheck-before-proofs.sml (its sha256 listed at 2026-12-11T00:03:18Z, with a line saying no item theorem had been written), and its run, attempts/026-stmtcheck-as-sealed-...out, reads exactly those four DIFFERS (54 statements, 4 not as written). Method B reads both and the four changed lines, each of which only adds :num; no item G1 to G8, no definition and no negation changed. The branch statement check is the file written before any proof, unchanged.",
+  "B4's HOL4 proof was changed after a build hung on red control RB4: the writer's log branch/check/attempts/012-redrb4-hung-...log reads 'red/rb4 Holmake killed after 200 s (B4's proof, metis_tac[cnt_le, LESS_EQ_TRANS], did not end on the variant n <= 2B + 1)'. The proof before the change is known from that line only; the proof run is the one in branchScript.sml, B4 is proved by it (tag DISK_THM, statement as written), and red/rb4 replays it word for word and fails with a tactic failure on B4_plus1.",
+  "RC6's HOL4 replay re-proves two theorems on the t + n loop, sdk_inv (the loop invariant, word for word, as sdk_inv_bad) and G6(a) (as G6a_bad, with q_sdk_def and sdk_inv renamed to the variant's), because G6(a)'s HOL4 proof is a short appeal to sdk_inv; the build fails on sdk_inv_bad, before G6a_bad is reached. The Lean replay runs G6a's own script on the variant.",
+  "G6 is about the PREREG's hand transcription of the AllenSDK loop (glif_neuron.run, notes/neuron-scout-2026-12-10/sources/allensdk-glif_neuron.py, sha256 12361de0..., lines 383-449, under the lane's readings R5-R9). Both kernels use that one transcription, on purpose (rule D4: PREREG-3, 'The objects' and 'The deciders'): Lean's sdkLoop and sdk in Neuron/Window/Schedule.lean, HOL4's q_sdk_def in windowScript.sml, held to the PREREG's text by HOL4's statement check (window.q_sdk_def as written). G6 proves the transcribed loop's indexing, not that the transcription is the Python program; that rests on reading, and RC6 challenges only the skip (t + n against t + n + 1).",
+  "Who wrote what, all of it AI-assisted: PREREG-3 was drafted by a Claude agent (model opus), which wrote no proof; the Lean side (Neuron/Window, Neuron/Branch, their Red folders, Axioms3.lean, check3) was written by a Claude agent (model opus), as PREREG-3 assigns it, and its files carry no author line; the HOL4 side (hol4/window, hol4/branch) by a second Claude agent (model opus, as PREREG-3 assigns it; its files say 'Claude (the AI model)'); G10's two implementations by two further Claude agents (model opus), as their READMEs say; this plan and its two readers by Claude (the AI model). The two kernel writers worked apart as the PREREG asks; that separation is reported by the writers and the lane lead, not measured here.",
+  "G10's verdict rule asks for a second implementation 'written from this file alone'. Neither implementation read the other's folder (each README says so). Each read more than PREREG-3, and both say what: impl1 read decider A's amended bracket from RESULTS-A.jsonl (L and U only, the bracket G10 names), adopted decider A's readings R1-R14 from its header, and while learning the file's layout printed one full record of RESULTS-A.jsonl (model 500862514, with decider A's exact_count and verdict fields), none of which enters its results; impl2 read PREREG.md with Amendment 1, SWEEPS-SCHEMA.md, DATA-PINS.json, fetch_allen.py lines 110-175 (how the sweep files are decoded) and decider_a.py lines 1-80 (the readings R1-R14), formed the bracket itself from the shared decoded sweep tables, and calibrated against Amendment 1's published old-verdict counts. This record reads 'from this file alone' as 'from PREREG-3 and the sources it names, not from the other implementation or a decider's per-sweep outputs'; a stricter reading would make G10 REFUSED for control.",
+  "G10's readings are the lane's, adopted and not re-derived: amplitudes in pA although the Allen API's stimulus_units says 'Amps' on 26,900 long-square sweeps; reading W, N = ⌈duration/dt⌉ (20,000 at both recorded durations); the primary reading only (decimal strings as exact rationals), not the binary64 one. G10 rests on G2: 'the window threshold of G2' is used as defined, R_N = θ·G/(1 − q^N). All 635 models with an amended bracket (77 human, 558 mouse) are inside Hyp and carry no flag. G10 inherits Amendment 1's status: made after its numbers were seen, it decides nothing the sealed reading leaves open and changes no old verdict.",
+  "The kernel red controls are blocking here for every item, G10's two included; PREREG-3 scopes a control that does not fire to the items of its kernel. G10's own controls are read in G10's conditions and block no kernel item. Every control fired, so no verdict here rests on that difference.",
+  "REFUTED is out of reach for the kernel items: neither reader reads a proof of an item's negation, so an item not proved by both sides would be REFUSED (for control when the sides disagree, for statement when both fail). G10 is a count and has no REFUTED.",
+  "The two readers have one author (Claude, in the session that wrote this plan); they share no code and read disjoint folders, so the cross-check between them is the agreement of the two sides on each item's constants and on whether it is proved, and of the two G10 implementations on every count. A misreading that made one side's log say 'proved' would be caught only by the reader red controls (rr-readers) and by that agreement.",
+  "nanoda runs with unpermitted_axiom_hard_error false (check3/nanoda-neuron3.json) and printed '1 pretty printer errors: Unable to print axioms' beside 'Checked 15457 declarations with no typechecker errors', so it would not stop at sorryAx: the axioms come from Lean's #print axioms, read here apart from axioms_check.py, which RC7 and RB9 show refusing sorryAx. Neither external kernel's line names the item theorems one by one: each accepts the whole export, which holds every item theorem and every red control (check3/decls.txt).",
+  "The Lean red controls compare the script run on the variant with the item's own proof line by line, after the variant's intro; two differ by design and the controls hold them to the exact line: RB2's variant is B1(a)'s first half, so its script is the first half of B1a's proof ('by_contra hcon' outside the bullet), and RB3's script names the variant's table (norm_num [B2tableRB3, B2table, ind]). The HOL4 variants are the item's proof word for word, except RC6's G6a_bad (two renamed lines). Part A's items are stated in Lean over any ordered field with the instances at Q and R, in HOL4 over rat (G1(a) also over real); Part B over the reals in both.",
+  "The PREREG proposed the name certs/neuron-allen-4.json and lane4.plan.json for this record; PREREG-4's record took those names first (commit 4d640b9e), so this one is certs/neuron-allen-5.json from corpus/neuron-allen/lane5.plan.json."
+ ],
+ "contract": "instruments/recorder/CONTRACT-v3.md",
+ "replayCommand": "node tools/record-lane-v3.js --check certs/neuron-allen-5.json",
+ "pins": {
+  "corpus/neuron-allen/DATA-PINS.json": "d2aa85ae4cd9830c31c76d10d0d367fae81f6da829a099607d8a35ec9f55328e",
+  "corpus/neuron-allen/LICENSE-DATA.md": "f8ff1643ebf64f282e12e10481bc5c61e1dc9a866eae5d322af30e489c227d89",
+  "corpus/neuron-allen/PREREG-2.md": "6942d8ea658695d46ab6f17411c67c653419bfdda9913c13d17b3acaf8871cc6",
+  "corpus/neuron-allen/PREREG-3.md": "21fe373bfa98019de712b4d859a64ed7cc7476b87560bb3a6094a10078e25191",
+  "corpus/neuron-allen/PREREG.md": "e39918038e4252304c26258c5232488f37df33d15ad8a22032941651c4d8358f",
+  "corpus/neuron-allen/RESULTS-A.jsonl": "d10e7b07bc952deb59a572c86f7904649d6ea4e7d9117bfed588cc0714ba7fea",
+  "corpus/neuron-allen/amendments.json": "eec32dd04e8cab35ac590aef682294ec7c5b0c9b74b59a4261efb2bb1712a022",
+  "corpus/neuron-allen/lane5.plan.json": "aa701ead0cdf067b6cb2331ef216171ebb60bd00ef8b598e107a80c6120d7321",
+  "corpus/neuron-allen/window/HAND-CALC-B.md": "92bb31dab9f2a62f3c59c71401db0c239b8b37d3b84905480af7c1c1f6f297b6",
+  "corpus/neuron-allen/window/HAND-CALC.md": "f47aee1d8d57abd7e60930373c3fb2d38688dd06ecaf167ad264f6492c0c1cec",
+  "corpus/neuron-allen/window/g10/LICENSE-DATA.md": "176fdb78d433135a2020ec44426a3e4d5ad8cb6b41cc40eb4c35b9bd2a96a232",
+  "corpus/neuron-allen/window/g10/impl1/README.md": "c938e55bb5176d7daa9adc4571f53df34194d7fc32ceb25c3a9b88c83d4bdf8c",
+  "corpus/neuron-allen/window/g10/impl1/g10.py": "7d7f847200bc7abaf813dea8e9701859ff14ef9c655cef4e584031ce972645e0",
+  "corpus/neuron-allen/window/g10/impl1/out.json": "b7a339b809b3d52709c813ced5ae8fce31677f8d23084bd5cf8b24e369ef53d9",
+  "corpus/neuron-allen/window/g10/impl2/README.md": "3a461356f2fd9b890b8273f93a3b0f46b15d56c57fa1fa647dad64a0e1de7f0a",
+  "corpus/neuron-allen/window/g10/impl2/g10.mjs": "f63aa4661ee005328f10825d9329e30b94240308927d77cd2154814f8df07274",
+  "corpus/neuron-allen/window/g10/impl2/out.json": "ff915c198c91137ddba295dbbca41203833ea75e59228d0f21541adc04178de4",
+  "corpus/neuron-allen/window/g10/impl2/run.log": "197fcce1be0a49845cd50641cf326a1b5bfacb6358c55312d7d3573623ad96b2",
+  "corpus/neuron-allen/window/toy_check.py": "143ce4b211c5136e1152f3bec8066bab6c0a21abce6bb88dc3af385606a375ec",
+  "corpus/neuron-allen/window/toy_check_b.py": "77b6260e1fff2c869ef570d1416573c5e9a627bd7c3bb094cb851bb8c7f61949",
+  "instruments/neuron-allen/hol4/STATEMENTS.md": "2678d359f7b402d3604d7ce117da591d77952f1a4869a84cb4fb921d763f0ff5",
+  "instruments/neuron-allen/hol4/branch/Holmakefile": "45080b2bac229eb1fed88380988d768021d5be8d3d292a6f00cec3155aa6373a",
+  "instruments/neuron-allen/hol4/branch/branchScript.sml": "231853ff3bd8bef971d4499fa6648b140e80b4e459da2e88e90de0f4e45a5354",
+  "instruments/neuron-allen/hol4/branch/check/SHA256SUMS": "d74f1942da2ba56156b5776eaa9be3c3e0c175bf1c8d6cb160f5004d20a95b8f",
+  "instruments/neuron-allen/hol4/branch/check/attempts/001-stmtcheck-before-proofs.sml": "4b2546bbeaa5d245d2fdf61f12876665b565d8fd365645da555be9d6d7f92119",
+  "instruments/neuron-allen/hol4/branch/check/attempts/001-stmtcheck-before-proofs.txt": "04edb76765e908ef992a947ce569650edcae1f16c9e321c5bdd3dd54139188ec",
+  "instruments/neuron-allen/hol4/branch/check/attempts/002-branch-fail-20261211T004319Z.log": "6c099a4910e61e569ba7d6352de3fe8fe7bfde51fcdb210d0fb36bd219474761",
+  "instruments/neuron-allen/hol4/branch/check/attempts/003-branch-fail-20261211T004335Z.log": "7c9b6d8e744b0315a898f333c4c2f44e590353cbe8ec1d4f9808e006f640b5a9",
+  "instruments/neuron-allen/hol4/branch/check/attempts/004-branch-fail-20261211T004458Z.log": "899083efd20ac36c918cd8ea67b73e53d4de50c574f3e27bb9a3adb0d5a3e302",
+  "instruments/neuron-allen/hol4/branch/check/attempts/005-branch-fail-20261211T004644Z.log": "d354107a332bbd2ae5a66032c45655035ca74ab23e910addcf079193a76655a6",
+  "instruments/neuron-allen/hol4/branch/check/attempts/006-branch-fail-20261211T004705Z.log": "f16afb173aa975cb447ba5f1d9afbaadea10e3fca7d51c63040b9b1314d9bf44",
+  "instruments/neuron-allen/hol4/branch/check/attempts/007-branch-fail-20261211T004726Z.log": "687017903cf7620e93b9fae24e197ec0f05f17da145b6f163f297122dbb16c5a",
+  "instruments/neuron-allen/hol4/branch/check/attempts/008-branch-fail-20261211T004747Z.log": "bd026f3101a2c5f763f1ea167a51efc11d641959523894cbfaf7607addffbc85",
+  "instruments/neuron-allen/hol4/branch/check/attempts/009-branch-fail-20261211T004811Z.log": "4d3e287d1dacecd701d62b880673796830f0889742a39c2d696b25bd24c37a42",
+  "instruments/neuron-allen/hol4/branch/check/attempts/010-branch-fail-20261211T004921Z.log": "4d3e287d1dacecd701d62b880673796830f0889742a39c2d696b25bd24c37a42",
+  "instruments/neuron-allen/hol4/branch/check/attempts/011-branch-fail-20261211T005039Z.log": "dac5ebf87fa2563dd0c5f7a6ce000744fe68ffe1956688813d71338a10784a7c",
+  "instruments/neuron-allen/hol4/branch/check/attempts/012-redrb4-hung-20261211T011601Z.log": "3267f4d697f802f1799bdb1acdb40d7da9689a9ac4aa7c3368a9ff7ca478d576",
+  "instruments/neuron-allen/hol4/branch/check/branch.log": "0f57255402b85824da0480837913e4eeda5a353b3656b6cbe22ef6e7a5643535",
+  "instruments/neuron-allen/hol4/branch/check/build.out": "afdc005bbdbb9d0a70742d39004e24af989c20f1422efdcf917b1d19127e4f1a",
+  "instruments/neuron-allen/hol4/branch/check/hol4-version.txt": "25e3a2ca196d283f50b3eef0ced29541252897b85e662e019a57c39d570e8df8",
+  "instruments/neuron-allen/hol4/branch/check/red-cheat-build.out": "53c7ce84fcca1b994b0e73f6d8a4413195674d1a676e490dd0483ed8c706c698",
+  "instruments/neuron-allen/hol4/branch/check/red-cheat-tagcheck.out": "f84cb81e690c73892df9fee16aab33589fa1347ce7e4b477bb198c6bf99bf262",
+  "instruments/neuron-allen/hol4/branch/check/red-neg-build.out": "5f1688b0dd95bcefc98df98488c7aac808f6774bdada94d609c10983f15495cf",
+  "instruments/neuron-allen/hol4/branch/check/red-neg-tagcheck.out": "9d4e5cc7b228239cbf715d56068e841b89e1068b5012a3ad8884ad433227245f",
+  "instruments/neuron-allen/hol4/branch/check/red-rb1-build.out": "5f86f9a53b319fc71aa73fa25b78dbeea69f1468eb7ee7fa81aa95e11a53d2d7",
+  "instruments/neuron-allen/hol4/branch/check/red-rb2-build.out": "4d7895cc27f3508682f9239dd4359985e017b0473a8e9d7d17c149a492d905c6",
+  "instruments/neuron-allen/hol4/branch/check/red-rb3-build.out": "19e6613108a161ce12c2b2b9d79ef64b0a2356d7ea8d9aa399d516274e50e37c",
+  "instruments/neuron-allen/hol4/branch/check/red-rb4-build.out": "a2d06fb9b16b8b379d454fd26bf6c24c4491aa26c02d8f32dad2a30dfc23f873",
+  "instruments/neuron-allen/hol4/branch/check/red-rb5-build.out": "c75142c42823c8c978dba03f9896b44709198e0eac7d4f3d4060954d000d45d1",
+  "instruments/neuron-allen/hol4/branch/check/red-rb6-build.out": "98cdf785b65e66a8c0a97d00fc05325e4976777a39ef40a997c59af766629379",
+  "instruments/neuron-allen/hol4/branch/check/red-rb7-build.out": "6fd301eb0549e504c85fe5992dcecc54e4ab1520994d93223a7b3d2dee26eeed",
+  "instruments/neuron-allen/hol4/branch/check/red-rb8-build.out": "1eb46ff92d5d4ffac7a3620e58744ce6173b37b97a0a0502584f8dbbd6532e4a",
+  "instruments/neuron-allen/hol4/branch/check/stmtcheck-red.out": "05d674f831cddfac22ea1a34bbfeaf8f57f5c745d99857de87e7934962d50cd0",
+  "instruments/neuron-allen/hol4/branch/check/stmtcheck.out": "ce783bdacd3fb3478f13a6d41735c23ca1b55b34da0e2eba3d2fa5ea0fecf053",
+  "instruments/neuron-allen/hol4/branch/check/summary.txt": "8aafd276d24f728d5f169eed7bfec44d64d0ec2075eff20337cf1ae8caa9d547",
+  "instruments/neuron-allen/hol4/branch/check/tagcheck.out": "468ad3a94a3938aeb25290eebb3d1e350b88fe1ae33ee3016be3f560c7a71cf2",
+  "instruments/neuron-allen/hol4/branch/red/cheat/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/branch/red/cheat/branchredcheatScript.sml": "4724974ba829141cd493a13f29690efabe1c44ce1d8b44e83250e8bfab3aa563",
+  "instruments/neuron-allen/hol4/branch/red/neg/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/branch/red/neg/branchrednegScript.sml": "b9e693ad40089e4998cb0dd8062596e3ded16406401fc289033f4a23f2bbf322",
+  "instruments/neuron-allen/hol4/branch/red/rb1/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/branch/red/rb1/branchredrb1Script.sml": "b5c902f4572e90d6b38ddc380ee05458aa488927620010e50cf0f7b4a34dcdf1",
+  "instruments/neuron-allen/hol4/branch/red/rb2/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/branch/red/rb2/branchredrb2Script.sml": "b1d30c80bad24b7a6a270a6aaf59172bdb9b3d21a8023a5cf085f1771d5e2a55",
+  "instruments/neuron-allen/hol4/branch/red/rb3/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/branch/red/rb3/branchredrb3Script.sml": "0b52708458318c50dae9e744dea3a808998e7d7c187301ffd522934972b5916c",
+  "instruments/neuron-allen/hol4/branch/red/rb4/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/branch/red/rb4/branchredrb4Script.sml": "b05e97899268366b80cc803b80f24cfcdf1319ff9bcbad2a6b396174912cddc3",
+  "instruments/neuron-allen/hol4/branch/red/rb5/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/branch/red/rb5/branchredrb5Script.sml": "44c62bca881327c6e4b83113b45327cea83bd7efe17da013e8e1b17ec65e50de",
+  "instruments/neuron-allen/hol4/branch/red/rb6/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/branch/red/rb6/branchredrb6Script.sml": "508a740ead5b9ae3acbcb09341968ad70d832131b8e0851d826c1efac4fff715",
+  "instruments/neuron-allen/hol4/branch/red/rb7/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/branch/red/rb7/branchredrb7Script.sml": "ca62ff04457d89b68f8e7c35e50a0eb2c1dfd990ca29caddc1b99211a5caf2f1",
+  "instruments/neuron-allen/hol4/branch/red/rb8/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/branch/red/rb8/branchredrb8Script.sml": "0cdefd52fa81bd311526c90b3e2c3191829a729c2528e86e2deb10522a625db0",
+  "instruments/neuron-allen/hol4/branch/run.sh": "b571950c67c56a712d9085aa432393e5eb315c87b24d9954326067cc84f1a1ba",
+  "instruments/neuron-allen/hol4/branch/stmtcheck.sml": "4b2546bbeaa5d245d2fdf61f12876665b565d8fd365645da555be9d6d7f92119",
+  "instruments/neuron-allen/hol4/check/hol4-version.txt": "25e3a2ca196d283f50b3eef0ced29541252897b85e662e019a57c39d570e8df8",
+  "instruments/neuron-allen/hol4/glif1Script.sml": "00e447b6afc264dd85d1c1c962d3728d937e3cc5875ba41b1311b1428ba942d9",
+  "instruments/neuron-allen/hol4/glif1ratScript.sml": "be549e06b8e39640cb11233c4aba8ccfae8657ee92465c79433c2e0ddb85ac99",
+  "instruments/neuron-allen/hol4/net/netScript.sml": "b0a1293edc4ff7bf38c57bcf82d90df6f7e6026aee503538e3e686558f955066",
+  "instruments/neuron-allen/hol4/net/netexpScript.sml": "6d53ec07fc663101c242bed94fe937533137726dcfacdd410a4dbedf395b3aac",
+  "instruments/neuron-allen/hol4/tagcheck.sml": "6eec67b4496187472e747c128ad7b6f0e8d9974d6dd7353f3b80d6686c5aa24e",
+  "instruments/neuron-allen/hol4/window/Holmakefile": "2a5335a86af0c11c1a2826e54c1205bf7c2581457091e5bcf401b0347a77aadb",
+  "instruments/neuron-allen/hol4/window/check/SHA256SUMS": "72fb1a3fc537e78790e10dcbda59afc9e79ac87d40e17e313a5e6791b846ffb8",
+  "instruments/neuron-allen/hol4/window/check/attempts/000-work-started.txt": "55d6dc9d8133f65b46419652b537d23d90d81bea89238caf88d89ccce916ad2e",
+  "instruments/neuron-allen/hol4/window/check/attempts/001-stmtcheck-before-proofs.sml": "d082ec30b03a68c10832156397a8df856dcb9a39b92116b4def95bcc534490f9",
+  "instruments/neuron-allen/hol4/window/check/attempts/001-stmtcheck-before-proofs.txt": "04edb76765e908ef992a947ce569650edcae1f16c9e321c5bdd3dd54139188ec",
+  "instruments/neuron-allen/hol4/window/check/attempts/003-windowreal-fail-20261211T000637Z.log": "d4e6b24b4a6f222eae04a8ee4daca048c9a5b13b5c3a9e9a2b5f1fde3d5058e7",
+  "instruments/neuron-allen/hol4/window/check/attempts/004-windowreal-fail-20261211T000731Z.log": "d4e6b24b4a6f222eae04a8ee4daca048c9a5b13b5c3a9e9a2b5f1fde3d5058e7",
+  "instruments/neuron-allen/hol4/window/check/attempts/005-windowreal-fail-20261211T000741Z.log": "d4e6b24b4a6f222eae04a8ee4daca048c9a5b13b5c3a9e9a2b5f1fde3d5058e7",
+  "instruments/neuron-allen/hol4/window/check/attempts/006-windowreal-fail-20261211T000805Z.log": "007fe770971fbe4556192d9607e66fdff924eb3a0e015577cead356b35413d2b",
+  "instruments/neuron-allen/hol4/window/check/attempts/007-windowreal-fail-20261211T000823Z.log": "bb875cb99a88d64415dd2baa97c91d37d97d13fa89f7ec66e4ba8c50cfb1fb5c",
+  "instruments/neuron-allen/hol4/window/check/attempts/008-windowreal-fail-20261211T000909Z.log": "fc9e29533101a8d530f18a758aa531e52fd49d71586b99cba7449e2b875a3e2f",
+  "instruments/neuron-allen/hol4/window/check/attempts/009-windowreal-fail-20261211T000933Z.log": "5498e08202d3efed8d5709ff1a4a7bb8f16f994acd72f8dfd513bfec557fbc94",
+  "instruments/neuron-allen/hol4/window/check/attempts/010-windowreal-fail-20261211T000959Z.log": "ac82d54ce48988496f78ebff2ef999febc04b642c58c903e4fa1007a071ef59d",
+  "instruments/neuron-allen/hol4/window/check/attempts/011-window-fail-20261211T001232Z.log": "b44dd4eafeee6d5ffa3bb23bcf05fa8cebdc2bcfc4d4130ea188f4186053af5f",
+  "instruments/neuron-allen/hol4/window/check/attempts/012-window-fail-20261211T001726Z.log": "0b01376e2153f9f92d221967c7feb8bfc0ee8e94fc21637e6c28c79e0b5d0f30",
+  "instruments/neuron-allen/hol4/window/check/attempts/012-window-hung-G4b-fs-loop-20261211T001727Z.log": "0b01376e2153f9f92d221967c7feb8bfc0ee8e94fc21637e6c28c79e0b5d0f30",
+  "instruments/neuron-allen/hol4/window/check/attempts/014-window-fail-20261211T001839Z.log": "7222d073b698119a0cb42a47877015e79688c00c81298bf73c6f2a1774eb8597",
+  "instruments/neuron-allen/hol4/window/check/attempts/015-window-fail-20261211T002227Z.log": "8708f68e86a411d2e42a35a0d46c45c6f5c037829d966d7e25515d6b6bf10275",
+  "instruments/neuron-allen/hol4/window/check/attempts/015-window-hung-sched_card-20261211T002229Z.log": "8708f68e86a411d2e42a35a0d46c45c6f5c037829d966d7e25515d6b6bf10275",
+  "instruments/neuron-allen/hol4/window/check/attempts/017-window-fail-20261211T003043Z.log": "20b8db6da9930a448ba58e9d4ce3796922a76dedfb5cd95a1d1e590ac3027cb6",
+  "instruments/neuron-allen/hol4/window/check/attempts/018-window-fail-20261211T003107Z.log": "d941730ac7fa039e92bb28292b78c08dea54a367960ce731adea1ad62aca9f9e",
+  "instruments/neuron-allen/hol4/window/check/attempts/019-windowredneg-fail-20261211T010240Z.log": "e2ca034a56562c5ad3c7152a820b749b714241acf3dbc9eb4123a42a4d7bf072",
+  "instruments/neuron-allen/hol4/window/check/attempts/020-windowredneg-fail-20261211T010302Z.log": "f6753598f5c5d4863614335c3727b5eaa5f8b34c5bb687ec5d1d6d7c8dee2cfb",
+  "instruments/neuron-allen/hol4/window/check/attempts/021-windowredneg-fail-20261211T010317Z.log": "8771324afe2a12092f6bf438caeeef5c17421d71efb159c18c7eafa567825f7b",
+  "instruments/neuron-allen/hol4/window/check/attempts/022-windowredneg-fail-20261211T010332Z.log": "a86547ae88a4d3c3ce804515b0a2b20c46984dbae157fd1dfc187c3a8ce73588",
+  "instruments/neuron-allen/hol4/window/check/attempts/023-windowredneg-fail-20261211T010548Z.log": "f08c59b9c3f9f405a8c17bc5bfb7e93ae78a41386ae8392d382d162eb8d8999e",
+  "instruments/neuron-allen/hol4/window/check/attempts/024-windowredneg-fail-20261211T010611Z.log": "075acc159101d334c709628347c6826dcdca0e15d6d4524b9c03943733a82c5c",
+  "instruments/neuron-allen/hol4/window/check/attempts/025-windowredneg-fail-20261211T010641Z.log": "32d74b773961aa5160c749baeeaa83d39d185c0bb831bf568e4392ce106407de",
+  "instruments/neuron-allen/hol4/window/check/attempts/026-stmtcheck-as-sealed-20261211T010701Z.out": "0c61640c92dfe727fe972e56c626ed26c068389be6f816a8af4c3067760cecea",
+  "instruments/neuron-allen/hol4/window/check/build.out": "262ff56d7d353c437ccef989bfbf167e691eff76dc92aa8a24e77ade7513be74",
+  "instruments/neuron-allen/hol4/window/check/hol4-version.txt": "25e3a2ca196d283f50b3eef0ced29541252897b85e662e019a57c39d570e8df8",
+  "instruments/neuron-allen/hol4/window/check/red-cheat-build.out": "ab997de8e048f4c548cf085827e923ba191f1b00cce510529eacfe367c1f3dd3",
+  "instruments/neuron-allen/hol4/window/check/red-cheat-tagcheck.out": "3106a984a57e846a0b7e5f4c969ab755b1a6cc439d77dc125ffe60936af62687",
+  "instruments/neuron-allen/hol4/window/check/red-neg-build.out": "865c38f2fb2b10469c7e3abe77dbe22e2a02472dd4aac237e844dfae330ee223",
+  "instruments/neuron-allen/hol4/window/check/red-neg-tagcheck.out": "2b81f1e77830834427fe79a84d0d6d31dbf88292df9b40bceccdfd23eec949b6",
+  "instruments/neuron-allen/hol4/window/check/red-rc1-build.out": "f126b109ae43a9acdc2ee457f3c499c6ba83faf52a2149e60913f548eb215ff5",
+  "instruments/neuron-allen/hol4/window/check/red-rc10-build.out": "0d8b51396571b407f8d6b39adf35d4812d469e8a440c4e360fb1b81a35a3142b",
+  "instruments/neuron-allen/hol4/window/check/red-rc3-build.out": "718cebf825caa87c8819ccf3f3a920ad4feba4d3a729b101db5088601f133523",
+  "instruments/neuron-allen/hol4/window/check/red-rc4-build.out": "a7f893dead55abe496b5cc088ccb5c3133f5b835b238d634edc48dcc1b98d14f",
+  "instruments/neuron-allen/hol4/window/check/red-rc5i-build.out": "0f838132a9efa18046d3b76355d88c0985c0de8594607b0ede9fa7df87c1a85f",
+  "instruments/neuron-allen/hol4/window/check/red-rc5ii-build.out": "7d4303f5691d2f6c9c45e5798e6e32458a3c25ad1c72121595570d4970cdb82e",
+  "instruments/neuron-allen/hol4/window/check/red-rc6-build.out": "1a762e7e0706e09a27ad40b1877158679c0517228a126b870a3f76f4a3a979ac",
+  "instruments/neuron-allen/hol4/window/check/stmtcheck-red.out": "b9b6ed517a1f99d749611ec1837b1838e1e0cb28ed75f4f5d99de9fb3222da3b",
+  "instruments/neuron-allen/hol4/window/check/stmtcheck.out": "9aaef98f609450063f87adc20f3158bf2b74dcea7e5573a4bc90f2f257a7d7e2",
+  "instruments/neuron-allen/hol4/window/check/summary.txt": "90ac6e947ca2b0443f33e81b564aa1a164f0b660872985e5820e7b0141d99929",
+  "instruments/neuron-allen/hol4/window/check/tagcheck.out": "080edcbb52d5c80bb8a3c8cdee8af5949e376675f367823a1334732055211c1b",
+  "instruments/neuron-allen/hol4/window/check/window.log": "604149afa07b3c79536e8c7d3a2bb2594b799dccfd253ba6b1ba88c1cc32d00a",
+  "instruments/neuron-allen/hol4/window/check/windowreal.log": "914b4a15765156c6e830ab98e36af50329ba87b4feae9e7fe916dafe85669acc",
+  "instruments/neuron-allen/hol4/window/red/cheat/Holmakefile": "2e3e4cf923e5bb53a2faf1c59733f079eb49f61775b49c91b6d3c5f2987cc6ff",
+  "instruments/neuron-allen/hol4/window/red/cheat/windowredcheatScript.sml": "891ae48842aa9149287856d4df6c8e6a1cbe45367d6bd9fb9f2cbeb4a7cebaa1",
+  "instruments/neuron-allen/hol4/window/red/neg/Holmakefile": "2e3e4cf923e5bb53a2faf1c59733f079eb49f61775b49c91b6d3c5f2987cc6ff",
+  "instruments/neuron-allen/hol4/window/red/neg/windowrednegScript.sml": "71283c1d3076886aea71a78dcd57f6984f80c9434c93cea48843b8cd21cc6889",
+  "instruments/neuron-allen/hol4/window/red/rc1/Holmakefile": "2e3e4cf923e5bb53a2faf1c59733f079eb49f61775b49c91b6d3c5f2987cc6ff",
+  "instruments/neuron-allen/hol4/window/red/rc1/windowredrc1Script.sml": "496ca8e8fffc25bb0bc96370df02f398a6f4d9643096987a14db120d14f84eae",
+  "instruments/neuron-allen/hol4/window/red/rc10/Holmakefile": "2e3e4cf923e5bb53a2faf1c59733f079eb49f61775b49c91b6d3c5f2987cc6ff",
+  "instruments/neuron-allen/hol4/window/red/rc10/windowredrc10Script.sml": "90635f056f54a7519b3b80b8e6c6a9571cebb2eb6c4fdeb618a77031a7c80016",
+  "instruments/neuron-allen/hol4/window/red/rc3/Holmakefile": "2e3e4cf923e5bb53a2faf1c59733f079eb49f61775b49c91b6d3c5f2987cc6ff",
+  "instruments/neuron-allen/hol4/window/red/rc3/windowredrc3Script.sml": "d20f1184eedc9e571a360bb479d76e19592bb1f1a9f3948244ae92c9cd8612cc",
+  "instruments/neuron-allen/hol4/window/red/rc4/Holmakefile": "2e3e4cf923e5bb53a2faf1c59733f079eb49f61775b49c91b6d3c5f2987cc6ff",
+  "instruments/neuron-allen/hol4/window/red/rc4/windowredrc4Script.sml": "17d7a85b969dd078792d87a90a5ddccf64e97bb383c188aa3ee590daba8933d6",
+  "instruments/neuron-allen/hol4/window/red/rc5i/Holmakefile": "2e3e4cf923e5bb53a2faf1c59733f079eb49f61775b49c91b6d3c5f2987cc6ff",
+  "instruments/neuron-allen/hol4/window/red/rc5i/windowredrc5iScript.sml": "e4dbffa16bb95b2fd59fe1c257214cec90737c1945a3c7c49107c5e0377c1ebf",
+  "instruments/neuron-allen/hol4/window/red/rc5ii/Holmakefile": "2e3e4cf923e5bb53a2faf1c59733f079eb49f61775b49c91b6d3c5f2987cc6ff",
+  "instruments/neuron-allen/hol4/window/red/rc5ii/windowredrc5iiScript.sml": "badbf6a20462c307b33ee5ad1ee3f0148d74fc689a2c7e9c418ff9413f536c3b",
+  "instruments/neuron-allen/hol4/window/red/rc6/Holmakefile": "1b02826fc7ed641167c95b3ded802ddbd3ae5a32c4845087e86bb860a863f7e7",
+  "instruments/neuron-allen/hol4/window/red/rc6/windowredrc6Script.sml": "c9e72eb27df2413b306add3ae53f387036faa410f237e85ab9e7c503ee14c5b9",
+  "instruments/neuron-allen/hol4/window/run.sh": "7b5935203e1bdd0dc98266833d5080b206559f18f58538dd87e8ea4ee01b82e7",
+  "instruments/neuron-allen/hol4/window/stmtcheck.sml": "f8e06444bced9782f0ddacae8d11c385af1d2eae0bf0e7a2206e9e6eef946389",
+  "instruments/neuron-allen/hol4/window/windowScript.sml": "3c0cee2585f36709fb154adbe902079e8875329d89fe381826b76b12f7e085a3",
+  "instruments/neuron-allen/hol4/window/windowrealScript.sml": "95b604d1ec8b8729e341a027e9d5767bb7c8f832a78e844ec862e702d247e14f",
+  "instruments/neuron-allen/kcheck/SHA256SUMS": "69cda07608a05eb9d36e1e21c59750659b7fdef36870511785704dd1e113a281",
+  "instruments/neuron-allen/lean/Axioms3.lean": "9fff2bd170b7264c9eb2cdbfdf4d1a547dc4325f973464e859474fc9f3c568ff",
+  "instruments/neuron-allen/lean/Neuron/Branch/Defs.lean": "d3b5542a3d529b85848d75e1674f2e0730f1f689512e4d455885ec0a41399ea3",
+  "instruments/neuron-allen/lean/Neuron/Branch/Items.lean": "0cb864ad30662cd2aceb15c9dbd4fab8c8d4452674820f1ba0e24f39f4fc10dc",
+  "instruments/neuron-allen/lean/Neuron/Branch/Red/Controls.lean": "b80543068f3c7d5637701fe98e2e0ddc1eaa36600394240fba633dcf5d17f2d0",
+  "instruments/neuron-allen/lean/Neuron/Branch/Red/Sorry.lean": "8c0c39100cd27a9efbca67d9c65dff4b948e1725107588cdabdd02ba4e3081c9",
+  "instruments/neuron-allen/lean/Neuron/Discrete.lean": "e559e6c43895353c3b211de81e6a479bbb100071e624f3ad2ad7ea925ae58f31",
+  "instruments/neuron-allen/lean/Neuron/Gate/Interval.lean": "008fa8ed82ee17bfdcfe4669f41a0997085727a941abc0a4d7dbe18e4f5f6925",
+  "instruments/neuron-allen/lean/Neuron/Window/Bracket.lean": "704da971e787e10b34d65cbb1fd07ee445579ce7e45d8a0253229e15f3ed5a38",
+  "instruments/neuron-allen/lean/Neuron/Window/Instances.lean": "24054ccca1d058dc5b3db823253b31a81387cf708418476b5371eb6883568a54",
+  "instruments/neuron-allen/lean/Neuron/Window/Red/Controls.lean": "e15c88e362eb8fc70342c4c01b71dfd74f526c50b12f25c7b4a11b919f9dd660",
+  "instruments/neuron-allen/lean/Neuron/Window/Red/Sorry.lean": "0d0e4af18a469e98e3ac06f71053c1027040db55a09291e7fe2b6cc6c50b532d",
+  "instruments/neuron-allen/lean/Neuron/Window/Schedule.lean": "fd1f98c1db784b5e662b6a0a88fa116d151a29c40a2f17eb58920135089d7b44",
+  "instruments/neuron-allen/lean/Neuron/Window/Threshold.lean": "23bd51054ac6892d927e78fac07449ab9df8fdaa2e8443fd8842c1611fde523a",
+  "instruments/neuron-allen/lean/check3/SHA256SUMS": "f453366cd75350edeaae19981142895e55ac0dcf6002c9e844d5389a8ac93a33",
+  "instruments/neuron-allen/lean/check3/attempts/001-Threshold.out": "e5458b53303d6cb683fe3563adbfdb158f8144a49fa1652e001249de992ae0bc",
+  "instruments/neuron-allen/lean/check3/attempts/002-Schedule.out": "f627793d899a513a0bbcf8cd594420a4be73e1306425ff6c5151e37d2bf03ec2",
+  "instruments/neuron-allen/lean/check3/attempts/003-Schedule.out": "908a950ba2cf87854949d3ea834fba679d8f899a98f78a8e22684ab8ca2fb4fb",
+  "instruments/neuron-allen/lean/check3/attempts/004-Schedule.out": "fd96d005caafbf2b9b99a256674d4950a616d25c5a2e065a52b01c5a1e3265f8",
+  "instruments/neuron-allen/lean/check3/attempts/005-Bracket.out": "5a0014b6fe18d278a175302a95c375a6fb7c39839638636038520496a92e9977",
+  "instruments/neuron-allen/lean/check3/attempts/006-Bracket.out": "eb6ea44449d88ed6f44a3e4a5e02648f29b0391dee79cc977a5e371ecec4ec7b",
+  "instruments/neuron-allen/lean/check3/attempts/007-Instances.out": "23555466a342bb6a78c467b56188df98be27ea3ee15ba1d87cce02b4f67ba34a",
+  "instruments/neuron-allen/lean/check3/attempts/008-scratch_toy.out": "c846427310a8fde5a591d7879900f67f3613cecb26bc6eddbdd8e594db4dec1c",
+  "instruments/neuron-allen/lean/check3/attempts/009-scratch_toy.out": "b4ed64bae62499e613675e0b41a8cdc2f4671eb9afc348eb02a69b5e7533ba40",
+  "instruments/neuron-allen/lean/check3/attempts/010-Controls.out": "baf8d940c59988810e0724ef641ffbf235e5698c0b54bfaa2b1347f234b5c419",
+  "instruments/neuron-allen/lean/check3/attempts/011-Controls.out": "a85228a17dc44f9d8a796cf5691ccf2c688e351daad4f2b47dcdf7ed66737d37",
+  "instruments/neuron-allen/lean/check3/attempts/012-scratch_scripts_A.out": "2daeb280c457bad25f67ee34029ce507c4d2c4f3aa04af0baaff759b9af1d92f",
+  "instruments/neuron-allen/lean/check3/attempts/013-Sorry.out": "c0202d543855324c2cf2b7663dafe234ea1d26936df3595a699f653572e90bfe",
+  "instruments/neuron-allen/lean/check3/attempts/014-Defs.out": "5cc4e0cc332b90934b71836e8678122c9deec71ca89201487fa896be72e421ca",
+  "instruments/neuron-allen/lean/check3/attempts/015-Items.out": "f6c2a84b161f1dba6160cc87144ed0d9f092cf860ffb4b180640a2aa3a0e684c",
+  "instruments/neuron-allen/lean/check3/attempts/016-Items.out": "df630b6a139d756e8362c67a7c78d455085059779fb0debcce418c73177419d3",
+  "instruments/neuron-allen/lean/check3/attempts/017-Items.out": "3dc51af0363fa19860b95d795dfad72900627795a4b429307faec4be12a4ea69",
+  "instruments/neuron-allen/lean/check3/attempts/018-Controls.out": "dac796fa6e3f1b1edaae903bdf0b6b05509c7c9c34dbf098a0cb4b253113988b",
+  "instruments/neuron-allen/lean/check3/attempts/019-Controls.out": "047036a6220e2eabdb788cb84e17c702e730a4e01b1037e00f0e55de95ab0967",
+  "instruments/neuron-allen/lean/check3/attempts/020-scratch_scripts_B.out": "49443b8fdc2c426c886b345005ac1378d80bfe7c2618b1b0ad0dc828f8021b64",
+  "instruments/neuron-allen/lean/check3/attempts/021-Sorry.out": "af794c94ad3c8f51a20d44fda2861e33f4e1c505fd8b5fd757aaaefcdbc9bb70",
+  "instruments/neuron-allen/lean/check3/attempts/scratch_scripts_A.lean": "c256185e55e271a948d8038c9ca0bb9ed234c15b75d6e0d7865e0efa4bc9e1c3",
+  "instruments/neuron-allen/lean/check3/attempts/scratch_scripts_B.lean": "1ec9c483cf2c30a541c581b5579609652907b5ee3a240e30c29e78aa2a8bcc6c",
+  "instruments/neuron-allen/lean/check3/attempts/scratch_toy.lean": "b85ecf6cb928145f35f8e12fa25f4107f013d716061dbaab8a567ec2b238f40f",
+  "instruments/neuron-allen/lean/check3/attempts/tamper-trials.txt": "17243ca82c016ea56f4db957b5ca46634f8f12cb0264a81d8f87a6e3c2c291d3",
+  "instruments/neuron-allen/lean/check3/attempts/trial-nanoda-t.out": "f8b648b3d026d4c9ba5c42a7f8537d5419e37d543067562d38b50fe5b6d2202d",
+  "instruments/neuron-allen/lean/check3/attempts/trial-nanoda-ta.out": "9ac9f57843deddc8ab9d686b37a7910404316b0b3333767cc6c6816ae738be24",
+  "instruments/neuron-allen/lean/check3/attempts/trial-nanoda-tb.out": "a777cba310a09b8dc4a5a2506e907b588f40f0f763697ca1f3b3de80ee781327",
+  "instruments/neuron-allen/lean/check3/attempts/try.sh": "5875ff6d3c5afccb1d3b5dd5e8fe7cbbd6fe194f9655c960facc852df8e7ba4e",
+  "instruments/neuron-allen/lean/check3/attempts/work-started.txt": "f1082583d7885f334957e6b3ae309c126b3ce41295f8859eca5fdfb318819266",
+  "instruments/neuron-allen/lean/check3/axioms.out": "c85d47cb838495db1e89d75d1adba0a307768ac0f56076fb4ba61a3c221d794d",
+  "instruments/neuron-allen/lean/check3/axioms_check.out": "07e34cda527378b72042db8542e2d0a5ecd2f49de892ac0b95347d7d1ededf11",
+  "instruments/neuron-allen/lean/check3/axioms_check.py": "74e415a864973140716a35d2e9e3ed5fe29081e5df931e7fdf3e1bdf54df06cc",
+  "instruments/neuron-allen/lean/check3/build.out": "c0c0833a7c588133d953c5f3769c96bb15b478556bd35dc587676ab94d38a736",
+  "instruments/neuron-allen/lean/check3/decls.txt": "596acffc1cf2be937375e43de93b6bbe48992dc57d548a65478c93eca0edcdcc",
+  "instruments/neuron-allen/lean/check3/finished.txt": "2afeb2d730372f17ff1d86148a49e7d89b365044649a22f1bc55c5e7b97d11ae",
+  "instruments/neuron-allen/lean/check3/leche-neuron3-rb10.out": "f1b7a53b04a1df68f516e477d4dd4bcd0cff86ba7b8eaedbbe97d6713c7c07d1",
+  "instruments/neuron-allen/lean/check3/leche-neuron3-rc8.out": "f1e75f57605350f244590d8c760c9b4297a39a4b784cad1a7ea2b6b3df28ad1f",
+  "instruments/neuron-allen/lean/check3/leche-neuron3.out": "9696a4afca00efa4ece18aa352036e2331b8e241627ffa70388d7530554168e7",
+  "instruments/neuron-allen/lean/check3/nanoda-neuron3-rb10.json": "b523be210e88096511c44e06fcbc30908680dcd5d3e85a585c93c886f48ea1f9",
+  "instruments/neuron-allen/lean/check3/nanoda-neuron3-rb10.out": "889902525ebc6a10cbe56f49f06d7f1301c705d6119d8f985c3699fce84ee75c",
+  "instruments/neuron-allen/lean/check3/nanoda-neuron3-rc8.json": "c627f21aeb11fe4a507b08e6d8c4574c236f62acbc47627cb3ae43aaecfdb99a",
+  "instruments/neuron-allen/lean/check3/nanoda-neuron3-rc8.out": "2f037edaf445a88b11f1b560f2374f4050241d6cb740d7c367e8e36aff20dda9",
+  "instruments/neuron-allen/lean/check3/nanoda-neuron3.json": "d50e76f54bd3032179daf86ab6369e35f0c7197b0fbac5e2bb77d2f05b32ad7a",
+  "instruments/neuron-allen/lean/check3/nanoda-neuron3.out": "28a7a736fc04d5dfcebb2512b8ac6e5ea19cf6c2c46b191c063939c4ae0d3556",
+  "instruments/neuron-allen/lean/check3/rb9-check.out": "1c6d7dbd237b976836925d00acdbc3105f76516498cc5989df9b96f72f862d39",
+  "instruments/neuron-allen/lean/check3/rb9-decls.txt": "6f7f10602603ce02c71dfb2c36efc2fa8b53ad4a92417d817ce0245a703d9be9",
+  "instruments/neuron-allen/lean/check3/rb9-sorry.out": "a5398e21ba9605a51f085490efa4838571a2bbf1be64eefd66852f272f0847ef",
+  "instruments/neuron-allen/lean/check3/rc7-check.out": "daca6a05a2bfaa8b0167b1ea71f02a4f84b7629589761913a3537c58946ad3c8",
+  "instruments/neuron-allen/lean/check3/rc7-decls.txt": "8a9f0538b3c5ca987b1f65ea1041b1e5609f6a94ee0cbdc5f630cfaf5441ca39",
+  "instruments/neuron-allen/lean/check3/rc7-sorry.out": "5836c2742ed536af9ee058bdb54f3770c3ada81aa2ffc012dad108b4b1b940b3",
+  "instruments/neuron-allen/lean/check3/run3.sh": "f0ee16134f2f556e58e17b4a1cd7fcdee2a77abc9559758741561b2336d59f29",
+  "instruments/neuron-allen/lean/check3/started.txt": "ed33fe493ddb287c0e31710bb4131bb4da899624278d16c35f0b97ce537c7b8a",
+  "instruments/neuron-allen/lean/check3/tamper3.py": "c5dba76380cbe92ac3e1b89edf5f2a1c090815b171e0dc171ace330af0201321",
+  "instruments/neuron-allen/lean/check3/tamper3.txt": "b0235841147127e271563614e8840dd1164e0baaf0559636defbca308027fe41",
+  "instruments/neuron-allen/lean/check3/verdict.txt": "40bdc9b130b55f0f56fad172648d34ee7127888e75670f5df8401b1ebd2a8a1d",
+  "instruments/neuron-allen/lean/lake-manifest.json": "2fc660c5280ed4b2c5d6e28baa335d929f4a6aa988993058e0086ed6b778868a",
+  "instruments/neuron-allen/lean/lakefile.toml": "06df9d43e46b802510cbfb232346eb40e11a5a70acaf14695ed7fa56a5c59245",
+  "instruments/neuron-allen/lean/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+  "instruments/neuron-allen/read_a5.py": "b94d1f465a951b5e014a4d79fbdeb87ee94414b62bd523c22843b76c1c8afeeb",
+  "instruments/neuron-allen/read_b5.mjs": "d42a6966a10394f52ce69d138e77d79098eec5d1daae580265c4be9bc4899bdf",
+  "instruments/recorder/CONTRACT-v3.md": "c889ed72c8b6e09784dd06dcaf7568442708242fc87b02c5a450e53ff0ac8c59",
+  "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18",
+  "tools/lib/recorder-v3.js": "8b557832bdc49a9eb91c2383fa76f9002077a9a99938a19070002ed9fe8a8c2f",
+  "tools/record-lane-v3.js": "e25a8a0195772f38ff093756c50fd882606d16228847a87aca02f030dc2bfbfd"
+ }
+}

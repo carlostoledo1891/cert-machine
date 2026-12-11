@@ -1,0 +1,9 @@
+STATEMENT	branch.B4	DIFFERS
+⊢ ∀nb n.
+    1 ≤ nb ∧ n ≤ 2 * nb ⇒
+    ∀x. branched nb n (λj i. 43) (λj. -86 * (&j − 1)) (λj. 39) (λj. 117 / 10)
+          (λj. 1) (1 / 2) x ⇔ par n x
+
+stmtcheck: 1 statements, 1 not as written
+stmtcheck exit=1
+stmtcheck red process exit=1

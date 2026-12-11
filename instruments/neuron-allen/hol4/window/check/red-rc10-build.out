@@ -1,0 +1,27 @@
+Scanning ../../..
+Scanning ../..
+Scanned 3 directories
+Building 1 theory file
+Starting work on windowredrc10Theory
+windowredrc10Theory                                         (5s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** windowredrc10Theory (status 1)
+ <<HOL message: Created theory "windowredrc10">>
+ Proof of 
+ 
+ ∀Sp R L U. (∀x. Sp x ⇔ R < x) ∧ ¬Sp L ∧ Sp U ⇒ L < R ∧ R ≤ U
+ 
+ failed.
+ Tactic failure proving "G7a_old"; heap saved to windowredrc10.G7a_old.dumpedheap.
+ Resume with: bin/hol --holstate=windowredrc10.G7a_old.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/window/red/rc10/.hol/logs/windowredrc10Theory
+--- log windowredrc10Theory
+<<HOL message: Created theory "windowredrc10">>
+Proof of 
+
+∀Sp R L U. (∀x. Sp x ⇔ R < x) ∧ ¬Sp L ∧ Sp U ⇒ L < R ∧ R ≤ U
+
+failed.
+Tactic failure proving "G7a_old"; heap saved to windowredrc10.G7a_old.dumpedheap.
+Resume with: bin/hol --holstate=windowredrc10.G7a_old.dumpedheap
+red rc10 holmake exit=1

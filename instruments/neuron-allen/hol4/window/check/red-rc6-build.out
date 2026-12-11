@@ -1,0 +1,50 @@
+Scanning ../../..
+Scanning ../..
+Scanning ../neg
+Scanned 4 directories
+Building 1 theory file
+Starting work on windowredrc6Theory
+windowredrc6Theory                                          (5s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** windowredrc6Theory (status 1)
+ <<HOL message: Created theory "windowredrc6">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in windowredrc6)>>
+ Proof of 
+ 
+ ∀d p cur N t v acc.
+   q_hyp p ∧ N − t = d ∧ q_run p cur (t + 1) = QLive (q_step p cur v) ⇒
+   SND
+     (SND
+        (WHILE (λ(t,v,S). t < N)
+           (λ(t,v,S).
+              if p.qth < q_step p cur v then (t + p.qncut,0,S ⧺ [t])
+              else (t + 1,q_step p cur v,S)) (t,v,acc))) =
+   acc ⧺
+   MAP (λk. k − 1)
+     (FILTER (λk. q_spike p cur k) (GENLIST (λi. i + (t + 1)) (N − t)))
+ 
+ failed.
+ Tactic failure proving "sdk_inv_bad"; heap saved to windowredrc6.sdk_inv_bad.dumpedheap.
+ Resume with: bin/hol --holstate=windowredrc6.sdk_inv_bad.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/window/red/rc6/.hol/logs/windowredrc6Theory
+--- log windowredrc6Theory
+<<HOL message: Created theory "windowredrc6">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in windowredrc6)>>
+Proof of 
+
+∀d p cur N t v acc.
+  q_hyp p ∧ N − t = d ∧ q_run p cur (t + 1) = QLive (q_step p cur v) ⇒
+  SND
+    (SND
+       (WHILE (λ(t,v,S). t < N)
+          (λ(t,v,S).
+             if p.qth < q_step p cur v then (t + p.qncut,0,S ⧺ [t])
+             else (t + 1,q_step p cur v,S)) (t,v,acc))) =
+  acc ⧺
+  MAP (λk. k − 1)
+    (FILTER (λk. q_spike p cur k) (GENLIST (λi. i + (t + 1)) (N − t)))
+
+failed.
+Tactic failure proving "sdk_inv_bad"; heap saved to windowredrc6.sdk_inv_bad.dumpedheap.
+Resume with: bin/hol --holstate=windowredrc6.sdk_inv_bad.dumpedheap
+red rc6 holmake exit=1

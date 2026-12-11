@@ -1,0 +1,21 @@
+<<HOL message: Created theory "windowredneg">>
+Saved definition ____ "toy_def"
+Saved definition ____ "q_sdk_bad_def"
+Saved theorem _______ "toy_fields"
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in windowredneg)>>
+Saved theorem _______ "toy_hyp"
+Saved theorem _______ "expn12"
+Saved theorem _______ "toy_expn2"
+Saved theorem _______ "toy_first"
+Saved theorem _______ "toy_sched"
+Saved theorem _______ "rc1_witness"
+Saved theorem _______ "rc1_neg"
+Proof of 
+
+q_hyp (toy 2) ∧ q_spike (toy 2) (3 / 4) 2 ∧
+(∀i. i < 2 ⇒ ¬q_spike (toy 2) (3 / 4) i) ∧ q_spike (toy 2) (3 / 4) 6 ∧
+¬∃m. 6 = 2 + m * (2 + 2 + 1)
+
+failed.
+Tactic failure proving "rc3_witness"; heap saved to windowredneg.rc3_witness.dumpedheap.
+Resume with: bin/hol --holstate=windowredneg.rc3_witness.dumpedheap

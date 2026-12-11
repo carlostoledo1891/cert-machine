@@ -1,0 +1,330 @@
+STATEMENT	net.ind_def	as written
+⊢ ∀x. ind x = if x then 1 else 0
+
+STATEMENT	net.D_def	as written
+⊢ ∀b d z. D b d z = if z ≤ b then 0 else exp (-(z − b) / d)
+
+STATEMENT	net.H_def	as written
+⊢ ∀b d g th z. H b d g th z ⇔ g * D b d z ≥ th
+
+STATEMENT	net.dot_def	as written
+⊢ ∀n v x. dot n v x = sum (0,n) (λi. v i * x i)
+
+STATEMENT	branch.par_def	as written
+⊢ (∀x. par 0 x ⇔ F) ∧ ∀n x. par (SUC n) x ⇔ (x n ⇎ par n x)
+
+STATEMENT	branch.tt4_def	as written
+⊢ ∀a b c d x1 x2.
+    tt4 a b c d x1 x2 ⇔
+    if x1 then if x2 then d else c else if x2 then b else a
+
+STATEMENT	branch.bsum_def	as written
+⊢ ∀nb n ws cs bs ds gs x.
+    bsum nb n ws cs bs ds gs x =
+    sum (1,nb) (λj. gs j * D (bs j) (ds j) (dot n (ws j) x + cs j))
+
+STATEMENT	branch.branched_def	as written
+⊢ ∀nb n ws cs bs ds gs th x.
+    branched nb n ws cs bs ds gs th x ⇔
+    bsum nb n ws cs bs ds gs (λi. ind (x i)) ≥ th
+
+STATEMENT	branch.zlo_def	as written
+⊢ ∀n w c lo hi.
+    zlo n w c lo hi =
+    c + sum (0,n) (λi. if 0 ≤ w i then w i * lo i else w i * hi i)
+
+STATEMENT	branch.zhi_def	as written
+⊢ ∀n w c lo hi.
+    zhi n w c lo hi =
+    c + sum (0,n) (λi. if 0 ≤ w i then w i * hi i else w i * lo i)
+
+STATEMENT	branch.Denc_def	as written
+⊢ ∀b d zl zh.
+    Denc b d zl zh =
+    if zh ≤ b then (0,0) else if b < zl then (D b d zh,D b d zl) else (0,1)
+
+STATEMENT	branch.Benc_def	as written
+⊢ ∀g e.
+    Benc g e = if 0 ≤ g then (g * FST e,g * SND e) else (g * SND e,g * FST e)
+
+STATEMENT	branch.SLO_def	as written
+⊢ ∀nb n ws cs bs ds gs lo hi.
+    SLO nb n ws cs bs ds gs lo hi =
+    sum (1,nb)
+      (λj.
+         FST
+           (Benc (gs j)
+              (Denc (bs j) (ds j) (zlo n (ws j) (cs j) lo hi)
+                 (zhi n (ws j) (cs j) lo hi))))
+
+STATEMENT	branch.SHI_def	as written
+⊢ ∀nb n ws cs bs ds gs lo hi.
+    SHI nb n ws cs bs ds gs lo hi =
+    sum (1,nb)
+      (λj.
+         SND
+           (Benc (gs j)
+              (Denc (bs j) (ds j) (zlo n (ws j) (cs j) lo hi)
+                 (zhi n (ws j) (cs j) lo hi))))
+
+STATEMENT	branch.B1a	as written
+⊢ ∀w c J.
+    (∀y z t. y ∈ J ∧ z ∈ J ∧ y ≤ t ∧ t ≤ z ⇒ t ∈ J) ⇒
+    (∃x. dot 3 w (λi. ind (x i)) + c ∈ J ⇎ par 3 x) ∧
+    ∃x. dot 3 w (λi. ind (x i)) + c ∈ J ⇎ ¬par 3 x
+
+STATEMENT	branch.B1b	as written
+⊢ ∀w c b g th d.
+    0 < d ⇒ ∃x. H b d g th (dot 3 w (λi. ind (x i)) + c) ⇎ par 3 x
+
+STATEMENT	branch.B2a	as written
+⊢ (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + 0 * ind x2 + 0) ⇔
+     tt4 F F F F x1 x2) ∧
+  (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + 0 * ind x2 + 43) ⇔
+     tt4 T T T T x1 x2) ∧
+  (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 0 * ind x2 + 0) ⇔
+     tt4 F F T T x1 x2) ∧
+  (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + 43 * ind x2 + 0) ⇔
+     tt4 F T F T x1 x2) ∧
+  (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 0 * ind x2 + 43) ⇔
+     tt4 T T F F x1 x2) ∧
+  (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + -43 * ind x2 + 43) ⇔
+     tt4 T F T F x1 x2) ∧
+  (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 43 * ind x2 + -43) ⇔
+     tt4 F F F T x1 x2) ∧
+  (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 43 * ind x2 + 0) ⇔
+     tt4 F T T F x1 x2) ∧
+  (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 43 * ind x2 + 43) ⇔
+     tt4 T F F T x1 x2) ∧
+  (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + -43 * ind x2 + 43) ⇔
+     tt4 T F F F x1 x2) ∧
+  (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + -43 * ind x2 + 0) ⇔
+     tt4 F F T F x1 x2) ∧
+  (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 43 * ind x2 + 0) ⇔
+     tt4 F T F F x1 x2) ∧
+  (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (3 * ind x1 + 3 * ind x2 + 38) ⇔
+     tt4 F T T T x1 x2) ∧
+  (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (-3 * ind x1 + -3 * ind x2 + 44) ⇔
+     tt4 T T T F x1 x2) ∧
+  (∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (3 * ind x1 + -3 * ind x2 + 41) ⇔
+     tt4 T F T T x1 x2) ∧
+  ∀x1 x2.
+    H 39 (117 / 10) 1 (1 / 2) (-3 * ind x1 + 3 * ind x2 + 41) ⇔
+    tt4 T T F T x1 x2
+
+STATEMENT	branch.B2b	as written
+⊢ (∀x. H 39 (117 / 10) 1 (1 / 2) (0 * ind x + 0) ⇔ F) ∧
+  (∀x. H 39 (117 / 10) 1 (1 / 2) (0 * ind x + 43) ⇔ T) ∧
+  (∀x. H 39 (117 / 10) 1 (1 / 2) (43 * ind x + 0) ⇔ x) ∧
+  ∀x. H 39 (117 / 10) 1 (1 / 2) (-43 * ind x + 43) ⇔ ¬x
+
+STATEMENT	branch.B3	as written
+⊢ ∀n. n = 3 ∨ n = 4 ⇒
+      ∀x. branched 2 n (λj i. 43) (λj. if j = 1 then 0 else -86) (λj. 39)
+            (λj. 117 / 10) (λj. 1) (1 / 2) x ⇔ par n x
+
+STATEMENT	branch.B4	as written
+⊢ ∀nb n.
+    1 ≤ nb ∧ n ≤ 2 * nb ⇒
+    ∀x. branched nb n (λj i. 43) (λj. -86 * (&j − 1)) (λj. 39) (λj. 117 / 10)
+          (λj. 1) (1 / 2) x ⇔ par n x
+
+STATEMENT	branch.B5a	as written
+⊢ ∀n w c lo hi x.
+    (∀i. i < n ⇒ lo i ≤ hi i) ∧ (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+    zlo n w c lo hi ≤ dot n w x + c ∧ dot n w x + c ≤ zhi n w c lo hi
+
+STATEMENT	branch.B5b	as written
+⊢ ∀b d zl zh z.
+    0 < d ∧ zl ≤ zh ∧ zl ≤ z ∧ z ≤ zh ⇒
+    FST (Denc b d zl zh) ≤ D b d z ∧ D b d z ≤ SND (Denc b d zl zh)
+
+STATEMENT	branch.B5c	as written
+⊢ ∀nb n ws cs bs ds gs lo hi x.
+    (∀j. 1 ≤ j ∧ j ≤ nb ⇒ 0 < ds j) ∧ (∀i. i < n ⇒ lo i ≤ hi i) ∧
+    (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+    SLO nb n ws cs bs ds gs lo hi ≤ bsum nb n ws cs bs ds gs x ∧
+    bsum nb n ws cs bs ds gs x ≤ SHI nb n ws cs bs ds gs lo hi
+
+STATEMENT	branch.B5d	as written
+⊢ ∀nb n ws cs bs ds gs th lo hi.
+    (∀j. 1 ≤ j ∧ j ≤ nb ⇒ 0 < ds j) ∧ (∀i. i < n ⇒ lo i ≤ hi i) ⇒
+    (th ≤ SLO nb n ws cs bs ds gs lo hi ⇒
+     ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+         bsum nb n ws cs bs ds gs x ≥ th) ∧
+    (SHI nb n ws cs bs ds gs lo hi < th ⇒
+     ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+         ¬(bsum nb n ws cs bs ds gs x ≥ th)) ∧
+    ∀L U.
+      L ≤ SLO nb n ws cs bs ds gs lo hi ∧ SHI nb n ws cs bs ds gs lo hi ≤ U ⇒
+      (∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+           L ≤ bsum nb n ws cs bs ds gs x ∧ bsum nb n ws cs bs ds gs x ≤ U) ∧
+      (th ≤ L ⇒
+       ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+           bsum nb n ws cs bs ds gs x ≥ th) ∧
+      (U < th ⇒
+       ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+           ¬(bsum nb n ws cs bs ds gs x ≥ th))
+
+STATEMENT	branch.B5e	as written
+⊢ (∀x. (∀i. i < 1 ⇒ 0 ≤ x i ∧ x i ≤ 1) ⇒
+       bsum 2 1 (λj i. if j = 1 then 1 else -1) (λj. 0)
+         (λj. if j = 1 then -1 else -2) (λj. 1) (λj. 1) x ≥ 2 / 5) ∧
+  SLO 2 1 (λj i. if j = 1 then 1 else -1) (λj. 0)
+    (λj. if j = 1 then -1 else -2) (λj. 1) (λj. 1) (λi. 0) (λi. 1) < 2 / 5 ∧
+  2 / 5 ≤
+  SHI 2 1 (λj i. if j = 1 then 1 else -1) (λj. 0)
+    (λj. if j = 1 then -1 else -2) (λj. 1) (λj. 1) (λi. 0) (λi. 1) ∧
+  SLO 2 1 (λj i. if j = 1 then 1 else -1) (λj. 0)
+    (λj. if j = 1 then -1 else -2) (λj. 1) (λj. 1) (λi. 0) (λi. 1) =
+  2 * exp (-2) ∧
+  SHI 2 1 (λj i. if j = 1 then 1 else -1) (λj. 0)
+    (λj. if j = 1 then -1 else -2) (λj. 1) (λj. 1) (λi. 0) (λi. 1) =
+  2 * exp (-1)
+
+STATEMENT	branchredneg.rb1_witness	as written
+⊢ ∀x. H 39 (117 / 10) 1 (1 / 2) (dot 2 (λi. 43) (λi. ind (x i)) + 0) ⇔
+      par 2 x
+
+STATEMENT	branchredneg.rb1_neg	as written
+⊢ ¬∀w c b g th d.
+    0 < d ⇒ ∃x. H b d g th (dot 2 w (λi. ind (x i)) + c) ⇎ par 2 x
+
+STATEMENT	branchredneg.rb2_witness	as written
+⊢ ∀x. dot 3 (λi. 1) (λi. ind (x i)) + 0 ∈ {1; 3} ⇔ par 3 x
+
+STATEMENT	branchredneg.rb2_neg	as written
+⊢ ¬∀w c J.
+    (∃x. dot 3 w (λi. ind (x i)) + c ∈ J ⇎ par 3 x) ∧
+    ∃x. dot 3 w (λi. ind (x i)) + c ∈ J ⇎ ¬par 3 x
+
+STATEMENT	branchredneg.rb3_witness	as written
+⊢ H 39 (117 / 10) 1 (1 / 2) (3 * ind T + 3 * ind T + 44) ⇎ tt4 F T T T T T
+
+STATEMENT	branchredneg.rb3_neg	as written
+⊢ ¬((∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + 0 * ind x2 + 0) ⇔
+      tt4 F F F F x1 x2) ∧
+   (∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + 0 * ind x2 + 43) ⇔
+      tt4 T T T T x1 x2) ∧
+   (∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 0 * ind x2 + 0) ⇔
+      tt4 F F T T x1 x2) ∧
+   (∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + 43 * ind x2 + 0) ⇔
+      tt4 F T F T x1 x2) ∧
+   (∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 0 * ind x2 + 43) ⇔
+      tt4 T T F F x1 x2) ∧
+   (∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (0 * ind x1 + -43 * ind x2 + 43) ⇔
+      tt4 T F T F x1 x2) ∧
+   (∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 43 * ind x2 + -43) ⇔
+      tt4 F F F T x1 x2) ∧
+   (∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + 43 * ind x2 + 0) ⇔
+      tt4 F T T F x1 x2) ∧
+   (∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 43 * ind x2 + 43) ⇔
+      tt4 T F F T x1 x2) ∧
+   (∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + -43 * ind x2 + 43) ⇔
+      tt4 T F F F x1 x2) ∧
+   (∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (43 * ind x1 + -43 * ind x2 + 0) ⇔
+      tt4 F F T F x1 x2) ∧
+   (∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (-43 * ind x1 + 43 * ind x2 + 0) ⇔
+      tt4 F T F F x1 x2) ∧
+   (∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (3 * ind x1 + 3 * ind x2 + 44) ⇔
+      tt4 F T T T x1 x2) ∧
+   (∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (-3 * ind x1 + -3 * ind x2 + 44) ⇔
+      tt4 T T T F x1 x2) ∧
+   (∀x1 x2.
+      H 39 (117 / 10) 1 (1 / 2) (3 * ind x1 + -3 * ind x2 + 41) ⇔
+      tt4 T F T T x1 x2) ∧
+   ∀x1 x2.
+     H 39 (117 / 10) 1 (1 / 2) (-3 * ind x1 + 3 * ind x2 + 41) ⇔
+     tt4 T T F T x1 x2)
+
+STATEMENT	branchredneg.rb4_witness	as written
+⊢ branched 1 3 (λj i. 43) (λj. -86 * (&j − 1)) (λj. 39) (λj. 117 / 10)
+    (λj. 1) (1 / 2) (λi. T) ⇎ par 3 (λi. T)
+
+STATEMENT	branchredneg.rb4_neg	as written
+⊢ ¬∀nb n.
+    1 ≤ nb ∧ n ≤ 2 * nb + 1 ⇒
+    ∀x. branched nb n (λj i. 43) (λj. -86 * (&j − 1)) (λj. 39) (λj. 117 / 10)
+          (λj. 1) (1 / 2) x ⇔ par n x
+
+STATEMENT	branchredneg.rb5_witness	as written
+⊢ branched 2 3 (λj i. 43) (λj. if j = 1 then 0 else -43) (λj. 39)
+    (λj. 117 / 10) (λj. 1) (1 / 2) (λi. i < 2) ⇎ par 3 (λi. i < 2)
+
+STATEMENT	branchredneg.rb5_neg	as written
+⊢ ¬∀n. n = 3 ∨ n = 4 ⇒
+      ∀x. branched 2 n (λj i. 43) (λj. if j = 1 then 0 else -43) (λj. 39)
+            (λj. 117 / 10) (λj. 1) (1 / 2) x ⇔ par n x
+
+STATEMENT	branchredneg.rb6_witness	as written
+⊢ ¬(D 0 1 (1 / 2) ≤ D 0 1 (-1))
+
+STATEMENT	branchredneg.rb6_neg	as written
+⊢ ¬∀b d zl zh z.
+    0 < d ∧ zl ≤ zh ∧ zl ≤ z ∧ z ≤ zh ⇒
+    D b d zh ≤ D b d z ∧ D b d z ≤ D b d zl
+
+STATEMENT	branchredneg.rb7_witness	as written
+⊢ ¬(dot 1 (λi. -1) (λi. 0) + 0 ≤ dot 1 (λi. -1) (λi. 1) + 0)
+
+STATEMENT	branchredneg.rb7_neg	as written
+⊢ ¬∀n w c lo hi x.
+    (∀i. i < n ⇒ lo i ≤ hi i) ∧ (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+    dot n w lo + c ≤ dot n w x + c ∧ dot n w x + c ≤ dot n w hi + c
+
+STATEMENT	branchredneg.rb8_witness	as written
+⊢ SHI 1 1 (λj i. 0) (λj. 0) (λj. 0) (λj. 1) (λj. 1) (λi. 0) (λi. 0) ≤ 0 ∧
+  bsum 1 1 (λj i. 0) (λj. 0) (λj. 0) (λj. 1) (λj. 1) (λi. 0) ≥ 0
+
+STATEMENT	branchredneg.rb8_neg	as written
+⊢ ¬∀nb n ws cs bs ds gs th lo hi.
+    (∀j. 1 ≤ j ∧ j ≤ nb ⇒ 0 < ds j) ∧ (∀i. i < n ⇒ lo i ≤ hi i) ⇒
+    (th ≤ SLO nb n ws cs bs ds gs lo hi ⇒
+     ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+         bsum nb n ws cs bs ds gs x ≥ th) ∧
+    (SHI nb n ws cs bs ds gs lo hi ≤ th ⇒
+     ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+         ¬(bsum nb n ws cs bs ds gs x ≥ th)) ∧
+    ∀L U.
+      L ≤ SLO nb n ws cs bs ds gs lo hi ∧ SHI nb n ws cs bs ds gs lo hi ≤ U ⇒
+      (∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+           L ≤ bsum nb n ws cs bs ds gs x ∧ bsum nb n ws cs bs ds gs x ≤ U) ∧
+      (th ≤ L ⇒
+       ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+           bsum nb n ws cs bs ds gs x ≥ th) ∧
+      (U ≤ th ⇒
+       ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+           ¬(bsum nb n ws cs bs ds gs x ≥ th))
+
+stmtcheck: 41 statements, 0 not as written
+stmtcheck exit=0
+stmtcheck process exit=0

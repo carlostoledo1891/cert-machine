@@ -1,0 +1,63 @@
+Scanning ../../../net
+Scanning ../..
+Scanned 3 directories
+Building 1 theory file
+Starting work on branchredrb8Theory
+branchredrb8Theory                                          (5s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** branchredrb8Theory (status 1)
+ <<HOL message: Created theory "branchredrb8">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in branchredrb8)>>
+ Proof of 
+ 
+ ∀nb n ws cs bs ds gs th lo hi.
+   (∀j. 1 ≤ j ∧ j ≤ nb ⇒ 0 < ds j) ∧ (∀i. i < n ⇒ lo i ≤ hi i) ⇒
+   (th ≤ SLO nb n ws cs bs ds gs lo hi ⇒
+    ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+        bsum nb n ws cs bs ds gs x ≥ th) ∧
+   (SHI nb n ws cs bs ds gs lo hi ≤ th ⇒
+    ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+        ¬(bsum nb n ws cs bs ds gs x ≥ th)) ∧
+   ∀L U.
+     L ≤ SLO nb n ws cs bs ds gs lo hi ∧ SHI nb n ws cs bs ds gs lo hi ≤ U ⇒
+     (∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+          L ≤ bsum nb n ws cs bs ds gs x ∧ bsum nb n ws cs bs ds gs x ≤ U) ∧
+     (th ≤ L ⇒
+      ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+          bsum nb n ws cs bs ds gs x ≥ th) ∧
+     (U ≤ th ⇒
+      ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+          ¬(bsum nb n ws cs bs ds gs x ≥ th))
+ 
+ failed.
+ Tactic failure proving "B5d_le"; heap saved to branchredrb8.B5d_le.dumpedheap.
+ Resume with: bin/hol --holstate=branchredrb8.B5d_le.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/branch/red/rb8/.hol/logs/branchredrb8Theory
+--- log branchredrb8Theory
+<<HOL message: Created theory "branchredrb8">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in branchredrb8)>>
+Proof of 
+
+∀nb n ws cs bs ds gs th lo hi.
+  (∀j. 1 ≤ j ∧ j ≤ nb ⇒ 0 < ds j) ∧ (∀i. i < n ⇒ lo i ≤ hi i) ⇒
+  (th ≤ SLO nb n ws cs bs ds gs lo hi ⇒
+   ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+       bsum nb n ws cs bs ds gs x ≥ th) ∧
+  (SHI nb n ws cs bs ds gs lo hi ≤ th ⇒
+   ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+       ¬(bsum nb n ws cs bs ds gs x ≥ th)) ∧
+  ∀L U.
+    L ≤ SLO nb n ws cs bs ds gs lo hi ∧ SHI nb n ws cs bs ds gs lo hi ≤ U ⇒
+    (∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+         L ≤ bsum nb n ws cs bs ds gs x ∧ bsum nb n ws cs bs ds gs x ≤ U) ∧
+    (th ≤ L ⇒
+     ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+         bsum nb n ws cs bs ds gs x ≥ th) ∧
+    (U ≤ th ⇒
+     ∀x. (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+         ¬(bsum nb n ws cs bs ds gs x ≥ th))
+
+failed.
+Tactic failure proving "B5d_le"; heap saved to branchredrb8.B5d_le.dumpedheap.
+Resume with: bin/hol --holstate=branchredrb8.B5d_le.dumpedheap
+red rb8 holmake exit=1

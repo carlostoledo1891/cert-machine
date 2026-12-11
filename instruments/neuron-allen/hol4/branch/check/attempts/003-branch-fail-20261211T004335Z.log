@@ -1,0 +1,30 @@
+<<HOL message: Created theory "branch">>
+Saved theorem _______ "par_compute"
+Saved definition ____ "par_def"
+Saved definition ____ "tt4_def"
+Saved definition ____ "bsum_def"
+Saved definition ____ "branched_def"
+Saved definition ____ "zlo_def"
+Saved definition ____ "zhi_def"
+Saved definition ____ "Denc_def"
+Saved definition ____ "Benc_def"
+Saved definition ____ "SLO_def"
+Saved definition ____ "SHI_def"
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in branch)>>
+Saved theorem _______ "sum3"
+Saved theorem _______ "dot3"
+Saved theorem _______ "par3"
+Saved theorem _______ "D_anti"
+Saved theorem _______ "D_le1"
+Saved theorem _______ "core0"
+Saved theorem _______ "core"
+Proof of 
+
+∀w c J.
+  (∀y z t. y ∈ J ∧ z ∈ J ∧ y ≤ t ∧ t ≤ z ⇒ t ∈ J) ⇒
+  (∃x. dot 3 w (λi. ind (x i)) + c ∈ J ⇎ par 3 x) ∧
+  ∃x. dot 3 w (λi. ind (x i)) + c ∈ J ⇎ ¬par 3 x
+
+failed.
+Tactic failure proving "B1a"; heap saved to branch.B1a.dumpedheap.
+Resume with: bin/hol --holstate=branch.B1a.dumpedheap

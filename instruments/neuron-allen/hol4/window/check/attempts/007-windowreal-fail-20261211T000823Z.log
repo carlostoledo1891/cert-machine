@@ -1,0 +1,35 @@
+<<HOL message: Created theory "windowreal">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in windowreal)>>
+Saved theorem _______ "wr_hyp_facts"
+Saved theorem _______ "wr_pow_lt1"
+Saved theorem _______ "wr_pow_anti"
+Saved theorem _______ "wr_pow_suc_lt"
+Saved theorem _______ "wr_run_closed"
+3 basis elements and 0 critical pairs
+Generating HOL version of proof
+3 basis elements and 0 critical pairs
+Generating HOL version of proof
+4 basis elements and 1 critical pairs
+4 basis elements and 0 critical pairs
+Generating HOL version of proof
+5 basis elements and 2 critical pairs
+5 basis elements and 1 critical pairs
+5 basis elements and 0 critical pairs
+Generating HOL version of proof
+Saved theorem _______ "wr_free_diff"
+Saved theorem _______ "wr_free_step_le"
+Saved theorem _______ "wr_free_step_lt"
+Saved theorem _______ "wr_free_mono"
+Saved theorem _______ "wr_free_gt"
+Saved theorem _______ "wr_window"
+Saved theorem _______ "wr_window_mul"
+Proof of 
+
+∀p cur N.
+  glif_hyp p ∧ 1 ≤ N ∧
+  cur = p.th * p.Gm / (1 − (1 − p.dt * p.Gm / p.Cm) pow N) ⇒
+  ¬(∃k. k ≤ N ∧ glif_spike p cur k) ∧ glif_spike p cur (N + 1)
+
+failed.
+Tactic failure proving "wr_boundary"; heap saved to windowreal.wr_boundary.dumpedheap.
+Resume with: bin/hol --holstate=windowreal.wr_boundary.dumpedheap

@@ -1,0 +1,27 @@
+started 2026-12-11T01:18:29Z
+build branch (B1-B5)	exit=0	expected=0	as-expected
+tagcheck branch	exit=0	expected=0	as-expected
+stmtcheck (items, witnesses, negations, definitions)	exit=0	expected=0	as-expected
+RB10 stmtcheck red (B4 with n <= 2B + 1 must read DIFFERS)	exit=1	expected=1	as-expected
+RB1-RB8 negations: build red/neg	exit=0	expected=0	as-expected
+RB1-RB8 negations: tagcheck red/neg	exit=0	expected=0	as-expected
+RB1 build red/rb1 (B1b proof on 2-bit parity)	exit=1	expected=nonzero	as-expected
+RB1 red/rb1 fails at the proof of B1b_2bit	exit=0	expected=0	as-expected
+RB2 build red/rb2 (B1a proof without convexity)	exit=1	expected=nonzero	as-expected
+RB2 red/rb2 fails at the proof of B1a_noconv	exit=0	expected=0	as-expected
+RB3 build red/rb3 (B2a proof with OR as (3, 3, 44))	exit=1	expected=nonzero	as-expected
+RB3 red/rb3 fails at the proof of B2a_or44	exit=0	expected=0	as-expected
+RB4 build red/rb4 (B4 proof on n <= 2B + 1)	exit=1	expected=nonzero	as-expected
+RB4 red/rb4 fails at the proof of B4_plus1	exit=0	expected=0	as-expected
+RB5 build red/rb5 (B3 proof with c2 = -43)	exit=1	expected=nonzero	as-expected
+RB5 red/rb5 fails at the proof of B3_43	exit=0	expected=0	as-expected
+RB6 build red/rb6 (B5b proof, D decreasing everywhere)	exit=1	expected=nonzero	as-expected
+RB6 red/rb6 fails at the proof of B5b_naive	exit=0	expected=0	as-expected
+RB7 build red/rb7 (B5a proof without the sign split)	exit=1	expected=nonzero	as-expected
+RB7 red/rb7 fails at the proof of B5a_nosign	exit=0	expected=0	as-expected
+RB8 build red/rb8 (B5d proof with SHI <= theta)	exit=1	expected=nonzero	as-expected
+RB8 red/rb8 fails at the proof of B5d_le	exit=0	expected=0	as-expected
+RB9 build red/cheat	exit=0	expected=0	as-expected
+RB9 tagcheck red/cheat (must catch the cheat)	exit=1	expected=1	as-expected
+finished 2026-12-11T01:22:42Z
+run exit=0

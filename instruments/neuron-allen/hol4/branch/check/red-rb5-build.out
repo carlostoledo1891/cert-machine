@@ -1,0 +1,33 @@
+Scanning ../../../net
+Scanning ../..
+Scanned 3 directories
+Building 1 theory file
+Starting work on branchredrb5Theory
+branchredrb5Theory                                          (5s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** branchredrb5Theory (status 1)
+ <<HOL message: Created theory "branchredrb5">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in branchredrb5)>>
+ Proof of 
+ 
+ ∀n. n = 3 ∨ n = 4 ⇒
+     ∀x. branched 2 n (λj i. 43) (λj. if j = 1 then 0 else -43) (λj. 39)
+           (λj. 117 / 10) (λj. 1) (1 / 2) x ⇔ par n x
+ 
+ failed.
+ Tactic failure proving "B3_43"; heap saved to branchredrb5.B3_43.dumpedheap.
+ Resume with: bin/hol --holstate=branchredrb5.B3_43.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/branch/red/rb5/.hol/logs/branchredrb5Theory
+--- log branchredrb5Theory
+<<HOL message: Created theory "branchredrb5">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in branchredrb5)>>
+Proof of 
+
+∀n. n = 3 ∨ n = 4 ⇒
+    ∀x. branched 2 n (λj i. 43) (λj. if j = 1 then 0 else -43) (λj. 39)
+          (λj. 117 / 10) (λj. 1) (1 / 2) x ⇔ par n x
+
+failed.
+Tactic failure proving "B3_43"; heap saved to branchredrb5.B3_43.dumpedheap.
+Resume with: bin/hol --holstate=branchredrb5.B3_43.dumpedheap
+red rb5 holmake exit=1

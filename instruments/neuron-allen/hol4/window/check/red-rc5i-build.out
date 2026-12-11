@@ -1,0 +1,31 @@
+Scanning ../../..
+Scanning ../..
+Scanned 3 directories
+Building 1 theory file
+Starting work on windowredrc5iTheory
+windowredrc5iTheory                                         (5s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** windowredrc5iTheory (status 1)
+ <<HOL message: Created theory "windowredrc5i">>
+ Proof of 
+ 
+ ∀p cur k0 N.
+   q_hyp p ∧ q_spike p cur k0 ∧ (∀i. i < k0 ⇒ ¬q_spike p cur i) ⇒
+   qcount p cur N = if N < k0 then 0 else 1 + (N − k0) DIV (p.qncut + k0 + 1)
+ 
+ failed.
+ Tactic failure proving "G5a_plus1"; heap saved to windowredrc5i.G5a_plus1.dumpedheap.
+ Resume with: bin/hol --holstate=windowredrc5i.G5a_plus1.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/window/red/rc5i/.hol/logs/windowredrc5iTheory
+--- log windowredrc5iTheory
+<<HOL message: Created theory "windowredrc5i">>
+Proof of 
+
+∀p cur k0 N.
+  q_hyp p ∧ q_spike p cur k0 ∧ (∀i. i < k0 ⇒ ¬q_spike p cur i) ⇒
+  qcount p cur N = if N < k0 then 0 else 1 + (N − k0) DIV (p.qncut + k0 + 1)
+
+failed.
+Tactic failure proving "G5a_plus1"; heap saved to windowredrc5i.G5a_plus1.dumpedheap.
+Resume with: bin/hol --holstate=windowredrc5i.G5a_plus1.dumpedheap
+red rc5i holmake exit=1

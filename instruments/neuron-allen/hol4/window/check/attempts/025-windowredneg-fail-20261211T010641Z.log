@@ -1,0 +1,31 @@
+<<HOL message: Created theory "windowredneg">>
+Saved definition ____ "toy_def"
+Saved definition ____ "q_sdk_bad_def"
+Saved theorem _______ "toy_fields"
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in windowredneg)>>
+Saved theorem _______ "toy_hyp"
+Saved theorem _______ "expn12"
+Saved theorem _______ "toy_expn2"
+Saved theorem _______ "toy_first"
+Saved theorem _______ "toy_sched"
+Saved theorem _______ "rc1_witness"
+Saved theorem _______ "rc1_neg"
+Saved theorem _______ "rc3_witness"
+Saved theorem _______ "rc3_neg"
+Saved theorem _______ "rc4_witness"
+Saved theorem _______ "rc4_neg"
+Saved theorem _______ "toy_count"
+Saved theorem _______ "rc5i_witness"
+Proof of 
+
+¬∀p cur K N.
+  q_hyp p ∧ q_spike p cur K ∧ (∀i. i < K ⇒ ¬q_spike p cur i) ⇒
+  qcount p cur N = if N < K then 0 else 1 + (N − K) DIV (p.qncut + K + 1)
+
+failed.
+First unsolved sub-goal is
+
+2 ≠ 1
+
+Tactic failure proving "rc5i_neg"; heap saved to windowredneg.rc5i_neg.dumpedheap.
+Resume with: bin/hol --holstate=windowredneg.rc5i_neg.dumpedheap

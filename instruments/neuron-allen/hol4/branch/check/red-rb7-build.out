@@ -1,0 +1,33 @@
+Scanning ../../../net
+Scanning ../..
+Scanned 3 directories
+Building 1 theory file
+Starting work on branchredrb7Theory
+branchredrb7Theory                                          (5s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** branchredrb7Theory (status 1)
+ <<HOL message: Created theory "branchredrb7">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in branchredrb7)>>
+ Proof of 
+ 
+ ∀n w c lo hi x.
+   (∀i. i < n ⇒ lo i ≤ hi i) ∧ (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+   dot n w lo + c ≤ dot n w x + c ∧ dot n w x + c ≤ dot n w hi + c
+ 
+ failed.
+ Tactic failure proving "B5a_nosign"; heap saved to branchredrb7.B5a_nosign.dumpedheap.
+ Resume with: bin/hol --holstate=branchredrb7.B5a_nosign.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/branch/red/rb7/.hol/logs/branchredrb7Theory
+--- log branchredrb7Theory
+<<HOL message: Created theory "branchredrb7">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in branchredrb7)>>
+Proof of 
+
+∀n w c lo hi x.
+  (∀i. i < n ⇒ lo i ≤ hi i) ∧ (∀i. i < n ⇒ lo i ≤ x i ∧ x i ≤ hi i) ⇒
+  dot n w lo + c ≤ dot n w x + c ∧ dot n w x + c ≤ dot n w hi + c
+
+failed.
+Tactic failure proving "B5a_nosign"; heap saved to branchredrb7.B5a_nosign.dumpedheap.
+Resume with: bin/hol --holstate=branchredrb7.B5a_nosign.dumpedheap
+red rb7 holmake exit=1

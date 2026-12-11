@@ -1,0 +1,9 @@
+STATEMENT	window.G2a	DIFFERS
+⊢ ∀p cur N.
+    q_hyp p ∧ 1 ≤ N ⇒
+    ((∃k. k ≤ N ∧ q_spike p cur k) ⇔
+     p.qth * p.qGm / (1 − rat_expn (qdecay p) N) < cur)
+
+stmtcheck: 1 statements, 1 not as written
+stmtcheck exit=1
+stmtcheck red process exit=1

@@ -1,0 +1,29 @@
+Scanning ../../../net
+Scanning ../..
+Scanned 3 directories
+Building 1 theory file
+Starting work on branchredrb1Theory
+branchredrb1Theory                                          (5s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** branchredrb1Theory (status 1)
+ <<HOL message: Created theory "branchredrb1">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in branchredrb1)>>
+ Proof of 
+ 
+ ∀w c b g th d. 0 < d ⇒ ∃x. H b d g th (dot 2 w (λi. ind (x i)) + c) ⇎ par 2 x
+ 
+ failed.
+ Tactic failure proving "B1b_2bit"; heap saved to branchredrb1.B1b_2bit.dumpedheap.
+ Resume with: bin/hol --holstate=branchredrb1.B1b_2bit.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/branch/red/rb1/.hol/logs/branchredrb1Theory
+--- log branchredrb1Theory
+<<HOL message: Created theory "branchredrb1">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in branchredrb1)>>
+Proof of 
+
+∀w c b g th d. 0 < d ⇒ ∃x. H b d g th (dot 2 w (λi. ind (x i)) + c) ⇎ par 2 x
+
+failed.
+Tactic failure proving "B1b_2bit"; heap saved to branchredrb1.B1b_2bit.dumpedheap.
+Resume with: bin/hol --holstate=branchredrb1.B1b_2bit.dumpedheap
+red rb1 holmake exit=1
