@@ -1,0 +1,38 @@
+{
+ "format": "circ-data/1",
+ "id": "XOR-2_r3-8_s1690685690",
+ "arm": "XOR",
+ "n": 2,
+ "r_train": "3/8",
+ "seed": 1690685690,
+ "M": 256,
+ "samples": 1024,
+ "vertices": [
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   1,
+   1
+  ]
+ ],
+ "targets": [
+  0,
+  1,
+  1,
+  0
+ ],
+ "layout": "float32 little-endian, row-major, samples x n; grouped by vertex in the order of 'vertices', M each",
+ "generator": "numpy 2.5.5 PCG64(SeedSequence([seed, arm_code, n, num, den])), arm_code 1; uniform(-r, r) per vertex in float64, then float32(b + u)",
+ "f32_sha256": "dc067c533334ec2e8390de5878dc48003111e874213d636cde5f203fc7bc9c4b",
+ "f32_bytes": 8192
+}

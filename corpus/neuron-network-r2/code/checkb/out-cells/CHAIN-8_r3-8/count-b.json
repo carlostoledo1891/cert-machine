@@ -1,0 +1,49 @@
+{
+ "cell": "CHAIN-8_r3-8",
+ "side_a_attempt": "attempt-1",
+ "r": "3/8",
+ "N": 100,
+ "counts": {
+  "CERTIFIED": 0,
+  "REFUTED": 100,
+  "NO CIRCUIT": 0,
+  "REFUSED (resources)": 0,
+  "REFUSED (control)": 0,
+  "check2_not_shown": 0
+ },
+ "R": 0,
+ "R_for_Splus": 0,
+ "R_for_Sminus": 0,
+ "Splus": {
+  "verdict": "REFUTED",
+  "holds": false,
+  "reason": "R = 0 CERTIFIED (0 REFUSED (resources) counted as not robust) < 50",
+  "depends_on_refusals": false
+ },
+ "Sminus": {
+  "verdict": "CERTIFIED",
+  "holds": true,
+  "reason": "R + refused = 0 + 0 = 0 <= 10",
+  "depends_on_refusals": false
+ },
+ "reading": "S-",
+ "problems": [],
+ "ci": {
+  "R": 0,
+  "N": 100,
+  "bits": 48,
+  "lower_bracket": [
+   "0/2^48",
+   "0/2^48"
+  ],
+  "upper_bracket": [
+   "10194092718838/2^48",
+   "10194092718839/2^48"
+  ],
+  "interval_outward": [
+   "0.000000",
+   "0.036217"
+  ]
+ },
+ "ci_Sminus_count": null
+}

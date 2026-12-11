@@ -1,0 +1,20 @@
+2026-12-11T05:09:08Z side A pipeline, cell XOR-2/r=3/8, attempt 1, 4 at once; python /private/tmp/claude-501/s/750449882107/scratchpad/venv-r2/bin/python; node v24.14.1
+2026-12-11T05:09:08Z sha256 of side A's code and of B's checker:
+    c36fa2b7031d4c70cf6b6d3c040af23c4afb0bcd039fed39c8ee855c491d50a3  side_a_lib.py
+    a9a50339b4761342ae305cf54142e24ada152f0630f1be3945ca514d6e959f9f  verify_circ.py
+    12cc784a549f537362a090665c03af683e6211fb6539a705daa95da1661cad17  match_a.py
+    b23042778d426b958bc95aa72dcd1a8909835f91b3e14f6466d228b5bec72f24  count_a.py
+    5ff73468e9e13f2dd836fe1265ae1c6695d372825c32c5e9692a223579573961  pipeline_cell.sh
+    e1ded434efa5e3895b46744240c1345c560f9657701c54faeb9ba12a50b88045  TRUNCATION.md
+    89564f0b7708c15f96e4b1eef3417ee5c52c1dd6923633dc5efed0b43bd4a13a  CALIB-MATCH.md
+    1b1804ef8f79902821a7ed44c5e302e0b07f25f967c0460dd62f183c6864be33  ../checkb/checkb.js
+    699a1143efde6cbe69bf813630dca3d7d2836cfaf3faaa18dd7e7b8033956c0e  ../rv/FROZEN.json
+2026-12-11T05:09:08Z sha256 of the cell's manifest.json and frozen-cell.json:
+    67498dd7b039ac9211edd0eceb4ee17d85682d861b8c05fd921cfe52e5c6fcbe  ~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/manifest.json
+    269b9983760b3667e14dcc68d4117f5f18040163aea0098ded1b2a28f2fcfb4f  ~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/frozen-cell.json
+2026-12-11T05:09:08Z start fits
+2026-12-11T05:09:34Z end fits: xargs exit 1 (0 = every fit's steps exited 0)
+2026-12-11T05:09:34Z summaries: 37 of 100 fits
+XOR-2/r=3/8: R = 0 of 37 ['0.0000', '0.0949']; M = 0; "REFUSED (control)"; count 04b44df51bcbd68295b6fd62be43f5ae4df830db8b1e1b1a96f61e7f5d9454a4
+2026-12-11T05:09:34Z count_a.py cell: exit 0
+2026-12-11T05:09:34Z exit 1

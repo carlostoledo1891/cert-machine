@@ -1,0 +1,213 @@
+{
+ "chosen_move": "1/4",
+ "fired": true,
+ "format": "circ-check4-eighth/1",
+ "moves_list": [
+  "1/8",
+  "-1/8",
+  "1/4",
+  "-1/4",
+  "1/2",
+  "-1/2",
+  "1",
+  "-1"
+ ],
+ "parent_export_sha256": "af87ddeedbea3db93b0aa43620dbdd3288d8965452fd14658da770c49ecb3c6a",
+ "parent_run": "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/runs/XOR-2_s1038170283",
+ "parent_standing": "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-2/fits/XOR-2_s1038170283/verify/standing.json",
+ "parent_standing_at_1/8": {
+  "standing": "CERTIFIED",
+  "why": "B accepted the certificate of every ball (4)"
+ },
+ "parent_standing_sha256": "84f5adb30628eabacfb87eab593df0c04d517a92a38317055bbb49b6ae3b3831",
+ "radius": "1/8",
+ "reading": "PREREG-CIRC: \"A copy of one trained primary circuit, with gate 1's bias moved so that some ball fails, must be REFUTED\nwith a witness that B accepts.\" It does not require the circuit to be CERTIFIED at 3/8. The reading:\n  - the circuit: the first fit, in seeds-circ.json's order for XOR-2/r=3/8, whose side-A standing at 1/8 is CERTIFIED\n    (that is the unmoved original CERTIFIED at 1/8, shown by B's acceptances in its standing.json);\n  - the move: gate 1's (unit 0's) bias c becomes c + d, for d the FIRST of MOVES (fixed in this file before any fit\n    was looked at; smallest magnitude first, + before -) for which verifier A REFUTES some ball at r = 1/8;\n  - the moved copy is queried on all four balls at 1/8 (cap 10 CPU s per ball, the primary's); frozen checker B\n    checks the bundle of every move tried. FIRED iff the chosen move has a REFUTED ball whose witness B accepts, and\n    B rejected nothing.",
+ "seed": 1038170283,
+ "tried": [
+  {
+   "b_exit": 0,
+   "b_results": [
+    {
+     "id": "check4-eighth|move=1/8|r=1/8|b=00",
+     "reason": "tree of 1 nodes",
+     "result": "ACCEPT",
+     "verdict": "CERTIFIED"
+    },
+    {
+     "id": "check4-eighth|move=1/8|r=1/8|b=01",
+     "reason": "tree of 1 nodes",
+     "result": "ACCEPT",
+     "verdict": "CERTIFIED"
+    },
+    {
+     "id": "check4-eighth|move=1/8|r=1/8|b=10",
+     "reason": "tree of 1 nodes",
+     "result": "ACCEPT",
+     "verdict": "CERTIFIED"
+    },
+    {
+     "id": "check4-eighth|move=1/8|r=1/8|b=11",
+     "reason": "tree of 1 nodes",
+     "result": "ACCEPT",
+     "verdict": "CERTIFIED"
+    }
+   ],
+   "balls": [
+    {
+     "id": "check4-eighth|move=1/8|r=1/8|b=00",
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "id": "check4-eighth|move=1/8|r=1/8|b=01",
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "id": "check4-eighth|move=1/8|r=1/8|b=10",
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "id": "check4-eighth|move=1/8|r=1/8|b=11",
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    }
+   ],
+   "bias_from": "15708177/33554432",
+   "bias_to": "19902481/33554432",
+   "move": "1/8",
+   "moved_export_sha256": "799c0d3ebfb79c9f46439298d160a908b6bbaccdd8177130d89d9cbd116a03f0"
+  },
+  {
+   "b_exit": 0,
+   "b_results": [
+    {
+     "id": "check4-eighth|move=-1/8|r=1/8|b=00",
+     "reason": "tree of 1 nodes",
+     "result": "ACCEPT",
+     "verdict": "CERTIFIED"
+    },
+    {
+     "id": "check4-eighth|move=-1/8|r=1/8|b=01",
+     "reason": "tree of 1 nodes",
+     "result": "ACCEPT",
+     "verdict": "CERTIFIED"
+    },
+    {
+     "id": "check4-eighth|move=-1/8|r=1/8|b=10",
+     "reason": "tree of 1 nodes",
+     "result": "ACCEPT",
+     "verdict": "CERTIFIED"
+    },
+    {
+     "id": "check4-eighth|move=-1/8|r=1/8|b=11",
+     "reason": "tree of 1 nodes",
+     "result": "ACCEPT",
+     "verdict": "CERTIFIED"
+    }
+   ],
+   "balls": [
+    {
+     "id": "check4-eighth|move=-1/8|r=1/8|b=00",
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "id": "check4-eighth|move=-1/8|r=1/8|b=01",
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "id": "check4-eighth|move=-1/8|r=1/8|b=10",
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "id": "check4-eighth|move=-1/8|r=1/8|b=11",
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    }
+   ],
+   "bias_from": "15708177/33554432",
+   "bias_to": "11513873/33554432",
+   "move": "-1/8",
+   "moved_export_sha256": "60ab3838cc44b74a03c5f4229cf88e007d9f2b390a0effd53e7d7e2cae4286f1"
+  },
+  {
+   "b_exit": 0,
+   "b_rejected": [],
+   "b_results": [
+    {
+     "id": "check4-eighth|move=1/4|r=1/8|b=00",
+     "reason": "tree of 1 nodes",
+     "result": "ACCEPT",
+     "verdict": "CERTIFIED"
+    },
+    {
+     "id": "check4-eighth|move=1/4|r=1/8|b=01",
+     "reason": "tree of 1 nodes",
+     "result": "ACCEPT",
+     "verdict": "CERTIFIED"
+    },
+    {
+     "id": "check4-eighth|move=1/4|r=1/8|b=10",
+     "reason": "witness inside the box and wrong by B's forward",
+     "result": "ACCEPT",
+     "verdict": "REFUTED"
+    },
+    {
+     "id": "check4-eighth|move=1/4|r=1/8|b=11",
+     "reason": "tree of 1 nodes",
+     "result": "ACCEPT",
+     "verdict": "CERTIFIED"
+    }
+   ],
+   "balls": [
+    {
+     "id": "check4-eighth|move=1/4|r=1/8|b=00",
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "id": "check4-eighth|move=1/4|r=1/8|b=01",
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "id": "check4-eighth|move=1/4|r=1/8|b=10",
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "7/8",
+      "1/8"
+     ]
+    },
+    {
+     "id": "check4-eighth|move=1/4|r=1/8|b=11",
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    }
+   ],
+   "bias_from": "15708177/33554432",
+   "bias_to": "24096785/33554432",
+   "move": "1/4",
+   "moved_export_sha256": "17e28607727049f03ed1c3b8a5aff1bf37d622a921b8c7dde0630272dade6779",
+   "refuted_and_accepted": [
+    "check4-eighth|move=1/4|r=1/8|b=10"
+   ]
+  }
+ ],
+ "written": "2026-12-11T05:15:04Z"
+}

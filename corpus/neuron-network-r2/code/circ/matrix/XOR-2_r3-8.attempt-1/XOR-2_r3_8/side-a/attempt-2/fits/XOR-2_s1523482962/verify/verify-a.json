@@ -1,0 +1,251 @@
+{
+ "arm": "XOR",
+ "bundle": {
+  "cases": "robust.cases.jsonl",
+  "cases_sha256": "8c02118aeff971eaaa6e4be269a2148b722a496e866af632ec7939f7c0f09965",
+  "certs": "robust.certs.jsonl",
+  "certs_sha256": "b9662180461e4600b24887c882544cea7b66cc0d04505a03618ddbdc8c54e68c",
+  "n": 12
+ },
+ "cap_note": "PREREG-CIRC cap",
+ "cap_ns_per_ball": 10000000000,
+ "cell": "XOR-2/r=3/8",
+ "export_sha256": "e697abe397da2116d0cccf5d78e3bbe4330835f5b3792546aadacc5de78a65e2",
+ "finished": "2026-12-11T05:12:32Z",
+ "fit_id": "XOR-2_r3-8_s1523482962",
+ "fit_status": "budget",
+ "format": "circ-side-a-verify/1",
+ "ladder": [
+  "1/8",
+  "1/4",
+  "3/8",
+  "7/16",
+  "15/32"
+ ],
+ "ladder_stopped_after": "1/4",
+ "n": 2,
+ "r_cell": "3/8",
+ "radii": [
+  {
+   "a_standing": "CERTIFIED",
+   "balls": [
+    {
+     "b": "00",
+     "cpu_ns": 201000,
+     "id": "XOR-2_r3-8_s1523482962|robust|r=1/8|b=00",
+     "label": 0,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "01",
+     "cpu_ns": 96000,
+     "id": "XOR-2_r3-8_s1523482962|robust|r=1/8|b=01",
+     "label": 1,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "10",
+     "cpu_ns": 84000,
+     "id": "XOR-2_r3-8_s1523482962|robust|r=1/8|b=10",
+     "label": 1,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "11",
+     "cpu_ns": 65000,
+     "id": "XOR-2_r3-8_s1523482962|robust|r=1/8|b=11",
+     "label": 0,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    }
+   ],
+   "r": "1/8"
+  },
+  {
+   "a_standing": "REFUTED",
+   "balls": [
+    {
+     "b": "00",
+     "cpu_ns": 68000,
+     "id": "XOR-2_r3-8_s1523482962|robust|r=1/4|b=00",
+     "label": 0,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "01",
+     "cpu_ns": 305000,
+     "id": "XOR-2_r3-8_s1523482962|robust|r=1/4|b=01",
+     "label": 1,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 1,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "982777/23386824",
+      "3/4"
+     ]
+    },
+    {
+     "b": "10",
+     "cpu_ns": 235000,
+     "id": "XOR-2_r3-8_s1523482962|robust|r=1/4|b=10",
+     "label": 1,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 1,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "3/4",
+      "3851809/62078284"
+     ]
+    },
+    {
+     "b": "11",
+     "cpu_ns": 66000,
+     "id": "XOR-2_r3-8_s1523482962|robust|r=1/4|b=11",
+     "label": 0,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    }
+   ],
+   "r": "1/4"
+  },
+  {
+   "a_standing": "REFUTED",
+   "balls": [
+    {
+     "b": "00",
+     "cpu_ns": 472000,
+     "id": "XOR-2_r3-8_s1523482962|robust|r=1/2|b=00",
+     "label": 0,
+     "lps": 3,
+     "nodes": 4,
+     "pivots": 2,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "-1/2",
+      "1/2"
+     ]
+    },
+    {
+     "b": "01",
+     "cpu_ns": 198000,
+     "id": "XOR-2_r3-8_s1523482962|robust|r=1/2|b=01",
+     "label": 1,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 1,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "-2425741/11693412",
+      "1/2"
+     ]
+    },
+    {
+     "b": "10",
+     "cpu_ns": 201000,
+     "id": "XOR-2_r3-8_s1523482962|robust|r=1/2|b=10",
+     "label": 1,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 1,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "1/2",
+      "-5875883/31039142"
+     ]
+    },
+    {
+     "b": "11",
+     "cpu_ns": 428000,
+     "id": "XOR-2_r3-8_s1523482962|robust|r=1/2|b=11",
+     "label": 0,
+     "lps": 3,
+     "nodes": 4,
+     "pivots": 2,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "1/2",
+      "3/2"
+     ]
+    }
+   ],
+   "r": "1/2"
+  }
+ ],
+ "rstar": {
+  "attained": true,
+  "cpu_cap_ns": 40000000000,
+  "cpu_ns": 3721000,
+  "label": "verifier A only, one implementation",
+  "lps": 13,
+  "nearest": {
+   "attained": true,
+   "closure_point": [
+    "1704259/11680965",
+    "9976706/11680965"
+   ],
+   "vertex": "01"
+  },
+  "nodes": 12,
+  "pivots": 32,
+  "robust_at_rstar": false,
+  "rstar": "1704259/11680965",
+  "status": "computed",
+  "verdict": null
+ },
+ "run_dir": "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/runs/XOR-2_s1523482962",
+ "seed": 1523482962,
+ "shape": {
+  "expected_m": 2,
+  "expected_n": 2,
+  "m": 2,
+  "n": 2,
+  "ok": true
+ },
+ "started": "2026-12-11T05:12:32Z",
+ "status": "queried",
+ "steps": 5000,
+ "totals": {
+  "cpu_ns": 2419000,
+  "lps": 10,
+  "nodes": 22,
+  "pivots": 8,
+  "queries": 12
+ },
+ "train_accuracy": "935/1024"
+}

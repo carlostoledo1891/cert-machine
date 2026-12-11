@@ -1,0 +1,44 @@
+{
+ "b_results": {
+  "ACCEPT": 16,
+  "ERROR": 0,
+  "NO-CLAIM": 0,
+  "REJECT": 0
+ },
+ "b_results_file": "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/matrix/CHAIN-3_r3-8.attempt-1/CHAIN-3_r3_8/side-a/attempt-1/fits/CHAIN-3_s455561253/verify/b-robust.jsonl",
+ "b_results_sha256": "a270170e0a4711ef9c76eccde90b19d58144a72786bb917d0d0dc5e5810bcf41",
+ "cell": "CHAIN-3/r=3/8",
+ "check2": "fired (REFUTED at 1/2)",
+ "fit_id": "CHAIN-3_r3-8_s455561253",
+ "format": "circ-side-a-standing/1",
+ "r_cell": "3/8",
+ "run_refused_control": false,
+ "standings": {
+  "1/2": {
+   "standing": "REFUTED",
+   "why": "witness accepted by B: ['CHAIN-3_r3-8_s455561253|robust|r=1/2|b=001', 'CHAIN-3_r3-8_s455561253|robust|r=1/2|b=010', 'CHAIN-3_r3-8_s455561253|robust|r=1/2|b=100', 'CHAIN-3_r3-8_s455561253|robust|r=1/2|b=111']"
+  },
+  "1/4": {
+   "standing": "REFUTED",
+   "why": "nested: REFUTED at 1/8, not queried"
+  },
+  "1/8": {
+   "standing": "REFUTED",
+   "why": "witness accepted by B: ['CHAIN-3_r3-8_s455561253|robust|r=1/8|b=001', 'CHAIN-3_r3-8_s455561253|robust|r=1/8|b=010', 'CHAIN-3_r3-8_s455561253|robust|r=1/8|b=100', 'CHAIN-3_r3-8_s455561253|robust|r=1/8|b=111']"
+  },
+  "15/32": {
+   "standing": "REFUTED",
+   "why": "nested: REFUTED at 1/8, not queried"
+  },
+  "3/8": {
+   "standing": "REFUTED",
+   "why": "nested: REFUTED at 1/8, not queried"
+  },
+  "7/16": {
+   "standing": "REFUTED",
+   "why": "nested: REFUTED at 1/8, not queried"
+  }
+ },
+ "status": "queried",
+ "written": "2026-12-11T06:18:03Z"
+}

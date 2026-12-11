@@ -1,0 +1,3988 @@
+{
+ "compare": {
+  "R": {
+   "b": 0,
+   "a": 0,
+   "agree": true
+  },
+  "R_for_Splus": {
+   "b": 0,
+   "a": 0
+  },
+  "R_for_Sminus": {
+   "b": 0,
+   "a": 0
+  },
+  "Splus": {
+   "b": {
+    "verdict": "REFUTED",
+    "holds": false,
+    "reason": "R = 0 CERTIFIED (0 REFUSED (resources) counted as not robust) < 50",
+    "depends_on_refusals": false
+   },
+   "a": {
+    "holds_by_count": false,
+    "rule": "R >= 50",
+    "verdict_side_A": "REFUSED (control)"
+   }
+  },
+  "Sminus": {
+   "b": {
+    "verdict": "CERTIFIED",
+    "holds": true,
+    "reason": "R + refused = 0 + 0 = 0 <= 10",
+    "depends_on_refusals": false
+   },
+   "a": {
+    "holds_by_count": true,
+    "rule": "R <= 10",
+    "verdict_side_A": "REFUSED (control)"
+   }
+  },
+  "interval": {
+   "b_outward6": [
+    "0.000000",
+    "0.036217"
+   ],
+   "b_lower_bracket": [
+    "0/2^48",
+    "0/2^48"
+   ],
+   "b_upper_bracket": [
+    "10194092718838/2^48",
+    "10194092718839/2^48"
+   ],
+   "a": {
+    "interval": [
+     "0.0000",
+     "0.0363"
+    ],
+    "k": 0,
+    "level": "95%, exact (Clopper-Pearson)",
+    "lower_enclosure": [
+     "0",
+     "0"
+    ],
+    "n": 100,
+    "rounding": "outward to 4 decimals",
+    "upper_enclosure": [
+     "5097046359419/140737488355328",
+     "10194092718839/281474976710656"
+    ]
+   },
+   "lower_enclosures_overlap": true,
+   "upper_enclosures_overlap": true
+  },
+  "check2_a": {
+   "failed": [],
+   "not_shown": []
+  },
+  "M": {
+   "a": 0,
+   "b": 0
+  }
+ },
+ "disagreements": [],
+ "per_fit": [
+  {
+   "fit": "XOR-2_s101806996",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1019365830",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1030735783",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1033204691",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1034390888",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1037759853",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1038170283",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1048038990",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1062016531",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1138184635",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1240657960",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1294494693",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1322183577",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1326999282",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1344064344",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1356149187",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1372471326",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1379914709",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1402568450",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1434071005",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1512267280",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1523482962",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1534527547",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1560903935",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1564809922",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1572762068",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1581785343",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1596531457",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s161493893",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1618501581",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1619205833",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s166808343",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1675421673",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1690685690",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1700148956",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s17068238",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1722082891",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1726200340",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1736720459",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1740838371",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1742406446",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1748381189",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1759650871",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1763321986",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1846540331",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1884781644",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1938621420",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1955403429",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1955914769",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1956093684",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s198082712",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s1984339028",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s2018625806",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s2021388976",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s2054714592",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s2133827272",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s222539331",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s270859506",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s304520801",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s306146325",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s306985316",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s315945322",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s347717457",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s373787489",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s438250304",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s442327165",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s443581633",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s451504986",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s456060858",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s462354045",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s473319186",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s511098461",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s512617314",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s558885593",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s566783452",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s580684701",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s605156654",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s621484267",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s625900138",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s626217681",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s627537407",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s632798325",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s642015072",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s650430074",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s662521186",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s713251932",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s720370406",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s724975356",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s748612451",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s759911750",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s763307495",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s763394418",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s785135848",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s820616836",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s862369495",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s864853170",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s883036363",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s926755966",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s938113721",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  },
+  {
+   "fit": "XOR-2_s993391613",
+   "standings": [
+    {
+     "r": "1/8",
+     "b": "CERTIFIED",
+     "a": "CERTIFIED"
+    },
+    {
+     "r": "1/4",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "3/8",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "7/16",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "15/32",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    },
+    {
+     "r": "1/2",
+     "b": "REFUTED",
+     "a": "REFUTED"
+    }
+   ],
+   "check2_b": "PASS",
+   "check2_a": "fired (REFUTED at 1/2)",
+   "class_b": "NOT DECIDED",
+   "class_a": "not decided (standing at 3/8 is REFUTED)"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "cell": "XOR-2/r=1/8",
+ "check2": "fired (REFUTED at 1/2)",
+ "export_sha256": "9c096da40306ddd221e5a04f7e5d2432977cb66a026eeae60767f1df9a0affc8",
+ "fidelity": "PASS",
+ "fit_id": "XOR-2_r1-8_s854000575",
+ "fit_status": "early_stop",
+ "format": "circ-side-a-fit/1",
+ "ladder_stopped_after": "1/4",
+ "match": {
+  "b_problems": [],
+  "class": "MATCH",
+  "class_a": "MATCH",
+  "detail": {
+   "candidate": {
+    "i": 1,
+    "protocol_i": 2,
+    "sign": "-"
+   },
+   "match": "MATCH",
+   "rule": "XOR-2 matches E1 iff gate 1 is a restoration of one input (PREREG-CIRC)"
+  },
+  "queries": 4,
+  "radius": "1/8",
+  "vertex_functions": [
+   {
+    "affine": true,
+    "const": 1,
+    "support": [
+     1
+    ],
+    "text": "1 xor b1",
+    "truth_table": "1010"
+   },
+   {
+    "affine": true,
+    "const": 0,
+    "support": [
+     0,
+     1
+    ],
+    "text": "b0 xor b1",
+    "truth_table": "0110"
+   }
+  ]
+ },
+ "r_cell": "1/8",
+ "refused_kind": null,
+ "rstar": {
+  "attained": true,
+  "cpu_cap_ns": 4000000000,
+  "cpu_ns": 6199000,
+  "label": "verifier A only, one implementation",
+  "lps": 21,
+  "nearest": {
+   "attained": true,
+   "closure_point": [
+    "18633919/22645501",
+    "-4011582/22645501"
+   ],
+   "vertex": "10"
+  },
+  "nodes": 16,
+  "pivots": 66,
+  "robust_at_rstar": false,
+  "rstar": "4011582/22645501",
+  "status": "computed",
+  "verdict": null
+ },
+ "run_refused_control": false,
+ "seed": 854000575,
+ "shape": {
+  "expected_m": 2,
+  "expected_n": 2,
+  "m": 2,
+  "n": 2,
+  "ok": true
+ },
+ "standings": {
+  "1/2": "REFUTED",
+  "1/4": "REFUTED",
+  "1/8": "CERTIFIED",
+  "15/32": "REFUTED",
+  "3/8": "REFUTED",
+  "7/16": "REFUTED"
+ },
+ "steps": 522,
+ "train_accuracy": "1024/1024",
+ "verifier_totals": {
+  "cpu_ns": 2869000,
+  "lps": 9,
+  "nodes": 21,
+  "pivots": 16,
+  "queries": 12
+ },
+ "verify_status": "queried",
+ "written": "2026-12-11T05:18:32Z"
+}

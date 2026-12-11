@@ -1,0 +1,76 @@
+{
+ "cell": "PAR-8/r=3/8",
+ "check2": "fired (REFUTED at 1/2)",
+ "export_sha256": "ca48a76acfc586c2d359ba216273fa4ce18600728e92c65d4d74d3abf0721dd4",
+ "fidelity": "PASS",
+ "fit_id": "PAR-8_r3-8_s895839471",
+ "fit_status": "budget",
+ "format": "circ-side-a-fit/1",
+ "ladder_stopped_after": "1/8",
+ "match": {
+  "b_problems": [],
+  "class": "not decided (standing at 3/8 is REFUTED)",
+  "class_a": "not decided (standing at 3/8 is REFUTED)",
+  "detail": null,
+  "queries": 0,
+  "radius": "3/8",
+  "vertex_functions": null
+ },
+ "r_cell": "3/8",
+ "refused_kind": null,
+ "rstar": {
+  "attained": true,
+  "cpu_cap_ns": 256000000000,
+  "cpu_ns": 2520676000,
+  "label": "verifier A only, one implementation",
+  "lps": 685,
+  "nearest": {
+   "attained": true,
+   "closure_point": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1"
+   ],
+   "vertex": "00000001"
+  },
+  "nodes": 785,
+  "pivots": 12765,
+  "robust_at_rstar": false,
+  "rstar": "0",
+  "status": "computed",
+  "verdict": null
+ },
+ "run_refused_control": false,
+ "seed": 895839471,
+ "shape": {
+  "expected_m": 8,
+  "expected_n": 8,
+  "m": 8,
+  "n": 8,
+  "ok": true
+ },
+ "standings": {
+  "1/2": "REFUTED",
+  "1/4": "REFUTED",
+  "1/8": "REFUTED",
+  "15/32": "REFUTED",
+  "3/8": "REFUTED",
+  "7/16": "REFUTED"
+ },
+ "steps": 5000,
+ "train_accuracy": "9613/16384",
+ "verifier_totals": {
+  "cpu_ns": 1411178000,
+  "lps": 1839,
+  "nodes": 2245,
+  "pivots": 11730,
+  "queries": 512
+ },
+ "verify_status": "queried",
+ "written": "2026-12-11T06:16:23Z"
+}

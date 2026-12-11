@@ -1,0 +1,101 @@
+{
+ "format": "circ-fit/1",
+ "fit_id": "XOR-2_r1-4_s1284330794",
+ "role": "confirm",
+ "arm": "XOR",
+ "n": 2,
+ "r_train": "1/4",
+ "seed": 1284330794,
+ "seal_commit": "225a9dfc",
+ "settings": {
+  "optimizer": "Adam",
+  "lr": 0.01,
+  "tau": 0.25,
+  "clip_grad_norm": 1.0,
+  "max_steps": 5000,
+  "early_stop_streak": 100,
+  "log_p_cap": "log(1 - 1e-06)",
+  "batch": "full",
+  "init": "torch.manual_seed(seed), then torch.nn.Linear default per gate, gates in order",
+  "hidden": "round 1 BandFn",
+  "output_loss": "BCE in log form, p = G~(t)/G~(1/2), log p capped at log(1 - 1e-6)"
+ },
+ "round1_models_sha256": "1986262cf01a2c47924930b7ee1fe8e7b6dab4bedff57dcf67a35c9073bbc5f4",
+ "environment": {
+  "python": "3.12.13",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "torch": "2.15.0",
+  "numpy": "2.5.5",
+  "torch_RECORD_sha256": "4bc9be0f4929e02048a8d8e41f88ccae1f16a70c47d4ec0bb1a0fc65c2c29f58",
+  "numpy_RECORD_sha256": "70fd4b1517b0b58eb46d6b76e7d6271b6f4619e8d4f9af76a518c2d0ce59dab8",
+  "threads": 1,
+  "deterministic": true,
+  "executable": "/private/tmp/claude-501/s/750449882107/scratchpad/venv-torch/bin/python"
+ },
+ "data": {
+  "set": "XOR-2_r1-4_s1284330794",
+  "f32_sha256": "f486ab83ba6a966600faa65007d19999b49b5d3f5da5de8803a54dbb07ee02ba",
+  "manifest_sha256": "882b823408e54f97d7f45028ba9e2f90b432168218bc5e6b76c9a21da7214226",
+  "samples": 1024,
+  "M": 256
+ },
+ "trainable": 7,
+ "fit_seconds": 0.2207170003093779,
+ "status": "early_stop",
+ "steps": 187,
+ "final_loss": 0.06490825116634369,
+ "final_loss_f32_hex": "3d84ee9e",
+ "loss_curve": [
+  [
+   0,
+   1.5651779174804688,
+   525
+  ],
+  [
+   50,
+   0.12778329849243164,
+   1024
+  ],
+  [
+   100,
+   0.07783366739749908,
+   1024
+  ],
+  [
+   150,
+   0.06757808476686478,
+   1024
+  ]
+ ],
+ "finite_weights": true,
+ "train_correct": 1024,
+ "train_samples": 1024,
+ "train_accuracy": "1024/1024",
+ "gates": [
+  {
+   "reads": [
+    0,
+    1
+   ],
+   "w_hex": [
+    "bf7b0039",
+    "bd9f70a3"
+   ],
+   "b_hex": "3efcdb06"
+  },
+  {
+   "reads": [
+    0,
+    1,
+    2
+   ],
+   "w_hex": [
+    "bf02a0d8",
+    "bfab23f7",
+    "3f61fcd8"
+   ],
+   "b_hex": "3f7ae041"
+  }
+ ],
+ "export_meta": "PREREG-CIRC trained circuit XOR-2_r1-4_s1284330794, role confirm; float32 weights as exact rationals"
+}

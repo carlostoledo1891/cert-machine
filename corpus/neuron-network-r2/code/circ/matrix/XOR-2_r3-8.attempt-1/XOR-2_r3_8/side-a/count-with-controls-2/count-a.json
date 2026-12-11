@@ -1,0 +1,95 @@
+{
+ "M": 0,
+ "R": 0,
+ "R_interval": {
+  "interval": [
+   "0.0000",
+   "0.0363"
+  ],
+  "k": 0,
+  "level": "95%, exact (Clopper-Pearson)",
+  "lower_enclosure": [
+   "0",
+   "0"
+  ],
+  "n": 100,
+  "rounding": "outward to 4 decimals",
+  "upper_enclosure": [
+   "5097046359419/140737488355328",
+   "10194092718839/281474976710656"
+  ]
+ },
+ "by_status": {
+  "REFUTED": 100
+ },
+ "cell": "XOR-2/r=3/8",
+ "check2_failed": [],
+ "check2_not_shown": [],
+ "controls_file_sha256": "a9879cc8fc615cff18c3ea0f89bb2a35b97ec251ced1abdb05f5fa34b250f0b9",
+ "fits": 100,
+ "format": "circ-side-a-count/1",
+ "match_classes_among_CERTIFIED": {},
+ "primary": {
+  "R_for_S_minus": 0,
+  "R_for_S_plus": 0,
+  "R_minus_interval": {
+   "interval": [
+    "0.0000",
+    "0.0363"
+   ],
+   "k": 0,
+   "level": "95%, exact (Clopper-Pearson)",
+   "lower_enclosure": [
+    "0",
+    "0"
+   ],
+   "n": 100,
+   "rounding": "outward to 4 decimals",
+   "upper_enclosure": [
+    "5097046359419/140737488355328",
+    "10194092718839/281474976710656"
+   ]
+  },
+  "R_plus_interval": {
+   "interval": [
+    "0.0000",
+    "0.0363"
+   ],
+   "k": 0,
+   "level": "95%, exact (Clopper-Pearson)",
+   "lower_enclosure": [
+    "0",
+    "0"
+   ],
+   "n": 100,
+   "rounding": "outward to 4 decimals",
+   "upper_enclosure": [
+    "5097046359419/140737488355328",
+    "10194092718839/281474976710656"
+   ]
+  },
+  "S_minus": {
+   "holds_by_count": true,
+   "rule": "R <= 10",
+   "verdict_side_A": "CERTIFIED"
+  },
+  "S_plus": {
+   "holds_by_count": false,
+   "rule": "R >= 50",
+   "verdict_side_A": "REFUTED"
+  },
+  "control_problems": [],
+  "reading": "S-",
+  "refusals_counted_against": 0,
+  "strict_reading": null
+ },
+ "radius": "3/8",
+ "rstar_status": {
+  "computed": 100
+ },
+ "summaries_sha256": {
+  "summary.json": "f634d47d8be3fd224a9fec3e3117a0b69a29162094ba6efab20518a36ca51ca0"
+ },
+ "verdict_note": "side A's reading only; a verdict needs both readers to agree and every control fired",
+ "written": "2026-12-11T07:04:40Z"
+}

@@ -1,0 +1,44 @@
+{
+ "b_results": {
+  "ACCEPT": 12,
+  "ERROR": 0,
+  "NO-CLAIM": 0,
+  "REJECT": 0
+ },
+ "b_results_file": "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/matrix/XOR-2_r1-8.attempt-1/XOR-2_r1_8/side-a/attempt-1/fits/XOR-2_s1967599846/verify/b-robust.jsonl",
+ "b_results_sha256": "1fa6f193cc89eab89ed0759f737c30452fcdaf3290d3f8a00a790ea74fcad05a",
+ "cell": "XOR-2/r=1/8",
+ "check2": "fired (REFUTED at 1/2)",
+ "fit_id": "XOR-2_r1-8_s1967599846",
+ "format": "circ-side-a-standing/1",
+ "r_cell": "1/8",
+ "run_refused_control": false,
+ "standings": {
+  "1/2": {
+   "standing": "REFUTED",
+   "why": "witness accepted by B: ['XOR-2_r1-8_s1967599846|robust|r=1/2|b=00', 'XOR-2_r1-8_s1967599846|robust|r=1/2|b=01', 'XOR-2_r1-8_s1967599846|robust|r=1/2|b=10', 'XOR-2_r1-8_s1967599846|robust|r=1/2|b=11']"
+  },
+  "1/4": {
+   "standing": "REFUTED",
+   "why": "witness accepted by B: ['XOR-2_r1-8_s1967599846|robust|r=1/4|b=01', 'XOR-2_r1-8_s1967599846|robust|r=1/4|b=10']"
+  },
+  "1/8": {
+   "standing": "CERTIFIED",
+   "why": "B accepted the certificate of every ball (4)"
+  },
+  "15/32": {
+   "standing": "REFUTED",
+   "why": "nested: REFUTED at 1/4, not queried"
+  },
+  "3/8": {
+   "standing": "REFUTED",
+   "why": "nested: REFUTED at 1/4, not queried"
+  },
+  "7/16": {
+   "standing": "REFUTED",
+   "why": "nested: REFUTED at 1/4, not queried"
+  }
+ },
+ "status": "queried",
+ "written": "2026-12-11T05:18:17Z"
+}

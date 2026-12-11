@@ -121,3 +121,23 @@ u_0 = 0, so the output is NOT u_0. With `t_0 = −y_0 + y_1 + 3/8`, the vertices
   - r* was computed for all 100 fits, none REFUSED; 53 infima are attained and 47 are not. r* is verifier A only and
     carries no verdict.
 - Superseded files are kept in controls-a/superseded-amendment2/.
+
+## Check 4 at r = 1/8, the lane lead's reading (written 2026-12-11T05:17:02Z, date -u, D9)
+
+- **Why a new reading.** No primary circuit is CERTIFIED at 3/8, so check4_moved_weight.py has no circuit to run on.
+  It is kept unchanged and is not used. PREREG-CIRC's check 4 does not require 3/8.
+- **The reading, in check4_eighth.py:**
+  - The circuit is the first fit, in seeds-circ.json order, whose standing is CERTIFIED at 1/8.
+  - Gate 1's bias moves by the first d in (1/8, −1/8, 1/4, −1/4, 1/2, −1/2, 1, −1) for which A refutes a ball at 1/8.
+    That list was fixed in the file before any fit was looked at.
+  - The control fires iff that ball's witness is accepted by frozen B and B rejects nothing.
+- **Result:**
+  - Seed 1038170283 (first in the order), CERTIFIED at 1/8.
+  - +1/8 and −1/8 left all four balls CERTIFIED.
+  - +1/4 (bias 15708177/33554432 → 24096785/33554432) is REFUTED at (1,0), witness (7/8, 1/8), B ACCEPT. **Fired.**
+  - Record: matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/check4-eighth-1/.
+- **Controls file and count:**
+  - The controls file for the primary cell, with each entry's evidence and its sha256, and the count made with it,
+    are in side-a/count-with-controls-1/.
+  - Not fired: check 2 (run-wide; the secondary cells have no count yet) and check 7 (the seed-file half has no kept
+    evidence). So S+ and S− stay REFUSED (control) by the rule.

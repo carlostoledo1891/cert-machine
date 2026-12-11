@@ -1,0 +1,49 @@
+{
+ "cell": "XOR-2_r1-4",
+ "side_a_attempt": "attempt-1",
+ "r": "1/4",
+ "N": 100,
+ "counts": {
+  "CERTIFIED": 3,
+  "REFUTED": 97,
+  "NO CIRCUIT": 0,
+  "REFUSED (resources)": 0,
+  "REFUSED (control)": 0,
+  "check2_not_shown": 0
+ },
+ "R": 3,
+ "R_for_Splus": 3,
+ "R_for_Sminus": 3,
+ "Splus": {
+  "verdict": "REFUTED",
+  "holds": false,
+  "reason": "R = 3 CERTIFIED (0 REFUSED (resources) counted as not robust) < 50",
+  "depends_on_refusals": false
+ },
+ "Sminus": {
+  "verdict": "CERTIFIED",
+  "holds": true,
+  "reason": "R + refused = 3 + 0 = 3 <= 10",
+  "depends_on_refusals": false
+ },
+ "reading": "S-",
+ "problems": [],
+ "ci": {
+  "R": 3,
+  "N": 100,
+  "bits": 48,
+  "lower_bracket": [
+   "1753581093652/2^48",
+   "1753581093653/2^48"
+  ],
+  "upper_bracket": [
+   "23974927527241/2^48",
+   "23974927527242/2^48"
+  ],
+  "interval_outward": [
+   "0.006229",
+   "0.085177"
+  ]
+ },
+ "ci_Sminus_count": null
+}

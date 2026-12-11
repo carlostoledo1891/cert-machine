@@ -1,0 +1,20 @@
+2026-12-11T05:12:41Z start verify
+XOR-2_r3-8_s2054714592: queried; 1/8:CERTIFIED 1/4:REFUTED 1/2:REFUTED; verify-a.json 6cc16e26ce6720615aeab78b4b8f50395c3a43474ff239d1d0b603e3c63f91a8
+2026-12-11T05:12:41Z end verify: exit 0
+2026-12-11T05:12:41Z start checkb-robust
+checkb: 12 cases; {"ACCEPT":12}; exit 0
+2026-12-11T05:12:41Z end checkb-robust: exit 0
+2026-12-11T05:12:41Z start standing
+XOR-2_r3-8_s2054714592: 1/8:CERTIFIED 1/4:REFUTED 3/8:REFUTED 7/16:REFUTED 15/32:REFUTED 1/2:REFUTED; check 2: fired (REFUTED at 1/2); standing.json de846a3a398f98ae6aaa1704851993a09589f68568f707ec3c1f4e0d57207a1a
+2026-12-11T05:12:41Z end standing: exit 0
+2026-12-11T05:12:41Z start match
+XOR-2_r3-8_s2054714592 r=3/8: not decided (standing at 3/8 is REFUTED) (0 queries); match-a.json 82ed9f4b6935038c847e42bdb8e3e1cdc01ec87e3e986df40d33e89ac35eec2a
+2026-12-11T05:12:42Z end match: exit 0
+2026-12-11T05:12:42Z checkb-match: empty bundle, B not run
+2026-12-11T05:12:42Z start match-final
+XOR-2_r3-8_s2054714592 r=3/8: not decided (standing at 3/8 is REFUTED); match.json c59caa9900a19495bd1ee51f62b52444df526752f0207589c64fc716468d6a80
+2026-12-11T05:12:42Z end match-final: exit 0
+2026-12-11T05:12:42Z start summary
+XOR-2_r3-8_s2054714592: status at 3/8 REFUTED; match not decided (standing at 3/8 is REFUTED); summary 25c194550ef4dfda42a3c1aa5d60e17f854861938e7db65cde781100c47b9ef5
+2026-12-11T05:12:42Z end summary: exit 0
+2026-12-11T05:12:42Z fit done: ok

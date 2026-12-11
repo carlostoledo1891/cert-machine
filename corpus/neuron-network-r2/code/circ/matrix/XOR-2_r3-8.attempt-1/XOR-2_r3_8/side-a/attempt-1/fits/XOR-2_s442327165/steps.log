@@ -1,0 +1,60 @@
+2026-12-11T05:09:24Z start verify
+REFUSED (control): r*: the distance LP of a nonempty region is infeasible
+2026-12-11T05:09:25Z end verify: exit 1
+2026-12-11T05:09:25Z start checkb-robust
+checkb: 12 cases; {"ACCEPT":12}; exit 0
+2026-12-11T05:09:25Z end checkb-robust: exit 0
+2026-12-11T05:09:25Z start standing
+Traceback (most recent call last):
+  File "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/verify_circ.py", line 397, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/verify_circ.py", line 390, in main
+    return cmd_run(a) if a.cmd == "run" else cmd_standing(a)
+                                             ^^^^^^^^^^^^^^^
+  File "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/verify_circ.py", line 364, in cmd_standing
+    va = json.load(open(os.path.join(a.out, "verify-a.json")))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-1/fits/XOR-2_s442327165/verify/verify-a.json'
+2026-12-11T05:09:25Z end standing: exit 1
+2026-12-11T05:09:25Z start match
+Traceback (most recent call last):
+  File "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/match_a.py", line 279, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/match_a.py", line 272, in main
+    return cmd_run(a) if a.cmd == "run" else cmd_final(a)
+           ^^^^^^^^^^
+  File "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/match_a.py", line 188, in cmd_run
+    va = json.load(open(os.path.join(a.verify_dir, "verify-a.json")))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-1/fits/XOR-2_s442327165/verify/verify-a.json'
+2026-12-11T05:09:25Z end match: exit 1
+2026-12-11T05:09:25Z checkb-match: empty bundle, B not run
+2026-12-11T05:09:25Z start match-final
+Traceback (most recent call last):
+  File "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/match_a.py", line 279, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/match_a.py", line 272, in main
+    return cmd_run(a) if a.cmd == "run" else cmd_final(a)
+                                             ^^^^^^^^^^^^
+  File "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/match_a.py", line 247, in cmd_final
+    ma = json.load(open(os.path.join(a.out, "match-a.json")))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-1/fits/XOR-2_s442327165/match/match-a.json'
+2026-12-11T05:09:25Z end match-final: exit 1
+2026-12-11T05:09:25Z start summary
+Traceback (most recent call last):
+  File "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/count_a.py", line 281, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/count_a.py", line 258, in main
+    s = fit_summary(a.run_dir, a.verify_dir, a.match_dir)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/count_a.py", line 114, in fit_summary
+    va = json.load(open(os.path.join(verify_dir, "verify-a.json")))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-1/fits/XOR-2_s442327165/verify/verify-a.json'
+2026-12-11T05:09:25Z end summary: exit 1
+2026-12-11T05:09:25Z fit done: a step failed

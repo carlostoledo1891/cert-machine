@@ -1,0 +1,70 @@
+{
+ "cell": "XOR-2/r=1/4",
+ "check2": "fired (REFUTED at 1/2)",
+ "export_sha256": "6915ff5970c938cafd4f159ee0b7a1cee525f39de896c2f82322e789df15dfa1",
+ "fidelity": "PASS",
+ "fit_id": "XOR-2_r1-4_s1487010467",
+ "fit_status": "budget",
+ "format": "circ-side-a-fit/1",
+ "ladder_stopped_after": "1/8",
+ "match": {
+  "b_problems": [],
+  "class": "not decided (standing at 1/4 is REFUTED)",
+  "class_a": "not decided (standing at 1/4 is REFUTED)",
+  "detail": null,
+  "queries": 0,
+  "radius": "1/4",
+  "vertex_functions": null
+ },
+ "r_cell": "1/4",
+ "refused_kind": null,
+ "rstar": {
+  "attained": true,
+  "cpu_cap_ns": 4000000000,
+  "cpu_ns": 3984000,
+  "label": "verifier A only, one implementation",
+  "lps": 11,
+  "nearest": {
+   "attained": true,
+   "closure_point": [
+    "0",
+    "0"
+   ],
+   "vertex": "00"
+  },
+  "nodes": 11,
+  "pivots": 32,
+  "robust_at_rstar": false,
+  "rstar": "0",
+  "status": "computed",
+  "verdict": null
+ },
+ "run_refused_control": false,
+ "seed": 1487010467,
+ "shape": {
+  "expected_m": 2,
+  "expected_n": 2,
+  "m": 2,
+  "n": 2,
+  "ok": true
+ },
+ "standings": {
+  "1/2": "REFUTED",
+  "1/4": "REFUTED",
+  "1/8": "REFUTED",
+  "15/32": "REFUTED",
+  "3/8": "REFUTED",
+  "7/16": "REFUTED"
+ },
+ "steps": 5000,
+ "train_accuracy": "658/1024",
+ "verifier_totals": {
+  "cpu_ns": 1940000,
+  "lps": 7,
+  "nodes": 13,
+  "pivots": 7,
+  "queries": 8
+ },
+ "verify_status": "queried",
+ "written": "2026-12-11T05:18:46Z"
+}

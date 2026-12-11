@@ -1,0 +1,286 @@
+{
+ "check1_calibration_K1_K5": true,
+ "check2_every_circuit_REFUTED_at_half": true,
+ "check3_match_A": true,
+ "check3_match_B": true,
+ "check4_moved_weight": true,
+ "check5_fidelity_red": true,
+ "check6_rule_edges_A": true,
+ "check6_rule_edges_B": true,
+ "check7_data": true,
+ "check8_checker": true,
+ "evidence": {
+  "check1_calibration_K1_K5": {
+   "fired": true,
+   "files": [
+    {
+     "file": "corpus/neuron-network-r2/code/rv/FROZEN.json",
+     "sha256": "699a1143efde6cbe69bf813630dca3d7d2836cfaf3faaa18dd7e7b8033956c0e"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/rv/calib/out/attempt-7/summary.json",
+     "sha256": "3a1ae1f1c974438e6d9f3ab566b7df7036fd958afcaec79c5be1d3ebf45b0a6b"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/rv/calib/out/attempt-7/calib.log",
+     "sha256": "76fa9675a800b9d543d52c9f33f75d7a18ca080ef29840f848226231e90757d0"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/rv/calib/out/runs.log",
+     "sha256": "852aeeac5850c0568a1547a2d81ab4ac9fac506434e63eb0baf547f04df20136"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/checkb/logs/run-attempt-7.log",
+     "sha256": "7b614749a6839e6a2b28c49c5685bb184e49dcb9b5eeb6e5448cfaf006882ac7"
+    }
+   ],
+   "note": "A, calibration attempt 7 (the engine as frozen): K1 28/28, K2 4/4, K3 8/8, K4 3560/3560, K5 1932/1932 as CALIB.md states, miss 0, RESULT PASS, run.sh exit 0; B on attempt 7: K1-K5 every case ACCEPT, run.sh exit 0."
+  },
+  "check2_every_circuit_REFUTED_at_half": {
+   "fired": true,
+   "files": [
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/check2-run-wide-1.json",
+     "sha256": "0b73214b79a5350960ce46b0a41f2b8ce503ebdf0220aa91fb31d1d201186a75"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/CHAIN-3_r3-8.attempt-1/CHAIN-3_r3_8/side-a/attempt-1/count-a.json",
+     "sha256": "016d5649be2f6c7b65b610178b76bb7941875006dc284e832c99ba6a2f94d326"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/CHAIN-4_r3-8.attempt-1/CHAIN-4_r3_8/side-a/attempt-1/count-a.json",
+     "sha256": "be4af692747ba51411f2dd90778e1d33e399133d4c8e6525af34a9bb6570ae47"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/CHAIN-5_r3-8.attempt-1/CHAIN-5_r3_8/side-a/attempt-1/count-a.json",
+     "sha256": "6512f072ecd24a9163d059b20b5c78e3b8dcd1c7fb35f70ed6e358acbd02f36e"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/CHAIN-6_r3-8.attempt-1/CHAIN-6_r3_8/side-a/attempt-1/count-a.json",
+     "sha256": "5ebdb31f695ca0f91a8102b786d10ee8145af6327de0fa78f0b8c6d99fab8587"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/CHAIN-8_r3-8.attempt-1/CHAIN-8_r3_8/side-a/attempt-1/count-a.json",
+     "sha256": "22146a1b71643ff304696cc307a95a7df6b732c632556c46f12b40ba953c3918"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/PAR-3_r3-8.attempt-1/PAR-3_r3_8/side-a/attempt-1/count-a.json",
+     "sha256": "2a9ab0c727da2e44124bb9f7c79549f5a309fc5a7fda80e5276a50c32d5189f5"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/PAR-4_r3-8.attempt-1/PAR-4_r3_8/side-a/attempt-1/count-a.json",
+     "sha256": "6da1f21c4d37e5e22743e5d8b3c57bdf3e9c234fda2f7f0a3d09c6a282c6760d"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/PAR-5_r3-8.attempt-1/PAR-5_r3_8/side-a/attempt-1/count-a.json",
+     "sha256": "e0cc90a2ee6bd357982d64ac0ef7f3fdfa2f6defcfecf45fb553a8f7803f1c6d"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/PAR-6_r3-8.attempt-1/PAR-6_r3_8/side-a/attempt-1/count-a.json",
+     "sha256": "c7652bc8a6507e3c2f3138a01e1468ee19b57d88f3c81e258d85d62e3a8af9f7"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/PAR-8_r3-8.attempt-1/PAR-8_r3_8/side-a/attempt-1/count-a.json",
+     "sha256": "a3a597e85a39adc42b962bfc69fe6ac9f56e33f9ae09dd95ee4fd2e0fbaa3d63"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r1-4.attempt-1/XOR-2_r1_4/side-a/attempt-1/count-a.json",
+     "sha256": "b7c32bccbd1cee25472fbb5d73ced1a65491bcfcf6791f26c1415b8737369635"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r1-8.attempt-1/XOR-2_r1_8/side-a/attempt-1/count-a.json",
+     "sha256": "333180d3b9a8f9e856709c016c687d14b266d15339db4b471dcad9d78b75c70a"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-2/count-a.json",
+     "sha256": "b8371d944e0fb281eeedf2383f8de528c3b2555a57cbd42e58205dd4b1bfeba4"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r7-16.attempt-1/XOR-2_r7_16/side-a/attempt-1/count-a.json",
+     "sha256": "66e3c38e588f086b980663e287672387a13f2d5b20753965cb40081ee9bbe6a3"
+    }
+   ],
+   "note": "count_a.py check2 over the latest count-a.json of all 14 cells (exit 0): no circuit CERTIFIED at 1/2 in any cell, and none where check 2 was not shown (every queried circuit REFUTED at 1/2, every certificate accepted by B in its standing)."
+  },
+  "check3_match_A": {
+   "fired": true,
+   "files": [
+    {
+     "file": "corpus/neuron-network-r2/code/circ/CALIB-MATCH.md",
+     "sha256": "89564f0b7708c15f96e4b1eef3417ee5c52c1dd6923633dc5efed0b43bd4a13a"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/controls-a/attempt-3/controls.json",
+     "sha256": "456855fcc3c9e5ef7f59e649d6ff6d1a4f6561c87956184f2f089e79d4533c5e"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/controls-a/runs.log",
+     "sha256": "bf3d935c2732f3ede9ef15440cff672a441f76b6e9b6b24ca5757402d2ae1ca1"
+    }
+   ],
+   "note": "A's classifier on every CALIB-MATCH item through the real pipeline with frozen B: attempt 3, 116 of 116 expectations, exit 0 (attempts 1 and 2: 107/107 and 109/109)."
+  },
+  "check3_match_B": {
+   "fired": true,
+   "files": [
+    {
+     "file": "corpus/neuron-network-r2/code/checkb/logs/run-circ.log",
+     "sha256": "c71adf443211a012efa11b24f5659ced5780c57516a2355b0bb45f2c2a903b9e"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/checkb/logs/run-a.log",
+     "sha256": "8d4bfa55a2954689800c31c4301f83bd28f64bcd08424de6014ce3caa0b63005"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/checkb/out-a/run-a-check3.stdout",
+     "sha256": "5b81728ef839f2b0a43b1ebce6f0ea4912895235b9958cdb77156513636611ea"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/checkb/README-CIRC.md",
+     "sha256": "398d002f5790d1b1fd00e585581e1e52c605862844ba929b6f5dc8f2e509309a"
+    }
+   ],
+   "note": "B after its amendment 1: run-circ.sh exit 0 (88 controls, 0 failures); run-a.sh exit 0 on A's check-3 outputs (controls-a attempts 1 and 2): the five check-3 circuits agree with A (E1 MATCH at every radius, E1' MATCH, AND pair one-gate, E4 permuted MATCH, planted 3-gate other structure), as do extras 6 and 7. The 4 rows that disagree are readings, not check-3 items: item 4b is labelled CHAIN-4 but its gate 1 reads y3, outside the CHAIN mask (read as PAR-4, B agrees: MATCH, signs - + + +); item 8 is a one-unit export, not XOR-2 (r* only, no class). B ran on A's attempts 1-2, not 3; match_a.py is unchanged by amendment 2."
+  },
+  "check4_moved_weight": {
+   "fired": true,
+   "files": [
+    {
+     "file": "corpus/neuron-network-r2/code/circ/check4_eighth.py",
+     "sha256": "21554327421fdbc65f267236168ddc27909cd89d253b17225504b8c7ca6375ba"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/check4-eighth-1/check4.json",
+     "sha256": "d5571451925dae34d7cc9bd85a816a3fd7b587ecbf03641142320175f4173ba6"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/check4-eighth-1/move-2/b-check4.jsonl",
+     "sha256": "0f4d420dee92f53cce0771e07a88c248784e4edfb0f792137406a04cdc1e7f23"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/check4-eighth-1/move-2/moved-export.json",
+     "sha256": "17e28607727049f03ed1c3b8a5aff1bf37d622a921b8c7dde0630272dade6779"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-2/fits/XOR-2_s1038170283/verify/standing.json",
+     "sha256": "84f5adb30628eabacfb87eab593df0c04d517a92a38317055bbb49b6ae3b3831"
+    }
+   ],
+   "note": "The lane lead's reading (at r = 1/8): seed 1038170283, the first of the cell in seeds-circ.json order, CERTIFIED at 1/8 (B accepted all 4 certificates). Gate 1's bias moved by +1/4 (list fixed before looking: 1/8, -1/8, 1/4, ...; +1/8 and -1/8 left every ball CERTIFIED): REFUTED at ball (1,0) with witness (7/8, 1/8), frozen B ACCEPT, no B rejection."
+  },
+  "check5_fidelity_red": {
+   "fired": true,
+   "files": [
+    {
+     "file": "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/manifest.json",
+     "sha256": "67498dd7b039ac9211edd0eceb4ee17d85682d861b8c05fd921cfe52e5c6fcbe"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/smoke/attempt-1/smoke.log",
+     "sha256": "5e322c0a11df1ce846d434fc58dff74f9462f55f6feb395445a10952e4d4a1c4"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/smoke/attempt-2/smoke.log",
+     "sha256": "00062dd769ec479c5b6ef1d5cac18c093a8a5342f02b0ee53dbcf645a1a39524"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/smoke/runs.log",
+     "sha256": "0475b122cf12a3db0367225449a4b1c233f8ada5e903aa51caf70be20389b012"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/SHA256SUMS",
+     "sha256": "cf8030325f8a920334961525c2d9ed5474b6a6a7ecbbe75402618c25c78b70a5"
+    }
+   ],
+   "note": "Fidelity on the matrix: manifest counts fidelity_PASS 100, fidelity_REFUSED 0. The planted mutations M1, M2, M3 fired in smoke attempts 1 and 2. They did NOT run in the matrix run itself: run_matrix.py runs fidelity.py check only, not red. The smoke logs do not record fidelity.py's sha256; the manifest's (45e7ed7f...) is the one PREREG-CIRC and SHA256SUMS pin, and the file's mtime precedes smoke attempt 1."
+  },
+  "check6_rule_edges_A": {
+   "fired": true,
+   "files": [
+    {
+     "file": "corpus/neuron-network-r2/code/circ/controls-a/attempt-3/controls.json",
+     "sha256": "456855fcc3c9e5ef7f59e649d6ff6d1a4f6561c87956184f2f089e79d4533c5e"
+    }
+   ],
+   "note": "count_a.py: R = 50 S+, 49 not; R = 10 S-, 11 not; one REFUSED (resources) moves each; a REFUSED (fidelity) counts against S+; Clopper-Pearson 50/100, 10/100, 0/100, 100/100; a missing control gives REFUSED (control)."
+  },
+  "check6_rule_edges_B": {
+   "fired": true,
+   "files": [
+    {
+     "file": "corpus/neuron-network-r2/code/checkb/logs/run-circ.log",
+     "sha256": "c71adf443211a012efa11b24f5659ced5780c57516a2355b0bb45f2c2a903b9e"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/checkb/out-circ/circ-controls.stdout",
+     "sha256": "a2070e79a7228bbfb05e0b28aa7989136df5f557bcb5939358e34fd75402f888"
+    }
+   ],
+   "note": "count_b.js: check6 end to end R50 S+, R49 neither, R50-1refused neither, R10 S-, R11 neither, R10-1refused neither; cli-count R50 and R10 as required; run-circ.sh exit 0."
+  },
+  "check7_data": {
+   "fired": true,
+   "files": [
+    {
+     "file": "corpus/neuron-network-r2/code/circ/smoke/attempt-1/smoke.log",
+     "sha256": "5e322c0a11df1ce846d434fc58dff74f9462f55f6feb395445a10952e4d4a1c4"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/smoke/attempt-2/smoke.log",
+     "sha256": "00062dd769ec479c5b6ef1d5cac18c093a8a5342f02b0ee53dbcf645a1a39524"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/make_data.py",
+     "sha256": "fd9e79e50344473a54c28b52f8691f4c12ab44d434ad532b9940d62976b822c9"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/train.py",
+     "sha256": "89b2d468297947b9072d640d6c8af255f92534d51d361a0838f85e3118401e72"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/run_matrix.py",
+     "sha256": "f2125196be54c16e7032b1d855a28f69d09ecd14e9185123a7afd640d8383839"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/controls-check7-seedfile/check7-seedfile.log",
+     "sha256": "42c6c702f16434eb4dab2e1bae34fb54ce3301e08232e13d1b2a09cc5d54599a"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/controls-check7-seedfile/seeds-circ.one-byte-changed.json",
+     "sha256": "9a308834cb0e0ac459c80a4572342eda216224ea96634bc6c2cac9e803571160"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/circ/seeds-circ.json",
+     "sha256": "cc748ab24b2ebf121c719ab810bcfe91fec55d07726f1534d3cdfe51f7b301fa"
+    }
+   ],
+   "note": "Both halves. Training set: a changed byte in the .f32 and in the header, each refused by sha256, in smoke attempts 1 and 2. Seed file (run by the session, on a scratch copy, 2026-12-11T05:17:41Z): one byte of seeds-circ.json changed (byte 247 in cmp's 1-based count, the first digit of master_seed; the copy's sha256 9a308834... differs from the pinned cc748ab2...), and run_matrix.py (f2125196...) refused it: 'refused (data): seeds-circ.json sha256 differs from the pinned one', exit 1, nothing written. Side A re-hashed the kept copy and the pinned file and compared them byte by byte (one byte differs); it did not re-run run_matrix.py. At load, the matrix run checks sha256 as count-with-controls-1 states."
+  },
+  "check8_checker": {
+   "fired": true,
+   "files": [
+    {
+     "file": "corpus/neuron-network-r2/code/checkb/logs/run-attempt-7.log",
+     "sha256": "7b614749a6839e6a2b28c49c5685bb184e49dcb9b5eeb6e5448cfaf006882ac7"
+    },
+    {
+     "file": "corpus/neuron-network-r2/code/rv/FROZEN.json",
+     "sha256": "699a1143efde6cbe69bf813630dca3d7d2836cfaf3faaa18dd7e7b8033956c0e"
+    }
+   ],
+   "note": "Frozen B on calibration attempt 7: RC4 (2 REJECT), RC6 (1), RC7 (2), RC8 (1), RC9 (2) rejected, each untampered original ACCEPT, every step exit as required, run.sh exit 0."
+  }
+ },
+ "format": "circ-controls/1",
+ "cell": "XOR-2/r=3/8",
+ "written": "2026-12-11T07:04:40Z",
+ "writtenNote": "date -u read by the process that wrote this file (D9); paths relative to the repository root",
+ "supersedes": {
+  "file": "corpus/neuron-network-r2/code/circ/matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/count-with-controls-1/controls.json",
+  "sha256": "6b494ef27ce2eed9009888752aee8b8836dd6594310fcc027a7069fa0c619fb1",
+  "changed_entries": [
+   "check2_every_circuit_REFUTED_at_half",
+   "check7_data"
+  ]
+ }
+}

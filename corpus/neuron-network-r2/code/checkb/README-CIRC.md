@@ -311,6 +311,8 @@ count_b 0, 0, 1.
 | `adapt_a.js` | the adapter from A's output files to `circ-b/1` (orchestration; decides nothing) |
 | `run_a_check3.js` | B on A's check-3 items, bundles and pseudo cells, through the adapter; the report |
 | `run-a.sh`, `logs/run-a.log`, `out-a/` | that run, its log and its outputs |
+| `run_primary.js`, `compare_primary.js`, `run-primary.sh`, `logs/run-primary.log`, `out-primary/` | B on the primary cell; the comparison with A after B's count |
+| `run_cells_b.js`, `compare_cells.js`, `run-cells.sh`, `logs/run-cells.log`, `out-cells/` | B on all 14 cells; the comparison with A after B's counts; run-wide check 2 |
 | `out-circ-attempt-1/`, `out-a-attempt-1/`, `logs/run-*-attempt-1.log`, `SHA256SUMS-CIRC-attempt-1` | attempt 1, before amendment 1 (D8) |
 | `SHA256SUMS-CIRC` | sha256 of every file above |
 
@@ -449,3 +451,104 @@ attempt 2.
   DECIDED to one-gate, in both A attempts, and now agrees with A's ONE-GATE.**
 - The disagreements left are item4b (CHAIN-4 label outside the CHAIN mask) and item8 (one unit), twice each. Both are
   readings, not bugs.
+
+## The primary cell: XOR-2 at r = 3/8 (side A attempt 2), by B
+
+Written 2026-12-11T05:16:02Z (date -u read in the command that wrote this line). Run: `bash run-primary.sh`. Its log is
+`logs/run-primary.log` and its outputs are in `out-primary/`. B's decision files are those pinned in the script
+(`match_b.js` after amendment 1), and the 13 frozen files equal FROZEN.json.
+
+**Order.** `run_primary.js` writes B's standings, classes and `count-b.json` (sha256 647d76e3…ad4a) first. Only after
+that does `compare_primary.js` open A's `count-a.json`. The log records both sha256 values in that order.
+
+**What was not checked.**
+- Training, the data files (`data/*.f32`), fidelity and check 7 are not B's. B reads only:
+  - each fit's export and fit.json;
+  - A's robustness and match bundles, through the adapter.
+- **At 3/8 every REFUTED is by nesting.** A's ladder stopped at the first refuted radius (1/4 for 99 fits, 1/8 for
+  1), so there is no certificate at 3/8. B re-checked each smaller radius's accepted witness inside the 3/8 ball.
+- **B's count_b has no run-level "every control fired" gate.** That gate (PREREG-CIRC: a control that does not fire
+  makes S+ and S− REFUSED (control)) belongs to the record.
+
+**B's results:**
+- 100 fits, all exports byte-identical to the adapted bundles; 1,196 robustness certificates checked, all accepted.
+- Standings:
+
+| radius | B's standings |
+|---|---|
+| 1/8 | 99 CERTIFIED, 1 REFUTED (fit s1700148956, witness (23596035/26805112, −1/8) at vertex (1,0)) |
+| 1/4 | 100 REFUTED |
+| 3/8 | 100 REFUTED |
+| 7/16 | 100 REFUTED |
+| 15/32 | 100 REFUTED |
+| 1/2 | 100 REFUTED, by certificate |
+
+- Check 2: PASS for 100 of 100, and B's own midpoint point is accepted for all 100.
+- **R = 0 of 100**: S+ REFUTED (0 < 50); S− CERTIFIED (0 + 0 refused ≤ 10); reading S−.
+- Clopper–Pearson 95%: 0 to 0.036217, outward. The upper end lies in [10194092718838/2^48, 10194092718839/2^48].
+- Match: none is CERTIFIED at 3/8, so all 100 are NOT DECIDED and no gate certificate was needed.
+
+**Compared with A's count-a.json and per-fit files: 0 disagreements** in:
+- R: 0 / 0;
+- each of the 600 per-radius standings;
+- check 2: 100 / 100, with none failed or not shown in A;
+- the classes: 100 not decided in both;
+- M: 0 / 0;
+- the interval. A gives 0.0000 to 0.0363, and its upper enclosure is the same dyadic bracket as B's.
+
+**The one difference is the verdict word, not the count.** A's count-a.json gives "REFUSED (control)" as side A's
+verdict for S+ and S−. Its reason: "controls not shown fired" for checks 1 to 8, because no controls file was passed
+to A's count. By count alone, A has S+ not holding and S− holding, which is B's result. B's S+ REFUTED / S− CERTIFIED
+is the count's verdict. The final verdict needs the record's gate: both readers agree, and every control fired.
+
+## All 14 cells, by B (the highest side-A attempt of each)
+
+Written 2026-12-11T07:08:22Z (date -u read in the command that wrote this line). Run: `bash run-cells.sh`. Its log is
+`logs/run-cells.log` and its outputs are in `out-cells/` (per cell: standings-b, match-b, onegate-b, inputs.sha256,
+count-b; then compare-cells, disagreements, onegate-side-by-side, runwide-check2-b). Decision files are as pinned
+(`match_b.js` after amendment 1), and the frozen files equal FROZEN.json.
+
+**Order.** `run_cells_b.js` writes every cell's `count-b.json`, and the log hashes them, before `compare_cells.js`
+opens any `count-a.json`.
+
+**Not kept.** The adapted inputs went to a scratch folder and were deleted fit by fit. Their sha256 are kept per cell
+in `inputs.sha256`, and `adapt_a.js` re-derives them from A's files, listed in `out-cells/a-inputs.sha256`.
+
+**Not checked.** Training, data, fidelity and r\*. The one-gate reading difference is reported, not resolved.
+
+| cell | R (B / A) | M (B / A) | B classes | A classes | check 2 PASS (B / A) | CI, B (outward 6) / A |
+|---|---|---|---|---|---|---|
+| XOR-2 r 1/8 | 87 / 87 | 14 / 14 | MATCH E1 14, other 60, NOT DECIDED 26 | MATCH 14, OTHER 47, ONE-GATE 26, not decided 13 | 100 / 100 | 0.787959–0.928927 / 0.7879–0.9290 |
+| XOR-2 r 1/4 | 3 / 3 | 3 / 3 | MATCH E1 3, NOT DECIDED 97 | MATCH 3, not decided 97 | 100 / 100 | 0.006229–0.085177 / 0.0062–0.0852 |
+| XOR-2 r 3/8 (attempt 2) | 0 / 0 | 0 / 0 | NOT DECIDED 100 | not decided 100 | 100 / 100 | 0–0.036217 / 0–0.0363 |
+| XOR-2 r 7/16 | 0 / 0 | 0 / 0 | NOT DECIDED 100 | not decided 100 | 100 / 100 | 0–0.036217 / 0–0.0363 |
+| PAR-3, 4, 5, 6, 8 at 3/8 | 0 / 0 each | 0 / 0 | NOT DECIDED 100 | not decided 100 | 100 / 100 | 0–0.036217 / 0–0.0363 |
+| CHAIN-3, 4, 5, 6, 8 at 3/8 | 0 / 0 each | 0 / 0 | NOT DECIDED 100 | not decided 100 | 100 / 100 | 0–0.036217 / 0–0.0363 |
+
+**Reading the table.**
+- B's NOT DECIDED counts include every circuit that is not CERTIFIED at the cell's radius (no class is given).
+- In XOR-2 at 1/8, 13 of the 26 NOT DECIDED are CERTIFIED circuits: the one-gate reading difference below.
+- In every cell, A's interval enclosures overlap B's brackets.
+- B's count readings: S+ for XOR-2 at 1/8 (R = 87); S− for every other cell. These are the count's verdicts, before
+  the record's "every control fired" gate.
+
+**Agreement.** Across the 14 cells:
+- B's standings per radius equal A's for all 8,400 (fit, radius) pairs;
+- check 2 agrees for all 1,400 circuits;
+- R and M agree in every cell.
+
+**The 26 disagreements are all the known one-gate reading, all in XOR-2 at 1/8.** They are listed per fit in
+`out-cells/onegate-side-by-side.jsonl`. A calls each ONE-GATE, from its one-gate section (unit 1 with h₁ held at v)
+CERTIFIED on all four balls. B checked all 107 of those section certificates with the frozen checker and accepted
+every one. B's own reading gives:
+- **13 NOT DECIDED.** Gate 1 is constant 0 at the vertices. B needs gate-1 truncation certificates with the constant
+  label, and A writes none for a non-restoration gate 1, so B reports MISSING.
+- **13 robust, other structure.** Gate 1 varies at the vertices (tables 0001, 1110, 0111), or is a restoration
+  refuted on a ball (tables 1100, 0101, 0011). The output lists a nonzero weight on h₁, so neither of B's one-gate
+  criteria holds.
+
+No other disagreement.
+
+**Run-wide check 2 from B's side.** All 1,400 circuits of the 14 cells are REFUTED at 1/2 under B. Each rests on A's
+certificate at 1/2, accepted by B, and check 2 is PASS for all 1,400. No circuit is CERTIFIED, REFUSED or missing at
+1/2.
