@@ -1,0 +1,18 @@
+{
+ "what": "the three development seeds of network round 2's pilot (DEV-PROTOCOL-R2 section 7), written before the first fit",
+ "written": "2026-12-11T07:31:49Z",
+ "writtenNote": "date -u read in the command that wrote this file (D9)",
+ "seeds": [
+  1101,
+  1202,
+  1303
+ ],
+ "rule": "chosen by hand, round 1's pattern (101, 202, 303) with a 1 in front of each; no draw; checked disjoint from every seed named as confirmation in this repository at the time of writing",
+ "checked_disjoint_from": {
+  "neuron-network/confirm/seeds-confirm.json": "6baba901d7f504ec12b005cd71662fbc433b47021c9e047154f5a91d71841cac",
+  "neuron-network-r2/code/circ/seeds-circ.json": "cc748ab24b2ebf121c719ab810bcfe91fec55d07726f1534d3cdfe51f7b301fa"
+ },
+ "confirmation_seeds_checked": 1410,
+ "note": "round 2's own confirmation seeds are not drawn yet (a [seal] blank of PREREG-R2); the seal must skip these three",
+ "use": "each seed s: torch.manual_seed(s) before the network is built (initial weights); torch.Generator().manual_seed(s) for the minibatch order"
+}

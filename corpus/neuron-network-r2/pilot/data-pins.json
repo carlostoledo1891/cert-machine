@@ -1,0 +1,64 @@
+{
+ "what": "Fashion-MNIST, the four official IDX files (gzip), as downloaded; linked and pinned, not committed (D12). Local copies in corpus/neuron-network-r2/data/, excluded by .git/info/exclude.",
+ "source": "https://github.com/zalandoresearch/fashion-mnist (MIT licence); Xiao, Rasul and Vollgraf 2017, arXiv:1708.07747",
+ "upstream_commit": "b2617bb6d3ffa2e429640350f613e3291e10b141 (refs/heads/master by git ls-remote at fetch time)",
+ "published_checksums": "The upstream README publishes MD5 only (table 'MD5 Checksum'); no sha256 is published. Each file's MD5 matches it. README fetched from https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/README.md, sha256 bdf17df9bd8b40c09165c7068b8532032094e0015b54ac09233d0ff8397181ea.",
+ "mirror_check": "The README's own download links (the S3 mirror) were fetched 2026-12-11T07:28:39Z to 07:28:47Z into a scratch folder, compared byte for byte with cmp (identical), and deleted.",
+ "fetched": {
+  "start_utc": "2026-12-11T07:28:28Z",
+  "end_utc": "2026-12-11T07:28:30Z",
+  "method": "curl -sSfL from the raw GitHub URLs; date -u read in the fetching command"
+ },
+ "test_files_handling": "The two t10k files were hashed and sized as opaque bytes only. They were not decompressed, parsed, counted or read by any code path.",
+ "written_utc": "2026-12-11T07:29:00Z",
+ "files": [
+  {
+   "file": "train-images-idx3-ubyte.gz",
+   "role": "train",
+   "bytes": 26421880,
+   "sha256": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+   "md5": "8d4fb7e6c68d591d4c3dfef9ec88bf0d",
+   "md5_published_upstream": "8d4fb7e6c68d591d4c3dfef9ec88bf0d",
+   "md5_matches": true,
+   "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-images-idx3-ubyte.gz",
+   "mirror_url": "http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/train-images-idx3-ubyte.gz",
+   "mirror_bytes_identical": true
+  },
+  {
+   "file": "train-labels-idx1-ubyte.gz",
+   "role": "train",
+   "bytes": 29515,
+   "sha256": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+   "md5": "25c81989df183df01b3e8a0aad5dffbe",
+   "md5_published_upstream": "25c81989df183df01b3e8a0aad5dffbe",
+   "md5_matches": true,
+   "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-labels-idx1-ubyte.gz",
+   "mirror_url": "http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/train-labels-idx1-ubyte.gz",
+   "mirror_bytes_identical": true
+  },
+  {
+   "file": "t10k-images-idx3-ubyte.gz",
+   "role": "test",
+   "bytes": 4422102,
+   "sha256": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+   "md5": "bef4ecab320f06d8554ea6380940ec79",
+   "md5_published_upstream": "bef4ecab320f06d8554ea6380940ec79",
+   "md5_matches": true,
+   "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/t10k-images-idx3-ubyte.gz",
+   "mirror_url": "http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/t10k-images-idx3-ubyte.gz",
+   "mirror_bytes_identical": true
+  },
+  {
+   "file": "t10k-labels-idx1-ubyte.gz",
+   "role": "test",
+   "bytes": 5148,
+   "sha256": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5",
+   "md5": "bb300cfdad3c16e7a12a480ee83cd310",
+   "md5_published_upstream": "bb300cfdad3c16e7a12a480ee83cd310",
+   "md5_matches": true,
+   "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/t10k-labels-idx1-ubyte.gz",
+   "mirror_url": "http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/t10k-labels-idx1-ubyte.gz",
+   "mirror_bytes_identical": true
+  }
+ ]
+}

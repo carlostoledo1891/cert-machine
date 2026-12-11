@@ -1,0 +1,45 @@
+{
+ "what": "the software of network round 2's pilot (DEV-PROTOCOL-R2 section 7, training contract), written before the first fit: two venvs outside the repository, one for training (torch), one for the exact evaluation and verifier A (python-flint), and Node for checker B",
+ "written": "2026-12-11T07:32:05Z",
+ "writtenNote": "date -u read in the command that wrote this file (D9)",
+ "python": "3.12.13 (Homebrew python3.12), macOS-27.0-arm64-arm-64bit",
+ "training_env": {
+  "venv": "scratchpad venv-torch (round 1's environment)",
+  "pins": "corpus/neuron-network/PINS.json, sha256 06bcb359126a8a766b6b0f17d6060b82556b61c810d3f229baa9094347c2ca56: torch 2.15.0 and numpy 2.5.5 with every dependency, each pinned by its wheel's sha256",
+  "pip_freeze": [
+   "Jinja2==3.1.6",
+   "MarkupSafe==3.0.4",
+   "filelock==4.5.0",
+   "fsspec==2026.9.0",
+   "mpmath==1.3.0",
+   "networkx==3.7",
+   "numpy==2.5.5",
+   "setuptools==84.2.1",
+   "sympy==1.14.0",
+   "torch==2.15.0",
+   "typing_extensions==4.16.0"
+  ],
+  "pip_freeze_equals_round1_pins": true
+ },
+ "exact_env": {
+  "venv": "scratchpad venv-r2 (verifier A's environment)",
+  "pins": "corpus/neuron-network-r2/code/rv/PINS.json, sha256 66549e3298150263747c49f84aad9c42286af167d6e72d01e866a89120f9bda3",
+  "packages": [
+   {
+    "name": "python-flint",
+    "version": "0.9.0",
+    "wheel": "python_flint-0.9.0-cp310-abi3-macosx_11_0_arm64.whl",
+    "sha256": "025fd4e77f2cbbf40f63b9cd7571aad3803deb57aecd72e7c397480fe84921a0"
+   }
+  ],
+  "pip_freeze": [
+   "python-flint==0.9.0"
+  ],
+  "no_torch": true
+ },
+ "node": {
+  "version": "v24.14.1",
+  "use": "checker B (code/checkb, frozen in code/rv/FROZEN.json)"
+ },
+ "threads": "training: torch.set_num_threads(1), torch.use_deterministic_algorithms(True), float32, CPU; several one-thread fits may run as separate processes at once (training time is descriptive only)"
+}

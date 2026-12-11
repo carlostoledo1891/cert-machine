@@ -1,0 +1,14 @@
+2026-12-11T07:31:19Z make_val.py wrote val-index.json sha256 988c5126b74153d88e65e59e9a12402e41ab83bb3b20e3367c4b6ebfc1dd2756 (Python 3.12.13), before any fit
+2026-12-11T07:31:49Z seeds-dev.json written, sha256 b3e2a9df54b000d0605059f3fcbbaed72b99b608b3558c3f41cc15ea1e073f3f, seeds 1101 1202 1303, before any fit
+2026-12-11T07:31:34Z rc13_data.py (red control 13, data half): fired, exit 0; rc13-data.log sha256 418f0286e9dee662252446ef5af322dc8e859505af3efce012ec4e30510962cd
+2026-12-11T07:32:05Z PINS.json written, sha256 9a910bc834485bdf61b0f9ec5ea48efc356ef17ed6b1be77ee3547e2635ae8c0 (torch 2.15.0 env = round 1 PINS; python-flint 0.9.0 wheel sha256 025fd4e7...21a0), before any fit
+2026-12-11T07:34:35Z estimate before the first fit: exact evaluation of 5,000 validation images by A's forward measured on UNTRAINED exports (seed 7, not a development seed; no training step): 11.7 s CPU at w=64, 52.3 s at w=256. Training from the preflight: about 4-8 s per fit at w<=128, about 30 s at w=256 (guess). P1 72 fits x ~20 s = ~24 CPU-min; P2 60 fits, ~31 CPU-min; run 6 at a time on 8 cores: P1+P2 about 15-25 min wall. P3 at most 2 arms x 3 seeds x 10 images x 30 s = 30 min, plus B. Well under the 3 h mark.
+2026-12-11T07:35:23Z P1 start: 72 fits into out/attempt-1/p1
+2026-12-11T07:53:25Z note: the Mac slept during P1, 07:35:49Z to 07:52:04Z (pmset log: 'Dark Wake Thermal Emergency', then 'Maintenance Sleep' 962 s; AC power, lid open). Fits paused and resumed; no fit failed. Training wall times of fits that straddle it are inflated; exact accuracies are not affected. From 07:53Z caffeinate -i -s holds a no-sleep assertion on the runner; P2 and P3 run under caffeinate.
+2026-12-11T07:57:19Z P1 end: 72 fits, 72 done
+2026-12-11T07:57:27Z P2 start: 60 fits into out/attempt-1/p2
+2026-12-11T08:05:14Z P2 end: 60 fits, 60 done
+2026-12-11T08:05:35Z rule_recheck.js (second implementation of section 6's rule, integers, Node): exit 0
+2026-12-11T08:05:39Z P3 smoke start (A then B), one process, caffeinate -i -s, loadavg { 4.79 8.02 11.18 }
+2026-12-11T08:46:39Z P3 smoke: A 2026-12-11T08:05:40Z to 2026-12-11T08:31:48Z, then B; into out/attempt-1/p3
+2026-12-11T08:46:57Z pilot done: P1 72/72, P2 60/60, P3 60 queries (A 12 CERTIFIED, 48 REFUSED resources; B 12 ACCEPT, 48 NO-CLAIM). Nothing staged or committed.
