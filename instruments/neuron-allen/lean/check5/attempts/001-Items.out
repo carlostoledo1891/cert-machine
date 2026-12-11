@@ -1,0 +1,56 @@
+2026-12-11T01:53:23Z
+95679354453077c81707206bdfc52359ede7b2da2fb8865679ed8ea2d14e4c15  Neuron/TwoGate/Items.lean
+Neuron/TwoGate/Items.lean:207:43: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+Neuron/TwoGate/Items.lean:207:22: warning: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Neuron/TwoGate/Items.lean:223:61: warning: `List.take_succ` has been deprecated: Use `List.take_add_one` instead
+
+Hint: Replace the deprecated name:
+  List.take_s̵u̵c̵c̵a̲d̲d̲_̲o̲n̲e̲
+Neuron/TwoGate/Items.lean:229:8: warning: `List.take_succ` has been deprecated: Use `List.take_add_one` instead
+
+Hint: Replace the deprecated name:
+  List.take_s̵u̵c̵c̵a̲d̲d̲_̲o̲n̲e̲
+Neuron/TwoGate/Items.lean:236:2: error: `simp` made no progress
+Neuron/TwoGate/Items.lean:266:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ∀ (hj : j < _a), (chainCirc L k)[j] = chainGate L j
+Error: Application type mismatch: The argument
+  hj
+has type
+  j < _a
+but is expected to have type
+  j < List.length (chainCirc L k)
+in the application
+  (chainCirc L k)[j]
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case succ
+L j k : ℕ
+ih : ∀ (hj : j < List.length (chainCirc L k)), (chainCirc L k)[j] = chainGate L j
+hj : j < List.length (chainCirc L (k + 1))
+⊢ (chainCirc L k ++ [chainGate L k])[j] = chainGate L j
+Neuron/TwoGate/Items.lean:323:62: error: Application type mismatch: The argument
+  m
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  m + 1 < ((chainCirc L (m + 1)).outs y).length
+of sort `Prop` in the application
+  ih ?m.329 m
+Neuron/TwoGate/Items.lean:341:4: error: Type mismatch
+  congrArg ?m.148 (chainCirc_outs (m + 1) y (m + 1) le_rfl m ?m.164)
+has type
+  ?m.148 ((chainCirc (m + 1) (m + 1)).outs y)[m] = ?m.148 (chain y (m + 1))
+but is expected to have type
+  (some ((chainCircuit (m + 1)).outs y)[m]).getD 0 = chain y (m + 1)
+Neuron/TwoGate/Items.lean:346:8: error: Failed to rewrite using equation theorems for `chainCircuit`
+lean exit=1

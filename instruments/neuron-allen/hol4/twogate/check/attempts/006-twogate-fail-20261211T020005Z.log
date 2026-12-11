@@ -1,0 +1,80 @@
+Scanning ../net
+Scanned 2 directories
+Building 1 theory file
+Starting work on twogateTheory
+twogateTheory                                               (6s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** twogateTheory (status 1)
+ <<HOL message: Created theory "twogate">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in twogate)>>
+ Saved theorem _______ "hc_compute"
+ Saved definition ____ "hc_def"
+ Saved induction _____ "hc_ind"
+ Saved theorem _______ "par_compute"
+ Saved definition ____ "par_def"
+ Saved definition ____ "fire_def"
+ Saved definition ____ "outs_def"
+ Saved definition ____ "cout_def"
+ Saved definition ____ "deps_def"
+ Saved induction _____ "deps_ind"
+ Saved definition ____ "cdepth_def"
+ Saved theorem _______ "chain_gate_compute"
+ Saved definition ____ "chain_gate_def"
+ Saved definition ____ "chainc_def"
+ Saved theorem _______ "gate_step"
+ Saved theorem _______ "E1"
+ Saved theorem _______ "E2"
+ Saved theorem _______ "E3"
+ Saved theorem _______ "E4a"
+ Saved theorem _______ "E4b"
+ Saved theorem _______ "outs_append"
+ Saved theorem _______ "deps_append"
+ Saved theorem _______ "sum_pick"
+ Saved theorem _______ "chainc_SUC"
+ Saved theorem _______ "outs_chain"
+ Saved theorem _______ "foldr_max_le"
+ Proof of 
+ 
+ ∀l m. MEM m l ∧ EVERY (λx. x ≤ m) l ⇒ FOLDR MAX 0 l = m
+ 
+ failed.
+ Tactic failure proving "foldr_max"; heap saved to twogate.foldr_max.dumpedheap.
+ Resume with: bin/hol --holstate=twogate.foldr_max.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/twogate/.hol/logs/twogateTheory
+--- log
+<<HOL message: Created theory "twogate">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in twogate)>>
+Saved theorem _______ "hc_compute"
+Saved definition ____ "hc_def"
+Saved induction _____ "hc_ind"
+Saved theorem _______ "par_compute"
+Saved definition ____ "par_def"
+Saved definition ____ "fire_def"
+Saved definition ____ "outs_def"
+Saved definition ____ "cout_def"
+Saved definition ____ "deps_def"
+Saved induction _____ "deps_ind"
+Saved definition ____ "cdepth_def"
+Saved theorem _______ "chain_gate_compute"
+Saved definition ____ "chain_gate_def"
+Saved definition ____ "chainc_def"
+Saved theorem _______ "gate_step"
+Saved theorem _______ "E1"
+Saved theorem _______ "E2"
+Saved theorem _______ "E3"
+Saved theorem _______ "E4a"
+Saved theorem _______ "E4b"
+Saved theorem _______ "outs_append"
+Saved theorem _______ "deps_append"
+Saved theorem _______ "sum_pick"
+Saved theorem _______ "chainc_SUC"
+Saved theorem _______ "outs_chain"
+Saved theorem _______ "foldr_max_le"
+Proof of 
+
+∀l m. MEM m l ∧ EVERY (λx. x ≤ m) l ⇒ FOLDR MAX 0 l = m
+
+failed.
+Tactic failure proving "foldr_max"; heap saved to twogate.foldr_max.dumpedheap.
+Resume with: bin/hol --holstate=twogate.foldr_max.dumpedheap
+holmake exit=1

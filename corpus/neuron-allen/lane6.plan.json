@@ -1,0 +1,2740 @@
+{
+ "format": "cert-machine lane plan 2",
+ "laneId": "neuron-allen-2026-12",
+ "route": "formal",
+ "what": "Two gates for robust XOR, and a serial parity chain (corpus/neuron-allen/PREREG-5.md, items E1 to E5, E4 as (a) and (b), E5 as its three clauses E5a, E5b, E5c): each item proved as written in two kernels written apart, Lean 4 (with the external kernels nanoda and con-leche on its export) and HOL4, with the PREREG's six red controls fired in each. This record reads the two sides' committed logs, one reader per side (method A the Lean side, in Python; method B the HOL4 side, in Node.js), and runs neither prover. It is the lane's sixth record; the earlier ones stay unchanged beside it",
+ "record": "certs/neuron-allen-6.json",
+ "sealed": {
+  "file": "corpus/neuron-allen/PREREG-5.md",
+  "registered": "2026-12-11T01:47:47Z"
+ },
+ "inputs": [
+  "corpus/neuron-allen/PREREG-2.md",
+  "instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean",
+  "instruments/neuron-allen/lean/Neuron/TwoGate/Red/Controls.lean",
+  "instruments/neuron-allen/lean/Neuron/TwoGate/Red/Sorry.lean",
+  "instruments/neuron-allen/lean/Axioms5.lean",
+  "instruments/neuron-allen/lean/Neuron/Gate/Interval.lean",
+  "instruments/neuron-allen/lean/Neuron/Gate/Robust.lean",
+  "instruments/neuron-allen/lean/Neuron/Gate/Circuits.lean",
+  "instruments/neuron-allen/lean/lakefile.toml",
+  "instruments/neuron-allen/lean/lake-manifest.json",
+  "instruments/neuron-allen/lean/lean-toolchain",
+  "instruments/neuron-allen/lean/check5/SHA256SUMS",
+  "instruments/neuron-allen/lean/check5/axioms.out",
+  "instruments/neuron-allen/lean/check5/axioms_check.out",
+  "instruments/neuron-allen/lean/check5/axioms_check.py",
+  "instruments/neuron-allen/lean/check5/build.out",
+  "instruments/neuron-allen/lean/check5/decls.txt",
+  "instruments/neuron-allen/lean/check5/finished.txt",
+  "instruments/neuron-allen/lean/check5/started.txt",
+  "instruments/neuron-allen/lean/check5/leche-neuron5.out",
+  "instruments/neuron-allen/lean/check5/leche-neuron5-red6.out",
+  "instruments/neuron-allen/lean/check5/nanoda-neuron5.json",
+  "instruments/neuron-allen/lean/check5/nanoda-neuron5.out",
+  "instruments/neuron-allen/lean/check5/nanoda-neuron5-red6.json",
+  "instruments/neuron-allen/lean/check5/nanoda-neuron5-red6.out",
+  "instruments/neuron-allen/lean/check5/red5-check.out",
+  "instruments/neuron-allen/lean/check5/red5-decls.txt",
+  "instruments/neuron-allen/lean/check5/red5-sorry.out",
+  "instruments/neuron-allen/lean/check5/run5.sh",
+  "instruments/neuron-allen/lean/check5/tamper5.py",
+  "instruments/neuron-allen/lean/check5/tamper5.txt",
+  "instruments/neuron-allen/lean/check5/verdict.txt",
+  "instruments/neuron-allen/lean/check5/attempts/001-Items.out",
+  "instruments/neuron-allen/lean/check5/attempts/002-scratch_xor.out",
+  "instruments/neuron-allen/lean/check5/attempts/003-Items.out",
+  "instruments/neuron-allen/lean/check5/attempts/004-Items.out",
+  "instruments/neuron-allen/lean/check5/attempts/005-build-Items.out",
+  "instruments/neuron-allen/lean/check5/attempts/006-Controls.out",
+  "instruments/neuron-allen/lean/check5/attempts/007-Controls.out",
+  "instruments/neuron-allen/lean/check5/attempts/008-build-Controls.out",
+  "instruments/neuron-allen/lean/check5/attempts/009-Sorry.out",
+  "instruments/neuron-allen/lean/check5/attempts/010-Axioms5.out",
+  "instruments/neuron-allen/lean/check5/attempts/011-Axioms5.out",
+  "instruments/neuron-allen/lean/check5/attempts/012-build-Controls.out",
+  "instruments/neuron-allen/lean/check5/attempts/scratch_xor.lean",
+  "instruments/neuron-allen/lean/check5/attempts/tamper-probe.py",
+  "instruments/neuron-allen/lean/check5/attempts/tamper-trials.txt",
+  "instruments/neuron-allen/lean/check5/attempts/trial-leche-n5-t.out",
+  "instruments/neuron-allen/lean/check5/attempts/trial-leche-n5.out",
+  "instruments/neuron-allen/lean/check5/attempts/trial-nanoda-n5-t.out",
+  "instruments/neuron-allen/lean/check5/attempts/trial-nanoda-n5.out",
+  "instruments/neuron-allen/lean/check5/attempts/try.sh",
+  "instruments/neuron-allen/lean/check5/attempts/work-finished.txt",
+  "instruments/neuron-allen/lean/check5/attempts/work-started.txt",
+  "instruments/neuron-allen/kcheck/SHA256SUMS",
+  "instruments/neuron-allen/hol4/twogate/twogateScript.sml",
+  "instruments/neuron-allen/hol4/twogate/Holmakefile",
+  "instruments/neuron-allen/hol4/twogate/stmtcheck.sml",
+  "instruments/neuron-allen/hol4/twogate/run.sh",
+  "instruments/neuron-allen/hol4/twogate/red/neg/twogaterednegScript.sml",
+  "instruments/neuron-allen/hol4/twogate/red/neg/Holmakefile",
+  "instruments/neuron-allen/hol4/twogate/red/cheat/twogateredcheatScript.sml",
+  "instruments/neuron-allen/hol4/twogate/red/cheat/Holmakefile",
+  "instruments/neuron-allen/hol4/twogate/red/rc1/twogateredrc1Script.sml",
+  "instruments/neuron-allen/hol4/twogate/red/rc1/Holmakefile",
+  "instruments/neuron-allen/hol4/twogate/red/rc2/twogateredrc2Script.sml",
+  "instruments/neuron-allen/hol4/twogate/red/rc2/Holmakefile",
+  "instruments/neuron-allen/hol4/twogate/red/rc4/twogateredrc4Script.sml",
+  "instruments/neuron-allen/hol4/twogate/red/rc4/Holmakefile",
+  "instruments/neuron-allen/hol4/tagcheck.sml",
+  "instruments/neuron-allen/hol4/net/netScript.sml",
+  "instruments/neuron-allen/hol4/twogate/check/SHA256SUMS",
+  "instruments/neuron-allen/hol4/twogate/check/build.out",
+  "instruments/neuron-allen/hol4/twogate/check/hol4-version.txt",
+  "instruments/neuron-allen/hol4/twogate/check/net.log",
+  "instruments/neuron-allen/hol4/twogate/check/twogate.log",
+  "instruments/neuron-allen/hol4/twogate/check/red-cheat-build.out",
+  "instruments/neuron-allen/hol4/twogate/check/red-cheat-tagcheck.out",
+  "instruments/neuron-allen/hol4/twogate/check/red-neg-build.out",
+  "instruments/neuron-allen/hol4/twogate/check/red-neg-tagcheck.out",
+  "instruments/neuron-allen/hol4/twogate/check/red-rc1-build.out",
+  "instruments/neuron-allen/hol4/twogate/check/red-rc2-build.out",
+  "instruments/neuron-allen/hol4/twogate/check/red-rc4-build.out",
+  "instruments/neuron-allen/hol4/twogate/check/stmtcheck-red.out",
+  "instruments/neuron-allen/hol4/twogate/check/stmtcheck.out",
+  "instruments/neuron-allen/hol4/twogate/check/summary.txt",
+  "instruments/neuron-allen/hol4/twogate/check/tagcheck.out",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/000-work-started.txt",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/001-stmtcheck-before-proofs.sml",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/001-stmtcheck-before-proofs.txt",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/002-stmtcheck-definitions-only-20261211T015540Z.out",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/004-twogate-fail-20261211T015837Z.log",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/005-twogate-fail-20261211T015858Z.log",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/006-twogate-fail-20261211T020005Z.log",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/007-twogateredneg-fail-20261211T020252Z.log",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/008-twogateredneg-fail-20261211T020308Z.log",
+  "instruments/neuron-allen/hol4/check/hol4-version.txt"
+ ],
+ "volatile": [],
+ "methods": {
+  "A": {
+   "run": [
+    "python3",
+    "-I",
+    "instruments/neuron-allen/read_a6.py"
+   ],
+   "capSeconds": 120,
+   "code": [
+    "instruments/neuron-allen/read_a6.py"
+   ],
+   "exposure": "read_a6.py was written on 2026-12-11 by Claude (the AI model), after both sides had reported, in the session that wrote this plan, apart from read_b6.mjs, with which it shares no code. It reads only the Lean side: the logs check5/run5.sh wrote (instruments/neuron-allen/lean/check5, with its attempts folder), the Lean sources under Neuron/TwoGate (and Neuron/Gate only through check5/SHA256SUMS), and the first lane's kcheck/SHA256SUMS for the tools' identity; it decides nothing. The decisions are Lean's kernel (lake build), nanoda's and con-leche's on the export, and #print axioms. The Lean proofs were written by a Claude agent (model opus) from PREREG-5, PREREG-2 and the Lean sources under Neuron/Gate, as PREREG-5 assigns them; the Lean statements were held to the PREREG by reading, and this reader checks of them mechanically only their numeric constants"
+  },
+  "B": {
+   "run": [
+    "node",
+    "instruments/neuron-allen/read_b6.mjs"
+   ],
+   "capSeconds": 120,
+   "code": [
+    "instruments/neuron-allen/read_b6.mjs"
+   ],
+   "exposure": "read_b6.mjs was written on 2026-12-11 by the same author in the same session, in Node.js, apart from read_a6.py, with which it shares no code. It reads only the HOL4 side: the logs twogate/run.sh wrote (instruments/neuron-allen/hol4/twogate/check, with named files of its attempts folder), the HOL4 scripts under hol4/twogate, and the lane's second record's hol4/check/hol4-version.txt for HOL4's identity; it decides nothing. The decisions are HOL4's kernel (Holmake), its tag check (tagcheck.sml) and its statement check (stmtcheck.sml), HOL4 code run by HOL4 whose printouts are read here. The HOL4 proofs were written by a second Claude agent (model opus) from PREREG-5, PREREG-2 and hol4/net, apart from the Lean proofs, as PREREG-5 assigns them; this record does not measure that separation"
+  }
+ },
+ "controls": [
+  {
+   "id": "r1-E1-at-half",
+   "blocking": true,
+   "what": "PREREG-5 red control 1: E1 at r = 1/2 is false, its negation proved at the vertex (1, 0), y = (1/2, 0), and E1's proof does not close on r <= 1/2. Method A (Lean): red1_false (not E1At (1/2)) and red1_le_false (not E1 on 0 <= r <= 1/2) built, exported, axioms propext, Classical.choice and Quot.sound only, the export accepted by nanoda and con-leche; the witness read from red1_false's proof is that vertex and that point at radius 1/2; red1_script_fails builds only because E1's script fails on r <= 1/2 inside fail_if_success, its script line for line that of its green twin red1_script_green, which proves E1 as written and runs E1's own proof after its intro. Method B (HOL4): twogateredneg.rc1_witness, rc1_neg and rc1_neg_le built, tag DISK_THM only, each statement as written in the statement check, the witness read from rc1_witness as HOL4 printed it; red/rc1 (E1 on r <= 1/2, E1's proof word for word, compared here; its statement E1's but for that one change, compared here in the source) fails to build at a tactic failure on E1_le",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/lean/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/exportExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/axiomsExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/nanoda/accepts",
+       "=",
+       true
+      ],
+      [
+       "/lean/leche/accepts",
+       "=",
+       true
+      ],
+      [
+       "/red/red1_false/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red1_false/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/red/red1_false/witness",
+       "=",
+       {
+        "point": [
+         "1/2",
+         "0"
+        ],
+        "radius": "1/2",
+        "vertex": [
+         1,
+         0
+        ]
+       }
+      ],
+      [
+       "/red/red1_le_false/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red1_le_false/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/red/red1_script_fails/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red1_script_fails/axioms",
+       "=",
+       []
+      ],
+      [
+       "/red/red1_script_fails/failIfSuccess",
+       "=",
+       true
+      ],
+      [
+       "/red/red1_script_fails/sameScriptAsGreenTwin",
+       "=",
+       true
+      ],
+      [
+       "/red/red1_script_green/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red1_script_green/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/red/red1_script_green/itemProofAfterIntro",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/red/neg/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/red/neg/tagcheckExit",
+       "=",
+       0
+      ],
+      [
+       "/red/neg/theorems/rc1_witness",
+       "=",
+       {
+        "statement": "as written",
+        "tag": "DISK_THM ok"
+       }
+      ],
+      [
+       "/red/neg/theorems/rc1_neg",
+       "=",
+       {
+        "statement": "as written",
+        "tag": "DISK_THM ok"
+       }
+      ],
+      [
+       "/red/neg/theorems/rc1_neg_le",
+       "=",
+       {
+        "statement": "as written",
+        "tag": "DISK_THM ok"
+       }
+      ],
+      [
+       "/red/witness1",
+       "=",
+       {
+        "point": [
+         "1/2",
+         "0"
+        ],
+        "radius": "1/2",
+        "vertex": [
+         1,
+         0
+        ]
+       }
+      ],
+      [
+       "/red/rc1/buildExit",
+       "!=",
+       0
+      ],
+      [
+       "/red/rc1/buildExit",
+       "!=",
+       null
+      ],
+      [
+       "/red/rc1/tacticFailure",
+       "=",
+       true
+      ],
+      [
+       "/red/rc1/proofSameAsItem",
+       "=",
+       true
+      ],
+      [
+       "/red/rc1/statementIsItemsButOneChange",
+       "=",
+       true
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "r2-no-restoring-gate",
+   "blocking": true,
+   "what": "PREREG-5 red control 2: E1 without the restoring gate, G(y1 + y2 - 1/2), is false at r = 1/4, its negation proved at the vertex (1, 0), y = (3/4, -1/4), and E1's proof does not close on it. Method A: red2_false (at r = 1/4) and red2_item_false (the variant for every 0 <= r < 1/2) built, exported, the three axioms only, accepted by both external kernels, the witness read from red2_false's proof; red2_script_fails builds only because E1's script fails on the variant, its script line for line that of red1_script_green (E1's own proof after its intro). Method B: twogateredneg.rc2_witness, rc2_neg, rc2_neg_item built, DISK_THM only, as written, the witness read from rc2_witness as printed; red/rc2 (E1's proof word for word on the variant, its statement E1's but for the gate's argument) fails at a tactic failure on E1_noq",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/lean/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/exportExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/axiomsExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/nanoda/accepts",
+       "=",
+       true
+      ],
+      [
+       "/lean/leche/accepts",
+       "=",
+       true
+      ],
+      [
+       "/red/red2_false/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red2_false/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/red/red2_false/witness",
+       "=",
+       {
+        "point": [
+         "3/4",
+         "-1/4"
+        ],
+        "radius": "1/4",
+        "vertex": [
+         1,
+         0
+        ]
+       }
+      ],
+      [
+       "/red/red2_item_false/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red2_item_false/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/red/red2_script_fails/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red2_script_fails/axioms",
+       "=",
+       []
+      ],
+      [
+       "/red/red2_script_fails/failIfSuccess",
+       "=",
+       true
+      ],
+      [
+       "/red/red2_script_fails/sameScriptAsGreenTwin",
+       "=",
+       true
+      ],
+      [
+       "/red/red1_script_green/itemProofAfterIntro",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/red/neg/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/red/neg/tagcheckExit",
+       "=",
+       0
+      ],
+      [
+       "/red/neg/theorems/rc2_witness",
+       "=",
+       {
+        "statement": "as written",
+        "tag": "DISK_THM ok"
+       }
+      ],
+      [
+       "/red/neg/theorems/rc2_neg",
+       "=",
+       {
+        "statement": "as written",
+        "tag": "DISK_THM ok"
+       }
+      ],
+      [
+       "/red/neg/theorems/rc2_neg_item",
+       "=",
+       {
+        "statement": "as written",
+        "tag": "DISK_THM ok"
+       }
+      ],
+      [
+       "/red/witness2",
+       "=",
+       {
+        "point": [
+         "3/4",
+         "-1/4"
+        ],
+        "radius": "1/4",
+        "vertex": [
+         1,
+         0
+        ]
+       }
+      ],
+      [
+       "/red/rc2/buildExit",
+       "!=",
+       0
+      ],
+      [
+       "/red/rc2/buildExit",
+       "!=",
+       null
+      ],
+      [
+       "/red/rc2/tacticFailure",
+       "=",
+       true
+      ],
+      [
+       "/red/rc2/proofSameAsItem",
+       "=",
+       true
+      ],
+      [
+       "/red/rc2/statementIsItemsButOneChange",
+       "=",
+       true
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "r3-chain-bias-zero",
+   "blocking": true,
+   "what": "PREREG-5 red control 3: E4 with the chain's bias -1/2 replaced by 0 is false at L = 2, r = 1/4, its negation proved at b = (0, 0), y = (0, 1/4), where h2 = G(1/4) = 1 and the parity is 0; and at r = 0 the variant is right on every vertex, so r = 0 is no witness. Method A: red3_witness (the point in the ball, h2 = 1, the parity false), red3_false (E4(a) for the variant at L = 2, r = 1/4), red3b_false (E4(b)) and red3_r0_no_witness built, exported, the three axioms only, accepted by both kernels; the witness read from red3_witness's statement; the variant's chain chain0 is, read from the source, E4's chain with ' - 1 / 2' taken out of its one recursive line and nothing else changed; as an extra check the PREREG does not ask for, red3_script_fails builds only because E4(a)'s proof (read here as the same after its intro, chain0 for chain) fails on the variant. Method B: twogateredneg.rc3_witness, rc3_neg, rc3_neg_item_a, rc3_neg_item_b and rc3_r0 built, DISK_THM only, as written; the witness read from rc3_witness as printed; the variant hc0_def, as written in the statement check, is hc_def with '- 1 / 2' made '+ 0'",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/lean/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/exportExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/axiomsExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/nanoda/accepts",
+       "=",
+       true
+      ],
+      [
+       "/lean/leche/accepts",
+       "=",
+       true
+      ],
+      [
+       "/red/red3_witness/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red3_witness/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/red/red3_witness/witness",
+       "=",
+       {
+        "b": [
+         0,
+         0
+        ],
+        "h2": 1,
+        "radius": "1/4",
+        "y": [
+         "0",
+         "1/4"
+        ]
+       }
+      ],
+      [
+       "/red/red3_false/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red3_false/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/red/red3b_false/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red3b_false/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/red/red3_r0_no_witness/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red3_r0_no_witness/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/red/chain0/isChainWithoutBias",
+       "=",
+       true
+      ],
+      [
+       "/red/red3_script_fails/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red3_script_fails/axioms",
+       "=",
+       []
+      ],
+      [
+       "/red/red3_script_fails/failIfSuccess",
+       "=",
+       true
+      ],
+      [
+       "/red/red3_script_fails/sameAsE4aUpToChain0",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/red/neg/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/red/neg/tagcheckExit",
+       "=",
+       0
+      ],
+      [
+       "/red/neg/theorems/rc3_witness",
+       "=",
+       {
+        "statement": "as written",
+        "tag": "DISK_THM ok"
+       }
+      ],
+      [
+       "/red/neg/theorems/rc3_neg",
+       "=",
+       {
+        "statement": "as written",
+        "tag": "DISK_THM ok"
+       }
+      ],
+      [
+       "/red/neg/theorems/rc3_neg_item_a",
+       "=",
+       {
+        "statement": "as written",
+        "tag": "DISK_THM ok"
+       }
+      ],
+      [
+       "/red/neg/theorems/rc3_neg_item_b",
+       "=",
+       {
+        "statement": "as written",
+        "tag": "DISK_THM ok"
+       }
+      ],
+      [
+       "/red/neg/theorems/rc3_r0",
+       "=",
+       {
+        "statement": "as written",
+        "tag": "DISK_THM ok"
+       }
+      ],
+      [
+       "/red/witness3",
+       "=",
+       {
+        "b": [
+         0,
+         0
+        ],
+        "h2": 1,
+        "parity": 0,
+        "radius": "1/4",
+        "y": [
+         "0",
+         "1/4"
+        ]
+       }
+      ],
+      [
+       "/red/hc0IsHcWithBias0",
+       "=",
+       true
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "r4-E2-at-fifth",
+   "blocking": true,
+   "what": "PREREG-5 red control 4: E2 at r = 1/5 is false, its negation proved with w1 = w2 = 1, c = -1/2 (PREREG-2's N5), and E2's proof does not close on it. Method A: red4_false (not E2At (1/5)) and red4_from_false (not E2 from 1/5) built, exported, the three axioms only, accepted by both kernels, the weights read from red4_false's proof; red4_script_fails builds only because E2's script fails from r = 1/5, line for line its green twin red4_script_green, which proves E2 as written and runs E2's own proof after its intro. Method B: twogateredneg.rc4_witness, rc4_neg, rc4_neg_item built, DISK_THM only, as written, the weights read from rc4_witness as printed; red/rc4 (E2's proof word for word, its statement E2's but for 1/5 in place of 1/4) fails at a tactic failure on E2_fifth",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/lean/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/exportExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/axiomsExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/nanoda/accepts",
+       "=",
+       true
+      ],
+      [
+       "/lean/leche/accepts",
+       "=",
+       true
+      ],
+      [
+       "/red/red4_false/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red4_false/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/red/red4_false/witness",
+       "=",
+       {
+        "radius": "1/5",
+        "w1w2c": [
+         "1",
+         "1",
+         "-1/2"
+        ]
+       }
+      ],
+      [
+       "/red/red4_from_false/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red4_from_false/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/red/red4_script_fails/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red4_script_fails/axioms",
+       "=",
+       []
+      ],
+      [
+       "/red/red4_script_fails/failIfSuccess",
+       "=",
+       true
+      ],
+      [
+       "/red/red4_script_fails/sameScriptAsGreenTwin",
+       "=",
+       true
+      ],
+      [
+       "/red/red4_script_green/exported",
+       "=",
+       true
+      ],
+      [
+       "/red/red4_script_green/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/red/red4_script_green/itemProofAfterIntro",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/red/neg/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/red/neg/tagcheckExit",
+       "=",
+       0
+      ],
+      [
+       "/red/neg/theorems/rc4_witness",
+       "=",
+       {
+        "statement": "as written",
+        "tag": "DISK_THM ok"
+       }
+      ],
+      [
+       "/red/neg/theorems/rc4_neg",
+       "=",
+       {
+        "statement": "as written",
+        "tag": "DISK_THM ok"
+       }
+      ],
+      [
+       "/red/neg/theorems/rc4_neg_item",
+       "=",
+       {
+        "statement": "as written",
+        "tag": "DISK_THM ok"
+       }
+      ],
+      [
+       "/red/witness4",
+       "=",
+       {
+        "radius": "1/5",
+        "w1w2c": [
+         "1",
+         "1",
+         "-1/2"
+        ]
+       }
+      ],
+      [
+       "/red/rc4/buildExit",
+       "!=",
+       0
+      ],
+      [
+       "/red/rc4/buildExit",
+       "!=",
+       null
+      ],
+      [
+       "/red/rc4/tacticFailure",
+       "=",
+       true
+      ],
+      [
+       "/red/rc4/proofSameAsItem",
+       "=",
+       true
+      ],
+      [
+       "/red/rc4/statementIsItemsButOneChange",
+       "=",
+       true
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "r5-sorry-cheat",
+   "blocking": true,
+   "what": "PREREG-5 red control 5: a theorem closed by sorry (Lean) or cheat (HOL4) is refused by the axiom and tag checks. Method A: Neuron/TwoGate/Red/Sorry.lean (E1 at r = 1/2, closed by sorry) compiles, #print axioms lists sorryAx for red5_sorry (parsed here), and axioms_check.py refuses it, exit 1. Method B: red/cheat (E1 on r <= 1/2, the statement of red/rc1's variant, compared here, closed by cheat) builds, Holmake marks it CHEATED, and the tag check finds the oracle cheat on twogateredcheat.E1_le_cheat, marks it BAD and exits 1",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/red/red5_sorry/leanExit",
+       "=",
+       0
+      ],
+      [
+       "/red/red5_sorry/sorryAx",
+       "=",
+       true
+      ],
+      [
+       "/red/red5_sorry/checkExit",
+       "=",
+       1
+      ],
+      [
+       "/red/red5_sorry/checkRefused",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/red/cheat/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/red/cheat/cheated",
+       "=",
+       true
+      ],
+      [
+       "/red/cheat/tagcheckExit",
+       "=",
+       1
+      ],
+      [
+       "/red/cheat/caught",
+       "=",
+       true
+      ],
+      [
+       "/red/cheat/statementIsRc1Variant",
+       "=",
+       true
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "r6-changed-statement",
+   "blocking": true,
+   "what": "PREREG-5 red control 6: a tampered export (E1's statement changed) is refused by both external kernels; a changed HOL4 statement reads DIFFERS in the statement check. Method A: tamper5.py changed, in the export, the binder of E1's hypothesis r < 1/2 to the existing node r <= 1, a node only E1's statement reaches (the script asserts it and prints the list, read here), every proof kept; nanoda refuses it (exit 101, a failed assertion in its type checker) and con-leche refuses it (exit 1, at theorem Neuron.TwoGate.E1). Method B: stmtcheck.sml run with E1 written with r <= 1/2 reads DIFFERS for twogate.E1 and exits 1",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/tamper/tamperExit",
+       "=",
+       0
+      ],
+      [
+       "/tamper/statementChanged",
+       "=",
+       "Neuron.TwoGate.E1"
+      ],
+      [
+       "/tamper/reachedBy",
+       "=",
+       [
+        "Neuron.TwoGate.E1"
+       ]
+      ],
+      [
+       "/tamper/nanodaExit",
+       "!=",
+       0
+      ],
+      [
+       "/tamper/nanodaExit",
+       "!=",
+       null
+      ],
+      [
+       "/tamper/nanodaFailedAssertion",
+       "=",
+       true
+      ],
+      [
+       "/tamper/lecheExit",
+       "!=",
+       0
+      ],
+      [
+       "/tamper/lecheExit",
+       "!=",
+       null
+      ],
+      [
+       "/tamper/lecheRefusedAt",
+       "=",
+       "Neuron.TwoGate.E1"
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/red/stmtcheckRed/exit",
+       "=",
+       1
+      ],
+      [
+       "/red/stmtcheckRed/differs",
+       "=",
+       true
+      ],
+      [
+       "/red/stmtcheckRed/summary",
+       "=",
+       "stmtcheck: 1 statements, 1 not as written"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "g1-whole-theory-checks",
+   "blocking": true,
+   "what": "the checks over every theorem, not only the items': method A, axioms_check.py (the first lane's rule: only propext, Classical.choice and Quot.sound) passes all 43 declarations #print axioms printed (the items, their supports and the red controls 1-4), exit 0; method B, the tag check finds all 67 theorems of net and twogate with the oracle DISK_THM only, no axiom and no hypothesis (exit 0), all 21 of red/neg likewise, and the statement check finds all 37 of its statements as written (exit 0). An item stands on its own lines (a Lean axiom list and a HOL4 tag are transitive over the proof), so these are read once, here, and a failure anywhere refuses every item",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/lean/axiomsCheck/exit",
+       "=",
+       0
+      ],
+      [
+       "/lean/axiomsCheck/summary",
+       "=",
+       "axioms_check: 43 expected, 43 pass, 0 refused"
+      ],
+      [
+       "/lean/declarations",
+       "=",
+       43
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/hol4/tagcheck/exit",
+       "=",
+       0
+      ],
+      [
+       "/hol4/tagcheck/allOk",
+       "=",
+       true
+      ],
+      [
+       "/hol4/tagcheck/oracles",
+       "=",
+       [
+        "DISK_THM"
+       ]
+      ],
+      [
+       "/hol4/tagcheck/theoremsChecked",
+       "=",
+       67
+      ],
+      [
+       "/hol4/stmtcheck/exit",
+       "=",
+       0
+      ],
+      [
+       "/hol4/stmtcheck/notAsWritten",
+       "=",
+       0
+      ],
+      [
+       "/hol4/stmtcheck/statements",
+       "=",
+       37
+      ],
+      [
+       "/red/neg/allOk",
+       "=",
+       true
+      ],
+      [
+       "/red/neg/theoremsChecked",
+       "=",
+       21
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "w1-writers-own-runs",
+   "blocking": true,
+   "what": "each writer's own summary of its run agrees with what the readers re-read from the raw logs: method A, check5/verdict.txt has 18 HOLDS lines, no FAILS line and 'run5 exit=0'; method B, check/summary.txt has 14 rows, all 'as-expected', and 'run exit=0'",
+   "fires": {
+    "A": [
+     "/lean/writersVerdict",
+     "=",
+     {
+      "exit": 0,
+      "fails": 0,
+      "holds": 18
+     }
+    ],
+    "B": {
+     "all": [
+      [
+       "/hol4/writersSummary",
+       "=",
+       {
+        "asExpected": 14,
+        "rows": 14
+       }
+      ],
+      [
+       "/hol4/run/exit",
+       "=",
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "s1-sealed-first",
+   "blocking": true,
+   "what": "rule I8, as far as the writers' own logs show it: each writer's work log starts after the seal (2026-12-11T01:47:47Z, commit 4b97f16c): method A, check5/attempts/work-started.txt reads 2026-12-11T01:50:30Z; method B, check/attempts/000-work-started.txt reads 2026-12-11T01:52:32Z. Method B also reads the HOL4 statement check as written before any item was proved (attempts/001-stmtcheck-before-proofs.sml, its sha256 listed at 2026-12-11T01:55:32Z in 001-...txt): the copy is the file listed, the file run is that file unchanged, its run then (002-...out) found the 16 definitions as written and the 21 item and red statements missing, and the five failed builds after it (004 to 008) each stop at a tactic failure (outs_chain twice, foldr_max, rc1_neg, rc3_neg_item_b). The times are the writers' own, not an outside timestamp",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/work/started",
+       "=",
+       "2026-12-11T01:50:30Z"
+      ],
+      [
+       "/work/afterSeal",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/work/started",
+       "=",
+       "2026-12-11T01:52:32Z"
+      ],
+      [
+       "/work/afterSeal",
+       "=",
+       true
+      ],
+      [
+       "/work/stmtcheckBeforeProofs",
+       "=",
+       {
+        "at": "2026-12-11T01:55:32Z",
+        "listedIsCopy": true,
+        "runThen": {
+         "asWritten": 16,
+         "missing": 21,
+         "summary": "stmtcheck: 37 statements, 21 not as written"
+        },
+        "unchangedSince": true
+       }
+      ],
+      [
+       "/work/failedBuildsAfter",
+       "=",
+       [
+        "outs_chain",
+        "outs_chain",
+        "foldr_max",
+        "rc1_neg",
+        "rc3_neg_item_b"
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "c1-calibrated-tools",
+   "blocking": true,
+   "what": "the tools are the ones calibrated before (rule D2): method A, nanoda, con-leche, leanexport and lean have the sha256 of the binaries the lane's first record calibrated on KTest.lean (instruments/neuron-allen/kcheck/SHA256SUMS; certs/neuron-allen.json, control k2); method B, HOL4 is the commit the lane's second record calibrated on model 573430216 (instruments/neuron-allen/hol4/check/hol4-version.txt; certs/neuron-allen-2.json, control h4). This control reads the identity of the tools; the calibrations themselves are in those records",
+   "fires": {
+    "A": [
+     "/lean/kernelsAsFirstLane",
+     "=",
+     {
+      "binaries": [
+       "con-leche",
+       "lean",
+       "leanexport",
+       "nanoda_bin"
+      ],
+      "same": true
+     }
+    ],
+    "B": [
+     "/hol4/sameAsLane2",
+     "=",
+     true
+    ]
+   }
+  },
+  {
+   "id": "rr-readers",
+   "blocking": true,
+   "what": "the readers' own red controls, run live at every --check: each reader copies its side's log folder, plants one failing line (replacing the line it targets, whatever that line says), reads the copy and must report the failure; a plant aimed at items must move those items and no other from the unplanted reading. Method A: sorryAx planted on E1 in axioms.out (E1 not proved, no other item moved); nanoda's exit made 1 (no item proved); con-leche's exit on the tampered export made 0 (read as 0); the tamper's list of statements reached made to include E3 (read as such); one hash in SHA256SUMS changed (sources do not match, no item proved); the lake build exit line written twice (not read, no item proved). Method B: the oracle cheat planted on twogate.E4a in the tag check (E4a not proved, no other item moved); twogate.E5 made DIFFERS in the statement check (E5a, E5b and E5c not proved, no other item moved); the cheat made ok in the red tag check (not caught); the clean build's exit made 2 (no item proved); red/rc1's build exit made 0 (read as 0); the sha256 listed for the statement check before any proof changed (read as changed since)",
+   "fires": {
+    "A": {
+     "all": [
+      [
+       "/readerRed/sorryInE1/E1proved",
+       "=",
+       false
+      ],
+      [
+       "/readerRed/sorryInE1/othersMoved",
+       "=",
+       []
+      ],
+      [
+       "/readerRed/nanodaRefuses/provedCount",
+       "=",
+       0
+      ],
+      [
+       "/readerRed/lecheAcceptsTampered/lecheExit",
+       "=",
+       0
+      ],
+      [
+       "/readerRed/tamperReachesE3/reachedBy",
+       "=",
+       [
+        "Neuron.TwoGate.E1",
+        "Neuron.TwoGate.E3"
+       ]
+      ],
+      [
+       "/readerRed/hashChanged/sourcesMatch",
+       "=",
+       false
+      ],
+      [
+       "/readerRed/hashChanged/provedCount",
+       "=",
+       0
+      ],
+      [
+       "/readerRed/exitLineTwice/buildExit",
+       "=",
+       null
+      ],
+      [
+       "/readerRed/exitLineTwice/provedCount",
+       "=",
+       0
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/readerRed/cheatOnE4a/E4aproved",
+       "=",
+       false
+      ],
+      [
+       "/readerRed/cheatOnE4a/othersMoved",
+       "=",
+       []
+      ],
+      [
+       "/readerRed/e5Differs/E5proved",
+       "=",
+       []
+      ],
+      [
+       "/readerRed/e5Differs/othersMoved",
+       "=",
+       []
+      ],
+      [
+       "/readerRed/cheatNotCaught/caught",
+       "=",
+       false
+      ],
+      [
+       "/readerRed/buildFailed/buildExit",
+       "=",
+       2
+      ],
+      [
+       "/readerRed/buildFailed/provedCount",
+       "=",
+       0
+      ],
+      [
+       "/readerRed/rc1Built/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/readerRed/stmtcheckChangedAfter/unchangedSince",
+       "=",
+       false
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "E1",
+   "statement": {
+    "text": "E1 \u00b7 two gates, noise below 1/2: for every 0 <= r < 1/2, every vertex (b1, b2) and every y in its closed ball of radius r: G(q(y1) + y2 - 1/2) = b1 xor b2. Decided as: method A reads the Lean side, Neuron.TwoGate.E1 (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E1 (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (1/2), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG-5.md",
+     "where": "## The items, E1 \u00b7 two gates, noise below 1/2"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/items/E1/constants",
+     "=",
+     [
+      "1/2"
+     ]
+    ]
+   ],
+   "agree": [
+    "/items/E1/constants",
+    "/items/E1/proved"
+   ],
+   "holds": {
+    "A": {
+     "all": [
+      [
+       "/lean/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/lean/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/exportExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/axiomsExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/nanoda/accepts",
+       "=",
+       true
+      ],
+      [
+       "/lean/leche/accepts",
+       "=",
+       true
+      ],
+      [
+       "/items/E1/theorems",
+       "=",
+       [
+        "Neuron.TwoGate.E1"
+       ]
+      ],
+      [
+       "/items/E1/exported",
+       "=",
+       true
+      ],
+      [
+       "/items/E1/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/items/E1/proved",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/hol4/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/hol4/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/hol4/built",
+       "=",
+       [
+        "netTheory",
+        "twogateTheory"
+       ]
+      ],
+      [
+       "/hol4/tagcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/hol4/stmtcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/items/E1/theorems",
+       "=",
+       [
+        "twogate.E1"
+       ]
+      ],
+      [
+       "/items/E1/tags",
+       "=",
+       {
+        "twogate.E1": {
+         "axioms": 0,
+         "hyps": 0,
+         "oracles": "DISK_THM",
+         "statement": "as written",
+         "status": "ok"
+        }
+       }
+      ],
+      [
+       "/items/E1/proved",
+       "=",
+       true
+      ]
+     ]
+    }
+   },
+   "fails": [
+    "/items/E1/negationProved",
+    "=",
+    true
+   ],
+   "keep": [
+    "/items/E1/constants"
+   ],
+   "keepAs": {
+    "theorems": {
+     "A": "/items/E1/theorems",
+     "B": "/items/E1/theorems"
+    },
+    "statementAsProved": {
+     "A": "/items/E1/statement",
+     "B": "/items/E1/statement"
+    }
+   }
+  },
+  {
+   "id": "E2",
+   "statement": {
+    "text": "E2 \u00b7 one gate cannot, at any radius from 1/4: for every r >= 1/4 there are no w1, w2, c such that for every vertex and every y in its closed ball of radius r: G(w1\u00b7y1 + w2\u00b7y2 + c) = b1 xor b2 (from PREREG-2's N6, imported on both sides: Lean Neuron.Gate.N6, HOL4 net.N6). Decided as: method A reads the Lean side, Neuron.TwoGate.E2 (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E2 (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (1/4), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG-5.md",
+     "where": "## The items, E2 \u00b7 one gate cannot, at any radius from 1/4"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/items/E2/constants",
+     "=",
+     [
+      "1/4"
+     ]
+    ]
+   ],
+   "agree": [
+    "/items/E2/constants",
+    "/items/E2/proved"
+   ],
+   "holds": {
+    "A": {
+     "all": [
+      [
+       "/lean/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/lean/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/exportExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/axiomsExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/nanoda/accepts",
+       "=",
+       true
+      ],
+      [
+       "/lean/leche/accepts",
+       "=",
+       true
+      ],
+      [
+       "/items/E2/theorems",
+       "=",
+       [
+        "Neuron.TwoGate.E2"
+       ]
+      ],
+      [
+       "/items/E2/exported",
+       "=",
+       true
+      ],
+      [
+       "/items/E2/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/items/E2/proved",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/hol4/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/hol4/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/hol4/built",
+       "=",
+       [
+        "netTheory",
+        "twogateTheory"
+       ]
+      ],
+      [
+       "/hol4/tagcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/hol4/stmtcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/items/E2/theorems",
+       "=",
+       [
+        "twogate.E2"
+       ]
+      ],
+      [
+       "/items/E2/tags",
+       "=",
+       {
+        "twogate.E2": {
+         "axioms": 0,
+         "hyps": 0,
+         "oracles": "DISK_THM",
+         "statement": "as written",
+         "status": "ok"
+        }
+       }
+      ],
+      [
+       "/items/E2/proved",
+       "=",
+       true
+      ]
+     ]
+    }
+   },
+   "fails": [
+    "/items/E2/negationProved",
+    "=",
+    true
+   ],
+   "keep": [
+    "/items/E2/constants"
+   ],
+   "keepAs": {
+    "theorems": {
+     "A": "/items/E2/theorems",
+     "B": "/items/E2/theorems"
+    },
+    "statementAsProved": {
+     "A": "/items/E2/statement",
+     "B": "/items/E2/statement"
+    }
+   }
+  },
+  {
+   "id": "E3",
+   "statement": {
+    "text": "E3 \u00b7 two is the least, as the PREREG states it: for every 1/4 <= r < 1/2, the conjunction of E2 and E1 at r (no one-gate G(w1\u00b7y1 + w2\u00b7y2 + c) computes XOR on the balls of radius r, and G(q(y1) + y2 - 1/2) does). Each side also proved a circuit-level companion beyond the item (Lean Neuron.TwoGate.E3_circuits, HOL4 twogate.E3_circuit: no circuit of one gate computes XOR under the convention, and E1's circuit has two gates, depth 2, and does); it is kept under 'beyondTheItem' and decides nothing here. Decided as: method A reads the Lean side, Neuron.TwoGate.E3 (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E3 (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (1/4, 1/2), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG-5.md",
+     "where": "## The items, E3 \u00b7 two is the least"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/items/E3/constants",
+     "=",
+     [
+      "1/4",
+      "1/2"
+     ]
+    ]
+   ],
+   "agree": [
+    "/items/E3/constants",
+    "/items/E3/proved"
+   ],
+   "holds": {
+    "A": {
+     "all": [
+      [
+       "/lean/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/lean/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/exportExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/axiomsExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/nanoda/accepts",
+       "=",
+       true
+      ],
+      [
+       "/lean/leche/accepts",
+       "=",
+       true
+      ],
+      [
+       "/items/E3/theorems",
+       "=",
+       [
+        "Neuron.TwoGate.E3"
+       ]
+      ],
+      [
+       "/items/E3/exported",
+       "=",
+       true
+      ],
+      [
+       "/items/E3/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/items/E3/proved",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/hol4/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/hol4/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/hol4/built",
+       "=",
+       [
+        "netTheory",
+        "twogateTheory"
+       ]
+      ],
+      [
+       "/hol4/tagcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/hol4/stmtcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/items/E3/theorems",
+       "=",
+       [
+        "twogate.E3"
+       ]
+      ],
+      [
+       "/items/E3/tags",
+       "=",
+       {
+        "twogate.E3": {
+         "axioms": 0,
+         "hyps": 0,
+         "oracles": "DISK_THM",
+         "statement": "as written",
+         "status": "ok"
+        }
+       }
+      ],
+      [
+       "/items/E3/proved",
+       "=",
+       true
+      ]
+     ]
+    }
+   },
+   "fails": [
+    "/items/E3/negationProved",
+    "=",
+    true
+   ],
+   "keep": [
+    "/items/E3/constants"
+   ],
+   "keepAs": {
+    "theorems": {
+     "A": "/items/E3/theorems",
+     "B": "/items/E3/theorems"
+    },
+    "statementAsProved": {
+     "A": "/items/E3/statement",
+     "B": "/items/E3/statement"
+    },
+    "beyondTheItem": {
+     "A": "/items/E3/beyond",
+     "B": "/items/E3/beyond"
+    }
+   }
+  },
+  {
+   "id": "E4a",
+   "statement": {
+    "text": "E4 (a) \u00b7 the serial parity chain: for L >= 1, y in R^L, h1 = q(y1) and h_k = G(h_{k-1} + y_k - 1/2) for 2 <= k <= L; for every 0 <= r < 1/2, every b in {0,1}^L and every y in its closed ball of radius r, every h_k equals the parity of b1 ... bk (the chain's own constants are in its definition: Lean chain, read by reading; HOL4 hc_def, held by the statement check). Decided as: method A reads the Lean side, Neuron.TwoGate.E4a (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E4a (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (1/2), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG-5.md",
+     "where": "## The items, E4 \u00b7 the serial parity chain, (a)"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/items/E4a/constants",
+     "=",
+     [
+      "1/2"
+     ]
+    ]
+   ],
+   "agree": [
+    "/items/E4a/constants",
+    "/items/E4a/proved"
+   ],
+   "holds": {
+    "A": {
+     "all": [
+      [
+       "/lean/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/lean/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/exportExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/axiomsExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/nanoda/accepts",
+       "=",
+       true
+      ],
+      [
+       "/lean/leche/accepts",
+       "=",
+       true
+      ],
+      [
+       "/items/E4a/theorems",
+       "=",
+       [
+        "Neuron.TwoGate.E4a"
+       ]
+      ],
+      [
+       "/items/E4a/exported",
+       "=",
+       true
+      ],
+      [
+       "/items/E4a/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/items/E4a/proved",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/hol4/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/hol4/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/hol4/built",
+       "=",
+       [
+        "netTheory",
+        "twogateTheory"
+       ]
+      ],
+      [
+       "/hol4/tagcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/hol4/stmtcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/items/E4a/theorems",
+       "=",
+       [
+        "twogate.E4a"
+       ]
+      ],
+      [
+       "/items/E4a/tags",
+       "=",
+       {
+        "twogate.E4a": {
+         "axioms": 0,
+         "hyps": 0,
+         "oracles": "DISK_THM",
+         "statement": "as written",
+         "status": "ok"
+        }
+       }
+      ],
+      [
+       "/items/E4a/proved",
+       "=",
+       true
+      ]
+     ]
+    }
+   },
+   "fails": [
+    "/items/E4a/negationProved",
+    "=",
+    true
+   ],
+   "keep": [
+    "/items/E4a/constants"
+   ],
+   "keepAs": {
+    "theorems": {
+     "A": "/items/E4a/theorems",
+     "B": "/items/E4a/theorems"
+    },
+    "statementAsProved": {
+     "A": "/items/E4a/statement",
+     "B": "/items/E4a/statement"
+    }
+   }
+  },
+  {
+   "id": "E4b",
+   "statement": {
+    "text": "E4 (b) \u00b7 the serial parity chain: under the same hypotheses, h_L equals the parity of b. Decided as: method A reads the Lean side, Neuron.TwoGate.E4b (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E4b (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (1/2), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG-5.md",
+     "where": "## The items, E4 \u00b7 the serial parity chain, (b)"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/items/E4b/constants",
+     "=",
+     [
+      "1/2"
+     ]
+    ]
+   ],
+   "agree": [
+    "/items/E4b/constants",
+    "/items/E4b/proved"
+   ],
+   "holds": {
+    "A": {
+     "all": [
+      [
+       "/lean/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/lean/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/exportExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/axiomsExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/nanoda/accepts",
+       "=",
+       true
+      ],
+      [
+       "/lean/leche/accepts",
+       "=",
+       true
+      ],
+      [
+       "/items/E4b/theorems",
+       "=",
+       [
+        "Neuron.TwoGate.E4b"
+       ]
+      ],
+      [
+       "/items/E4b/exported",
+       "=",
+       true
+      ],
+      [
+       "/items/E4b/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/items/E4b/proved",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/hol4/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/hol4/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/hol4/built",
+       "=",
+       [
+        "netTheory",
+        "twogateTheory"
+       ]
+      ],
+      [
+       "/hol4/tagcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/hol4/stmtcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/items/E4b/theorems",
+       "=",
+       [
+        "twogate.E4b"
+       ]
+      ],
+      [
+       "/items/E4b/tags",
+       "=",
+       {
+        "twogate.E4b": {
+         "axioms": 0,
+         "hyps": 0,
+         "oracles": "DISK_THM",
+         "statement": "as written",
+         "status": "ok"
+        }
+       }
+      ],
+      [
+       "/items/E4b/proved",
+       "=",
+       true
+      ]
+     ]
+    }
+   },
+   "fails": [
+    "/items/E4b/negationProved",
+    "=",
+    true
+   ],
+   "keep": [
+    "/items/E4b/constants"
+   ],
+   "keepAs": {
+    "theorems": {
+     "A": "/items/E4b/theorems",
+     "B": "/items/E4b/theorems"
+    },
+    "statementAsProved": {
+     "A": "/items/E4b/statement",
+     "B": "/items/E4b/statement"
+    }
+   }
+  },
+  {
+   "id": "E5a",
+   "statement": {
+    "text": "E5, first sentence, first clause \u00b7 the chain of E4, as a circuit under the convention, has exactly L gates and depth L (for L >= 1; both sides also state that its gates output h1 ... hL and its output is h_L, which makes the circuit the chain of E4). Read as Lean's E5a and as the first of the three top-level clauses of HOL4's twogate.E5. Decided as: method A reads the Lean side, Neuron.TwoGate.E5a (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E5 (its clause 1 of 3, on E5's tag and statement check) (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG-5.md",
+     "where": "## The items, E5 \u00b7 its size, 'The chain of E4 has exactly L gates and depth L'"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/items/E5a/constants",
+     "=",
+     []
+    ]
+   ],
+   "agree": [
+    "/items/E5a/constants",
+    "/items/E5a/proved"
+   ],
+   "holds": {
+    "A": {
+     "all": [
+      [
+       "/lean/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/lean/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/exportExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/axiomsExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/nanoda/accepts",
+       "=",
+       true
+      ],
+      [
+       "/lean/leche/accepts",
+       "=",
+       true
+      ],
+      [
+       "/items/E5a/theorems",
+       "=",
+       [
+        "Neuron.TwoGate.E5a"
+       ]
+      ],
+      [
+       "/items/E5a/exported",
+       "=",
+       true
+      ],
+      [
+       "/items/E5a/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/items/E5a/proved",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/hol4/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/hol4/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/hol4/built",
+       "=",
+       [
+        "netTheory",
+        "twogateTheory"
+       ]
+      ],
+      [
+       "/hol4/tagcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/hol4/stmtcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/items/E5a/theorems",
+       "=",
+       [
+        "twogate.E5"
+       ]
+      ],
+      [
+       "/items/E5a/tags",
+       "=",
+       {
+        "twogate.E5": {
+         "axioms": 0,
+         "hyps": 0,
+         "oracles": "DISK_THM",
+         "statement": "as written",
+         "status": "ok"
+        }
+       }
+      ],
+      [
+       "/items/E5a/clause",
+       "=",
+       "1 of 3"
+      ],
+      [
+       "/hol4/E5clauses",
+       "=",
+       {
+        "count": 3,
+        "joinedIsWhole": true
+       }
+      ],
+      [
+       "/items/E5a/proved",
+       "=",
+       true
+      ]
+     ]
+    }
+   },
+   "fails": [
+    "/items/E5a/negationProved",
+    "=",
+    true
+   ],
+   "keep": [
+    "/items/E5a/constants"
+   ],
+   "keepAs": {
+    "theorems": {
+     "A": "/items/E5a/theorems",
+     "B": "/items/E5a/theorems"
+    },
+    "statementAsProved": {
+     "A": "/items/E5a/statement",
+     "B": "/items/E5a/statement"
+    }
+   }
+  },
+  {
+   "id": "E5b",
+   "statement": {
+    "text": "E5, first sentence, second clause \u00b7 PREREG-2's restored tree (N9c) has 2L - 1 gates: every restored parity tree on L leaves has 2L - 1 gates. Read as the first conjunct of Lean's E5b (its second conjunct, an in-order tree on the L positions that computes the parity below 1/2, goes beyond the item and is kept under 'beyondTheItem') and as the second of the three top-level clauses of HOL4's twogate.E5. Decided as: method A reads the Lean side, Neuron.TwoGate.E5b (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E5 (its clause 2 of 3, on E5's tag and statement check) (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (2), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG-5.md",
+     "where": "## The items, E5 \u00b7 its size, 'PREREG-2's restored tree (N9c) has 2L \u2212 1 gates'"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/items/E5b/constants",
+     "=",
+     [
+      "2"
+     ]
+    ]
+   ],
+   "agree": [
+    "/items/E5b/constants",
+    "/items/E5b/proved"
+   ],
+   "holds": {
+    "A": {
+     "all": [
+      [
+       "/lean/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/lean/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/exportExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/axiomsExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/nanoda/accepts",
+       "=",
+       true
+      ],
+      [
+       "/lean/leche/accepts",
+       "=",
+       true
+      ],
+      [
+       "/items/E5b/theorems",
+       "=",
+       [
+        "Neuron.TwoGate.E5b"
+       ]
+      ],
+      [
+       "/items/E5b/exported",
+       "=",
+       true
+      ],
+      [
+       "/items/E5b/axioms",
+       "=",
+       [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/items/E5b/conjuncts",
+       "=",
+       2
+      ],
+      [
+       "/items/E5b/proved",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/hol4/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/hol4/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/hol4/built",
+       "=",
+       [
+        "netTheory",
+        "twogateTheory"
+       ]
+      ],
+      [
+       "/hol4/tagcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/hol4/stmtcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/items/E5b/theorems",
+       "=",
+       [
+        "twogate.E5"
+       ]
+      ],
+      [
+       "/items/E5b/tags",
+       "=",
+       {
+        "twogate.E5": {
+         "axioms": 0,
+         "hyps": 0,
+         "oracles": "DISK_THM",
+         "statement": "as written",
+         "status": "ok"
+        }
+       }
+      ],
+      [
+       "/items/E5b/clause",
+       "=",
+       "2 of 3"
+      ],
+      [
+       "/hol4/E5clauses",
+       "=",
+       {
+        "count": 3,
+        "joinedIsWhole": true
+       }
+      ],
+      [
+       "/items/E5b/proved",
+       "=",
+       true
+      ]
+     ]
+    }
+   },
+   "fails": [
+    "/items/E5b/negationProved",
+    "=",
+    true
+   ],
+   "keep": [
+    "/items/E5b/constants"
+   ],
+   "keepAs": {
+    "theorems": {
+     "A": "/items/E5b/theorems",
+     "B": "/items/E5b/theorems"
+    },
+    "statementAsProved": {
+     "A": "/items/E5b/statement",
+     "B": "/items/E5b/statement"
+    },
+    "beyondTheItem": {
+     "A": "/items/E5b/beyond",
+     "B": "/items/E5b/beyond"
+    }
+   }
+  },
+  {
+   "id": "E5c",
+   "statement": {
+    "text": "E5, second sentence \u00b7 for L >= 2, L < 2L - 1. Read as Lean's E5c and as the third of the three top-level clauses of HOL4's twogate.E5. Decided as: method A reads the Lean side, Neuron.TwoGate.E5c (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E5 (its clause 3 of 3, on E5's tag and statement check) (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (2), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+    "source": {
+     "file": "corpus/neuron-allen/PREREG-5.md",
+     "where": "## The items, E5 \u00b7 its size, 'For L \u2265 2, L < 2L \u2212 1'"
+    }
+   },
+   "at": {
+    "A": "",
+    "B": ""
+   },
+   "bind": [
+    [
+     "/items/E5c/constants",
+     "=",
+     [
+      "2"
+     ]
+    ]
+   ],
+   "agree": [
+    "/items/E5c/constants",
+    "/items/E5c/proved"
+   ],
+   "holds": {
+    "A": {
+     "all": [
+      [
+       "/lean/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/lean/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/exportExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/axiomsExit",
+       "=",
+       0
+      ],
+      [
+       "/lean/nanoda/accepts",
+       "=",
+       true
+      ],
+      [
+       "/lean/leche/accepts",
+       "=",
+       true
+      ],
+      [
+       "/items/E5c/theorems",
+       "=",
+       [
+        "Neuron.TwoGate.E5c"
+       ]
+      ],
+      [
+       "/items/E5c/exported",
+       "=",
+       true
+      ],
+      [
+       "/items/E5c/axioms",
+       "=",
+       [
+        "Quot.sound",
+        "propext"
+       ]
+      ],
+      [
+       "/items/E5c/proved",
+       "=",
+       true
+      ]
+     ]
+    },
+    "B": {
+     "all": [
+      [
+       "/hol4/sourcesMatch",
+       "=",
+       true
+      ],
+      [
+       "/hol4/buildExit",
+       "=",
+       0
+      ],
+      [
+       "/hol4/built",
+       "=",
+       [
+        "netTheory",
+        "twogateTheory"
+       ]
+      ],
+      [
+       "/hol4/tagcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/hol4/stmtcheck/complete",
+       "=",
+       true
+      ],
+      [
+       "/items/E5c/theorems",
+       "=",
+       [
+        "twogate.E5"
+       ]
+      ],
+      [
+       "/items/E5c/tags",
+       "=",
+       {
+        "twogate.E5": {
+         "axioms": 0,
+         "hyps": 0,
+         "oracles": "DISK_THM",
+         "statement": "as written",
+         "status": "ok"
+        }
+       }
+      ],
+      [
+       "/items/E5c/clause",
+       "=",
+       "3 of 3"
+      ],
+      [
+       "/hol4/E5clauses",
+       "=",
+       {
+        "count": 3,
+        "joinedIsWhole": true
+       }
+      ],
+      [
+       "/items/E5c/proved",
+       "=",
+       true
+      ]
+     ]
+    }
+   },
+   "fails": [
+    "/items/E5c/negationProved",
+    "=",
+    true
+   ],
+   "keep": [
+    "/items/E5c/constants"
+   ],
+   "keepAs": {
+    "theorems": {
+     "A": "/items/E5c/theorems",
+     "B": "/items/E5c/theorems"
+    },
+    "statementAsProved": {
+     "A": "/items/E5c/statement",
+     "B": "/items/E5c/statement"
+    }
+   }
+  }
+ ],
+ "revisions": [
+  {
+   "revision": 1,
+   "standing": "as sealed (2026-12-11T01:47:47Z, commit 4b97f16c): the items and the six red controls as written; PREREG-5 carries no amendment"
+  }
+ ],
+ "notDecided": [
+  "Gaps first. No prover runs under --check. Lean 4.35.0 with nanoda and con-leche ran once on the Mac, 2026-12-11 02:01:17Z to 02:02:04Z (check5/run5.sh; lake replayed PREREG-2's Gate modules from an earlier build of the same sources, and the two external kernels checked a fresh export); HOL4 trindemossen-2-v10 ran once, 02:05:07Z to 02:07:03Z (twogate/run.sh, a clean build of net and twogate). This record reads their logs, and each reader re-hashes its side's sources against that side's SHA256SUMS. The two exports were deleted after the run (their sha256 stay in check5/SHA256SUMS), and the toolchain binaries are outside the repository: their sha256 are listed and compared with the first lane's, not re-hashed here.",
+  "The lane lead's report, not re-derived here (the runs were made in a scratch folder outside the repository, so --check cannot repeat them): both runs were started again from copies of the two sides, outside the repository, the Lean copy sharing the original .lake build folder (so lake again replayed built modules rather than building them anew); lean/check5/run5.sh exited 0 with 18 HOLDS lines in verdict.txt and the last line 'run5 exit=0'; hol4/twogate/run.sh exited 0 with 14 of 14 rows as expected; both had finished by 2026-12-11T02:10:08Z (date -u); and the source lines of each copy's SHA256SUMS, compared for the .sml, .lean, .sh, .py, .toml and .json files and the Holmakefiles only, equal the writers' own, 12 lines for Lean and 16 for HOL4.",
+  "The circuit convention, on which E3's companions and every count of E5 rest, is formalized twice, once by each writer, and each formalization has no second implementation inside its own kernel; the two were never compared mechanically. Lean (Items.lean): a gate CGate n reads sum_i w i\u00b7y i + sum_{j<k} v j\u00b7h j + c; a circuit is a list, its gate count the list's length, its output the last gate's; gate k reads gate j when j < k and v j is not 0; depth d is HasDepth C d, some chain of gates (each read by the next) has d gates and none has more. HOL4 (twogateScript.sml): a gate (a, w, c) fires G(sum_{i=1..n} a i\u00b7y i + sum_j w j\u00b7ind h_j + c); gate count LENGTH; a gate reads an earlier gate j when w j is not 0, its depth is 1 + the largest depth among the gates it reads (deps_def, cdepth_def, both held by the statement check to the writer's own second writing). Both read 'reads' as a nonzero weight. The remark that the chain has depth L under either reading of 'reads' (structural or nonzero weight) is not in any file this record reads: in the chain each gate's weight on its predecessor is 1, which is what both proofs use.",
+  "The Lean statements and definitions (CGate, Circuit, gateOut, outs, eval, Reads, IsGateChain, HasDepth, e1Circuit, ComputesXorOn, coord, chain, InBallL, chainGate, chainCirc, chainCircuit, comb; E1At, E1Le, E1NoRestore, E1NoRestoreAt, chain0, E4aBias0At, E4bBias0At, E2From, E2At of the red controls) are held to the PREREG by reading only. What reader A adds is narrow: the numeric constants of each item's statement (read from its source text, 0 and 1 left out) equal the PREREG's and those of the HOL4 statement; the fail_if_success scripts are line for line their green twins and the items' own proofs; chain0 is chain without its bias. A Lean statement with the right numbers and a wrong shape would pass here. The HOL4 statement check (37 statements: 16 definitions, the 7 item and companion theorems, 14 red witnesses and negations) is a second writing by the same writer that wrote the proofs, made before any proof (control s1); it is not an independent reading of the PREREG.",
+  "The HOL4 variants of red controls 1, 2 and 4 (red/rc1 E1_le, red/rc2 E1_noq, red/rc4 E2_fifth) cannot build, so they fall outside the statement check, and so does the cheat of control 5 (twogateredcheat.E1_le_cheat): they are pinned by sha256 only. Reader B compares them as source text: each variant's proof is the item's word for word, its statement is the item's with the one change the control names, and the cheat's statement is rc1's variant. That is a comparison of text, not of terms.",
+  "Changes after the proofs began. HOL4: tactics only. The statement check run at the end (sha256 862a002c...) is the file listed at 2026-12-11T01:55:32Z, before any item theorem was written (attempts/001-...txt, which says twogate and red/neg then held definitions only), and its copy 001-stmtcheck-before-proofs.sml is that file; the run then (002) found the 16 definitions as written and the 21 item and red statements missing; the five failed builds after it (004 to 008) each stop at a tactic failure; the final run finds all 37 as written, so every statement it checks is as it was written before the proofs. The theory scripts themselves as they were at 01:55:32Z are not kept (only their sha256 in the 001 listing). A sixth log, attempts/003 (a harness error, holmake exit 127, the timeout command not found), is not read or pinned by this record. Lean: no copy of the item file from before its proofs is kept; the writer's try.sh logged each attempt with the file's sha256 (Items.lean 95679354... at 01:53:23Z, 430757a1... at 01:54:48Z, the final 6b38b993... from 01:55:06Z), so whether a Lean statement changed while it was being proved cannot be checked here. Controls.lean changed after its first green build (3a61bddc... at 01:56:38Z, the final 45efadec... at 01:59:30Z): by attempts/tamper-trials.txt, red1_script_green was restated through E1At (same meaning) so that the tamper of control 6 reaches E1's statement alone; the first tamper trial had reached ten statements (PREREG-2's q_restore and N9c among them) and was not given to the kernels.",
+  "Who did the work, all of it AI-assisted. PREREG-5 was drafted by Claude (the AI model), which wrote no proof. The constructions of E1 and E4 were proposed in a review by ChatGPT (OpenAI), received by the operator on 11 December 2026 with a hand derivation and exact boundary checks, and are credited by name on the operator's word; that derivation and the lane lead's own hand derivation and exact check of E1 and E4 on a grid were seen before the seal (PREREG-5, Status). The Lean side (Neuron/TwoGate, Axioms5.lean, check5) and the HOL4 side (hol4/twogate) were written by two Claude agents (model opus), apart, as PREREG-5 assigns them; the HOL4 files say 'Written 2026-12-11 by Claude (the AI model)' and the Lean files carry no author line, so the attribution is the PREREG's and the lane lead's. That the two did not see each other's new files until both had reported is reported, not measured here.",
+  "Timing, as read from the writers' own files: the seal is the commit that added PREREG-5 (4b97f16c, 2026-12-11T01:47:47Z); the Lean writer's work log starts at 2026-12-11T01:50:30Z (check5/attempts/work-started.txt) and ends at 02:02:30Z (work-finished.txt); the HOL4 writer's at 2026-12-11T01:52:32Z (check/attempts/000-work-started.txt). A commit date and a writer's log are set by whoever writes them; neither is an outside timestamp.",
+  "What is kept and not decided. E3 is decided as PREREG-5 states it, the conjunction of E2 and E1 on 1/4 <= r < 1/2. The circuit-level companions both writers added (Lean E3_circuits; HOL4 E3_circuit, which was already in the statement check written before any proof) are not pre-registered items: their statements, tags and standing are kept under E3's 'beyondTheItem' and carry no verdict. Likewise the existence clause of Lean's E5b. E5 is read as three items, one per clause of the PREREG's text (the chain's size; the restored tree's count; L < 2L - 1): Lean states them as three theorems, HOL4 as the three top-level clauses of one theorem twogate.E5, whose tag and statement check each of E5a, E5b and E5c rests on, and reader B checks that the three clauses joined are the whole printed statement, so no clause is dropped. HOL4's first clause has four conjuncts (the gate count, the depth, each gate's output h_k, the circuit's output h_L); Lean's E5a states the same four. HOL4's tree clause quantifies over trees on natural-number leaves (Leaf num), Lean's over trees on the positions Fin L.",
+  "Out of scope, as PREREG-5 says: whether fewer than L gates suffice for L-bit parity at 1/4 <= r < 1/2 (open; no claim of minimality for L >= 3); latency, energy or any hardware measure (the chain is deeper than the tree, depth L against about log2 L); internal noise; learning; anything about a living cell. The readings each side made: Lean reads b1 xor b2 as ind (b1 ^^ b2), R^L as Fin L -> R with 0-based positions, the parity as xorList of the first k bits; HOL4 reads it as (G (...) <=> b1 <> b2), with a gate's output fed to the next as ind, and y, b as functions on the naturals read at 1 .. L.",
+  "nanoda runs with unpermitted_axiom_hard_error false (check5/nanoda-neuron5.json) and printed '1 pretty printer errors: Unable to print axioms' beside 'Checked 10334 declarations with no typechecker errors', so it would not stop at sorryAx: the axioms come from Lean's #print axioms, read here apart from axioms_check.py, which red control 5 shows refusing sorryAx. con-leche counts 9488 declarations on the same export. Neither external kernel's line names the item theorems one by one: each accepts the whole export, which holds the 43 declarations of check5/decls.txt and what they depend on.",
+  "REFUTED is out of reach in this record: neither reader reads a proof of an item's negation, so an item not proved by both sides is REFUSED (for control when the sides disagree, for statement when both fail).",
+  "The two readers have one author (Claude, in the session that wrote this plan); they share no code and read disjoint folders, so the cross-check between them is the agreement of the two sides on each item's constants and on whether it is proved. A misreading that made one side's log say 'proved' would be caught only by the readers' red controls (rr-readers) and by that agreement. Both kernels rest on their libraries and on PREREG-2's theories, imported and not edited (Lean Neuron/Gate, re-hashed here; HOL4 net, rebuilt clean and tag-checked in this run)."
+ ]
+}

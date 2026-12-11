@@ -1,0 +1,8 @@
+STATEMENT	twogate.E1	DIFFERS
+⊢ ∀r. 0 ≤ r ∧ r < 1 / 2 ⇒
+      ∀b1 b2 y.
+        ball r b1 b2 y ⇒ (G (ind (q (FST y)) + SND y − 1 / 2) ⇔ (b1 ⇎ b2))
+
+stmtcheck: 1 statements, 1 not as written
+stmtcheck exit=1
+stmtcheck red process exit=1

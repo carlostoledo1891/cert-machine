@@ -1,0 +1,19 @@
+2026-12-11T01:54:48Z
+430757a1ad08dfe7ece2a0084eab72156d7a3e94cc5c20cb6296804c9b044821  Neuron/TwoGate/Items.lean
+Neuron/TwoGate/Items.lean:311:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((chainCirc L k).outs y).length
+in the target expression
+  ℕ
+
+L : ℕ
+y : Fin L → ℝ
+k : ℕ
+ih : k ≤ L → ∀ (j : ℕ) (hj : j < ((chainCirc L k).outs y).length), ((chainCirc L k).outs y)[j] = chain y (j + 1)
+hkL : k + 1 ≤ L
+j : ℕ
+hj : j < ((chainCirc L (k + 1)).outs y).length
+hlen : ((chainCirc L k).outs y).length = k
+hj' : j < k + 1
+h : j < k
+⊢ ℕ
+lean exit=1

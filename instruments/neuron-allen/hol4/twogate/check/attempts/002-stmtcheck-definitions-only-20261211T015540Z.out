@@ -1,0 +1,89 @@
+STATEMENT	net.ind_def	as written
+⊢ ∀x. ind x = if x then 1 else 0
+
+STATEMENT	net.G_def	as written
+⊢ ∀t. G t ⇔ 0 < t ∧ t ≤ 1
+
+STATEMENT	net.q_def	as written
+⊢ ∀s. q s ⇔ G (s − 1 / 2)
+
+STATEMENT	net.ball_def	as written
+⊢ ∀r b1 b2 y.
+    ball r b1 b2 y ⇔ abs (FST y − ind b1) ≤ r ∧ abs (SND y − ind b2) ≤ r
+
+STATEMENT	net.leaves_def	as written
+⊢ (∀i. leaves (Leaf i) = [i]) ∧ ∀l r. leaves (Node l r) = leaves l ⧺ leaves r
+
+STATEMENT	net.rgates_def	as written
+⊢ (∀i. rgates (Leaf i) = 1) ∧
+  ∀l r. rgates (Node l r) = rgates l + rgates r + 1
+
+STATEMENT	twogate.hc_def	as written
+⊢ (∀y. hc y 0 ⇔ F) ∧ (∀y. hc y (SUC 0) ⇔ q (y 1)) ∧
+  ∀y k. hc y (SUC (SUC k)) ⇔ G (ind (hc y (SUC k)) + y (SUC (SUC k)) − 1 / 2)
+
+STATEMENT	twogate.par_def	as written
+⊢ (∀b. par b 0 ⇔ F) ∧ ∀b k. par b (SUC k) ⇔ (par b k ⇎ b (SUC k))
+
+STATEMENT	twogate.fire_def	as written
+⊢ ∀n y hs a w c.
+    fire n y hs (a,w,c) ⇔
+    G
+      (sum (1,n) (λi. a i * y i) + sum (0,LENGTH hs) (λj. w j * ind hs❲j❳) +
+       c)
+
+STATEMENT	twogate.outs_def	as written
+⊢ (∀n y hs. outs n y hs [] = hs) ∧
+  ∀n y hs g gs. outs n y hs (g::gs) = outs n y (hs ⧺ [fire n y hs g]) gs
+
+STATEMENT	twogate.cout_def	as written
+⊢ ∀n y gs. cout n y gs ⇔ LAST (outs n y [] gs)
+
+STATEMENT	twogate.deps_def	as written
+⊢ (∀ds. deps ds [] = ds) ∧
+  ∀w gs ds c a.
+    deps ds ((a,w,c)::gs) =
+    deps
+      (ds ⧺
+       [1 +
+        FOLDR MAX 0 (GENLIST (λj. if w j = 0 then 0 else ds❲j❳) (LENGTH ds))])
+      gs
+
+STATEMENT	twogate.cdepth_def	as written
+⊢ ∀gs. cdepth gs = FOLDR MAX 0 (deps [] gs)
+
+STATEMENT	twogate.chain_gate_def	as written
+⊢ chain_gate 0 = ((λi. if i = 1 then 1 else 0),(λj. 0),-(1 / 2)) ∧
+  ∀k. chain_gate (SUC k) =
+      ((λi. if i = k + 2 then 1 else 0),(λj. if j = k then 1 else 0),-(1 / 2))
+
+STATEMENT	twogate.chainc_def	as written
+⊢ ∀L. chainc L = GENLIST chain_gate L
+
+STATEMENT	twogateredneg.hc0_def	as written
+⊢ (∀y. hc0 y 0 ⇔ F) ∧ (∀y. hc0 y (SUC 0) ⇔ q (y 1)) ∧
+  ∀y k. hc0 y (SUC (SUC k)) ⇔ G (ind (hc0 y (SUC k)) + y (SUC (SUC k)) + 0)
+
+STATEMENT	twogate.E1	MISSING
+STATEMENT	twogate.E2	MISSING
+STATEMENT	twogate.E3	MISSING
+STATEMENT	twogate.E3_circuit	MISSING
+STATEMENT	twogate.E4a	MISSING
+STATEMENT	twogate.E4b	MISSING
+STATEMENT	twogate.E5	MISSING
+STATEMENT	twogateredneg.rc1_witness	MISSING
+STATEMENT	twogateredneg.rc1_neg	MISSING
+STATEMENT	twogateredneg.rc1_neg_le	MISSING
+STATEMENT	twogateredneg.rc2_witness	MISSING
+STATEMENT	twogateredneg.rc2_neg	MISSING
+STATEMENT	twogateredneg.rc2_neg_item	MISSING
+STATEMENT	twogateredneg.rc3_witness	MISSING
+STATEMENT	twogateredneg.rc3_neg	MISSING
+STATEMENT	twogateredneg.rc3_neg_item_a	MISSING
+STATEMENT	twogateredneg.rc3_neg_item_b	MISSING
+STATEMENT	twogateredneg.rc3_r0	MISSING
+STATEMENT	twogateredneg.rc4_witness	MISSING
+STATEMENT	twogateredneg.rc4_neg	MISSING
+STATEMENT	twogateredneg.rc4_neg_item	MISSING
+stmtcheck: 37 statements, 21 not as written
+stmtcheck exit=1

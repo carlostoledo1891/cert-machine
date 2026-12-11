@@ -1,0 +1,33 @@
+Scanning ../../../net
+Scanning ../..
+Scanned 3 directories
+Building 1 theory file
+Starting work on twogateredrc4Theory
+twogateredrc4Theory                                         (6s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** twogateredrc4Theory (status 1)
+ <<HOL message: Created theory "twogateredrc4">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in twogateredrc4)>>
+ Proof of 
+ 
+ ∀r. r ≥ 1 / 5 ⇒
+     ¬∃w1 w2 c. ∀b1 b2 y.
+       ball r b1 b2 y ⇒ (G (w1 * FST y + w2 * SND y + c) ⇔ (b1 ⇎ b2))
+ 
+ failed.
+ Tactic failure proving "E2_fifth"; heap saved to twogateredrc4.E2_fifth.dumpedheap.
+ Resume with: bin/hol --holstate=twogateredrc4.E2_fifth.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/twogate/red/rc4/.hol/logs/twogateredrc4Theory
+--- log twogateredrc4Theory
+<<HOL message: Created theory "twogateredrc4">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in twogateredrc4)>>
+Proof of 
+
+∀r. r ≥ 1 / 5 ⇒
+    ¬∃w1 w2 c. ∀b1 b2 y.
+      ball r b1 b2 y ⇒ (G (w1 * FST y + w2 * SND y + c) ⇔ (b1 ⇎ b2))
+
+failed.
+Tactic failure proving "E2_fifth"; heap saved to twogateredrc4.E2_fifth.dumpedheap.
+Resume with: bin/hol --holstate=twogateredrc4.E2_fifth.dumpedheap
+red rc4 holmake exit=1

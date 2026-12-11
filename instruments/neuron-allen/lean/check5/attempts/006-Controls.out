@@ -1,0 +1,32 @@
+2026-12-11T01:56:24Z
+e8c79b447cc30669ca3603ede56c4fe3538e93c9ebeaf99f345f841a8d70d28e  Neuron/TwoGate/Red/Controls.lean
+Neuron/TwoGate/Red/Controls.lean:145:2: error: unsolved goals
+case «1».false
+b : Fin 2 → Bool
+y : Fin 2 → ℝ
+hy : InBallL 0 b y
+k : ℕ
+h0 : y 0 = ind (b 0)
+h1 : y 1 = ind (b 1)
+c1 : coord y 1 = y 0
+c2 : coord y 2 = y 1
+hk1 : 1 ≤ 1
+hk2 : 1 ≤ 2
+⊢ 0 = ind (b 0)
+
+case «1».true
+b : Fin 2 → Bool
+y : Fin 2 → ℝ
+hy : InBallL 0 b y
+k : ℕ
+h0 : y 0 = ind (b 0)
+h1 : y 1 = ind (b 1)
+c1 : coord y 1 = y 0
+c2 : coord y 2 = y 1
+hk1 : 1 ≤ 1
+hk2 : 1 ≤ 2
+⊢ 1 = ind (b 0)
+Neuron/TwoGate/Red/Controls.lean:156:6: warning: Try this: intro L _hL r _hr0 hr b y hy k hk1 hkL
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+lean exit=1

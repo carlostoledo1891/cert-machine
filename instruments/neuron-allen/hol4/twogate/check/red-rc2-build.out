@@ -1,0 +1,31 @@
+Scanning ../../../net
+Scanning ../..
+Scanned 3 directories
+Building 1 theory file
+Starting work on twogateredrc2Theory
+twogateredrc2Theory                                         (5s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** twogateredrc2Theory (status 1)
+ <<HOL message: Created theory "twogateredrc2">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in twogateredrc2)>>
+ Proof of 
+ 
+ ∀r. 0 ≤ r ∧ r < 1 / 2 ⇒
+     ∀b1 b2 y. ball r b1 b2 y ⇒ (G (FST y + SND y − 1 / 2) ⇔ (b1 ⇎ b2))
+ 
+ failed.
+ Tactic failure proving "E1_noq"; heap saved to twogateredrc2.E1_noq.dumpedheap.
+ Resume with: bin/hol --holstate=twogateredrc2.E1_noq.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/twogate/red/rc2/.hol/logs/twogateredrc2Theory
+--- log twogateredrc2Theory
+<<HOL message: Created theory "twogateredrc2">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in twogateredrc2)>>
+Proof of 
+
+∀r. 0 ≤ r ∧ r < 1 / 2 ⇒
+    ∀b1 b2 y. ball r b1 b2 y ⇒ (G (FST y + SND y − 1 / 2) ⇔ (b1 ⇎ b2))
+
+failed.
+Tactic failure proving "E1_noq"; heap saved to twogateredrc2.E1_noq.dumpedheap.
+Resume with: bin/hol --holstate=twogateredrc2.E1_noq.dumpedheap
+red rc2 holmake exit=1

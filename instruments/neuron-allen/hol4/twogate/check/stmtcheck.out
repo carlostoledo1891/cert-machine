@@ -1,0 +1,183 @@
+STATEMENT	net.ind_def	as written
+⊢ ∀x. ind x = if x then 1 else 0
+
+STATEMENT	net.G_def	as written
+⊢ ∀t. G t ⇔ 0 < t ∧ t ≤ 1
+
+STATEMENT	net.q_def	as written
+⊢ ∀s. q s ⇔ G (s − 1 / 2)
+
+STATEMENT	net.ball_def	as written
+⊢ ∀r b1 b2 y.
+    ball r b1 b2 y ⇔ abs (FST y − ind b1) ≤ r ∧ abs (SND y − ind b2) ≤ r
+
+STATEMENT	net.leaves_def	as written
+⊢ (∀i. leaves (Leaf i) = [i]) ∧ ∀l r. leaves (Node l r) = leaves l ⧺ leaves r
+
+STATEMENT	net.rgates_def	as written
+⊢ (∀i. rgates (Leaf i) = 1) ∧
+  ∀l r. rgates (Node l r) = rgates l + rgates r + 1
+
+STATEMENT	twogate.hc_def	as written
+⊢ (∀y. hc y 0 ⇔ F) ∧ (∀y. hc y (SUC 0) ⇔ q (y 1)) ∧
+  ∀y k. hc y (SUC (SUC k)) ⇔ G (ind (hc y (SUC k)) + y (SUC (SUC k)) − 1 / 2)
+
+STATEMENT	twogate.par_def	as written
+⊢ (∀b. par b 0 ⇔ F) ∧ ∀b k. par b (SUC k) ⇔ (par b k ⇎ b (SUC k))
+
+STATEMENT	twogate.fire_def	as written
+⊢ ∀n y hs a w c.
+    fire n y hs (a,w,c) ⇔
+    G
+      (sum (1,n) (λi. a i * y i) + sum (0,LENGTH hs) (λj. w j * ind hs❲j❳) +
+       c)
+
+STATEMENT	twogate.outs_def	as written
+⊢ (∀n y hs. outs n y hs [] = hs) ∧
+  ∀n y hs g gs. outs n y hs (g::gs) = outs n y (hs ⧺ [fire n y hs g]) gs
+
+STATEMENT	twogate.cout_def	as written
+⊢ ∀n y gs. cout n y gs ⇔ LAST (outs n y [] gs)
+
+STATEMENT	twogate.deps_def	as written
+⊢ (∀ds. deps ds [] = ds) ∧
+  ∀w gs ds c a.
+    deps ds ((a,w,c)::gs) =
+    deps
+      (ds ⧺
+       [1 +
+        FOLDR MAX 0 (GENLIST (λj. if w j = 0 then 0 else ds❲j❳) (LENGTH ds))])
+      gs
+
+STATEMENT	twogate.cdepth_def	as written
+⊢ ∀gs. cdepth gs = FOLDR MAX 0 (deps [] gs)
+
+STATEMENT	twogate.chain_gate_def	as written
+⊢ chain_gate 0 = ((λi. if i = 1 then 1 else 0),(λj. 0),-(1 / 2)) ∧
+  ∀k. chain_gate (SUC k) =
+      ((λi. if i = k + 2 then 1 else 0),(λj. if j = k then 1 else 0),-(1 / 2))
+
+STATEMENT	twogate.chainc_def	as written
+⊢ ∀L. chainc L = GENLIST chain_gate L
+
+STATEMENT	twogateredneg.hc0_def	as written
+⊢ (∀y. hc0 y 0 ⇔ F) ∧ (∀y. hc0 y (SUC 0) ⇔ q (y 1)) ∧
+  ∀y k. hc0 y (SUC (SUC k)) ⇔ G (ind (hc0 y (SUC k)) + y (SUC (SUC k)) + 0)
+
+STATEMENT	twogate.E1	as written
+⊢ ∀r. 0 ≤ r ∧ r < 1 / 2 ⇒
+      ∀b1 b2 y.
+        ball r b1 b2 y ⇒ (G (ind (q (FST y)) + SND y − 1 / 2) ⇔ (b1 ⇎ b2))
+
+STATEMENT	twogate.E2	as written
+⊢ ∀r. r ≥ 1 / 4 ⇒
+      ¬∃w1 w2 c. ∀b1 b2 y.
+        ball r b1 b2 y ⇒ (G (w1 * FST y + w2 * SND y + c) ⇔ (b1 ⇎ b2))
+
+STATEMENT	twogate.E3	as written
+⊢ ∀r. 1 / 4 ≤ r ∧ r < 1 / 2 ⇒
+      ¬(∃w1 w2 c. ∀b1 b2 y.
+         ball r b1 b2 y ⇒ (G (w1 * FST y + w2 * SND y + c) ⇔ (b1 ⇎ b2))) ∧
+      ∀b1 b2 y.
+        ball r b1 b2 y ⇒ (G (ind (q (FST y)) + SND y − 1 / 2) ⇔ (b1 ⇎ b2))
+
+STATEMENT	twogate.E3_circuit	as written
+⊢ ∀r. 1 / 4 ≤ r ∧ r < 1 / 2 ⇒
+      (∀g. ¬∀b y.
+             (∀i. 1 ≤ i ∧ i ≤ 2 ⇒ abs (y i − ind (b i)) ≤ r) ⇒
+             (cout 2 y [g] ⇔ (b 1 ⇎ b 2))) ∧ LENGTH (chainc 2) = 2 ∧
+      cdepth (chainc 2) = 2 ∧
+      (∀y. cout 2 y (chainc 2) ⇔ G (ind (q (y 1)) + y 2 − 1 / 2)) ∧
+      ∀b y.
+        (∀i. 1 ≤ i ∧ i ≤ 2 ⇒ abs (y i − ind (b i)) ≤ r) ⇒
+        (cout 2 y (chainc 2) ⇔ (b 1 ⇎ b 2))
+
+STATEMENT	twogate.E4a	as written
+⊢ ∀L. 1 ≤ L ⇒
+      ∀r. 0 ≤ r ∧ r < 1 / 2 ⇒
+          ∀b y.
+            (∀i. 1 ≤ i ∧ i ≤ L ⇒ abs (y i − ind (b i)) ≤ r) ⇒
+            ∀k. 1 ≤ k ∧ k ≤ L ⇒ (hc y k ⇔ par b k)
+
+STATEMENT	twogate.E4b	as written
+⊢ ∀L. 1 ≤ L ⇒
+      ∀r. 0 ≤ r ∧ r < 1 / 2 ⇒
+          ∀b y.
+            (∀i. 1 ≤ i ∧ i ≤ L ⇒ abs (y i − ind (b i)) ≤ r) ⇒
+            (hc y L ⇔ par b L)
+
+STATEMENT	twogate.E5	as written
+⊢ (∀L. 1 ≤ L ⇒
+       LENGTH (chainc L) = L ∧ cdepth (chainc L) = L ∧
+       (∀y k. 1 ≤ k ∧ k ≤ L ⇒ ((outs L y [] (chainc L))❲k − 1❳ ⇔ hc y k)) ∧
+       ∀y. cout L y (chainc L) ⇔ hc y L) ∧
+  (∀t L. LENGTH (leaves t) = L ⇒ rgates t = 2 * L − 1) ∧
+  ∀L. 2 ≤ L ⇒ L < 2 * L − 1
+
+STATEMENT	twogateredneg.rc1_witness	as written
+⊢ ball (1 / 2) T F (1 / 2,0) ∧ ¬q (1 / 2) ∧ ¬G (ind (q (1 / 2)) + 0 − 1 / 2)
+
+STATEMENT	twogateredneg.rc1_neg	as written
+⊢ ¬∀b1 b2 y.
+    ball (1 / 2) b1 b2 y ⇒ (G (ind (q (FST y)) + SND y − 1 / 2) ⇔ (b1 ⇎ b2))
+
+STATEMENT	twogateredneg.rc1_neg_le	as written
+⊢ ¬∀r. 0 ≤ r ∧ r ≤ 1 / 2 ⇒
+      ∀b1 b2 y.
+        ball r b1 b2 y ⇒ (G (ind (q (FST y)) + SND y − 1 / 2) ⇔ (b1 ⇎ b2))
+
+STATEMENT	twogateredneg.rc2_witness	as written
+⊢ ball (1 / 4) T F (3 / 4,-(1 / 4)) ∧ ¬G (3 / 4 + -(1 / 4) − 1 / 2)
+
+STATEMENT	twogateredneg.rc2_neg	as written
+⊢ ¬∀b1 b2 y. ball (1 / 4) b1 b2 y ⇒ (G (FST y + SND y − 1 / 2) ⇔ (b1 ⇎ b2))
+
+STATEMENT	twogateredneg.rc2_neg_item	as written
+⊢ ¬∀r. 0 ≤ r ∧ r < 1 / 2 ⇒
+      ∀b1 b2 y. ball r b1 b2 y ⇒ (G (FST y + SND y − 1 / 2) ⇔ (b1 ⇎ b2))
+
+STATEMENT	twogateredneg.rc3_witness	as written
+⊢ (∀i. 1 ≤ i ∧ i ≤ 2 ⇒
+       abs ((λi. if i = 2 then 1 / 4 else 0) i − ind ((λi. F) i)) ≤ 1 / 4) ∧
+  hc0 (λi. if i = 2 then 1 / 4 else 0) 2 ∧ ¬par (λi. F) 2
+
+STATEMENT	twogateredneg.rc3_neg	as written
+⊢ ¬∀b y.
+    (∀i. 1 ≤ i ∧ i ≤ 2 ⇒ abs (y i − ind (b i)) ≤ 1 / 4) ⇒
+    ∀k. 1 ≤ k ∧ k ≤ 2 ⇒ (hc0 y k ⇔ par b k)
+
+STATEMENT	twogateredneg.rc3_neg_item_a	as written
+⊢ ¬∀L. 1 ≤ L ⇒
+      ∀r. 0 ≤ r ∧ r < 1 / 2 ⇒
+          ∀b y.
+            (∀i. 1 ≤ i ∧ i ≤ L ⇒ abs (y i − ind (b i)) ≤ r) ⇒
+            ∀k. 1 ≤ k ∧ k ≤ L ⇒ (hc0 y k ⇔ par b k)
+
+STATEMENT	twogateredneg.rc3_neg_item_b	as written
+⊢ ¬∀L. 1 ≤ L ⇒
+      ∀r. 0 ≤ r ∧ r < 1 / 2 ⇒
+          ∀b y.
+            (∀i. 1 ≤ i ∧ i ≤ L ⇒ abs (y i − ind (b i)) ≤ r) ⇒
+            (hc0 y L ⇔ par b L)
+
+STATEMENT	twogateredneg.rc3_r0	as written
+⊢ ∀b y.
+    (∀i. 1 ≤ i ∧ i ≤ 2 ⇒ abs (y i − ind (b i)) ≤ 0) ⇒
+    ∀k. 1 ≤ k ∧ k ≤ 2 ⇒ (hc0 y k ⇔ par b k)
+
+STATEMENT	twogateredneg.rc4_witness	as written
+⊢ ∀b1 b2 y.
+    ball (1 / 5) b1 b2 y ⇒ (G (1 * FST y + 1 * SND y + -(1 / 2)) ⇔ (b1 ⇎ b2))
+
+STATEMENT	twogateredneg.rc4_neg	as written
+⊢ ¬¬∃w1 w2 c. ∀b1 b2 y.
+    ball (1 / 5) b1 b2 y ⇒ (G (w1 * FST y + w2 * SND y + c) ⇔ (b1 ⇎ b2))
+
+STATEMENT	twogateredneg.rc4_neg_item	as written
+⊢ ¬∀r. r ≥ 1 / 5 ⇒
+      ¬∃w1 w2 c. ∀b1 b2 y.
+        ball r b1 b2 y ⇒ (G (w1 * FST y + w2 * SND y + c) ⇔ (b1 ⇎ b2))
+
+stmtcheck: 37 statements, 0 not as written
+stmtcheck exit=0
+stmtcheck process exit=0

@@ -1,0 +1,17 @@
+started 2026-12-11T02:05:07Z
+build twogate (E1-E5) on net	exit=0	expected=0	as-expected
+tagcheck net twogate	exit=0	expected=0	as-expected
+stmtcheck (items, witnesses, negations, definitions)	exit=0	expected=0	as-expected
+control 6 stmtcheck red (E1 with r <= 1/2 must read DIFFERS)	exit=1	expected=1	as-expected
+controls 1-4 negations: build red/neg	exit=0	expected=0	as-expected
+controls 1-4 negations: tagcheck red/neg	exit=0	expected=0	as-expected
+control 1 build red/rc1 (E1 proof on r <= 1/2)	exit=1	expected=nonzero	as-expected
+control 1 red/rc1 fails at the proof of E1_le	exit=0	expected=0	as-expected
+control 2 build red/rc2 (E1 proof without the restoring gate)	exit=1	expected=nonzero	as-expected
+control 2 red/rc2 fails at the proof of E1_noq	exit=0	expected=0	as-expected
+control 4 build red/rc4 (E2 proof on r >= 1/5)	exit=1	expected=nonzero	as-expected
+control 4 red/rc4 fails at the proof of E2_fifth	exit=0	expected=0	as-expected
+control 5 build red/cheat	exit=0	expected=0	as-expected
+control 5 tagcheck red/cheat (must catch the cheat)	exit=1	expected=1	as-expected
+finished 2026-12-11T02:07:03Z
+run exit=0

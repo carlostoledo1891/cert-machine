@@ -1,0 +1,17 @@
+Tamper trials for red control 6 (rule D8: the first version is kept here; it was run once, by hand, before run5.sh).
+
+Trial 1 (2026-12-11, before 02:00Z), first version of tamper5.py, on an export made with the Controls file as it then
+was (red1_script_green stated with E1's own statement): it replaced, in the node `LT.lt ℝ _ r (1/2)` of E1's
+statement, the argument 1/2 by the node (1 : ℝ). Its output:
+  line 537016: node 487418 (`r < 1/2` in the statement of Neuron.TwoGate.E1) arg 487417 (1/2 : Real) -> 387146 (1 : Real, defined on line 426394)
+  statements that reach the changed node: Neuron.Gate.N9c, Neuron.Gate.q_restore, Neuron.TwoGate.E1, Neuron.TwoGate.E3, Neuron.TwoGate.E3_circuits, Neuron.TwoGate.E4a, Neuron.TwoGate.E4b, Neuron.TwoGate.E5b, Neuron.TwoGate.Red.red1_script_green, Neuron.TwoGate.step_raw
+The export shares that node among ten statements (PREREG-2's q_restore and N9c among them), so a refusal would not
+show that E1's statement in particular is checked. Not given to the kernels; dropped.
+
+The probe (tamper-probe.py, run with tamper5.py as its second argument, which it reads for the helper functions)
+showed that E1's statement and red1_script_green's were the same node. red1_script_green was restated through E1At
+(same meaning), so E1's statement has nodes of its own, and the final tamper5.py changes the binder of the hypothesis
+`r < 1/2` (a node only E1's statement reaches; the script asserts it) to the existing node `r ≤ 1`.
+
+Trial 2: the final tamper5.py on a fresh export; trial-nanoda-n5*.out and trial-leche-n5*.out are the kernels' logs
+(n5 the export, n5-t the tampered copy): both accept n5 and refuse n5-t. run5.sh then repeated this.

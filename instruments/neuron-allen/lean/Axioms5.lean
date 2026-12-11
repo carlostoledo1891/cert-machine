@@ -1,0 +1,46 @@
+import Neuron.TwoGate.Red.Controls
+-- PREREG-5 (corpus/neuron-allen/PREREG-5.md, sealed in commit 4b97f16c): the items and their supports, Neuron/TwoGate/Items.lean
+#print axioms Neuron.TwoGate.step_raw
+#print axioms Neuron.TwoGate.E1
+#print axioms Neuron.TwoGate.E2
+#print axioms Neuron.TwoGate.E3
+#print axioms Neuron.TwoGate.Circuit.foldl_length
+#print axioms Neuron.TwoGate.Circuit.outs_length
+#print axioms Neuron.TwoGate.Circuit.outs_append
+#print axioms Neuron.TwoGate.Circuit.chain_length_le
+#print axioms Neuron.TwoGate.Circuit.eval_single
+#print axioms Neuron.TwoGate.e1Circuit_eval
+#print axioms Neuron.TwoGate.e1Circuit_gates
+#print axioms Neuron.TwoGate.e1Circuit_depth
+#print axioms Neuron.TwoGate.E3_circuits
+#print axioms Neuron.TwoGate.coord_eq
+#print axioms Neuron.TwoGate.xorList_eq_count
+#print axioms Neuron.TwoGate.xorList_concat
+#print axioms Neuron.TwoGate.E4a
+#print axioms Neuron.TwoGate.E4b
+#print axioms Neuron.TwoGate.chainCirc_length
+#print axioms Neuron.TwoGate.chainCirc_getElem
+#print axioms Neuron.TwoGate.sum_raw
+#print axioms Neuron.TwoGate.sum_prev
+#print axioms Neuron.TwoGate.chainCirc_outs
+#print axioms Neuron.TwoGate.E5a
+#print axioms Neuron.TwoGate.comb_leaves
+#print axioms Neuron.TwoGate.E5b
+#print axioms Neuron.TwoGate.E5c
+-- red controls 1-4, Neuron/TwoGate/Red/Controls.lean
+#print axioms Neuron.TwoGate.Red.red1_script_fails
+#print axioms Neuron.TwoGate.Red.red1_script_green
+#print axioms Neuron.TwoGate.Red.red1_false
+#print axioms Neuron.TwoGate.Red.red1_le_false
+#print axioms Neuron.TwoGate.Red.red2_script_fails
+#print axioms Neuron.TwoGate.Red.red2_false
+#print axioms Neuron.TwoGate.Red.red2_item_false
+#print axioms Neuron.TwoGate.Red.red3_witness
+#print axioms Neuron.TwoGate.Red.red3_false
+#print axioms Neuron.TwoGate.Red.red3b_false
+#print axioms Neuron.TwoGate.Red.red3_r0_no_witness
+#print axioms Neuron.TwoGate.Red.red3_script_fails
+#print axioms Neuron.TwoGate.Red.red4_script_fails
+#print axioms Neuron.TwoGate.Red.red4_script_green
+#print axioms Neuron.TwoGate.Red.red4_false
+#print axioms Neuron.TwoGate.Red.red4_from_false
