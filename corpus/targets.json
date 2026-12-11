@@ -2589,6 +2589,16 @@
    "next": "S-BAND, GELU, ADA and Fashion-MNIST under their own seals, if the question is pursued.",
    "cost": "Local Mac, about 15 minutes projected; no pod.",
    "source": "notes/neuron-network-2026-12-10/PROGRAM.md"
+  },
+  {
+   "id": "neuron-parity-lb-2026-12",
+   "name": "Can two canonical window gates compute 3-bit parity under input noise r >= 1/4? (PREREG-6)",
+   "scouted": "2026-12-11",
+   "verdict": "OPEN",
+   "finding": "PREREG-5 proved that two gates compute XOR for every input radius below 1/2, and a serial chain of L gates computes L-bit parity there; whether fewer than L gates suffice for L >= 3 is open. By hand: two gates suffice for every r < 1/4 (P1); the answer is monotone in r; the case where the first gate cuts no ball is impossible from PREREG-2's N6. Literature read: Impagliazzo, Paturi and Saks 1997 (half-space gates, Boolean inputs, asymptotic: silent here); two web searches found nothing on window gates under infinity-norm input noise.",
+   "next": "Seal PREREG-6; calibrate W1 and W2; the proposer (2 h per radius) and two kernel writers apart.",
+   "cost": "Local Mac only; no pod.",
+   "source": "corpus/neuron-allen/PREREG-6.md"
   }
  ]
 }
