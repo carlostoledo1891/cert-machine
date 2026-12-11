@@ -228,7 +228,7 @@ try { S = gate(ROWS); splitGate(S); } catch (err) { die(err.message); }
   if (!caught) die('red control: a planted recorded spike count was not caught by the recount');
 }
 const H = S.human, Mo = S.mouse;
-const splitWords = (t) => '; of these, ' + num(t.split.zeroZero) + ' are steps where both are zero; on the ' + num(t.split.pos) + ' steps where Allen recorded at least one spike, the counts are equal on ' + num(t.split.posEqual) + '; a predictor that always says zero would be equal on ' + num(t.split.zeroBase);
+const splitWords = (t) => '; of these, ' + num(t.split.zeroZero) + ' are steps where both are zero; on the ' + num(t.split.pos) + ' steps where Allen recorded at least one spike, the counts are equal on ' + num(t.split.posEqual) + '; a predictor that always says zero would be equal on ' + num(t.split.zeroBase) + (t.amended.equal > t.split.zeroBase ? ', ' + num(t.amended.equal - t.split.zeroBase) + ' fewer than the model' : t.amended.equal < t.split.zeroBase ? ', ' + num(t.split.zeroBase - t.amended.equal) + ' more than the model' : ', as many as the model');
 const NMOD = H.models + Mo.models, NSW = H.sweeps + Mo.sweeps;
 if (H.bSealed['NEEDS DATA'] !== H.models || Mo.bSealed['NEEDS DATA'] !== Mo.models) die('the sealed bracket is no longer NEEDS DATA for every model, and the page says it is');
 if (H.float || Mo.float) die('a float replay differs from the exact one, and the page says none does');
@@ -968,43 +968,46 @@ const R5 = gk('N5')[0], R6 = gk('N6')[0], R7 = gk('N7')[0], R8 = gk('N8')[0], R1
 if (R5 !== R6 || R7 !== R8) die('the gate record no longer pairs N5 with N6 and N7 with N8 at one radius each');
 if (!(qv(R10) < qv(R5) && qv(R5) < qv(R7))) die('the gate radii are no longer ordered N10 < N5 < N7');
 const N11M = /^N11, u at the nominal point: ([\d.]+) < (.+?) < ([\d.]+)\./.exec(item(G2, 'N11').statement.text) || die('N11 no longer states its enclosure');
+const N10M = /the unit y ↦ H\((\d+)·\(y₁ \+ y₂\)\)/.exec(item(G2, 'N10').statement.text) || die('N10 no longer states its input weight');
+const A10 = N10M[1];
+if (A10 === X2M[1]) die('N10 now uses the toy\'s weight ' + A10 + '; relabel the gate figure');
 const GW = {
   N1a: 'Its firing set is an interval: for 0 < θ < g it fires exactly when b < z ≤ b + d·log(g/θ).',
   N1b: 'For θ ≥ g it never fires.',
   N1c: 'For θ ≤ 0 it always fires.',
   N2a: 'Every such unit is a rescaled canonical one: it fires exactly when G((z − b)/(u − b)) does.',
   N2b: 'So a unit on weighted inputs and a canonical unit on other weights compute the same functions, both ways.',
-  N3: 'With unequal inputs a₁, a₂ one unit computes XOR exactly when a₁, a₂ > b and g·exp(−(a₁ + a₂ − b)/d) < θ ≤ g·exp(−(max(a₁, a₂) − b)/d).',
-  N3n: 'With g ≤ 0 no inputs and no threshold make it compute XOR.',
+  N3: 'With unequal input weights a₁, a₂ and no added bias (z = a₁x₁ + a₂x₂), one unit computes XOR exactly when a₁, a₂ > b and g·exp(−(a₁ + a₂ − b)/d) < θ ≤ g·exp(−(max(a₁, a₂) − b)/d).',
+  N3n: 'With g ≤ 0, no weights a₁, a₂ and no threshold make that unit (no added bias) compute XOR.',
   N4: 'A whole box of rational parameters computes XOR, with any output error up to ' + E4 + '.',
   N5: 'One canonical gate computes XOR when each input is off by less than ' + R5 + '.',
   N6: 'No single gate, with any weights, does it at ' + R6 + '.',
   N7: 'Three gates, two of them restoring the inputs, do it below ' + R7 + '.',
   N8: 'No classifier of any kind does it at ' + R8 + ' or more.',
-  N9a: 'Every binary tree of gates computes the parity of its leaves.',
+  N9a: 'Every binary tree of these XOR gates, G(h₁ + h₂ − 1/2), computes the parity of its leaves.',
   N9b: 'A tree with L leaves has L − 1 gates.',
   N9c: 'Restoring each leaf keeps the tree right below ' + R7 + ', with 2L − 1 gates.',
-  N10: 'The nominal unit of the plan computes XOR within ' + R10 + ' of every input.',
+  N10: 'At the plan’s nominal point, with each input weighted ' + A10 + ' (the toy above uses ' + X2M[1] + '), the unit computes XOR within ' + R10 + ' of every input: a radius proved sufficient, not shown to be the largest.',
   N11: 'Its window ends at u = ' + N11M[2] + ', between ' + N11M[1] + ' and ' + N11M[3] + '.'
 };
 const GFIRED = G2.controls.filter((c) => c.blocking).length;
 const figGate = () => {
   const X1 = qv(R7) * 1.2, ink = 'var(--ink)';
   const rows = [
-    { k: 'N10 · nominal unit', segs: [{ x0: 0, x1: qv(R10), token: ink, k: 'N10', v: 'closed ball of radius ' + R10 }] },
+    { k: 'N10 · unit, weight ' + A10, segs: [{ x0: 0, x1: qv(R10), token: ink, k: 'N10', v: 'closed ball of radius ' + R10 }] },
     { k: 'N5 · one gate', segs: [{ x0: 0, x1: qv(R5), token: ink, k: 'N5', v: 'every radius below ' + R5 }], marks: [{ x: qv(R6), t: 'none at ' + R6 + ' (N6)' }] },
     { k: 'N7 · three gates', segs: [{ x0: 0, x1: qv(R7), token: ink, k: 'N7', v: 'every radius below ' + R7 }], marks: [{ x: qv(R8), t: 'none at ' + R8 + ' (N8)', anchor: 'end' }] }];
   const ticks = [0, qv(R10), qv(R5), qv(R7)].map((v, i) => ({ v, t: ['0', R10, R5, R7][i] }));
   const svg = CH.segments({ w: 900, rows, x0: 0, x1: X1, padL: 170, xTicks: ticks, xLabel: 'noise radius around each 0/1 input',
-    alt: 'Three bars of input noise the circuits tolerate, proved in Lean and HOL4: the nominal unit within ' + R10 + '; one canonical gate below ' + R5 + ', and no gate at ' + R6 + '; three gates with restoration below ' + R7 + ', and no classifier of any kind at ' + R8 + '.' });
+    alt: 'Three bars of input noise the circuits tolerate, proved in Lean and HOL4: the unit with input weight ' + A10 + ' within ' + R10 + '; one canonical gate below ' + R5 + ', and no gate at ' + R6 + '; three gates with restoration below ' + R7 + ', and no classifier of any kind at ' + R8 + '.' });
   return C.figure({ svgRaw: svg, record: [REC3], stop: 'the gate record does not re-derive, an item is not CERTIFIED in both revisions, or the radii it states are not ordered as drawn',
-    caption: 'Input noise each circuit is proved to survive, in model coordinates: every bar is a theorem in two kernels, and each mark is a proof that nothing does better at that radius. The numbers are synthetic, not noise measured in a cell.' });
+    caption: 'Input noise each circuit is proved to survive, in model coordinates: every bar is a theorem in two kernels, and each mark is a proof that nothing does better at that radius. Each input may move by up to the radius on its own, not clipped to [0, 1], and the gates inside compute exactly. The numbers are synthetic, not noise measured in a cell.' });
 };
 O.push(C.section({
   lab: 'the neuron as a gate', title: 'The same kind of unit as a logic gate: ' + G2.items.length + ' items, proved in Lean and HOL4', id: 'gate', wide: true,
   bodyRaw: '<div class="col">' + C.pRaw(e('A second pre-registration, sealed before any proof, took the hard form of a dendritic unit: it fires only while its input stays inside a window, because the dendritic spike shrinks as the input grows. Two Claude agents, one in Lean and one in HOL4, proved every item apart, as written. The mathematics is the point here, not the biology: the parameters are model coordinates.')) + '</div>'
     + C.stats([
-      { k: 'items proved as sealed', v: G1.items.filter((x) => x.verdict === 'CERTIFIED').length + ' of ' + G1.items.length, n: 'in both Lean and HOL4' },
+      { k: 'items proved as sealed', v: G1.items.filter((x) => x.verdict === 'CERTIFIED').length + ' of ' + G1.items.length, n: 'in both Lean and HOL4; one control witness corrected (Amendment 1)' },
       { k: 'one gate, noise', v: '< ' + R5, n: 'and no gate at ' + R6 + ' (N5, N6)' },
       { k: 'three gates, noise', v: '< ' + R7, n: 'the limit for any classifier (N7, N8)' },
       { k: 'red controls fired', v: GFIRED + ' of ' + G2.controls.length, n: 'blocking, in both methods' }])
