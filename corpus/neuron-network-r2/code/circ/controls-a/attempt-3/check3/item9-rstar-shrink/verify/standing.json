@@ -1,0 +1,44 @@
+{
+ "b_results": {
+  "ACCEPT": 12,
+  "ERROR": 0,
+  "NO-CLAIM": 0,
+  "REJECT": 0
+ },
+ "b_results_file": "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/controls-a/attempt-3/check3/item9-rstar-shrink/verify/b-robust.jsonl",
+ "b_results_sha256": "ecc405b119931760ff954d5f3cba1de9a68d402ddfef38d4036ac66c10b9700c",
+ "cell": "XOR-2/r=1/8",
+ "check2": "fired (REFUTED at 1/2)",
+ "fit_id": "HAND-item9-rstar-shrink",
+ "format": "circ-side-a-standing/1",
+ "r_cell": "1/8",
+ "run_refused_control": false,
+ "standings": {
+  "1/2": {
+   "standing": "REFUTED",
+   "why": "witness accepted by B: ['HAND-item9-rstar-shrink|robust|r=1/2|b=00', 'HAND-item9-rstar-shrink|robust|r=1/2|b=01', 'HAND-item9-rstar-shrink|robust|r=1/2|b=10', 'HAND-item9-rstar-shrink|robust|r=1/2|b=11']"
+  },
+  "1/4": {
+   "standing": "REFUTED",
+   "why": "witness accepted by B: ['HAND-item9-rstar-shrink|robust|r=1/4|b=00', 'HAND-item9-rstar-shrink|robust|r=1/4|b=01', 'HAND-item9-rstar-shrink|robust|r=1/4|b=11']"
+  },
+  "1/8": {
+   "standing": "CERTIFIED",
+   "why": "B accepted the certificate of every ball (4)"
+  },
+  "15/32": {
+   "standing": "REFUTED",
+   "why": "nested: REFUTED at 1/4, not queried"
+  },
+  "3/8": {
+   "standing": "REFUTED",
+   "why": "nested: REFUTED at 1/4, not queried"
+  },
+  "7/16": {
+   "standing": "REFUTED",
+   "why": "nested: REFUTED at 1/4, not queried"
+  }
+ },
+ "status": "queried",
+ "written": "2026-12-11T05:12:11Z"
+}

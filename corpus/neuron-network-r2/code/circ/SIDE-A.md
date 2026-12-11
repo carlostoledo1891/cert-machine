@@ -62,3 +62,62 @@ included, was read or queried by side A: every run below is on hand-built circui
    verify() measures them (process CPU time).
 10. **Controls required for S±** (count_a.py REQUIRED_CONTROLS): checks 1, 2 (run-wide), 3 (A and B), 4, 5, 6 (A and
     B), 7, 8; a missing entry counts as not fired.
+
+## Amendment 2 (numbered by the lane lead): r\* bug, and r\* may never block
+
+**Written** 2026-12-11T05:11:25Z (date -u read in the command that wrote this section, D9), **after** side A's attempt 1 on the
+primary cell (`matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8/side-a/attempt-1/`) and **before** any change of code.
+**Already seen:** attempt 1's logs and summaries. 63 of 100 fits ended verify_circ.py with "REFUSED (control): r*: the
+distance LP of a nonempty region is infeasible", wrote no verify-a.json, and so had no standing, match or summary.
+Checker B accepted all 1,196 robustness certificates. Ball verdicts: 1/8 399 CERTIFIED, 1 REFUTED; 1/4 196 CERTIFIED,
+200 REFUTED; 1/2 400 REFUTED. The diagnosis below read the export of XOR-2_s101806996 and replayed the r\* loop on it.
+
+**Diagnosis.** The lane lead's guess (a strict row, or the closure of a region, handled differently in the
+feasibility test and in the distance LP) is **not** the cause. The cause is a radius mismatch inside r\*'s search:
+- For each vertex, the box of the feasibility tests is the ball of radius ρ, where ρ is the least distance found
+  **when that vertex's search began** (1/2 at the first vertex).
+- The distance LP of a wrong region was bounded by the **current** least distance, which can shrink during the same
+  vertex's search.
+- In XOR-2_s101806996, at vertex (0,0): the region "gate 1 in case 0" gives s0 = 16509691/60689600 (about 0.272), and
+  the least distance shrinks to it. The next region, "gate 1 in case 2", is nonempty in the ball of radius 1/2. Its
+  distance LP was then bounded by 0.272, while that region's distance is 17044741/60689600 (about 0.281). So the LP is
+  infeasible for a correct reason, a region farther than the current least, and the code wrongly called that a
+  control failure.
+- The replay with the box radius gives r\* = 13473161/60689600 (about 0.222) for this fit. That value is verifier A
+  only and carries no verdict.
+- **The fix:** the distance LP is bounded by the same radius as the feasibility tests of that vertex. Robustness
+  queries, certificates and the standing are untouched: r\* never fed them. It blocked them only because
+  verify_circ.py stopped before writing verify-a.json.
+- **The never-block rule:** any failure inside r\* is caught and written as `r*: REFUSED (kind), reason`.
+  verify-a.json is always written, and r\* stays without a verdict.
+
+**Control item 9, by hand (before the fix):** n = 2,
+`u_0 = {G, a=[[0,"-1"],[1,"1"]], v=[], c="3/8"}`, `u_1 = {G, a=[], v=[[0,"-1"]], c="1/4"}`. Then u_1 = 1 iff
+u_0 = 0, so the output is NOT u_0. With `t_0 = −y_0 + y_1 + 3/8`, the vertices give `t_0` = 3/8 (0,0), 11/8 (0,1),
+−5/8 (1,0) and 3/8 (1,1). So `u_0` = 1, 0, 0, 1 and the output is XOR at the vertices. On the ball of radius r,
+`−y_0 + y_1` moves by at most 2r.
+- (0,0), target 0, wrong iff u_0 = 0. In case 0 (`t_0 ≤ 0`, so `−y_0 + y_1 ≤ −3/8`) the distance is ≥ 3/16, attained.
+  In case 2 (`t_0 > 1`, so `−y_0 + y_1 > 5/8`) the distance is > 5/16, infimum 5/16. Both lie within 1/2.
+  The search visits case 0 first, so before the fix the least distance shrinks to 3/16 and case 2's distance LP,
+  bounded by 3/16, is infeasible: **the old code refuses**.
+- (0,1), target 1, wrong iff `0 < t_0 ≤ 1`, which means `−y_0 + y_1 ≤ 5/8` from 1. The distance is ≥ 3/16, attained.
+- (1,0), target 1, wrong iff `t_0 > 0`, which means `−y_0 + y_1 > −3/8` from −1. The distance is > 5/16.
+- (1,1): as (0,0).
+- **After the fix: r\* = 3/16, attained (not robust at r\*).**
+- Ladder: at 1/8 every `t_0` range keeps its case (`[1/8, 5/8]`, `[9/8, 13/8]`, `[−7/8, −3/8]`), so **CERTIFIED**.
+  At 1/4 the ball of (0,0) holds `t_0 = −1/8`, so **REFUTED**. 1/2 is REFUTED.
+
+**After the fix** (written 2026-12-11T05:13:17Z, date -u, D9):
+- **Item 9 before the fix:** the superseded verify_circ.py (a9a50339…) refused item 9 with the same message and wrote
+  no verify-a.json (controls-a/amend2-before-fix/).
+- **Item 9 after the fix:** r* = 3/16, attained, as computed by hand above (controls-a/attempt-3).
+- **Controls:** attempt-3 met 116 of 116 expectations. That includes item 9, and a planted failure inside r*: the
+  record, the standing (CERTIFIED), the class (MATCH) and the summary were all still written, with r* REFUSED
+  (control).
+- **Primary cell, side-a/attempt-2:**
+  - 100 of 100 fits have a summary. Checker B accepted all 1,196 robustness certificates.
+  - Every fit is REFUTED at 3/8: 99 were CERTIFIED at 1/8 and REFUTED at 1/4, 1 was REFUTED at 1/8.
+  - R = 0, with Clopper–Pearson [0.0000, 0.0363]. M = 0.
+  - r* was computed for all 100 fits, none REFUSED; 53 infima are attained and 47 are not. r* is verifier A only and
+    carries no verdict.
+- Superseded files are kept in controls-a/superseded-amendment2/.

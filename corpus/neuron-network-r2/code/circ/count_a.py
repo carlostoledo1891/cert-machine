@@ -151,6 +151,16 @@ def status_at(s, r):
 
 # ---------------------------------------------------------------- one cell
 
+def rstar_counts(rows):
+    """How many r* values were computed, refused, capped or absent (information; r* carries no verdict)."""
+    out = {}
+    for s, _st in rows:
+        k = (s.get("rstar") or {}).get("status") or "none (no query)"
+        k = "not completed (resources)" if k.startswith("not completed") else k
+        out[k] = out.get(k, 0) + 1
+    return out
+
+
 def count_cell(cell, summaries, controls=None):
     arm, n, r = L.parse_cell(cell)
     seen = set()
@@ -174,7 +184,7 @@ def count_cell(cell, summaries, controls=None):
             classes[c] = classes.get(c, 0) + 1
     out = {"format": "circ-side-a-count/1", "cell": cell, "radius": r, "fits": len(rows), "by_status": by, "R": R,
            "R_interval": cp_record(R, len(rows)) if rows else None, "match_classes_among_CERTIFIED": classes,
-           "M": classes.get("MATCH", 0), "check2_failed": [s["fit_id"] for s, _ in rows if s["run_refused_control"]],
+           "M": classes.get("MATCH", 0), "rstar_status": rstar_counts(rows), "check2_failed": [s["fit_id"] for s, _ in rows if s["run_refused_control"]],
            "check2_not_shown": [s["fit_id"] for s, _ in rows
                                 if s.get("verify_status") == "queried" and not str(s["check2"]).startswith("fired")
                                 and not s["run_refused_control"]],

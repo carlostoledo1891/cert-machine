@@ -328,3 +328,21 @@ when their cells finish (R4).
   PAR-4); A's item 8 is a one-unit export used for r* only, which B does not read as an XOR-2 circuit. The one-gate
   class is read differently by the two sides (A: the output is unchanged on every ball with gate 1 held constant; B:
   the output lists no weight on gate 1, or gate 1 is certified constant). Both are reported side by side.
+
+**Amendment 2 (2026-12-11T05:14:00Z): side A's r\* no longer blocks a fit, and its distance LP is fixed.**
+- *What happened.* The first pass of side A on the primary cell (side-a/attempt-1, 05:09Z) stopped on 63 of 100 fits:
+  the r\* computation (verifier A only, no verdict) raised "the distance LP of a nonempty region is infeasible", and
+  verify_circ.py then wrote no verify-a.json, so the standing, match and summary of those fits were not derived. Frozen
+  checker B had accepted all 1,196 robustness certificates of that pass.
+- *Cause.* Each vertex's search tests regions inside a box of radius ρ fixed when that vertex's search begins; the
+  distance LP was bounded instead by the least distance found so far, which can shrink during the same search. A region
+  farther than the current least was then infeasible for a correct reason and was raised as a control failure.
+- *Fix.* code/circ/verify_circ.py (a9a50339… to de477fd8…): the distance LP uses the vertex's box radius; any failure
+  inside r\* is written as r\* REFUSED with its reason and never blocks the standing, the match or the summary.
+  count_a.py (b2304277… to d29e2579…) counts r\* by status. Controls: a hand-built circuit (item 9, worked by hand in
+  code/circ/SIDE-A.md before the fix) reproduced the failure under the old code and gives r\* = 3/16 under the new;
+  a planted failure inside r\* leaves the standing, class and summary derived. controls_a.py attempt 3: 116 of 116.
+  The robustness queries, their certificates and the standing rule are unchanged; the old files are kept.
+- *What had been seen.* Side A's first pass on the primary cell, ball by ball: at 1/8, 399 CERTIFIED and 1 REFUTED; at
+  1/4, 196 CERTIFIED and 200 REFUTED; at 1/2, 400 REFUTED; so no primary circuit was CERTIFIED at 3/8. The secondary
+  cells XOR-2 at 1/8, 1/4 and 7/16 had been trained (training counts only); none had been queried.

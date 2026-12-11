@@ -32,6 +32,11 @@ closed ball of radius s0. r* is the least s0 over every vertex and region; the c
 attains it. A wrong region at distance exactly rho that does not attain it is not seen when rho is the current least,
 and does not change r* or its attainment. The CPU cap of r* is the cell's per-ball cap times the number of vertices; a
 capped r* is reported as an upper bound only.
+
+Amendment 2 (SIDE-A.md): the distance LP is bounded by the radius of the vertex's feasibility box (before, by the
+least distance found so far, which can shrink during the vertex's search and made the LP of a farther region
+infeasible, refused as "control"). And r* never blocks: any failure inside it is written as r* REFUSED (kind,
+reason), verify-a.json is always written, and the robustness queries, certificates and standing are unchanged.
 """
 import argparse
 import json
@@ -161,7 +166,8 @@ def rstar(net, n, cap_ns):
     try:
         for b in L.vertices(n):
             T = L.target(b)
-            Qy = _box(A, net, b, best, T)
+            rho = best  # the radius of this vertex's box: feasibility tests and distance LPs alike (amendment 2)
+            Qy = _box(A, net, b, rho, T)
             ay = [((lev.A * Qy.mid).entries(), (lev.absA * Qy.rad).entries()) for lev in net.levels]
             stack = [({}, [])]
             while stack:
@@ -179,7 +185,7 @@ def rstar(net, n, cap_ns):
                     if vl[out_unit] == T:
                         continue
                     stats["lps"] += 1
-                    s0, ystar, piv = _min_dist(A, n, rows, b, best, budget.tick)
+                    s0, ystar, piv = _min_dist(A, n, rows, b, rho, budget.tick)
                     stats["pivots"] += piv
                     if any(strict for _g, _b, strict in rows):
                         stats["lps"] += 1
@@ -221,6 +227,18 @@ def rstar(net, n, cap_ns):
         rec.update({"status": "computed", "rstar": qs(best), "attained": attained, "robust_at_rstar": not attained,
                     "nearest": nearest})
     return rec
+
+
+def rstar_never_blocks(net, n, cap_ns):
+    """r* is information with no verdict (amendment 2): a failure inside it is recorded, never raised."""
+    try:
+        return rstar(net, n, cap_ns)
+    except L.SideARefused as e:
+        kind, why = e.kind, e.why
+    except Exception as e:  # an engine error or any bug of r*: recorded, the robustness record still written
+        kind, why = getattr(e, "kind", "control"), "%s: %s" % (type(e).__name__, e)
+    return {"label": "verifier A only, one implementation", "verdict": None, "status": "REFUSED",
+            "refusal": {"kind": kind, "reason": why}, "rstar": None, "attained": None, "robust_at_rstar": None}
 
 
 def import_a_once():
@@ -273,7 +291,7 @@ def cmd_run(a):
             rec["ladder_stopped_after"] = stop
             radii.append(query_radius(net, eb, rec["fit_id"], n, L.HALF, cap, bundle))
             rec["radii"] = radii
-            rec["rstar"] = rstar(net, n, cap * (2 ** n))
+            rec["rstar"] = rstar_never_blocks(net, n, cap * (2 ** n))
             tot = {"nodes": 0, "lps": 0, "pivots": 0, "cpu_ns": 0, "queries": 0}
             for rr in radii:
                 for b in rr["balls"]:

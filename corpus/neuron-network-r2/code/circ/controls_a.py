@@ -72,6 +72,7 @@ ITEMS = {
     "item6-restores-at-vertices": (2, [U([[0, "4"]], [], "-3"), U([[0, "1"], [1, "1"]], [], "-1/2")]),
     "item7-xor-copy": (2, [U([[0, "1"], [1, "1"]], [], "-1/2"), U([], [[0, "1"]], "-1/2")]),
     "item8-rstar-open": (2, [U([[0, "1"], [1, "1"]], [], "-1/4")]),
+    "item9-rstar-shrink": (2, [U([[0, "-1"], [1, "1"]], [], "3/8"), U([], [[0, "-1"]], "1/4")]),
 }
 
 ALL_C = {r: "CERTIFIED" for r in L.LADDER}
@@ -106,6 +107,7 @@ EXPECT = {
                        [("1/8", "OTHER", {"candidate": None, "one_gate": "no",
                                           "vf": ["b0 xor b1", "b0 xor b1"]})]),
     "item8-rstar-open": ("XOR-2/r=1/8", STOP_14, ("1/8", False), []),
+    "item9-rstar-shrink": ("XOR-2/r=1/8", STOP_14, ("3/16", True), []),   # SIDE-A.md amendment 2
 }
 
 
@@ -335,6 +337,35 @@ def red(out):
     assert verify_circ.main(["run", "--run-dir", rd, "--cell", L.PRIMARY_CELL, "--out", os.path.join(rdir, "v")]) == 0
     va2 = json.load(open(os.path.join(rdir, "v", "verify-a.json")))
     ok &= expect("red: changed export byte", [va2["status"], va2["bundle"]["n"]], ["REFUSED (data)", 0])
+    # amendment 2: a failure inside r* never blocks the record, the standing, the match or the summary
+    rdir = L.new_dir(os.path.join(out, "red-rstar-fails"))
+    rd = make_run(rdir, "rstar-fails", 2, ITEMS["item1-E1"][1])
+    saved = verify_circ.rstar
+
+    def boom(*_a, **_k):
+        raise L.SideARefused("control", "planted failure inside r*")
+    verify_circ.rstar = boom
+    try:
+        e = verify_circ.main(["run", "--run-dir", rd, "--cell", L.PRIMARY_CELL, "--out", os.path.join(rdir, "v")])
+    finally:
+        verify_circ.rstar = saved
+    va3 = json.load(open(os.path.join(rdir, "v", "verify-a.json")))
+    ok &= expect("red: r* fails, verify exit and record", [e, va3["status"], va3["rstar"]["status"],
+                                                          va3["rstar"]["refusal"]["kind"]],
+                 [0, "queried", "REFUSED", "control"])
+    bo = run_b(os.path.join(rdir, "v", "robust.cases.jsonl"), os.path.join(rdir, "v", "robust.certs.jsonl"),
+               os.path.join(rdir, "v", "b-robust.jsonl"))
+    assert verify_circ.main(["standing", "--out", os.path.join(rdir, "v"), "--b-results", bo]) == 0
+    assert match_a.main(["run", "--run-dir", rd, "--verify-dir", os.path.join(rdir, "v"),
+                         "--out", os.path.join(rdir, "m")]) == 0
+    bo = run_b(os.path.join(rdir, "m", "match.cases.jsonl"), os.path.join(rdir, "m", "match.certs.jsonl"),
+               os.path.join(rdir, "m", "b-match.jsonl"))
+    assert match_a.main(["final", "--out", os.path.join(rdir, "m"), "--b-results", bo]) == 0
+    s = count_a.fit_summary(rd, os.path.join(rdir, "v"), os.path.join(rdir, "m"))
+    ok &= expect("red: r* fails, standing and class still derived",
+                 [s["standings"]["3/8"], s["match"]["class"], s["rstar"]["status"]], ["CERTIFIED", "MATCH", "REFUSED"])
+    c = count_a.count_cell(L.PRIMARY_CELL, [s], None)
+    ok &= expect("red: r* REFUSED counted", c["rstar_status"], {"REFUSED": 1})
     return ok
 
 

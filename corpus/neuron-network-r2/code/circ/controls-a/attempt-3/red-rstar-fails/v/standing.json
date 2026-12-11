@@ -1,0 +1,44 @@
+{
+ "b_results": {
+  "ACCEPT": 24,
+  "ERROR": 0,
+  "NO-CLAIM": 0,
+  "REJECT": 0
+ },
+ "b_results_file": "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/controls-a/attempt-3/red-rstar-fails/v/b-robust.jsonl",
+ "b_results_sha256": "b90b5a329f5e0a6440051a1acd333397945ad84fc5696b2f5bd3c1042d0277cf",
+ "cell": "XOR-2/r=3/8",
+ "check2": "fired (REFUTED at 1/2)",
+ "fit_id": "HAND-rstar-fails",
+ "format": "circ-side-a-standing/1",
+ "r_cell": "3/8",
+ "run_refused_control": false,
+ "standings": {
+  "1/2": {
+   "standing": "REFUTED",
+   "why": "witness accepted by B: ['HAND-rstar-fails|robust|r=1/2|b=01', 'HAND-rstar-fails|robust|r=1/2|b=10', 'HAND-rstar-fails|robust|r=1/2|b=11']"
+  },
+  "1/4": {
+   "standing": "CERTIFIED",
+   "why": "B accepted the certificate of every ball (4)"
+  },
+  "1/8": {
+   "standing": "CERTIFIED",
+   "why": "B accepted the certificate of every ball (4)"
+  },
+  "15/32": {
+   "standing": "CERTIFIED",
+   "why": "B accepted the certificate of every ball (4)"
+  },
+  "3/8": {
+   "standing": "CERTIFIED",
+   "why": "B accepted the certificate of every ball (4)"
+  },
+  "7/16": {
+   "standing": "CERTIFIED",
+   "why": "B accepted the certificate of every ball (4)"
+  }
+ },
+ "status": "queried",
+ "written": "2026-12-11T05:12:17Z"
+}

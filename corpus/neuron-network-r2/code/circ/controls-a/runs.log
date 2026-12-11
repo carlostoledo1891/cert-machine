@@ -8,3 +8,10 @@
 2026-12-11T04:59:17Z end attempt-2: exit 0
 2026-12-11T04:59:30Z start pipeline-dev-2: pipeline_cell.sh on the same pseudo cell, final code (count_a.py check2 added after pipeline-dev-1)
 2026-12-11T04:59:31Z end pipeline-dev-2: pipeline exit 0; count_a.py check2 on its count-a.json printed above (exit not captured through head)
+2026-12-11T05:11:08Z amendment 2: superseded copies of verify_circ.py, count_a.py, controls_a.py, SIDE-A.md, SHA256SUMS-SIDE-A kept in superseded-amendment2/; diag_rstar.py (the diagnosis replay) run on XOR-2_s101806996 before this line
+2026-12-11T05:11:33Z start amend2-before-fix: the superseded verify_circ.py (a9a50339...) on hand-built item 9
+2026-12-11T05:11:34Z end amend2-before-fix: exit 1 (REFUSED (control): r*: the distance LP of a nonempty region is infeasible)
+2026-12-11T05:12:06Z start attempt-3: controls_a.py after amendment 2 (r* radius fix, r* never blocks; item 9 and the red control r*-fails added)
+2026-12-11T05:12:18Z end attempt-3: exit 0
+2026-12-11T05:12:26Z start: pipeline_cell.sh on the primary cell matrix/XOR-2_r3-8.attempt-1/XOR-2_r3_8 (side-a attempt-2, after amendment 2), lane lead's word
+2026-12-11T05:12:55Z end: pipeline_cell.sh primary cell, exit 0

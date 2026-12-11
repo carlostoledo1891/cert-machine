@@ -1,0 +1,434 @@
+{
+ "arm": "PAR",
+ "bundle": {
+  "cases": "robust.cases.jsonl",
+  "cases_sha256": "e390c71729c801414c58cff2a36e8fe17290267f44c1d2c91d7b232ac0189f0e",
+  "certs": "robust.certs.jsonl",
+  "certs_sha256": "fe9b19573907952c17c1738060dd95cea62f70c2dac41987f9883b6af6f0aa10",
+  "n": 24
+ },
+ "cap_note": "PREREG-CIRC cap",
+ "cap_ns_per_ball": 1000000000,
+ "cell": "PAR-3/r=1/8",
+ "export_sha256": "4280e7695da126e0bea19d10f2d99e8b89f8590dccdb14aa80de5fb131af783f",
+ "finished": "2026-12-11T05:12:10Z",
+ "fit_id": "HAND-item5-planted-3gate",
+ "fit_status": "hand-built",
+ "format": "circ-side-a-verify/1",
+ "ladder": [
+  "1/8",
+  "1/4",
+  "3/8",
+  "7/16",
+  "15/32"
+ ],
+ "ladder_stopped_after": "1/4",
+ "n": 3,
+ "r_cell": "1/8",
+ "radii": [
+  {
+   "a_standing": "CERTIFIED",
+   "balls": [
+    {
+     "b": "000",
+     "cpu_ns": 181000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/8|b=000",
+     "label": 0,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "001",
+     "cpu_ns": 134000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/8|b=001",
+     "label": 1,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "010",
+     "cpu_ns": 121000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/8|b=010",
+     "label": 1,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "011",
+     "cpu_ns": 118000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/8|b=011",
+     "label": 0,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "100",
+     "cpu_ns": 109000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/8|b=100",
+     "label": 1,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "101",
+     "cpu_ns": 107000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/8|b=101",
+     "label": 0,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "110",
+     "cpu_ns": 134000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/8|b=110",
+     "label": 0,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "111",
+     "cpu_ns": 104000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/8|b=111",
+     "label": 1,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    }
+   ],
+   "r": "1/8"
+  },
+  {
+   "a_standing": "REFUTED",
+   "balls": [
+    {
+     "b": "000",
+     "cpu_ns": 93000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/4|b=000",
+     "label": 0,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "001",
+     "cpu_ns": 89000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/4|b=001",
+     "label": 1,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "010",
+     "cpu_ns": 231000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/4|b=010",
+     "label": 1,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "-1/4",
+      "3/4",
+      "-1/4"
+     ]
+    },
+    {
+     "b": "011",
+     "cpu_ns": 200000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/4|b=011",
+     "label": 0,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "-1/4",
+      "3/4",
+      "3/4"
+     ]
+    },
+    {
+     "b": "100",
+     "cpu_ns": 184000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/4|b=100",
+     "label": 1,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "3/4",
+      "-1/4",
+      "-1/4"
+     ]
+    },
+    {
+     "b": "101",
+     "cpu_ns": 192000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/4|b=101",
+     "label": 0,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "3/4",
+      "-1/4",
+      "3/4"
+     ]
+    },
+    {
+     "b": "110",
+     "cpu_ns": 199000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/4|b=110",
+     "label": 0,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "3/4",
+      "3/4",
+      "-1/4"
+     ]
+    },
+    {
+     "b": "111",
+     "cpu_ns": 338000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/4|b=111",
+     "label": 1,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "3/4",
+      "3/4",
+      "3/4"
+     ]
+    }
+   ],
+   "r": "1/4"
+  },
+  {
+   "a_standing": "REFUTED",
+   "balls": [
+    {
+     "b": "000",
+     "cpu_ns": 1129000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/2|b=000",
+     "label": 0,
+     "lps": 4,
+     "nodes": 5,
+     "pivots": 11,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "1/2",
+      "1/2",
+      "0"
+     ]
+    },
+    {
+     "b": "001",
+     "cpu_ns": 230000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/2|b=001",
+     "label": 1,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "-1/2",
+      "-1/2",
+      "1/2"
+     ]
+    },
+    {
+     "b": "010",
+     "cpu_ns": 225000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/2|b=010",
+     "label": 1,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "-1/2",
+      "1/2",
+      "-1/2"
+     ]
+    },
+    {
+     "b": "011",
+     "cpu_ns": 599000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/2|b=011",
+     "label": 0,
+     "lps": 3,
+     "nodes": 4,
+     "pivots": 2,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "-1/2",
+      "1/2",
+      "3/2"
+     ]
+    },
+    {
+     "b": "100",
+     "cpu_ns": 216000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/2|b=100",
+     "label": 1,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "1/2",
+      "-1/2",
+      "-1/2"
+     ]
+    },
+    {
+     "b": "101",
+     "cpu_ns": 622000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/2|b=101",
+     "label": 0,
+     "lps": 3,
+     "nodes": 4,
+     "pivots": 2,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "1/2",
+      "-1/2",
+      "3/2"
+     ]
+    },
+    {
+     "b": "110",
+     "cpu_ns": 1065000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/2|b=110",
+     "label": 0,
+     "lps": 3,
+     "nodes": 4,
+     "pivots": 8,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "1",
+      "1/2",
+      "1/2"
+     ]
+    },
+    {
+     "b": "111",
+     "cpu_ns": 958000,
+     "id": "HAND-item5-planted-3gate|robust|r=1/2|b=111",
+     "label": 1,
+     "lps": 3,
+     "nodes": 4,
+     "pivots": 8,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "1",
+      "1/2",
+      "3/2"
+     ]
+    }
+   ],
+   "r": "1/2"
+  }
+ ],
+ "rstar": {
+  "attained": true,
+  "cpu_cap_ns": 8000000000,
+  "cpu_ns": 8693000,
+  "label": "verifier A only, one implementation",
+  "lps": 26,
+  "nearest": {
+   "attained": true,
+   "closure_point": [
+    "-1/4",
+    "3/4",
+    "-1/4"
+   ],
+   "vertex": "010"
+  },
+  "nodes": 24,
+  "pivots": 80,
+  "robust_at_rstar": false,
+  "rstar": "1/4",
+  "status": "computed",
+  "verdict": null
+ },
+ "run_dir": "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/controls-a/attempt-3/check3/item5-planted-3gate/run",
+ "seed": null,
+ "shape": {
+  "expected_m": 3,
+  "expected_n": 3,
+  "m": 3,
+  "n": 3,
+  "ok": true
+ },
+ "started": "2026-12-11T05:12:10Z",
+ "status": "queried",
+ "steps": null,
+ "totals": {
+  "cpu_ns": 7578000,
+  "lps": 25,
+  "nodes": 49,
+  "pivots": 31,
+  "queries": 24
+ },
+ "train_accuracy": null
+}
