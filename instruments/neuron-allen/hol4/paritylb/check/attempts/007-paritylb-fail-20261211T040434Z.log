@@ -1,0 +1,34 @@
+<<HOL message: Created theory "paritylb">>
+Saved definition ____ "dot3_def"
+Saved definition ____ "TG_def"
+Saved definition ____ "v3_def"
+Saved theorem _______ "sum_1_3"
+Saved theorem _______ "v3_at"
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in paritylb)>>
+Saved theorem _______ "ball3_iff"
+Saved theorem _______ "par3"
+Saved theorem _______ "cout_one"
+Saved theorem _______ "cout_two"
+Saved theorem _______ "P0a"
+Saved theorem _______ "P0b"
+Saved theorem _______ "P0b_TG"
+Saved theorem _______ "P1"
+Saved theorem _______ "P1_TG"
+Saved theorem _______ "zone_cases"
+Saved theorem _______ "odd_z0"
+Saved theorem _______ "odd_z1"
+Saved theorem _______ "odd_z2"
+Saved theorem _______ "even_z0"
+Saved theorem _______ "even_z1"
+Saved theorem _______ "even_z2"
+Saved theorem _______ "corner_ball"
+Saved theorem _______ "P2minus"
+Proof of 
+
+∀gs.
+  1 ≤ LENGTH gs ∧ LENGTH gs ≤ 2 ⇒
+  ∃a c u v d. ∀y. cout 3 y gs ⇔ TG a c u v d y
+
+failed.
+Tactic failure proving "circ_TG"; heap saved to paritylb.circ_TG.dumpedheap.
+Resume with: bin/hol --holstate=paritylb.circ_TG.dumpedheap

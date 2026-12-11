@@ -1,0 +1,42 @@
+Scanning ../../../net
+Scanning ../../../twogate
+Scanning ../..
+Scanned 4 directories
+Building 1 theory file
+Starting work on paritylbredrc6Theory
+paritylbredrc6Theory                                        (7s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** paritylbredrc6Theory (status 1)
+ <<HOL message: Created theory "paritylbredrc6">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in paritylbredrc6)>>
+ Proof of 
+ 
+ ∀b y.
+   (∀i. 1 ≤ i ∧ i ≤ 3 ⇒ abs (y i − ind (b i)) ≤ 1 / 4) ⇒
+   (TG (v3 1 1 0) (-(1 / 2)) (v3 0 0 1) 1 (-(1 / 2)) y ⇔ par b 3)
+ 
+ failed.
+ First unsolved sub-goal is
+ 
+ 0 ≤ 1 / 4 ∧ 1 / 4 < 1 / 4
+ 
+ Tactic failure proving "R6_wit_quarter"; heap saved to paritylbredrc6.R6_wit_quarter.dumpedheap.
+ Resume with: bin/hol --holstate=paritylbredrc6.R6_wit_quarter.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/paritylb/red/rc6/.hol/logs/paritylbredrc6Theory
+--- log paritylbredrc6Theory
+<<HOL message: Created theory "paritylbredrc6">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in paritylbredrc6)>>
+Proof of 
+
+∀b y.
+  (∀i. 1 ≤ i ∧ i ≤ 3 ⇒ abs (y i − ind (b i)) ≤ 1 / 4) ⇒
+  (TG (v3 1 1 0) (-(1 / 2)) (v3 0 0 1) 1 (-(1 / 2)) y ⇔ par b 3)
+
+failed.
+First unsolved sub-goal is
+
+0 ≤ 1 / 4 ∧ 1 / 4 < 1 / 4
+
+Tactic failure proving "R6_wit_quarter"; heap saved to paritylbredrc6.R6_wit_quarter.dumpedheap.
+Resume with: bin/hol --holstate=paritylbredrc6.R6_wit_quarter.dumpedheap
+red rc6 holmake exit=1

@@ -1,0 +1,956 @@
+{
+ "checker": "W2",
+ "control": "C1",
+ "name": "P1 circuit at r=0",
+ "expect": "ACCEPT",
+ "candidate": {
+  "L": 3,
+  "a": [
+   "1",
+   "1",
+   "0"
+  ],
+  "c": "-1/2",
+  "u": [
+   "0",
+   "0",
+   "1"
+  ],
+  "v": "1",
+  "d": "-1/2",
+  "r": "0"
+ },
+ "fired": true,
+ "hand": [],
+ "verdict": "ACCEPT",
+ "L": 3,
+ "systems": 36,
+ "feasibleCount": 0,
+ "rows": [
+  {
+   "id": "b=000 h=1 0<g<=1 0<l1<=1",
+   "ineqs": 10,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 3,
+   "phase2Iters": 0,
+   "tStar": "-1/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=000 h=0 g<=0 0<l0<=1",
+   "ineqs": 9,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 2,
+   "phase2Iters": 0,
+   "tStar": "-1/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=000 h=0 g>1 0<l0<=1",
+   "ineqs": 9,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 7,
+   "phase2Iters": 0,
+   "tStar": "-3/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "C": "-3/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=001 h=1 0<g<=1 l1<=0",
+   "ineqs": 9,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 3,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "-3/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=001 h=1 0<g<=1 l1>1",
+   "ineqs": 9,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 5,
+   "phase2Iters": 0,
+   "tStar": "-1/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=001 h=0 g<=0 l0<=0",
+   "ineqs": 8,
+   "strict": 0,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 1,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=001 h=0 g<=0 l0>1",
+   "ineqs": 8,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 2,
+   "phase2Iters": 0,
+   "tStar": "-1/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=001 h=0 g>1 l0<=0",
+   "ineqs": 8,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 4,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=001 h=0 g>1 l0>1",
+   "ineqs": 8,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 5,
+   "phase2Iters": 0,
+   "tStar": "-3/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-3/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=010 h=1 0<g<=1 l1<=0",
+   "ineqs": 9,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 4,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=010 h=1 0<g<=1 l1>1",
+   "ineqs": 9,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 7,
+   "phase2Iters": 0,
+   "tStar": "-1/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=010 h=0 g<=0 l0<=0",
+   "ineqs": 8,
+   "strict": 0,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 2,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=010 h=0 g<=0 l0>1",
+   "ineqs": 8,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 4,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=010 h=0 g>1 l0<=0",
+   "ineqs": 8,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 3,
+   "phase2Iters": 0,
+   "tStar": "-1/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=010 h=0 g>1 l0>1",
+   "ineqs": 8,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 7,
+   "phase2Iters": 0,
+   "tStar": "-3/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "-3/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=011 h=1 0<g<=1 0<l1<=1",
+   "ineqs": 10,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 4,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "1",
+     "1",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=011 h=0 g<=0 0<l0<=1",
+   "ineqs": 9,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 4,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=011 h=0 g>1 0<l0<=1",
+   "ineqs": 9,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 5,
+   "phase2Iters": 0,
+   "tStar": "-1/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=100 h=1 0<g<=1 l1<=0",
+   "ineqs": 9,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 4,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=100 h=1 0<g<=1 l1>1",
+   "ineqs": 9,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 5,
+   "phase2Iters": 0,
+   "tStar": "-1/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=100 h=0 g<=0 l0<=0",
+   "ineqs": 8,
+   "strict": 0,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 2,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=100 h=0 g<=0 l0>1",
+   "ineqs": 8,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 4,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=100 h=0 g>1 l0<=0",
+   "ineqs": 8,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 3,
+   "phase2Iters": 0,
+   "tStar": "-1/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=100 h=0 g>1 l0>1",
+   "ineqs": 8,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 7,
+   "phase2Iters": 0,
+   "tStar": "-3/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "-3/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=101 h=1 0<g<=1 0<l1<=1",
+   "ineqs": 10,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 4,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=101 h=0 g<=0 0<l0<=1",
+   "ineqs": 9,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 4,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=101 h=0 g>1 0<l0<=1",
+   "ineqs": 9,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 5,
+   "phase2Iters": 0,
+   "tStar": "-1/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=110 h=1 0<g<=1 0<l1<=1",
+   "ineqs": 10,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 5,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=110 h=0 g<=0 0<l0<=1",
+   "ineqs": 9,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 3,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "C": "-3/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=110 h=0 g>1 0<l0<=1",
+   "ineqs": 9,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 5,
+   "phase2Iters": 0,
+   "tStar": "-1/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=111 h=1 0<g<=1 l1<=0",
+   "ineqs": 9,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 3,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "1",
+     "0"
+    ],
+    "C": "-2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=111 h=1 0<g<=1 l1>1",
+   "ineqs": 9,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 5,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=111 h=0 g<=0 l0<=0",
+   "ineqs": 8,
+   "strict": 0,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 2,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "0"
+    ],
+    "C": "-2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=111 h=0 g<=0 l0>1",
+   "ineqs": 8,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 3,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-3/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=111 h=0 g>1 l0<=0",
+   "ineqs": 8,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 1: slack program infeasible",
+   "phase1Iters": 4,
+   "phase2Iters": 0,
+   "tStar": null,
+   "certificate": {
+    "multipliers": [
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=111 h=0 g>1 l0>1",
+   "ineqs": 8,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 5,
+   "phase2Iters": 0,
+   "tStar": "-1/2",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "-1/2",
+    "kind": "C < 0"
+   }
+  }
+ ],
+ "firstFeasible": null
+}

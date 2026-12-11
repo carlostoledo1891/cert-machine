@@ -1,0 +1,34 @@
+Scanning ../../../net
+Scanning ../../../twogate
+Scanning ../..
+Scanned 4 directories
+Building 1 theory file
+Starting work on paritylbredrc5Theory
+paritylbredrc5Theory                                        (7s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** paritylbredrc5Theory (status 1)
+ <<HOL message: Created theory "paritylbredrc5">>
+ <<HOL warning: Context.snapshot: ambient context read while a proof was running (in paritylbredrc5)>>
+ Proof of 
+ 
+ ¬∃a c u v d. ∀b y.
+   (∀i. 1 ≤ i ∧ i ≤ 3 ⇒ abs (y i − ind (b i)) ≤ 1 / 5) ⇒
+   (TG a c u v d y ⇔ par b 3)
+ 
+ failed.
+ Tactic failure proving "P2minus_fifth"; heap saved to paritylbredrc5.P2minus_fifth.dumpedheap.
+ Resume with: bin/hol --holstate=paritylbredrc5.P2minus_fifth.dumpedheap
+ Full log: ~/Projects/cert-machine/instruments/neuron-allen/hol4/paritylb/red/rc5/.hol/logs/paritylbredrc5Theory
+--- log paritylbredrc5Theory
+<<HOL message: Created theory "paritylbredrc5">>
+<<HOL warning: Context.snapshot: ambient context read while a proof was running (in paritylbredrc5)>>
+Proof of 
+
+¬∃a c u v d. ∀b y.
+  (∀i. 1 ≤ i ∧ i ≤ 3 ⇒ abs (y i − ind (b i)) ≤ 1 / 5) ⇒
+  (TG a c u v d y ⇔ par b 3)
+
+failed.
+Tactic failure proving "P2minus_fifth"; heap saved to paritylbredrc5.P2minus_fifth.dumpedheap.
+Resume with: bin/hol --holstate=paritylbredrc5.P2minus_fifth.dumpedheap
+red rc5 holmake exit=1

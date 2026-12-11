@@ -1,0 +1,52 @@
+{
+ "event": "end",
+ "started_utc": "2026-12-11T03:28:53Z",
+ "finished_utc": "2026-12-11T03:43:53Z",
+ "wall_seconds": 900.0,
+ "r": "1/5",
+ "L": 3,
+ "counts": {
+  "candidates": 330,
+  "sent_to_w1": 176,
+  "accept": 0,
+  "reject": 176,
+  "duplicate": 154,
+  "w1_error": 0
+ },
+ "by_method": {
+  "cegis": {
+   "candidates": 90,
+   "accept": 0,
+   "reject": 57,
+   "duplicate": 33
+  },
+  "cegis+region": {
+   "candidates": 240,
+   "accept": 0,
+   "reject": 119,
+   "duplicate": 121
+  }
+ },
+ "w1_failing_system_histogram": {
+  "b=000 p=0 h=0 off(g<=0) 0<out<=1": 66,
+  "b=000 p=0 h=1 on(0<g<=1) 0<out<=1": 50,
+  "b=001 p=1 h=0 off(g<=0) out<=0": 26,
+  "b=001 p=1 h=1 on(0<g<=1) out<=0": 21,
+  "b=000 p=0 h=0 off(g>1) 0<out<=1": 7,
+  "b=001 p=1 h=1 on(0<g<=1) out>1": 3,
+  "b=001 p=1 h=0 off(g>1) out<=0": 2,
+  "b=001 p=1 h=0 off(g<=0) out>1": 1
+ },
+ "best_region_margin": [
+  -0.0004999999999140601,
+  [
+   "5/7",
+   "1",
+   "-3/4"
+  ],
+  "-1/2",
+  "cegis+region"
+ ],
+ "accepted": null,
+ "standing": "a proposer's count, not a result about any item (PREREG-6)"
+}

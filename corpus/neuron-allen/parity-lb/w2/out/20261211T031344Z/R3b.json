@@ -1,0 +1,488 @@
+{
+ "checker": "W2",
+ "control": "R3",
+ "name": "L=2, one gate G(y1+y2-1/2) (v=0, a=0, c=0) at r=1/4",
+ "expect": "REJECT",
+ "candidate": {
+  "L": 2,
+  "a": [
+   "0",
+   "0"
+  ],
+  "c": "0",
+  "u": [
+   "1",
+   "1"
+  ],
+  "v": "0",
+  "d": "-1/2",
+  "r": "1/4"
+ },
+ "fired": true,
+ "hand": [
+  {
+   "ball": "10",
+   "y": [
+    "3/4",
+    "-1/4"
+   ],
+   "inBall": true,
+   "g": "0",
+   "h": "0",
+   "l": "0",
+   "out": "0",
+   "parity": 1,
+   "wrong": true,
+   "systems": [
+    "b=10 h=0 g<=0 l0<=0"
+   ],
+   "ok": true
+  }
+ ],
+ "verdict": "REJECT",
+ "L": 2,
+ "systems": 18,
+ "feasibleCount": 3,
+ "rows": [
+  {
+   "id": "b=00 h=1 0<g<=1 0<l1<=1",
+   "ineqs": 8,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 3,
+   "phase2Iters": 0,
+   "tStar": "0",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "0",
+    "kind": "C = 0 with a strict row weighted"
+   }
+  },
+  {
+   "id": "b=00 h=0 g<=0 0<l0<=1",
+   "ineqs": 7,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 3,
+   "phase2Iters": 0,
+   "tStar": "0",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "0",
+    "kind": "C = 0 with a strict row weighted"
+   }
+  },
+  {
+   "id": "b=00 h=0 g>1 0<l0<=1",
+   "ineqs": 7,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 8,
+   "phase2Iters": 0,
+   "tStar": "-1",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "C": "-1",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=01 h=1 0<g<=1 l1<=0",
+   "ineqs": 7,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 2,
+   "phase2Iters": 1,
+   "tStar": "0",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "C": "0",
+    "kind": "C = 0 with a strict row weighted"
+   }
+  },
+  {
+   "id": "b=01 h=1 0<g<=1 l1>1",
+   "ineqs": 7,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 3,
+   "phase2Iters": 2,
+   "tStar": "0",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "0",
+    "kind": "C = 0 with a strict row weighted"
+   }
+  },
+  {
+   "id": "b=01 h=0 g<=0 l0<=0",
+   "ineqs": 6,
+   "strict": 0,
+   "feasible": true,
+   "reason": "phase 2: optimum t* > 0",
+   "phase1Iters": 2,
+   "phase2Iters": 1,
+   "tStar": "1",
+   "point": [
+    "-1/4",
+    "3/4"
+   ],
+   "evaluation": {
+    "g": "0",
+    "h": "0",
+    "l": "0",
+    "out": "0",
+    "parity": 1
+   }
+  },
+  {
+   "id": "b=01 h=0 g<=0 l0>1",
+   "ineqs": 6,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 3,
+   "phase2Iters": 2,
+   "tStar": "0",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "0",
+    "kind": "C = 0 with a strict row weighted"
+   }
+  },
+  {
+   "id": "b=01 h=0 g>1 l0<=0",
+   "ineqs": 6,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 3,
+   "phase2Iters": 0,
+   "tStar": "-1",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-1",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=01 h=0 g>1 l0>1",
+   "ineqs": 6,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 6,
+   "phase2Iters": 0,
+   "tStar": "-1",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-1",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=10 h=1 0<g<=1 l1<=0",
+   "ineqs": 7,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 2,
+   "phase2Iters": 1,
+   "tStar": "0",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "C": "0",
+    "kind": "C = 0 with a strict row weighted"
+   }
+  },
+  {
+   "id": "b=10 h=1 0<g<=1 l1>1",
+   "ineqs": 7,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 3,
+   "phase2Iters": 2,
+   "tStar": "0",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "0",
+    "kind": "C = 0 with a strict row weighted"
+   }
+  },
+  {
+   "id": "b=10 h=0 g<=0 l0<=0",
+   "ineqs": 6,
+   "strict": 0,
+   "feasible": true,
+   "reason": "phase 2: optimum t* > 0",
+   "phase1Iters": 2,
+   "phase2Iters": 1,
+   "tStar": "1",
+   "point": [
+    "3/4",
+    "-1/4"
+   ],
+   "evaluation": {
+    "g": "0",
+    "h": "0",
+    "l": "0",
+    "out": "0",
+    "parity": 1
+   }
+  },
+  {
+   "id": "b=10 h=0 g<=0 l0>1",
+   "ineqs": 6,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 3,
+   "phase2Iters": 2,
+   "tStar": "0",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0"
+    ],
+    "C": "0",
+    "kind": "C = 0 with a strict row weighted"
+   }
+  },
+  {
+   "id": "b=10 h=0 g>1 l0<=0",
+   "ineqs": 6,
+   "strict": 1,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 3,
+   "phase2Iters": 0,
+   "tStar": "-1",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-1",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=10 h=0 g>1 l0>1",
+   "ineqs": 6,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 6,
+   "phase2Iters": 0,
+   "tStar": "-1",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    "C": "-1",
+    "kind": "C < 0"
+   }
+  },
+  {
+   "id": "b=11 h=1 0<g<=1 0<l1<=1",
+   "ineqs": 8,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 4,
+   "phase2Iters": 0,
+   "tStar": "0",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "C": "0",
+    "kind": "C = 0 with a strict row weighted"
+   }
+  },
+  {
+   "id": "b=11 h=0 g<=0 0<l0<=1",
+   "ineqs": 7,
+   "strict": 1,
+   "feasible": true,
+   "reason": "phase 2: optimum t* > 0",
+   "phase1Iters": 3,
+   "phase2Iters": 0,
+   "tStar": "1",
+   "point": [
+    "3/4",
+    "3/4"
+   ],
+   "evaluation": {
+    "g": "0",
+    "h": "0",
+    "l": "1",
+    "out": "1",
+    "parity": 0
+   }
+  },
+  {
+   "id": "b=11 h=0 g>1 0<l0<=1",
+   "ineqs": 7,
+   "strict": 2,
+   "feasible": false,
+   "reason": "phase 2: optimum t* <= 0",
+   "phase1Iters": 4,
+   "phase2Iters": 0,
+   "tStar": "-1",
+   "certificate": {
+    "multipliers": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "C": "-1",
+    "kind": "C < 0"
+   }
+  }
+ ],
+ "firstFeasible": {
+  "id": "b=01 h=0 g<=0 l0<=0",
+  "ineqs": 6,
+  "strict": 0,
+  "feasible": true,
+  "reason": "phase 2: optimum t* > 0",
+  "phase1Iters": 2,
+  "phase2Iters": 1,
+  "tStar": "1",
+  "point": [
+   "-1/4",
+   "3/4"
+  ],
+  "evaluation": {
+   "g": "0",
+   "h": "0",
+   "l": "0",
+   "out": "0",
+   "parity": 1
+  }
+ }
+}

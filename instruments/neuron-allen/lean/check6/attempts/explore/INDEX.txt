@@ -1,0 +1,14 @@
+How P2core was found (rule D8: kept, not evidence; no verdict reads any of it). Scratch work by the Lean writer,
+2026-12-11, Mac only, between 03:16Z and 03:45Z.
+search.py, cegar.py, maxr.py, fixac.py, calib.py  float searches (scipy HiGHS): no result kept. maxr.py's "r near
+    1/2" was a solver-tolerance artefact (u = 0, d = 1e-7, read as feasible at HiGHS's 1e-7 tolerance; fixac.py shows it).
+coll5.py   least radius for five collinear odd/even/odd/even/odd points: 1/2 (so that route gives nothing at 1/4).
+zcegar.py  exact z3 (QF_LRA, rationals) master on sample points: at r = 1/5 it returned a TwoGate that the exact
+    separation step (z3, the systems of Lemma R per ball) found no counterexample to; at r = 1/4 the master on the 216
+    points of {b + (1/4)s : s in {-1,0,1}^3} was UNSAT at once (z_025.log). Neither is a checker of the PREREG.
+zcore.py   z3 unsat core of those 216 points: 24 points (core24.json).
+tree.py    greedy case-split tree on core24: over 23,500 nodes, stopped.
+tri.py     the 12 triangle vertices + 12 midpoints (tri.json, first 24 rows): UNSAT.
+tree2.py   triangle-first tree on them: 66 leaves; only the triangles of B(000), B(110), B(101) are split, and every
+    leaf closes on the vertex facts (tree_tri.json). This is the shape of Neuron/ParityLB/Core.lean.
+genlean.py generator for tree.py's tree (not used).

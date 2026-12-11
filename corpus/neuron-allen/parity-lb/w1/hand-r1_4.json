@@ -1,0 +1,13 @@
+{
+ "note": "Method (iii) of PREREG-6's proposer: candidates written by hand by the W1 writer (a Claude agent) on 2026-12-11, before the r = 1/4 search ran; each goes to W1 like every other candidate. They are guesses, not claims.",
+ "candidates": [
+  {"why": "P1's circuit (R2's: expected to fail on ball edges)", "a": ["1", "1", "0"], "c": "-1/2", "u": ["0", "0", "1"], "v": "1", "d": "-1/2"},
+  {"why": "C2's centred circuit", "a": ["1/2", "1/2", "1/2"], "c": "-3/4", "u": ["1", "1", "1"], "v": "-2", "d": "-1/2"},
+  {"why": "C2's no-noise circuit", "a": ["1/2", "1/2", "1/2"], "c": "-1/2", "u": ["1", "1", "1"], "v": "-2", "d": "0"},
+  {"why": "first gate XNOR(b1, b2) as the window -1/2 < y1 - y2 <= 1/2; output y3 + 1/2 - h", "a": ["1", "-1", "0"], "c": "1/2", "u": ["0", "0", "1"], "v": "-1", "d": "1/2"},
+  {"why": "the same, window shrunk (a scaled by 9/10) so the equal balls sit inside it", "a": ["9/10", "-9/10", "0"], "c": "1/2", "u": ["0", "0", "1"], "v": "-1", "d": "1/2"},
+  {"why": "P1 with the output tilted toward y1 + y2 to break the tie on the shared level y1 + y2 = 1/2", "a": ["1", "1", "0"], "c": "-1/2", "u": ["-1/8", "-1/8", "1"], "v": "1", "d": "-7/16"},
+  {"why": "P1 with the first gate's window shifted down by 1/100", "a": ["1", "1", "0"], "c": "-49/100", "u": ["0", "0", "1"], "v": "1", "d": "-1/2"},
+  {"why": "first gate on y1 + y2 + y3 at weight 2 only (window (3/2, 5/2] scaled), output sum - 2h - 1/2", "a": ["1", "1", "1"], "c": "-3/2", "u": ["1", "1", "1"], "v": "-2", "d": "-1/2"}
+ ]
+}

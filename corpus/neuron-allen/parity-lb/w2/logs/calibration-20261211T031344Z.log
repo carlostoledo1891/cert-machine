@@ -1,0 +1,67 @@
+W2 calibration start 2026-12-11T03:13:44Z node v24.14.1
+--- C1a 2026-12-11T03:13:44Z
+C1 [P1 circuit G(G(y1+y2-1/2)+y3-1/2) at r=1/5] expect ACCEPT, W2 ACCEPT (36 systems, 0 feasible) -> AS REQUIRED
+   C1 FIRED
+    exit 0 2026-12-11T03:13:44Z
+--- C1b 2026-12-11T03:13:44Z
+C1 [P1 circuit at r=0] expect ACCEPT, W2 ACCEPT (36 systems, 0 feasible) -> AS REQUIRED
+   C1 FIRED
+    exit 0 2026-12-11T03:13:44Z
+--- C2a 2026-12-11T03:13:44Z
+C2 [no-noise circuit h=G((y1+y2+y3-1)/2), out=G(y1+y2+y3-2h) at r=0] expect ACCEPT, W2 ACCEPT (36 systems, 0 feasible) -> AS REQUIRED
+   C2 FIRED
+    exit 0 2026-12-11T03:13:44Z
+--- C2b 2026-12-11T03:13:44Z
+C2 [centred circuit h=G((y1+y2+y3-3/2)/2), out=G(y1+y2+y3-2h-1/2) at r=1/7] expect ACCEPT, W2 ACCEPT (36 systems, 0 feasible) -> AS REQUIRED
+   C2 FIRED
+    exit 0 2026-12-11T03:13:44Z
+--- C3a 2026-12-11T03:13:44Z
+C3 [L=2, E1 circuit G(G(y1-1/2)+y2-1/2) at r=1/4] expect ACCEPT, W2 ACCEPT (18 systems, 0 feasible) -> AS REQUIRED
+   C3 FIRED
+    exit 0 2026-12-11T03:13:44Z
+--- C3b 2026-12-11T03:13:44Z
+C3 [L=2, E1 circuit at r=49/100] expect ACCEPT, W2 ACCEPT (18 systems, 0 feasible) -> AS REQUIRED
+   C3 FIRED
+    exit 0 2026-12-11T03:13:44Z
+--- C4 2026-12-11T03:13:44Z
+C4 [L=2, both window ends touched: G(G(y1-1/2)+y2-1/4) at r=1/4] expect ACCEPT, W2 ACCEPT (18 systems, 0 feasible) -> AS REQUIRED
+   C4 FIRED
+    exit 0 2026-12-11T03:13:45Z
+--- R1 2026-12-11T03:13:45Z
+R1 [C2 no-noise circuit at r=1/100] expect REJECT, W2 REJECT (36 systems, 8 feasible) -> AS REQUIRED
+   W2 names [b=000 h=0 g<=0 0<l0<=1] y=(1/100, 1/100, 1/100): h=0, output G(3/100)=1, parity 0
+   hand point ball 000 y=(1/100, 1/100, 1/100): in ball true, h=0, output G(3/100)=1, parity 0, wrong true; lies in W2 system [b=000 h=0 g<=0 0<l0<=1] -> checked
+   R1 FIRED
+    exit 0 2026-12-11T03:13:45Z
+--- R2 2026-12-11T03:13:45Z
+R2 [P1 circuit at r=1/4] expect REJECT, W2 REJECT (36 systems, 6 feasible) -> AS REQUIRED
+   W2 names [b=010 h=0 g<=0 l0<=0] y=(-1/4, 3/4, 0): h=0, output G(-1/2)=0, parity 1
+   hand point ball 100 y=(3/4, -1/4, 0): in ball true, h=0, output G(-1/2)=0, parity 1, wrong true; lies in W2 system [b=100 h=0 g<=0 l0<=0] -> checked
+   hand point ball 110 y=(3/4, 3/4, 0): in ball true, h=1, output G(1/2)=1, parity 0, wrong true; lies in W2 system [b=110 h=1 0<g<=1 0<l1<=1] -> checked
+   hand point ball 111 y=(3/4, 3/4, 1): in ball true, h=1, output G(3/2)=0, parity 1, wrong true; lies in W2 system [b=111 h=1 0<g<=1 l1>1] -> checked
+   R2 FIRED
+    exit 0 2026-12-11T03:13:45Z
+--- R3a 2026-12-11T03:13:45Z
+R3 [L=2, C4 circuit at r=26/100] expect REJECT, W2 REJECT (18 systems, 3 feasible) -> AS REQUIRED
+   W2 names [b=00 h=0 g<=0 0<l0<=1] y=(0, 13/50): h=0, output G(1/100)=1, parity 0
+   hand point ball 00 y=(0, 26/100): in ball true, h=0, output G(1/100)=1, parity 0, wrong true; lies in W2 system [b=00 h=0 g<=0 0<l0<=1] -> checked
+   R3 FIRED
+    exit 0 2026-12-11T03:13:45Z
+--- R3b 2026-12-11T03:13:45Z
+R3 [L=2, one gate G(y1+y2-1/2) (v=0, a=0, c=0) at r=1/4] expect REJECT, W2 REJECT (18 systems, 3 feasible) -> AS REQUIRED
+   W2 names [b=01 h=0 g<=0 l0<=0] y=(-1/4, 3/4): h=0, output G(0)=0, parity 1
+   hand point ball 10 y=(3/4, -1/4): in ball true, h=0, output G(0)=0, parity 1, wrong true; lies in W2 system [b=10 h=0 g<=0 l0<=0] -> checked
+   R3 FIRED
+    exit 0 2026-12-11T03:13:45Z
+--- R4 2026-12-11T03:13:45Z
+R4 [L=2, E1 circuit at r=1/2] expect REJECT, W2 REJECT (18 systems, 5 feasible) -> AS REQUIRED
+   W2 names [b=01 h=0 g<=0 l0<=0] y=(0, 1/2): h=0, output G(0)=0, parity 1
+   hand point ball 10 y=(1/2, 0): in ball true, h=0, output G(-1/2)=0, parity 1, wrong true; lies in W2 system [b=10 h=0 g<=0 l0<=0] -> checked
+   R4 FIRED
+    exit 0 2026-12-11T03:13:45Z
+--- selftest (extra, not a PREREG-6 control) 2026-12-11T03:13:45Z
+selftest: 300 candidates, W2 ACCEPT 63, REJECT 237; grid found a wrong point in 237; contradictions 0
+selftest: feasible systems by branch 0<g<=1:519 g<=0:666 g>1:305 l<=0:570 l>1:411 0<l<=1:509
+    exit 0 2026-12-11T03:13:46Z
+W2 calibration ALL FIRED 2026-12-11T03:13:46Z
+exit 0

@@ -1,0 +1,73 @@
+{
+ "event": "end",
+ "started_utc": "2026-12-11T03:28:53Z",
+ "finished_utc": "2026-12-11T03:37:04Z",
+ "wall_seconds": 490.4,
+ "r": "1/5",
+ "L": 3,
+ "counts": {
+  "candidates": 66963,
+  "sent_to_w1": 32721,
+  "accept": 1,
+  "reject": 32720,
+  "duplicate": 34242,
+  "w1_error": 0
+ },
+ "by_method": {
+  "local": {
+   "candidates": 66963,
+   "accept": 1,
+   "reject": 32720,
+   "duplicate": 34242
+  }
+ },
+ "w1_failing_system_histogram": {
+  "b=000 p=0 h=0 off(g<=0) 0<out<=1": 16380,
+  "b=000 p=0 h=1 on(0<g<=1) 0<out<=1": 5996,
+  "b=001 p=1 h=0 off(g<=0) out<=0": 4123,
+  "b=001 p=1 h=0 off(g<=0) out>1": 2252,
+  "b=001 p=1 h=1 on(0<g<=1) out<=0": 1978,
+  "b=000 p=0 h=0 off(g>1) 0<out<=1": 1276,
+  "b=001 p=1 h=0 off(g>1) out<=0": 292,
+  "b=010 p=1 h=0 off(g>1) out>1": 157,
+  "b=001 p=1 h=1 on(0<g<=1) out>1": 152,
+  "b=001 p=1 h=0 off(g>1) out>1": 42,
+  "b=010 p=1 h=0 off(g<=0) out>1": 23,
+  "b=010 p=1 h=0 off(g<=0) out<=0": 20,
+  "b=010 p=1 h=1 on(0<g<=1) out<=0": 16,
+  "b=010 p=1 h=0 off(g>1) out<=0": 12,
+  "b=100 p=1 h=1 on(0<g<=1) out<=0": 1
+ },
+ "best_region_margin": [
+  -0.0,
+  [
+   "-2/175",
+   "199/221",
+   "-103/105"
+  ],
+  "86/171",
+  "local"
+ ],
+ "accepted": {
+  "id": 66963,
+  "method": "local",
+  "candidate": {
+   "a": [
+    "-2/175",
+    "199/221",
+    "-103/105"
+   ],
+   "c": "86/171",
+   "u": [
+    "1/600",
+    "0",
+    "0"
+   ],
+   "v": "-1",
+   "d": "2999/3000",
+   "r": "1/5"
+  },
+  "L": 3
+ },
+ "standing": "a proposer's count, not a result about any item (PREREG-6)"
+}

@@ -1,0 +1,77 @@
+{
+ "event": "end",
+ "started_utc": "2026-12-11T03:29:25Z",
+ "finished_utc": "2026-12-11T05:24:25Z",
+ "wall_seconds": 6900.0,
+ "r": "1/4",
+ "L": 3,
+ "counts": {
+  "candidates": 915747,
+  "sent_to_w1": 419426,
+  "accept": 0,
+  "reject": 419426,
+  "duplicate": 496321,
+  "w1_error": 0
+ },
+ "by_method": {
+  "hand": {
+   "candidates": 8,
+   "accept": 0,
+   "reject": 8,
+   "duplicate": 0
+  },
+  "grid": {
+   "candidates": 118070,
+   "accept": 0,
+   "reject": 67585,
+   "duplicate": 50485
+  },
+  "cegis": {
+   "candidates": 69,
+   "accept": 0,
+   "reject": 39,
+   "duplicate": 30
+  },
+  "cegis+region": {
+   "candidates": 150,
+   "accept": 0,
+   "reject": 77,
+   "duplicate": 73
+  },
+  "local": {
+   "candidates": 797450,
+   "accept": 0,
+   "reject": 351717,
+   "duplicate": 445733
+  }
+ },
+ "w1_failing_system_histogram": {
+  "b=000 p=0 h=0 off(g<=0) 0<out<=1": 162646,
+  "b=000 p=0 h=1 on(0<g<=1) 0<out<=1": 100460,
+  "b=001 p=1 h=0 off(g<=0) out<=0": 68597,
+  "b=000 p=0 h=0 off(g>1) 0<out<=1": 31049,
+  "b=001 p=1 h=1 on(0<g<=1) out<=0": 26602,
+  "b=001 p=1 h=0 off(g<=0) out>1": 14156,
+  "b=001 p=1 h=0 off(g>1) out<=0": 10810,
+  "b=001 p=1 h=0 off(g>1) out>1": 2658,
+  "b=001 p=1 h=1 on(0<g<=1) out>1": 2299,
+  "b=010 p=1 h=1 on(0<g<=1) out>1": 100,
+  "b=010 p=1 h=0 off(g>1) out<=0": 24,
+  "b=010 p=1 h=1 on(0<g<=1) out<=0": 15,
+  "b=010 p=1 h=0 off(g<=0) out<=0": 6,
+  "b=010 p=1 h=0 off(g<=0) out>1": 2,
+  "b=010 p=1 h=0 off(g>1) out>1": 2
+ },
+ "best_region_margin": [
+  -0.0004999999867897967,
+  [
+   "-222/133",
+   "-40/39",
+   "105/101"
+  ],
+  "-27/49",
+  "local"
+ ],
+ "accepted": null,
+ "standing": "a proposer's count, not a result about any item (PREREG-6)"
+}

@@ -1,0 +1,79 @@
+⚠ [1991/2117] Replayed Neuron.Gate.Interval
+warning: Neuron/Gate/Interval.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2283/2290] Replayed Neuron.Gate.Robust
+warning: Neuron/Gate/Robust.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Neuron/Gate/Robust.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2287/2290] Replayed Neuron.ParityLB.Points
+warning: Neuron/ParityLB/Points.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2288/2290] Built Neuron.ParityLB.Core (180s)
+✔ [2289/2290] Built Neuron.ParityLB.Items (17s)
+✖ [2290/2290] Building Neuron.ParityLB.Red.Controls (3.4s)
+trace: .> LEAN_PATH=~/Projects/cert-machine/instruments/neuron-allen/lean/.lake/packages/Cli/.lake/build/lib/lean:~/Projects/cert-machine/instruments/neuron-allen/lean/.lake/packages/batteries/.lake/build/lib/lean:~/Projects/cert-machine/instruments/neuron-allen/lean/.lake/packages/Qq/.lake/build/lib/lean:~/Projects/cert-machine/instruments/neuron-allen/lean/.lake/packages/aesop/.lake/build/lib/lean:~/Projects/cert-machine/instruments/neuron-allen/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:~/Projects/cert-machine/instruments/neuron-allen/lean/.lake/packages/importGraph/.lake/build/lib/lean:~/Projects/cert-machine/instruments/neuron-allen/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/Projects/cert-machine/instruments/neuron-allen/lean/.lake/packages/plausible/.lake/build/lib/lean:~/Projects/cert-machine/instruments/neuron-allen/lean/.lake/packages/mathlib/.lake/build/lib/lean:~/Projects/cert-machine/instruments/neuron-allen/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean ~/Projects/cert-machine/instruments/neuron-allen/lean/Neuron/ParityLB/Red/Controls.lean -o ~/Projects/cert-machine/instruments/neuron-allen/lean/.lake/build/lib/lean/Neuron/ParityLB/Red/Controls.olean -i ~/Projects/cert-machine/instruments/neuron-allen/lean/.lake/build/lib/lean/Neuron/ParityLB/Red/Controls.ilean -c ~/Projects/cert-machine/instruments/neuron-allen/lean/.lake/build/ir/Neuron/ParityLB/Red/Controls.c --setup ~/Projects/cert-machine/instruments/neuron-allen/lean/.lake/build/ir/Neuron/ParityLB/Red/Controls.setup.json --json
+error: Neuron/ParityLB/Red/Controls.lean:57:43: unsolved goals
+case false.false.false
+h : P2minusAt 0
+b : Fin 3 → Bool
+y : Fin 3 → ℝ
+hy : InBallL 0 b y
+e : ∀ (i : Fin 3), y i = ind (b i)
+⊢ 0 = ind (b 0 != (b 1 != b 2))
+
+case false.false.true
+h : P2minusAt 0
+b : Fin 3 → Bool
+y : Fin 3 → ℝ
+hy : InBallL 0 b y
+e : ∀ (i : Fin 3), y i = ind (b i)
+⊢ 1 = ind (b 0 != (b 1 != b 2))
+
+case false.true.false
+h : P2minusAt 0
+b : Fin 3 → Bool
+y : Fin 3 → ℝ
+hy : InBallL 0 b y
+e : ∀ (i : Fin 3), y i = ind (b i)
+⊢ 1 = ind (b 0 != (b 1 != b 2))
+
+case false.true.true
+h : P2minusAt 0
+b : Fin 3 → Bool
+y : Fin 3 → ℝ
+hy : InBallL 0 b y
+e : ∀ (i : Fin 3), y i = ind (b i)
+⊢ 0 = ind (b 0 != (b 1 != b 2))
+
+case true.false.false
+h : P2minusAt 0
+b : Fin 3 → Bool
+y : Fin 3 → ℝ
+hy : InBallL 0 b y
+e : ∀ (i : Fin 3), y i = ind (b i)
+⊢ 1 = ind (b 0 != (b 1 != b 2))
+
+case true.false.true
+h : P2minusAt 0
+b : Fin 3 → Bool
+y : Fin 3 → ℝ
+hy : InBallL 0 b y
+e : ∀ (i : Fin 3), y i = ind (b i)
+⊢ 0 = ind (b 0 != (b 1 != b 2))
+
+case true.true.false
+h : P2minusAt 0
+b : Fin 3 → Bool
+y : Fin 3 → ℝ
+hy : InBallL 0 b y
+e : ∀ (i : Fin 3), y i = ind (b i)
+⊢ 0 = ind (b 0 != (b 1 != b 2))
+
+case true.true.true
+h : P2minusAt 0
+b : Fin 3 → Bool
+y : Fin 3 → ℝ
+hy : InBallL 0 b y
+e : ∀ (i : Fin 3), y i = ind (b i)
+⊢ 1 = ind (b 0 != (b 1 != b 2))
+Some required targets logged failures:
+- Neuron.ParityLB.Red.Controls
+error: build failed
+lake build Neuron.ParityLB.Items Neuron.ParityLB.Red.Controls  162.54s user 13.51s system 83% cpu 3:30.19 total

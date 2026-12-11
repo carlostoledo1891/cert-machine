@@ -1,0 +1,101 @@
+STATEMENT	net.ind_def	as written
+⊢ ∀x. ind x = if x then 1 else 0
+
+STATEMENT	net.G_def	as written
+⊢ ∀t. G t ⇔ 0 < t ∧ t ≤ 1
+
+STATEMENT	twogate.par_def	as written
+⊢ (∀b. par b 0 ⇔ F) ∧ ∀b k. par b (SUC k) ⇔ (par b k ⇎ b (SUC k))
+
+STATEMENT	twogate.fire_def	as written
+⊢ ∀n y hs a w c.
+    fire n y hs (a,w,c) ⇔
+    G
+      (sum (1,n) (λi. a i * y i) + sum (0,LENGTH hs) (λj. w j * ind hs❲j❳) +
+       c)
+
+STATEMENT	twogate.outs_def	as written
+⊢ (∀n y hs. outs n y hs [] = hs) ∧
+  ∀n y hs g gs. outs n y hs (g::gs) = outs n y (hs ⧺ [fire n y hs g]) gs
+
+STATEMENT	twogate.cout_def	as written
+⊢ ∀n y gs. cout n y gs ⇔ LAST (outs n y [] gs)
+
+STATEMENT	paritylb.dot3_def	as written
+⊢ ∀a y. dot3 a y = a 1 * y 1 + a 2 * y 2 + a 3 * y 3
+
+STATEMENT	paritylb.TG_def	as written
+⊢ ∀a c u v d y.
+    TG a c u v d y ⇔ G (dot3 u y + v * ind (G (dot3 a y + c)) + d)
+
+STATEMENT	paritylb.v3_def	as written
+⊢ ∀x1 x2 x3 i. v3 x1 x2 x3 i = if i = 1 then x1 else if i = 2 then x2 else x3
+
+STATEMENT	paritylb.P0a	MISSING
+
+STATEMENT	paritylb.P0b	MISSING
+
+STATEMENT	paritylb.P1	MISSING
+
+STATEMENT	paritylb.P1_TG	MISSING
+
+STATEMENT	paritylb.P2plus	ABSENT
+
+STATEMENT	paritylb.P2minus	ABSENT
+
+PAIR	P2plus / P2minus	OPEN
+
+STATEMENT	paritylb.P3plus	ABSENT
+
+STATEMENT	paritylb.P3minus	ABSENT
+
+PAIR	P3plus / P3minus	OPEN
+
+STATEMENT	paritylb.P4plus	ABSENT
+
+STATEMENT	paritylb.P4minus	ABSENT
+
+PAIR	P4plus / P4minus	OPEN
+
+STATEMENT	paritylb.P5plus_3_10	ABSENT
+
+STATEMENT	paritylb.P5minus_3_10	ABSENT
+
+STATEMENT	paritylb.P5plus_1_3	ABSENT
+
+STATEMENT	paritylb.P5minus_1_3	ABSENT
+
+STATEMENT	paritylb.P5plus_3_8	ABSENT
+
+STATEMENT	paritylb.P5minus_3_8	ABSENT
+
+STATEMENT	paritylb.P5plus_2_5	ABSENT
+
+STATEMENT	paritylb.P5minus_2_5	ABSENT
+
+STATEMENT	paritylb.P5plus_9_20	ABSENT
+
+STATEMENT	paritylb.P5minus_9_20	ABSENT
+
+STATEMENT	paritylb.P5plus_49_100	ABSENT
+
+STATEMENT	paritylb.P5minus_49_100	ABSENT
+
+STATEMENT	paritylb.R2_shape	ABSENT
+
+STATEMENT	paritylbredneg.R5_fifth_witness	MISSING
+
+STATEMENT	paritylbredneg.R5_neg_fifth	MISSING
+
+STATEMENT	paritylbredneg.R5_zero_witness	MISSING
+
+STATEMENT	paritylbredneg.R5_neg_zero	MISSING
+
+STATEMENT	paritylbredneg.R6_witness	MISSING
+
+STATEMENT	paritylbredneg.R6_neg	MISSING
+
+STATEMENT	paritylbredneg.R6_neg_item	MISSING
+
+stmtcheck: 39 statements written, 0 DIFFER, 11 faults, 3 open pairs
+stmtcheck exit=1
