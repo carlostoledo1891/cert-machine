@@ -1,0 +1,171 @@
+{
+ "format": "circ-fit/1",
+ "fit_id": "XOR-2_r0_s101",
+ "role": "dev",
+ "arm": "XOR",
+ "n": 2,
+ "r_train": "0",
+ "seed": 101,
+ "seal_commit": null,
+ "settings": {
+  "optimizer": "Adam",
+  "lr": 0.01,
+  "tau": 0.25,
+  "clip_grad_norm": 1.0,
+  "max_steps": 5000,
+  "early_stop_streak": 100,
+  "log_p_cap": "log(1 - 1e-06)",
+  "batch": "full",
+  "init": "torch.manual_seed(seed), then torch.nn.Linear default per gate, gates in order",
+  "hidden": "round 1 BandFn",
+  "output_loss": "BCE in log form, p = G~(t)/G~(1/2), log p capped at log(1 - 1e-6)"
+ },
+ "round1_models_sha256": "1986262cf01a2c47924930b7ee1fe8e7b6dab4bedff57dcf67a35c9073bbc5f4",
+ "environment": {
+  "python": "3.12.13",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "torch": "2.15.0",
+  "numpy": "2.5.5",
+  "torch_RECORD_sha256": "4bc9be0f4929e02048a8d8e41f88ccae1f16a70c47d4ec0bb1a0fc65c2c29f58",
+  "numpy_RECORD_sha256": "70fd4b1517b0b58eb46d6b76e7d6271b6f4619e8d4f9af76a518c2d0ce59dab8",
+  "threads": 1,
+  "deterministic": true,
+  "executable": "/private/tmp/claude-501/s/750449882107/scratchpad/venv-torch/bin/python"
+ },
+ "data": {
+  "set": "XOR-2_r0-1_s101",
+  "f32_sha256": "90dd2cb216f256145b2ce6e92621970c6c1c1771efd7c792eb44cc58ea3481eb",
+  "manifest_sha256": "59f56e6c07e402e02b351cf6de3fbe0f30d87cb5f3800cc8c20a23f88dc395d7",
+  "samples": 1024,
+  "M": 256
+ },
+ "trainable": 7,
+ "fit_seconds": 0.4026551670394838,
+ "status": "early_stop",
+ "steps": 867,
+ "final_loss": 0.0023261476308107376,
+ "final_loss_f32_hex": "3b187248",
+ "loss_curve": [
+  [
+   0,
+   2.525040864944458,
+   512
+  ],
+  [
+   50,
+   0.47642987966537476,
+   768
+  ],
+  [
+   100,
+   0.03743739426136017,
+   1024
+  ],
+  [
+   150,
+   0.021848805248737335,
+   1024
+  ],
+  [
+   200,
+   0.01511719636619091,
+   1024
+  ],
+  [
+   250,
+   0.011518881656229496,
+   1024
+  ],
+  [
+   300,
+   0.0088871531188488,
+   1024
+  ],
+  [
+   350,
+   0.0071604326367378235,
+   1024
+  ],
+  [
+   400,
+   0.006015487015247345,
+   1024
+  ],
+  [
+   450,
+   0.005217153578996658,
+   1024
+  ],
+  [
+   500,
+   0.004652687814086676,
+   1024
+  ],
+  [
+   550,
+   0.004134455695748329,
+   1024
+  ],
+  [
+   600,
+   0.003499126061797142,
+   1024
+  ],
+  [
+   650,
+   0.0032883253879845142,
+   1024
+  ],
+  [
+   700,
+   0.0030972417443990707,
+   1024
+  ],
+  [
+   750,
+   0.0026581892743706703,
+   1024
+  ],
+  [
+   800,
+   0.002862841123715043,
+   1024
+  ],
+  [
+   850,
+   0.002448621205985546,
+   1024
+  ]
+ ],
+ "finite_weights": true,
+ "train_correct": 1024,
+ "train_samples": 1024,
+ "train_accuracy": "1024/1024",
+ "gates": [
+  {
+   "reads": [
+    0,
+    1
+   ],
+   "w_hex": [
+    "bede4d15",
+    "bf056b35"
+   ],
+   "b_hex": "3eefa586"
+  },
+  {
+   "reads": [
+    0,
+    1,
+    2
+   ],
+   "w_hex": [
+    "3ff39fc6",
+    "3f45c8c0",
+    "bf91b34e"
+   ],
+   "b_hex": "be892cd6"
+  }
+ ],
+ "export_meta": "PREREG-CIRC trained circuit XOR-2_r0_s101, role dev; float32 weights as exact rationals"
+}

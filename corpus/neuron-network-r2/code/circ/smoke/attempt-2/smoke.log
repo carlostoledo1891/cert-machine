@@ -1,0 +1,62 @@
+2026-12-11T04:39:05Z smoke attempt-2: python 3.12.13 torch 2.15.0 numpy 2.5.5 ; python 3.12.13 flint 0.9.0
+2026-12-11T04:39:05Z start seeds-check
+seeds-circ.json re-derives
+2026-12-11T04:39:05Z exit 0 seeds-check
+2026-12-11T04:39:05Z start data-write
+90dd2cb216f256145b2ce6e92621970c6c1c1771efd7c792eb44cc58ea3481eb XOR-2_r0-1_s101.f32
+0eac3fa850a92179ce129e0c920a0fcc0ca2a4f69e984e9d4068c88f823628fc XOR-2_r0-1_s101.json
+90dd2cb216f256145b2ce6e92621970c6c1c1771efd7c792eb44cc58ea3481eb XOR-2_r0-1_s202.f32
+6218fad19eb12a1d5251933f9962d12701e7f7cfd82de2cec108efbc6ae0e97c XOR-2_r0-1_s202.json
+90dd2cb216f256145b2ce6e92621970c6c1c1771efd7c792eb44cc58ea3481eb XOR-2_r0-1_s303.f32
+aced319a290921f745a0410d10b8adadd8ea9391a4081f2b8594125edab0aa43 XOR-2_r0-1_s303.json
+59f56e6c07e402e02b351cf6de3fbe0f30d87cb5f3800cc8c20a23f88dc395d7 manifest.json
+2026-12-11T04:39:06Z exit 0 data-write
+2026-12-11T04:39:06Z manifest.json sha256 59f56e6c07e402e02b351cf6de3fbe0f30d87cb5f3800cc8c20a23f88dc395d7
+2026-12-11T04:39:06Z start data-check
+re-derives XOR-2_r0-1_s101
+re-derives XOR-2_r0-1_s202
+re-derives XOR-2_r0-1_s303
+2026-12-11T04:39:06Z exit 0 data-check
+2026-12-11T04:39:06Z start data-red
+red control fired: one byte changed in XOR-2_r0-1_s101.f32 -> refused (samples of XOR-2_r0-1_s101: sha256 differs)
+red control fired: one byte changed in XOR-2_r0-1_s101.json -> refused (header of XOR-2_r0-1_s101: sha256 differs from the manifest)
+2026-12-11T04:39:06Z exit 0 data-red
+2026-12-11T04:39:06Z start train-101
+XOR-2_r0_s101 status=early_stop steps=867 final_loss=0.0023261476308107376 train=1024/1024 export=b66977c00ea58971a5ea51a7f97250a4856207fb28ecf1c7c06e3635c44a0c5a frozen=cf85c5c96fd4b773eee9fd56a31c1a7f17666c9e18dc16a8f14dd9e314698301
+2026-12-11T04:39:08Z exit 0 train-101
+2026-12-11T04:39:08Z start export-check-101
+export re-derives: b66977c00ea58971a5ea51a7f97250a4856207fb28ecf1c7c06e3635c44a0c5a
+2026-12-11T04:39:08Z exit 0 export-check-101
+2026-12-11T04:39:08Z start fidelity-101
+XOR-2_r0_s101 fidelity PASS (0 mismatches of 1024 samples)
+2026-12-11T04:39:08Z exit 0 fidelity-101
+2026-12-11T04:39:08Z start train-202
+XOR-2_r0_s202 status=early_stop steps=162 final_loss=0.05464845895767212 train=1024/1024 export=f62cec015b8ad047acf5b2c7e3cb9c05a4f6d9c42e10d773dae4c16f8ff7aff0 frozen=459b07e9ff76365670cec5378121440260c88f4577d2734d6d64db3d68a21f01
+2026-12-11T04:39:10Z exit 0 train-202
+2026-12-11T04:39:10Z start export-check-202
+export re-derives: f62cec015b8ad047acf5b2c7e3cb9c05a4f6d9c42e10d773dae4c16f8ff7aff0
+2026-12-11T04:39:10Z exit 0 export-check-202
+2026-12-11T04:39:10Z start fidelity-202
+XOR-2_r0_s202 fidelity PASS (0 mismatches of 1024 samples)
+2026-12-11T04:39:10Z exit 0 fidelity-202
+2026-12-11T04:39:10Z start train-303
+XOR-2_r0_s303 status=early_stop steps=125 final_loss=0.22392414510250092 train=1024/1024 export=9e6db2ededa92825bdd83a931e805263fc69ca16f41b8de929b62de2853638f8 frozen=635ff80fa4e6b556bb14c838247874c267accae2dee586f8d690dac51b3d685b
+2026-12-11T04:39:12Z exit 0 train-303
+2026-12-11T04:39:12Z start export-check-303
+export re-derives: 9e6db2ededa92825bdd83a931e805263fc69ca16f41b8de929b62de2853638f8
+2026-12-11T04:39:12Z exit 0 export-check-303
+2026-12-11T04:39:12Z start fidelity-303
+XOR-2_r0_s303 fidelity PASS (0 mismatches of 1024 samples)
+2026-12-11T04:39:12Z exit 0 fidelity-303
+2026-12-11T04:39:12Z start fidelity-red
+unmutated: 0 mismatches of 1024 (must be 0)
+M1 (output gate bias moved by +1): 512 mismatches -> fired
+M2 (first recorded output flipped): 1 mismatches -> fired
+M3 (one byte of export.json changed, in a copy): export.json changed after the freeze -> fired
+2026-12-11T04:39:12Z exit 0 fidelity-red
+2026-12-11T04:39:12Z start summary
+seed 101 status early_stop steps 867 final_loss 0.0023261476308107376 train 1024/1024 fidelity PASS frozen.json cf85c5c96fd4b773eee9fd56a31c1a7f17666c9e18dc16a8f14dd9e314698301
+seed 202 status early_stop steps 162 final_loss 0.05464845895767212 train 1024/1024 fidelity PASS frozen.json 459b07e9ff76365670cec5378121440260c88f4577d2734d6d64db3d68a21f01
+seed 303 status early_stop steps 125 final_loss 0.22392414510250092 train 1024/1024 fidelity PASS frozen.json 635ff80fa4e6b556bb14c838247874c267accae2dee586f8d690dac51b3d685b
+2026-12-11T04:39:12Z exit 0 summary
+2026-12-11T04:39:12Z attempt-2 run_smoke.sh 2026-12-11T04:39:04Z to 2026-12-11T04:39:12Z: exit 0 (0 = every step exit 0: seeds, data, train, export, fidelity, red)

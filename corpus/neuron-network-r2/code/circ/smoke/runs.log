@@ -1,0 +1,3 @@
+attempt-1 run_smoke.sh 2026-12-11T04:35:45Z to 2026-12-11T04:35:53Z: exit 0 (0 = every step exit 0: seeds, data, train, export, fidelity, red)
+2026-12-11T04:39:03Z note: attempt-2 exists because the output loss of train.py was changed after attempt-1 (clamped p replaced by BCE in log form, p = G~(t)/G~(1/2), log p capped at log(1 - 1e-6)): a gradient defect (the clamp stopped the gradient of every sample whose output preactivation lay far from the band) found by reading the code, not by attempt-1's outcome; attempt-1 is kept as it is (D8). train.py sha256 now 89b2d468297947b9072d640d6c8af255f92534d51d361a0838f85e3118401e72
+attempt-2 run_smoke.sh 2026-12-11T04:39:04Z to 2026-12-11T04:39:12Z: exit 0 (0 = every step exit 0: seeds, data, train, export, fidelity, red)
