@@ -403,3 +403,20 @@ or floating evaluation of `exp` in a verifier (B5 is about the real-valued enclo
 an outward-rounded implementation would rely on, and that implementation is not decided here).
 
 Budget: local Mac only, no pod; the same two writers as Part A or two more, the operator's choice.
+
+## Amendments
+
+**Amendment 1 (2026-12-11T01:41:57Z), G10's separation clause only, written after both G10 implementations had reported and after the lane lead had read their outputs (in both: 77 human and 558 mouse brackets, 1,918 and 12,793 sweeps decided, 0 on an edge, 0 in the band, 0 undecided) and both kernel writers' reports.**
+The sealed text asks for G10's two implementations "apart, from this file alone". Neither opened the other's folder.
+Each read more than this file, as its README says:
+- implementation 1 read decider A's amended bracket (L and U) from RESULTS-A.jsonl, the bracket G10 names. It
+  adopted decider A's readings R1-R14 from the header of decider_a.py, and while learning the file's layout it printed
+  one full record of RESULTS-A.jsonl, with decider A's count and verdict fields;
+- implementation 2 read PREREG.md with its Amendment 1, SWEEPS-SCHEMA.md, DATA-PINS.json, fetch_allen.py lines
+  110-175 and decider_a.py lines 1-80. It formed the bracket itself from the decoded sweep tables and calibrated against
+  Amendment 1's published old-verdict counts.
+
+Change: for G10 only, "from this file alone" is read as "from this file and the inputs and readings it names (decider
+A's amended bracket in RESULTS-A.jsonl, the lane's readings R1-R14, the lane's data pins), never opening the other
+implementation's folder". Revision 1 keeps the sealed text: G10's items are REFUSED for control. Revision 2 applies
+this amendment. No kernel item, no control and no other clause changes.
