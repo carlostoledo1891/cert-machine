@@ -1,0 +1,51 @@
+{
+ "r": "3/8",
+ "N": 100,
+ "counts": {
+  "CERTIFIED": 59,
+  "REFUTED": 40,
+  "NO CIRCUIT": 0,
+  "REFUSED (resources)": 0,
+  "REFUSED (control)": 1,
+  "check2_not_shown": 0
+ },
+ "R": 59,
+ "R_for_Splus": 59,
+ "R_for_Sminus": 59,
+ "Splus": {
+  "verdict": "REFUSED",
+  "kind": "control",
+  "reason": "seed e2e-99: REFUSED (control) at 3/8: B rejected: root_bounds[1] = [134217727/1073741824, 7/8] differs from B's [1/8, 7/8]"
+ },
+ "Sminus": {
+  "verdict": "REFUSED",
+  "kind": "control",
+  "reason": "seed e2e-99: REFUSED (control) at 3/8: B rejected: root_bounds[1] = [134217727/1073741824, 7/8] differs from B's [1/8, 7/8]"
+ },
+ "reading": "REFUSED (control)",
+ "problems": [
+  {
+   "kind": "control",
+   "why": "seed e2e-99: REFUSED (control) at 3/8: B rejected: root_bounds[1] = [134217727/1073741824, 7/8] differs from B's [1/8, 7/8]"
+  }
+ ],
+ "ci": {
+  "R": 59,
+  "N": 100,
+  "bits": 48,
+  "lower_bracket": [
+   "137118903409982/2^48",
+   "137118903409983/2^48"
+  ],
+  "upper_bracket": [
+   "193480276087013/2^48",
+   "193480276087014/2^48"
+  ],
+  "interval_outward": [
+   "0.487144",
+   "0.687381"
+  ]
+ },
+ "ci_Sminus_count": null
+}
+count_b: R = 59 of 100; S+ REFUSED; S- REFUSED; reading REFUSED (control); CI 0.487144 to 0.687381; exit 1

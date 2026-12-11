@@ -1,0 +1,48 @@
+{
+ "r": "3/8",
+ "N": 100,
+ "counts": {
+  "CERTIFIED": 10,
+  "REFUTED": 90,
+  "NO CIRCUIT": 0,
+  "REFUSED (resources)": 0,
+  "REFUSED (control)": 0,
+  "check2_not_shown": 0
+ },
+ "R": 10,
+ "R_for_Splus": 10,
+ "R_for_Sminus": 10,
+ "Splus": {
+  "verdict": "REFUTED",
+  "holds": false,
+  "reason": "R = 10 CERTIFIED (0 REFUSED (resources) counted as not robust) < 50",
+  "depends_on_refusals": false
+ },
+ "Sminus": {
+  "verdict": "CERTIFIED",
+  "holds": true,
+  "reason": "R + refused = 10 + 0 = 10 <= 10",
+  "depends_on_refusals": false
+ },
+ "reading": "S-",
+ "problems": [],
+ "ci": {
+  "R": 10,
+  "N": 100,
+  "bits": 48,
+  "lower_bracket": [
+   "13793593757330/2^48",
+   "13793593757331/2^48"
+  ],
+  "upper_bracket": [
+   "49602251594764/2^48",
+   "49602251594765/2^48"
+  ],
+  "interval_outward": [
+   "0.049004",
+   "0.176223"
+  ]
+ },
+ "ci_Sminus_count": null
+}
+count_b: R = 10 of 100; S+ REFUTED; S- CERTIFIED; reading S-; CI 0.049004 to 0.176223; exit 0

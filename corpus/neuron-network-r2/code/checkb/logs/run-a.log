@@ -1,0 +1,691 @@
+2026-12-11T05:04:44Z checker B on side A's outputs; node v24.14.1; controls dir ../circ/controls-a
+2026-12-11T05:04:44Z sha256 of B's files used:
+    0e478a12e56fcf2389dbfabca3eac4e52a5d3eae7e3f6da167880d61b6e39d62  circ_b.js
+    fc61c06371399bea13b5c10360987733a6d6b33c7b1b03cdf672d58a92aa096f  circuit_b.js
+    84ec1c3d0aa712f8c1dc1335759a04081f8f7d60e50fb98e26fc431574e4d902  match_b.js
+    15077378199e5e5309752f329dd41323cf49ada2270ef4cd2526f5d87e2a32cb  count_b.js
+    372025a07c4e50914a336eb0904e88b569716a8dbd5c5fcea70601fc201b9c8d  adapt_a.js
+    5514d770f244d527134967e95f529b036a72b0cd78d3bca1e23d899d41dd6d40  run_a_check3.js
+    819038db00d2efd808df806b80f58ad562ccb43d8e1f8f43a4b33c5aa4686124  run-a.sh
+2026-12-11T05:04:44Z start decision-files-fixed: shasum -a 256 -c -
+    circ_b.js: OK
+    circuit_b.js: OK
+    match_b.js: OK
+    count_b.js: OK
+2026-12-11T05:04:44Z end decision-files-fixed: exit 0 (as required)
+2026-12-11T05:04:44Z start frozen: node -e 
+const fs = require("fs"), c = require("crypto");
+const F = JSON.parse(fs.readFileSync("../rv/FROZEN.json", "utf8")).checker_B;
+let bad = 0;
+for (const [p, h] of Object.entries(F)) { const f = p.replace("../checkb/", ""); if (c.createHash("sha256").update(fs.readFileSync(f)).digest("hex") !== h) { bad++; console.log("DIFFERS " + f); } }
+console.log(`frozen: ${Object.keys(F).length} files, ${bad} differ`); process.exitCode = bad ? 1 : 0;
+    frozen: 13 files, 0 differ
+2026-12-11T05:04:44Z end frozen: exit 0 (as required)
+2026-12-11T05:04:44Z sha256 of A's inputs read (controls-a, data only):
+    4a5c065a2cb272117e4c01699f6f837b4a199bbb6af7008cc64dcf59d1851ea1  ./attempt-1/check2-planted-standing.json
+    785cc5b7bbe7e3d14783206530c2455da5c0eb99ca9a4b59cf50e67681d2e129  ./attempt-1/check3/item1-E1/match-r1-4/b-match.jsonl
+    ed2165fdf25bf903894e9c2676396577a60da3b13972860bb86b22da9f04c147  ./attempt-1/check3/item1-E1/match-r1-4/match-a.json
+    b808c9b6fe0d0a975d4b8ffc2887973cc283b10bcaf09ffd8be5ab7feef600c5  ./attempt-1/check3/item1-E1/match-r1-4/match.cases.jsonl
+    d7fcca8f32757c639b79ff1c96aaf88db0a37f25ad1fd117facb6e1802607964  ./attempt-1/check3/item1-E1/match-r1-4/match.certs.jsonl
+    cc024aae4193beb84147e46ce0c81ea031b69d86d999adab24ab7b7d6963cfb3  ./attempt-1/check3/item1-E1/match-r1-4/match.json
+    2c84bbc605ca7755ea56420b37935f150b5a6861cb4fa3bd5a9989e240f74792  ./attempt-1/check3/item1-E1/match-r1-8/b-match.jsonl
+    d01be017e9236a4045edc9d708c133883d64f2ef63e143570916d77caf396f79  ./attempt-1/check3/item1-E1/match-r1-8/match-a.json
+    a55f90aa6670c380aab3aad8b191548866886f26e49758c34cc82fd6564815cf  ./attempt-1/check3/item1-E1/match-r1-8/match.cases.jsonl
+    4ca3e3cafbee5e50866215f3771fedc0ae894266d9e5d55eede1e528154b358c  ./attempt-1/check3/item1-E1/match-r1-8/match.certs.jsonl
+    a79cb6042bbc1a5104ee738c7d42a4e16aa055096d4c33c7979683c3f9e88f07  ./attempt-1/check3/item1-E1/match-r1-8/match.json
+    350f5cee8e4cbc2fb35a35af9c1e61b351523fca492d97d8b50860eadbf20cf5  ./attempt-1/check3/item1-E1/match-r15-32/b-match.jsonl
+    2355f04d29ba6f399530a65e35e6c4272ed3e8b2a52dc5e0efef519e69c11a81  ./attempt-1/check3/item1-E1/match-r15-32/match-a.json
+    2ab1a2484286f9a22796848d59338a6d4d6d940a453d5292240bbf544b0dae2a  ./attempt-1/check3/item1-E1/match-r15-32/match.cases.jsonl
+    d0aa4eb7109f6b1dfe86a4e9d7eb68b2c629f18f5a65c0170837a7bce8770803  ./attempt-1/check3/item1-E1/match-r15-32/match.certs.jsonl
+    dc12f5cfdf7d710513a1c6566d490f72ad0ef7a3ea275b98c66ee6c2f5bbfbe1  ./attempt-1/check3/item1-E1/match-r15-32/match.json
+    dea9ea752690ba3f1d92f3819bf2c9e1887e2744decbe6ad19e8e0430ba6b3a1  ./attempt-1/check3/item1-E1/match-r3-8/b-match.jsonl
+    4cb8bb6463509a1f89cd2fb8e88c8745399c358bd68952b9d8058a5f78c80443  ./attempt-1/check3/item1-E1/match-r3-8/match-a.json
+    26b8cf65e7999259e0587e48ff8a957d005dbee5da92054839cb8edb1859f101  ./attempt-1/check3/item1-E1/match-r3-8/match.cases.jsonl
+    5b25f1d98b820532fc041221e9547224f25cf84a1751e30f4c51ac5aa23586e1  ./attempt-1/check3/item1-E1/match-r3-8/match.certs.jsonl
+    54dd7ddae822eb2ebbdefd0b5dbfde7467d4a7dd1ed9ce2bb8fb43177145286b  ./attempt-1/check3/item1-E1/match-r3-8/match.json
+    6508c78784cf62ccab968534c94349badf87481d9ac3149f6220d4acc3e0d4f9  ./attempt-1/check3/item1-E1/match-r7-16/b-match.jsonl
+    569c3ab7f66ce684e3baa5723bc8353a8932a00a577627a9b3dc353af262c0aa  ./attempt-1/check3/item1-E1/match-r7-16/match-a.json
+    fc7a0d7ee4354736e121600c83b1165fbb144ed9bfcfa8770a8f0d1dc5b10437  ./attempt-1/check3/item1-E1/match-r7-16/match.cases.jsonl
+    69c9d0861fe233eb7c194329c38967dc4c91eec914dedb0a6271ac78bc83b577  ./attempt-1/check3/item1-E1/match-r7-16/match.certs.jsonl
+    77b94172a7e0647dc7afe785b5f7b4ae7dd78c064938720b7fb9785530cfc4b7  ./attempt-1/check3/item1-E1/match-r7-16/match.json
+    cf9b1b3de3f44fed5f06145e0b788d3be17cd89768f4217f2bfcc3f1587c909a  ./attempt-1/check3/item1-E1/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-1/check3/item1-E1/run/fidelity.json
+    876d3b7df7df3e02dcb2f1a8e67c7f1db7729d5992f370fee44845af0b0d310c  ./attempt-1/check3/item1-E1/run/fit.json
+    745845ad0beec4321797b0beeb05e8528c664ddc370c294fc5ead16c555b1597  ./attempt-1/check3/item1-E1/run/frozen.json
+    7fec57fa48b86254eb200a935ca99d893493b24f764e98bab777be20fc612705  ./attempt-1/check3/item1-E1/verify/b-robust.jsonl
+    112028136067c51e8255546f12bff000910370213cee08cb1b5f5f0e26ab857a  ./attempt-1/check3/item1-E1/verify/robust.cases.jsonl
+    6cf2a6a4f775cb61185dd23b04e42d6e114e88aa714c2515a392d07f8269699a  ./attempt-1/check3/item1-E1/verify/robust.certs.jsonl
+    3b43760988996be4248a48ab3e8f2dcc918935290bfafbec663874db26ed5a49  ./attempt-1/check3/item1-E1/verify/standing.json
+    cfcb3e64e42c54ac22adde1cbe4d28aa3793473c7a4477084d2e32e4afea075e  ./attempt-1/check3/item1-E1/verify/verify-a.json
+    4f2016168c6acc18049bb4143eeb88e467e5bbebc067325b87ba262552ee0b14  ./attempt-1/check3/item2-E1prime/match-r3-8/b-match.jsonl
+    d3e1f2c82a377fbd397d74cc34ea00cecdd42ff433e196147d3cf73217f237e5  ./attempt-1/check3/item2-E1prime/match-r3-8/match-a.json
+    d08c6736a9768a937a2d928bb1a1f8e218bcf5f716a1b8e2b59a8bc9a6cfb6be  ./attempt-1/check3/item2-E1prime/match-r3-8/match.cases.jsonl
+    39ea9276e602d5b2705b4ab6192e5b97d8a040af75dedc9d7ad341a73e1dddac  ./attempt-1/check3/item2-E1prime/match-r3-8/match.certs.jsonl
+    f7f946b7b1fa5ed3cfc005b134bdd0173a74e1674777bb43dc57c762d2b6a7b8  ./attempt-1/check3/item2-E1prime/match-r3-8/match.json
+    8fff74147bdf84c33c490857b1fd70a43c7613ef25ff9251ba8a160b5bce651a  ./attempt-1/check3/item2-E1prime/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-1/check3/item2-E1prime/run/fidelity.json
+    823c8a67ac28d73c6c04edad862ec4689a694fc76fa2da36d2ed07ade6148eb8  ./attempt-1/check3/item2-E1prime/run/fit.json
+    e425bcd5bcbb8d349fa52e38ece30cdacc621c3d945c53af1eae907e55acbc41  ./attempt-1/check3/item2-E1prime/run/frozen.json
+    81f8c8568a9d5662105a9897bcf7314e205a364f05c336db2392715ee692e59c  ./attempt-1/check3/item2-E1prime/verify/b-robust.jsonl
+    0ca8bd4ee0f97630a90e05f34b8bd5a96d66e5a80718d7c30ba4ddc41525d39d  ./attempt-1/check3/item2-E1prime/verify/robust.cases.jsonl
+    33369061a739addba3b8f2c20171e088805f236afa471e892112ca42796f6a59  ./attempt-1/check3/item2-E1prime/verify/robust.certs.jsonl
+    07b92b68263bd61224af00d1c94b9c23a2633837b204f098f6d84932b5b471e0  ./attempt-1/check3/item2-E1prime/verify/standing.json
+    b752d7718686b3c88a563f173a4b9c999f8e4de9b8e68efcff8ec8b1cf4218db  ./attempt-1/check3/item2-E1prime/verify/verify-a.json
+    f8bde373b8aad0773c010e6e36eb80ea6f2a334c07518d4cff5e9ad83d0061c5  ./attempt-1/check3/item3-AND-pair/match-r1-8/b-match.jsonl
+    9bfcdbb93fe3c275b3f8045897134ec07b7077634a192c8b495c8db231a2f133  ./attempt-1/check3/item3-AND-pair/match-r1-8/match-a.json
+    063fa8ef8a71ece91f3809bc5973ecbcecd306a06fc18efe1cfcac9e80e4d542  ./attempt-1/check3/item3-AND-pair/match-r1-8/match.cases.jsonl
+    e5c0843be4a2a41e01edad218420229950030dce8d607a805129d723fc1f7c3f  ./attempt-1/check3/item3-AND-pair/match-r1-8/match.certs.jsonl
+    be92474978de3e48446bb1a8232b5f009923881f1a996dafff02d2688a7ea2bc  ./attempt-1/check3/item3-AND-pair/match-r1-8/match.json
+    34ebdd4e321cd05a513fba61781a3e8ef253ce9e2720bcbc39a6bfc8af1cb9da  ./attempt-1/check3/item3-AND-pair/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-1/check3/item3-AND-pair/run/fidelity.json
+    3b8c321b8e8f5ce6a7a1e1b26525afd61f419a7d1befb8461df3d184445c5247  ./attempt-1/check3/item3-AND-pair/run/fit.json
+    80ecdf8e1b45b509b24ab0c3fa87a3560ed650df0ef7b88d1be4b78c75031d70  ./attempt-1/check3/item3-AND-pair/run/frozen.json
+    6e95c4675588b1cffa27d4291ab750b8b964104e063f211abaadb56b2bae18e5  ./attempt-1/check3/item3-AND-pair/verify/b-robust.jsonl
+    8c3e8dbe97bfed2a7c9ea17c0be6a4d56268e8f055581b53aace0514655497cd  ./attempt-1/check3/item3-AND-pair/verify/robust.cases.jsonl
+    2b32df65e1bcf00f0303c9bf0f266bb3bc824a29ef2e23e85fd829c8fc1c3fcd  ./attempt-1/check3/item3-AND-pair/verify/robust.certs.jsonl
+    12f175007542574658dc47fb00b3264131e3fe0ab6f3f602671555512abd5e52  ./attempt-1/check3/item3-AND-pair/verify/standing.json
+    35c624694f218e10e9d3f48cfc38cc3f50db3841372358b1c57b7666b9e603b8  ./attempt-1/check3/item3-AND-pair/verify/verify-a.json
+    057c8eda977a40fca947a23c9211bfc901533841e1ed9142c227fffb00a72a65  ./attempt-1/check3/item4-E4-perm-L4/match-r3-8/b-match.jsonl
+    60e5e575e91080723dbb12cbcc85faa9060d081fb4bfb3195326603a03bee431  ./attempt-1/check3/item4-E4-perm-L4/match-r3-8/match-a.json
+    5a13cd9f724fb2f09fba37ef4d3d37087b10c9aa241dd9cdacf1ddcfd47da550  ./attempt-1/check3/item4-E4-perm-L4/match-r3-8/match.cases.jsonl
+    81b951764266cc4a0b7dbc0951278a872d00574be339921c5c2e3566d8f1a521  ./attempt-1/check3/item4-E4-perm-L4/match-r3-8/match.certs.jsonl
+    b03e6af74d672cc7c49054af2108ae35ec47fb6022f4669619d634410d79a21e  ./attempt-1/check3/item4-E4-perm-L4/match-r3-8/match.json
+    9724ceb1886f86527a66c51625f3e6007f52f93b255c40e30263c66f3269a792  ./attempt-1/check3/item4-E4-perm-L4/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-1/check3/item4-E4-perm-L4/run/fidelity.json
+    e204b60c23a0cbb8063b01855b89f99ddd4b22ee5de45652d14ce24ea7aa045d  ./attempt-1/check3/item4-E4-perm-L4/run/fit.json
+    337b8235353c6cc96d040c4f0f6d7eb25b16a3eedf8ba5a36233c20a0337c404  ./attempt-1/check3/item4-E4-perm-L4/run/frozen.json
+    4b72153a5627ab16c510cdd534be70bb51611c9a53ca5a5756fb95e9e0f69cae  ./attempt-1/check3/item4-E4-perm-L4/verify/b-robust.jsonl
+    3bf262e5de3a9aaf3bb43bfb6157a17cd082bde1b0a37d7b700f4c8f2970bc3e  ./attempt-1/check3/item4-E4-perm-L4/verify/robust.cases.jsonl
+    fcfb12017cc34f06cd47554d50da2db603aeb0e6757e83672e111550582e26d6  ./attempt-1/check3/item4-E4-perm-L4/verify/robust.certs.jsonl
+    0e7c87a6407045ca34ce17fa19a5640ec0becb387dd9b9294d247b14f5655662  ./attempt-1/check3/item4-E4-perm-L4/verify/standing.json
+    898fd98230231ab7619ac50373ee4c8747500380abc61941dd907a6271c3a488  ./attempt-1/check3/item4-E4-perm-L4/verify/verify-a.json
+    18c33978dea1dad20eeb712ffad5eb9b6f92c3fa8380bbc2a136d1726c4fa903  ./attempt-1/check3/item4b-E4-perm-neg/match-r3-8/b-match.jsonl
+    a4a9dce5d2b83915db083f1321afc6f75ff34832d467e4acb8b555f44362bf08  ./attempt-1/check3/item4b-E4-perm-neg/match-r3-8/match-a.json
+    4fc6ee0b659b2fc49dd85361ac9145904734a0adf9e90c72c072f28fe5494b9e  ./attempt-1/check3/item4b-E4-perm-neg/match-r3-8/match.cases.jsonl
+    0b4ec2b974351c1518abe4cf8a43d2d6070323abd0e4026c9427fec119d2327f  ./attempt-1/check3/item4b-E4-perm-neg/match-r3-8/match.certs.jsonl
+    36801a92366d3781d3c07c9b7319a9d660b14ffea876ff6f540e0c86be8e9728  ./attempt-1/check3/item4b-E4-perm-neg/match-r3-8/match.json
+    1ff02e87b185f3432f656ef3ee4c2dc54e12f04c8abbbe64f3cbd7c1cad22d4f  ./attempt-1/check3/item4b-E4-perm-neg/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-1/check3/item4b-E4-perm-neg/run/fidelity.json
+    8ef98ae382fbcd2e7c15f98f232d6f5512f93733a0891997e8424dfc0614a8c4  ./attempt-1/check3/item4b-E4-perm-neg/run/fit.json
+    71993db83f306367bb690aae613381b36c828e81555730f9cf4927ac012d44fb  ./attempt-1/check3/item4b-E4-perm-neg/run/frozen.json
+    095ac8726174346213e29edfd7c79ff3ddd24aa03ebcdd76e7008b7eab9f98ee  ./attempt-1/check3/item4b-E4-perm-neg/verify/b-robust.jsonl
+    9d2a4b07c81196977f362a8b60ff67db264d1b4b4d48930e5be64c3e44457157  ./attempt-1/check3/item4b-E4-perm-neg/verify/robust.cases.jsonl
+    786420b28da8da4eef78d2f4ae051581beab3de1c269e6cb3f8841b51c7a278c  ./attempt-1/check3/item4b-E4-perm-neg/verify/robust.certs.jsonl
+    89348b23e0ca7382968728fb6402b3e5ab78f9858b4380e6f5ea9d1c83f4e3ee  ./attempt-1/check3/item4b-E4-perm-neg/verify/standing.json
+    2a25e6e8e13149aec6f752d42fb20cc681b369ac0e7de602fe4b964411a1bda7  ./attempt-1/check3/item4b-E4-perm-neg/verify/verify-a.json
+    b02c69204a256326d6b27c45d07d1ffd8f8c51705d1576bb35096dc7c9da5cfc  ./attempt-1/check3/item5-planted-3gate/match-r1-8/match-a.json
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./attempt-1/check3/item5-planted-3gate/match-r1-8/match.cases.jsonl
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./attempt-1/check3/item5-planted-3gate/match-r1-8/match.certs.jsonl
+    68701388b8ac9751a7849462ed7ba43ee7e886fe9569f8c34992f5694277a05d  ./attempt-1/check3/item5-planted-3gate/match-r1-8/match.json
+    4280e7695da126e0bea19d10f2d99e8b89f8590dccdb14aa80de5fb131af783f  ./attempt-1/check3/item5-planted-3gate/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-1/check3/item5-planted-3gate/run/fidelity.json
+    b45c8fcac01c318cb7ece534bb93574e72ce80f25849bff7bafcac60122429ed  ./attempt-1/check3/item5-planted-3gate/run/fit.json
+    6cf498c0d457d9726568fed96853f8f8eea8cfaa2a1bbcf1ca1d167f66e11abe  ./attempt-1/check3/item5-planted-3gate/run/frozen.json
+    06ed06489faec7bb8a4a1432ba57a7edc043e301a7a4956402794a906b984b81  ./attempt-1/check3/item5-planted-3gate/verify/b-robust.jsonl
+    e390c71729c801414c58cff2a36e8fe17290267f44c1d2c91d7b232ac0189f0e  ./attempt-1/check3/item5-planted-3gate/verify/robust.cases.jsonl
+    669a7beba85ac151e18dd7454748ca258648c543b8787bb4e76895ebffe2a5e6  ./attempt-1/check3/item5-planted-3gate/verify/robust.certs.jsonl
+    eef19d21212c8d47963b6f5caef28659f972ee708fcc1e512d8d359e508ac686  ./attempt-1/check3/item5-planted-3gate/verify/standing.json
+    f5d88630c36b9711582a5c491c9a4d38873ae8c7f058a352b4a0b6d4fcf2b2c0  ./attempt-1/check3/item5-planted-3gate/verify/verify-a.json
+    0f9085583041ade184ebf62905087a1048bfd3275204ae1d77b9360fd075f0ea  ./attempt-1/check3/item6-restores-at-vertices/match-r1-8/b-match.jsonl
+    f6b0a34dd952aabdfddaa7faa7982f153a1c5435e2048d57e4b10bd303bc4a7b  ./attempt-1/check3/item6-restores-at-vertices/match-r1-8/match-a.json
+    0858ad6a1d61524092c467847d1d97f27513c4b24bf3bb7eff0c6efc2e7cc02d  ./attempt-1/check3/item6-restores-at-vertices/match-r1-8/match.cases.jsonl
+    f6ff4554d4ffacb0667bc3ec05a6b682264c3023ea103e1bcec398e2d0cdb205  ./attempt-1/check3/item6-restores-at-vertices/match-r1-8/match.certs.jsonl
+    3deb2b24ab66244a9041104bec344f64f1d5cdc026f431f9546caa4e8e179a00  ./attempt-1/check3/item6-restores-at-vertices/match-r1-8/match.json
+    e6d9696d8577d7f30f990be26c530dee60142260cab2e6402902e4355da2bc64  ./attempt-1/check3/item6-restores-at-vertices/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-1/check3/item6-restores-at-vertices/run/fidelity.json
+    0e21d4b853ebc87fa116cc822cf6e6f010ff5f38fee22c519e360a8cf925db4a  ./attempt-1/check3/item6-restores-at-vertices/run/fit.json
+    77caafce6b7af5216e46f52765847f5027c399e3d2fc917b29aac1ac2847c7d8  ./attempt-1/check3/item6-restores-at-vertices/run/frozen.json
+    aa932c3fdb45307b193df650b86af9d0ea6cc0274514cf1c8735c15bd95a899a  ./attempt-1/check3/item6-restores-at-vertices/verify/b-robust.jsonl
+    874f125e57eb6600ba20cdb4b8eb0dcdb600497c1529041ff5c15c68042419e3  ./attempt-1/check3/item6-restores-at-vertices/verify/robust.cases.jsonl
+    5e758692aef1f86ecbc6420f675fcfe1b6fc9e2e831a9878ef5031c8b7fe1ede  ./attempt-1/check3/item6-restores-at-vertices/verify/robust.certs.jsonl
+    7356fa1f827c96efc10e34152f20c8b1f34c5d73db6e26b1f38450a7c47e173f  ./attempt-1/check3/item6-restores-at-vertices/verify/standing.json
+    99faf763e8dddaa46e48518afbcd0d0bedd5b8bc6d49a847a1d628e2d9f698b4  ./attempt-1/check3/item6-restores-at-vertices/verify/verify-a.json
+    5c13ca4da2497885988d8921e90f88c393bfcf08214804ffafa938d862f3417a  ./attempt-1/check3/item7-xor-copy/match-r1-8/b-match.jsonl
+    3e800c6e99d938322a37783f16199ea3c7a015e5bd559cb9cba1d00e6bb3706e  ./attempt-1/check3/item7-xor-copy/match-r1-8/match-a.json
+    06a2e78632ed0dabac17df82e0146c0718ccd9c000ef8f336f0faee68159b79c  ./attempt-1/check3/item7-xor-copy/match-r1-8/match.cases.jsonl
+    6b3fea0aec4cdf8f0f7061236f34b79b0238fc17760bea6e617834f255f7d31b  ./attempt-1/check3/item7-xor-copy/match-r1-8/match.certs.jsonl
+    47ff139c7282e213cd2d98f560396e0a4d2b8a5e9c3d30d6c47f01b86ce9d6ef  ./attempt-1/check3/item7-xor-copy/match-r1-8/match.json
+    b35fb80e5711bb12e8e3cb90092d2e6ae7be43f2f04ed17d5c0639c123a6e04e  ./attempt-1/check3/item7-xor-copy/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-1/check3/item7-xor-copy/run/fidelity.json
+    190b57200803fcb703c6185b56b7b9fa26328ed1aa3001d96ceb576d70689922  ./attempt-1/check3/item7-xor-copy/run/fit.json
+    780fed7feefeaff119775c1aa9c61122d13b357bcc285c292aca4bf86633f92d  ./attempt-1/check3/item7-xor-copy/run/frozen.json
+    cf9a6c6c98e3c974afaeaeb4a2cd0609ff57ffb4897b4dcfcf503e3125eb16f4  ./attempt-1/check3/item7-xor-copy/verify/b-robust.jsonl
+    1dc9553d47b8345b1bc32fbaa277e748719b32c2b9058eef5e3abf00d150fdd8  ./attempt-1/check3/item7-xor-copy/verify/robust.cases.jsonl
+    71bf1bd51398dd1d0a58cdc68cc82107c9e2c20b18d6a1c6e929bc3db78c38f3  ./attempt-1/check3/item7-xor-copy/verify/robust.certs.jsonl
+    7ec4f106c2f3c8a80a4d775b795546d685580ac97cd2e5f4741bc593462cd36d  ./attempt-1/check3/item7-xor-copy/verify/standing.json
+    2b170cc3475c1e42f9b87e049f1c867b195157d458b20196728b22be808f5a0f  ./attempt-1/check3/item7-xor-copy/verify/verify-a.json
+    59cb153986e356a64569284d13df128b2406b896642bbc44f01897ec2e78b88e  ./attempt-1/check3/item8-rstar-open/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-1/check3/item8-rstar-open/run/fidelity.json
+    863887260a74fae7c7e7d3ac9b6f2cabc55ec11df6c2beb78c0ce14f354b23cf  ./attempt-1/check3/item8-rstar-open/run/fit.json
+    476fc6d2be66c4c0ca3c23b82faf1d2ba7d202e899f35c0ad8b251f1d8883739  ./attempt-1/check3/item8-rstar-open/run/frozen.json
+    23a396dbeee340568c6ac093fe72361acf5c9cf40ad7598d3cd528e822660939  ./attempt-1/check3/item8-rstar-open/verify/b-robust.jsonl
+    7f4d38ed61446cad394bf8935b416046ea3b8a653ccd6c2f8c178f47892d01c3  ./attempt-1/check3/item8-rstar-open/verify/robust.cases.jsonl
+    d5f7666244bfa334b35b3e048af79786d98271814ad651349935c931123d5cfc  ./attempt-1/check3/item8-rstar-open/verify/robust.certs.jsonl
+    383f813fc1914c8b5c12cbf4baca0b01206d40918a6f3ec29924100755baf9f2  ./attempt-1/check3/item8-rstar-open/verify/standing.json
+    3b7075e335d8eb0fbc10cd301d0c5850411f88cd752ede2454f5184487e958cf  ./attempt-1/check3/item8-rstar-open/verify/verify-a.json
+    760bfc4db7f6ae219c6148d1f0250a4a223b8dc548780e0820e89905ea965543  ./attempt-1/controls.json
+    d9345a429c7bc000df30944280a2e4a912584b2a70669d851b80ed1eb54bc715  ./attempt-1/red-changed-byte/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-1/red-changed-byte/run/fidelity.json
+    c341e743c7fbbd52f8bd55a245fa427eca273048fdb1f956612d8cc6bfa27bc4  ./attempt-1/red-changed-byte/run/fit.json
+    46229d397f5fc1fc8033a0bc493e3ae85aa76fd45c2c3c63d9b7e02417366d50  ./attempt-1/red-changed-byte/run/frozen.json
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./attempt-1/red-changed-byte/v/robust.cases.jsonl
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./attempt-1/red-changed-byte/v/robust.certs.jsonl
+    d91c9d90156bc4dfd04cad21040987e5e07bf42ac2039e981d73ef092b5079f2  ./attempt-1/red-changed-byte/v/verify-a.json
+    d9c1a59872b0893d51975f25bc59bdf303871cc6e3b6cf44af8d6257bec05b1d  ./attempt-1/red-tampered-match/b-match.jsonl
+    26b8cf65e7999259e0587e48ff8a957d005dbee5da92054839cb8edb1859f101  ./attempt-1/red-tampered-match/match.cases.jsonl
+    5941aa25c51a337dec9b729144aaf866a2fcf6e6a525c503d5d2bce228926710  ./attempt-1/red-tampered-match/match.certs.jsonl
+    4a5c065a2cb272117e4c01699f6f837b4a199bbb6af7008cc64dcf59d1851ea1  ./attempt-2/check2-planted-standing.json
+    785cc5b7bbe7e3d14783206530c2455da5c0eb99ca9a4b59cf50e67681d2e129  ./attempt-2/check3/item1-E1/match-r1-4/b-match.jsonl
+    98ef4359d053b44a4f1b612eb877e1457595f31751dfe46f71b9170ac971db4e  ./attempt-2/check3/item1-E1/match-r1-4/match-a.json
+    b808c9b6fe0d0a975d4b8ffc2887973cc283b10bcaf09ffd8be5ab7feef600c5  ./attempt-2/check3/item1-E1/match-r1-4/match.cases.jsonl
+    1ee6c20e523e322f997dd62994cb5fb544d908c1d907b431424f9a40549c7c68  ./attempt-2/check3/item1-E1/match-r1-4/match.certs.jsonl
+    4509cdd1f019871c3b553ba0d55f242e77eef90f360b62a9008740c36e08e7bd  ./attempt-2/check3/item1-E1/match-r1-4/match.json
+    2c84bbc605ca7755ea56420b37935f150b5a6861cb4fa3bd5a9989e240f74792  ./attempt-2/check3/item1-E1/match-r1-8/b-match.jsonl
+    e7351d637bd97924ff92ad403daa551081c0d9ad394271b9d04b7a9e5d63ff2c  ./attempt-2/check3/item1-E1/match-r1-8/match-a.json
+    a55f90aa6670c380aab3aad8b191548866886f26e49758c34cc82fd6564815cf  ./attempt-2/check3/item1-E1/match-r1-8/match.cases.jsonl
+    264b78a00712e36e4d491b37ade5154ade248f92051c957c651d76a6f217cf02  ./attempt-2/check3/item1-E1/match-r1-8/match.certs.jsonl
+    dd365819bf5f28077d17339adf58f109577fddbf5161041f926378e2e873d500  ./attempt-2/check3/item1-E1/match-r1-8/match.json
+    350f5cee8e4cbc2fb35a35af9c1e61b351523fca492d97d8b50860eadbf20cf5  ./attempt-2/check3/item1-E1/match-r15-32/b-match.jsonl
+    649c850ad533a81d1e62e75ff96217a630692110989f8ed9b14aa9e4e3d7bf08  ./attempt-2/check3/item1-E1/match-r15-32/match-a.json
+    2ab1a2484286f9a22796848d59338a6d4d6d940a453d5292240bbf544b0dae2a  ./attempt-2/check3/item1-E1/match-r15-32/match.cases.jsonl
+    08304348174d14f782513ea7877b18ffcb4ad8b71c19ce6c7ad4dacb066c2a65  ./attempt-2/check3/item1-E1/match-r15-32/match.certs.jsonl
+    4879d1a5fb41ed5883acf15a8581e5b35d5518d2ea0f0139feeb1163bd302458  ./attempt-2/check3/item1-E1/match-r15-32/match.json
+    dea9ea752690ba3f1d92f3819bf2c9e1887e2744decbe6ad19e8e0430ba6b3a1  ./attempt-2/check3/item1-E1/match-r3-8/b-match.jsonl
+    a532d82f70874fbce680016142ce21f7c5c8a20f1831db55f6ad63c33053f4cd  ./attempt-2/check3/item1-E1/match-r3-8/match-a.json
+    26b8cf65e7999259e0587e48ff8a957d005dbee5da92054839cb8edb1859f101  ./attempt-2/check3/item1-E1/match-r3-8/match.cases.jsonl
+    54b8696d5e753c32c20c9a659ea934e1e19be858524c352d9d34a51effdf3a89  ./attempt-2/check3/item1-E1/match-r3-8/match.certs.jsonl
+    85a6fb5c942a25e0fe9f2d5b3c085c26c08c0f16970b27358ecbf5a7f771af71  ./attempt-2/check3/item1-E1/match-r3-8/match.json
+    6508c78784cf62ccab968534c94349badf87481d9ac3149f6220d4acc3e0d4f9  ./attempt-2/check3/item1-E1/match-r7-16/b-match.jsonl
+    37da1b2ab385a9434b30ad5ddca28f0c504c8cca7bcefad6c92e3b762c6ee8c0  ./attempt-2/check3/item1-E1/match-r7-16/match-a.json
+    fc7a0d7ee4354736e121600c83b1165fbb144ed9bfcfa8770a8f0d1dc5b10437  ./attempt-2/check3/item1-E1/match-r7-16/match.cases.jsonl
+    bfba629919ce589186b0c5a06cf72f37760519e61c8a64da5b3df14bfd193ed6  ./attempt-2/check3/item1-E1/match-r7-16/match.certs.jsonl
+    825fdc1d011a8ea779e1a80cf6a22c0d765fa6a59aca6197346be17d95f268cd  ./attempt-2/check3/item1-E1/match-r7-16/match.json
+    cf9b1b3de3f44fed5f06145e0b788d3be17cd89768f4217f2bfcc3f1587c909a  ./attempt-2/check3/item1-E1/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-2/check3/item1-E1/run/fidelity.json
+    876d3b7df7df3e02dcb2f1a8e67c7f1db7729d5992f370fee44845af0b0d310c  ./attempt-2/check3/item1-E1/run/fit.json
+    8d2a82806a902776b9c9537b49f84713f0a6d9dc50f7b323b15338adf6d72ace  ./attempt-2/check3/item1-E1/run/frozen.json
+    7fec57fa48b86254eb200a935ca99d893493b24f764e98bab777be20fc612705  ./attempt-2/check3/item1-E1/verify/b-robust.jsonl
+    112028136067c51e8255546f12bff000910370213cee08cb1b5f5f0e26ab857a  ./attempt-2/check3/item1-E1/verify/robust.cases.jsonl
+    6a15e1977f1e4f085a86726ba5a6f4ad5cb763d6685a5993d844cdc477bae754  ./attempt-2/check3/item1-E1/verify/robust.certs.jsonl
+    f5d05ed8af1cd34e0e311904c9e45025f3fee755cf04f2da487f3c042e3ed929  ./attempt-2/check3/item1-E1/verify/standing.json
+    2cd29c543d23705c9e4de6791a8116cc9e7b3eb6bb472f08cc3c53c99e01fcb4  ./attempt-2/check3/item1-E1/verify/verify-a.json
+    4f2016168c6acc18049bb4143eeb88e467e5bbebc067325b87ba262552ee0b14  ./attempt-2/check3/item2-E1prime/match-r3-8/b-match.jsonl
+    c063ac337b7ff833eee7b073ee9053be67b2a0428b8c36adb17977691908f95e  ./attempt-2/check3/item2-E1prime/match-r3-8/match-a.json
+    d08c6736a9768a937a2d928bb1a1f8e218bcf5f716a1b8e2b59a8bc9a6cfb6be  ./attempt-2/check3/item2-E1prime/match-r3-8/match.cases.jsonl
+    c4c7f0899ac001d563da515e9bf7939e6ea3c97b81a7467b1d5fed2692b6ea20  ./attempt-2/check3/item2-E1prime/match-r3-8/match.certs.jsonl
+    911860395734629ce332405475b897693f41c3fd8499d2968a3373a947b7081f  ./attempt-2/check3/item2-E1prime/match-r3-8/match.json
+    8fff74147bdf84c33c490857b1fd70a43c7613ef25ff9251ba8a160b5bce651a  ./attempt-2/check3/item2-E1prime/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-2/check3/item2-E1prime/run/fidelity.json
+    823c8a67ac28d73c6c04edad862ec4689a694fc76fa2da36d2ed07ade6148eb8  ./attempt-2/check3/item2-E1prime/run/fit.json
+    3619af1c05043eb68a12dba11da761680b4f0d2d375c7ef98b077cb79d994de1  ./attempt-2/check3/item2-E1prime/run/frozen.json
+    81f8c8568a9d5662105a9897bcf7314e205a364f05c336db2392715ee692e59c  ./attempt-2/check3/item2-E1prime/verify/b-robust.jsonl
+    0ca8bd4ee0f97630a90e05f34b8bd5a96d66e5a80718d7c30ba4ddc41525d39d  ./attempt-2/check3/item2-E1prime/verify/robust.cases.jsonl
+    c66c55d13a9899b15b0d89df5e88ab43d3e9931a37002e2924b1fc451703f2b7  ./attempt-2/check3/item2-E1prime/verify/robust.certs.jsonl
+    b550be60b4d81aada1066a4fc6388de1b3c716728e4c2f2e786ffce99f01e475  ./attempt-2/check3/item2-E1prime/verify/standing.json
+    00e69e0d35890f9410131f169dd19f4284e88b3c4763a6bbfb2e6f868fa9e38d  ./attempt-2/check3/item2-E1prime/verify/verify-a.json
+    f8bde373b8aad0773c010e6e36eb80ea6f2a334c07518d4cff5e9ad83d0061c5  ./attempt-2/check3/item3-AND-pair/match-r1-8/b-match.jsonl
+    e891822ad4cbf2e929e92b70e9b7ba6b4d24ee72b29c267f692763d073387a64  ./attempt-2/check3/item3-AND-pair/match-r1-8/match-a.json
+    063fa8ef8a71ece91f3809bc5973ecbcecd306a06fc18efe1cfcac9e80e4d542  ./attempt-2/check3/item3-AND-pair/match-r1-8/match.cases.jsonl
+    c10fe9a1ef52e09e95f212de8c33c11b21bfbf10e012e5ead4ab6657f7bc3e61  ./attempt-2/check3/item3-AND-pair/match-r1-8/match.certs.jsonl
+    0fcb44acdd7d4db1f7367426b60bf201a07c8db5cdbe43dc4aa2655a42492c82  ./attempt-2/check3/item3-AND-pair/match-r1-8/match.json
+    34ebdd4e321cd05a513fba61781a3e8ef253ce9e2720bcbc39a6bfc8af1cb9da  ./attempt-2/check3/item3-AND-pair/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-2/check3/item3-AND-pair/run/fidelity.json
+    3b8c321b8e8f5ce6a7a1e1b26525afd61f419a7d1befb8461df3d184445c5247  ./attempt-2/check3/item3-AND-pair/run/fit.json
+    edcc2a6cab97b02c71e00a3b9a5ceeeae643637f9d422aad4a04a0c6315b29df  ./attempt-2/check3/item3-AND-pair/run/frozen.json
+    6e95c4675588b1cffa27d4291ab750b8b964104e063f211abaadb56b2bae18e5  ./attempt-2/check3/item3-AND-pair/verify/b-robust.jsonl
+    8c3e8dbe97bfed2a7c9ea17c0be6a4d56268e8f055581b53aace0514655497cd  ./attempt-2/check3/item3-AND-pair/verify/robust.cases.jsonl
+    b7ee11cb18e26062a3f4ce7e12ccd06a2ba56380fdca5affd07174fe5909d7ce  ./attempt-2/check3/item3-AND-pair/verify/robust.certs.jsonl
+    f45b69851bf6d8c95ac562de296ecdacc28139bc47233f26322645be38fa73b7  ./attempt-2/check3/item3-AND-pair/verify/standing.json
+    aad0913e8da504e8e37f92955a32a00f9d7d61c6e87417068dcc47ebbda26ea6  ./attempt-2/check3/item3-AND-pair/verify/verify-a.json
+    057c8eda977a40fca947a23c9211bfc901533841e1ed9142c227fffb00a72a65  ./attempt-2/check3/item4-E4-perm-L4/match-r3-8/b-match.jsonl
+    ea5e59ca8ea2188e13fbc4f35d61d41e72c79ca25d8b9261247331a7b7bb8dd1  ./attempt-2/check3/item4-E4-perm-L4/match-r3-8/match-a.json
+    5a13cd9f724fb2f09fba37ef4d3d37087b10c9aa241dd9cdacf1ddcfd47da550  ./attempt-2/check3/item4-E4-perm-L4/match-r3-8/match.cases.jsonl
+    c44d8261cca4346b86ee0541c4ce0446657f02fad2e90d5454f8e8dec98c7cb7  ./attempt-2/check3/item4-E4-perm-L4/match-r3-8/match.certs.jsonl
+    f871e686d3d118c2811a9654f94e6a773e49f7ce3e35834aa151beeb5f9eb1b3  ./attempt-2/check3/item4-E4-perm-L4/match-r3-8/match.json
+    9724ceb1886f86527a66c51625f3e6007f52f93b255c40e30263c66f3269a792  ./attempt-2/check3/item4-E4-perm-L4/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-2/check3/item4-E4-perm-L4/run/fidelity.json
+    e204b60c23a0cbb8063b01855b89f99ddd4b22ee5de45652d14ce24ea7aa045d  ./attempt-2/check3/item4-E4-perm-L4/run/fit.json
+    d74f46971319bb4c225b661bb6a8f2ed9fe01df84dd8de76cac52474e468a0c3  ./attempt-2/check3/item4-E4-perm-L4/run/frozen.json
+    4b72153a5627ab16c510cdd534be70bb51611c9a53ca5a5756fb95e9e0f69cae  ./attempt-2/check3/item4-E4-perm-L4/verify/b-robust.jsonl
+    3bf262e5de3a9aaf3bb43bfb6157a17cd082bde1b0a37d7b700f4c8f2970bc3e  ./attempt-2/check3/item4-E4-perm-L4/verify/robust.cases.jsonl
+    d6c728f60e165e4ad2c2ef8b6c551c3cfa7027993347d12de13f776edcf0badd  ./attempt-2/check3/item4-E4-perm-L4/verify/robust.certs.jsonl
+    01337953d497f613566443500f746260620fe14268e9ead7625418c28e375e10  ./attempt-2/check3/item4-E4-perm-L4/verify/standing.json
+    afa6c6be4928f0f42ef844179f3d9fa79110450ad29a5f756cc365f73fddbc72  ./attempt-2/check3/item4-E4-perm-L4/verify/verify-a.json
+    18c33978dea1dad20eeb712ffad5eb9b6f92c3fa8380bbc2a136d1726c4fa903  ./attempt-2/check3/item4b-E4-perm-neg/match-r3-8/b-match.jsonl
+    f56498b651dacd266c6ce5f9415ca9b973d367a73e9ebe4063551f2c3511fc32  ./attempt-2/check3/item4b-E4-perm-neg/match-r3-8/match-a.json
+    4fc6ee0b659b2fc49dd85361ac9145904734a0adf9e90c72c072f28fe5494b9e  ./attempt-2/check3/item4b-E4-perm-neg/match-r3-8/match.cases.jsonl
+    ca936457ec01d88ac9dfe03b0d6f3caea21ff57ed11bb7af3dd6bb00606d486b  ./attempt-2/check3/item4b-E4-perm-neg/match-r3-8/match.certs.jsonl
+    f879291b85f5962d84c14f85aca509c6ef6df3f53167184422bf7cd40bbab74c  ./attempt-2/check3/item4b-E4-perm-neg/match-r3-8/match.json
+    1ff02e87b185f3432f656ef3ee4c2dc54e12f04c8abbbe64f3cbd7c1cad22d4f  ./attempt-2/check3/item4b-E4-perm-neg/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-2/check3/item4b-E4-perm-neg/run/fidelity.json
+    8ef98ae382fbcd2e7c15f98f232d6f5512f93733a0891997e8424dfc0614a8c4  ./attempt-2/check3/item4b-E4-perm-neg/run/fit.json
+    7e41d3d4d5397a40a62babc140ee0885c11f7d36ad6c413cb033690bd872d8ac  ./attempt-2/check3/item4b-E4-perm-neg/run/frozen.json
+    095ac8726174346213e29edfd7c79ff3ddd24aa03ebcdd76e7008b7eab9f98ee  ./attempt-2/check3/item4b-E4-perm-neg/verify/b-robust.jsonl
+    9d2a4b07c81196977f362a8b60ff67db264d1b4b4d48930e5be64c3e44457157  ./attempt-2/check3/item4b-E4-perm-neg/verify/robust.cases.jsonl
+    93765b487dc3892ac7e06eb7eda13a9b399d628cc74f1c9cc8ccf61d723ed2f4  ./attempt-2/check3/item4b-E4-perm-neg/verify/robust.certs.jsonl
+    2de3e6299352f13ea00f29dce3cb783e4ef693691241117ce21c1aa3a3a719a7  ./attempt-2/check3/item4b-E4-perm-neg/verify/standing.json
+    3532c57c6ee4f89720358e80eb71720289cf3912727afda0e584e2a29a6e51ec  ./attempt-2/check3/item4b-E4-perm-neg/verify/verify-a.json
+    243165c1a490d38a293dfdc28c34b8d0d56e40ea2aca537c775182250d2693d2  ./attempt-2/check3/item5-planted-3gate/match-r1-8/match-a.json
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./attempt-2/check3/item5-planted-3gate/match-r1-8/match.cases.jsonl
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./attempt-2/check3/item5-planted-3gate/match-r1-8/match.certs.jsonl
+    22c32514871102096fd5cdb1b7c50bce2b054f8a99946475836cd987f3a2239b  ./attempt-2/check3/item5-planted-3gate/match-r1-8/match.json
+    4280e7695da126e0bea19d10f2d99e8b89f8590dccdb14aa80de5fb131af783f  ./attempt-2/check3/item5-planted-3gate/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-2/check3/item5-planted-3gate/run/fidelity.json
+    b45c8fcac01c318cb7ece534bb93574e72ce80f25849bff7bafcac60122429ed  ./attempt-2/check3/item5-planted-3gate/run/fit.json
+    16b24c216674f389ebdbcb7370a0a5108320395f37a368c3fc49ebafd987dfd5  ./attempt-2/check3/item5-planted-3gate/run/frozen.json
+    06ed06489faec7bb8a4a1432ba57a7edc043e301a7a4956402794a906b984b81  ./attempt-2/check3/item5-planted-3gate/verify/b-robust.jsonl
+    e390c71729c801414c58cff2a36e8fe17290267f44c1d2c91d7b232ac0189f0e  ./attempt-2/check3/item5-planted-3gate/verify/robust.cases.jsonl
+    7e00e553c4980a131b4d909613037f84a49c999b497e9761203b7832c921cfbf  ./attempt-2/check3/item5-planted-3gate/verify/robust.certs.jsonl
+    dce389b38c8bacdda46b6aa2b4208d5afd4d51ce147e8cb2bcda66dfa0351f67  ./attempt-2/check3/item5-planted-3gate/verify/standing.json
+    667768394909e558e7496feaa26c4b590b99190495fd3c141fbaa5832c655080  ./attempt-2/check3/item5-planted-3gate/verify/verify-a.json
+    0f9085583041ade184ebf62905087a1048bfd3275204ae1d77b9360fd075f0ea  ./attempt-2/check3/item6-restores-at-vertices/match-r1-8/b-match.jsonl
+    5a40fb0626ff2e9ead699187596c80742b9611f358289adace27a199063d6635  ./attempt-2/check3/item6-restores-at-vertices/match-r1-8/match-a.json
+    0858ad6a1d61524092c467847d1d97f27513c4b24bf3bb7eff0c6efc2e7cc02d  ./attempt-2/check3/item6-restores-at-vertices/match-r1-8/match.cases.jsonl
+    23d5607519afb56b2f082180b0bd9a081a62bb68ef2c050b380d6e4c24413f20  ./attempt-2/check3/item6-restores-at-vertices/match-r1-8/match.certs.jsonl
+    a7bb82ac49ddc59081c8f744af9befe7a01dd6792c61e473d595c174f399b453  ./attempt-2/check3/item6-restores-at-vertices/match-r1-8/match.json
+    e6d9696d8577d7f30f990be26c530dee60142260cab2e6402902e4355da2bc64  ./attempt-2/check3/item6-restores-at-vertices/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-2/check3/item6-restores-at-vertices/run/fidelity.json
+    0e21d4b853ebc87fa116cc822cf6e6f010ff5f38fee22c519e360a8cf925db4a  ./attempt-2/check3/item6-restores-at-vertices/run/fit.json
+    2791e037d72e545ef34c95723af937cf6b4938152f6688018b46288a2eb57412  ./attempt-2/check3/item6-restores-at-vertices/run/frozen.json
+    aa932c3fdb45307b193df650b86af9d0ea6cc0274514cf1c8735c15bd95a899a  ./attempt-2/check3/item6-restores-at-vertices/verify/b-robust.jsonl
+    874f125e57eb6600ba20cdb4b8eb0dcdb600497c1529041ff5c15c68042419e3  ./attempt-2/check3/item6-restores-at-vertices/verify/robust.cases.jsonl
+    57e8b8dfc0f8426ba01fc296f08d9656d6723cb8ccb1df2b75e0a3a9d642f76f  ./attempt-2/check3/item6-restores-at-vertices/verify/robust.certs.jsonl
+    18b1007e1adee81605e69fef0aaa06dcb21139321a3edc8b6000b3c6f18be756  ./attempt-2/check3/item6-restores-at-vertices/verify/standing.json
+    71aa645d26cdffc6893a2abf5bf7d3cf32660c8edbad6752b305264d35984ef6  ./attempt-2/check3/item6-restores-at-vertices/verify/verify-a.json
+    5c13ca4da2497885988d8921e90f88c393bfcf08214804ffafa938d862f3417a  ./attempt-2/check3/item7-xor-copy/match-r1-8/b-match.jsonl
+    3b680dc9323164958fd612edd44c0085fa1a876d11218677337fbceb3d78f6fd  ./attempt-2/check3/item7-xor-copy/match-r1-8/match-a.json
+    06a2e78632ed0dabac17df82e0146c0718ccd9c000ef8f336f0faee68159b79c  ./attempt-2/check3/item7-xor-copy/match-r1-8/match.cases.jsonl
+    297e6e0bacecb167f02ada4db64fdb4c5ac99e79136c31020d951358b2785fbc  ./attempt-2/check3/item7-xor-copy/match-r1-8/match.certs.jsonl
+    ec3c4c0eade7fb28be0271754b72106f680ea0ed2febfff1fc7ad28d657307f1  ./attempt-2/check3/item7-xor-copy/match-r1-8/match.json
+    b35fb80e5711bb12e8e3cb90092d2e6ae7be43f2f04ed17d5c0639c123a6e04e  ./attempt-2/check3/item7-xor-copy/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-2/check3/item7-xor-copy/run/fidelity.json
+    190b57200803fcb703c6185b56b7b9fa26328ed1aa3001d96ceb576d70689922  ./attempt-2/check3/item7-xor-copy/run/fit.json
+    37c8f67ee8334061b57e8fabcab3535ac26e8f22e1b6fa9dbf00fb2e1ffecfb5  ./attempt-2/check3/item7-xor-copy/run/frozen.json
+    cf9a6c6c98e3c974afaeaeb4a2cd0609ff57ffb4897b4dcfcf503e3125eb16f4  ./attempt-2/check3/item7-xor-copy/verify/b-robust.jsonl
+    1dc9553d47b8345b1bc32fbaa277e748719b32c2b9058eef5e3abf00d150fdd8  ./attempt-2/check3/item7-xor-copy/verify/robust.cases.jsonl
+    b8f4ba7707c6209a2daa9d98c1c5e42ada30b1f38b4b767891a4b3bd08d963f2  ./attempt-2/check3/item7-xor-copy/verify/robust.certs.jsonl
+    1f8f5943dbedc0bbfce08b8d50c00cb337dc3c52681a0f1d769e6d185299097d  ./attempt-2/check3/item7-xor-copy/verify/standing.json
+    c213dc6dc05533821d1d893c0ceecef53743c3ad2e33aa963cb7fc2f06154023  ./attempt-2/check3/item7-xor-copy/verify/verify-a.json
+    59cb153986e356a64569284d13df128b2406b896642bbc44f01897ec2e78b88e  ./attempt-2/check3/item8-rstar-open/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-2/check3/item8-rstar-open/run/fidelity.json
+    863887260a74fae7c7e7d3ac9b6f2cabc55ec11df6c2beb78c0ce14f354b23cf  ./attempt-2/check3/item8-rstar-open/run/fit.json
+    019f54edeaeab74cbcf59a31dab2f436d65f5ed0a2691d6b62a0d1bd0b07bbc1  ./attempt-2/check3/item8-rstar-open/run/frozen.json
+    23a396dbeee340568c6ac093fe72361acf5c9cf40ad7598d3cd528e822660939  ./attempt-2/check3/item8-rstar-open/verify/b-robust.jsonl
+    7f4d38ed61446cad394bf8935b416046ea3b8a653ccd6c2f8c178f47892d01c3  ./attempt-2/check3/item8-rstar-open/verify/robust.cases.jsonl
+    cc35239f9968e93bcdf0e21dcad56555df7c0ab060c1e25f474837e45d24dcf9  ./attempt-2/check3/item8-rstar-open/verify/robust.certs.jsonl
+    9767cb17904ea95f699ee6c886b87dd5b89ca4efe8f6e9bdb45b24514ad08697  ./attempt-2/check3/item8-rstar-open/verify/standing.json
+    b8ba91bfe98d36958754936e1a17f16adaadee8f095f36fba24cdcebbf21989d  ./attempt-2/check3/item8-rstar-open/verify/verify-a.json
+    5e039779ef2fd5f36c9e20f27719198c973262ddb473a4b8684b3d63363dd8f9  ./attempt-2/controls.json
+    d9345a429c7bc000df30944280a2e4a912584b2a70669d851b80ed1eb54bc715  ./attempt-2/red-changed-byte/run/export.json
+    87ba20d32b7d5669613deed004364cdd5a99b49e410f75e7e9992d2ee01823e0  ./attempt-2/red-changed-byte/run/fidelity.json
+    c341e743c7fbbd52f8bd55a245fa427eca273048fdb1f956612d8cc6bfa27bc4  ./attempt-2/red-changed-byte/run/fit.json
+    5f4a35f5db50abc0cd49ae7c28a190689c279968d61c2d6c4e6db123f256b13e  ./attempt-2/red-changed-byte/run/frozen.json
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./attempt-2/red-changed-byte/v/robust.cases.jsonl
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./attempt-2/red-changed-byte/v/robust.certs.jsonl
+    2daf7ea2a29ad4d4f7937112b5ce9062e590a61e2d490ab9ae593c2f857a2473  ./attempt-2/red-changed-byte/v/verify-a.json
+    d9c1a59872b0893d51975f25bc59bdf303871cc6e3b6cf44af8d6257bec05b1d  ./attempt-2/red-tampered-match/b-match.jsonl
+    26b8cf65e7999259e0587e48ff8a957d005dbee5da92054839cb8edb1859f101  ./attempt-2/red-tampered-match/match.cases.jsonl
+    78044222b04ac14e36a39cdfb7817b4dd46db89f914bce19b72a13d8d016e55b  ./attempt-2/red-tampered-match/match.certs.jsonl
+    f10f8bad805c20a875368ead546fe3647d36c6d400784e55351c9ccbe644d842  ./check4-dev-1/b-check4.jsonl
+    33e9f78e18d9535557a9e6fb1ba0add6115548a0870fb69aeb246f3212093df0  ./check4-dev-1/check4.cases.jsonl
+    d26cc947f8a0597cb83a6a78941207d5711ffc9a6729e411f0b41e3467dc59d5  ./check4-dev-1/check4.certs.jsonl
+    15d66cf5376bd0d4b94d89de4b1a4b13157ce9154df6ec564fda932f0d66c32f  ./check4-dev-1/check4.json
+    01fe85338f9a85cc2f612fd42feed1a39f2139b1760d89a1272be02996b43abb  ./check4-dev-1/moved-export.json
+    4ec81ff9f2a855c4d03ea617dcaac41e062e5e6680374fa99560781876531828  ./pipeline-dev-1/cell/frozen-cell.json
+    9fa99e542aab9a907b170df5d83216378d3fb03420e69b10b1f43c341d0e20e6  ./pipeline-dev-1/cell/manifest.json
+    cf9b1b3de3f44fed5f06145e0b788d3be17cd89768f4217f2bfcc3f1587c909a  ./pipeline-dev-1/cell/runs/XOR-2_s1/export.json
+    dbe03cf2eebe14c634537d89307a5972f84a13b1ae1f66b0acdb6846ebf83257  ./pipeline-dev-1/cell/runs/XOR-2_s1/fidelity.json
+    16346b1824b809cd1e2ee1813f4f9a73be6164597d1611461122421e805c5358  ./pipeline-dev-1/cell/runs/XOR-2_s1/fit.json
+    f825ec7fe2a2012ca4c9d002bffa143b03cb67e5bf090a7909545d6efd475666  ./pipeline-dev-1/cell/runs/XOR-2_s1/frozen.json
+    8fff74147bdf84c33c490857b1fd70a43c7613ef25ff9251ba8a160b5bce651a  ./pipeline-dev-1/cell/runs/XOR-2_s2/export.json
+    dbe03cf2eebe14c634537d89307a5972f84a13b1ae1f66b0acdb6846ebf83257  ./pipeline-dev-1/cell/runs/XOR-2_s2/fidelity.json
+    2f068c47733768dfbab2fff4ed405f70084ded99da53c303bb79e45f1f3bdb32  ./pipeline-dev-1/cell/runs/XOR-2_s2/fit.json
+    5afbb2ea0a98cce759695da1d5fc80991646a207bf9b24666fc53fe74a65ff49  ./pipeline-dev-1/cell/runs/XOR-2_s2/frozen.json
+    34ebdd4e321cd05a513fba61781a3e8ef253ce9e2720bcbc39a6bfc8af1cb9da  ./pipeline-dev-1/cell/runs/XOR-2_s3/export.json
+    dbe03cf2eebe14c634537d89307a5972f84a13b1ae1f66b0acdb6846ebf83257  ./pipeline-dev-1/cell/runs/XOR-2_s3/fidelity.json
+    fa908d690d6a09e8ec10e0587ba2a03dc10c7fedd2d9bacd6ef8ac77fcab1651  ./pipeline-dev-1/cell/runs/XOR-2_s3/fit.json
+    48cac3bd69a5ffa72a8db8a7862dad35d4030befd03c8131a1e470f58f1c0980  ./pipeline-dev-1/cell/runs/XOR-2_s3/frozen.json
+    b35fb80e5711bb12e8e3cb90092d2e6ae7be43f2f04ed17d5c0639c123a6e04e  ./pipeline-dev-1/cell/runs/XOR-2_s4/export.json
+    dbe03cf2eebe14c634537d89307a5972f84a13b1ae1f66b0acdb6846ebf83257  ./pipeline-dev-1/cell/runs/XOR-2_s4/fidelity.json
+    8456e8cc02353e0176f14633c3ac5e9c6e160f2ba409e1dc99b885159ff234c5  ./pipeline-dev-1/cell/runs/XOR-2_s4/fit.json
+    8d0c74c7664cd587f33f150fbb1137cb28d8e02171eed5146a4afbed3201f377  ./pipeline-dev-1/cell/runs/XOR-2_s4/frozen.json
+    b2146b03c0d1189dc6380ef2f85ee73c15f54e154aa0f0a00ff5061e4e44ca4d  ./pipeline-dev-1/cell/runs/XOR-2_s5/export.json
+    dbe03cf2eebe14c634537d89307a5972f84a13b1ae1f66b0acdb6846ebf83257  ./pipeline-dev-1/cell/runs/XOR-2_s5/fidelity.json
+    79a3ef66fa79b2dec47e84a86090d19ea2119340dd8fed2bc46d343368b310f6  ./pipeline-dev-1/cell/runs/XOR-2_s5/fit.json
+    8479a6eb4d5727c3fd0873409ca19b5896cbc364312dd00b200bd237404e5a4c  ./pipeline-dev-1/cell/runs/XOR-2_s5/frozen.json
+    9be9479477b874b96d1ad7f6c7c805ae672e3ba4da6a4cdb3f88c38d6406df89  ./pipeline-dev-1/cell/side-a/attempt-1/count-a.json
+    dea9ea752690ba3f1d92f3819bf2c9e1887e2744decbe6ad19e8e0430ba6b3a1  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s1/match/b-match.jsonl
+    769cc63b12b9734b1ac5948de0a63b5e3172d026baa5658d8bf42e8b5b89e57c  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s1/match/match-a.json
+    26b8cf65e7999259e0587e48ff8a957d005dbee5da92054839cb8edb1859f101  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s1/match/match.cases.jsonl
+    4a506c7883a775772d702657174c63bf67a6ddd8513e37668e7dc65e5c33e473  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s1/match/match.certs.jsonl
+    8f386bda6030a6921b687972187b4ee4a5e4a9ddc054409999f55f84da9407d1  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s1/match/match.json
+    ee98739d15595a7763d75501615b86039323d9e40e41b1f6cbce3fa8925b741c  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s1/summary.json
+    7fec57fa48b86254eb200a935ca99d893493b24f764e98bab777be20fc612705  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s1/verify/b-robust.jsonl
+    112028136067c51e8255546f12bff000910370213cee08cb1b5f5f0e26ab857a  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s1/verify/robust.cases.jsonl
+    d4aed8294a4c367c6987b5644907c25a7f32a787e75aebbc8765eaf13144f8ee  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s1/verify/robust.certs.jsonl
+    082fb40d2ab68db798db928da9820228b01c6d4d034d21f305aa53735b597c1e  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s1/verify/standing.json
+    7f0bdfe63a6cac4f5f491230528c6a68ef062b88c3870b02257af5df864681f4  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s1/verify/verify-a.json
+    4f2016168c6acc18049bb4143eeb88e467e5bbebc067325b87ba262552ee0b14  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s2/match/b-match.jsonl
+    e0f850011e21561d6a8295247bcce0964c6f7cd71443068d8d5ca235ce2aff9c  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s2/match/match-a.json
+    d08c6736a9768a937a2d928bb1a1f8e218bcf5f716a1b8e2b59a8bc9a6cfb6be  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s2/match/match.cases.jsonl
+    4bb225718774b0e630179e2162bf247587870a20831da2402ad690faf6ffc7ce  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s2/match/match.certs.jsonl
+    36790ba675d73917c4e7c74510b3bac4d8f8ee56dc0b3dff42f966c81e1be077  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s2/match/match.json
+    a1b236acc522f3ef2f00d842a9b8455e938d116c6f971e0e84cc95537c58d2a8  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s2/summary.json
+    81f8c8568a9d5662105a9897bcf7314e205a364f05c336db2392715ee692e59c  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s2/verify/b-robust.jsonl
+    0ca8bd4ee0f97630a90e05f34b8bd5a96d66e5a80718d7c30ba4ddc41525d39d  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s2/verify/robust.cases.jsonl
+    bc9c246ebd7026b4e0f603c4edced7e5438fa892d3aeb2a1850abaf0915074b6  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s2/verify/robust.certs.jsonl
+    f16615f1db7047e7b1f6317c0e28bdc33440e33053792948bd298eaa7d5b4963  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s2/verify/standing.json
+    d4dddf618e339666ab16497f77dc069b4b5ec9428e1e49350f8fa59cdaca8d18  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s2/verify/verify-a.json
+    c3f868faba42520d277611a3ec7e9ce8cb11dd642e17a5105b9a39b00647f645  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s3/match/match-a.json
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s3/match/match.cases.jsonl
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s3/match/match.certs.jsonl
+    0afed1b1e435d20ee76e332fe52b1f5d9112c532ea367afc8eed6231651e08c6  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s3/match/match.json
+    8fc3f6e6cf53867db5ed03ec976a51cc2d1ac5c8162e309201fef8cfe438b2cc  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s3/summary.json
+    6e95c4675588b1cffa27d4291ab750b8b964104e063f211abaadb56b2bae18e5  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s3/verify/b-robust.jsonl
+    8c3e8dbe97bfed2a7c9ea17c0be6a4d56268e8f055581b53aace0514655497cd  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s3/verify/robust.cases.jsonl
+    0bce8cda0b7dc33c58a4558d87d04cdb603d7605a482012cfc283e7610fb9996  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s3/verify/robust.certs.jsonl
+    74edb2158e25b61d429392d83b3c883bda04553683de975b422f32084083db0b  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s3/verify/standing.json
+    e3f6bae5e9c12e39f540c299c146ca393b92caf747495590e4357c1c506e58c5  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s3/verify/verify-a.json
+    d9edf49dacd8e405312972ec0e7d0af66d7b684e88d310c5e20605625b01bee8  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s4/match/match-a.json
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s4/match/match.cases.jsonl
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s4/match/match.certs.jsonl
+    d1e6053c3f149251a923b19f651e54691b0d50bbb9102f09d6051af3460e83d7  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s4/match/match.json
+    dbd299ddf849f3aed28ce7ad18acafcc788e487f271d518a21b9057b56d454d4  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s4/summary.json
+    cf9a6c6c98e3c974afaeaeb4a2cd0609ff57ffb4897b4dcfcf503e3125eb16f4  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s4/verify/b-robust.jsonl
+    1dc9553d47b8345b1bc32fbaa277e748719b32c2b9058eef5e3abf00d150fdd8  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s4/verify/robust.cases.jsonl
+    de817ae34bd6606656b36a5c97ae43be6f68207a5ada7e6dac756c9ae75143c8  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s4/verify/robust.certs.jsonl
+    2b790f93988e1840e83afd26ea1573b3a69b6b5e531767beb660fb9c2902c7a3  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s4/verify/standing.json
+    a754c3b9dd19a031d978b1a06c640c04821a811484dafc37317544685dd08676  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s4/verify/verify-a.json
+    94cf9bce4a8d17eb8bf27d020dc5f53926f7c3b6234fb083218109946f0ca684  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s5/match/match-a.json
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s5/match/match.cases.jsonl
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s5/match/match.certs.jsonl
+    65891f64cecc412129cb2895287f0fd9f7f999bdfcb82ada7c6b44399d4af693  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s5/match/match.json
+    13673b3b1d8d7a5924b26ea7ada01bdba13f5290107f1b905086dfbee510f153  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s5/summary.json
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s5/verify/robust.cases.jsonl
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s5/verify/robust.certs.jsonl
+    758715edce716eea0bda80da8b247a2f6047ec432ad2ee0b95692560dc61125d  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s5/verify/standing.json
+    9c36eb732107647342ff0a94d4bb8a289d0804665efac84981ca7161ce258a94  ./pipeline-dev-1/cell/side-a/attempt-1/fits/XOR-2_s5/verify/verify-a.json
+    4ec81ff9f2a855c4d03ea617dcaac41e062e5e6680374fa99560781876531828  ./pipeline-dev-2/cell/frozen-cell.json
+    9fa99e542aab9a907b170df5d83216378d3fb03420e69b10b1f43c341d0e20e6  ./pipeline-dev-2/cell/manifest.json
+    cf9b1b3de3f44fed5f06145e0b788d3be17cd89768f4217f2bfcc3f1587c909a  ./pipeline-dev-2/cell/runs/XOR-2_s1/export.json
+    dbe03cf2eebe14c634537d89307a5972f84a13b1ae1f66b0acdb6846ebf83257  ./pipeline-dev-2/cell/runs/XOR-2_s1/fidelity.json
+    16346b1824b809cd1e2ee1813f4f9a73be6164597d1611461122421e805c5358  ./pipeline-dev-2/cell/runs/XOR-2_s1/fit.json
+    f825ec7fe2a2012ca4c9d002bffa143b03cb67e5bf090a7909545d6efd475666  ./pipeline-dev-2/cell/runs/XOR-2_s1/frozen.json
+    8fff74147bdf84c33c490857b1fd70a43c7613ef25ff9251ba8a160b5bce651a  ./pipeline-dev-2/cell/runs/XOR-2_s2/export.json
+    dbe03cf2eebe14c634537d89307a5972f84a13b1ae1f66b0acdb6846ebf83257  ./pipeline-dev-2/cell/runs/XOR-2_s2/fidelity.json
+    2f068c47733768dfbab2fff4ed405f70084ded99da53c303bb79e45f1f3bdb32  ./pipeline-dev-2/cell/runs/XOR-2_s2/fit.json
+    5afbb2ea0a98cce759695da1d5fc80991646a207bf9b24666fc53fe74a65ff49  ./pipeline-dev-2/cell/runs/XOR-2_s2/frozen.json
+    34ebdd4e321cd05a513fba61781a3e8ef253ce9e2720bcbc39a6bfc8af1cb9da  ./pipeline-dev-2/cell/runs/XOR-2_s3/export.json
+    dbe03cf2eebe14c634537d89307a5972f84a13b1ae1f66b0acdb6846ebf83257  ./pipeline-dev-2/cell/runs/XOR-2_s3/fidelity.json
+    fa908d690d6a09e8ec10e0587ba2a03dc10c7fedd2d9bacd6ef8ac77fcab1651  ./pipeline-dev-2/cell/runs/XOR-2_s3/fit.json
+    48cac3bd69a5ffa72a8db8a7862dad35d4030befd03c8131a1e470f58f1c0980  ./pipeline-dev-2/cell/runs/XOR-2_s3/frozen.json
+    b35fb80e5711bb12e8e3cb90092d2e6ae7be43f2f04ed17d5c0639c123a6e04e  ./pipeline-dev-2/cell/runs/XOR-2_s4/export.json
+    dbe03cf2eebe14c634537d89307a5972f84a13b1ae1f66b0acdb6846ebf83257  ./pipeline-dev-2/cell/runs/XOR-2_s4/fidelity.json
+    8456e8cc02353e0176f14633c3ac5e9c6e160f2ba409e1dc99b885159ff234c5  ./pipeline-dev-2/cell/runs/XOR-2_s4/fit.json
+    8d0c74c7664cd587f33f150fbb1137cb28d8e02171eed5146a4afbed3201f377  ./pipeline-dev-2/cell/runs/XOR-2_s4/frozen.json
+    b2146b03c0d1189dc6380ef2f85ee73c15f54e154aa0f0a00ff5061e4e44ca4d  ./pipeline-dev-2/cell/runs/XOR-2_s5/export.json
+    dbe03cf2eebe14c634537d89307a5972f84a13b1ae1f66b0acdb6846ebf83257  ./pipeline-dev-2/cell/runs/XOR-2_s5/fidelity.json
+    79a3ef66fa79b2dec47e84a86090d19ea2119340dd8fed2bc46d343368b310f6  ./pipeline-dev-2/cell/runs/XOR-2_s5/fit.json
+    8479a6eb4d5727c3fd0873409ca19b5896cbc364312dd00b200bd237404e5a4c  ./pipeline-dev-2/cell/runs/XOR-2_s5/frozen.json
+    60d2c0a3a312e4abd93d00022a8347b31eca074058a2c44343382d6d5ceb57e6  ./pipeline-dev-2/cell/side-a/attempt-1/count-a.json
+    dea9ea752690ba3f1d92f3819bf2c9e1887e2744decbe6ad19e8e0430ba6b3a1  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s1/match/b-match.jsonl
+    ec95f4bc3624d96ace8a6e20e6918e4c2cc7997fc3823c96f209c7d1c30a7f47  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s1/match/match-a.json
+    26b8cf65e7999259e0587e48ff8a957d005dbee5da92054839cb8edb1859f101  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s1/match/match.cases.jsonl
+    f725f1c6e1d59143bc994ddccf8a34333e3fbf5094a277b70b8bf4a7ded8c6dc  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s1/match/match.certs.jsonl
+    9388568fd661bbcecb05113859eab54f51ccad7e5d9fc0741f549ce936f22d00  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s1/match/match.json
+    085c28f8d7c510b9b7a3ce79a3631f8425ea21f4eb92b42925f7de91e5d4acec  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s1/summary.json
+    7fec57fa48b86254eb200a935ca99d893493b24f764e98bab777be20fc612705  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s1/verify/b-robust.jsonl
+    112028136067c51e8255546f12bff000910370213cee08cb1b5f5f0e26ab857a  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s1/verify/robust.cases.jsonl
+    42d72b2ee9a0ecd64b3844468f7b5186792abd1c9905c714be95a4e63eec91eb  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s1/verify/robust.certs.jsonl
+    8474db408bd516cdbe219c015d13c29889cef6c92f276a0b162f1ed37d7c15a2  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s1/verify/standing.json
+    68122fbebf6266fc3fc4448305f5a812b1bd6c00f76fb6c51cf884b7a294b40b  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s1/verify/verify-a.json
+    4f2016168c6acc18049bb4143eeb88e467e5bbebc067325b87ba262552ee0b14  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s2/match/b-match.jsonl
+    1a782512bd554269c6b5dc3cec7e5f957cd6cb9afb5b733bafb451d4de20cbc4  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s2/match/match-a.json
+    d08c6736a9768a937a2d928bb1a1f8e218bcf5f716a1b8e2b59a8bc9a6cfb6be  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s2/match/match.cases.jsonl
+    5719d66bc64a80d7cdc9053bd76d0deebd83acd6003e23ae1557e5d12faab177  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s2/match/match.certs.jsonl
+    a2750c5dfa02d079e1b26c3bfda85584fb2e8b4ac45a05d11560d11fe970c052  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s2/match/match.json
+    08f123fadabb27f6d83a4c368ae03af805773732d21bebde1f4f05db5bebad83  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s2/summary.json
+    81f8c8568a9d5662105a9897bcf7314e205a364f05c336db2392715ee692e59c  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s2/verify/b-robust.jsonl
+    0ca8bd4ee0f97630a90e05f34b8bd5a96d66e5a80718d7c30ba4ddc41525d39d  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s2/verify/robust.cases.jsonl
+    e26c8e702b32d2978d2b283e644bedf2e5d97752e9d588c64769de3e84248829  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s2/verify/robust.certs.jsonl
+    c66137ff7756a1ebee39b289c34713810bb1d33d6fd97ed58d84011bd25c8f76  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s2/verify/standing.json
+    f45736311b7eda8dc5d71278d2ef022857f1097206a20a94e3b51e57f8bd28e8  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s2/verify/verify-a.json
+    3b7f6ce433e9810f314c81273c55e80c61605d70cced3646a518355e3255c03e  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s3/match/match-a.json
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s3/match/match.cases.jsonl
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s3/match/match.certs.jsonl
+    0c5b002132613d41baf798c95cb39249aa403e38e9f6d3614090dc08a1f74687  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s3/match/match.json
+    6edfb87ee7c486f6da9c44ab77f5c70ac952d634ba79120d2389651d83d708c1  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s3/summary.json
+    6e95c4675588b1cffa27d4291ab750b8b964104e063f211abaadb56b2bae18e5  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s3/verify/b-robust.jsonl
+    8c3e8dbe97bfed2a7c9ea17c0be6a4d56268e8f055581b53aace0514655497cd  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s3/verify/robust.cases.jsonl
+    01a6ea0c54c98279d40896458146f4221762a09d5aa9cb126ae7a274a2742ed5  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s3/verify/robust.certs.jsonl
+    058d204b05b096ca81a14ea302f8f55b49c28714c736a7197c33a733ffed2f93  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s3/verify/standing.json
+    4fa782f17a2bb37a95e7dc02e64e91c41be55b26c19c3bb75d6612ff0c5ac213  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s3/verify/verify-a.json
+    153e5440acd8f816f8b98bba2a3e27fddefdbae9c8ffa070931b6e75abdde060  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s4/match/match-a.json
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s4/match/match.cases.jsonl
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s4/match/match.certs.jsonl
+    7451289516ab8a9447ac7899e6fd1ad39ca2e25b1b81632c27edb1217b880d6d  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s4/match/match.json
+    a2a847ec9fb271ca9092cf9ba410bc119d656962a7fcf48a8c7929786d655017  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s4/summary.json
+    cf9a6c6c98e3c974afaeaeb4a2cd0609ff57ffb4897b4dcfcf503e3125eb16f4  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s4/verify/b-robust.jsonl
+    1dc9553d47b8345b1bc32fbaa277e748719b32c2b9058eef5e3abf00d150fdd8  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s4/verify/robust.cases.jsonl
+    ba4f587395be2ccdc4d097a070b01d019d7f39b1f5a5373283eb1648b5a2ac8d  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s4/verify/robust.certs.jsonl
+    24741b862c028aacfa1010957fbc3deb812f6a49838a21019bcfd532f41862ed  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s4/verify/standing.json
+    8e2a0e0b69f40a88399ff16eaf54dfa04cc66be1cf7a3bbbdef44fa99e292b28  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s4/verify/verify-a.json
+    6ca6d03f85a7c10065ce1090b6f52aece7fb1f90b3122b0d9b35c27b7b42dab6  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s5/match/match-a.json
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s5/match/match.cases.jsonl
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s5/match/match.certs.jsonl
+    722247c388292b4f3b2e48949b34b60457706ef0a0c2274fe6064bb06d479c37  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s5/match/match.json
+    bb3907cd57da67b22943398e18e03883e484eb3b063395891594aa79d1dbbc68  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s5/summary.json
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s5/verify/robust.cases.jsonl
+    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s5/verify/robust.certs.jsonl
+    de72f278ff5818651e34e0af8a6b745814be09666016e858243e87f152318cf5  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s5/verify/standing.json
+    5973384ff091ca29b066120049e66d3d01d365e9ae9da231bcef6eb9f1bed0be  ./pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s5/verify/verify-a.json
+2026-12-11T05:04:44Z start run-a-check3: node run_a_check3.js ../circ/controls-a out-a
+    B on side A's outputs (../circ/controls-a):
+    attempt-1/item1-E1 (XOR-2, match match-r1-4 r = 1/4):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+        B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+    attempt-1/item1-E1 (XOR-2, match match-r1-8 r = 1/8):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+        B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+    attempt-1/item1-E1 (XOR-2, match match-r15-32 r = 15/32):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+        B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+    attempt-1/item1-E1 (XOR-2, match match-r3-8 r = 3/8):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+        B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+    attempt-1/item1-E1 (XOR-2, match match-r7-16 r = 7/16):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+        B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+    attempt-1/item2-E1prime (XOR-2, match match-r3-8 r = 3/8):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH E1 [OK] {"i":2,"sign":"-"}; A class: MATCH; agree
+        B reasons: gate 1 restores y_2, negated: B accepted every gate-1 certificate
+    attempt-1/item3-AND-pair (XOR-2, match match-r1-8 r = 1/8):
+        B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: one-gate [OK] ; A class: ONE-GATE; agree
+        B reasons: the output gate reads no gate (no weight on h_1 is listed)
+        A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT
+    attempt-1/item4-E4-perm-L4 (PAR-4, match match-r3-8 r = 3/8):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH chain [OK] {"pi":[3,1,4,2],"signs":["+","+","+","+"]}; A class: MATCH; agree
+        B reasons: gate k equals parity of b_pi(1..1); parity of b_pi(1..2); parity of b_pi(1..3); parity of b_pi(1..4) on every ball: B accepted every certificate (gates 1..3 by A's gate queries, gate 4 by the robustness certificates)
+    attempt-1/item4b-E4-perm-neg (CHAIN-4, match match-r3-8 r = 3/8):
+        B standings: input REJECTED: structure: the export is not a circuit of CHAIN-4: CHAIN mask: gate 1 reads a raw input other than y_1; check 2 B NOT SHOWN / A fired (REFUTED at 1/2)
+        STANDING DISAGREEMENT: 1/8 B REFUSED (control) / A CERTIFIED | 1/4 B REFUSED (control) / A CERTIFIED | 3/8 B REFUSED (control) / A CERTIFIED | 7/16 B REFUSED (control) / A CERTIFIED | 15/32 B REFUSED (control) / A CERTIFIED | 1/2 B REFUSED (control) / A REFUTED
+        B class: NOT DECIDED [REJECT] ; A class: MATCH; CLASS DISAGREEMENT
+        B reasons: structure: the export is not a circuit of CHAIN-4: CHAIN mask: gate 1 reads a raw input other than y_1
+    attempt-1/item4b-E4-perm-neg [arm read as PAR-4 (A labels it CHAIN-4; its wiring is outside the CHAIN mask)] (PAR-4, match match-r3-8 r = 3/8):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH chain [OK] {"pi":[3,1,4,2],"signs":["-","+","+","+"]}; A class: MATCH; agree
+        B reasons: gate k equals not parity of b_pi(1..1); parity of b_pi(1..2); parity of b_pi(1..3); parity of b_pi(1..4) on every ball: B accepted every certificate (gates 1..3 by A's gate queries, gate 4 by the robustness certificates)
+    attempt-1/item5-planted-3gate (PAR-3, match match-r1-8 r = 1/8):
+        B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: robust, other structure [OK] ; A class: OTHER; agree
+        B reasons: the gates' vertex functions are not the parities of a growing chain of inputs (or their negations)
+    attempt-1/item6-restores-at-vertices (XOR-2, match match-r1-8 r = 1/8):
+        B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: NOT DECIDED [NOT DECIDED] ; A class: ONE-GATE; CLASS DISAGREEMENT
+        B reasons: candidate i = 1, sign +: gate 1 MISSING (no certificate for 1 ball(s), first (1,1))
+        A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT
+    attempt-1/item7-xor-copy (XOR-2, match match-r1-8 r = 1/8):
+        B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: robust, other structure [OK] ; A class: OTHER; agree
+        B reasons: gate 1 at the vertices is parity{1,2}: not a restoration of one input
+        A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 REFUTED ACCEPT, onegate-v=1 REFUTED ACCEPT
+    attempt-1/item8-rstar-open (XOR-2, match - r = 1/8):
+        B standings: input REJECTED: structure: the export is not a circuit of XOR-2: 1 units, the arm XOR-2 has 2 gates; check 2 B NOT SHOWN / A fired (REFUTED at 1/2)
+        STANDING DISAGREEMENT: 1/8 B REFUSED (control) / A CERTIFIED | 1/4 B REFUSED (control) / A REFUTED | 3/8 B REFUSED (control) / A REFUTED | 7/16 B REFUSED (control) / A REFUTED | 15/32 B REFUSED (control) / A REFUTED | 1/2 B REFUSED (control) / A REFUTED
+        B class: NOT DECIDED [REJECT] ; A class: null; no A class
+        B reasons: structure: the export is not a circuit of XOR-2: 1 units, the arm XOR-2 has 2 gates
+    attempt-2/item1-E1 (XOR-2, match match-r1-4 r = 1/4):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+        B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+    attempt-2/item1-E1 (XOR-2, match match-r1-8 r = 1/8):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+        B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+    attempt-2/item1-E1 (XOR-2, match match-r15-32 r = 15/32):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+        B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+    attempt-2/item1-E1 (XOR-2, match match-r3-8 r = 3/8):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+        B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+    attempt-2/item1-E1 (XOR-2, match match-r7-16 r = 7/16):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH E1 [OK] {"i":1,"sign":"+"}; A class: MATCH; agree
+        B reasons: gate 1 restores y_1: B accepted every gate-1 certificate
+    attempt-2/item2-E1prime (XOR-2, match match-r3-8 r = 3/8):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH E1 [OK] {"i":2,"sign":"-"}; A class: MATCH; agree
+        B reasons: gate 1 restores y_2, negated: B accepted every gate-1 certificate
+    attempt-2/item3-AND-pair (XOR-2, match match-r1-8 r = 1/8):
+        B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: one-gate [OK] ; A class: ONE-GATE; agree
+        B reasons: the output gate reads no gate (no weight on h_1 is listed)
+        A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT
+    attempt-2/item4-E4-perm-L4 (PAR-4, match match-r3-8 r = 3/8):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH chain [OK] {"pi":[3,1,4,2],"signs":["+","+","+","+"]}; A class: MATCH; agree
+        B reasons: gate k equals parity of b_pi(1..1); parity of b_pi(1..2); parity of b_pi(1..3); parity of b_pi(1..4) on every ball: B accepted every certificate (gates 1..3 by A's gate queries, gate 4 by the robustness certificates)
+    attempt-2/item4b-E4-perm-neg (CHAIN-4, match match-r3-8 r = 3/8):
+        B standings: input REJECTED: structure: the export is not a circuit of CHAIN-4: CHAIN mask: gate 1 reads a raw input other than y_1; check 2 B NOT SHOWN / A fired (REFUTED at 1/2)
+        STANDING DISAGREEMENT: 1/8 B REFUSED (control) / A CERTIFIED | 1/4 B REFUSED (control) / A CERTIFIED | 3/8 B REFUSED (control) / A CERTIFIED | 7/16 B REFUSED (control) / A CERTIFIED | 15/32 B REFUSED (control) / A CERTIFIED | 1/2 B REFUSED (control) / A REFUTED
+        B class: NOT DECIDED [REJECT] ; A class: MATCH; CLASS DISAGREEMENT
+        B reasons: structure: the export is not a circuit of CHAIN-4: CHAIN mask: gate 1 reads a raw input other than y_1
+    attempt-2/item4b-E4-perm-neg [arm read as PAR-4 (A labels it CHAIN-4; its wiring is outside the CHAIN mask)] (PAR-4, match match-r3-8 r = 3/8):
+        B standings: 1/8 CERTIFIED; 1/4 CERTIFIED; 3/8 CERTIFIED; 7/16 CERTIFIED; 15/32 CERTIFIED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: MATCH chain [OK] {"pi":[3,1,4,2],"signs":["-","+","+","+"]}; A class: MATCH; agree
+        B reasons: gate k equals not parity of b_pi(1..1); parity of b_pi(1..2); parity of b_pi(1..3); parity of b_pi(1..4) on every ball: B accepted every certificate (gates 1..3 by A's gate queries, gate 4 by the robustness certificates)
+    attempt-2/item5-planted-3gate (PAR-3, match match-r1-8 r = 1/8):
+        B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: robust, other structure [OK] ; A class: OTHER; agree
+        B reasons: the gates' vertex functions are not the parities of a growing chain of inputs (or their negations)
+    attempt-2/item6-restores-at-vertices (XOR-2, match match-r1-8 r = 1/8):
+        B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: NOT DECIDED [NOT DECIDED] ; A class: ONE-GATE; CLASS DISAGREEMENT
+        B reasons: candidate i = 1, sign +: gate 1 MISSING (no certificate for 1 ball(s), first (1,1))
+        A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 CERTIFIED ACCEPT
+    attempt-2/item7-xor-copy (XOR-2, match match-r1-8 r = 1/8):
+        B standings: 1/8 CERTIFIED; 1/4 REFUTED; 3/8 REFUTED; 7/16 REFUTED; 15/32 REFUTED; 1/2 REFUTED; check 2 B PASS / A fired (REFUTED at 1/2)
+        B class: robust, other structure [OK] ; A class: OTHER; agree
+        B reasons: gate 1 at the vertices is parity{1,2}: not a restoration of one input
+        A's unmapped items, frozen checkCase: onegate-v=0 CERTIFIED ACCEPT, onegate-v=0 REFUTED ACCEPT, onegate-v=1 REFUTED ACCEPT
+    attempt-2/item8-rstar-open (XOR-2, match - r = 1/8):
+        B standings: input REJECTED: structure: the export is not a circuit of XOR-2: 1 units, the arm XOR-2 has 2 gates; check 2 B NOT SHOWN / A fired (REFUTED at 1/2)
+        STANDING DISAGREEMENT: 1/8 B REFUSED (control) / A CERTIFIED | 1/4 B REFUSED (control) / A REFUTED | 3/8 B REFUSED (control) / A REFUTED | 7/16 B REFUSED (control) / A REFUTED | 15/32 B REFUSED (control) / A REFUTED | 1/2 B REFUSED (control) / A REFUTED
+        B class: NOT DECIDED [REJECT] ; A class: null; no A class
+        B reasons: structure: the export is not a circuit of XOR-2: 1 units, the arm XOR-2 has 2 gates
+    bundle attempt-1/red-tampered-match: {"REJECT":1,"ACCEPT":3} HAND-item1-E1|trunc-k=0|r=3/8|b=00: root_bounds[0] = [-7/8, 7/8] differs from B's [-7/8, -1/8]
+    bundle attempt-2/red-tampered-match: {"REJECT":1,"ACCEPT":3} HAND-item1-E1|trunc-k=0|r=3/8|b=00: root_bounds[0] = [-7/8, 7/8] differs from B's [-7/8, -1/8]
+    bundle check4-dev-1: {"ACCEPT":4} 
+    cell pipeline-dev-1/attempt-1: B R = 2, A R = 2; B M = 2, A M = 2; B reading REFUSED (control); B CI 0.052744 to 0.853368, A CI 0.0527 to 0.8534
+        XOR-2_s1: B CERTIFIED / A CERTIFIED; B class MATCH E1 [OK] / A MATCH
+        XOR-2_s2: B CERTIFIED / A CERTIFIED; B class MATCH E1 [OK] / A MATCH
+        XOR-2_s3: B REFUTED / A REFUTED; B class NOT DECIDED [NOT DECIDED] / A not decided (standing at 3/8 is REFUTED) :: the circuit is REFUTED at 3/8; the match is decided only for CERTIFIED circuits
+        XOR-2_s4: B REFUTED / A REFUTED; B class NOT DECIDED [NOT DECIDED] / A not decided (standing at 3/8 is REFUTED) :: the circuit is REFUTED at 3/8; the match is decided only for CERTIFIED circuits
+        XOR-2_s5: B REFUSED (control) / A REFUSED (data); B class NOT DECIDED [REJECT] / A not decided (standing at 3/8 is REFUSED (data)) :: robustness: no certificate supplied at radius 3/8, and no smaller radius is REFUTED
+    cell pipeline-dev-2/attempt-1: B R = 2, A R = 2; B M = 2, A M = 2; B reading REFUSED (control); B CI 0.052744 to 0.853368, A CI 0.0527 to 0.8534
+        XOR-2_s1: B CERTIFIED / A CERTIFIED; B class MATCH E1 [OK] / A MATCH
+        XOR-2_s2: B CERTIFIED / A CERTIFIED; B class MATCH E1 [OK] / A MATCH
+        XOR-2_s3: B REFUTED / A REFUTED; B class NOT DECIDED [NOT DECIDED] / A not decided (standing at 3/8 is REFUTED) :: the circuit is REFUTED at 3/8; the match is decided only for CERTIFIED circuits
+        XOR-2_s4: B REFUTED / A REFUTED; B class NOT DECIDED [NOT DECIDED] / A not decided (standing at 3/8 is REFUTED) :: the circuit is REFUTED at 3/8; the match is decided only for CERTIFIED circuits
+        XOR-2_s5: B REFUSED (control) / A REFUSED (data); B class NOT DECIDED [REJECT] / A not decided (standing at 3/8 is REFUSED (data)) :: robustness: no certificate supplied at radius 3/8, and no smaller radius is REFUTED
+    adapter: export bytes identical 26 of 26; red control (one byte changed): fired, every radius REFUSED (control)
+    run_a_check3: 28 rows, 6 with a disagreement, 3 bundles, 2 cells, 0 error(s); exit 0
+2026-12-11T05:04:44Z end run-a-check3: exit 0 (as required)
+2026-12-11T05:04:44Z sha256 of the outputs:
+    b9376b0fb27689c5162bfb59c7dbae87a3b58148e267599d339bddb10eef96b4  ./adapter-checks.json
+    20bbf5a42fffaa2b9f25595628d8ee31ed07f7fe5c23b0687cf329a2fbfb0902  ./bundles.jsonl
+    65b0afd9c80dc70a70f0d451ae4a9dcb886b12dee2067026be9d770475f65c7c  ./cells.jsonl
+    5793994016ceb90cef613d9babb22357864652d32bbfd60d2fe939a5b9d19b0a  ./decision-files-fixed.stdout
+    8605d4548d076ebbcb14a29302b16513efbd981c5bf2dbbfab41a370259cfffc  ./frozen.stdout
+    7ed8542c2b818dea533bd88d2c68113dfa02ed6b2e219ff51a680983532267d0  ./inputs/adapter-red-changed-byte.json
+    44cf5c806d651fbb246e23a1057217a9f17ffebb935bba959dd49c888d42236d  ./inputs/attempt-1--item1-E1--match-r1-4.json
+    ed3138de9e0eb1d4c97bd01dab36254a1684a831e3dcf7b546ea14a0ac5a7c10  ./inputs/attempt-1--item1-E1--match-r1-8.json
+    18b2a63736f3efeb695bafe3d28c3cc26328cc8b9c9da9acae5aa3fb36ea6327  ./inputs/attempt-1--item1-E1--match-r15-32.json
+    44c6f3a6ec4801875beabca37720092ec7b7825620d3f89f1fa407d334b05508  ./inputs/attempt-1--item1-E1--match-r3-8.json
+    d4d55a893c11124840b4518371ebb3255b714c25d2911cc7ac2e071c08d1f8f6  ./inputs/attempt-1--item1-E1--match-r7-16.json
+    0c9b83c5c239706b0ea1a00a938beb7ac3774f196e1a718a40cce446bb3e5f07  ./inputs/attempt-1--item1-E1--standing.json
+    8671d9cd102dae98c8a4895602ae10891e7de467a0c5e8c75705d26bff2514d2  ./inputs/attempt-1--item2-E1prime--match-r3-8.json
+    db640ebaaa678b886dc504e579e56ae2b0049323cbf5fc24ff885e8d3bfc0d1c  ./inputs/attempt-1--item2-E1prime--standing.json
+    2655ba0416de7726f47fdbd01dbcf1fa16e6f6358ef1cb8cdd7c7cb1a1343ab3  ./inputs/attempt-1--item3-AND-pair--match-r1-8.json
+    aff46f7a2441432f6b6ff85238633061786901f10bfa6a24b319f86b6783ea8a  ./inputs/attempt-1--item3-AND-pair--standing.json
+    c6f14c45b14a66ba65453696fdafc6fa93eb5c8959118c08d3d1a9cc02d37c9f  ./inputs/attempt-1--item4-E4-perm-L4--match-r3-8.json
+    740d0f693d531e0e7cc79df3dd96e83b748354f5b47b1a1f1d6e191cca9c9476  ./inputs/attempt-1--item4-E4-perm-L4--standing.json
+    0b1e84d30586156b30f64b54e9129fcca835a041d8abbab3b9dc97aeb33ce294  ./inputs/attempt-1--item4b-E4-perm-neg--match-r3-8--as-PAR-4.json
+    4097c00880900725d6fd311a23b9daf5ba858009db7b0979b01f156b6c04d8aa  ./inputs/attempt-1--item4b-E4-perm-neg--match-r3-8.json
+    b9eb6ab85670a6da4a51277fe04c4a257b07eb6cbd7cd867ba03dc1c26cabacf  ./inputs/attempt-1--item4b-E4-perm-neg--standing--as-PAR-4.json
+    6d95caf779f09c5960967d60ab27143e859157bfe90d72502e3e06ed4d7c7d13  ./inputs/attempt-1--item4b-E4-perm-neg--standing.json
+    906294ab14e6288faf706a9903ed3a90b074bdda245e26573f4fd8c30519f650  ./inputs/attempt-1--item5-planted-3gate--match-r1-8.json
+    99cf272ad5008a4d9edf29a628832936a0ec92e6293490a5ea17fdc3cddee585  ./inputs/attempt-1--item5-planted-3gate--standing.json
+    7d400efeabf698ffddddfaf6bb3b578b8f1b9e88885ee482693ddfebecbb01a1  ./inputs/attempt-1--item6-restores-at-vertices--match-r1-8.json
+    89d3874b62bcdbea84c616da827cd09a55f341682ddb651d367267ab2e6af334  ./inputs/attempt-1--item6-restores-at-vertices--standing.json
+    0ed21964c6a0f202d9df9c9020efd28a3d5fbb5211396333765c698608d47e84  ./inputs/attempt-1--item7-xor-copy--match-r1-8.json
+    b5de02eca4365505abb7e7db76f3880cacaeb4f2daf8c7fad86312e5dd77faaf  ./inputs/attempt-1--item7-xor-copy--standing.json
+    8d8198bf44f9bde9814e41b77cd224eae509718f34b7cf85e626fe337a08901a  ./inputs/attempt-1--item8-rstar-open--nomatch.json
+    8d8198bf44f9bde9814e41b77cd224eae509718f34b7cf85e626fe337a08901a  ./inputs/attempt-1--item8-rstar-open--standing.json
+    57f9485ef79f54f588228ba889e76e7183512e7bab9ec341d77763dd4c062e77  ./inputs/attempt-2--item1-E1--match-r1-4.json
+    5b140f25a441657ded26ee7c129955b9f3ee6410a88729056886bb484b3c0260  ./inputs/attempt-2--item1-E1--match-r1-8.json
+    183dd8e01a4cdc72a6d5d1756147f4121a93fd4ace333835e6bb66b1d47d7b46  ./inputs/attempt-2--item1-E1--match-r15-32.json
+    b337725d5565de09bfe88a7866d0c1c814afef6dcc2699866ad52d0a96968b06  ./inputs/attempt-2--item1-E1--match-r3-8.json
+    0cd33143f47f19d806931b84b4c39b07abcf195c869632f0953d2d3593a3b507  ./inputs/attempt-2--item1-E1--match-r7-16.json
+    00befc77deac357085d887a824800793c272b730e6fcecfdf92efd79f0b1de98  ./inputs/attempt-2--item1-E1--standing.json
+    b88529ae432e5a38f792e0a8c3249e6be79966b133d3c5fdaef377630e9afb23  ./inputs/attempt-2--item2-E1prime--match-r3-8.json
+    5b4241e595f2e71c6779604ed9c6eeaa235ff05b33ac22cbce86fab75bbcac97  ./inputs/attempt-2--item2-E1prime--standing.json
+    30480679bba944e1d8bd8edb6707808686f21fa7fd1c5c96cbc71e117f93eb23  ./inputs/attempt-2--item3-AND-pair--match-r1-8.json
+    bd6e436a3094a52ab4d90d131679c2cdc41490a00dcc2f49a8d074e0197823bb  ./inputs/attempt-2--item3-AND-pair--standing.json
+    7cc8ae13142cfbea4921dce50e54eb75b02843599ed062197bddd655f08e42dd  ./inputs/attempt-2--item4-E4-perm-L4--match-r3-8.json
+    730c3f659df65015a59e5118c73a46e6064318d926a597acf5f16b1e84ecbb22  ./inputs/attempt-2--item4-E4-perm-L4--standing.json
+    83996d5dfc33dd757cbb881cbab31d366f5031b5a2136e0ad21109971aa36335  ./inputs/attempt-2--item4b-E4-perm-neg--match-r3-8--as-PAR-4.json
+    f4fb0789c496d74c1b3375314a2cf63f8d9184a440c710c7e12ff16797847fc8  ./inputs/attempt-2--item4b-E4-perm-neg--match-r3-8.json
+    2ab8c660135b8f1160f26cd74dd89c7e13f2aa3e4e3f99f37f37b6eef1119a13  ./inputs/attempt-2--item4b-E4-perm-neg--standing--as-PAR-4.json
+    2198433f6c34e03d8c2ee2a81f039d8ea83976f7c8fa2ed695ed45e122e26014  ./inputs/attempt-2--item4b-E4-perm-neg--standing.json
+    e8b8d53488b00f536f50f34e6b7b2fd41ad876c6734b0e28a9d2a1ea6de527af  ./inputs/attempt-2--item5-planted-3gate--match-r1-8.json
+    9c0b2e6ac23cf6b8e637afbb96549dee56353ea9104e73851ceadcc617c91e92  ./inputs/attempt-2--item5-planted-3gate--standing.json
+    712d17e24d33001e1f8a046c083cc96f59baef5e7724ea0e53f39cf412add990  ./inputs/attempt-2--item6-restores-at-vertices--match-r1-8.json
+    a1879f82968fb698d0e9e5fea2c70032bf140f73d0550691aac745e352060159  ./inputs/attempt-2--item6-restores-at-vertices--standing.json
+    823351e57d56db795d1299e8609cea7968af5027f0c266f58133ff7352c8dc3a  ./inputs/attempt-2--item7-xor-copy--match-r1-8.json
+    a718b35e1bd510b6d827d09209c8e90db736c501e98dc71e9c120539801fe9d1  ./inputs/attempt-2--item7-xor-copy--standing.json
+    4d10f60b1084c08550b1779c57e36ec9115ecd1bbd950ac02e2c10c67fc778e4  ./inputs/attempt-2--item8-rstar-open--nomatch.json
+    4d10f60b1084c08550b1779c57e36ec9115ecd1bbd950ac02e2c10c67fc778e4  ./inputs/attempt-2--item8-rstar-open--standing.json
+    5c19d17451fd452c5a5ee02d5761baa198a26702c3a786bb1ed67157d2f85c3b  ./inputs/pipeline-dev-1--attempt-1--XOR-2_s1.json
+    027c7edbabf46ca65c0029e57b7be0425d2567dff5afe566fb7dd50e8d6f8ead  ./inputs/pipeline-dev-1--attempt-1--XOR-2_s2.json
+    babf33f2145863eebe5ea91e38e4ecf73f6ed8a4ca5f4d97f73902b4e2f83a8f  ./inputs/pipeline-dev-1--attempt-1--XOR-2_s3.json
+    ff3cb3272bd813374a73068a04c359b770df7b3dda772258e62c4ee730a6a7ff  ./inputs/pipeline-dev-1--attempt-1--XOR-2_s4.json
+    92c660bc3e04228c1f7ca63d1e073eb362b4741ff4fecb1a4d62d05ae38426ab  ./inputs/pipeline-dev-1--attempt-1--XOR-2_s5.json
+    71d37d9a1827d964fa63784db6f735aad574b2f5b2b11173ced8c9ba3b942a24  ./inputs/pipeline-dev-2--attempt-1--XOR-2_s1.json
+    acd7771f50b4ea7586cc60cf3142d75950d87d08c29fe8f56bf974143dc06468  ./inputs/pipeline-dev-2--attempt-1--XOR-2_s2.json
+    c85e2b1de69461b172e498aa1b31be5da87ae1da2d488de92c21770351c52e1b  ./inputs/pipeline-dev-2--attempt-1--XOR-2_s3.json
+    37cab1054ef62dabe2075601f63bc341dbe06d14317afedd744b6f952c4f1a1d  ./inputs/pipeline-dev-2--attempt-1--XOR-2_s4.json
+    a22bc3b06935b641f18a0ce84ac7d3dd2a5bcfbc610a7f42749fab30a2b8ff7d  ./inputs/pipeline-dev-2--attempt-1--XOR-2_s5.json
+    16a1ca7405781984bc045f8dc51f5e5ad1aa3837cd55dc4ceb8d147ce66f8d96  ./items.jsonl
+    9e442c1a4b405bc91530d29ab22bfbb3f155d92b2f2ebb22d059ada35469d4ca  ./run-a-check3.stdout
+2026-12-11T05:04:44Z run-a.sh: every step exited as required: exit 0
