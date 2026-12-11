@@ -243,4 +243,75 @@ As in DEV-PROTOCOL-R2 section 11.
 
 ## Amendments
 
-None.
+### Amendment 1 (2026-12-11T15:08:51Z, before any confirmation fit): the confirmation's processes run on pods, and each seed's primary is timed on its own pod
+
+- **Why.** The operator's word on 2026-12-11, answering the question this seal left open (the Mac's estimate was about
+  17.5 h, 19.5 h if every query is capped): "Speedup with pods". Written by Claude (the AI model) and committed before
+  the first confirmation fit.
+- **What had been seen.** Nothing of the confirmation: no network has been trained on a confirmation seed and no trained
+  network has read a test image. Since the seal, two outcome-blind steps, both kept:
+  - *Preflight* (confirm/amend-1/preflight/, compare.py and summary.json; 14:28Z to 14:56Z). The pilot's 60 P3 smoke
+    queries (the six pilot networks, validation images, all seen before the seal) re-run by the frozen verifier A on
+    three 4-vCPU pods, one process at a time, against the Mac's P3 results:
+    - cpu5c in EU-RO-1, an AMD Ryzen Threadripper 7960X: all 60 verdicts equal to the Mac's; on the queries both
+      decided, CPU time 0.74 to 0.97 of the Mac's for H-BAND (median 0.86) and 0.98 to 1.02 for RELU; per-seed ρ 0.805,
+      0.855, 0.752 against the Mac's 0.808, 0.855, 0.749.
+    - cpu5c in EUR-IS-1, an AMD EPYC 4564P: 59 of 60 equal (one RELU query capped that the Mac decided); ρ 0.796,
+      0.856, 0.745.
+    - cpu3c, an AMD EPYC 7702P: 55 of 60 equal; decided queries took 1.5 to 2.3 times the Mac's CPU.
+    - The three pods were set up by an earlier draft of pod_setup.sh with the same two pinned downloads.
+    - No host showed steal time. The host was chosen from these numbers: every timing pod is a cpu5c pod whose CPU
+      reports "AMD Ryzen Threadripper 7960X 24-Cores"; a pod with another CPU is deleted and replaced before any job
+      (fanout.py refuses it).
+  - *Dry run* of the fan-out runner (confirm/out/dry-3, kept on the Mac like dry-1 and dry-2: UNTRAINED networks, synthetic inputs, the dry seeds 9001 and
+    9002, the three preflight pods), after an outside red-team read of the draft (GPT-6.2 Astra, OpenAI, through the
+    Codex CLI; its report is kept in the session notes). Its findings that changed the runner before the dry run: one
+    pod daemon held by a lock with a heartbeat handshake (the first draft could fail to start it); nothing copied from
+    a timing pod until both its passes end; every file copied home checked against a sha256 list made on the pod; a
+    product missing after exit 0 stops the run; the guard anchored on this seal's commit and bytes, the sealed text
+    unchanged up to "## Amendments", and no other lane file changed between the seal and this amendment; the pod's
+    Python, flint, Node and code/rv/FROZEN.json checked on the pod before any job; a resumed attempt bound to its pods.
+- **What changes.**
+  1. *Where the primary is timed.* "Budget" said "timed on this Mac only", and DEV-PROTOCOL-R2 section 4.5 "one Apple
+     M2 Mac". Now each confirmation seed's primary queries run on that seed's own pod (seed i of seeds-confirm.json on
+     timing pod i), pass 1 and then pass 2 in a new process, one process at a time on one thread; nothing else runs a
+     job on that pod. The reason DEV-PROTOCOL-R2 section 11 gave for the Mac ("a ratio of CPU times from two machines
+     would not be one measurement") still holds: each ρ_s is the ratio of two arms timed on one machine, alternating per
+     image. Each seed's pod id and CPU model are recorded with its rows.
+  2. *Order.* The sealed runner ran pass 1 of every seed, then pass 2 of every seed. Now each seed runs its pass 1 and
+     then its pass 2 on its own pod, so one seed's pass 2 can run while another seed's pass 1 is still running on
+     another pod.
+  3. *Where the exact, untimed work runs.* A's and B's exact accuracies on the 10,000 test images run on one work pod
+     (cpu5c, 32 vCPU), several at once; their outputs are exact and do not depend on the machine. The secondary cells
+     run there too, after the selection, beside the secondary accuracies. Their times were descriptive and stay
+     descriptive; a capped secondary query can differ from what the Mac would have decided.
+  4. *What stays on the Mac.* The guard, training (torch, pilot/PINS.json), the freeze, latency, the selection, checker
+     B on every pass-1 certificate (T1), the summary and both rule implementations, the red controls, the provisional
+     readings, and B on the secondary certificates.
+  5. *The runner.* confirm/amend-1/fanout.py imports the sealed runner and calls its pipeline() for every stage. It
+     swaps one function, run_rusage, and only for four kinds of child (_pass, _acc_a, forward-images.js, _secondary):
+     for those it returns the exit status, child CPU ns and wall ns of the same argv run on a pod by podjob.py (os.wait4,
+     as run_rusage reads them) and moves the files that child wrote into place. The argv is byte-identical: each pod
+     holds the repository at the Mac's path (a symlink) and verifier A's interpreter at the Mac's venv path (a symlink).
+     confirm/inputs.sha256 and code/rv/FROZEN.json are checked on every pod before any job. A missing pod result stops
+     the run; nothing falls back to the Mac. The amendment's own files are pinned in confirm/amend-1/inputs.sha256.
+  6. *The pod software*, every download pinned by sha256 in confirm/amend-1/pod_setup.sh: Python 3.12.3 (the image's;
+     the Mac's is 3.12.13), python-flint 0.9.0 as its manylinux x86_64 wheel (the Mac has the macOS arm64 wheel of the
+     same release), Node v24.14.1 linux-x64 (the Mac's version). No torch on a pod: nothing is trained there.
+- **What does not change.** The primary claim, V+, V−, K = 50, ε = 1/255, C = 30 s, τ (the certificate's
+  stats.cpu_ns), the alternation, T1 to T3, the verdict rules, the red controls, both deciders and both rule
+  implementations, the seeds, the orders, the data, the training contract and every frozen file.
+- **What this can move, stated before the run.** A pod's speed enters both arms of its seed, and it enters the cap: a
+  slower machine caps more queries, in both arms but not equally (a query just under the cap on one machine is charged
+  C on a slower one), so a ρ_s near 1/2 or 2 could fall on the other side, and a query's verdict can differ from the
+  Mac's. The preflight's 7960X matched the Mac on all 60 pilot queries and on ρ to within 0.004, which bounds this on
+  the pilot's queries only. The reading is of this matrix, on these pods. The ten seeds run on ten hosts, so a fault
+  of one host touches one seed; hosts of one model in one data centre can still share a bias, as the one Mac would
+  have. T2 compares two passes on the same pod; variation between hosts is measured only by the preflight and is
+  reported, not used. The level 11/1024 assumes the seeds' outcomes independent under the null, as the sealed design
+  did.
+- **Budget.** Within the US$25 ceiling, of which nothing had been spent on round 2 or the circuits experiment before
+  this session. The preflight used three 4-vCPU pods for about 40 minutes each (about US$0.27). The run: ten 4-vCPU
+  timing pods (US$0.14 per hour each) and one 32-vCPU work pod (US$1.12 per hour), about 4 h, about US$10. A run that
+  would pass US$20 is stopped and reported. The pods are listed before the launch and after any failure, and each is
+  deleted once its files are home and checked.

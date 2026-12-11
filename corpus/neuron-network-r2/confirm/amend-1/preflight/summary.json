@@ -1,0 +1,145 @@
+{
+ "c3": {
+  "arms": {
+   "H-BAND": {
+    "cpu_ratio_pod_over_mac": {
+     "max": 1.917,
+     "median": 1.75,
+     "min": 1.547,
+     "n": 6
+    },
+    "decided_mac": 8,
+    "decided_pod": 6
+   },
+   "RELU": {
+    "cpu_ratio_pod_over_mac": {
+     "max": 2.254,
+     "median": 2.254,
+     "min": 2.254,
+     "n": 1
+    },
+    "decided_mac": 4,
+    "decided_pod": 1
+   }
+  },
+  "cpu_model": [
+   "AMD EPYC 7702P 64-Core Processor"
+  ],
+  "pod": "zopdmb2iz81pve",
+  "queries": 60,
+  "rho": {
+   "1101": {
+    "mac": 0.8084,
+    "pod": 0.9002
+   },
+   "1202": {
+    "mac": 0.8554,
+    "pod": 0.8166
+   },
+   "1303": {
+    "mac": 0.7488,
+    "pod": 0.7006
+   }
+  },
+  "steal_jiffies": 0,
+  "verdict_differs": [
+   "s1101-H-BAND-v30778",
+   "s1101-H-BAND-v12756",
+   "s1303-RELU-v55891",
+   "s1303-RELU-v45610",
+   "s1303-RELU-v35116"
+  ]
+ },
+ "is": {
+  "arms": {
+   "H-BAND": {
+    "cpu_ratio_pod_over_mac": {
+     "max": 0.889,
+     "median": 0.814,
+     "min": 0.691,
+     "n": 8
+    },
+    "decided_mac": 8,
+    "decided_pod": 8
+   },
+   "RELU": {
+    "cpu_ratio_pod_over_mac": {
+     "max": 0.981,
+     "median": 0.97,
+     "min": 0.933,
+     "n": 3
+    },
+    "decided_mac": 4,
+    "decided_pod": 3
+   }
+  },
+  "cpu_model": [
+   "AMD EPYC 4564P 16-Core Processor"
+  ],
+  "pod": "pgfv5d9tmqlytd",
+  "queries": 60,
+  "rho": {
+   "1101": {
+    "mac": 0.8084,
+    "pod": 0.7955
+   },
+   "1202": {
+    "mac": 0.8554,
+    "pod": 0.8563
+   },
+   "1303": {
+    "mac": 0.7488,
+    "pod": 0.7448
+   }
+  },
+  "steal_jiffies": 0,
+  "verdict_differs": [
+   "s1303-RELU-v55891"
+  ]
+ },
+ "ro": {
+  "arms": {
+   "H-BAND": {
+    "cpu_ratio_pod_over_mac": {
+     "max": 0.971,
+     "median": 0.858,
+     "min": 0.741,
+     "n": 8
+    },
+    "decided_mac": 8,
+    "decided_pod": 8
+   },
+   "RELU": {
+    "cpu_ratio_pod_over_mac": {
+     "max": 1.015,
+     "median": 0.985,
+     "min": 0.98,
+     "n": 4
+    },
+    "decided_mac": 4,
+    "decided_pod": 4
+   }
+  },
+  "cpu_model": [
+   "AMD Ryzen Threadripper 7960X 24-Cores"
+  ],
+  "pod": "rmgeyg2zoirhou",
+  "queries": 60,
+  "rho": {
+   "1101": {
+    "mac": 0.8084,
+    "pod": 0.8047
+   },
+   "1202": {
+    "mac": 0.8554,
+    "pod": 0.8548
+   },
+   "1303": {
+    "mac": 0.7488,
+    "pod": 0.752
+   }
+  },
+  "steal_jiffies": 0,
+  "verdict_differs": []
+ }
+}
