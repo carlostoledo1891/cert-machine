@@ -1,0 +1,488 @@
+{
+ "format": "cert-machine lane record 3",
+ "what": "The primary claim of corpus/neuron-network/PREREG-NET.md (sealed 2026-12-10T23:50:09Z), networks of the hard dendritic unit against fair controls on the Boolean suite: on the mixed 8-bit function at width 16, H-BAND against H-STEP, E+ (d_s >= 4 on at least 9 of 10 seeds) and E- (d_s <= -4 on at least 9 of 10), each its own verdict (D6). This record reads the confirmation runner's attempt 1 (540 fits, certificates by the sealed evaluators A and B, eleven red controls) and the second count the PREREG requires, one reader each (method A the runner's outputs, in Python; method B the second count, in Node.js), and runs neither the training, the runner nor the second count. The secondary cells (every other task, width and pair) are descriptive only and carry no verdict here",
+ "laneId": "neuron-network-2026-12",
+ "route": "recheck",
+ "plan": {
+  "file": "corpus/neuron-network/lane.plan.json",
+  "sha256": "604f843ff6e46e8ab5ac1a22c79bc0d17747d2606be5471290c85059fb027b1f",
+  "format": "cert-machine lane plan 2",
+  "sealed": {
+   "file": "corpus/neuron-network/PREREG-NET.md",
+   "registered": "2026-12-10T23:50:09Z"
+  },
+  "revisions": 1,
+  "asSealed": "revision 1 is the plan as sealed, and its outcome is printed first",
+  "outcomesPrinted": null
+ },
+ "attempt": {
+  "started": "2026-12-11T00:14:01.723Z",
+  "finished": "2026-12-11T00:14:02.147Z",
+  "earlier": [],
+  "methods": {
+   "A": {
+    "receipt": {
+     "method": "A",
+     "argv": [
+      "python3",
+      "-I",
+      "instruments/neuron-network/read_a.py"
+     ],
+     "capSeconds": 120,
+     "ended": "finished",
+     "outputSha256": "282477ddbba2d4c7d974ae9c5ac0b7a1c5641444395de033f3228100ec3d68f8",
+     "receiptSha256": "4911ace7ff09eaf11e937615d3901b9516a04dae96f22fe4ca55af42750bc9d0"
+    },
+    "seconds": 0.293,
+    "code": [
+     "instruments/neuron-network/read_a.py"
+    ],
+    "exposure": "read_a.py was written on 2026-12-11 by Claude (the AI model), after the runner and the second count had reported, in the session that wrote this plan, apart from read_b.mjs, with which it shares no code. It reads the runner's outputs (corpus/neuron-network/confirm-out/attempt-1, copied unchanged from the run's folder in notes/), the sealed inputs against confirm/inputs.sha256, and of the second count only its list of controls; it decides nothing. The decisions are the sealed evaluators' (eval_a.py, eval_b.py, sealed in 608e32c0) through two wrappers (exact_net_a.py, exact_net_b.py), all four written by one writer, the lane's agent, along two code paths (the gap PREREG-NET states under Deciders); the runner applied the rule twice (count, order statistic) and this reader applies it a third time by counting"
+   },
+   "B": {
+    "receipt": {
+     "method": "B",
+     "argv": [
+      "node",
+      "instruments/neuron-network/read_b.mjs"
+     ],
+     "capSeconds": 120,
+     "ended": "finished",
+     "outputSha256": "a4c47e2c6b8dd4f7bcce657f33cc418c34417fa71a50a3994a061478de7584bd",
+     "receiptSha256": "5e0845883cafdc585528cefc8f781b92b4d66f8510a8dbc280a87d679e47cebe"
+    },
+    "seconds": 0.106,
+    "code": [
+     "instruments/neuron-network/read_b.mjs"
+    ],
+    "exposure": "read_b.mjs was written on 2026-12-11 by the same author in the same session, in Node.js, apart from read_a.py, with which it shares no code. It reads the second count's out.json (corpus/neuron-network/second-count, copied unchanged from notes/), frozen.json, the 20 primary exports, the sealed seeds and partitions, and of the runner's outputs only controls.json; it decides nothing. The decision is the second count's: second_count.py, standard library and exact fractions, written after the run by a fresh Claude agent (model opus) from PREREG-NET.md, DEV-PROTOCOL.md (the model and metric rows), PREREG-2.md (G), tasks.py, tasks.json, the seeds, the partitions, frozen.json and the 20 primary exports; per its README it did not open run_confirm.py, the wrappers, the evaluators or the runner's outputs, and read one line of make_files.py for the truth table's serialization. That separation is its own report, not measured here. This reader applies the rule by the 9th order statistic"
+   }
+  }
+ },
+ "outcomes": [
+  {
+   "revision": 1,
+   "standing": "as sealed (2026-12-10T23:50:09Z, commit d5d85ab9): PREREG-NET has no amendment",
+   "plan": {
+    "file": "corpus/neuron-network/lane.plan.json",
+    "sha256": "604f843ff6e46e8ab5ac1a22c79bc0d17747d2606be5471290c85059fb027b1f"
+   },
+   "amendments": [],
+   "items": [
+    {
+     "id": "E-plus",
+     "required": true,
+     "statement": {
+      "text": "E+ (the primary, PREREG-NET): d_s >= 4 for at least 9 of the 10 seeds, where c_s(M) is the number of the 64 test rows of the mixed 8-bit function ((x1 xor x2) and (x3 or x4)) xor ((x5 and x6) or (x7 and x8)) (the seed's test partition in confirm/partitions-confirm.json) classified correctly by the frozen exact network n -> 16 -> 16 -> 1 of model M trained at seed s (the export's float32 values read as exact rationals; class 1 iff the logit is > 0, a logit of exactly 0 wrong), and d_s = c_s(H-BAND) - c_s(H-STEP), over the 10 seeds of confirm/seeds-confirm.json. Decided as: method A reads the confirmation runner's attempt 1 (corpus/neuron-network/confirm-out/attempt-1), where c_s is the test count of the certificate of each fit by the sealed evaluators A and B (eval_a.py, eval_b.py through the wrappers exact_net_a.py and exact_net_b.py), taken only when the two give the same count, the fit's export reproduced the trained classes (fidelity) and the fit log and every export hash to frozen.json, written before any certificate; method B reads the second count (corpus/neuron-network/second-count/out.json), a program written apart by a fresh agent from the PREREG and the frozen exports, taken only when it is the pinned program's output and read the frozen exports and the sealed partitions. The two methods must agree on every c_s and d_s (the PREREG's condition for the primary's verdict to stand); method A applies the rule by counting seeds, method B by the 9th order statistic. CERTIFIED when both decide the statement true, REFUTED when both decide it false (PREREG-NET, Verdicts); when neither E+ nor E- holds the PREREG reports the effect as inconclusive, a reading printed beside the verdicts, not a verdict.",
+      "source": {
+       "file": "corpus/neuron-network/PREREG-NET.md",
+       "where": "## Primary effect and decision rule (PROGRAM.md 8.3), FIXED before the pilot; ## Deciders, The second count; ## Verdicts"
+      },
+      "sha256": "216b1dc79af21162392a8ced2297bafa4d7048e4235efaabb9bd01e00df257ef"
+     },
+     "policySha256": "10c8a638678344aa46fe94393cb95ca1363f703a51213f191691c5072cd6e247",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "REFUTED",
+     "rule": 9,
+     "witness": {
+      "/primary/plus/count": 4,
+      "/primary/d": [
+       10,
+       -4,
+       3,
+       5,
+       -4,
+       4,
+       9,
+       -5,
+       -2,
+       -2
+      ]
+     },
+     "decided": {
+      "/primary/seeds": [
+       "1052816009",
+       "607246484",
+       "1446732536",
+       "1180559129",
+       "1359005619",
+       "990097241",
+       "46340769",
+       "1100744620",
+       "1560851515",
+       "712148676"
+      ],
+      "/primary/c": {
+       "46340769": {
+        "H-BAND": 46,
+        "H-STEP": 37
+       },
+       "607246484": {
+        "H-BAND": 45,
+        "H-STEP": 49
+       },
+       "712148676": {
+        "H-BAND": 40,
+        "H-STEP": 42
+       },
+       "990097241": {
+        "H-BAND": 41,
+        "H-STEP": 37
+       },
+       "1052816009": {
+        "H-BAND": 49,
+        "H-STEP": 39
+       },
+       "1100744620": {
+        "H-BAND": 48,
+        "H-STEP": 53
+       },
+       "1180559129": {
+        "H-BAND": 41,
+        "H-STEP": 36
+       },
+       "1359005619": {
+        "H-BAND": 43,
+        "H-STEP": 47
+       },
+       "1446732536": {
+        "H-BAND": 46,
+        "H-STEP": 43
+       },
+       "1560851515": {
+        "H-BAND": 37,
+        "H-STEP": 39
+       }
+      },
+      "/primary/d": [
+       10,
+       -4,
+       3,
+       5,
+       -4,
+       4,
+       9,
+       -5,
+       -2,
+       -2
+      ],
+      "/primary/plus": {
+       "count": 4,
+       "holds": false
+      },
+      "/primary/minus": {
+       "count": 3,
+       "holds": false
+      },
+      "/primary/reading": "inconclusive",
+      "/controls/runner/firedCount": 11,
+      "/controls/secondCount/firedCount": 7,
+      "checked": {
+       "A": {
+        "certificates": 540,
+        "decided": 540,
+        "described": {
+         "cells": 54,
+         "note": "descriptive only: no verdict on any secondary contrast (PREREG-NET, multiplicity)",
+         "pairedContrasts": 54
+        },
+        "fidelityFailures": 0,
+        "fits": 540,
+        "fitsWhereCountsDiffer": 0,
+        "fitsWithRowDisagreement": 0,
+        "nonFinite": 0,
+        "statuses": {
+         "budget": 99,
+         "early_stop": 441
+        }
+       },
+       "B": {
+        "allFinite": true,
+        "clock": {
+         "end": "2026-12-10T23:57:53Z",
+         "start": "2026-12-10T23:57:49Z"
+        },
+        "exportsMatchFrozen": true,
+        "exportsRehashed": true,
+        "failures": [],
+        "frozenMatches": true,
+        "inputsMatch": true,
+        "programMatches": true,
+        "testRowsMatch": true,
+        "truthTableMatches": true,
+        "zeroLogitTestRows": 0
+       }
+      }
+     }
+    },
+    {
+     "id": "E-minus",
+     "required": true,
+     "statement": {
+      "text": "E- (the primary mirrored, PREREG-NET): d_s <= -4 for at least 9 of the 10 seeds, where c_s(M) is the number of the 64 test rows of the mixed 8-bit function ((x1 xor x2) and (x3 or x4)) xor ((x5 and x6) or (x7 and x8)) (the seed's test partition in confirm/partitions-confirm.json) classified correctly by the frozen exact network n -> 16 -> 16 -> 1 of model M trained at seed s (the export's float32 values read as exact rationals; class 1 iff the logit is > 0, a logit of exactly 0 wrong), and d_s = c_s(H-BAND) - c_s(H-STEP), over the 10 seeds of confirm/seeds-confirm.json. Decided as: method A reads the confirmation runner's attempt 1 (corpus/neuron-network/confirm-out/attempt-1), where c_s is the test count of the certificate of each fit by the sealed evaluators A and B (eval_a.py, eval_b.py through the wrappers exact_net_a.py and exact_net_b.py), taken only when the two give the same count, the fit's export reproduced the trained classes (fidelity) and the fit log and every export hash to frozen.json, written before any certificate; method B reads the second count (corpus/neuron-network/second-count/out.json), a program written apart by a fresh agent from the PREREG and the frozen exports, taken only when it is the pinned program's output and read the frozen exports and the sealed partitions. The two methods must agree on every c_s and d_s (the PREREG's condition for the primary's verdict to stand); method A applies the rule by counting seeds, method B by the 9th order statistic. CERTIFIED when both decide the statement true, REFUTED when both decide it false (PREREG-NET, Verdicts); when neither E+ nor E- holds the PREREG reports the effect as inconclusive, a reading printed beside the verdicts, not a verdict.",
+      "source": {
+       "file": "corpus/neuron-network/PREREG-NET.md",
+       "where": "## Primary effect and decision rule (PROGRAM.md 8.3), FIXED before the pilot; ## Deciders, The second count; ## Verdicts"
+      },
+      "sha256": "5b77ca3db3df0727cdf4bc49efce47c268c17262da378246523bebefdc0b5aad"
+     },
+     "policySha256": "209dd9e55516667431a0ad36bfa01f495ed1b8bbcbbb3b4c2adcb9fce8ed2cfd",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "REFUTED",
+     "rule": 9,
+     "witness": {
+      "/primary/minus/count": 3,
+      "/primary/d": [
+       10,
+       -4,
+       3,
+       5,
+       -4,
+       4,
+       9,
+       -5,
+       -2,
+       -2
+      ]
+     },
+     "decided": {
+      "/primary/seeds": [
+       "1052816009",
+       "607246484",
+       "1446732536",
+       "1180559129",
+       "1359005619",
+       "990097241",
+       "46340769",
+       "1100744620",
+       "1560851515",
+       "712148676"
+      ],
+      "/primary/c": {
+       "46340769": {
+        "H-BAND": 46,
+        "H-STEP": 37
+       },
+       "607246484": {
+        "H-BAND": 45,
+        "H-STEP": 49
+       },
+       "712148676": {
+        "H-BAND": 40,
+        "H-STEP": 42
+       },
+       "990097241": {
+        "H-BAND": 41,
+        "H-STEP": 37
+       },
+       "1052816009": {
+        "H-BAND": 49,
+        "H-STEP": 39
+       },
+       "1100744620": {
+        "H-BAND": 48,
+        "H-STEP": 53
+       },
+       "1180559129": {
+        "H-BAND": 41,
+        "H-STEP": 36
+       },
+       "1359005619": {
+        "H-BAND": 43,
+        "H-STEP": 47
+       },
+       "1446732536": {
+        "H-BAND": 46,
+        "H-STEP": 43
+       },
+       "1560851515": {
+        "H-BAND": 37,
+        "H-STEP": 39
+       }
+      },
+      "/primary/d": [
+       10,
+       -4,
+       3,
+       5,
+       -4,
+       4,
+       9,
+       -5,
+       -2,
+       -2
+      ],
+      "/primary/plus": {
+       "count": 4,
+       "holds": false
+      },
+      "/primary/minus": {
+       "count": 3,
+       "holds": false
+      },
+      "/primary/reading": "inconclusive",
+      "/controls/runner/firedCount": 11,
+      "/controls/secondCount/firedCount": 7,
+      "checked": {
+       "A": {
+        "certificates": 540,
+        "decided": 540,
+        "described": {
+         "cells": 54,
+         "note": "descriptive only: no verdict on any secondary contrast (PREREG-NET, multiplicity)",
+         "pairedContrasts": 54
+        },
+        "fidelityFailures": 0,
+        "fits": 540,
+        "fitsWhereCountsDiffer": 0,
+        "fitsWithRowDisagreement": 0,
+        "nonFinite": 0,
+        "statuses": {
+         "budget": 99,
+         "early_stop": 441
+        }
+       },
+       "B": {
+        "allFinite": true,
+        "clock": {
+         "end": "2026-12-10T23:57:53Z",
+         "start": "2026-12-10T23:57:49Z"
+        },
+        "exportsMatchFrozen": true,
+        "exportsRehashed": true,
+        "failures": [],
+        "frozenMatches": true,
+        "inputsMatch": true,
+        "programMatches": true,
+        "testRowsMatch": true,
+        "truthTableMatches": true,
+        "zeroLogitTestRows": 0
+       }
+      }
+     }
+    }
+   ],
+   "controls": [
+    {
+     "id": "rc-runner-eleven",
+     "what": "PREREG-NET red controls (1) to (11), run by the confirmation runner (run_confirm.py, phase 5) on the frozen primary networks after the run, each written in controls.json with fired true: (1) G's lower end, a layer-1 preactivation of exactly 0, the sealed evaluators give 0 and a mutant 0 <= t gives 1; (2) G's upper end at exactly 1 against a mutant t < 1; (3) the readout bias moved so one row's logit changes sign, the stored certificate no longer matches; (4) two input indices swapped with the stale task hash kept, refused; (5) a logit made exactly 0 counted wrong by both evaluators, a constant classifier changes the certificate; (6) a changed model with the previous certificate, the export hash differs; (7) a planted miscount found by the recount; (8) the rule at its 9-of-10 edge, both implementations change their answer; (9) a partition byte changed, its sha256 no longer matches; (10) a test row placed in the training rows, refused; (11) evaluator B with an off-by-one gate, A and B disagree. Method A reads controls.json and the values of (1), (2) and (5); method B reads the same file apart and counts the controls that fired",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rc-second-count",
+     "what": "the second count's own red controls, RC1 to RC7 (its README and out.json), on the seed-1052816009 H-BAND primary network: one readout weight's sign flipped (49 to 48), the readout negated (49 to 15), an exact zero logit planted at a test row and counted wrong, a weight set to inf scoring 0, the band's ends (G(0) = 0, G(1) = 1, G(1 + 2^-149) = 0, the step's ends), one byte changed in a copy of an export (the hash no longer matches frozen.json), and the rule at its 9-of-10 edge; every one fired and its failures list is empty. Method B reads them with the rest of out.json; method A reads the same list apart",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rule-edge",
+     "what": "each reader's own implementation of the decision rule at its edge, run live: d_s = 4 on nine seeds and 3 on the tenth gives E+, on eight seeds does not, and mirrored for E- (method A counts seeds, method B takes the 9th order statistic)",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rr-readers",
+     "what": "the readers' own red controls, run live at every --check: each reader copies the files it reads, plants one failing value and reads the copy, which must report the failure. Method A: evaluator B's test count changed on one primary fit (A and B disagree, that c_s and the rule are not read); both evaluators' counts moved by one (d_s from 3 to 4: the count of seeds moves to 5 and the runner's decision.json no longer matches); one value of fits.jsonl changed after the freeze (the log does not hash to frozen.json, the rule is not read); one primary fit's fidelity made false with the freeze re-hashed to match (the rule is not read); one byte of the test partitions changed (the sealed inputs do not match, the rule is not read); one runner control written as not fired (10 counted). Method B: one c_s changed in out.json with its d left (read as itself, out.json inconsistent with itself, the rule is not read); one export sha256 in out.json changed (not the frozen export); one byte of a copied primary export changed (it does not re-hash); out.json's program sha256 changed (not the pinned program); one second-count control written as not fired (6 counted); E+ written true (the word does not follow from its own counts)",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    }
+   ],
+   "composed": [],
+   "verdicts": {
+    "certified": 0,
+    "refuted": 2,
+    "refused": 0,
+    "refusedByKind": {}
+   }
+  }
+ ],
+ "notDecided": [
+  "Not in this seal: S-BAND, GELU and ADA (their tuning knob, and ADA's variant and constants, were not settled before the pilot) and Fashion-MNIST; each waits for its own pre-registration. Without ADA a favourable outcome could not have separated the band from nonmonotonicity in general (PREREG-NET, The question); the outcome is not favourable.",
+  "Boolean tasks only: parity on 4, 8 and 12 bits, majority on 5, the 4-to-1 multiplexer and the mixed 8-bit function, widths 8, 16 and 32, one configuration per model set by the pilot (DEV-PROTOCOL.md section 4). A certificate says what a frozen network computes on {0,1}^n and nothing about other real inputs. Nothing here is about a living cell: the unit is the model PREREG-2 decided as mathematics.",
+  "What is decided is two exact statements about these recorded fits (E+ and E-), not the learnability of the band in general. When neither holds, the PREREG reports the effect as inconclusive, with all ten d_s shown: that word is the PREREG's reading of the primary, printed beside the verdicts and not a verdict.",
+  "One writer: the lane's agent wrote both evaluators and both wrappers along two code paths, not two writers apart (the gap PREREG-NET states). The second count, by a fresh agent from the PREREG and the exports, covers the 20 primary fits only: the other 520 fits and every secondary cell rest on the one writer's two evaluators, whose agreement on every row of every fit (0 fits with a row in disagreement) is the runner's report, read here by method A alone.",
+  "The secondary cells (54 cells of 10 seeds and 54 paired contrasts in described.json) are descriptive only, by the PREREG's multiplicity rule; the file is pinned and nothing in it is decided here.",
+  "Nothing is run under --check but the two readers: not the training (torch 2.15.0, CPU, one thread, on the Mac, 2026-12-10 23:50:15Z to 23:55:32Z, meta.json), not the runner, not the second count (23:57:49Z to 23:57:53Z; its program is pinned, and its paths point at the folder in notes/ where it ran). The runner's stdout log stays in notes/neuron-next-2026-12-10/network/confirm-attempt-1.log (sha256 a2a527af8ea973cfc1c85592a6c0b277a2132467d35af1837bac126c17cf8281), not pinned here.",
+  "The exports: the 20 primary exports are copied here and re-hashed by method B; the other 520 are not in the repository (7.9 MB in all) and are pinned by sha256 in frozen.json, the runner's own manifest written before any certificate; this session re-hashed all 540 in notes/ against frozen.json on 2026-12-11T00:09:49Z (540 of 540 equal), once, and --check does not repeat it.",
+  "The run began 6 seconds after the seal commit's time (23:50:09Z, a time set by whoever commits, not an outside timestamp); the PREREG lists what had been seen before it, the pilot's development-partition validation counts included.",
+  "The PREREG's refusal kinds resources and fidelity have no rule of their own in the recorder: here a primary fit missing, not decided, or whose export did not reproduce its trained classes would leave E+ and E- neither held nor failed, REFUSED for statement (rule 11), not for the PREREG's kind. None occurred: 20 of 20 primary fits early-stopped with every training row right, fidelity held on all 540 fits."
+ ],
+ "contract": "instruments/recorder/CONTRACT-v3.md",
+ "replayCommand": "node tools/record-lane-v3.js --check certs/neuron-network.json",
+ "pins": {
+  "corpus/neuron-network/DEV-PROTOCOL.md": "2ad8d8135a2ac86abd3dca36598ef1fcba434b253d30257adea235edbbee34f3",
+  "corpus/neuron-network/PINS.json": "06bcb359126a8a766b6b0f17d6060b82556b61c810d3f229baa9094347c2ca56",
+  "corpus/neuron-network/PREREG-NET.md": "1a7ca73a2b7595e14e6ccdd296c64d820db812bb0582c56784632f2d3faf02b4",
+  "corpus/neuron-network/code/eval_a.py": "fa64ce4513fb7c46201ca03aeea33a1e7d4519b980087e658cb728979158499b",
+  "corpus/neuron-network/code/eval_b.py": "d143a0961da1b5c436da8764eaaee9f8679d565eb072a458fc4817711ead14e0",
+  "corpus/neuron-network/confirm-out/attempt-1/certificates.json": "60faac7ed3627323bb9101e0c99fa9e2b6c66c0a9700185fcb0e86b3b30b3e35",
+  "corpus/neuron-network/confirm-out/attempt-1/controls.json": "fef6fe8a27503ea40aaf8fdbb48c97facd72e1355ffbeb5c44f16febd34a7009",
+  "corpus/neuron-network/confirm-out/attempt-1/decision.json": "ce6e4f75c1b7c12d32e3f88b31b1e5acb06dceda890bdbe2ffc25b76b165f43b",
+  "corpus/neuron-network/confirm-out/attempt-1/described.json": "edddac25a636aef14fb049efaf50b5703375dd6d3564dfc09754fe18fe6dfc32",
+  "corpus/neuron-network/confirm-out/attempt-1/fits.jsonl": "a4677db648530423367003b5c7e5bd538620f57173bacf0173926d4e60331194",
+  "corpus/neuron-network/confirm-out/attempt-1/frozen.json": "e0058d6f3729d3b0317963a5120b55f495eabeb582f2588e30f36a4ea8af3918",
+  "corpus/neuron-network/confirm-out/attempt-1/meta.json": "cc5fd2c82a9d894df5543e65feb5d2032586170831ae3a949511d40f8f72bacc",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/1052816009-mixed8-w16-H-BAND.json": "c68b2edb06b6185d178e6fadbf8c4111296e7133b011703947b44c768d9fdfdd",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/1052816009-mixed8-w16-H-STEP.json": "27de91d1e83135c8fd535f9f4dc6e411c6ec3c6e31650fc7510b75a131cf674d",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/1100744620-mixed8-w16-H-BAND.json": "96075fde8ad816eb97e757e0d08fbb95ed18782b3bad1452020916eb9feb4b93",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/1100744620-mixed8-w16-H-STEP.json": "1d4186b2fc05204cc5e041a92879b35056902ae3888f13049c28b6deb68f67d6",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/1180559129-mixed8-w16-H-BAND.json": "11a467c1725a82d667ae979b3ec1af890eaebf511ee478f1f08599b4cd914f18",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/1180559129-mixed8-w16-H-STEP.json": "8e5327e4fe48448ebddb3bb125135cdf22ca7ee06d6e52cb4b539cf8688711c6",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/1359005619-mixed8-w16-H-BAND.json": "b1e338ebeef8e6228b9512cd90d69c193b9d2520c6af2ea3c96f9d98665e4a40",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/1359005619-mixed8-w16-H-STEP.json": "832050cd7e810d5358e42374f310bba234d6d590a1829838b1a254474475abac",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/1446732536-mixed8-w16-H-BAND.json": "f02b0916cad67474c028c0521208c67a7c5518eebe51f4e5a4765faab67747cd",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/1446732536-mixed8-w16-H-STEP.json": "7ba55ec65d4b642154770c2f1859fec62bc45952f55c020c553e7c1fd7ebccc5",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/1560851515-mixed8-w16-H-BAND.json": "0f355e2af47b6e28a5a93eadbd339e508746824b3ab1ffae1167bfd2a6e814c3",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/1560851515-mixed8-w16-H-STEP.json": "9244acbf4c68459a1cdea5eef80d76f038b0a97405755bc4455038b451726214",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/46340769-mixed8-w16-H-BAND.json": "c798472d1288216a68343cde1628041a22cf7e559cbf9fd3e42fc0dad767ba8d",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/46340769-mixed8-w16-H-STEP.json": "e5ef78ea6d60e40fb7877fd46ab026df6c0f5affe975d11ea109cde7c6da0948",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/607246484-mixed8-w16-H-BAND.json": "8c751c450d9033719ef3e9be5c3f81beef32162296fce0198b6660b105a1aacd",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/607246484-mixed8-w16-H-STEP.json": "8981478e09dd725d1abb8debb0d6d617cfc68f2cfc8713a93015ef490c9fbd4c",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/712148676-mixed8-w16-H-BAND.json": "1a317e0505971d4e11996abb38b1b8fbb97ca4df0225d22609a33a0a3fe94373",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/712148676-mixed8-w16-H-STEP.json": "f1f93540b3355f1f4e31eba1ecc7cb2d0c10918cf92bb5b861abd0d9e7bd72ab",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/990097241-mixed8-w16-H-BAND.json": "3d56667dde62fd6276d2dd20e35a15d3dc76163464a9be2f78efb15423491095",
+  "corpus/neuron-network/confirm-out/attempt-1/nets/990097241-mixed8-w16-H-STEP.json": "44c22614eb50123d2357873c454759d40f2c927b74070a46bec404eb22d097b3",
+  "corpus/neuron-network/confirm/budgets.json": "e9048c6d3f8332b6a8cd8e3e45c8fc3334d64c8bb56dd4b76ac1b82e27cea414",
+  "corpus/neuron-network/confirm/configs.json": "b0306f07168e14232e31c70dca882c0ea418e23f180e9f43e959d9028366eca1",
+  "corpus/neuron-network/confirm/exact_net_a.py": "f77aa755694909e7a85d86619308ad00e844f0cabb029fbb4c033057d564331b",
+  "corpus/neuron-network/confirm/exact_net_b.py": "528f0f8fcc6146b979966b1402c22bf1ae748329051b68e5ebc5f4aba519da8a",
+  "corpus/neuron-network/confirm/inputs.sha256": "35c8fb9f004c873e96eabf127940005ed4b5961c310077db18be23baaa6f7954",
+  "corpus/neuron-network/confirm/make_files.py": "211edf2886e9d4544399e0871ab0280dbaa0fe6700f5919fc83479da0a6c9565",
+  "corpus/neuron-network/confirm/models.py": "1986262cf01a2c47924930b7ee1fe8e7b6dab4bedff57dcf67a35c9073bbc5f4",
+  "corpus/neuron-network/confirm/partitions-confirm.json": "ba8d061baa3f8deb9418ba01e11486b021196d5b6360ed8467905349a3bae431",
+  "corpus/neuron-network/confirm/run_confirm.py": "b3420e69c54d8136f01fb074294f67edacb6eb5020793e89591f3a2d68964f2b",
+  "corpus/neuron-network/confirm/seeds-confirm.json": "6baba901d7f504ec12b005cd71662fbc433b47021c9e047154f5a91d71841cac",
+  "corpus/neuron-network/confirm/tasks.json": "00a484cba3b0177230bfd3c30f93984adb636359b136da045172a832a7471876",
+  "corpus/neuron-network/confirm/tasks.py": "60128b19bc810a3cb9c9349a87e3f9fa1753bf8d9b89cf9522c1873f3d763bb9",
+  "corpus/neuron-network/lane.plan.json": "604f843ff6e46e8ab5ac1a22c79bc0d17747d2606be5471290c85059fb027b1f",
+  "corpus/neuron-network/pilot/out/attempt-1/selection.json": "29513cee83cdfdc1fb7e442108cbcf7fbbc9952c185cd96483330d11b61e6dec",
+  "corpus/neuron-network/second-count/README.md": "1d2a3a467e9ca4669fe7fd5808da209d1f472b80530228dca3eafed997757ecf",
+  "corpus/neuron-network/second-count/out.json": "e1b6885968a86a64b88535f49af7d4f7eb7d4a002dd1a6e897d54bdc0ab3cf9f",
+  "corpus/neuron-network/second-count/second_count.py": "5656de6175fb07d338ccf9ccfeb3ce16c6b0a9ed08ae5fa4164550460b1558af",
+  "instruments/neuron-network/read_a.py": "167038b8c6f8918e959df036c1a7313d3a2e71f7a6e920a089380106183025c7",
+  "instruments/neuron-network/read_b.mjs": "6489e77828e0f91bbf1fc8528c867fbca1edad70d80c0769dd729b0e96436ce9",
+  "instruments/recorder/CONTRACT-v3.md": "c889ed72c8b6e09784dd06dcaf7568442708242fc87b02c5a450e53ff0ac8c59",
+  "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18",
+  "tools/lib/recorder-v3.js": "8b557832bdc49a9eb91c2383fa76f9002077a9a99938a19070002ed9fe8a8c2f",
+  "tools/record-lane-v3.js": "e25a8a0195772f38ff093756c50fd882606d16228847a87aca02f030dc2bfbfd"
+ }
+}

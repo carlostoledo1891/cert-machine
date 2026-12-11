@@ -18,6 +18,11 @@
 
    (4) The gate (added on his word of 10 December 2026): PREREG-2's seventeen items, read from certs/neuron-allen-3.json,
    which is re-derived first; the noise radii drawn are the record's constants, ordered as drawn or the build stops.
+   (5) The branched unit (added on his word of 11 December 2026): PREREG-3 Part B, B1 to B5, read from
+   certs/neuron-allen-5.json, re-derived first; every Part B item CERTIFIED in both revisions, which may differ in Part
+   A's G10 only; the window figure is decided in exact rationals from B3's constants and N11, and must show parity.
+   (6) Two gates and the serial chain (same day): PREREG-5, E1 to E5c, read from certs/neuron-allen-6.json, re-derived
+   first; its radii must be the gate section's N5 to N8, or the build stops.
 
    THE GATES. Every number is read from certs/neuron-allen-2.json (re-derived first by tools/record-lane-v3.js --check)
    and from corpus/neuron-allen/RESULTS-A.jsonl, whose sha256 the record pins. The builder re-counts every species
@@ -1020,13 +1025,264 @@ O.push(C.section({
     ]) + '</div>'
 }));
 
+/* the two figures below swap to a narrow drawing of the same numbers on a phone (.na-fw / .na-fn) */
+const swapFig = (wide, narrow) => '<div class="na-fw">\n' + wide + '\n</div><div class="na-fn">\n' + narrow + '\n</div>';
+
+/* ---- the branched unit: PREREG-3 Part B, read from certs/neuron-allen-5.json (re-derived at build) ---- */
+const REC5 = 'certs/neuron-allen-5.json';
+{
+  const r = cp.spawnSync(process.execPath, ['tools/record-lane-v3.js', '--check', REC5], { cwd: ROOT, encoding: 'utf8' });
+  if (r.status !== 0) die('the branch record does not re-derive: ' + String(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' '));
+}
+{
+  const D5 = J(REC5);
+  const [P1, P2] = D5.outcomes;
+  if (!P1 || !P2 || P1.revision !== 1 || P2.revision !== 2) die('the branch record does not carry revisions 1 and 2');
+  const BIDS = ['B1a', 'B1b', 'B2a', 'B2b', 'B3', 'B4', 'B5a', 'B5b', 'B5c', 'B5d', 'B5e'];
+  for (const O of [P1, P2]) {
+    const have = O.items.map((x) => x.id).filter((id) => /^B/.test(id));
+    if (have.join() !== BIDS.join()) die('revision ' + O.revision + ' of the branch record lists other Part B items than the page: ' + have.join());
+    for (const id of BIDS) if (item(O, id).verdict !== 'CERTIFIED') die('branch item ' + id + ' is ' + item(O, id).verdict + ' in revision ' + O.revision + '; the page says CERTIFIED');
+    for (const c of O.controls) if (c.blocking && !Object.values(c.fired).every((v) => v === true)) die('branch control ' + c.id + ' did not fire in both methods');
+  }
+  { /* the two revisions differ in Part A's G10 only, as the page says */
+    const moved = P2.items.filter((x) => { const y = P1.items.find((z) => z.id === x.id); return !y || y.verdict !== x.verdict; }).map((x) => x.id);
+    if (!moved.length || moved.some((id) => !/^G10/.test(id))) die('the branch record\'s revisions no longer differ in G10 only: ' + moved.join());
+    if (!/no kernel item, no kernel control and no other clause changes/.test(P2.standing)) die('revision 2 of the branch record no longer leaves every kernel item as it was');
+  }
+  const bs = (id) => item(P2, id).statement.text.split(' Decided as:')[0];
+  const bth = (id) => { const t = item(P2, id).decided.theorems; if (!t || !(t.A || []).length || !(t.B || []).length) die('branch item ' + id + ' names no Lean or no HOL4 theorem'); return t; };
+  const bk = (id) => item(P2, id).decided['/items/' + id + '/constants'] || die('branch item ' + id + ' carries no constants');
+  const says = (id, re) => re.exec(bs(id)) || die('branch item ' + id + ' no longer states what the page says (' + re.source.slice(0, 60) + '…)');
+  /* every number the sentences print, read from the statements */
+  const NOM = says('B2a', /^B2 \(a\), one unit computes every function of two inputs at the nominal point: for each of the (\d+) f : Bool → Bool → Bool, the unit x ↦ H_\{(\d+), ([\d/]+), (\d+), ([\d/]+)\}\(w₁·ind x₁ \+ w₂·ind x₂ \+ c\) with \(w₁, w₂, c\) from the PREREG's table computes f\.$/);
+  const [, N2F, NB, ND, NG, NTH] = NOM;
+  const ONE = says('B2b', new RegExp('^B2 \\(b\\), for each of the (\\d+) f : Bool → Bool, x ↦ H_\\{' + NB + ', ' + ND + ', ' + NG + ', ' + NTH + '\\}\\(w·ind x \\+ c\\) with \\(w, c\\) = '));
+  const B1M = says('B1a', /^B1 \(a\), one unit cannot compute (\d+)-bit parity: for every w : Fin \1 → ℝ, c and convex J ⊆ ℝ there is x with ¬ \(Σᵢ wᵢ·ind\(xᵢ\) \+ c ∈ J ⇔ par x\), and the same with ¬ par x\.$/);
+  says('B1b', new RegExp('^B1 \\(b\\), for every w : Fin ' + B1M[1] + ' → ℝ, c, b, g, θ and d > 0 there is x with H_\\{b,d,g,θ\\}\\(Σᵢ wᵢ·ind\\(xᵢ\\) \\+ c\\) ≠ ind\\(par x\\)\\.$'));
+  const P3 = B1M[1];
+  const B3M = says('B3', /^B3, two branches compute (\d+)-bit and (\d+)-bit parity: for n ∈ \{\1, \2\}, the branched unit with B = (\d+), w₁ = w₂ = \((\d+), …, \d+\), c₁ = 0, c₂ = −(\d+), b = (\d+), d = ([\d/]+), g = (\d+) on both branches and θ = ([\d/]+) computes par on \{0,1\}\^n\.$/);
+  const B3P = { n3: B3M[1], n4: B3M[2], B: B3M[3], w: B3M[4], off: B3M[5], b: B3M[6], d: B3M[7], g: B3M[8], th: B3M[9] };
+  for (const k of ['n3', 'n4', 'B', 'w', 'off', 'b', 'd', 'th']) if (!bk('B3').includes(B3P[k])) die('B3\'s ' + k + ' = ' + B3P[k] + ' is not among the constants both kernels read');
+  if (B3P.b !== NB || B3P.d !== ND || B3P.g !== NG || B3P.th !== NTH) die('B3 is no longer built at B2\'s nominal point');
+  if (B3P.w !== A10) die('B3 weights each input ' + B3P.w + ', the gate section\'s N10 ' + A10 + '; the page says they are the same');
+  const B4M = says('B4', /^B4, B branches compute parity of every n ≤ 2B bits: for every B ≥ 1 and n ≤ 2B, the branched unit with branch j ∈ \{1, …, B\} having w_j = \((\d+), …, \d+\), c_j = −(\d+)·\(j − 1\), b_j = (\d+), d_j = ([\d/]+), g_j = (\d+), and θ = ([\d/]+), computes par on \{0,1\}\^n\.$/);
+  if ([B4M[1], B4M[2], B4M[3], B4M[4], B4M[5], B4M[6]].join() !== [B3P.w, B3P.off, B3P.b, B3P.d, B3P.g, B3P.th].join()) die('B4 is no longer B3\'s construction with more branches');
+  says('B5a', /^B5 \(a\), the interval enclosure of a branch input is sound: for every branch and every real x with lo ≤ x ≤ hi, zlo ≤ Σᵢ wᵢxᵢ \+ c ≤ zhi\.$/);
+  says('B5b', /^B5 \(b\), for every b, d > 0, zlo ≤ zhi and z ∈ \[zlo, zhi\]: Dlo ≤ D_\{b,d\}\(z\) ≤ Dhi/);
+  says('B5c', /^B5 \(c\), for every real x in the box: SLO ≤ Σ_j g_j·D_\{b_j,d_j\}\(w_j·x \+ c_j\) ≤ SHI\.$/);
+  says('B5d', /^B5 \(d\), if θ ≤ SLO the soma fires at every real x in the box; if SHI < θ it fires at none; and \(c\) and \(d\) hold with SLO, SHI replaced by any L ≤ SLO, U ≥ SHI\.$/);
+  const sup = (s) => s.replace(/\^\{([−\d]+)\}/g, (_, x) => [...x].map((ch) => ({ '−': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' })[ch]).join(''));
+  const B5E = says('B5e', /^B5 \(e\), the enclosure is not complete: for n = (\d+), B = (\d+), the box \[0, 1\], .+?, θ = ([\d/]+): the soma fires at every x ∈ \[0, 1\], yet SLO < θ ≤ SHI \(SLO = (2e\^\{−2\}), SHI = (2e\^\{−1\})\)\.$/);
+  const WORD = (n) => ({ 1: 'one', 2: 'two', 3: 'three', 4: 'four' })[n] || die('no word for ' + n);
+  const CAP = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const N2IN = (/f : ((?:Bool → )+)Bool, the unit/.exec(bs('B2a')) || die('B2 (a) no longer types its functions'))[1].split('→').length - 1;
+  const N1IN = (/f : ((?:Bool → )+)Bool, x ↦/.exec(bs('B2b')) || die('B2 (b) no longer types its functions'))[1].split('→').length - 1;
+  /* Part B's red controls RB1 to RB10, as the record names them, and whether each fired in both kernels */
+  const RB = (() => {
+    const seen = new Map();
+    for (const c of P2.controls) for (const mm of String(c.what).matchAll(/\bRB(\d+)\b/g)) {
+      const n = Number(mm[1]); seen.set(n, (seen.has(n) ? seen.get(n) : true) && c.blocking && c.fired.A === true && c.fired.B === true);
+    }
+    return { n: seen.size, fired: [...seen.values()].filter(Boolean).length, max: Math.max(...seen.keys()) };
+  })();
+  if (!(RB.n > 0) || RB.n !== RB.max || RB.fired !== RB.n) die('the record no longer names Part B\'s red controls RB1 to RB' + RB.max + ' without a gap, each fired in both kernels');
+  /* the section's gaps, as the record and the pre-registration state them */
+  const BND = D5.notDecided.join(' ');
+  for (const [re, what] of [
+    [/B4's HOL4 proof was changed after a build hung on red control RB4/, 'B4\'s HOL4 proof changed after RB4 hung'],
+    [/that separation is reported by the writers and the lane lead, not measured here/, 'the writers\' separation is reported, not measured'],
+    [/A Lean statement with the right numbers and a wrong shape would pass here/, 'the Lean statements are held by their constants only'],
+    [/PREREG-3 was drafted by a Claude agent \(model opus\), which wrote no proof/, 'a Claude agent drafted PREREG-3 and wrote no proof'],
+    [/the Lean side \(Neuron\/Window, Neuron\/Branch[^)]*\) was written by a Claude agent \(model opus\)/, 'a Claude agent wrote the Lean side'],
+    [/the HOL4 side \(hol4\/window, hol4\/branch\) by a second Claude agent \(model opus/, 'a second Claude agent wrote the HOL4 side']])
+    if (!re.test(BND)) die('the branch record no longer says ' + what);
+  {
+    const P = fs.readFileSync(path.join(ROOT, 'corpus/neuron-allen/PREREG-3.md'), 'utf8');
+    if (D5.pins['corpus/neuron-allen/PREREG-3.md'] !== sha('corpus/neuron-allen/PREREG-3.md')) die('corpus/neuron-allen/PREREG-3.md is not the file the branch record pins');
+    if (!/## Dropped candidates \(not settled by the drafter; not items\)/.test(P) || !/The exact parameter region of two-branch units that compute 3-bit parity/.test(P) || !/Whether `2B` is the limit for `B ≥ 2`/.test(P)) die('PREREG-3 no longer drops the two candidates the page names');
+    if (!/no claim about a living dendrite|any claim about a living dendrite/.test(P)) die('PREREG-3 no longer puts a living dendrite out of scope');
+  }
+  for (const f of ['instruments/neuron-allen/lean/Neuron/Branch/Items.lean', 'instruments/neuron-allen/hol4/branch/branchScript.sml']) if (!D5.pins[f]) die(f + ' is not pinned by the branch record, and the page names it');
+
+  /* ---- the window figure: B3's construction at its larger n, decided in exact rationals ----
+     branch j sees z = w·k + c_j when k inputs are on; alone it reaches θ exactly when b < z ≤ u (N1(a) at the nominal
+     point), u enclosed by N11. A count whose z falls inside N11's enclosure is not drawn: the build stops. */
+  const NU = /^(\d+) \+ \(([\d/]+)\)·log (\d+)$/.exec(N11M[2]) || die('N11 no longer encloses b + d·log(g/θ)');
+  if (NU[1] !== NB || NU[2] !== ND || cmp(q(NU[3]), { n: q(NG).n * q(NTH).d, d: q(NG).d * q(NTH).n }) !== 0) die('N11 encloses the window of b = ' + NU[1] + ', d = ' + NU[2] + ', g/θ = ' + NU[3] + '; the branch record\'s nominal point is no longer that one');
+  const ULO = q(N11M[1]), UHI = q(N11M[3]);
+  const n = Math.max(Number(B3P.n3), Number(B3P.n4)), NBR = Number(B3P.B), w = BigInt(B3P.w), off = BigInt(B3P.off), bq = q(B3P.b);
+  const rows = [];
+  for (let j = 1; j <= NBR; j++) {
+    const c = -off * BigInt(j - 1), hit = [];
+    for (let k = 0; k <= n; k++) {
+      const z = { n: w * BigInt(k) + c, d: 1n };
+      const above = cmp(z, bq) > 0, inU = cmp(z, ULO) <= 0, overU = cmp(z, UHI) > 0;
+      if (above && !inU && !overU) die(k + ' inputs on puts branch ' + j + ' inside N11\'s enclosure of the window\'s end; the figure cannot place it');
+      hit.push(above && inU);
+    }
+    rows.push({ j, c, hit });
+  }
+  for (let k = 0; k <= n; k++) {   /* every odd count lands in exactly one branch's window, every even count in none: parity, as B3 proves */
+    const inN = rows.filter((r) => r.hit[k]).length;
+    if (inN !== k % 2) die('the window figure does not show B3\'s parity: ' + k + ' inputs on fall in ' + inN + ' windows');
+  }
+  const list = (v) => v.length > 1 ? v.slice(0, -1).join(', ') + ' and ' + v[v.length - 1] : String(v[0]);
+  const ks = (pred) => { const v = []; for (let k = 0; k <= n; k++) if (pred(k)) v.push(k); return list(v); };
+  const offs = (c) => c === 0n ? '0' : '−' + (-c).toString();
+  const figWin = (narrow) => {
+    const uf = qv(N11M[1]), bf = qv(B3P.b), wf = Number(w);
+    const segRows = rows.map((r) => ({ k: narrow ? 'branch ' + r.j + ' · ' + offs(r.c) : 'branch ' + r.j + ' · offset ' + offs(r.c),
+      segs: [{ x0: (bf - Number(r.c)) / wf, x1: (uf - Number(r.c)) / wf, token: 'var(--ink)', k: 'branch ' + r.j, v: 'reaches θ = ' + B3P.th + ' alone at ' + ks((k) => r.hit[k]) + ' on' }] }));
+    segRows.push({ k: 'soma fires', segs: [], marks: [...Array(n + 1).keys()].filter((k) => k % 2 === 1).map((k) => ({ x: k })) });
+    return CH.segments({ w: narrow ? 380 : 900, rows: segRows, x0: -0.5, x1: n + 0.5, padL: narrow ? 120 : 170, padR: narrow ? 12 : undefined, xTicks: [...Array(n + 1).keys()].map((k) => ({ v: k, t: String(k) })), xLabel: 'inputs on, of ' + n,
+      alt: CAP(WORD(NBR)) + ' branches and the soma against the number of inputs that are on, from 0 to ' + n + ': ' + rows.map((r) => 'branch ' + r.j + ' alone reaches the soma’s threshold only at ' + ks((k) => r.hit[k]) + ' on').join('; ') + '; the soma fires at ' + ks((k) => k % 2 === 1) + ' and is silent at ' + ks((k) => k % 2 === 0) + ': parity, as B3 proves.' });
+  };
+  const figWinBoth = () => {
+    return C.figure({ svgRaw: swapFig(figWin(false), figWin(true)), record: [REC5, REC3], stop: 'the branch record does not re-derive, a Part B item is not CERTIFIED in both revisions, B3’s constants are not the ones both kernels read, a count of inputs falls inside N11’s enclosure of the window’s end, or the windows do not give parity at every count',
+      caption: 'B3’s ' + WORD(NBR) + ' branches with ' + n + ' inputs, each weighted ' + B3P.w + ': branch j sees ' + B3P.w + '·k − ' + B3P.off + '·(j − 1) when k inputs are on. A bar is where that branch alone reaches θ = ' + B3P.th + ', from N1(a) above with the window’s end from N11 (left edge excluded, right included); which count falls in which bar is decided in exact arithmetic. Outside its bar a branch’s spike is small or zero; that those small spikes never add up to θ is what B3 proves.' });
+  };
+  const BW = {
+    B1a: 'No single unit computes ' + P3 + '-bit parity, nor its negation: whatever the weights and the bias, and whatever interval the summed input must land in, some input gets the wrong answer.',
+    B1b: 'So no dendritic unit computes ' + P3 + '-bit parity, with any weights and bias, any b, g, θ and any d > 0.',
+    B2a: 'At the nominal point (b = ' + NB + ', d = ' + ND + ', g = ' + NG + ', θ = ' + NTH + '), one unit computes each of the ' + N2F + ' functions of ' + WORD(N2IN) + ' inputs, with the weights and bias of the pre-registration’s table.',
+    B2b: 'And each of the ' + ONE[1] + ' functions of ' + WORD(N1IN) + ' input.',
+    B3: CAP(WORD(NBR)) + ' branches compute the parity of ' + B3P.n3 + ' and of ' + B3P.n4 + ' inputs: both weight every input ' + B3P.w + ', the second is offset by −' + B3P.off + ', and the soma fires at ' + B3P.th + '.',
+    B4: 'B branches, branch j offset by −' + B4M[2] + '·(j − 1), compute the parity of every n ≤ 2B inputs, for every B ≥ 1.',
+    B5a: 'The interval bound on a branch’s summed input is sound: for every real input in the box it lies between zlo and zhi.',
+    B5b: 'The bound on a branch’s spike is sound: D(z) lies inside it for every z between zlo and zhi.',
+    B5c: 'So the soma’s sum lies between SLO and SHI for every real input in the box.',
+    B5d: 'If θ ≤ SLO the soma fires on the whole box; if SHI < θ it fires nowhere on it; both stay true with SLO and SHI widened outward.',
+    B5e: 'The bound can overestimate: in a stated example with ' + WORD(Number(B5E[1])) + ' input, ' + WORD(Number(B5E[2])) + ' branches and θ = ' + B5E[3] + ', the soma fires on all of [0, 1], yet SLO = ' + sup(B5E[4]) + ' < θ ≤ SHI = ' + sup(B5E[5]) + ', so the bound leaves it undecided.'
+  };
+  O.push(C.section({
+    lab: 'one cell, several branches', title: CAP(WORD(NBR)) + ' branches compute what one unit cannot: ' + BIDS.length + ' items, proved in Lean and HOL4', id: 'branches', wide: true,
+    bodyRaw: '<div class="col">' + C.pRaw(e('A third pre-registration, sealed before any proof, asked what one soma adds when it sums several of these units as dendritic branches (its Part B; its Part A, on GLIF1 in a finite window, is not shown here). Each branch weights the inputs, adds an offset and passes on its dendritic spike; the soma fires when the spikes add up to its threshold. A Claude agent drafted the pre-registration and wrote no proof; two other Claude agents, one in Lean and one in HOL4, proved every item apart, as written. The parameters are model coordinates, as above.')) + '</div>'
+      + C.stats([
+        { k: 'items proved as sealed', v: BIDS.filter((id) => item(P1, id).verdict === 'CERTIFIED').length + ' of ' + BIDS.length, n: 'in both Lean and HOL4, in both revisions of the record' },
+        { k: 'one unit, ' + P3 + '-bit parity', v: 'none', n: 'yet all ' + N2F + ' functions of ' + WORD(N2IN) + ' inputs (B1, B2)' },
+        { k: WORD(NBR) + ' branches, parity of', v: B3P.n3 + ' and ' + B3P.n4 + ' bits', n: 'and B branches up to 2B bits (B3, B4)' },
+        { k: 'red controls fired', v: RB.fired + ' of ' + RB.n, n: 'Part B’s own, in both kernels' }])
+      + figWinBoth()
+      + '<div class="col">' + C.plainList(BIDS.map((id) => ({ b: id + '.', raw: e(BW[id]) + ' ' + C.tag(item(P2, id).verdict) + '<span class="na-sm">' + e('Lean ' + bth(id).A.join(', ') + ' · HOL4 ' + bth(id).B.join(', ')) + '</span>' }))) + '</div>'
+      + '<div class="col">' + C.plainList([
+        { b: 'What this does not show.', text: 'Nothing here is about a living dendrite: the nominal point is the gate section’s synthetic model. B5 is about the real-valued bound; a checker that evaluates exp in rational or floating arithmetic, rounding outward, is not decided here (B5(d)’s widening clause is what it would rely on). Whether B branches can reach past 2B inputs, and the exact region of parameters where ' + WORD(NBR) + ' branches compute ' + P3 + '-bit parity, were dropped before the seal and are not items.' },
+        { b: 'How the statements are held.', text: 'The HOL4 statements are held to the pre-registration mechanically, by a second writing; the Lean statements by reading and by their numeric constants only, so a Lean statement with the right numbers and a wrong shape would pass. That the two writers worked apart is reported by them, not measured.' },
+        { b: 'One proof changed, on the record.', text: 'B4’s HOL4 proof was changed after a build of red control RB4 hung on it; B4 is proved by the changed proof, and RB4 replays it word for word and fails, as it must.' },
+        { b: 'The record’s two revisions.', text: 'The record also decides Part A, and its two revisions differ only in Part A’s G10; every Part B item is CERTIFIED in both.' },
+        { b: 'The files.', raw: rec('corpus/neuron-allen/PREREG-3.md', 'The pre-registration') + e(' (Part B is its second part), ') + rec(REC5, 'the record') + e(', ') + rec('instruments/neuron-allen/lean/Neuron/Branch/Items.lean', 'the Lean items') + e(' and ') + rec('instruments/neuron-allen/hol4/branch/branchScript.sml', 'the HOL4 theory') + e('; ') + m(D5.replayCommand) + e(' re-derives the record.') }
+      ]) + '</div>'
+  }));
+}
+
+/* ---- two gates and the serial chain: PREREG-5, read from certs/neuron-allen-6.json (re-derived at build) ---- */
+const REC6 = 'certs/neuron-allen-6.json';
+{
+  const r = cp.spawnSync(process.execPath, ['tools/record-lane-v3.js', '--check', REC6], { cwd: ROOT, encoding: 'utf8' });
+  if (r.status !== 0) die('the two-gate record does not re-derive: ' + String(r.stdout + r.stderr).trim().split('\n').slice(-3).join(' '));
+}
+{
+  const D6 = J(REC6);
+  const [T1] = D6.outcomes;
+  if (D6.outcomes.length !== 1 || !T1 || T1.revision !== 1) die('the two-gate record no longer carries one revision, as sealed');
+  if (!/PREREG-5 carries no amendment/.test(T1.standing)) die('the two-gate record no longer says PREREG-5 carries no amendment');
+  const EIDS = ['E1', 'E2', 'E3', 'E4a', 'E4b', 'E5a', 'E5b', 'E5c'];
+  if (T1.items.map((x) => x.id).join() !== EIDS.join()) die('the two-gate record lists other items than the page: ' + T1.items.map((x) => x.id).join());
+  for (const x of T1.items) if (x.verdict !== 'CERTIFIED') die('two-gate item ' + x.id + ' is ' + x.verdict + '; the page says CERTIFIED');
+  for (const c of T1.controls) if (c.blocking && !Object.values(c.fired).every((v) => v === true)) die('two-gate control ' + c.id + ' did not fire in both methods');
+  const es = (id) => item(T1, id).statement.text.split(' Decided as:')[0];
+  const eth = (id) => { const t = item(T1, id).decided.theorems; if (!t || !(t.A || []).length || !(t.B || []).length) die('two-gate item ' + id + ' names no Lean or no HOL4 theorem'); return t; };
+  const ek = (id) => item(T1, id).decided['/items/' + id + '/constants'] || die('two-gate item ' + id + ' carries no constants');
+  const says = (id, re) => re.exec(es(id)) || die('two-gate item ' + id + ' no longer states what the page says (' + re.source.slice(0, 60) + '…)');
+  const RE1 = says('E1', /^E1 · two gates, noise below (\d+\/\d+): for every 0 <= r < \1, every vertex \(b1, b2\) and every y in its closed ball of radius r: G\(q\(y1\) \+ y2 - 1\/2\) = b1 xor b2\.$/)[1];
+  const RE2 = says('E2', /^E2 · one gate cannot, at any radius from (\d+\/\d+): for every r >= \1 there are no w1, w2, c such that for every vertex and every y in its closed ball of radius r: G\(w1·y1 \+ w2·y2 \+ c\) = b1 xor b2 \(from PREREG-2's N6, imported on both sides/)[1];
+  const E3M = says('E3', /^E3 · two is the least, as the PREREG states it: for every (\d+\/\d+) <= r < (\d+\/\d+), the conjunction of E2 and E1 at r .*it is kept under 'beyondTheItem' and decides nothing here\.$/);
+  const E4M = says('E4a', /^E4 \(a\) · the serial parity chain: for L >= 1, y in R\^L, h1 = q\(y1\) and h_k = G\(h_\{k-1\} \+ y_k - 1\/2\) for 2 <= k <= L; for every 0 <= r < (\d+\/\d+), every b in \{0,1\}\^L and every y in its closed ball of radius r, every h_k equals the parity of b1 \.\.\. bk/);
+  says('E4b', /^E4 \(b\) · the serial parity chain: under the same hypotheses, h_L equals the parity of b\.$/);
+  says('E5a', /^E5, first sentence, first clause · the chain of E4, as a circuit under the convention, has exactly L gates and depth L \(for L >= 1;/);
+  says('E5b', /^E5, first sentence, second clause · PREREG-2's restored tree \(N9c\) has 2L - 1 gates: every restored parity tree on L leaves has 2L - 1 gates\./);
+  says('E5c', /^E5, second sentence · for L >= 2, L < 2L - 1\./);
+  if (!ek('E1').includes(RE1) || !ek('E2').includes(RE2)) die('the radii E1 and E2 state are not among the constants both kernels read');
+  if (E3M[1] !== RE2 || E3M[2] !== RE1 || E4M[1] !== RE1) die('E3 and E4 no longer sit on E1\'s and E2\'s radii');
+  /* the gate section's radii: E2 is its N6, and E1 reaches N7's radius, where N8 stops every classifier */
+  if (RE2 !== R6 || RE2 !== R5) die('E2\'s radius ' + RE2 + ' is not the gate section\'s N5 and N6 radius ' + R6);
+  if (RE1 !== R7 || RE1 !== R8) die('E1\'s radius ' + RE1 + ' is not the gate section\'s N7 and N8 radius ' + R7);
+  if (!(qv(RE2) < qv(RE1))) die('the two-gate radii are no longer ordered E2 < E1');
+  /* the red controls the pre-registration names, and the section's gaps, as the record states them */
+  const RED = T1.controls.filter((c) => /^PREREG-5 red control \d+:/.test(c.what));
+  if (!RED.length || RED.some((c) => !c.blocking || c.fired.A !== true || c.fired.B !== true)) die('PREREG-5\'s red controls are not all blocking and fired in both methods');
+  const END = D6.notDecided.join(' ');
+  const CREDIT = /The constructions of E1 and E4 were proposed in a review by ChatGPT \(OpenAI\), received by the operator on (\d{1,2} [A-Z][a-z]+ \d{4})/.exec(END) || die('the two-gate record no longer credits the constructions of E1 and E4');
+  for (const [re, what] of [
+    [/PREREG-5 was drafted by Claude \(the AI model\), which wrote no proof/, 'Claude drafted PREREG-5 and wrote no proof'],
+    [/were written by two Claude agents \(model opus\), apart/, 'two Claude agents wrote the two sides apart'],
+    [/That the two did not see each other's new files until both had reported is reported, not measured here/, 'the writers\' separation is reported, not measured'],
+    [/the two were never compared mechanically/, 'the two formalizations of the circuit convention were never compared'],
+    [/are held to the PREREG by reading only/, 'the Lean statements are held by reading only'],
+    [/A Lean statement with the right numbers and a wrong shape would pass here/, 'a Lean statement with a wrong shape would pass'],
+    [/it is not an independent reading of the PREREG/, 'the HOL4 statement check is not an independent reading'],
+    [/no claim of minimality for L >= 3/, 'minimality for L ≥ 3 is open'],
+    [/depth L against about log2 L/, 'the chain is deeper than the tree'],
+    [/were seen before the seal/, 'what was seen before the seal']])
+    if (!re.test(END)) die('the two-gate record no longer says ' + what);
+  {
+    const P = fs.readFileSync(path.join(ROOT, 'corpus/neuron-allen/PREREG-5.md'), 'utf8');
+    if (D6.pins['corpus/neuron-allen/PREREG-5.md'] !== sha('corpus/neuron-allen/PREREG-5.md')) die('corpus/neuron-allen/PREREG-5.md is not the file the two-gate record pins');
+    if (!P.includes('`q(s) = G(s − 1/2)`')) die('PREREG-5 no longer defines q as the page does');
+    if (!/exact check of E1\s+and E4 on a grid of radii and offsets for L = 2 to 5 \(scratch, not kept as evidence; no kernel has run\)/.test(P)) die('PREREG-5 no longer discloses the grid check seen before the seal');
+  }
+  for (const f of ['corpus/neuron-allen/PREREG-5.md', 'instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean', 'instruments/neuron-allen/hol4/twogate/twogateScript.sml']) if (!D6.pins[f]) die(f + ' is not pinned by the two-gate record, and the page names it');
+  const EW = {
+    E1: 'Two gates compute XOR when each input is off by less than ' + RE1 + ': the first restores input 1, q(y₁) = G(y₁ − 1/2), and the second fires on G(q(y₁) + y₂ − 1/2), reading input 2 raw.',
+    E2: 'No single gate, with any weights, does it at any radius from ' + RE2 + ' (N6 above, imported by both kernels).',
+    E3: 'So for every radius r with ' + RE2 + ' ≤ r < ' + RE1 + ', two gates are the least, as the pre-registration states it: one cannot, and these two do.',
+    E4a: 'The serial chain h₁ = q(y₁), hₖ = G(hₖ₋₁ + yₖ − 1/2) holds the parity of the first k inputs at every step, for any number L of inputs, each off by less than ' + RE1 + '.',
+    E4b: 'So its last gate gives the parity of all L inputs.',
+    E5a: 'As a circuit, the chain has exactly L gates and depth L.',
+    E5b: 'The restored tree of N9c has 2L − 1 gates.',
+    E5c: 'For L ≥ 2 the chain uses fewer: L < 2L − 1.'
+  };
+  const figTwo = (narrow) => {
+    const X1 = qv(RE1) * 1.2, ink = 'var(--ink)';
+    const rows = [
+      { k: narrow ? 'one gate' : 'N5, E2 · one gate', segs: [{ x0: 0, x1: qv(R5), token: ink, k: 'N5', v: 'every radius below ' + R5 }], marks: [{ x: qv(RE2), t: 'none from ' + RE2 + (narrow ? '' : ' (E2)'), anchor: narrow ? 'end' : undefined }] },
+      { k: narrow ? 'two gates' : 'E1 · two gates', segs: [{ x0: 0, x1: qv(RE1), token: ink, k: 'E1', v: 'every radius below ' + RE1 }], marks: [{ x: qv(R8), t: 'none at ' + R8 + (narrow ? '' : ' (N8)'), anchor: 'end' }] },
+      { k: narrow ? 'chain of L' : 'E4 · chain of L gates', segs: [{ x0: 0, x1: qv(RE1), token: ink, k: 'E4', v: 'parity of L inputs, every radius below ' + RE1 }] }];
+    const ticks = [0, qv(RE2), qv(RE1)].map((v, i) => ({ v, t: ['0', RE2, RE1][i] }));
+    return CH.segments({ w: narrow ? 380 : 900, rows, x0: 0, x1: X1, padL: narrow ? 120 : 170, padR: narrow ? 12 : undefined, xTicks: ticks, xLabel: narrow ? 'noise radius, each input' : 'noise radius around each 0/1 input',
+      alt: 'Three bars of input noise, proved in Lean and HOL4: one gate below ' + R5 + ' and none from ' + RE2 + '; two gates below ' + RE1 + ', where no classifier of any kind goes further; the chain of L gates computes the parity of L inputs below ' + RE1 + '.' });
+  };
+  const figTwoBoth = () => {
+    return C.figure({ svgRaw: swapFig(figTwo(false), figTwo(true)), record: [REC6, REC3], stop: 'the two-gate record does not re-derive, an item is not CERTIFIED, or the radii it states are not the gate section’s N5, N6, N7 and N8',
+      caption: 'The same noise as the gate figure above, now with two gates: they reach ' + RE1 + ', the radius of the three gates of N7, where N8 shows no classifier of any kind can go further; the chain reaches it for any number of inputs. The numbers are synthetic, not noise measured in a cell.' });
+  };
+  O.push(C.section({
+    lab: 'fewer gates', title: 'Two gates for XOR and L for parity: ' + EIDS.length + ' items, proved in Lean and HOL4', id: 'two-gates', wide: true,
+    bodyRaw: '<div class="col">' + C.pRaw(e('A later pre-registration, sealed before any proof, asked whether fewer of these gates reach the same noise: two in place of the three of N7, and a serial chain of L in place of the 2L − 1 of the restored tree (N9c). The constructions of E1 and E4 were proposed by ChatGPT (OpenAI) in a review I received on ' + CREDIT[1] + '; Claude drafted the pre-registration and wrote no proof, and two Claude agents, one in Lean and one in HOL4, proved every item apart, as written.')) + '</div>'
+      + C.stats([
+        { k: 'items proved as sealed', v: T1.items.filter((x) => x.verdict === 'CERTIFIED').length + ' of ' + T1.items.length, n: 'in both Lean and HOL4; no amendment' },
+        { k: 'two gates, noise', v: '< ' + RE1, n: 'and no single gate from ' + RE2 + ' (E1, E2)' },
+        { k: 'parity of L inputs', v: 'L gates', n: 'depth L; the restored tree uses 2L − 1 (E4, E5)' },
+        { k: 'red controls fired', v: RED.length + ' of ' + RED.length, n: 'the pre-registration’s own, in both methods' }])
+      + figTwoBoth()
+      + '<div class="col">' + C.plainList(EIDS.map((id) => ({ b: id + '.', raw: e(EW[id]) + ' ' + C.tag(item(T1, id).verdict) + '<span class="na-sm">' + e('Lean ' + eth(id).A.join(', ') + ' · HOL4 ' + eth(id).B.join(', ')) + '</span>' }))) + '</div>'
+      + '<div class="col">' + C.plainList([
+        { b: 'What this does not show.', text: 'Whether fewer than L gates compute the parity of L inputs at these radii is open: nothing here says the chain is the least for L ≥ 3. The chain is deeper than the tree, depth L against about log₂ L, and no latency, energy or hardware measure is decided; nor is noise inside the gates, learning, or anything about a living cell.' },
+        { b: 'The circuit convention.', text: 'E3 and every count of E5 rest on what a circuit, its gate count and its depth are. Each kernel formalizes that convention once, in its own words, and the two were never compared mechanically. E3 is decided as the pre-registration states it, one gate fails and these two succeed; each side also proved a circuit-level version, which the record keeps and which decides nothing here.' },
+        { b: 'How the statements are held.', text: 'The HOL4 statements are held to the pre-registration by a second writing, made by the same writer before any proof, not an independent reading; the Lean statements by reading only, with their numeric constants checked, so a Lean statement with the right numbers and a wrong shape would pass. That the two writers worked apart is reported, not measured.' },
+        { b: 'Seen before the seal.', text: 'The review’s hand derivation, and an exact check of E1 and E4 on a grid made for this lane and not kept; the pre-registration says so. No kernel had run.' },
+        { b: 'The files.', raw: rec('corpus/neuron-allen/PREREG-5.md', 'The pre-registration') + e(', ') + rec(REC6, 'the record') + e(', ') + rec('instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean', 'the Lean items') + e(' and ') + rec('instruments/neuron-allen/hol4/twogate/twogateScript.sml', 'the HOL4 theory') + e('; ') + m(D6.replayCommand) + e(' re-derives the record.') }
+      ]) + '</div>'
+  }));
+}
+
 O.push(C.section({
   lab: 'check it yourself', title: 'How to replay it', id: 'rerun',
   bodyRaw: C.plainList([
     { b: 'The record.', raw: m(D.replayCommand) + e(' re-derives ') + rec(REC) + e(' from both deciders’ committed outputs and runs their red controls.') },
     { b: 'From Allen’s files.', raw: m('python3 -I instruments/neuron-allen/reproduce.py DATA_DIR') + e(', with DATA_DIR an empty folder outside the repository, fetches Allen’s two model lists and stops if their sha256 differs from ') + rec('corpus/neuron-allen/DATA-PINS.json', 'DATA-PINS.json') + e(', runs fetch_allen.py on them (' + num(DPINS.fetchLog.lines) + ' requests on 10 December 2026), checks every configuration and sweep table against its pin, and re-runs both deciders on them (replay_ab2.py). The new fetch log and manifest are reported as a new acquisition; ') + m('replay_ab.py') + e(' compares them with the logs of 10 December 2026 as well.') },
     { b: 'The proofs.', raw: rec('instruments/neuron-allen/lean/Neuron/Xor.lean', 'Xor.lean') + e(', ') + rec('instruments/neuron-allen/lean/Neuron/Discrete.lean', 'Discrete.lean') + e(' and ') + rec('instruments/neuron-allen/hol4/STATEMENTS.md', 'the HOL4 statements') + e('; ') + m('sh instruments/neuron-allen/kcheck/run.sh') + e(' and ') + m('sh instruments/neuron-allen/hol4/run.sh') + e(' rebuild and re-check them.') },
-    { b: 'The plan.', raw: rec('corpus/neuron-allen/PREREG.md', 'The pre-registration') + e(', sealed before any decider ran, with Amendment 1 at its end.') + e(' The gate: ') + rec('corpus/neuron-allen/PREREG-2.md', 'the second pre-registration') + e(', sealed before any proof, with its Amendment 1 at its end.') },
+    { b: 'The plan.', raw: rec('corpus/neuron-allen/PREREG.md', 'The pre-registration') + e(', sealed before any decider ran, with Amendment 1 at its end.') + e(' The gate: ') + rec('corpus/neuron-allen/PREREG-2.md', 'the second pre-registration') + e(', sealed before any proof, with its Amendment 1 at its end.') + e(' The branches: ') + rec('corpus/neuron-allen/PREREG-3.md', 'the third pre-registration') + e(', its Part B, sealed before any proof; its Amendment 1 concerns Part A only.') + e(' The two gates and the chain: ') + rec('corpus/neuron-allen/PREREG-5.md', 'the fifth pre-registration') + e(', sealed before any proof, with no amendment.') },
     { b: 'The data’s terms.', raw: rec('corpus/neuron-allen/LICENSE-DATA.md', 'LICENSE-DATA.md') + e(': the Allen data are for non-commercial use; this page shows numbers derived from them and the spike counts Allen recorded, with the citation below.') }
   ])
 }));
@@ -1104,6 +1360,8 @@ svg.nl-plane{cursor:crosshair;touch-action:none;}
 .nf-key svg.nf-wd{width:1.4rem;}
 .nf-sum{margin:.3rem 0 0;font-size:.84rem;color:var(--ink-2);min-height:4.2em;}
 .na-sm{display:block;font-size:.76rem;color:var(--ink-3);margin-top:.25rem;}
+.na-fn{display:none;}
+@media(max-width:680px){.na-fw{display:none;}.na-fn{display:block;}}
 .na-ex{margin:.4rem 0 1.4rem;border:1px solid var(--rule);border-radius:.4rem;padding:1rem 1.1rem;background:var(--sunk);}
 @media(max-width:760px){.na-ex{padding:.8rem .6rem;}}
 .na-exhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;align-items:end;}

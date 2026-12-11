@@ -1,0 +1,642 @@
+{
+ "format": "cert-machine lane record 3",
+ "what": "Two gates for robust XOR, and a serial parity chain (corpus/neuron-allen/PREREG-5.md, items E1 to E5, E4 as (a) and (b), E5 as its three clauses E5a, E5b, E5c): each item proved as written in two kernels written apart, Lean 4 (with the external kernels nanoda and con-leche on its export) and HOL4, with the PREREG's six red controls fired in each. This record reads the two sides' committed logs, one reader per side (method A the Lean side, in Python; method B the HOL4 side, in Node.js), and runs neither prover. It is the lane's sixth record; the earlier ones stay unchanged beside it",
+ "laneId": "neuron-allen-2026-12",
+ "route": "formal",
+ "plan": {
+  "file": "corpus/neuron-allen/lane6.plan.json",
+  "sha256": "db841e4bbd6de6a2c6adea19348fb771be6074b22767614d405a198b1887cff7",
+  "format": "cert-machine lane plan 2",
+  "sealed": {
+   "file": "corpus/neuron-allen/PREREG-5.md",
+   "registered": "2026-12-11T01:47:47Z"
+  },
+  "revisions": 1,
+  "asSealed": "revision 1 is the plan as sealed, and its outcome is printed first",
+  "outcomesPrinted": null
+ },
+ "attempt": {
+  "started": "2026-12-11T02:19:15.450Z",
+  "finished": "2026-12-11T02:19:15.762Z",
+  "earlier": [],
+  "methods": {
+   "A": {
+    "receipt": {
+     "method": "A",
+     "argv": [
+      "python3",
+      "-I",
+      "instruments/neuron-allen/read_a6.py"
+     ],
+     "capSeconds": 120,
+     "ended": "finished",
+     "outputSha256": "396c403fb9878955b3d4c65ec51e213362428ddf56b9a7c7966a6152d91270cb",
+     "receiptSha256": "125ccffc7cc0dbaee1da177eb766ae66d575414f706cc24b8b26eb2f603d7cea"
+    },
+    "seconds": 0.202,
+    "code": [
+     "instruments/neuron-allen/read_a6.py"
+    ],
+    "exposure": "read_a6.py was written on 2026-12-11 by Claude (the AI model), after both sides had reported, in the session that wrote this plan, apart from read_b6.mjs, with which it shares no code. It reads only the Lean side: the logs check5/run5.sh wrote (instruments/neuron-allen/lean/check5, with its attempts folder), the Lean sources under Neuron/TwoGate (and Neuron/Gate only through check5/SHA256SUMS), and the first lane's kcheck/SHA256SUMS for the tools' identity; it decides nothing. The decisions are Lean's kernel (lake build), nanoda's and con-leche's on the export, and #print axioms. The Lean proofs were written by a Claude agent (model opus) from PREREG-5, PREREG-2 and the Lean sources under Neuron/Gate, as PREREG-5 assigns them; the Lean statements were held to the PREREG by reading, and this reader checks of them mechanically only their numeric constants"
+   },
+   "B": {
+    "receipt": {
+     "method": "B",
+     "argv": [
+      "node",
+      "instruments/neuron-allen/read_b6.mjs"
+     ],
+     "capSeconds": 120,
+     "ended": "finished",
+     "outputSha256": "3a8f6abaeac802063596afbf0df77e9a505758afcb290968fea59a0078a38124",
+     "receiptSha256": "d51dd21c75aeda803cb4f6bfe50c6347c7cdb555d0f191552f44bc268e7add54"
+    },
+    "seconds": 0.084,
+    "code": [
+     "instruments/neuron-allen/read_b6.mjs"
+    ],
+    "exposure": "read_b6.mjs was written on 2026-12-11 by the same author in the same session, in Node.js, apart from read_a6.py, with which it shares no code. It reads only the HOL4 side: the logs twogate/run.sh wrote (instruments/neuron-allen/hol4/twogate/check, with named files of its attempts folder), the HOL4 scripts under hol4/twogate, and the lane's second record's hol4/check/hol4-version.txt for HOL4's identity; it decides nothing. The decisions are HOL4's kernel (Holmake), its tag check (tagcheck.sml) and its statement check (stmtcheck.sml), HOL4 code run by HOL4 whose printouts are read here. The HOL4 proofs were written by a second Claude agent (model opus) from PREREG-5, PREREG-2 and hol4/net, apart from the Lean proofs, as PREREG-5 assigns them; this record does not measure that separation"
+   }
+  }
+ },
+ "outcomes": [
+  {
+   "revision": 1,
+   "standing": "as sealed (2026-12-11T01:47:47Z, commit 4b97f16c): the items and the six red controls as written; PREREG-5 carries no amendment",
+   "plan": {
+    "file": "corpus/neuron-allen/lane6.plan.json",
+    "sha256": "db841e4bbd6de6a2c6adea19348fb771be6074b22767614d405a198b1887cff7"
+   },
+   "amendments": [],
+   "items": [
+    {
+     "id": "E1",
+     "required": true,
+     "statement": {
+      "text": "E1 · two gates, noise below 1/2: for every 0 <= r < 1/2, every vertex (b1, b2) and every y in its closed ball of radius r: G(q(y1) + y2 - 1/2) = b1 xor b2. Decided as: method A reads the Lean side, Neuron.TwoGate.E1 (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E1 (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (1/2), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-5.md",
+       "where": "## The items, E1 · two gates, noise below 1/2"
+      },
+      "sha256": "ed48815ed074dc7d085bd1cd26a3d967a91c1010bdd6f502639b98bdf4c18ce6"
+     },
+     "policySha256": "c2467879e88bf64f1d95f1b350097527860524ff9778d60174dba4f7b97beae6",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/E1/constants": [
+       "1/2"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.TwoGate.E1"
+       ],
+       "B": [
+        "twogate.E1"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem E1 (r : ℝ) (_hr0 : 0 ≤ r) (hr : r < 1 / 2) (b₁ b₂ : Bool) (y : ℝ × ℝ) (hy : InBall r b₁ b₂ y) : G (q y.1 + y.2 - 1 / 2) = ind (b₁ ^^ b₂)",
+       "B": "twogate.E1: ∀r. 0 ≤ r ∧ r < 1 / 2 ⇒ ∀b1 b2 y. ball r b1 b2 y ⇒ (G (ind (q (FST y)) + SND y − 1 / 2) ⇔ (b1 ⇎ b2))"
+      }
+     }
+    },
+    {
+     "id": "E2",
+     "required": true,
+     "statement": {
+      "text": "E2 · one gate cannot, at any radius from 1/4: for every r >= 1/4 there are no w1, w2, c such that for every vertex and every y in its closed ball of radius r: G(w1·y1 + w2·y2 + c) = b1 xor b2 (from PREREG-2's N6, imported on both sides: Lean Neuron.Gate.N6, HOL4 net.N6). Decided as: method A reads the Lean side, Neuron.TwoGate.E2 (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E2 (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (1/4), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-5.md",
+       "where": "## The items, E2 · one gate cannot, at any radius from 1/4"
+      },
+      "sha256": "480e0d33f988448cbfbce87ba27f70d1075d86fb9addb0784fcc9d0c92aa50c6"
+     },
+     "policySha256": "0e40f0bbc552a550650345be3863380e13cea793ffbfb899cdc333d4fd889ddb",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/E2/constants": [
+       "1/4"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.TwoGate.E2"
+       ],
+       "B": [
+        "twogate.E2"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem E2 (r : ℝ) (hr : r ≥ 1 / 4) : ¬ ∃ w₁ w₂ c : ℝ, ∀ (b₁ b₂ : Bool) (y : ℝ × ℝ), InBall r b₁ b₂ y → G (w₁ * y.1 + w₂ * y.2 + c) = ind (b₁ ^^ b₂)",
+       "B": "twogate.E2: ∀r. r ≥ 1 / 4 ⇒ ¬∃w1 w2 c. ∀b1 b2 y. ball r b1 b2 y ⇒ (G (w1 * FST y + w2 * SND y + c) ⇔ (b1 ⇎ b2))"
+      }
+     }
+    },
+    {
+     "id": "E3",
+     "required": true,
+     "statement": {
+      "text": "E3 · two is the least, as the PREREG states it: for every 1/4 <= r < 1/2, the conjunction of E2 and E1 at r (no one-gate G(w1·y1 + w2·y2 + c) computes XOR on the balls of radius r, and G(q(y1) + y2 - 1/2) does). Each side also proved a circuit-level companion beyond the item (Lean Neuron.TwoGate.E3_circuits, HOL4 twogate.E3_circuit: no circuit of one gate computes XOR under the convention, and E1's circuit has two gates, depth 2, and does); it is kept under 'beyondTheItem' and decides nothing here. Decided as: method A reads the Lean side, Neuron.TwoGate.E3 (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E3 (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (1/4, 1/2), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-5.md",
+       "where": "## The items, E3 · two is the least"
+      },
+      "sha256": "1c8583f1d8c8d0af7c30b6dbe3b78d53106cea3c0ea90d5bf3c3321229f73699"
+     },
+     "policySha256": "8df4d04adef5db494c5d98aebcab7521cf7a38371f1739bc4747d6646e0615fc",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/E3/constants": [
+       "1/4",
+       "1/2"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.TwoGate.E3"
+       ],
+       "B": [
+        "twogate.E3"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem E3 (r : ℝ) (hr1 : 1 / 4 ≤ r) (hr2 : r < 1 / 2) : (¬ ∃ w₁ w₂ c : ℝ, ∀ (b₁ b₂ : Bool) (y : ℝ × ℝ), InBall r b₁ b₂ y → G (w₁ * y.1 + w₂ * y.2 + c) = ind (b₁ ^^ b₂)) ∧ (∀ (b₁ b₂ : Bool) (y : ℝ × ℝ), InBall r b₁ b₂ y → G (q y.1 + y.2 - 1 / 2) = ind (b₁ ^^ b₂))",
+       "B": "twogate.E3: ∀r. 1 / 4 ≤ r ∧ r < 1 / 2 ⇒ ¬(∃w1 w2 c. ∀b1 b2 y. ball r b1 b2 y ⇒ (G (w1 * FST y + w2 * SND y + c) ⇔ (b1 ⇎ b2))) ∧ ∀b1 b2 y. ball r b1 b2 y ⇒ (G (ind (q (FST y)) + SND y − 1 / 2) ⇔ (b1 ⇎ b2))"
+      },
+      "beyondTheItem": {
+       "A": {
+        "axioms": [
+         "Classical.choice",
+         "Quot.sound",
+         "propext"
+        ],
+        "constants": [
+         "1/4",
+         "1/2",
+         "2"
+        ],
+        "proved": true,
+        "statement": "theorem E3_circuits (r : ℝ) (hr1 : 1 / 4 ≤ r) (hr2 : r < 1 / 2) : (∀ C : Circuit 2, C.length = 1 → ¬ ComputesXorOn C r) ∧ (e1Circuit.length = 2 ∧ HasDepth e1Circuit 2 ∧ ComputesXorOn e1Circuit r)",
+        "theorems": [
+         "Neuron.TwoGate.E3_circuits"
+        ]
+       },
+       "B": {
+        "constants": [
+         "1/4",
+         "1/2",
+         "2"
+        ],
+        "proved": true,
+        "statement": "∀r. 1 / 4 ≤ r ∧ r < 1 / 2 ⇒ (∀g. ¬∀b y. (∀i. 1 ≤ i ∧ i ≤ 2 ⇒ abs (y i − ind (b i)) ≤ r) ⇒ (cout 2 y [g] ⇔ (b 1 ⇎ b 2))) ∧ LENGTH (chainc 2) = 2 ∧ cdepth (chainc 2) = 2 ∧ (∀y. cout 2 y (chainc 2) ⇔ G (ind (q (y 1)) + y 2 − 1 / 2)) ∧ ∀b y. (∀i. 1 ≤ i ∧ i ≤ 2 ⇒ abs (y i − ind (b i)) ≤ r) ⇒ (cout 2 y (chainc 2) ⇔ (b 1 ⇎ b 2))",
+        "tag": {
+         "axioms": 0,
+         "hyps": 0,
+         "oracles": "DISK_THM",
+         "statement": "as written",
+         "status": "ok"
+        },
+        "theorems": [
+         "twogate.E3_circuit"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "id": "E4a",
+     "required": true,
+     "statement": {
+      "text": "E4 (a) · the serial parity chain: for L >= 1, y in R^L, h1 = q(y1) and h_k = G(h_{k-1} + y_k - 1/2) for 2 <= k <= L; for every 0 <= r < 1/2, every b in {0,1}^L and every y in its closed ball of radius r, every h_k equals the parity of b1 ... bk (the chain's own constants are in its definition: Lean chain, read by reading; HOL4 hc_def, held by the statement check). Decided as: method A reads the Lean side, Neuron.TwoGate.E4a (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E4a (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (1/2), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-5.md",
+       "where": "## The items, E4 · the serial parity chain, (a)"
+      },
+      "sha256": "b095cc9bd4434daee79a3a3058fd2e7ec3b35730e71ed495b861cf1e95a90695"
+     },
+     "policySha256": "600b7f86617839f45714d69ccf6be3750055771d96ad0b3b7df9a9b8d602611a",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/E4a/constants": [
+       "1/2"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.TwoGate.E4a"
+       ],
+       "B": [
+        "twogate.E4a"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem E4a (L : ℕ) (_hL : 1 ≤ L) (r : ℝ) (_hr0 : 0 ≤ r) (hr : r < 1 / 2) (b : Fin L → Bool) (y : Fin L → ℝ) (hy : InBallL r b y) : ∀ k, 1 ≤ k → k ≤ L → chain y k = ind (xorList ((List.ofFn b).take k))",
+       "B": "twogate.E4a: ∀L. 1 ≤ L ⇒ ∀r. 0 ≤ r ∧ r < 1 / 2 ⇒ ∀b y. (∀i. 1 ≤ i ∧ i ≤ L ⇒ abs (y i − ind (b i)) ≤ r) ⇒ ∀k. 1 ≤ k ∧ k ≤ L ⇒ (hc y k ⇔ par b k)"
+      }
+     }
+    },
+    {
+     "id": "E4b",
+     "required": true,
+     "statement": {
+      "text": "E4 (b) · the serial parity chain: under the same hypotheses, h_L equals the parity of b. Decided as: method A reads the Lean side, Neuron.TwoGate.E4b (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E4b (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (1/2), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-5.md",
+       "where": "## The items, E4 · the serial parity chain, (b)"
+      },
+      "sha256": "53ad075c953a625d6bda160e81aa51d72058ff8a8f5cc33982bafd7caa3aca19"
+     },
+     "policySha256": "5109ac593e51aa0c2f08b8fa4b592af18675ada097791e2c38e692d60a890913",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/E4b/constants": [
+       "1/2"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.TwoGate.E4b"
+       ],
+       "B": [
+        "twogate.E4b"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem E4b (L : ℕ) (hL : 1 ≤ L) (r : ℝ) (hr0 : 0 ≤ r) (hr : r < 1 / 2) (b : Fin L → Bool) (y : Fin L → ℝ) (hy : InBallL r b y) : chain y L = ind (xorList (List.ofFn b))",
+       "B": "twogate.E4b: ∀L. 1 ≤ L ⇒ ∀r. 0 ≤ r ∧ r < 1 / 2 ⇒ ∀b y. (∀i. 1 ≤ i ∧ i ≤ L ⇒ abs (y i − ind (b i)) ≤ r) ⇒ (hc y L ⇔ par b L)"
+      }
+     }
+    },
+    {
+     "id": "E5a",
+     "required": true,
+     "statement": {
+      "text": "E5, first sentence, first clause · the chain of E4, as a circuit under the convention, has exactly L gates and depth L (for L >= 1; both sides also state that its gates output h1 ... hL and its output is h_L, which makes the circuit the chain of E4). Read as Lean's E5a and as the first of the three top-level clauses of HOL4's twogate.E5. Decided as: method A reads the Lean side, Neuron.TwoGate.E5a (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E5 (its clause 1 of 3, on E5's tag and statement check) (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (none), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-5.md",
+       "where": "## The items, E5 · its size, 'The chain of E4 has exactly L gates and depth L'"
+      },
+      "sha256": "a1619c2d4b5c1906111d9711d2411de558bcaa1517eed0495340a64637d3c2b0"
+     },
+     "policySha256": "dba39102a0dd990570d1f97b3724fe2f6d9b3009494c87202fcf9a6d3c2d23ac",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/E5a/constants": [],
+      "theorems": {
+       "A": [
+        "Neuron.TwoGate.E5a"
+       ],
+       "B": [
+        "twogate.E5"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem E5a (L : ℕ) (hL : 1 ≤ L) : (∀ y : Fin L → ℝ, (∀ j (hj : j < L), (outs (chainCircuit L) y)[j]'(by rw [outs_length, chainCircuit, chainCirc_length]; exact hj) = chain y (j + 1)) ∧ (chainCircuit L).eval y = chain y L) ∧ (chainCircuit L).length = L ∧ HasDepth (chainCircuit L) L",
+       "B": "twogate.E5 (clause 1 of 3): (∀L. 1 ≤ L ⇒ LENGTH (chainc L) = L ∧ cdepth (chainc L) = L ∧ (∀y k. 1 ≤ k ∧ k ≤ L ⇒ ((outs L y [] (chainc L))❲k − 1❳ ⇔ hc y k)) ∧ ∀y. cout L y (chainc L) ⇔ hc y L)"
+      }
+     }
+    },
+    {
+     "id": "E5b",
+     "required": true,
+     "statement": {
+      "text": "E5, first sentence, second clause · PREREG-2's restored tree (N9c) has 2L - 1 gates: every restored parity tree on L leaves has 2L - 1 gates. Read as the first conjunct of Lean's E5b (its second conjunct, an in-order tree on the L positions that computes the parity below 1/2, goes beyond the item and is kept under 'beyondTheItem') and as the second of the three top-level clauses of HOL4's twogate.E5. Decided as: method A reads the Lean side, Neuron.TwoGate.E5b (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E5 (its clause 2 of 3, on E5's tag and statement check) (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (2), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-5.md",
+       "where": "## The items, E5 · its size, 'PREREG-2's restored tree (N9c) has 2L − 1 gates'"
+      },
+      "sha256": "92bee4255b657b22bf541bc536b77d761b8ac0d0bd24c5f69a12b1f148d1232f"
+     },
+     "policySha256": "590196f6fb403204737a9004f97814760f8789017c456576ee196fbf0613807a",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/E5b/constants": [
+       "2"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.TwoGate.E5b"
+       ],
+       "B": [
+        "twogate.E5"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem E5b (L : ℕ) (hL : 1 ≤ L) : (∀ t : PTree (Fin L), t.numLeaves = L → t.gatesR = 2 * L - 1) ∧ ∃ t : PTree (Fin L), t.leaves = List.finRange L ∧ t.gatesR = 2 * L - 1 ∧ ∀ r : ℝ, 0 ≤ r → r < 1 / 2 → ∀ (b : Fin L → Bool) (y : Fin L → ℝ), InBallL r b y → t.evalR y = ind (xorList (List.ofFn b))",
+       "B": "twogate.E5 (clause 2 of 3): (∀t L. LENGTH (leaves t) = L ⇒ rgates t = 2 * L − 1)"
+      },
+      "beyondTheItem": {
+       "A": {
+        "clause": "∃ t : PTree (Fin L), t.leaves = List.finRange L ∧ t.gatesR = 2 * L - 1 ∧ ∀ r : ℝ, 0 ≤ r → r < 1 / 2 → ∀ (b : Fin L → Bool) (y : Fin L → ℝ), InBallL r b y → t.evalR y = ind (xorList (List.ofFn b))",
+        "constants": [
+         "1/2",
+         "2"
+        ]
+       },
+       "B": null
+      }
+     }
+    },
+    {
+     "id": "E5c",
+     "required": true,
+     "statement": {
+      "text": "E5, second sentence · for L >= 2, L < 2L - 1. Read as Lean's E5c and as the third of the three top-level clauses of HOL4's twogate.E5. Decided as: method A reads the Lean side, Neuron.TwoGate.E5c (instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean) built by Lean 4.35.0 with the first lane's Mathlib pin, exported, its axioms within propext, Classical.choice and Quot.sound (#print axioms), and the export accepted by both external kernels, nanoda and con-leche; method B reads the HOL4 side, twogate.E5 (its clause 3 of 3, on E5's tag and statement check) (instruments/neuron-allen/hol4/twogate) built by HOL4 trindemossen-2-v10 on PREREG-2's theory net, its tag the oracle DISK_THM only with no axiom and no hypothesis, and its statement equal by term identity to the HOL4 writer's second writing from the PREREG, made before any proof (stmtcheck.sml); both statements carry the numeric constants other than 0 and 1 that the PREREG's statement carries (2), read from the Lean source and from HOL4's printout, and the two sides agree that the item is proved. CERTIFIED only when both kernels accept the item as written and every blocking red control fired (PREREG-5, Verdicts).",
+      "source": {
+       "file": "corpus/neuron-allen/PREREG-5.md",
+       "where": "## The items, E5 · its size, 'For L ≥ 2, L < 2L − 1'"
+      },
+      "sha256": "ca33da2aed9e1c44b7c4d80b043b5230ce1e5594493fbbdb265684c81684b708"
+     },
+     "policySha256": "84881b615250416834228efbeb54b4aaa2806d3fb67dcf0731360b255dfbee42",
+     "methods": [
+      "A",
+      "B"
+     ],
+     "verdict": "CERTIFIED",
+     "rule": 8,
+     "decided": {
+      "/items/E5c/constants": [
+       "2"
+      ],
+      "theorems": {
+       "A": [
+        "Neuron.TwoGate.E5c"
+       ],
+       "B": [
+        "twogate.E5"
+       ]
+      },
+      "statementAsProved": {
+       "A": "theorem E5c (L : ℕ) (hL : 2 ≤ L) : L < 2 * L - 1",
+       "B": "twogate.E5 (clause 3 of 3): ∀L. 2 ≤ L ⇒ L < 2 * L − 1"
+      }
+     }
+    }
+   ],
+   "controls": [
+    {
+     "id": "r1-E1-at-half",
+     "what": "PREREG-5 red control 1: E1 at r = 1/2 is false, its negation proved at the vertex (1, 0), y = (1/2, 0), and E1's proof does not close on r <= 1/2. Method A (Lean): red1_false (not E1At (1/2)) and red1_le_false (not E1 on 0 <= r <= 1/2) built, exported, axioms propext, Classical.choice and Quot.sound only, the export accepted by nanoda and con-leche; the witness read from red1_false's proof is that vertex and that point at radius 1/2; red1_script_fails builds only because E1's script fails on r <= 1/2 inside fail_if_success, its script line for line that of its green twin red1_script_green, which proves E1 as written and runs E1's own proof after its intro. Method B (HOL4): twogateredneg.rc1_witness, rc1_neg and rc1_neg_le built, tag DISK_THM only, each statement as written in the statement check, the witness read from rc1_witness as HOL4 printed it; red/rc1 (E1 on r <= 1/2, E1's proof word for word, compared here; its statement E1's but for that one change, compared here in the source) fails to build at a tactic failure on E1_le",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "r2-no-restoring-gate",
+     "what": "PREREG-5 red control 2: E1 without the restoring gate, G(y1 + y2 - 1/2), is false at r = 1/4, its negation proved at the vertex (1, 0), y = (3/4, -1/4), and E1's proof does not close on it. Method A: red2_false (at r = 1/4) and red2_item_false (the variant for every 0 <= r < 1/2) built, exported, the three axioms only, accepted by both external kernels, the witness read from red2_false's proof; red2_script_fails builds only because E1's script fails on the variant, its script line for line that of red1_script_green (E1's own proof after its intro). Method B: twogateredneg.rc2_witness, rc2_neg, rc2_neg_item built, DISK_THM only, as written, the witness read from rc2_witness as printed; red/rc2 (E1's proof word for word on the variant, its statement E1's but for the gate's argument) fails at a tactic failure on E1_noq",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "r3-chain-bias-zero",
+     "what": "PREREG-5 red control 3: E4 with the chain's bias -1/2 replaced by 0 is false at L = 2, r = 1/4, its negation proved at b = (0, 0), y = (0, 1/4), where h2 = G(1/4) = 1 and the parity is 0; and at r = 0 the variant is right on every vertex, so r = 0 is no witness. Method A: red3_witness (the point in the ball, h2 = 1, the parity false), red3_false (E4(a) for the variant at L = 2, r = 1/4), red3b_false (E4(b)) and red3_r0_no_witness built, exported, the three axioms only, accepted by both kernels; the witness read from red3_witness's statement; the variant's chain chain0 is, read from the source, E4's chain with ' - 1 / 2' taken out of its one recursive line and nothing else changed; as an extra check the PREREG does not ask for, red3_script_fails builds only because E4(a)'s proof (read here as the same after its intro, chain0 for chain) fails on the variant. Method B: twogateredneg.rc3_witness, rc3_neg, rc3_neg_item_a, rc3_neg_item_b and rc3_r0 built, DISK_THM only, as written; the witness read from rc3_witness as printed; the variant hc0_def, as written in the statement check, is hc_def with '- 1 / 2' made '+ 0'",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "r4-E2-at-fifth",
+     "what": "PREREG-5 red control 4: E2 at r = 1/5 is false, its negation proved with w1 = w2 = 1, c = -1/2 (PREREG-2's N5), and E2's proof does not close on it. Method A: red4_false (not E2At (1/5)) and red4_from_false (not E2 from 1/5) built, exported, the three axioms only, accepted by both kernels, the weights read from red4_false's proof; red4_script_fails builds only because E2's script fails from r = 1/5, line for line its green twin red4_script_green, which proves E2 as written and runs E2's own proof after its intro. Method B: twogateredneg.rc4_witness, rc4_neg, rc4_neg_item built, DISK_THM only, as written, the weights read from rc4_witness as printed; red/rc4 (E2's proof word for word, its statement E2's but for 1/5 in place of 1/4) fails at a tactic failure on E2_fifth",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "r5-sorry-cheat",
+     "what": "PREREG-5 red control 5: a theorem closed by sorry (Lean) or cheat (HOL4) is refused by the axiom and tag checks. Method A: Neuron/TwoGate/Red/Sorry.lean (E1 at r = 1/2, closed by sorry) compiles, #print axioms lists sorryAx for red5_sorry (parsed here), and axioms_check.py refuses it, exit 1. Method B: red/cheat (E1 on r <= 1/2, the statement of red/rc1's variant, compared here, closed by cheat) builds, Holmake marks it CHEATED, and the tag check finds the oracle cheat on twogateredcheat.E1_le_cheat, marks it BAD and exits 1",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "r6-changed-statement",
+     "what": "PREREG-5 red control 6: a tampered export (E1's statement changed) is refused by both external kernels; a changed HOL4 statement reads DIFFERS in the statement check. Method A: tamper5.py changed, in the export, the binder of E1's hypothesis r < 1/2 to the existing node r <= 1, a node only E1's statement reaches (the script asserts it and prints the list, read here), every proof kept; nanoda refuses it (exit 101, a failed assertion in its type checker) and con-leche refuses it (exit 1, at theorem Neuron.TwoGate.E1). Method B: stmtcheck.sml run with E1 written with r <= 1/2 reads DIFFERS for twogate.E1 and exits 1",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "g1-whole-theory-checks",
+     "what": "the checks over every theorem, not only the items': method A, axioms_check.py (the first lane's rule: only propext, Classical.choice and Quot.sound) passes all 43 declarations #print axioms printed (the items, their supports and the red controls 1-4), exit 0; method B, the tag check finds all 67 theorems of net and twogate with the oracle DISK_THM only, no axiom and no hypothesis (exit 0), all 21 of red/neg likewise, and the statement check finds all 37 of its statements as written (exit 0). An item stands on its own lines (a Lean axiom list and a HOL4 tag are transitive over the proof), so these are read once, here, and a failure anywhere refuses every item",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "w1-writers-own-runs",
+     "what": "each writer's own summary of its run agrees with what the readers re-read from the raw logs: method A, check5/verdict.txt has 18 HOLDS lines, no FAILS line and 'run5 exit=0'; method B, check/summary.txt has 14 rows, all 'as-expected', and 'run exit=0'",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "s1-sealed-first",
+     "what": "rule I8, as far as the writers' own logs show it: each writer's work log starts after the seal (2026-12-11T01:47:47Z, commit 4b97f16c): method A, check5/attempts/work-started.txt reads 2026-12-11T01:50:30Z; method B, check/attempts/000-work-started.txt reads 2026-12-11T01:52:32Z. Method B also reads the HOL4 statement check as written before any item was proved (attempts/001-stmtcheck-before-proofs.sml, its sha256 listed at 2026-12-11T01:55:32Z in 001-...txt): the copy is the file listed, the file run is that file unchanged, its run then (002-...out) found the 16 definitions as written and the 21 item and red statements missing, and the five failed builds after it (004 to 008) each stop at a tactic failure (outs_chain twice, foldr_max, rc1_neg, rc3_neg_item_b). The times are the writers' own, not an outside timestamp",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "c1-calibrated-tools",
+     "what": "the tools are the ones calibrated before (rule D2): method A, nanoda, con-leche, leanexport and lean have the sha256 of the binaries the lane's first record calibrated on KTest.lean (instruments/neuron-allen/kcheck/SHA256SUMS; certs/neuron-allen.json, control k2); method B, HOL4 is the commit the lane's second record calibrated on model 573430216 (instruments/neuron-allen/hol4/check/hol4-version.txt; certs/neuron-allen-2.json, control h4). This control reads the identity of the tools; the calibrations themselves are in those records",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "rr-readers",
+     "what": "the readers' own red controls, run live at every --check: each reader copies its side's log folder, plants one failing line (replacing the line it targets, whatever that line says), reads the copy and must report the failure; a plant aimed at items must move those items and no other from the unplanted reading. Method A: sorryAx planted on E1 in axioms.out (E1 not proved, no other item moved); nanoda's exit made 1 (no item proved); con-leche's exit on the tampered export made 0 (read as 0); the tamper's list of statements reached made to include E3 (read as such); one hash in SHA256SUMS changed (sources do not match, no item proved); the lake build exit line written twice (not read, no item proved). Method B: the oracle cheat planted on twogate.E4a in the tag check (E4a not proved, no other item moved); twogate.E5 made DIFFERS in the statement check (E5a, E5b and E5c not proved, no other item moved); the cheat made ok in the red tag check (not caught); the clean build's exit made 2 (no item proved); red/rc1's build exit made 0 (read as 0); the sha256 listed for the statement check before any proof changed (read as changed since)",
+     "blocking": true,
+     "fired": {
+      "A": true,
+      "B": true
+     }
+    }
+   ],
+   "composed": [],
+   "verdicts": {
+    "certified": 8,
+    "refuted": 0,
+    "refused": 0,
+    "refusedByKind": {}
+   }
+  }
+ ],
+ "notDecided": [
+  "Gaps first. No prover runs under --check. Lean 4.35.0 with nanoda and con-leche ran once on the Mac, 2026-12-11 02:01:17Z to 02:02:04Z (check5/run5.sh; lake replayed PREREG-2's Gate modules from an earlier build of the same sources, and the two external kernels checked a fresh export); HOL4 trindemossen-2-v10 ran once, 02:05:07Z to 02:07:03Z (twogate/run.sh, a clean build of net and twogate). This record reads their logs, and each reader re-hashes its side's sources against that side's SHA256SUMS. The two exports were deleted after the run (their sha256 stay in check5/SHA256SUMS), and the toolchain binaries are outside the repository: their sha256 are listed and compared with the first lane's, not re-hashed here.",
+  "The lane lead's report, not re-derived here (the runs were made in a scratch folder outside the repository, so --check cannot repeat them): both runs were started again from copies of the two sides, outside the repository, the Lean copy sharing the original .lake build folder (so lake again replayed built modules rather than building them anew); lean/check5/run5.sh exited 0 with 18 HOLDS lines in verdict.txt and the last line 'run5 exit=0'; hol4/twogate/run.sh exited 0 with 14 of 14 rows as expected; both had finished by 2026-12-11T02:10:08Z (date -u); and the source lines of each copy's SHA256SUMS, compared for the .sml, .lean, .sh, .py, .toml and .json files and the Holmakefiles only, equal the writers' own, 12 lines for Lean and 16 for HOL4.",
+  "The circuit convention, on which E3's companions and every count of E5 rest, is formalized twice, once by each writer, and each formalization has no second implementation inside its own kernel; the two were never compared mechanically. Lean (Items.lean): a gate CGate n reads sum_i w i·y i + sum_{j<k} v j·h j + c; a circuit is a list, its gate count the list's length, its output the last gate's; gate k reads gate j when j < k and v j is not 0; depth d is HasDepth C d, some chain of gates (each read by the next) has d gates and none has more. HOL4 (twogateScript.sml): a gate (a, w, c) fires G(sum_{i=1..n} a i·y i + sum_j w j·ind h_j + c); gate count LENGTH; a gate reads an earlier gate j when w j is not 0, its depth is 1 + the largest depth among the gates it reads (deps_def, cdepth_def, both held by the statement check to the writer's own second writing). Both read 'reads' as a nonzero weight. The remark that the chain has depth L under either reading of 'reads' (structural or nonzero weight) is not in any file this record reads: in the chain each gate's weight on its predecessor is 1, which is what both proofs use.",
+  "The Lean statements and definitions (CGate, Circuit, gateOut, outs, eval, Reads, IsGateChain, HasDepth, e1Circuit, ComputesXorOn, coord, chain, InBallL, chainGate, chainCirc, chainCircuit, comb; E1At, E1Le, E1NoRestore, E1NoRestoreAt, chain0, E4aBias0At, E4bBias0At, E2From, E2At of the red controls) are held to the PREREG by reading only. What reader A adds is narrow: the numeric constants of each item's statement (read from its source text, 0 and 1 left out) equal the PREREG's and those of the HOL4 statement; the fail_if_success scripts are line for line their green twins and the items' own proofs; chain0 is chain without its bias. A Lean statement with the right numbers and a wrong shape would pass here. The HOL4 statement check (37 statements: 16 definitions, the 7 item and companion theorems, 14 red witnesses and negations) is a second writing by the same writer that wrote the proofs, made before any proof (control s1); it is not an independent reading of the PREREG.",
+  "The HOL4 variants of red controls 1, 2 and 4 (red/rc1 E1_le, red/rc2 E1_noq, red/rc4 E2_fifth) cannot build, so they fall outside the statement check, and so does the cheat of control 5 (twogateredcheat.E1_le_cheat): they are pinned by sha256 only. Reader B compares them as source text: each variant's proof is the item's word for word, its statement is the item's with the one change the control names, and the cheat's statement is rc1's variant. That is a comparison of text, not of terms.",
+  "Changes after the proofs began. HOL4: tactics only. The statement check run at the end (sha256 862a002c...) is the file listed at 2026-12-11T01:55:32Z, before any item theorem was written (attempts/001-...txt, which says twogate and red/neg then held definitions only), and its copy 001-stmtcheck-before-proofs.sml is that file; the run then (002) found the 16 definitions as written and the 21 item and red statements missing; the five failed builds after it (004 to 008) each stop at a tactic failure; the final run finds all 37 as written, so every statement it checks is as it was written before the proofs. The theory scripts themselves as they were at 01:55:32Z are not kept (only their sha256 in the 001 listing). A sixth log, attempts/003 (a harness error, holmake exit 127, the timeout command not found), is not read or pinned by this record. Lean: no copy of the item file from before its proofs is kept; the writer's try.sh logged each attempt with the file's sha256 (Items.lean 95679354... at 01:53:23Z, 430757a1... at 01:54:48Z, the final 6b38b993... from 01:55:06Z), so whether a Lean statement changed while it was being proved cannot be checked here. Controls.lean changed after its first green build (3a61bddc... at 01:56:38Z, the final 45efadec... at 01:59:30Z): by attempts/tamper-trials.txt, red1_script_green was restated through E1At (same meaning) so that the tamper of control 6 reaches E1's statement alone; the first tamper trial had reached ten statements (PREREG-2's q_restore and N9c among them) and was not given to the kernels.",
+  "Who did the work, all of it AI-assisted. PREREG-5 was drafted by Claude (the AI model), which wrote no proof. The constructions of E1 and E4 were proposed in a review by ChatGPT (OpenAI), received by the operator on 11 December 2026 with a hand derivation and exact boundary checks, and are credited by name on the operator's word; that derivation and the lane lead's own hand derivation and exact check of E1 and E4 on a grid were seen before the seal (PREREG-5, Status). The Lean side (Neuron/TwoGate, Axioms5.lean, check5) and the HOL4 side (hol4/twogate) were written by two Claude agents (model opus), apart, as PREREG-5 assigns them; the HOL4 files say 'Written 2026-12-11 by Claude (the AI model)' and the Lean files carry no author line, so the attribution is the PREREG's and the lane lead's. That the two did not see each other's new files until both had reported is reported, not measured here.",
+  "Timing, as read from the writers' own files: the seal is the commit that added PREREG-5 (4b97f16c, 2026-12-11T01:47:47Z); the Lean writer's work log starts at 2026-12-11T01:50:30Z (check5/attempts/work-started.txt) and ends at 02:02:30Z (work-finished.txt); the HOL4 writer's at 2026-12-11T01:52:32Z (check/attempts/000-work-started.txt). A commit date and a writer's log are set by whoever writes them; neither is an outside timestamp.",
+  "What is kept and not decided. E3 is decided as PREREG-5 states it, the conjunction of E2 and E1 on 1/4 <= r < 1/2. The circuit-level companions both writers added (Lean E3_circuits; HOL4 E3_circuit, which was already in the statement check written before any proof) are not pre-registered items: their statements, tags and standing are kept under E3's 'beyondTheItem' and carry no verdict. Likewise the existence clause of Lean's E5b. E5 is read as three items, one per clause of the PREREG's text (the chain's size; the restored tree's count; L < 2L - 1): Lean states them as three theorems, HOL4 as the three top-level clauses of one theorem twogate.E5, whose tag and statement check each of E5a, E5b and E5c rests on, and reader B checks that the three clauses joined are the whole printed statement, so no clause is dropped. HOL4's first clause has four conjuncts (the gate count, the depth, each gate's output h_k, the circuit's output h_L); Lean's E5a states the same four. HOL4's tree clause quantifies over trees on natural-number leaves (Leaf num), Lean's over trees on the positions Fin L.",
+  "Out of scope, as PREREG-5 says: whether fewer than L gates suffice for L-bit parity at 1/4 <= r < 1/2 (open; no claim of minimality for L >= 3); latency, energy or any hardware measure (the chain is deeper than the tree, depth L against about log2 L); internal noise; learning; anything about a living cell. The readings each side made: Lean reads b1 xor b2 as ind (b1 ^^ b2), R^L as Fin L -> R with 0-based positions, the parity as xorList of the first k bits; HOL4 reads it as (G (...) <=> b1 <> b2), with a gate's output fed to the next as ind, and y, b as functions on the naturals read at 1 .. L.",
+  "nanoda runs with unpermitted_axiom_hard_error false (check5/nanoda-neuron5.json) and printed '1 pretty printer errors: Unable to print axioms' beside 'Checked 10334 declarations with no typechecker errors', so it would not stop at sorryAx: the axioms come from Lean's #print axioms, read here apart from axioms_check.py, which red control 5 shows refusing sorryAx. con-leche counts 9488 declarations on the same export. Neither external kernel's line names the item theorems one by one: each accepts the whole export, which holds the 43 declarations of check5/decls.txt and what they depend on.",
+  "REFUTED is out of reach in this record: neither reader reads a proof of an item's negation, so an item not proved by both sides is REFUSED (for control when the sides disagree, for statement when both fail).",
+  "The two readers have one author (Claude, in the session that wrote this plan); they share no code and read disjoint folders, so the cross-check between them is the agreement of the two sides on each item's constants and on whether it is proved. A misreading that made one side's log say 'proved' would be caught only by the readers' red controls (rr-readers) and by that agreement. Both kernels rest on their libraries and on PREREG-2's theories, imported and not edited (Lean Neuron/Gate, re-hashed here; HOL4 net, rebuilt clean and tag-checked in this run)."
+ ],
+ "contract": "instruments/recorder/CONTRACT-v3.md",
+ "replayCommand": "node tools/record-lane-v3.js --check certs/neuron-allen-6.json",
+ "pins": {
+  "corpus/neuron-allen/PREREG-2.md": "6942d8ea658695d46ab6f17411c67c653419bfdda9913c13d17b3acaf8871cc6",
+  "corpus/neuron-allen/PREREG-5.md": "0393a671007e3cc4fac1a42b511e9a269bd3917c6cbe4d062f575e489fa094cf",
+  "corpus/neuron-allen/lane6.plan.json": "db841e4bbd6de6a2c6adea19348fb771be6074b22767614d405a198b1887cff7",
+  "instruments/neuron-allen/hol4/check/hol4-version.txt": "25e3a2ca196d283f50b3eef0ced29541252897b85e662e019a57c39d570e8df8",
+  "instruments/neuron-allen/hol4/net/netScript.sml": "b0a1293edc4ff7bf38c57bcf82d90df6f7e6026aee503538e3e686558f955066",
+  "instruments/neuron-allen/hol4/tagcheck.sml": "6eec67b4496187472e747c128ad7b6f0e8d9974d6dd7353f3b80d6686c5aa24e",
+  "instruments/neuron-allen/hol4/twogate/Holmakefile": "45080b2bac229eb1fed88380988d768021d5be8d3d292a6f00cec3155aa6373a",
+  "instruments/neuron-allen/hol4/twogate/check/SHA256SUMS": "f0d7640b3c352059a1a0b3ce7d6d6e9482850e7287547511e17dd75c49bb8683",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/000-work-started.txt": "1aeb1a23522ef45cd0a5533deb8a46d325cf8a39fcc345f53eb671aa8f3d073e",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/001-stmtcheck-before-proofs.sml": "862a002c3cd810c46213aa209b75b9075248f816ba0cd239e400d25b4380ea64",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/001-stmtcheck-before-proofs.txt": "594aa6570d11638a1451a1e9c1f1f7993cdcdedd057d01c5343858ff7834fb0d",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/002-stmtcheck-definitions-only-20261211T015540Z.out": "bbd2475d91766ec83ebaf3c23ee92699dfde5fc8e7fa66c6c2bade7df0b8b698",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/004-twogate-fail-20261211T015837Z.log": "98732c9adca3581dc8121f22b5a7b91080c734dce4705db47437b28ddac1e30f",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/005-twogate-fail-20261211T015858Z.log": "98732c9adca3581dc8121f22b5a7b91080c734dce4705db47437b28ddac1e30f",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/006-twogate-fail-20261211T020005Z.log": "4a2b9d453a3ea3e2f505515d155a0004ef0c974b696ac5501e76f86ce7a56249",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/007-twogateredneg-fail-20261211T020252Z.log": "50298507259d81d928d0e58bdf5ec015e028b3cd7b5f33a131bd8d88954a8f94",
+  "instruments/neuron-allen/hol4/twogate/check/attempts/008-twogateredneg-fail-20261211T020308Z.log": "d900edf49be04756a0eb7f20dc2218d4934e63111aaa7d1d761804dc00b8ea56",
+  "instruments/neuron-allen/hol4/twogate/check/build.out": "17de58cef9e762ae9b7047f8d739413292072e1506db525ce49fd1523ce21bb5",
+  "instruments/neuron-allen/hol4/twogate/check/hol4-version.txt": "25e3a2ca196d283f50b3eef0ced29541252897b85e662e019a57c39d570e8df8",
+  "instruments/neuron-allen/hol4/twogate/check/net.log": "5f689e149a72a71e7738be58b772a60defff7a662e6dde4acc4be7f7e90271b3",
+  "instruments/neuron-allen/hol4/twogate/check/red-cheat-build.out": "891e8392d24019ab0e8d6f4120589a51cdd91812d05b83d9e38aee4c705f2909",
+  "instruments/neuron-allen/hol4/twogate/check/red-cheat-tagcheck.out": "5ba2df437ef0da66feaeb45327097d5fe1301c8398e66128a01d8babd83a3c6f",
+  "instruments/neuron-allen/hol4/twogate/check/red-neg-build.out": "4092a24d107acd9b98605097377ab4a696ef71007128ff542d58bf459167a4da",
+  "instruments/neuron-allen/hol4/twogate/check/red-neg-tagcheck.out": "b63e11b36c72c95f6a1e526912dc06bfc3b95999c44e5c0698f110d581d0d343",
+  "instruments/neuron-allen/hol4/twogate/check/red-rc1-build.out": "dc6b7c234cb4d86f5c4b6dd657ba140b27830aaa19a974b6c53800a44b0a2d05",
+  "instruments/neuron-allen/hol4/twogate/check/red-rc2-build.out": "857050cb8a09c605ea45ff4573bda500d1c2a0efb35d1db83b788b536d0b4e95",
+  "instruments/neuron-allen/hol4/twogate/check/red-rc4-build.out": "e04b23e5e010dfb3f79d89c9e0d9c46f95676cf54561bbfa9ccb47af3c5ac08f",
+  "instruments/neuron-allen/hol4/twogate/check/stmtcheck-red.out": "12275ddce281b12b0872d2194891b542c462130c1d2e26b0586a9b13c7cc824c",
+  "instruments/neuron-allen/hol4/twogate/check/stmtcheck.out": "c10a0a2073ddea01a9a6ba55c7e0b837fc7bc3ead3cdf111c9fb71d5dcc4492b",
+  "instruments/neuron-allen/hol4/twogate/check/summary.txt": "a3c482b62d81733ae969ec27d8e548dafd2163f0f42a5b38a2af78448f19741b",
+  "instruments/neuron-allen/hol4/twogate/check/tagcheck.out": "391d7299b3583ad5078214bec997d290cfd34a219b5991f651b93edb69f76564",
+  "instruments/neuron-allen/hol4/twogate/check/twogate.log": "fc3dd318e63c513bb1a2c6360be0abb6d8089fd2a8e215be5b513721ed4db691",
+  "instruments/neuron-allen/hol4/twogate/red/cheat/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/twogate/red/cheat/twogateredcheatScript.sml": "ebd741f45f554b395de040898b9450681546e21dc3d8f380303c61767f1ee9a8",
+  "instruments/neuron-allen/hol4/twogate/red/neg/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/twogate/red/neg/twogaterednegScript.sml": "a5736ac8a58bfadbc7a14ac82f75b5223cf4816b05a2dff0b17753f313ec4a09",
+  "instruments/neuron-allen/hol4/twogate/red/rc1/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/twogate/red/rc1/twogateredrc1Script.sml": "720f7ab4ee9c831e045458bf66bd5b6f94fe5964fddc60b1fae506482531a553",
+  "instruments/neuron-allen/hol4/twogate/red/rc2/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/twogate/red/rc2/twogateredrc2Script.sml": "92cc9c4dc08e3c963f9bb4319dfeebee53e621c9565c80cfc9e3a01bbdf2465e",
+  "instruments/neuron-allen/hol4/twogate/red/rc4/Holmakefile": "f47b848f818de1d1907318199552babd3d10faf43bb9c2617f2a8e9d4a6bcdb7",
+  "instruments/neuron-allen/hol4/twogate/red/rc4/twogateredrc4Script.sml": "493d49f03d74e873c1b82ce9730bfde34b90f51fd1b9293525c1878600d7eb6a",
+  "instruments/neuron-allen/hol4/twogate/run.sh": "29b68c9c4848fee3f2a45158464d82a8903d2bc26c4c8f6526e3078e82e2178a",
+  "instruments/neuron-allen/hol4/twogate/stmtcheck.sml": "862a002c3cd810c46213aa209b75b9075248f816ba0cd239e400d25b4380ea64",
+  "instruments/neuron-allen/hol4/twogate/twogateScript.sml": "4865395b48fa5f2fc9956d81d74ac225d90a5c0f5ec97cbdd87d2b777e990aa5",
+  "instruments/neuron-allen/kcheck/SHA256SUMS": "69cda07608a05eb9d36e1e21c59750659b7fdef36870511785704dd1e113a281",
+  "instruments/neuron-allen/lean/Axioms5.lean": "b0a4b5525f13d959a44d4b6c2f6421f533b2d18562dc56a8619411c245458e89",
+  "instruments/neuron-allen/lean/Neuron/Gate/Circuits.lean": "1471c9c4b1fc65603970956fdfee91baf05cdb1d98b91044cef9264ca6c62f32",
+  "instruments/neuron-allen/lean/Neuron/Gate/Interval.lean": "008fa8ed82ee17bfdcfe4669f41a0997085727a941abc0a4d7dbe18e4f5f6925",
+  "instruments/neuron-allen/lean/Neuron/Gate/Robust.lean": "ab8193536ac2366d0dd04ce766e2f583650df918bd487ef3e144450f43df0a54",
+  "instruments/neuron-allen/lean/Neuron/TwoGate/Items.lean": "6b38b9931f3f9ee36dc9b1184cb424c4736b7fdb9cd8d73bca064d7f29a82417",
+  "instruments/neuron-allen/lean/Neuron/TwoGate/Red/Controls.lean": "45efadec662048eb123732dd89bd9c93b9fd09d6faf2b22e0926710f5571599d",
+  "instruments/neuron-allen/lean/Neuron/TwoGate/Red/Sorry.lean": "8aca25da2348ee2171388156e00e1a25aa1f6d9de1762e000ea22d5dda9ebf13",
+  "instruments/neuron-allen/lean/check5/SHA256SUMS": "c178f9e29ca68748d0de04460978859db3e1e0a46f1984e873b29df75d157a19",
+  "instruments/neuron-allen/lean/check5/attempts/001-Items.out": "6411bba9a38d0f39d675bdffd302e0cc751851e0f94d0e94abf9c84739db6e84",
+  "instruments/neuron-allen/lean/check5/attempts/002-scratch_xor.out": "6948fca85e742c96fcd0d65b06abe69f37f9b19369562fc3e4fc3a2cef8efa11",
+  "instruments/neuron-allen/lean/check5/attempts/003-Items.out": "bcb04f4d7ecf387b02fe300fcf86f1ceb56eefc9f99430250a9c0849bf34f710",
+  "instruments/neuron-allen/lean/check5/attempts/004-Items.out": "4ab60684f837aef5bf28fb4ed7dd8212efd615dc7953ae092b25a4a038f9e4df",
+  "instruments/neuron-allen/lean/check5/attempts/005-build-Items.out": "4c688acbc03f20e4ef96301aef3ce5eb1764b848788ef26c57bc8fd7dddf9cc6",
+  "instruments/neuron-allen/lean/check5/attempts/006-Controls.out": "edb0a28c591337ba9a791bbd4b34866ab95df387160e164423e05bda18c01bd4",
+  "instruments/neuron-allen/lean/check5/attempts/007-Controls.out": "0f094348b085f91d2c5aa0d73badef7a4db5cdfb6f1db95428949dde113a69cf",
+  "instruments/neuron-allen/lean/check5/attempts/008-build-Controls.out": "33a8567c77616edfc35bfe276cc626b1420eede2f1e1a03bf951cd5f599c11f6",
+  "instruments/neuron-allen/lean/check5/attempts/009-Sorry.out": "feef80fdcec5a3cbd0ab12125b36f119bc3ed61f42e5086ad32938ea69a3eaab",
+  "instruments/neuron-allen/lean/check5/attempts/010-Axioms5.out": "bdefefffcbd0881b817e1911f1fc07c4a0cbb6b7ca7955065ae9629975bbf3b6",
+  "instruments/neuron-allen/lean/check5/attempts/011-Axioms5.out": "feacec1d4b7954035a310f3f4494af2dbf9ea5629f44fcc5b8113e91d46f7917",
+  "instruments/neuron-allen/lean/check5/attempts/012-build-Controls.out": "689f6e932c9b3d9cd622870673c976df51ff6a3d97c23279d8193ebdb5d31cff",
+  "instruments/neuron-allen/lean/check5/attempts/scratch_xor.lean": "dbea5c4039a431d2b449ff6c30afe4ac0171df9609bbc5901cb222c475ae6f6b",
+  "instruments/neuron-allen/lean/check5/attempts/tamper-probe.py": "87541c1e8304e736749799fff32d07cdb3fbdd127c3deb6f48de007bc0c1e5fb",
+  "instruments/neuron-allen/lean/check5/attempts/tamper-trials.txt": "dbbb38bc8cb6faa85ee0a226719f6e397fb45e5ee1070f32399f17ace21319d4",
+  "instruments/neuron-allen/lean/check5/attempts/trial-leche-n5-t.out": "81185572bdee956d2770d1fdacabbfe673c04406927db3ee7d07a19859457080",
+  "instruments/neuron-allen/lean/check5/attempts/trial-leche-n5.out": "6bfd5838c904dad88da5cf876f7d46ce17ab7d1982e1fdbba3a3b89f960c0cf9",
+  "instruments/neuron-allen/lean/check5/attempts/trial-nanoda-n5-t.out": "a106cf174536858fa79f3675b6b5261e603982128c4a83c79066a283824fae6d",
+  "instruments/neuron-allen/lean/check5/attempts/trial-nanoda-n5.out": "4c0f343583db01d41374862cff80c2a455a3115bd6cf335190fde92b31694083",
+  "instruments/neuron-allen/lean/check5/attempts/try.sh": "21d9fbad1254e99e240099f9b670c483bff57ed3731ea613b6291d9b18d2e35e",
+  "instruments/neuron-allen/lean/check5/attempts/work-finished.txt": "af079e7353f929fdafdef94229d1038f352acf8aee9162c5dca592db60eda6ea",
+  "instruments/neuron-allen/lean/check5/attempts/work-started.txt": "575882250b87cfa5e3cccb208c71b4657fcc49a0506960a35843d2c80ae6fd3b",
+  "instruments/neuron-allen/lean/check5/axioms.out": "4cfdd4d2ec4c7e8ca4aac7e098c518dc85f4033e84781064b8a33a2c22043ce6",
+  "instruments/neuron-allen/lean/check5/axioms_check.out": "96d13d022a2bfecc7e5a350a5682329a12311c5f310f1b5a45670b5d0bfd9a80",
+  "instruments/neuron-allen/lean/check5/axioms_check.py": "74e415a864973140716a35d2e9e3ed5fe29081e5df931e7fdf3e1bdf54df06cc",
+  "instruments/neuron-allen/lean/check5/build.out": "9c8ddc817702cbe17deecc86b1b79b5d8a8373a39079bfc5d5caf2c42471c6a9",
+  "instruments/neuron-allen/lean/check5/decls.txt": "85b26967c3d2f77048e3ed6a503d75a09729f3c2ee44908aee70bcfb3090da2a",
+  "instruments/neuron-allen/lean/check5/finished.txt": "2b607972695fa8c9803f49739f9a8daad091465b4c9a3976095f4c71b0ccee96",
+  "instruments/neuron-allen/lean/check5/leche-neuron5-red6.out": "e3ba18694e907a3b22b830884ed2b0ae7c7b22fe50fec4aaedbaecc860045490",
+  "instruments/neuron-allen/lean/check5/leche-neuron5.out": "5b2c93ec645a940af832614ed19bf1474f0fc9942e6df234236fd5a716b90e5a",
+  "instruments/neuron-allen/lean/check5/nanoda-neuron5-red6.json": "48826ffd9c35b13931d31dcecf3365c84661faabdfd9e274843483937bae3be6",
+  "instruments/neuron-allen/lean/check5/nanoda-neuron5-red6.out": "bbe91f5aeb21f338c0224e9b818237a725d788b62434e8c98ae280baad7ac6c5",
+  "instruments/neuron-allen/lean/check5/nanoda-neuron5.json": "23dff66493b7edacbc8d4ff5f2cae3901b756cd3767d31c9cbd306b97d75928f",
+  "instruments/neuron-allen/lean/check5/nanoda-neuron5.out": "3418b3f6a927724116612ff5f1b403dd46cc86ce0c8224e9024b18dad85c4e25",
+  "instruments/neuron-allen/lean/check5/red5-check.out": "d29000ff08b0aa70e6392156d425064fb86c13eae73c5909091e0942656b03be",
+  "instruments/neuron-allen/lean/check5/red5-decls.txt": "da732852d19ebb47e6b894be249d7313f410c0aa4a11c2efb516623f0287f7fe",
+  "instruments/neuron-allen/lean/check5/red5-sorry.out": "10470c7f48f1efdf52e2dd69a19955b547f75e849b0471e0e1f295b3facb2d82",
+  "instruments/neuron-allen/lean/check5/run5.sh": "273767ecec7395340a691a8aa6f09435f94247b48facaf31b72c1d3861271258",
+  "instruments/neuron-allen/lean/check5/started.txt": "dc2b13a0543dc8b1735c75db95b8840d0f759491858557d040659290749d9e27",
+  "instruments/neuron-allen/lean/check5/tamper5.py": "4b6e33889090dd1005a63add4edf79836ea8e837f474b7feedea33f590f4e559",
+  "instruments/neuron-allen/lean/check5/tamper5.txt": "ea286a9f053ea282069b406bd55495a8f65d69d1ba2472c129f6b67896fb0e97",
+  "instruments/neuron-allen/lean/check5/verdict.txt": "a284d741b11c4e1f6294a0461bcf53d0f9426811f13b9ddc117085dc8ae77c1e",
+  "instruments/neuron-allen/lean/lake-manifest.json": "2fc660c5280ed4b2c5d6e28baa335d929f4a6aa988993058e0086ed6b778868a",
+  "instruments/neuron-allen/lean/lakefile.toml": "06df9d43e46b802510cbfb232346eb40e11a5a70acaf14695ed7fa56a5c59245",
+  "instruments/neuron-allen/lean/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+  "instruments/neuron-allen/read_a6.py": "e7e8b3e7bfe5a85a8c119dbf9c7caac6523f38b04956db862f50c1ea3a3e2e6c",
+  "instruments/neuron-allen/read_b6.mjs": "776c279f565bf52dc58c186a9fe153c90e27a74e8e21a63d2017a59ae53bcfd7",
+  "instruments/recorder/CONTRACT-v3.md": "c889ed72c8b6e09784dd06dcaf7568442708242fc87b02c5a450e53ff0ac8c59",
+  "instruments/verdict.js": "b791f9d813a2d8208a9d9afb86a07ea79f8368293cfa6c00ca7d6aeb0ed07e18",
+  "tools/lib/recorder-v3.js": "8b557832bdc49a9eb91c2383fa76f9002077a9a99938a19070002ed9fe8a8c2f",
+  "tools/record-lane-v3.js": "e25a8a0195772f38ff093756c50fd882606d16228847a87aca02f030dc2bfbfd"
+ }
+}
