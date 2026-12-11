@@ -315,3 +315,36 @@ As in DEV-PROTOCOL-R2 section 11.
   timing pods (US$0.14 per hour each) and one 32-vCPU work pod (US$1.12 per hour), about 4 h, about US$10. A run that
   would pass US$20 is stopped and reported. The pods are listed before the launch and after any failure, and each is
   deleted once its files are home and checked.
+
+### Amendment 2 (2026-12-11T16:49:24Z, before any confirmation fit): nine timing pods for ten seeds, on four machines
+
+Written by Claude (the AI model) after the pods for the confirmation were created and before any confirmation fit.
+
+- **What changed, 1: nine timing pods, not ten.** Amendment 1 put each seed on its own timing pod. Nine 4-vCPU pods
+  on an AMD Ryzen Threadripper 7960X (24 cores; cpu5c, EU-RO-1) were placed. Eight attempts at a tenth were made: the
+  first never started, and each of the other seven landed on a host with another CPU (an AMD EPYC 9575F); all eight
+  were deleted before any job ran on them, because Amendment 1 times every seed on the one CPU model of the preflight. So seed i of
+  seeds-confirm.json runs on timing pod t(i mod 9): seed 994357070 (the tenth) runs on t0 after seed 609312442 (the
+  first), pass 1 then pass 2 of the first, then pass 1 then pass 2 of the second, one process at a time. Each seed's
+  two arms still alternate per image inside one process on one pod, as sealed.
+- **What changed, 2: the pods share machines.** Amendment 1 said "The ten seeds run on ten hosts, so a fault of one
+  host touches one seed". The nine timing pods sit behind 4 public
+  addresses: t0 alone; t1 and t2; t3 and t4; t5, t6, t7 and t8. Pods behind one address are taken to share a machine; RunPod does not let a pod choose its host.
+- **The file that changed.** confirm/amend-1/fanout.py: seed i goes to timing pod i mod n, a pod given two seeds
+  receives every file of both before its first job, and its jobs run in the order above (priority 10 × turn + pass);
+  the runner logs each timing pod's seeds in order. Re-pinned in confirm/amend-1/inputs.sha256 (fanout.py b0b38e92…;
+  fanout.sh, podjob.py and pod_setup.sh unchanged).
+- **What it can move.** A seed's ratio is still timed on one machine with both arms alternating, so a neighbour's load
+  falls on both arms of that seed. Pods on one machine can still slow each other through shared caches and memory, and
+  a fault of one machine can touch every seed on it. Every job's pod, host, CPU model and load average are in the
+  attempt (pods/jobs.jsonl, pods.json, pods/envs.json), and the record says which seeds shared a machine.
+- **Budget.** Nine timing pods (US$0.14 per hour each) and the work pod (US$1.12 per hour), about US$2.38 per hour.
+  t0 times two seeds, so the run is longer than Amendment 1's 4 h: about 5 h, about US$12, within the US$25 ceiling.
+  The stop at US$20 stands.
+- **What had been seen.** Nothing of the confirmation. Two dry runs of the changed runner on UNTRAINED networks and
+  synthetic inputs: dry-4 stopped at its first check (the work pod held the new fanout.py against the old pin: REFUSED
+  (data), as designed); dry-5, with the new pin, put both dry seeds on one timing pod and ran them in the order above (pass 1 and 2 of
+  9001, then of 9002, each starting as the last ended), exit 0, 23 of 23 controls fired, its exports, accuracies and
+  selection equal to dry-3's.
+- **What does not change.** Everything else in Amendment 1 and in the sealed text: the statement, the rule, the
+  checks, the controls, the CPU model of the timed queries.

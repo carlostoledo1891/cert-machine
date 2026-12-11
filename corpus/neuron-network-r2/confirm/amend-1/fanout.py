@@ -21,8 +21,10 @@ run (REFUSED, resources); nothing falls back to the Mac silently.
   fanout.sh dry --attempt dry-3 --pods pods.json             (UNTRAINED networks, synthetic inputs, as run_confirm dry)
   fanout.py _raw <attempt_dir>                                (on a pod: the decompressed test IDX files for B)
 
-pods.json: {"work": {"id", "host", "port", "workers"}, "timing": [{"id", "host", "port"}, ...]}; timing[i] runs
-seed i of the context's seed list. Every pod job's record is appended to <attempt>/pods/jobs.jsonl; the files each
+pods.json: {"work": {"id", "host", "port", "workers"}, "timing": [{"id", "host", "port"}, ...]}; with n timing pods,
+seed i of the context's seed list runs on timing[i mod n]; a pod given two seeds runs them one after the other (pass 1
+then pass 2 of the first, then of the second), one process at a time, and receives every file of both before its
+first job starts. Every pod job's record is appended to <attempt>/pods/jobs.jsonl; the files each
 child wrote are pulled into <attempt>/pods/staging/ first and moved into place when the sealed code asks for them.
 Exit status (D10): run_confirm.pipeline's.
 """
@@ -490,8 +492,10 @@ def main_run(args, dry):
         ", ".join("%s=%s" % (k, p.id) for k, p in pods.items())))
     ctx = att.ctx()
     seeds = ctx["seeds"]
-    if len(spec["timing"]) < len(seeds):
-        raise rc.Refused("resources", "Amendment 1: %d timing pods for %d seeds" % (len(spec["timing"]), len(seeds)))
+    nt = len(spec["timing"])
+    if nt < 1:
+        raise rc.Refused("resources", "Amendment 1: no timing pod")
+    of_seed = {s: ("t%d" % (i % nt), i // nt) for i, s in enumerate(seeds)}   # seed -> (pod, its turn on that pod)
     fz = rc.jload(att.p("frozen.json"))
     prim = [n for n in rc.primary_names(ctx) if n in fz["exports"]]
     rest = [n for n in fz["exports"] if n not in rc.primary_names(ctx)]
@@ -508,7 +512,7 @@ def main_run(args, dry):
     sj = acc_jobs(att, rest, 10)
     fan.send(W, pj + sj)
     # the timing pods are prepared while the accuracy runs
-    for i, s in enumerate(seeds):
+    for i in range(min(nt, len(seeds))):
         envs["t%d" % i] = prepare(pods["t%d" % i], att, ctx, att.log)
     rc.jdump(att.p("pods", "envs.json"), envs)
     fan.wait([j["id"] for j in pj], "primary accuracy")
@@ -517,17 +521,24 @@ def main_run(args, dry):
     # 4. the timing pods: seed i on pod t<i>, pass 1 then pass 2, one process at a time
     sel = rc.jload(att.p("selection.json"))["seeds"]
     tj = []
-    for i, s in enumerate(seeds):
+    plan = {}   # pod -> [(turn, seed, export names)]
+    for s in seeds:
         e = sel[str(s)]
-        names = [e["nets"][m]["name"] for m in rc.PRIMARY if e["nets"][m]["status"] == "done"]
         if e["refused"] and not e["images"]:
             continue   # the sealed stage_pass skips it and marks why
-        pod = pods["t%d" % i]
-        push_attempt(pod, att, names, extra=["selection.json"])
-        jobs = [{"argv": argv_pass(att, pas, s), "out": att.p("pass%d" % pas, "seed-%d.stdout" % s), "prio": pas,
-                 "products": ["pass%d/seed-%d" % (pas, s)]} for pas in (1, 2)]
-        fan.send(pod, jobs)
-        tj += jobs
+        pn, turn = of_seed[s]
+        plan.setdefault(pn, []).append((turn, s, [e["nets"][m]["name"] for m in rc.PRIMARY
+                                                  if e["nets"][m]["status"] == "done"]))
+    for pn, items in sorted(plan.items()):   # every file a pod needs is on it before its first job
+        push_attempt(pods[pn], att, [n for _, _, ns in items for n in ns], extra=["selection.json"])
+    for pn, items in sorted(plan.items()):
+        for turn, s, _ in sorted(items):
+            jobs = [{"argv": argv_pass(att, pas, s), "out": att.p("pass%d" % pas, "seed-%d.stdout" % s),
+                     "prio": 10 * turn + pas, "products": ["pass%d/seed-%d" % (pas, s)]} for pas in (1, 2)]
+            fan.send(pods[pn], jobs)
+            tj += jobs
+        att.log("Amendment 1: timing pod %s (%s): seeds %s, in this order" % (
+            pn, pods[pn].id, ", ".join(str(s) for _, s, _ in sorted(items))))
     # the secondary cells go to the work pod now (descriptive; they share it with the secondary accuracy)
     push_attempt(W, att, [], extra=["selection.json"])
     k = args.sec_k if dry else None
