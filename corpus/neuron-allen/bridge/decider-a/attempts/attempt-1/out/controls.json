@@ -1,0 +1,203 @@
+[
+ {
+  "control": 5,
+  "name": "tampered file",
+  "planted": "a copy of each NWB file with the byte at the middle offset XOR 0xFF (temporary folder outside the repository, deleted after)",
+  "expected": "the pin gate stops before any HDF5 object is opened: REFUSED for data",
+  "observed": [
+   {
+    "file": "nwb-618225494.nwb",
+    "byteOffset": 15057626,
+    "stopped": true,
+    "observed": "REFUSED (data): sha256 mismatch on tampered.nwb: expected f68947f5ca1899ec69075c7ce3c6ee7629366d2d7947386d5bcf734cc098fef5, got 5ef32f3d5726ceb698b914bd187a1321a876621a901e152cd250e5637a9e2390"
+   },
+   {
+    "file": "nwb-496573484.nwb",
+    "byteOffset": 55458173,
+    "stopped": true,
+    "observed": "REFUSED (data): sha256 mismatch on tampered.nwb: expected 6e5ce4d42e821e460eecaa4b4f7b544bbe4c40b529ad262a7cc56edd52db6f4c, got 5abbbf6c991af2c677aaa6745fa53854f436a4412e8d2d68ececec0f06aeca0d"
+   }
+  ],
+  "fired": true
+ },
+ {
+  "control": 1,
+  "file": "human",
+  "name": "unit factor",
+  "planted": "the stimulus read under: R-conv",
+  "expected": "B1(b) REFUTED on the three sweeps; n_E1(clear) differs from the reading of record",
+  "observed": {
+   "B1(b)": {
+    "null": "REFUTED",
+    "onset": "REFUTED",
+    "clear": "REFUTED"
+   },
+   "n_E1_clear_wrong": 0,
+   "n_E1_clear_record": 63,
+   "seconds": 0.0
+  },
+  "fired": true
+ },
+ {
+  "control": 1,
+  "file": "mouse",
+  "name": "unit factor",
+  "planted": "the stimulus read under: factor 10^12 applied",
+  "expected": "B1(b) REFUTED on the three sweeps; n_E1(clear) differs from the reading of record",
+  "observed": {
+   "B1(b)": {
+    "null": "REFUTED",
+    "onset": "REFUTED",
+    "clear": "REFUTED"
+   },
+   "n_E1_clear_wrong": 3637,
+   "n_E1_clear_record": 46,
+   "seconds": 13.5
+  },
+  "fired": true
+ },
+ {
+  "control": 2,
+  "file": "human",
+  "name": "off-by-one window",
+  "planted": "W' = W shifted by one sample (start W.start + 1) and lengthened by one (A18)",
+  "expected": "B2(a), B2(b) REFUTED on W'; the fixture spike at the window's last step changes count",
+  "observed": {
+   "W": [
+    51000,
+    50000
+   ],
+   "W'": [
+    51001,
+    50001
+   ],
+   "B2(a) on W'": "REFUTED",
+   "B2(b) on W'": "REFUTED",
+   "fixture spike at the last step of W' (index 101001): count W, W'": [
+    0,
+    1
+   ],
+   "beside: spike at the last step of the true W (index 100999): count W, W'": [
+    1,
+    1
+   ],
+   "beside: spike at the first step of W (index 51000): count W, W'": [
+    1,
+    0
+   ]
+  },
+  "fired": true
+ },
+ {
+  "control": 2,
+  "file": "mouse",
+  "name": "off-by-one window",
+  "planted": "W' = W shifted by one sample (start W.start + 1) and lengthened by one (A18)",
+  "expected": "B2(a), B2(b) REFUTED on W'; the fixture spike at the window's last step changes count",
+  "observed": {
+   "W": [
+    204000,
+    200000
+   ],
+   "W'": [
+    204001,
+    200001
+   ],
+   "B2(a) on W'": "REFUTED",
+   "B2(b) on W'": "REFUTED",
+   "fixture spike at the last step of W' (index 404001): count W, W'": [
+    0,
+    1
+   ],
+   "beside: spike at the last step of the true W (index 403999): count W, W'": [
+    1,
+    1
+   ],
+   "beside: spike at the first step of W (index 204000): count W, W'": [
+    1,
+    0
+   ]
+  },
+  "fired": true
+ },
+ {
+  "control": 3,
+  "name": ">= for >",
+  "planted": {
+   "El": 0,
+   "R_input": 1,
+   "C": 1,
+   "dt": "1/2",
+   "theta": "3/4",
+   "spike_cut_length": 0,
+   "V0": 0,
+   "input": [
+    1,
+    1,
+    0
+   ]
+  },
+  "expected": "V = theta exactly at loop index 1: > gives no spike, >= gives one; B3(c) between an exact > arm and a binary64 >= arm REFUTED",
+  "observed": {
+   "spike lists": {
+    "exact>": [],
+    "naive>": [],
+    "binary64>": [],
+    "exact>=": [
+     1
+    ],
+    "naive>=": [
+     1
+    ],
+    "binary64>=": [
+     1
+    ]
+   },
+   "B3(c) exact> vs binary64>=": "REFUTED",
+   "witness": {
+    "listIndex": 0,
+    "first": null,
+    "second": 1
+   }
+  },
+  "fired": true
+ },
+ {
+  "control": 4,
+  "file": "human",
+  "name": "planted spike",
+  "planted": "null sweep response copy: samples [76000, 76050) set to +0.040 V (1 ms at W's midpoint); clear sweep metadata copy with num_spikes + 1 (A20)",
+  "expected": "D0 counts exactly one more; B5(b) on the copy REFUTED; B5(a) with num_spikes+1 REFUTED",
+  "observed": {
+   "D0 null original": 0,
+   "D0 null planted": 1,
+   "planted indices counted": [
+    76000
+   ],
+   "B5(b) on copy": "REFUTED",
+   "B5(a) with num_spikes+1": "REFUTED",
+   "num_spikes+1": 65,
+   "D0 clear": 64
+  },
+  "fired": true
+ },
+ {
+  "control": 4,
+  "file": "mouse",
+  "name": "planted spike",
+  "planted": "null sweep response copy: samples [304000, 304200) set to +0.040 V (1 ms at W's midpoint); clear sweep metadata copy with num_spikes + 1 (A20)",
+  "expected": "D0 counts exactly one more; B5(b) on the copy REFUTED; B5(a) with num_spikes+1 REFUTED",
+  "observed": {
+   "D0 null original": 0,
+   "D0 null planted": 1,
+   "planted indices counted": [
+    304000
+   ],
+   "B5(b) on copy": "REFUTED",
+   "B5(a) with num_spikes+1": "REFUTED",
+   "num_spikes+1": 23,
+   "D0 clear": 22
+  },
+  "fired": true
+ }
+]

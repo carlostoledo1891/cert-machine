@@ -1,0 +1,141 @@
+diff --git a/controls.mjs b/controls.mjs
+index 91c1f48ced39d4b56609cf8e92f21e984bfcd86c..0280982a4697958a8e35de0a3a42f7153fb44543
+--- a/controls.mjs
++++ b/controls.mjs
+@@ -36,18 +36,26 @@
+         fired:units.every(u=>u.verdict==='REFUTED') && wrong!==original};
+     });
+ }
+-export function windowControl(files) {
+-  return byFile(2,'Start at i0 + 1 and increase the observed W length by one. Place a single fixture spike at W’s original last index.',
+-    'Both B2 statements are REFUTED and the fixture count changes.',files,f=>{
++export function windowControl(files, amendment = 1) {
++  const amended = amendment === 2;
++  const planted = amended
++    ? 'Start W′ at i0 + 1 with L + 2 samples and place the single fixture spike at its final included index.'
++    : 'Start at i0 + 1 and increase the observed W length by one. Place a single fixture spike at W’s original last index.';
++  const expected = amended
++    ? 'Both planted B2 statements are REFUTED and W′ counts exactly one more fixture spike than W.'
++    : 'Both B2 statements are REFUTED and the fixture count changes.';
++  return byFile(2,planted,expected,files,f=>{
+       const trials = f.sweeps.map(s=>{
+         const w = s.window;
+-        const changed = {start:s.i0+1,end:s.i0+1+(w.end-w.start)+1};
++        const length = amended ? s.L+2 : (w.end-w.start)+1;
++        const changed = {start:s.i0+1,end:s.i0+1+length};
+         const test = bounds(changed,s.i0,s.L);
+-        const fixture = [w.end-1];
++        const fixture = [amended ? changed.end-1 : w.end-1];
+         const oldCount = inWindow(fixture,w).length, newCount = inWindow(fixture,changed).length;
+         return {sweep:s.number,original:{start:w.start,end:w.end},changed,lastSpike:fixture[0],oldCount,newCount,
+           B2a:test.startMatches ? 'CERTIFIED':'REFUTED',B2b:test.lengthMatches ? 'CERTIFIED':'REFUTED',
+-          fired:!test.startMatches && !test.lengthMatches && oldCount!==newCount};
++          fired:!test.startMatches && !test.lengthMatches &&
++            (amended ? BigInt(newCount)===BigInt(oldCount)+1n : oldCount!==newCount)};
+       });
+       return {trials,fired:trials.every(t=>t.fired)};
+     });
+diff --git a/decider_b.mjs b/decider_b.mjs
+index 9d22718ff04c55a9e7e7355ce8bd967f3522c586..1663fb7c08937b1f9332c7c2a2ca80efb4a4267d
+--- a/decider_b.mjs
++++ b/decider_b.mjs
+@@ -13,9 +13,9 @@
+ 11. Control 1 challenges B1(b) and its dependent items per file. Control 3 guards model decisions in B3 and B6. Control 4 guards detector results in B5 and B6 and replaces 1 ms at the null-window midpoint with exact +0.040 V. Control 5 guards all items and flips one bit in the digest input stream.
+ 12. Each verdict is decider B’s result pending independent agreement. Refusals retain available measurements and the underlying predicate result, with the blocking rule recorded separately.
+ */
+-import { readFile, writeFile, mkdir, rename, rm } from 'node:fs/promises';
++import { readFile, writeFile, mkdir, rename, rm, realpath } from 'node:fs/promises';
+ import { join } from 'node:path';
+-import { verifyInputs, InputError } from './pins.mjs';
++import { verifyInputs, InputError, amendment2Pins } from './pins.mjs';
+ import { ZERO, decimal, jsonWithNumberText } from './rational.mjs';
+ import { fileInfo, readSweep, readingsFor, required, MissingData } from './nwb.mjs';
+ import { row, refused, withhold, unitRows, afterB1, decideSweep } from './items.mjs';
+@@ -30,10 +30,14 @@
+   for (let i=0;i<args.length;i++) {
+     if (args[i]==='--control-5-probe') { options.probe=true; continue; }
+     const arg = args[i];
+-    if (!['--inputs','--data','--out'].includes(arg) || !args[i+1]) throw new Error('Expected --inputs DIR --data DIR --out DIR');
++    if (!['--inputs','--data','--out','--amendment'].includes(arg) || !args[i+1]) throw new Error('Expected --inputs DIR --data DIR --out DIR or --amendment 2');
+     options[arg.slice(2)] = args[++i];
+   }
+-  if (!options.inputs || !options.data || !options.out) throw new Error('Expected --inputs DIR --data DIR --out DIR');
++  if (options.amendment !== undefined) {
++    if (options.amendment !== '2' || options.probe) throw new Error('Expected --amendment 2 for the window control alone');
++    options.inputs ??= 'inputs';
++    options.out ??= 'out_b_rev2';
++  } else if (!options.inputs || !options.data || !options.out) throw new Error('Expected --inputs DIR --data DIR --out DIR');
+   return options;
+ }
+ function checkConfig(c) {
+@@ -155,10 +159,37 @@
+   ].join('\n');
+ }
+ 
++async function runAmendment2(options,start) {
++  const baseline = 'out_b';
++  const hashes = await verifyInputs({inputs:options.inputs,out_b:baseline},undefined,amendment2Pins);
++  const rows = JSON.parse(await readFile(join(baseline,'results.json'),'utf8'));
++  const prior = JSON.parse(await readFile(join(baseline,'inputs.json'),'utf8'));
++  const files = specimens.map(({id,numbers})=>({
++    id,reading:prior.readingsOfRecord.find(r=>r.specimen===id).reading,
++    sweeps:numbers.map(number=>{
++      const {values} = rows.find(r=>r.specimen===id && r.sweep===number && r.item==='B0' && r.verdict==='CERTIFIED');
++      return {number,i0:Number(values.i0),L:Number(values.L),
++        window:{start:Number(values.window.start),end:Number(values.window.end)}};
++    }),
++  }));
++  const control = windowControl(files,2);
++  await mkdir(options.out,{recursive:true});
++  if (await realpath(options.out) === await realpath(baseline)) throw new Error('Amendment 2 requires a separate output directory');
++  await writeAtomically(join(options.out,'controls.json'),pretty([control]));
++  const end = Date.now();
++  const manifest = {revision:2,amendment:2,controlsRun:[2],files:hashes,node:process.version,
++    windowSource:'Revision-1 B0 window, i0 and L in out_b/results.json',
++    revision1Reader:{h5wasm:prior.h5wasm,hdf5:prior.hdf5},hdf5Opened:false,
++    startedUTC:new Date(start).toISOString(),endedUTC:new Date(end).toISOString(),wallMilliseconds:end-start};
++  await writeAtomically(join(options.out,'inputs.json'),pretty(manifest));
++  process.stdout.write('Amendment 2: control 2 '+(control.fired ? 'fired' : 'did not fire')+'.\n');
++}
++
+ async function main() {
+   const start = Date.now();
+   const deadline = start+4*60*60*1000;
+   const options = optionsFrom(process.argv.slice(2));
++  if (options.amendment==='2') return runAmendment2(options,start);
+   const tamper = (path,offset,chunk) => {
+     if (path===tamperFile && offset===0) chunk[0] ^= 1;
+     return chunk;
+diff --git a/pins.mjs b/pins.mjs
+index b59decb66b1546243b4431b66c7bede681d47cbb..b50abb2c4af11e8932e7af4fd6c7d47ad255844e
+--- a/pins.mjs
++++ b/pins.mjs
+@@ -18,6 +18,15 @@
+   ['data', 'nwb-496573484.nwb', '6e5ce4d42e821e460eecaa4b4f7b544bbe4c40b529ad262a7cc56edd52db6f4c', 110916346],
+ ];
+ 
++// Amendment 2 consumes the recorded window bounds and file readings from
++// revision 1. Its control does not open the NWB files or replay an item.
++export const amendment2Pins = [
++  pins[0],
++  ['inputs', 'PREREG-4-amended.md', 'f5714db20d719405d1389bbbed0f1a58c59ef7763ad8d316fdbe8e61cd5b90aa'],
++  ['out_b', 'results.json', '1bf3f8ffa6e0d2cec6882d953d743882092dbfa4e7d99e5e6345a2a9ab7fe573'],
++  ['out_b', 'inputs.json', 'f9c6e5dfd3a3f137cf46d6ed4c4feb1239a742f190fd32804d68b1450d58b13d'],
++];
++
+ export class InputError extends Error {
+   constructor(file, details) {
+     super('REFUSED for data: ' + file + ' ' + JSON.stringify(details));
+@@ -28,9 +37,9 @@
+ 
+ // A control can supply a transformed read stream. The comparison and stop path
+ // are identical to production, and no new NWB file is ever written.
+-export async function verifyInputs(dirs, transform) {
++export async function verifyInputs(dirs, transform, filePins = pins) {
+   const manifest = {};
+-  for (const [root, relative, expected, length] of pins) {
++  for (const [root, relative, expected, length] of filePins) {
+     const key = join(root, relative);
+     const hash = createHash('sha256');
+     let bytes = 0;
+

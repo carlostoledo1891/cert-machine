@@ -1,0 +1,27 @@
+{
+ "what": "The amendments to corpus/neuron-allen/bridge/PREREG-4.md, transcribed for the lane recorder from the PREREG's own Amendments section (the PREREG is the text that binds; this file repeats its words, each amendment joined into one line, and adds nothing but the fields title, written and relativeToResults, which quote the amendment's own heading). PREREG-4 as sealed is commit 45c4673c (committed 2026-12-10T23:35:00Z; its bytes then had sha256 86797b9d6643a44a7f15019a2f5a85f4e7ab94915ac65e02c53903d1373209a7, with an Amendments section reading 'None.'); Amendment 1 was appended in 4786006d (sha256 9c5eff7d644e14887f8e0d6ceb52224658f34157d69f335b5cafd0047caf2cd3), Amendment 2 in b4c464a6 (sha256 f5714db20d719405d1389bbbed0f1a58c59ef7763ad8d316fdbe8e61cd5b90aa). Amendment 1 changes arm S only, which no verdict reads: it changes nothing in corpus/neuron-allen/lane4.plan.json and no revision names it. Amendment 2 is revision 2.",
+ "amendments": [
+  {
+   "id": "A1",
+   "title": "Amendment 1 (2026-12-10T23:56:33Z), arm S only",
+   "written": "2026-12-10T23:56:33Z",
+   "relativeToResults": "written after arm S's first attempt failed and before the lane lead read any output of decider A or decider B (the amendment's own heading)",
+   "change": "**Amendment 1 (2026-12-10T23:56:33Z), arm S only, written after arm S's first attempt failed and before the lane lead read any output of decider A or decider B.** What had been seen: arm S's first pod (python:3.12-slim pinned by digest, entrypoint `sleep infinity`, EU-RO-1) never brought its container up (exec answered \"container is starting\" for 15 minutes, one restart), so no step ran and nothing was computed; the pod was deleted (spend about US$0.04). Decider B's run had ended (exit 0) and decider A's was in progress; neither output was opened. Changes, both to arm S's job, none to any item, decider or verdict: 1. **Image.** Step 1's image becomes a RunPod-maintained CPU base image from the platform's catalog (the kind earlier pods of this repository started reliably), pinned by digest at launch, with Python 3.12 installed in the job if the image lacks it; the start command is the image's own. The credential step is unchanged (as earlier pod scripts here do: unset RUNPOD_API_KEY and RUNPOD_SECRET_KEY, list the names, stop if one remains). 2. **Getting outputs off the pod.** No server is opened on the pod. The small outputs (pip freeze, pins, dtypes, pipeline version, dt, spike_time_steps, grid_spike_times, interpolated_spike_times) come off through the platform's exec channel and are checked against the pod's manifest; the large arrays (each stimulus and voltage .npy) stay on the pod and only their sha256, dtype, shape and byte layout come off. \"S's voltage array equals arm R's bit for bit\" and \"S's stimulus equals E2's sample for sample\" are then read as equality of sha256 over the same byte layout (little-endian float64 for voltage, float32 for stimulus, C order), which each decider computes for its own arrays.",
+   "source": {
+    "file": "corpus/neuron-allen/bridge/PREREG-4.md",
+    "where": "## Amendments, Amendment 1"
+   }
+  },
+  {
+   "id": "A2",
+   "title": "Amendment 2 (2026-12-11T00:01:14Z), red control 2 only",
+   "written": "2026-12-11T00:01:14Z",
+   "relativeToResults": "written AFTER both deciders' outputs were seen by the lane lead (the amendment's own heading): every verdict and value of decider A and of decider B, decider B's control 2 not fired and 42 of its 81 readings REFUSED for control",
+   "change": "**Amendment 2 (2026-12-11T00:01:14Z), red control 2 only, written AFTER both deciders' outputs were seen by the lane lead.** What had been seen: every verdict and value of decider A (run of record exit 0, all five controls fired) and of decider B (run exit 0; control 2 did not fire under its reading, so 42 of its 81 readings were REFUSED for control); the two agree on every measured value (units, windows, every arm's counts and spike lists, D0 and D1, Allen's counts). The text of control 2, \"a fixture with a spike at the last step of W must change count\", was read two ways: as the last step of the planted window W′ (decider A, reading A18; then the spike lies outside W and inside W′, and the count changes) and as the last step of the true W (decider B, reading 10; then the spike lies inside both, and the count cannot change, so the control cannot fire). Change: the fixture's spike is placed at the last step of the planted window W′ (start i0 + 1, length L + 2 samples as each decider built it), which lies outside W; the control fires when the count in W′ exceeds the count in W by one. Revision 1 of the record keeps the sealed text and its consequence (decider B's control 2 did not fire: the items it guards are REFUSED for control in revision 1); revision 2 applies this amendment, re-running control 2 only, in both deciders; no item, arm or other control changes.",
+   "source": {
+    "file": "corpus/neuron-allen/bridge/PREREG-4.md",
+    "where": "## Amendments, Amendment 2"
+   }
+  }
+ ]
+}
