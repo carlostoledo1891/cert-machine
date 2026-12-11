@@ -1,0 +1,41 @@
+{
+ "what": "PREREG-R2's 10 confirmation seeds (DEV-PROTOCOL-R2 section 3), one list for every model, so runs pair by seed; none a development seed",
+ "written": "2026-12-11T11:28:17Z",
+ "writtenNote": "date -u read in the command that wrote this file (D9)",
+ "master_seed": 20261213,
+ "rule": "random.Random(20261213).randrange(1, 2**31), drawn in sequence; a draw in the excluded set or already kept is skipped; the first 10 kept, in draw order",
+ "draws": 10,
+ "skipped": [],
+ "excluded_count": 1423,
+ "excluded_sources": {
+  "neuron-network/confirm/seeds-confirm.json": "6baba901d7f504ec12b005cd71662fbc433b47021c9e047154f5a91d71841cac",
+  "neuron-network-r2/code/circ/seeds-circ.json": "cc748ab24b2ebf121c719ab810bcfe91fec55d07726f1534d3cdfe51f7b301fa",
+  "neuron-network-r2/pilot/seeds-dev.json": "b3e2a9df54b000d0605059f3fcbbaed72b99b608b3558c3f41cc15ea1e073f3f"
+ },
+ "excluded_other": {
+  "7": "untrained timing estimate before the pilot (pilot/log.txt)",
+  "101": "round 1 development",
+  "202": "round 1 development",
+  "303": "round 1 development",
+  "9001": "dry-run seed (untrained)",
+  "9002": "dry-run seed (untrained)",
+  "20261211": "smoke-784 torch seed; circuits master seed",
+  "20261212": "validation split seed",
+  "20261213": "this master seed",
+  "2026121102": "round 1 master seed"
+ },
+ "seeds": [
+  609312442,
+  761395186,
+  614261098,
+  1886583627,
+  1127226597,
+  1894035717,
+  1009247016,
+  1272006114,
+  1676731035,
+  994357070
+ ],
+ "use": "each seed s: torch.manual_seed(s) before the network is built and torch.Generator().manual_seed(s) for the minibatch order (pilot/train.py); random.Random(s) for the verification order (order-confirm.json)",
+ "writer": "confirm/make_seeds.py"
+}

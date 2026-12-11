@@ -1,0 +1,63 @@
+{
+ "what": "PREREG-R2 budgets.json: trainable parameters of every model at its width in the confirmation matrix, P = w^2 + 796 w + 10 (784*w + w + w*w + w + 10*w + 10)",
+ "written": "2026-12-11T11:28:40Z",
+ "writtenNote": "date -u read in the command that wrote this file (D9)",
+ "from": {
+  "file": "pilot/out/attempt-1/widths.json",
+  "sha256": "18d61ca3185c98199bcdeb50dd25f68725e64cd2b381dd11505424b245442d07",
+  "a_star": "89/100"
+ },
+ "cells": [
+  {
+   "cell": "H-BAND@matched",
+   "model": "H-BAND",
+   "role": "primary",
+   "width": 256,
+   "parameters": 269322,
+   "formula": "256^2 + 796*256 + 10"
+  },
+  {
+   "cell": "RELU@matched",
+   "model": "RELU",
+   "role": "primary",
+   "width": 256,
+   "parameters": 269322,
+   "formula": "256^2 + 796*256 + 10"
+  },
+  {
+   "cell": "H-STEP@matched",
+   "model": "H-STEP",
+   "role": "secondary",
+   "width": 256,
+   "below_a_star": true,
+   "parameters": 269322,
+   "formula": "256^2 + 796*256 + 10"
+  },
+  {
+   "cell": "HAT@matched",
+   "model": "HAT",
+   "role": "secondary",
+   "width": 256,
+   "below_a_star": true,
+   "parameters": 269322,
+   "formula": "256^2 + 796*256 + 10"
+  },
+  {
+   "cell": "H-BAND@64",
+   "model": "H-BAND",
+   "role": "secondary (equal width)",
+   "width": 64,
+   "parameters": 55050,
+   "formula": "64^2 + 796*64 + 10"
+  },
+  {
+   "cell": "RELU@64",
+   "model": "RELU",
+   "role": "secondary (equal width)",
+   "width": 64,
+   "parameters": 55050,
+   "formula": "64^2 + 796*64 + 10"
+  }
+ ],
+ "writer": "confirm/make_budgets.py"
+}

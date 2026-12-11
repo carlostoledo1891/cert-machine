@@ -1,0 +1,59 @@
+{
+ "k": 4,
+ "seeds": {
+  "9001": {
+   "both_correct_count": 21,
+   "images": [
+    82,
+    53,
+    24,
+    105
+   ],
+   "live_arms": [
+    "H-BAND",
+    "RELU"
+   ],
+   "nets": {
+    "H-BAND": {
+     "name": "H-BAND-w256-lr3e-4-k1_10-s9001",
+     "sha256": "f4d5a5928576da2bcce266fd541b9ccf322fd3d8726031b5c4e3dfc9af88a7f0",
+     "status": "done"
+    },
+    "RELU": {
+     "name": "RELU-w256-lr1e-3-k1-s9001",
+     "sha256": "d190984ac891df22fddce6efea17ea3cf269431f1ca53f65637ec0be040b73d1",
+     "status": "done"
+    }
+   },
+   "refused": null
+  },
+  "9002": {
+   "both_correct_count": 43,
+   "images": [
+    54,
+    75,
+    76,
+    109
+   ],
+   "live_arms": [
+    "H-BAND",
+    "RELU"
+   ],
+   "nets": {
+    "H-BAND": {
+     "name": "H-BAND-w256-lr3e-4-k1_10-s9002",
+     "sha256": "f5507fc5899a2e0024c771c082dde78fda2d6cd16aeee1ff24c29f3f348905f4",
+     "status": "done"
+    },
+    "RELU": {
+     "name": "RELU-w256-lr1e-3-k1-s9002",
+     "sha256": "a30790f4bc3ba12aad2abf64f7539b60b6ba07a463a5260afc5d9c1ad7a4e148",
+     "status": "done"
+    }
+   },
+   "refused": null
+  }
+ },
+ "what": "per seed, the first K test images in the sealed order that BOTH primary arms classify correctly, by A's and B's exact forwards (DEV-PROTOCOL-R2 section 3; check T3)",
+ "written": "2026-12-11T12:51:12Z"
+}

@@ -1,0 +1,94 @@
+2026-12-11T11:38:06Z run_confirm DRY attempt dry-1 start; pid 33479; argv dry --attempt dry-1 --jobs 6 --b-jobs 4 --sec-jobs 4
+2026-12-11T11:38:06Z stage guard: start
+2026-12-11T11:38:07Z stage guard: end {"inputs_sha256": "b304414eca3d9eac993a8e5c0ac1b14db84f20804e19ee4e03140744aff2f65c", "seal": "BYPASSED: dry run on UNTRAINED networks and synthetic inputs only"}
+2026-12-11T11:38:07Z stage train: start
+2026-12-11T11:38:07Z train: 12 fits, 6 at once (UNTRAINED, dry run)
+2026-12-11T11:38:12Z fit H-BAND-w256-lr3e-4-k1_10-s9001 done
+2026-12-11T11:38:12Z fit H-BAND-w256-lr3e-4-k1_10-s9002 done
+2026-12-11T11:38:12Z fit RELU-w256-lr1e-3-k1-s9001 done
+2026-12-11T11:38:12Z fit RELU-w256-lr1e-3-k1-s9002 done
+2026-12-11T11:38:12Z fit H-STEP-w256-lr1e-3-k1_4-s9001 done
+2026-12-11T11:38:12Z fit H-STEP-w256-lr1e-3-k1_4-s9002 done
+2026-12-11T11:38:16Z fit HAT-w256-lr3e-4-k1-s9001 done
+2026-12-11T11:38:16Z fit HAT-w256-lr3e-4-k1-s9002 done
+2026-12-11T11:38:16Z fit H-BAND-w64-lr3e-4-k1_10-s9001 done
+2026-12-11T11:38:16Z fit H-BAND-w64-lr3e-4-k1_10-s9002 done
+2026-12-11T11:38:16Z fit RELU-w64-lr1e-3-k1-s9001 done
+2026-12-11T11:38:16Z fit RELU-w64-lr1e-3-k1-s9002 done
+2026-12-11T11:38:20Z stage train: end {"done": 12, "fits": 12}
+2026-12-11T11:38:20Z stage freeze: start
+2026-12-11T11:38:20Z frozen.json written, sha256 b56587cd90d05b226ab1df42a0a346e05030481642877c018f4c50af6a14d6a8, 12 exports
+2026-12-11T11:38:20Z stage freeze: end {"exports": 12, "frozen_sha256": "b56587cd90d05b226ab1df42a0a346e05030481642877c018f4c50af6a14d6a8"}
+2026-12-11T11:38:20Z stage latency: start
+2026-12-11T11:38:25Z stage latency: end {"of": 12, "ok": 12}
+2026-12-11T11:38:25Z stage accuracy: start
+2026-12-11T11:38:25Z accuracy: test data read after the freeze; raw IDX sha256 images 31ea0e271fd606b646aa284fafd3a9bc3a511925bbe29891819e27f7b65f1549 labels e5a63deb893bf83d6e52bcb2da079f1901c3710d7bb654a5dabd4801f7f03911; 12 exports, 6 jobs
+2026-12-11T11:39:16Z stage accuracy: end {"a_cpu_s_median": 2.440043, "agree": 12, "b_cpu_s_median": 8.741280999, "of": 12}
+2026-12-11T11:39:16Z stage select: start
+2026-12-11T11:39:16Z stage select: end {"9001": 21, "9002": 43}
+2026-12-11T11:39:16Z stage pass1: start
+2026-12-11T11:39:16Z pass1 seed 9001: start (one process, loadavg (4.2138671875, 2.4560546875, 1.8408203125))
+2026-12-11T11:53:19Z dry-1 stopped at pass1 (FileNotFoundError: pass1/ not created); fixed run_confirm.py (makedirs; exceptions logged), inputs.sha256 re-written; resumed with --resume
+2026-12-11T11:53:21Z run_confirm DRY attempt dry-1 start (resume); pid 34667; argv dry --attempt dry-1 --jobs 6 --b-jobs 4 --sec-jobs 4 --resume
+2026-12-11T11:53:21Z stage guard: start
+2026-12-11T11:53:23Z stage guard: end {"inputs_sha256": "a69b5d9969e4623ba20202b677b935e2111a814895eda36048b6681d99633ae7", "seal": "BYPASSED: dry run on UNTRAINED networks and synthetic inputs only"}
+2026-12-11T11:53:23Z stage pass1: start
+2026-12-11T11:53:23Z pass1 seed 9001: start (one process, loadavg (5.15966796875, 2.83349609375, 1.99267578125))
+2026-12-11T11:56:55Z pass1 seed 9001: exit 0, process CPU 212.2 s, wall 212.8 s
+2026-12-11T11:56:55Z pass1 seed 9002: start (one process, loadavg (2.26123046875, 2.470703125, 2.0126953125))
+2026-12-11T12:00:29Z pass1 seed 9002: exit 0, process CPU 212.4 s, wall 213.1 s
+2026-12-11T12:00:29Z stage pass1: end 
+2026-12-11T12:00:29Z stage pass2: start
+2026-12-11T12:00:29Z pass2 seed 9001: start (one process, loadavg (2.0830078125, 2.29736328125, 2.03857421875))
+2026-12-11T12:01:00Z pass2 seed 9001: exit 1, process CPU 31.4 s, wall 31.4 s
+2026-12-11T12:01:00Z REFUSED (resources): pass 2 seed 9001 exited 1
+2026-12-11T12:01:00Z run_confirm: exit 1
+2026-12-11T12:36:08Z dry-1 stopped at pass2 seed 9001 (TypeError: gzip.open has no mtime; fixed to gzip.GzipFile); accuracy stage changed to the primary exports only, secondary exports moved to the secondary stage; inputs.sha256 re-written; resumed with --resume (pass2 seed 9001 is redone, its partial output kept aside)
+2026-12-11T12:36:14Z run_confirm DRY attempt dry-1 start (resume); pid 42533; argv dry --attempt dry-1 --jobs 6 --b-jobs 4 --sec-jobs 4 --resume
+2026-12-11T12:36:14Z stage guard: start
+2026-12-11T12:36:15Z stage guard: end {"inputs_sha256": "4d4343b8d85a6ff22786ea5479406938270b9cc98125ad732032581eedf7093b", "seal": "BYPASSED: dry run on UNTRAINED networks and synthetic inputs only"}
+2026-12-11T12:36:15Z stage pass2: start
+2026-12-11T12:36:15Z pass2 seed 9001: interrupted output kept as seed-9001.partial-1; the seed is redone
+2026-12-11T12:36:15Z pass2 seed 9001: start (one process, loadavg (24.78076171875, 12.486328125, 6.40087890625))
+2026-12-11T12:39:52Z pass2 seed 9001: exit 0, process CPU 212.5 s, wall 216.7 s
+2026-12-11T12:39:52Z pass2 seed 9002: start (one process, loadavg (3.10888671875, 7.50341796875, 5.595703125))
+2026-12-11T12:43:26Z pass2 seed 9002: exit 0, process CPU 212.4 s, wall 214.2 s
+2026-12-11T12:43:26Z stage pass2: end 
+2026-12-11T12:43:26Z stage checkb: start
+2026-12-11T12:43:30Z stage checkb: end {"checked": 16, "results": {"ACCEPT": 2, "NO-CLAIM": 14}}
+2026-12-11T12:43:30Z stage summary: start
+2026-12-11T12:43:30Z stage summary: end {"pass1": "inconclusive", "pass2": "inconclusive", "refusals": 0}
+2026-12-11T12:43:30Z stage controls: start
+2026-12-11T12:43:33Z control RC1: FIRED (calibration hand networks)
+2026-12-11T12:43:33Z control RC2: FIRED (calibration hand networks (calib/red_a.py, frozen; its exit 0 means every A control fired))
+2026-12-11T12:43:33Z control RC3: FIRED (calibration hand networks (calib/red_a.py, frozen; its exit 0 means every A control fired))
+2026-12-11T12:43:33Z control RC5: FIRED (calibration hand networks (calib/red_a.py, frozen; its exit 0 means every A control fired))
+2026-12-11T12:43:33Z control RC10-calibration: FIRED (calibration hand networks (calib/red_a.py, frozen; its exit 0 means every A control fired))
+2026-12-11T12:43:33Z control RC12: FIRED (calibration hand networks (calib/red_a.py, frozen; its exit 0 means every A control fired))
+2026-12-11T12:43:33Z control RC16: FIRED (verifier A's source)
+2026-12-11T12:43:33Z control RC4-calibration: FIRED (calibration hand networks)
+2026-12-11T12:43:33Z control RC6-calibration: FIRED (calibration hand networks)
+2026-12-11T12:43:33Z control RC7-calibration: FIRED (calibration hand networks)
+2026-12-11T12:43:33Z control RC8-calibration: FIRED (calibration hand networks)
+2026-12-11T12:43:33Z control RC9-calibration: FIRED (calibration hand networks)
+2026-12-11T12:43:33Z control RC4: FIRED (calibration networks only: no confirmation certificate of the kind needed (stands on RC4-calibration))
+2026-12-11T12:43:33Z control RC6: FIRED (calibration networks only: no confirmation certificate of the kind needed (stands on RC6-calibration))
+2026-12-11T12:43:33Z control RC7-RELU: FIRED (calibration networks only: no confirmation certificate of the kind needed (stands on RC7-calibration))
+2026-12-11T12:43:33Z control RC7-HAT: FIRED (calibration networks only: no confirmation certificate of the kind needed (stands on RC7-calibration))
+2026-12-11T12:43:34Z control RC8: FIRED (confirmation certificate s9001-H-BAND-t53 (REFUTED))
+2026-12-11T12:43:36Z control RC9: DID NOT FIRE (confirmation export RELU-w256-lr1e-3-k1-s9002, certificate s9002-RELU-t75 (REFUSED))
+2026-12-11T12:43:37Z control RC10: FIRED (confirmation query s9002-H-BAND-t75 (pass 1: 11 nodes))
+2026-12-11T12:43:37Z control RC11: FIRED (synthetic per-seed rows)
+2026-12-11T12:43:37Z control RC13: FIRED (a copy of the synthetic test images file; a copy of val-index.json; seed 9001's order)
+2026-12-11T12:43:41Z control RC14: FIRED (confirmation export RELU-w256-lr1e-3-k1-s9001)
+2026-12-11T12:43:41Z control RC15: FIRED (this attempt's pass-2 rows, one seed's total time changed)
+2026-12-11T12:43:41Z stage controls: end {"fired": 22, "not_fired": ["RC9"], "of": 23}
+2026-12-11T12:43:41Z stage final: start
+2026-12-11T12:43:41Z stage final: end {"V+": "REFUSED (control)", "V-": "REFUSED (control)"}
+2026-12-11T12:43:41Z stage secondary: start
+2026-12-11T12:43:41Z secondary: accuracy of 8 secondary exports by A and B
+2026-12-11T12:43:41Z accuracy: test data read after the freeze; raw IDX sha256 images 31ea0e271fd606b646aa284fafd3a9bc3a511925bbe29891819e27f7b65f1549 labels e5a63deb893bf83d6e52bcb2da079f1901c3710d7bb654a5dabd4801f7f03911; 8 exports, 4 jobs
+2026-12-11T12:44:23Z secondary accuracy: {"a_cpu_s_median": 2.190946, "agree": 8, "b_cpu_s_median": 7.814329, "of": 8}
+2026-12-11T12:44:23Z secondary: 12 (cell, seed, eps) jobs, 4 at once, no verdict
+2026-12-11T12:47:06Z stage secondary: end {"b": {"ACCEPT": 17, "NO-CLAIM": 15}, "failed_jobs": 0, "queries": 32}
+2026-12-11T12:47:06Z run_confirm: every stage ran; exit 0

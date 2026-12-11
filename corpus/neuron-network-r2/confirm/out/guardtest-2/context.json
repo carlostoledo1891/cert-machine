@@ -1,0 +1,70 @@
+{
+ "c_ns": 30000000000,
+ "cells": [
+  {
+   "cell": "H-BAND@matched",
+   "knob": "1/10",
+   "lr": "3e-4",
+   "model": "H-BAND",
+   "role": "primary",
+   "width": 256
+  },
+  {
+   "cell": "RELU@matched",
+   "knob": "1",
+   "lr": "1e-3",
+   "model": "RELU",
+   "role": "primary",
+   "width": 256
+  },
+  {
+   "cell": "H-STEP@matched",
+   "knob": "1/4",
+   "lr": "1e-3",
+   "model": "H-STEP",
+   "role": "secondary",
+   "width": 256
+  },
+  {
+   "cell": "HAT@matched",
+   "knob": "1",
+   "lr": "3e-4",
+   "model": "HAT",
+   "role": "secondary",
+   "width": 256
+  },
+  {
+   "cell": "H-BAND@64",
+   "knob": "1/10",
+   "lr": "3e-4",
+   "model": "H-BAND",
+   "role": "secondary (equal width)",
+   "width": 64
+  },
+  {
+   "cell": "RELU@64",
+   "knob": "1",
+   "lr": "1e-3",
+   "model": "RELU",
+   "role": "secondary (equal width)",
+   "width": 64
+  }
+ ],
+ "dry": false,
+ "eps": "1/255",
+ "k": 50,
+ "kth": 9,
+ "seal_commit": "HEAD",
+ "seeds": [
+  609312442,
+  761395186,
+  614261098,
+  1886583627,
+  1127226597,
+  1894035717,
+  1009247016,
+  1272006114,
+  1676731035,
+  994357070
+ ]
+}

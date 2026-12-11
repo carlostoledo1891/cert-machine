@@ -1,0 +1,117 @@
+{
+ "data_sha256": {
+  "images_gz": "146fb12e03cf89f06af610b4adaa86581dc77c02a44245fd97c95f4f708b10fe",
+  "images_raw": "31ea0e271fd606b646aa284fafd3a9bc3a511925bbe29891819e27f7b65f1549",
+  "labels_gz": "1118a61b11cb285c23159c87fea650804ebe59fdf130a7340bc9b9304076f48d",
+  "labels_raw": "e5a63deb893bf83d6e52bcb2da079f1901c3710d7bb654a5dabd4801f7f03911"
+ },
+ "files": [
+  "synthetic-images-idx3-ubyte.gz",
+  "synthetic-labels-idx1-ubyte.gz"
+ ],
+ "per_export": {
+  "H-BAND-w256-lr3e-4-k1_10-s9001": {
+   "a_correct": 32,
+   "a_cpu_ns": 2454548000,
+   "b_correct": 32,
+   "disagreement_indices": [],
+   "disagreements": 0,
+   "labels_equal": true,
+   "n": 120,
+   "name": "H-BAND-w256-lr3e-4-k1_10-s9001",
+   "status": "agree"
+  },
+  "H-BAND-w256-lr3e-4-k1_10-s9002": {
+   "a_correct": 68,
+   "a_cpu_ns": 2470164000,
+   "b_correct": 68,
+   "disagreement_indices": [],
+   "disagreements": 0,
+   "labels_equal": true,
+   "n": 120,
+   "name": "H-BAND-w256-lr3e-4-k1_10-s9002",
+   "status": "agree"
+  },
+  "RELU-w256-lr1e-3-k1-s9001": {
+   "a_correct": 66,
+   "a_cpu_ns": 2300319000,
+   "b_correct": 66,
+   "disagreement_indices": [],
+   "disagreements": 0,
+   "labels_equal": true,
+   "n": 120,
+   "name": "RELU-w256-lr1e-3-k1-s9001",
+   "status": "agree"
+  },
+  "RELU-w256-lr1e-3-k1-s9002": {
+   "a_correct": 56,
+   "a_cpu_ns": 2388308000,
+   "b_correct": 56,
+   "disagreement_indices": [],
+   "disagreements": 0,
+   "labels_equal": true,
+   "n": 120,
+   "name": "RELU-w256-lr1e-3-k1-s9002",
+   "status": "agree"
+  }
+ },
+ "runs": [
+  {
+   "cpu_ns": 39809121999,
+   "exit": 0,
+   "name": "RELU-w256-lr1e-3-k1-s9001",
+   "wall_ns": 39308096333,
+   "who": "B"
+  },
+  {
+   "cpu_ns": 40368522000,
+   "exit": 0,
+   "name": "RELU-w256-lr1e-3-k1-s9002",
+   "wall_ns": 39943358542,
+   "who": "B"
+  },
+  {
+   "cpu_ns": 8720624000,
+   "exit": 0,
+   "name": "H-BAND-w256-lr3e-4-k1_10-s9001",
+   "wall_ns": 8303103458,
+   "who": "B"
+  },
+  {
+   "cpu_ns": 8843311000,
+   "exit": 0,
+   "name": "H-BAND-w256-lr3e-4-k1_10-s9002",
+   "wall_ns": 8388338458,
+   "who": "B"
+  },
+  {
+   "cpu_ns": 2630584000,
+   "exit": 0,
+   "name": "H-BAND-w256-lr3e-4-k1_10-s9001",
+   "wall_ns": 3149425333,
+   "who": "A"
+  },
+  {
+   "cpu_ns": 2660844999,
+   "exit": 0,
+   "name": "H-BAND-w256-lr3e-4-k1_10-s9002",
+   "wall_ns": 3178879125,
+   "who": "A"
+  },
+  {
+   "cpu_ns": 2460401000,
+   "exit": 0,
+   "name": "RELU-w256-lr1e-3-k1-s9001",
+   "wall_ns": 2952476791,
+   "who": "A"
+  },
+  {
+   "cpu_ns": 2556100000,
+   "exit": 0,
+   "name": "RELU-w256-lr1e-3-k1-s9002",
+   "wall_ns": 3017432250,
+   "who": "A"
+  }
+ ],
+ "written": "2026-12-11T12:51:12Z"
+}

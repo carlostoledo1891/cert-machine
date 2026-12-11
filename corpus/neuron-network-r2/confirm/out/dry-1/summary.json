@@ -1,0 +1,236 @@
+{
+ "T1": {
+  "b_checked": 16,
+  "b_cpu_s_by_arm_and_verdict": {
+   "H-BAND REFUSED": {
+    "max": 0.51,
+    "median": 0.44,
+    "min": 0.42,
+    "n": 6,
+    "sum": 2.7
+   },
+   "H-BAND REFUTED": {
+    "max": 1.19,
+    "median": 1.19,
+    "min": 0.96,
+    "n": 2,
+    "sum": 2.1
+   },
+   "RELU REFUSED": {
+    "max": 0.51,
+    "median": 0.44,
+    "min": 0.42,
+    "n": 8,
+    "sum": 3.6
+   }
+  },
+  "failures": [],
+  "queries": 16
+ },
+ "T2": {
+  "comparator": {
+   "mismatch": false,
+   "pass1": "inconclusive",
+   "pass2": "inconclusive"
+  },
+  "equal": true,
+  "pass1": "inconclusive",
+  "pass2": "inconclusive"
+ },
+ "T3": {
+  "9001": 21,
+  "9002": 43
+ },
+ "dry": true,
+ "k_images": 4,
+ "k_seeds": 1,
+ "passes": {
+  "1": {
+   "count": {
+    "implementation": "count (run_confirm.py, Python Fraction)",
+    "k": 1,
+    "n_minus": 0,
+    "n_plus": 0,
+    "per_seed": [
+     {
+      "minus": false,
+      "plus": false,
+      "rho": "9010141/12000000",
+      "seed": 9001
+     },
+     {
+      "minus": false,
+      "plus": false,
+      "rho": "90099457/120000000",
+      "seed": 9002
+     }
+    ],
+    "reading": "inconclusive",
+    "vminus": false,
+    "vplus": false
+   },
+   "implementations_agree": true,
+   "order_statistic": {
+    "implementation": "order statistic (rule_b.js, Node BigInt)",
+    "k": 1,
+    "kth_largest_w": "90101410000/120000000000",
+    "kth_smallest_z": "90099457000/120000000000",
+    "per_seed": [
+     {
+      "T_band": "90101410000",
+      "T_relu": "120000000000",
+      "acc_clause_minus": true,
+      "acc_clause_plus": false,
+      "c_band": "32",
+      "c_relu": "66",
+      "n_test": "120",
+      "rho": "90101410000/120000000000",
+      "seed": 9001
+     },
+     {
+      "T_band": "90099457000",
+      "T_relu": "120000000000",
+      "acc_clause_minus": false,
+      "acc_clause_plus": true,
+      "c_band": "68",
+      "c_relu": "56",
+      "n_test": "120",
+      "rho": "90099457000/120000000000",
+      "seed": 9002
+     }
+    ],
+    "reading": "inconclusive",
+    "vminus": false,
+    "vplus": false
+   },
+   "per_seed": [
+    {
+     "T_band": 90101410000,
+     "T_relu": 120000000000,
+     "c_band": 32,
+     "c_relu": 66,
+     "n_test": 120,
+     "queries": 8,
+     "refused": null,
+     "rho": "9010141/12000000",
+     "seed": 9001
+    },
+    {
+     "T_band": 90099457000,
+     "T_relu": 120000000000,
+     "c_band": 68,
+     "c_relu": 56,
+     "n_test": 120,
+     "queries": 8,
+     "refused": null,
+     "rho": "90099457/120000000",
+     "seed": 9002
+    }
+   ],
+   "verdict_counts": {
+    "H-BAND": {
+     "REFUSED (resources)": 6,
+     "REFUTED": 2
+    },
+    "RELU": {
+     "REFUSED (resources)": 8
+    }
+   }
+  },
+  "2": {
+   "count": {
+    "implementation": "count (run_confirm.py, Python Fraction)",
+    "k": 1,
+    "n_minus": 0,
+    "n_plus": 0,
+    "per_seed": [
+     {
+      "minus": false,
+      "plus": false,
+      "rho": "90097321/120000000",
+      "seed": 9001
+     },
+     {
+      "minus": false,
+      "plus": false,
+      "rho": "90093569/120000000",
+      "seed": 9002
+     }
+    ],
+    "reading": "inconclusive",
+    "vminus": false,
+    "vplus": false
+   },
+   "implementations_agree": true,
+   "order_statistic": {
+    "implementation": "order statistic (rule_b.js, Node BigInt)",
+    "k": 1,
+    "kth_largest_w": "90097321000/120000000000",
+    "kth_smallest_z": "90093569000/120000000000",
+    "per_seed": [
+     {
+      "T_band": "90097321000",
+      "T_relu": "120000000000",
+      "acc_clause_minus": true,
+      "acc_clause_plus": false,
+      "c_band": "32",
+      "c_relu": "66",
+      "n_test": "120",
+      "rho": "90097321000/120000000000",
+      "seed": 9001
+     },
+     {
+      "T_band": "90093569000",
+      "T_relu": "120000000000",
+      "acc_clause_minus": false,
+      "acc_clause_plus": true,
+      "c_band": "68",
+      "c_relu": "56",
+      "n_test": "120",
+      "rho": "90093569000/120000000000",
+      "seed": 9002
+     }
+    ],
+    "reading": "inconclusive",
+    "vminus": false,
+    "vplus": false
+   },
+   "per_seed": [
+    {
+     "T_band": 90097321000,
+     "T_relu": 120000000000,
+     "c_band": 32,
+     "c_relu": 66,
+     "n_test": 120,
+     "queries": 8,
+     "refused": null,
+     "rho": "90097321/120000000",
+     "seed": 9001
+    },
+    {
+     "T_band": 90093569000,
+     "T_relu": 120000000000,
+     "c_band": 68,
+     "c_relu": 56,
+     "n_test": 120,
+     "queries": 8,
+     "refused": null,
+     "rho": "90093569/120000000",
+     "seed": 9002
+    }
+   ],
+   "verdict_counts": {
+    "H-BAND": {
+     "REFUSED (resources)": 6,
+     "REFUTED": 2
+    },
+    "RELU": {
+     "REFUSED (resources)": 8
+    }
+   }
+  }
+ },
+ "refusals": [],
+ "what": "PREREG-R2 summary: per seed T_s, rho_s and the accuracies, the two rule implementations on pass 1 and pass 2, and checks T1 to T3. A reading, not a verdict: the record decides (I5).",
+ "written": "2026-12-11T12:43:30Z"
+}
