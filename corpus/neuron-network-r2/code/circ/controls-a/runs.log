@@ -1,0 +1,10 @@
+2026-12-11T04:57:58Z start attempt-1: controls_a.py (hand-built circuits only)
+2026-12-11T04:58:02Z end attempt-1: exit 0
+2026-12-11T04:58:13Z start check4-dev-1: check4_moved_weight.py on hand-built E1 (development test of the script, not check 4)
+2026-12-11T04:58:13Z end check4-dev-1: exit 0
+2026-12-11T04:58:33Z start pipeline-dev-1: pipeline_cell.sh on a pseudo cell of 5 hand-built runs (make_dev_cell.py)
+2026-12-11T04:58:34Z end pipeline-dev-1: exit 0
+2026-12-11T04:59:12Z start attempt-2: controls_a.py after adding count_a.py check2 (run-wide check 2) and its control; attempt-1 passed 107 of 107 on the earlier code
+2026-12-11T04:59:17Z end attempt-2: exit 0
+2026-12-11T04:59:30Z start pipeline-dev-2: pipeline_cell.sh on the same pseudo cell, final code (count_a.py check2 added after pipeline-dev-1)
+2026-12-11T04:59:31Z end pipeline-dev-2: pipeline exit 0; count_a.py check2 on its count-a.json printed above (exit not captured through head)

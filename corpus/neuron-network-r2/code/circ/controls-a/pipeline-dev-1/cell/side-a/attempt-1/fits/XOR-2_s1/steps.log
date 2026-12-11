@@ -1,0 +1,22 @@
+2026-12-11T04:58:33Z start verify
+HAND-item1-E1: queried; 1/8:CERTIFIED 1/4:CERTIFIED 3/8:CERTIFIED 7/16:CERTIFIED 15/32:CERTIFIED 1/2:REFUTED; verify-a.json 7f0bdfe63a6cac4f5f491230528c6a68ef062b88c3870b02257af5df864681f4
+2026-12-11T04:58:33Z end verify: exit 0
+2026-12-11T04:58:33Z start checkb-robust
+checkb: 24 cases; {"ACCEPT":24}; exit 0
+2026-12-11T04:58:33Z end checkb-robust: exit 0
+2026-12-11T04:58:33Z start standing
+HAND-item1-E1: 1/8:CERTIFIED 1/4:CERTIFIED 3/8:CERTIFIED 7/16:CERTIFIED 15/32:CERTIFIED 1/2:REFUTED; check 2: fired (REFUTED at 1/2); standing.json 082fb40d2ab68db798db928da9820228b01c6d4d034d21f305aa53735b597c1e
+2026-12-11T04:58:33Z end standing: exit 0
+2026-12-11T04:58:33Z start match
+HAND-item1-E1 r=3/8: MATCH (4 queries); match-a.json 769cc63b12b9734b1ac5948de0a63b5e3172d026baa5658d8bf42e8b5b89e57c
+2026-12-11T04:58:33Z end match: exit 0
+2026-12-11T04:58:33Z start checkb-match
+checkb: 4 cases; {"ACCEPT":4}; exit 0
+2026-12-11T04:58:34Z end checkb-match: exit 0
+2026-12-11T04:58:34Z start match-final
+HAND-item1-E1 r=3/8: MATCH; match.json 8f386bda6030a6921b687972187b4ee4a5e4a9ddc054409999f55f84da9407d1
+2026-12-11T04:58:34Z end match-final: exit 0
+2026-12-11T04:58:34Z start summary
+HAND-item1-E1: status at 3/8 CERTIFIED; match MATCH; summary ee98739d15595a7763d75501615b86039323d9e40e41b1f6cbce3fa8925b741c
+2026-12-11T04:58:34Z end summary: exit 0
+2026-12-11T04:58:34Z fit done: ok

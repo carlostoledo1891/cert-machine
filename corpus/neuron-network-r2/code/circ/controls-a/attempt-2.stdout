@@ -1,0 +1,192 @@
+2026-12-11T04:59:12Z side A controls on hand-built circuits; out controls-a/attempt-2; python /private/tmp/claude-501/s/750449882107/scratchpad/venv-r2/bin/python
+2026-12-11T04:59:12Z sha256 of code/circ files: {"CALIB-MATCH.md": "89564f0b7708c15f96e4b1eef3417ee5c52c1dd6923633dc5efed0b43bd4a13a", "README.md": "f8201a65acde86a80d288bfcfa62fe01527a999f1aadbe84ea9dc5eb5812c17c", "TRUNCATION.md": "e1ded434efa5e3895b46744240c1345c560f9657701c54faeb9ba12a50b88045", "check4_moved_weight.py": "20afe3386e2130cd76570f3cbb4e822a25b7b15c49d068b5ae2962ee6e62af1b", "controls_a.py": "e08598f590d53563d94e73af12b5e432482e5935941cd146b81dfb3f5a610c8b", "count_a.py": "b23042778d426b958bc95aa72dcd1a8909835f91b3e14f6466d228b5bec72f24", "export.py": "9af30ff4416104047a157a09951405155248d962ef14af78241f069aa2dfaa44", "fidelity.py": "45e7ed7fc35431b4c85d5c79a545a1fff76613808178558259ff361bfacc6bd0", "make_data.py": "fd9e79e50344473a54c28b52f8691f4c12ab44d434ad532b9940d62976b822c9", "make_seeds.py": "16b23c7ea151fedf06f77d3461f2968ebc9c21a9197f9ad5192d096c9b45a49c", "match_a.py": "12cc784a549f537362a090665c03af683e6211fb6539a705daa95da1661cad17", "pipeline_cell.sh": "5ff73468e9e13f2dd836fe1265ae1c6695d372825c32c5e9692a223579573961", "run_matrix.py": "f2125196be54c16e7032b1d855a28f69d09ecd14e9185123a7afd640d8383839", "run_smoke.sh": "1d573aff8cdc0a9dae8cdb1f1e9ead2702eb897b472d7fe1f2d28b8e5265f5c3", "side_a_lib.py": "c36fa2b7031d4c70cf6b6d3c040af23c4afb0bcd039fed39c8ee855c491d50a3", "train.py": "89b2d468297947b9072d640d6c8af255f92534d51d361a0838f85e3118401e72", "verify_circ.py": "a9a50339b4761342ae305cf54142e24ada152f0630f1be3945ca514d6e959f9f"}
+2026-12-11T04:59:12Z --- item1-E1 (XOR-2/r=3/8)
+HAND-item1-E1: queried; 1/8:CERTIFIED 1/4:CERTIFIED 3/8:CERTIFIED 7/16:CERTIFIED 15/32:CERTIFIED 1/2:REFUTED; verify-a.json 2cd29c543d23705c9e4de6791a8116cc9e7b3eb6bb472f08cc3c53c99e01fcb4
+2026-12-11T04:59:12Z checker B on robust.cases.jsonl: exit 0; checkb: 24 cases; {"ACCEPT":24}; exit 0
+HAND-item1-E1: 1/8:CERTIFIED 1/4:CERTIFIED 3/8:CERTIFIED 7/16:CERTIFIED 15/32:CERTIFIED 1/2:REFUTED; check 2: fired (REFUTED at 1/2); standing.json f5d05ed8af1cd34e0e311904c9e45025f3fee755cf04f2da487f3c042e3ed929
+HAND-item1-E1 r=1/8: MATCH (4 queries); match-a.json e7351d637bd97924ff92ad403daa551081c0d9ad394271b9d04b7a9e5d63ff2c
+2026-12-11T04:59:12Z checker B on match.cases.jsonl: exit 0; checkb: 4 cases; {"ACCEPT":4}; exit 0
+HAND-item1-E1 r=1/8: MATCH; match.json dd365819bf5f28077d17339adf58f109577fddbf5161041f926378e2e873d500
+HAND-item1-E1 r=1/4: MATCH (4 queries); match-a.json 98ef4359d053b44a4f1b612eb877e1457595f31751dfe46f71b9170ac971db4e
+2026-12-11T04:59:12Z checker B on match.cases.jsonl: exit 0; checkb: 4 cases; {"ACCEPT":4}; exit 0
+HAND-item1-E1 r=1/4: MATCH; match.json 4509cdd1f019871c3b553ba0d55f242e77eef90f360b62a9008740c36e08e7bd
+HAND-item1-E1 r=3/8: MATCH (4 queries); match-a.json a532d82f70874fbce680016142ce21f7c5c8a20f1831db55f6ad63c33053f4cd
+2026-12-11T04:59:13Z checker B on match.cases.jsonl: exit 0; checkb: 4 cases; {"ACCEPT":4}; exit 0
+HAND-item1-E1 r=3/8: MATCH; match.json 85a6fb5c942a25e0fe9f2d5b3c085c26c08c0f16970b27358ecbf5a7f771af71
+HAND-item1-E1 r=7/16: MATCH (4 queries); match-a.json 37da1b2ab385a9434b30ad5ddca28f0c504c8cca7bcefad6c92e3b762c6ee8c0
+2026-12-11T04:59:13Z checker B on match.cases.jsonl: exit 0; checkb: 4 cases; {"ACCEPT":4}; exit 0
+HAND-item1-E1 r=7/16: MATCH; match.json 825fdc1d011a8ea779e1a80cf6a22c0d765fa6a59aca6197346be17d95f268cd
+HAND-item1-E1 r=15/32: MATCH (4 queries); match-a.json 649c850ad533a81d1e62e75ff96217a630692110989f8ed9b14aa9e4e3d7bf08
+2026-12-11T04:59:13Z checker B on match.cases.jsonl: exit 0; checkb: 4 cases; {"ACCEPT":4}; exit 0
+HAND-item1-E1 r=15/32: MATCH; match.json 4879d1a5fb41ed5883acf15a8581e5b35d5518d2ea0f0139feeb1163bd302458
+2026-12-11T04:59:13Z PASS item1-E1 standings: got {"1/2": "REFUTED", "1/4": "CERTIFIED", "1/8": "CERTIFIED", "15/32": "CERTIFIED", "3/8": "CERTIFIED", "7/16": "CERTIFIED"}, want {"1/8": "CERTIFIED", "1/4": "CERTIFIED", "3/8": "CERTIFIED", "7/16": "CERTIFIED", "15/32": "CERTIFIED", "1/2": "REFUTED"}
+2026-12-11T04:59:13Z PASS item1-E1 check 2: got "fired (REFUTED at 1/2)", want "fired (REFUTED at 1/2)"
+2026-12-11T04:59:13Z PASS item1-E1 run REFUSED (control): got false, want false
+2026-12-11T04:59:13Z PASS item1-E1 r*: got ["computed", "1/2", true], want ["computed", "1/2", true]
+2026-12-11T04:59:13Z PASS item1-E1 class at 1/8: got "MATCH", want "MATCH"
+2026-12-11T04:59:13Z PASS item1-E1 B problems at 1/8: got [], want []
+2026-12-11T04:59:13Z PASS item1-E1 candidate at 1/8: got {"i": 0, "protocol_i": 1, "sign": "+"}, want {"i": 0, "sign": "+", "protocol_i": 1}
+2026-12-11T04:59:13Z PASS item1-E1 class at 1/4: got "MATCH", want "MATCH"
+2026-12-11T04:59:13Z PASS item1-E1 B problems at 1/4: got [], want []
+2026-12-11T04:59:13Z PASS item1-E1 candidate at 1/4: got {"i": 0, "protocol_i": 1, "sign": "+"}, want {"i": 0, "sign": "+", "protocol_i": 1}
+2026-12-11T04:59:13Z PASS item1-E1 class at 3/8: got "MATCH", want "MATCH"
+2026-12-11T04:59:13Z PASS item1-E1 B problems at 3/8: got [], want []
+2026-12-11T04:59:13Z PASS item1-E1 candidate at 3/8: got {"i": 0, "protocol_i": 1, "sign": "+"}, want {"i": 0, "sign": "+", "protocol_i": 1}
+2026-12-11T04:59:13Z PASS item1-E1 class at 7/16: got "MATCH", want "MATCH"
+2026-12-11T04:59:13Z PASS item1-E1 B problems at 7/16: got [], want []
+2026-12-11T04:59:13Z PASS item1-E1 candidate at 7/16: got {"i": 0, "protocol_i": 1, "sign": "+"}, want {"i": 0, "sign": "+", "protocol_i": 1}
+2026-12-11T04:59:13Z PASS item1-E1 class at 15/32: got "MATCH", want "MATCH"
+2026-12-11T04:59:13Z PASS item1-E1 B problems at 15/32: got [], want []
+2026-12-11T04:59:13Z PASS item1-E1 candidate at 15/32: got {"i": 0, "protocol_i": 1, "sign": "+"}, want {"i": 0, "sign": "+", "protocol_i": 1}
+2026-12-11T04:59:13Z --- item2-E1prime (XOR-2/r=3/8)
+HAND-item2-E1prime: queried; 1/8:CERTIFIED 1/4:CERTIFIED 3/8:CERTIFIED 7/16:CERTIFIED 15/32:CERTIFIED 1/2:REFUTED; verify-a.json 00e69e0d35890f9410131f169dd19f4284e88b3c4763a6bbfb2e6f868fa9e38d
+2026-12-11T04:59:13Z checker B on robust.cases.jsonl: exit 0; checkb: 24 cases; {"ACCEPT":24}; exit 0
+HAND-item2-E1prime: 1/8:CERTIFIED 1/4:CERTIFIED 3/8:CERTIFIED 7/16:CERTIFIED 15/32:CERTIFIED 1/2:REFUTED; check 2: fired (REFUTED at 1/2); standing.json b550be60b4d81aada1066a4fc6388de1b3c716728e4c2f2e786ffce99f01e475
+HAND-item2-E1prime r=3/8: MATCH (4 queries); match-a.json c063ac337b7ff833eee7b073ee9053be67b2a0428b8c36adb17977691908f95e
+2026-12-11T04:59:13Z checker B on match.cases.jsonl: exit 0; checkb: 4 cases; {"ACCEPT":4}; exit 0
+HAND-item2-E1prime r=3/8: MATCH; match.json 911860395734629ce332405475b897693f41c3fd8499d2968a3373a947b7081f
+2026-12-11T04:59:13Z PASS item2-E1prime standings: got {"1/2": "REFUTED", "1/4": "CERTIFIED", "1/8": "CERTIFIED", "15/32": "CERTIFIED", "3/8": "CERTIFIED", "7/16": "CERTIFIED"}, want {"1/8": "CERTIFIED", "1/4": "CERTIFIED", "3/8": "CERTIFIED", "7/16": "CERTIFIED", "15/32": "CERTIFIED", "1/2": "REFUTED"}
+2026-12-11T04:59:13Z PASS item2-E1prime check 2: got "fired (REFUTED at 1/2)", want "fired (REFUTED at 1/2)"
+2026-12-11T04:59:13Z PASS item2-E1prime run REFUSED (control): got false, want false
+2026-12-11T04:59:13Z PASS item2-E1prime r*: got ["computed", "1/2", true], want ["computed", "1/2", true]
+2026-12-11T04:59:13Z PASS item2-E1prime class at 3/8: got "MATCH", want "MATCH"
+2026-12-11T04:59:13Z PASS item2-E1prime B problems at 3/8: got [], want []
+2026-12-11T04:59:13Z PASS item2-E1prime candidate at 3/8: got {"i": 1, "protocol_i": 2, "sign": "-"}, want {"i": 1, "sign": "-", "protocol_i": 2}
+2026-12-11T04:59:13Z --- item3-AND-pair (XOR-2/r=1/8)
+HAND-item3-AND-pair: queried; 1/8:CERTIFIED 1/4:REFUTED 1/2:REFUTED; verify-a.json aad0913e8da504e8e37f92955a32a00f9d7d61c6e87417068dcc47ebbda26ea6
+2026-12-11T04:59:13Z checker B on robust.cases.jsonl: exit 0; checkb: 12 cases; {"ACCEPT":12}; exit 0
+HAND-item3-AND-pair: 1/8:CERTIFIED 1/4:REFUTED 3/8:REFUTED 7/16:REFUTED 15/32:REFUTED 1/2:REFUTED; check 2: fired (REFUTED at 1/2); standing.json f45b69851bf6d8c95ac562de296ecdacc28139bc47233f26322645be38fa73b7
+HAND-item3-AND-pair r=1/8: ONE-GATE (4 queries); match-a.json e891822ad4cbf2e929e92b70e9b7ba6b4d24ee72b29c267f692763d073387a64
+2026-12-11T04:59:13Z checker B on match.cases.jsonl: exit 0; checkb: 4 cases; {"ACCEPT":4}; exit 0
+HAND-item3-AND-pair r=1/8: ONE-GATE; match.json 0fcb44acdd7d4db1f7367426b60bf201a07c8db5cdbe43dc4aa2655a42492c82
+2026-12-11T04:59:13Z PASS item3-AND-pair standings: got {"1/2": "REFUTED", "1/4": "REFUTED", "1/8": "CERTIFIED", "15/32": "REFUTED", "3/8": "REFUTED", "7/16": "REFUTED"}, want {"1/8": "CERTIFIED", "1/4": "REFUTED", "3/8": "REFUTED", "7/16": "REFUTED", "15/32": "REFUTED", "1/2": "REFUTED"}
+2026-12-11T04:59:13Z PASS item3-AND-pair check 2: got "fired (REFUTED at 1/2)", want "fired (REFUTED at 1/2)"
+2026-12-11T04:59:13Z PASS item3-AND-pair run REFUSED (control): got false, want false
+2026-12-11T04:59:13Z PASS item3-AND-pair r*: got ["computed", "1/4", true], want ["computed", "1/4", true]
+2026-12-11T04:59:13Z PASS item3-AND-pair class at 1/8: got "ONE-GATE", want "ONE-GATE"
+2026-12-11T04:59:13Z PASS item3-AND-pair B problems at 1/8: got [], want []
+2026-12-11T04:59:13Z PASS item3-AND-pair candidate at 1/8: got null, want null
+2026-12-11T04:59:13Z PASS item3-AND-pair one_gate at 1/8: got "yes (v = 0)", want "yes (v = 0)"
+2026-12-11T04:59:13Z PASS item3-AND-pair vertex functions: got ["0001", "b0 xor b1"], want ["0001", "b0 xor b1"]
+2026-12-11T04:59:13Z --- item4-E4-perm-L4 (PAR-4/r=3/8)
+HAND-item4-E4-perm-L4: queried; 1/8:CERTIFIED 1/4:CERTIFIED 3/8:CERTIFIED 7/16:CERTIFIED 15/32:CERTIFIED 1/2:REFUTED; verify-a.json afa6c6be4928f0f42ef844179f3d9fa79110450ad29a5f756cc365f73fddbc72
+2026-12-11T04:59:13Z checker B on robust.cases.jsonl: exit 0; checkb: 96 cases; {"ACCEPT":96}; exit 0
+HAND-item4-E4-perm-L4: 1/8:CERTIFIED 1/4:CERTIFIED 3/8:CERTIFIED 7/16:CERTIFIED 15/32:CERTIFIED 1/2:REFUTED; check 2: fired (REFUTED at 1/2); standing.json 01337953d497f613566443500f746260620fe14268e9ead7625418c28e375e10
+HAND-item4-E4-perm-L4 r=3/8: MATCH (64 queries); match-a.json ea5e59ca8ea2188e13fbc4f35d61d41e72c79ca25d8b9261247331a7b7bb8dd1
+2026-12-11T04:59:13Z checker B on match.cases.jsonl: exit 0; checkb: 64 cases; {"ACCEPT":64}; exit 0
+HAND-item4-E4-perm-L4 r=3/8: MATCH; match.json f871e686d3d118c2811a9654f94e6a773e49f7ce3e35834aa151beeb5f9eb1b3
+2026-12-11T04:59:13Z PASS item4-E4-perm-L4 standings: got {"1/2": "REFUTED", "1/4": "CERTIFIED", "1/8": "CERTIFIED", "15/32": "CERTIFIED", "3/8": "CERTIFIED", "7/16": "CERTIFIED"}, want {"1/8": "CERTIFIED", "1/4": "CERTIFIED", "3/8": "CERTIFIED", "7/16": "CERTIFIED", "15/32": "CERTIFIED", "1/2": "REFUTED"}
+2026-12-11T04:59:13Z PASS item4-E4-perm-L4 check 2: got "fired (REFUTED at 1/2)", want "fired (REFUTED at 1/2)"
+2026-12-11T04:59:13Z PASS item4-E4-perm-L4 run REFUSED (control): got false, want false
+2026-12-11T04:59:13Z PASS item4-E4-perm-L4 r*: got ["computed", "1/2", true], want ["computed", "1/2", true]
+2026-12-11T04:59:13Z PASS item4-E4-perm-L4 class at 3/8: got "MATCH", want "MATCH"
+2026-12-11T04:59:13Z PASS item4-E4-perm-L4 B problems at 3/8: got [], want []
+2026-12-11T04:59:13Z PASS item4-E4-perm-L4 candidate at 3/8: got {"pi": [2, 0, 3, 1], "protocol_pi": [3, 1, 4, 2], "signs": ["+", "+", "+", "+"]}, want {"pi": [2, 0, 3, 1], "signs": ["+", "+", "+", "+"], "protocol_pi": [3, 1, 4, 2]}
+2026-12-11T04:59:13Z PASS item4-E4-perm-L4 queries at 3/8: got 64, want 64
+2026-12-11T04:59:13Z --- item4b-E4-perm-neg (CHAIN-4/r=3/8)
+HAND-item4b-E4-perm-neg: queried; 1/8:CERTIFIED 1/4:CERTIFIED 3/8:CERTIFIED 7/16:CERTIFIED 15/32:CERTIFIED 1/2:REFUTED; verify-a.json 3532c57c6ee4f89720358e80eb71720289cf3912727afda0e584e2a29a6e51ec
+2026-12-11T04:59:13Z checker B on robust.cases.jsonl: exit 0; checkb: 96 cases; {"ACCEPT":96}; exit 0
+HAND-item4b-E4-perm-neg: 1/8:CERTIFIED 1/4:CERTIFIED 3/8:CERTIFIED 7/16:CERTIFIED 15/32:CERTIFIED 1/2:REFUTED; check 2: fired (REFUTED at 1/2); standing.json 2de3e6299352f13ea00f29dce3cb783e4ef693691241117ce21c1aa3a3a719a7
+HAND-item4b-E4-perm-neg r=3/8: MATCH (64 queries); match-a.json f56498b651dacd266c6ce5f9415ca9b973d367a73e9ebe4063551f2c3511fc32
+2026-12-11T04:59:13Z checker B on match.cases.jsonl: exit 0; checkb: 64 cases; {"ACCEPT":64}; exit 0
+HAND-item4b-E4-perm-neg r=3/8: MATCH; match.json f879291b85f5962d84c14f85aca509c6ef6df3f53167184422bf7cd40bbab74c
+2026-12-11T04:59:14Z PASS item4b-E4-perm-neg standings: got {"1/2": "REFUTED", "1/4": "CERTIFIED", "1/8": "CERTIFIED", "15/32": "CERTIFIED", "3/8": "CERTIFIED", "7/16": "CERTIFIED"}, want {"1/8": "CERTIFIED", "1/4": "CERTIFIED", "3/8": "CERTIFIED", "7/16": "CERTIFIED", "15/32": "CERTIFIED", "1/2": "REFUTED"}
+2026-12-11T04:59:14Z PASS item4b-E4-perm-neg check 2: got "fired (REFUTED at 1/2)", want "fired (REFUTED at 1/2)"
+2026-12-11T04:59:14Z PASS item4b-E4-perm-neg run REFUSED (control): got false, want false
+2026-12-11T04:59:14Z PASS item4b-E4-perm-neg r*: got ["computed", "1/2", true], want ["computed", "1/2", true]
+2026-12-11T04:59:14Z PASS item4b-E4-perm-neg class at 3/8: got "MATCH", want "MATCH"
+2026-12-11T04:59:14Z PASS item4b-E4-perm-neg B problems at 3/8: got [], want []
+2026-12-11T04:59:14Z PASS item4b-E4-perm-neg candidate at 3/8: got {"pi": [2, 0, 3, 1], "protocol_pi": [3, 1, 4, 2], "signs": ["-", "+", "+", "+"]}, want {"pi": [2, 0, 3, 1], "signs": ["-", "+", "+", "+"], "protocol_pi": [3, 1, 4, 2]}
+2026-12-11T04:59:14Z PASS item4b-E4-perm-neg queries at 3/8: got 64, want 64
+2026-12-11T04:59:14Z --- item5-planted-3gate (PAR-3/r=1/8)
+HAND-item5-planted-3gate: queried; 1/8:CERTIFIED 1/4:REFUTED 1/2:REFUTED; verify-a.json 667768394909e558e7496feaa26c4b590b99190495fd3c141fbaa5832c655080
+2026-12-11T04:59:14Z checker B on robust.cases.jsonl: exit 0; checkb: 24 cases; {"ACCEPT":24}; exit 0
+HAND-item5-planted-3gate: 1/8:CERTIFIED 1/4:REFUTED 3/8:REFUTED 7/16:REFUTED 15/32:REFUTED 1/2:REFUTED; check 2: fired (REFUTED at 1/2); standing.json dce389b38c8bacdda46b6aa2b4208d5afd4d51ce147e8cb2bcda66dfa0351f67
+HAND-item5-planted-3gate r=1/8: OTHER (0 queries); match-a.json 243165c1a490d38a293dfdc28c34b8d0d56e40ea2aca537c775182250d2693d2
+HAND-item5-planted-3gate r=1/8: OTHER; match.json 22c32514871102096fd5cdb1b7c50bce2b054f8a99946475836cd987f3a2239b
+2026-12-11T04:59:14Z PASS item5-planted-3gate standings: got {"1/2": "REFUTED", "1/4": "REFUTED", "1/8": "CERTIFIED", "15/32": "REFUTED", "3/8": "REFUTED", "7/16": "REFUTED"}, want {"1/8": "CERTIFIED", "1/4": "REFUTED", "3/8": "REFUTED", "7/16": "REFUTED", "15/32": "REFUTED", "1/2": "REFUTED"}
+2026-12-11T04:59:14Z PASS item5-planted-3gate check 2: got "fired (REFUTED at 1/2)", want "fired (REFUTED at 1/2)"
+2026-12-11T04:59:14Z PASS item5-planted-3gate run REFUSED (control): got false, want false
+2026-12-11T04:59:14Z PASS item5-planted-3gate r*: got ["computed", "1/4", true], want ["computed", "1/4", true]
+2026-12-11T04:59:14Z PASS item5-planted-3gate class at 1/8: got "OTHER", want "OTHER"
+2026-12-11T04:59:14Z PASS item5-planted-3gate B problems at 1/8: got [], want []
+2026-12-11T04:59:14Z PASS item5-planted-3gate candidate at 1/8: got null, want null
+2026-12-11T04:59:14Z PASS item5-planted-3gate queries at 1/8: got 0, want 0
+2026-12-11T04:59:14Z PASS item5-planted-3gate vertex functions: got ["b0 xor b1", "b0 xor b1 xor b2", "b0 xor b1 xor b2"], want ["b0 xor b1", "b0 xor b1 xor b2", "b0 xor b1 xor b2"]
+2026-12-11T04:59:14Z --- item6-restores-at-vertices (XOR-2/r=1/8)
+HAND-item6-restores-at-vertices: queried; 1/8:CERTIFIED 1/4:REFUTED 1/2:REFUTED; verify-a.json 71aa645d26cdffc6893a2abf5bf7d3cf32660c8edbad6752b305264d35984ef6
+2026-12-11T04:59:14Z checker B on robust.cases.jsonl: exit 0; checkb: 12 cases; {"ACCEPT":12}; exit 0
+HAND-item6-restores-at-vertices: 1/8:CERTIFIED 1/4:REFUTED 3/8:REFUTED 7/16:REFUTED 15/32:REFUTED 1/2:REFUTED; check 2: fired (REFUTED at 1/2); standing.json 18b1007e1adee81605e69fef0aaa06dcb21139321a3edc8b6000b3c6f18be756
+HAND-item6-restores-at-vertices r=1/8: ONE-GATE (7 queries); match-a.json 5a40fb0626ff2e9ead699187596c80742b9611f358289adace27a199063d6635
+2026-12-11T04:59:14Z checker B on match.cases.jsonl: exit 0; checkb: 7 cases; {"ACCEPT":7}; exit 0
+HAND-item6-restores-at-vertices r=1/8: ONE-GATE; match.json a7bb82ac49ddc59081c8f744af9befe7a01dd6792c61e473d595c174f399b453
+2026-12-11T04:59:14Z PASS item6-restores-at-vertices standings: got {"1/2": "REFUTED", "1/8": "CERTIFIED"}, want {"1/8": "CERTIFIED", "1/2": "REFUTED"}
+2026-12-11T04:59:14Z item6-restores-at-vertices other standings (not stated in CALIB-MATCH, information): {"1/4": "REFUTED", "15/32": "REFUTED", "3/8": "REFUTED", "7/16": "REFUTED"}
+2026-12-11T04:59:14Z PASS item6-restores-at-vertices check 2: got "fired (REFUTED at 1/2)", want "fired (REFUTED at 1/2)"
+2026-12-11T04:59:14Z PASS item6-restores-at-vertices run REFUSED (control): got false, want false
+2026-12-11T04:59:14Z item6-restores-at-vertices r*: {"status": "computed", "rstar": "1/4", "attained": true} (not stated in CALIB-MATCH, information)
+2026-12-11T04:59:14Z PASS item6-restores-at-vertices class at 1/8: got "ONE-GATE", want "ONE-GATE"
+2026-12-11T04:59:14Z PASS item6-restores-at-vertices B problems at 1/8: got [], want []
+2026-12-11T04:59:14Z PASS item6-restores-at-vertices candidate at 1/8: got {"i": 0, "protocol_i": 1, "sign": "+"}, want {"i": 0, "sign": "+", "protocol_i": 1}
+2026-12-11T04:59:14Z PASS item6-restores-at-vertices match at 1/8: got "NOT MATCH (gate 1 not constant on a ball)", want "NOT MATCH (gate 1 not constant on a ball)"
+2026-12-11T04:59:14Z PASS item6-restores-at-vertices truncation verdicts: got ["CERTIFIED", "CERTIFIED", "REFUTED"], want ["CERTIFIED", "CERTIFIED", "REFUTED"]
+2026-12-11T04:59:14Z PASS item6-restores-at-vertices refuted at: got ["10"], want ["10"]
+2026-12-11T04:59:14Z PASS item6-restores-at-vertices one_gate at 1/8: got "yes (v = 0)", want "yes (v = 0)"
+2026-12-11T04:59:14Z --- item7-xor-copy (XOR-2/r=1/8)
+HAND-item7-xor-copy: queried; 1/8:CERTIFIED 1/4:REFUTED 1/2:REFUTED; verify-a.json c213dc6dc05533821d1d893c0ceecef53743c3ad2e33aa963cb7fc2f06154023
+2026-12-11T04:59:14Z checker B on robust.cases.jsonl: exit 0; checkb: 12 cases; {"ACCEPT":12}; exit 0
+HAND-item7-xor-copy: 1/8:CERTIFIED 1/4:REFUTED 3/8:REFUTED 7/16:REFUTED 15/32:REFUTED 1/2:REFUTED; check 2: fired (REFUTED at 1/2); standing.json 1f8f5943dbedc0bbfce08b8d50c00cb337dc3c52681a0f1d769e6d185299097d
+HAND-item7-xor-copy r=1/8: OTHER (3 queries); match-a.json 3b680dc9323164958fd612edd44c0085fa1a876d11218677337fbceb3d78f6fd
+2026-12-11T04:59:14Z checker B on match.cases.jsonl: exit 0; checkb: 3 cases; {"ACCEPT":3}; exit 0
+HAND-item7-xor-copy r=1/8: OTHER; match.json ec3c4c0eade7fb28be0271754b72106f680ea0ed2febfff1fc7ad28d657307f1
+2026-12-11T04:59:14Z PASS item7-xor-copy standings: got {"1/2": "REFUTED", "1/8": "CERTIFIED"}, want {"1/8": "CERTIFIED", "1/2": "REFUTED"}
+2026-12-11T04:59:14Z item7-xor-copy other standings (not stated in CALIB-MATCH, information): {"1/4": "REFUTED", "15/32": "REFUTED", "3/8": "REFUTED", "7/16": "REFUTED"}
+2026-12-11T04:59:14Z PASS item7-xor-copy check 2: got "fired (REFUTED at 1/2)", want "fired (REFUTED at 1/2)"
+2026-12-11T04:59:14Z PASS item7-xor-copy run REFUSED (control): got false, want false
+2026-12-11T04:59:14Z item7-xor-copy r*: {"status": "computed", "rstar": "1/4", "attained": true} (not stated in CALIB-MATCH, information)
+2026-12-11T04:59:14Z PASS item7-xor-copy class at 1/8: got "OTHER", want "OTHER"
+2026-12-11T04:59:14Z PASS item7-xor-copy B problems at 1/8: got [], want []
+2026-12-11T04:59:14Z PASS item7-xor-copy candidate at 1/8: got null, want null
+2026-12-11T04:59:14Z PASS item7-xor-copy one_gate at 1/8: got "no", want "no"
+2026-12-11T04:59:14Z PASS item7-xor-copy vertex functions: got ["b0 xor b1", "b0 xor b1"], want ["b0 xor b1", "b0 xor b1"]
+2026-12-11T04:59:14Z --- item8-rstar-open (XOR-2/r=1/8)
+HAND-item8-rstar-open: queried; 1/8:CERTIFIED 1/4:REFUTED 1/2:REFUTED; verify-a.json b8ba91bfe98d36958754936e1a17f16adaadee8f095f36fba24cdcebbf21989d
+2026-12-11T04:59:14Z checker B on robust.cases.jsonl: exit 0; checkb: 12 cases; {"ACCEPT":12}; exit 0
+HAND-item8-rstar-open: 1/8:CERTIFIED 1/4:REFUTED 3/8:REFUTED 7/16:REFUTED 15/32:REFUTED 1/2:REFUTED; check 2: fired (REFUTED at 1/2); standing.json 9767cb17904ea95f699ee6c886b87dd5b89ca4efe8f6e9bdb45b24514ad08697
+2026-12-11T04:59:14Z PASS item8-rstar-open standings: got {"1/2": "REFUTED", "1/4": "REFUTED", "1/8": "CERTIFIED", "15/32": "REFUTED", "3/8": "REFUTED", "7/16": "REFUTED"}, want {"1/8": "CERTIFIED", "1/4": "REFUTED", "3/8": "REFUTED", "7/16": "REFUTED", "15/32": "REFUTED", "1/2": "REFUTED"}
+2026-12-11T04:59:14Z PASS item8-rstar-open check 2: got "fired (REFUTED at 1/2)", want "fired (REFUTED at 1/2)"
+2026-12-11T04:59:14Z PASS item8-rstar-open run REFUSED (control): got false, want false
+2026-12-11T04:59:14Z PASS item8-rstar-open r*: got ["computed", "1/8", false], want ["computed", "1/8", false]
+2026-12-11T04:59:14Z == check 3: PASS
+2026-12-11T04:59:14Z PASS check 2 planted: standing at 1/2: got "CERTIFIED", want "CERTIFIED"
+2026-12-11T04:59:14Z PASS check 2 planted: run REFUSED (control): got true, want true
+2026-12-11T04:59:14Z PASS check 2 real E1: run REFUSED (control): got false, want false
+2026-12-11T04:59:14Z PASS check 2 planted: count reading: got "REFUSED (control)", want "REFUSED (control)"
+2026-12-11T04:59:14Z PASS check 2 control case: count reading without the plant: got "S+", want "S+"
+2026-12-11T04:59:15Z PASS check 2 over the run, all REFUTED at 1/2: got true, want true
+2026-12-11T04:59:15Z PASS check 2 over the run, one planted CERTIFIED at 1/2: got false, want false
+2026-12-11T04:59:15Z == check 2 planted: PASS
+2026-12-11T04:59:15Z PASS check 6: R = 50: got ["CERTIFIED", "REFUTED", "S+"], want ["CERTIFIED", "REFUTED", "S+"]
+2026-12-11T04:59:15Z PASS check 6: R = 49: got ["REFUTED", "REFUTED", "neither"], want ["REFUTED", "REFUTED", "neither"]
+2026-12-11T04:59:15Z PASS check 6: R = 10: got ["REFUTED", "CERTIFIED", "S-"], want ["REFUTED", "CERTIFIED", "S-"]
+2026-12-11T04:59:16Z PASS check 6: R = 11: got ["REFUTED", "REFUTED", "neither"], want ["REFUTED", "REFUTED", "neither"]
+2026-12-11T04:59:16Z PASS check 6: 50 with one CERTIFIED made REFUSED (resources): S+ fails: got ["REFUTED", "REFUTED", "neither"], want ["REFUTED", "REFUTED", "neither"]
+2026-12-11T04:59:16Z PASS check 6: 10 CERTIFIED and one REFUTED made REFUSED (resources): S- fails: got ["REFUTED", "REFUTED", "neither"], want ["REFUTED", "REFUTED", "neither"]
+2026-12-11T04:59:16Z PASS check 6: counts with one refusal: got [10, 11], want [10, 11]
+2026-12-11T04:59:16Z PASS red: one control missing: got "REFUSED (control)", want "REFUSED (control)"
+2026-12-11T04:59:16Z PASS red: no controls file: got "REFUSED (control)", want "REFUSED (control)"
+2026-12-11T04:59:17Z PASS red: a primary circuit REFUSED (control): got "REFUSED (control)", want "REFUSED (control)"
+2026-12-11T04:59:17Z PASS check 6: a REFUSED (fidelity) circuit counts against S+: got [49, "neither"], want [49, "neither"]
+2026-12-11T04:59:17Z PASS Clopper-Pearson 50/100: got ["0.3983", "0.6017"], want ["0.3983", "0.6017"]
+2026-12-11T04:59:17Z PASS Clopper-Pearson 10/100: got ["0.0490", "0.1763"], want ["0.0490", "0.1763"]
+2026-12-11T04:59:17Z PASS Clopper-Pearson 0/100: got ["0.0000", "0.0363"], want ["0.0000", "0.0363"]
+2026-12-11T04:59:17Z PASS Clopper-Pearson 100/100: got ["0.9637", "1.0000"], want ["0.9637", "1.0000"]
+2026-12-11T04:59:17Z == check 6: PASS
+2026-12-11T04:59:17Z PASS red: B REJECT on one ball at 1/8: got "REFUSED (control)", want "REFUSED (control)"
+2026-12-11T04:59:17Z PASS red: B result missing for one ball: got "REFUSED (control)", want "REFUSED (control)"
+2026-12-11T04:59:17Z PASS red: B's exit on the tampered match bundle: got 1, want 1
+2026-12-11T04:59:17Z PASS red: class with a tampered match certificate: got "REFUSED (control)", want "REFUSED (control)"
+HAND-changed-byte: REFUSED (data); ; verify-a.json 2daf7ea2a29ad4d4f7937112b5ce9062e590a61e2d490ab9ae593c2f857a2473
+2026-12-11T04:59:17Z PASS red: changed export byte: got ["REFUSED (data)", 0], want ["REFUSED (data)", 0]
+2026-12-11T04:59:17Z == red: PASS
+2026-12-11T04:59:17Z exit 0 (109 expectations, 0 failed)

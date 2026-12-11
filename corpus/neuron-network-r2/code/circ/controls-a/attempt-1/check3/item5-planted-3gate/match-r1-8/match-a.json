@@ -1,0 +1,71 @@
+{
+ "bundle": {
+  "cases": "match.cases.jsonl",
+  "cases_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "certs": "match.certs.jsonl",
+  "certs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "n": 0
+ },
+ "cap_ns_per_query": 1000000000,
+ "cell": "PAR-3/r=1/8",
+ "class_a": "OTHER",
+ "derived_exports": [],
+ "detail": {
+  "candidate": null,
+  "match": "NOT MATCH (gate 0's support [0, 1] is not the support of gate -1 plus one input)",
+  "rule": "PAR-L and CHAIN-L match the E4 chain iff gate k is the parity of b_pi(0..k) or its negation on every ball, for every k (PREREG-CIRC)"
+ },
+ "finished": "2026-12-11T04:58:00Z",
+ "fit_id": "HAND-item5-planted-3gate",
+ "format": "circ-side-a-match/1",
+ "note": "reported beside the verdict, with no verdict (PREREG-CIRC)",
+ "queries": [],
+ "radius": "1/8",
+ "standing_at_radius": "CERTIFIED",
+ "started": "2026-12-11T04:58:00Z",
+ "verdict": null,
+ "vertex_functions": [
+  {
+   "affine": true,
+   "const": 0,
+   "support": [
+    0,
+    1
+   ],
+   "text": "b0 xor b1",
+   "truth_table": "00111100"
+  },
+  {
+   "affine": true,
+   "const": 0,
+   "support": [
+    0,
+    1,
+    2
+   ],
+   "text": "b0 xor b1 xor b2",
+   "truth_table": "01101001"
+  },
+  {
+   "affine": true,
+   "const": 0,
+   "support": [
+    0,
+    1,
+    2
+   ],
+   "text": "b0 xor b1 xor b2",
+   "truth_table": "01101001"
+  }
+ ],
+ "vertex_order": [
+  "000",
+  "001",
+  "010",
+  "011",
+  "100",
+  "101",
+  "110",
+  "111"
+ ]
+}

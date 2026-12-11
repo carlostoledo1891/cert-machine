@@ -1,0 +1,99 @@
+{
+ "M": 2,
+ "R": 2,
+ "R_interval": {
+  "interval": [
+   "0.0527",
+   "0.8534"
+  ],
+  "k": 2,
+  "level": "95%, exact (Clopper-Pearson)",
+  "lower_enclosure": [
+   "14846383720999/281474976710656",
+   "1855797965125/35184372088832"
+  ],
+  "n": 5,
+  "rounding": "outward to 4 decimals",
+  "upper_enclosure": [
+   "60050378212117/70368744177664",
+   "240201512848469/281474976710656"
+  ]
+ },
+ "by_status": {
+  "CERTIFIED": 2,
+  "REFUSED (data)": 1,
+  "REFUTED": 2
+ },
+ "cell": "XOR-2/r=3/8",
+ "check2_failed": [],
+ "check2_not_shown": [],
+ "controls_file_sha256": null,
+ "fits": 5,
+ "format": "circ-side-a-count/1",
+ "match_classes_among_CERTIFIED": {
+  "MATCH": 2
+ },
+ "primary": {
+  "R_for_S_minus": 3,
+  "R_for_S_plus": 2,
+  "R_minus_interval": {
+   "interval": [
+    "0.1466",
+    "0.9473"
+   ],
+   "k": 3,
+   "level": "95%, exact (Clopper-Pearson)",
+   "lower_enclosure": [
+    "41273463862187/281474976710656",
+    "10318365965547/70368744177664"
+   ],
+   "n": 5,
+   "rounding": "outward to 4 decimals",
+   "upper_enclosure": [
+    "33328574123707/35184372088832",
+    "266628592989657/281474976710656"
+   ]
+  },
+  "R_plus_interval": {
+   "interval": [
+    "0.0527",
+    "0.8534"
+   ],
+   "k": 2,
+   "level": "95%, exact (Clopper-Pearson)",
+   "lower_enclosure": [
+    "14846383720999/281474976710656",
+    "1855797965125/35184372088832"
+   ],
+   "n": 5,
+   "rounding": "outward to 4 decimals",
+   "upper_enclosure": [
+    "60050378212117/70368744177664",
+    "240201512848469/281474976710656"
+   ]
+  },
+  "S_minus": {
+   "holds_by_count": true,
+   "rule": "R <= 10",
+   "verdict_side_A": "REFUSED (control)"
+  },
+  "S_plus": {
+   "holds_by_count": false,
+   "rule": "R >= 50",
+   "verdict_side_A": "REFUSED (control)"
+  },
+  "control_problems": [
+   "5 fits, not 100",
+   "controls not shown fired: ['check1_calibration_K1_K5', 'check3_match_A', 'check3_match_B', 'check4_moved_weight', 'check5_fidelity_red', 'check6_rule_edges_A', 'check6_rule_edges_B', 'check7_data', 'check8_checker']"
+  ],
+  "reading": "REFUSED (control)",
+  "refusals_counted_against": 1,
+  "strict_reading": "under the stricter reading (any primary refusal of kind K makes S+ and S- REFUSED (K)), both would be REFUSED (data)"
+ },
+ "radius": "3/8",
+ "summaries_sha256": {
+  "summary.json": "13673b3b1d8d7a5924b26ea7ada01bdba13f5290107f1b905086dfbee510f153"
+ },
+ "verdict_note": "side A's reading only; a verdict needs both readers to agree and every control fired",
+ "written": "2026-12-11T04:58:34Z"
+}

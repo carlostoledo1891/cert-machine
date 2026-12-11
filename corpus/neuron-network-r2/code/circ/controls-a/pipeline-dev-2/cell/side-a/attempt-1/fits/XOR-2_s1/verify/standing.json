@@ -1,0 +1,44 @@
+{
+ "b_results": {
+  "ACCEPT": 24,
+  "ERROR": 0,
+  "NO-CLAIM": 0,
+  "REJECT": 0
+ },
+ "b_results_file": "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/controls-a/pipeline-dev-2/cell/side-a/attempt-1/fits/XOR-2_s1/verify/b-robust.jsonl",
+ "b_results_sha256": "7fec57fa48b86254eb200a935ca99d893493b24f764e98bab777be20fc612705",
+ "cell": "XOR-2/r=3/8",
+ "check2": "fired (REFUTED at 1/2)",
+ "fit_id": "HAND-item1-E1",
+ "format": "circ-side-a-standing/1",
+ "r_cell": "3/8",
+ "run_refused_control": false,
+ "standings": {
+  "1/2": {
+   "standing": "REFUTED",
+   "why": "witness accepted by B: ['HAND-item1-E1|robust|r=1/2|b=01', 'HAND-item1-E1|robust|r=1/2|b=10', 'HAND-item1-E1|robust|r=1/2|b=11']"
+  },
+  "1/4": {
+   "standing": "CERTIFIED",
+   "why": "B accepted the certificate of every ball (4)"
+  },
+  "1/8": {
+   "standing": "CERTIFIED",
+   "why": "B accepted the certificate of every ball (4)"
+  },
+  "15/32": {
+   "standing": "CERTIFIED",
+   "why": "B accepted the certificate of every ball (4)"
+  },
+  "3/8": {
+   "standing": "CERTIFIED",
+   "why": "B accepted the certificate of every ball (4)"
+  },
+  "7/16": {
+   "standing": "CERTIFIED",
+   "why": "B accepted the certificate of every ball (4)"
+  }
+ },
+ "status": "queried",
+ "written": "2026-12-11T04:59:30Z"
+}

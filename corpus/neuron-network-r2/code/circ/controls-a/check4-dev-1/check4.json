@@ -1,0 +1,49 @@
+{
+ "b_exit": 0,
+ "b_rejected": [],
+ "b_stdout_tail": "checkb: 4 cases; {\"ACCEPT\":4}; exit 0\n",
+ "balls": [
+  {
+   "id": "check4|cf9b1b3de3f44fed|r=3/8|b=00",
+   "verdict": "CERTIFIED",
+   "witness": null
+  },
+  {
+   "id": "check4|cf9b1b3de3f44fed|r=3/8|b=01",
+   "verdict": "CERTIFIED",
+   "witness": null
+  },
+  {
+   "id": "check4|cf9b1b3de3f44fed|r=3/8|b=10",
+   "verdict": "REFUTED",
+   "witness": [
+    "1",
+    "0"
+   ]
+  },
+  {
+   "id": "check4|cf9b1b3de3f44fed|r=3/8|b=11",
+   "verdict": "REFUTED",
+   "witness": [
+    "1",
+    "1"
+   ]
+  }
+ ],
+ "fired": true,
+ "format": "circ-check4/1",
+ "label": "development test on hand-built E1 (not check 4)",
+ "move": {
+  "U": "7/8",
+  "c": "-1/2",
+  "c_moved": "-19/8"
+ },
+ "moved_export_sha256": "01fe85338f9a85cc2f612fd42feed1a39f2139b1760d89a1272be02996b43abb",
+ "parent_export_sha256": "cf9b1b3de3f44fed5f06145e0b788d3be17cd89768f4217f2bfcc3f1587c909a",
+ "parent_run": "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/controls-a/attempt-1/check3/item1-E1/run",
+ "refuted_and_accepted": [
+  "check4|cf9b1b3de3f44fed|r=3/8|b=10",
+  "check4|cf9b1b3de3f44fed|r=3/8|b=11"
+ ],
+ "written": "2026-12-11T04:58:13Z"
+}

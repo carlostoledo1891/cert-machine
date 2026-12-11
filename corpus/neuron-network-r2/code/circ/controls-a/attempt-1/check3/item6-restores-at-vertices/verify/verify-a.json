@@ -1,0 +1,254 @@
+{
+ "arm": "XOR",
+ "bundle": {
+  "cases": "robust.cases.jsonl",
+  "cases_sha256": "874f125e57eb6600ba20cdb4b8eb0dcdb600497c1529041ff5c15c68042419e3",
+  "certs": "robust.certs.jsonl",
+  "certs_sha256": "5e758692aef1f86ecbc6420f675fcfe1b6fc9e2e831a9878ef5031c8b7fe1ede",
+  "n": 12
+ },
+ "cap_note": "PREREG-CIRC cap",
+ "cap_ns_per_ball": 1000000000,
+ "cell": "XOR-2/r=1/8",
+ "export_sha256": "e6d9696d8577d7f30f990be26c530dee60142260cab2e6402902e4355da2bc64",
+ "finished": "2026-12-11T04:58:00Z",
+ "fit_id": "HAND-item6-restores-at-vertices",
+ "fit_status": "hand-built",
+ "format": "circ-side-a-verify/1",
+ "ladder": [
+  "1/8",
+  "1/4",
+  "3/8",
+  "7/16",
+  "15/32"
+ ],
+ "ladder_stopped_after": "1/4",
+ "n": 2,
+ "r_cell": "1/8",
+ "radii": [
+  {
+   "a_standing": "CERTIFIED",
+   "balls": [
+    {
+     "b": "00",
+     "cpu_ns": 67000,
+     "id": "HAND-item6-restores-at-vertices|robust|r=1/8|b=00",
+     "label": 0,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "01",
+     "cpu_ns": 38000,
+     "id": "HAND-item6-restores-at-vertices|robust|r=1/8|b=01",
+     "label": 1,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "10",
+     "cpu_ns": 34000,
+     "id": "HAND-item6-restores-at-vertices|robust|r=1/8|b=10",
+     "label": 1,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "11",
+     "cpu_ns": 31000,
+     "id": "HAND-item6-restores-at-vertices|robust|r=1/8|b=11",
+     "label": 0,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    }
+   ],
+   "r": "1/8"
+  },
+  {
+   "a_standing": "REFUTED",
+   "balls": [
+    {
+     "b": "00",
+     "cpu_ns": 28000,
+     "id": "HAND-item6-restores-at-vertices|robust|r=1/4|b=00",
+     "label": 0,
+     "lps": 0,
+     "nodes": 1,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "CERTIFIED",
+     "witness": null
+    },
+    {
+     "b": "01",
+     "cpu_ns": 90000,
+     "id": "HAND-item6-restores-at-vertices|robust|r=1/4|b=01",
+     "label": 1,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "-1/4",
+      "3/4"
+     ]
+    },
+    {
+     "b": "10",
+     "cpu_ns": 75000,
+     "id": "HAND-item6-restores-at-vertices|robust|r=1/4|b=10",
+     "label": 1,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "3/4",
+      "-1/4"
+     ]
+    },
+    {
+     "b": "11",
+     "cpu_ns": 72000,
+     "id": "HAND-item6-restores-at-vertices|robust|r=1/4|b=11",
+     "label": 0,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "3/4",
+      "3/4"
+     ]
+    }
+   ],
+   "r": "1/4"
+  },
+  {
+   "a_standing": "REFUTED",
+   "balls": [
+    {
+     "b": "00",
+     "cpu_ns": 168000,
+     "id": "HAND-item6-restores-at-vertices|robust|r=1/2|b=00",
+     "label": 0,
+     "lps": 2,
+     "nodes": 3,
+     "pivots": 3,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "1/2",
+      "1/2"
+     ]
+    },
+    {
+     "b": "01",
+     "cpu_ns": 71000,
+     "id": "HAND-item6-restores-at-vertices|robust|r=1/2|b=01",
+     "label": 1,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "-1/2",
+      "1/2"
+     ]
+    },
+    {
+     "b": "10",
+     "cpu_ns": 73000,
+     "id": "HAND-item6-restores-at-vertices|robust|r=1/2|b=10",
+     "label": 1,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "1/2",
+      "-1/2"
+     ]
+    },
+    {
+     "b": "11",
+     "cpu_ns": 69000,
+     "id": "HAND-item6-restores-at-vertices|robust|r=1/2|b=11",
+     "label": 0,
+     "lps": 1,
+     "nodes": 2,
+     "pivots": 0,
+     "refusal": null,
+     "verdict": "REFUTED",
+     "witness": [
+      "1/2",
+      "1/2"
+     ]
+    }
+   ],
+   "r": "1/2"
+  }
+ ],
+ "rstar": {
+  "attained": true,
+  "cpu_cap_ns": 4000000000,
+  "cpu_ns": 2702000,
+  "label": "verifier A only, one implementation",
+  "lps": 28,
+  "nearest": {
+   "attained": true,
+   "closure_point": [
+    "-1/4",
+    "3/4"
+   ],
+   "vertex": "01"
+  },
+  "nodes": 26,
+  "pivots": 63,
+  "robust_at_rstar": false,
+  "rstar": "1/4",
+  "status": "computed",
+  "verdict": null
+ },
+ "run_dir": "~/Projects/cert-machine/corpus/neuron-network-r2/code/circ/controls-a/attempt-1/check3/item6-restores-at-vertices/run",
+ "seed": null,
+ "shape": {
+  "expected_m": 2,
+  "expected_n": 2,
+  "m": 2,
+  "n": 2,
+  "ok": true
+ },
+ "started": "2026-12-11T04:58:00Z",
+ "status": "queried",
+ "steps": null,
+ "totals": {
+  "cpu_ns": 816000,
+  "lps": 8,
+  "nodes": 20,
+  "pivots": 3,
+  "queries": 12
+ },
+ "train_accuracy": null
+}
