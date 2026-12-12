@@ -39,6 +39,12 @@ function intervalStudyCard(key, alt, draw) {
 }
 
 const CARDS = {
+  'square': {
+   "title": "The square survives a missing vertex",
+   "path": "/reports/square.html",
+   "eyebrow": "Carlos Toledo · Ramsey theory",
+   "deck": "A pattern of 132 edges rules out a family of candidates for R(3,10). At 39 vertices only three shapes remain."
+  },
   'overlap': {
    "title": "How much is one round of follow-ups worth?",
    "path": "/reports/overlap.html",

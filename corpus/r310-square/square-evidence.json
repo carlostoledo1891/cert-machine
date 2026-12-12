@@ -1,0 +1,372 @@
+{
+  "base": 34,
+  "baseEdges": 132,
+  "optional": [
+    [
+      1,
+      34
+    ],
+    [
+      7,
+      28
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      16,
+      19
+    ]
+  ],
+  "eights": 2592,
+  "sevens": 11008,
+  "sixes": 19053,
+  "maxOrder": 39,
+  "proofs": [
+    {
+      "case": "single",
+      "variables": 140,
+      "clauses": 35790,
+      "sha256": "b8a3af67609adc7d53da9e4c005283b2aa4fb4e7ac26f55397a69ab8e344e5f1"
+    },
+    {
+      "case": "empty",
+      "variables": 140,
+      "clauses": 79417,
+      "sha256": "bb912ba796afcbe97628c7c411cbb95347b66c57ec31422282b30c2dd8101bcd"
+    },
+    {
+      "case": "path",
+      "variables": 174,
+      "clauses": 27796,
+      "sha256": "ee1b9a00a2bf1f9c0e09a8f3db585618b80a8e8bad0a97ef0fdddb6e2350f9d9"
+    },
+    {
+      "case": "pentagon",
+      "variables": 174,
+      "clauses": 14230,
+      "sha256": "27c8a9c7f112688692693e5c71765476e99718109420a3b1311146f50f3921e7"
+    },
+    {
+      "case": "cross0",
+      "variables": 208,
+      "clauses": 39360,
+      "sha256": "f7c7bd4ff3b5b0469d6a9de6cb1becbec00087b7572d695f49a5bfccef889024"
+    },
+    {
+      "case": "cross1",
+      "variables": 208,
+      "clauses": 41918,
+      "sha256": "a619d65b6537c1c820578594be0bf6bf69a7f91d5d4ed86f330775b0bb93c3ef"
+    },
+    {
+      "case": "cross2",
+      "variables": 208,
+      "clauses": 44476,
+      "sha256": "77704b05a4ba50ee32923fc47667953b3856f8ad44c94648665100261985256f"
+    },
+    {
+      "case": "cross3",
+      "variables": 208,
+      "clauses": 47034,
+      "sha256": "514e75e6f743055c33b892160eda807df25e709837e222a005109801bc4a6dce"
+    }
+  ],
+  "clauses": 330021,
+  "choicesOfBase": 575757,
+  "examples": [
+    {
+      "shape": "square",
+      "edges": 171,
+      "outside": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "extra": [],
+      "contacts": [
+        [
+          1,
+          7,
+          11,
+          16,
+          19,
+          24,
+          28,
+          34
+        ],
+        [
+          5,
+          14,
+          18,
+          20,
+          26,
+          28,
+          32
+        ],
+        [
+          8,
+          11,
+          13,
+          17,
+          23,
+          25,
+          31
+        ],
+        [
+          10,
+          12,
+          22,
+          24,
+          27,
+          30
+        ],
+        [
+          4,
+          7,
+          16,
+          19,
+          21,
+          29,
+          33
+        ]
+      ],
+      "graph6": "fhCGKD@GG_p@P@G_aGGP@`CDAGHAGK`CDGP@HAGGcG_`GP@`GP@OcG_cHAGG`GP@aC`CDCHAGHCHAGGaC`CCG`GP@@CHAGKCOcG_`?GgIG?QaA_`?D?DH@AOAS@CW"
+    },
+    {
+      "shape": "leaf",
+      "edges": 169,
+      "outside": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "extra": [],
+      "contacts": [
+        [
+          1,
+          11,
+          16,
+          19,
+          24,
+          28,
+          34
+        ],
+        [
+          5,
+          14,
+          18,
+          20,
+          32
+        ],
+        [
+          8,
+          11,
+          13,
+          17,
+          23,
+          25,
+          31
+        ],
+        [
+          10,
+          12,
+          22,
+          24,
+          27,
+          30
+        ],
+        [
+          4,
+          7,
+          16,
+          19,
+          21,
+          29,
+          33
+        ]
+      ],
+      "graph6": "fhCGKD@GG_p@P@G_aGGP@`CDAGHAGK`CDGP@HAGGcG_`GP@`GP@OcG_cHAGG`GP@aC`CDCHAGHCHAGGaC`CCG`GP@@CHAGK?OcG_`?Gg?H?QaA_`?D?DH@AOAS@CW"
+    },
+    {
+      "shape": "biclique",
+      "edges": 166,
+      "outside": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "extra": [],
+      "contacts": [
+        [
+          3,
+          7,
+          13,
+          15,
+          21,
+          33
+        ],
+        [
+          2,
+          14,
+          22
+        ],
+        [
+          11,
+          17,
+          19,
+          23,
+          25,
+          29,
+          31
+        ],
+        [
+          1,
+          11,
+          16,
+          19,
+          24,
+          28
+        ],
+        [
+          12,
+          20,
+          24,
+          30,
+          32,
+          34
+        ]
+      ],
+      "graph6": "fhCGKD@GG_p@P@G_aGGP@`CDAGHAGK`CDGP@HAGGcG_`GP@`GP@OcG_cHAGG`GP@aC`CDCHAGHCHAGGaC`CCG`GP@@CHAGHCD@?@G?GA???AAaab_AC`CB??_G_j_"
+    }
+  ],
+  "strict": {
+    "shape": "biclique",
+    "edges": 167,
+    "outside": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "extra": [
+      [
+        7,
+        28
+      ]
+    ],
+    "contacts": [
+      [
+        3,
+        7,
+        13,
+        15,
+        21,
+        33
+      ],
+      [
+        2,
+        14,
+        22
+      ],
+      [
+        11,
+        17,
+        19,
+        23,
+        25,
+        29,
+        31
+      ],
+      [
+        1,
+        11,
+        16,
+        19,
+        24,
+        28
+      ],
+      [
+        12,
+        20,
+        24,
+        30,
+        32,
+        34
+      ]
+    ],
+    "graph6": "fhCGKD@GG_p@P@G_aGGP@`CDAGHAGK`CDGP@HAGGcG_`GP@`GP@OcG_cHAGGdGP@aC`CDCHAGHCHAGGaC`CCG`GP@@CHAGHCD@?@G?GA???AAaab_AC`CB??_G_j_"
+  }
+}

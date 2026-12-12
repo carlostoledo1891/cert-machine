@@ -205,6 +205,7 @@ reports:
 	@$(NODE) tools/build-report-promislow-unit.js
 	@$(NODE) tools/build-report-petersen-ramsey.js
 	@$(NODE) tools/build-report-nielsen-semita-pnp.js
+	@$(NODE) tools/build-report-square.js
 	@$(NODE) tools/build-report-overlap.js
 	@$(NODE) tools/build-report-self-rewriting.js
 	@$(NODE) tools/build-report-neuron-allen.js

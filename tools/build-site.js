@@ -403,6 +403,11 @@ const REPORTS = [
     title: 'Pálvölgyi’s heptagon and the appendix theorem marked unchecked',
     desc: 'Seven points on a circle that refute Graham’s conjecture, found by Dömötör Pálvölgyi with ChatGPT, and his appendix theorem that almost any seven points on a circle are not Ramsey, labelled unchecked by its author: both decided in Lean through OpenAI’s classification, the rules sealed before any code ran. The pull request that marks the conjecture solved in Google DeepMind’s list links the proof.',
     n: 'five kernels accept · only the standard axioms' },
+  { g: 'ai', f: 'square.html', k: 'Ramsey theory · R(3,10)',
+    title: TITLES.entryFor('/reports/square.html').title,
+    desc: 'Erase one vertex from a 35-vertex graph. Its remaining edges still rule out a solution on 40 vertices. Explore the three shapes that occur at 39.',
+    n: (() => { const d = require('./paper-numbers/square.js');
+      return d.baseEdges + ' required edges · ' + d.proofs.length + ' checked refutations'; })() },
   { g: 'ai', f: 'overlap.html', k: 'learning theory · exact recovery',
     title: TITLES.entryFor('/reports/overlap.html').title,
     desc: 'Two rules agree on all but one setting of 64 switches. Try to find it, then see why one round of follow-ups matches a strategy that can adapt after every answer.',
@@ -2276,6 +2281,10 @@ for (const k of require('./lib/verify-gym-reports.js').keys) {
   put('reports/' + k + '.pdf', fs.readFileSync(path.join(study, k + '.pdf')));
   put('reports/' + k + '.json', fs.readFileSync(path.join(study, 'results.json')));
 }
+put('reports/square.pdf', fs.readFileSync(path.join(ROOT, 'paper', 'square.pdf')));
+for (const f of ['square-evidence.json', 'square-search.json', 'square-proof.zip.sha256', 'square-search.zip.sha256']) {
+  put('reports/' + f, fs.readFileSync(path.join(ROOT, 'corpus', 'r310-square', f)));
+}
 put('reports/overlap.pdf', fs.readFileSync(path.join(ROOT, 'paper', 'overlap.pdf')));
 put('reports/overlap-replay.zip', fs.readFileSync(path.join(ROOT, 'corpus', 'overlap', 'overlap-replay.zip')));
 for (const f of ['overlap-evidence.json', 'overlap-exhaustive.json']) put('reports/' + f, fs.readFileSync(path.join(ROOT, 'corpus', 'overlap', f)));
@@ -2283,7 +2292,7 @@ put('reports/repair-record.pdf', fs.readFileSync(path.join(ROOT, 'reports/repair
 put('reports/repair-record-v1.zip', fs.readFileSync(path.join(ROOT, 'corpus/repair-record/release-v1.zip')));
 put('og-verify.png', fs.readFileSync(path.join(ROOT, 'design', 'assets', 'og-verify.png')));   /* /verify/'s share card: its hero chart, rendered 2026-10-31 (the operator: "a nice OG, very visually catching") */
 /* the reports' own share cards (tools/build-og-report.js, 2026-11-03: a shared report must not carry the landing's card) */
-for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements', 'tesouro-conferido', 'qldpc-c447', 'qldpc-ibm-exact', 'repair-record', 'planted-intake', 'multiplier-conjecture', 'smooth-poincare', 'promislow-unit', 'petersen-ramsey', 'nielsen-semita-pnp', 'overlap', 'self-rewriting', 'neuron-allen']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }
+for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements', 'tesouro-conferido', 'qldpc-c447', 'qldpc-ibm-exact', 'repair-record', 'planted-intake', 'multiplier-conjecture', 'smooth-poincare', 'promislow-unit', 'petersen-ramsey', 'nielsen-semita-pnp', 'square', 'overlap', 'self-rewriting', 'neuron-allen']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }
 console.log('contact card: ' + (require(path.join(ROOT, 'design', 'contact.js')).enabled() ? 'on (design/contact.js holds a Web3Forms key)'
   : 'off, every trigger a mailto: (no Web3Forms key in design/contact.js)'));
 put('verify/index.html', Buffer.from(TPL.render({ title: 'Verify · Don’t take the AI’s word for it', bodyRaw: verifyBody, footRaw: verifyFoot, cssRaw: verifyCss, path: '/verify/',

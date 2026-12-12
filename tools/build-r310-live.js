@@ -223,7 +223,7 @@ const rowsList = (rows) => '<ul class="bx-rows">' + rows.map((r) => '<li>' + C.t
 const stamp = (b, i, box) => '<li><span class="bk">block ' + V('boxes.json', '/boxes[id=' + box + ']' + (i === null ? '/seal/block' : '/stamps/' + i + '/block'), W.DECIDED, 'raw') + '</span> '
   + esc(utcs(i === null ? b.seal.at : b.stamps[i].at)) + (i === null ? '' : ' — ' + esc(b.stamps[i].what)) + '</li>';
 const C35BOX = '<article class="bx bx-open" id="box-1"><div class="bx-h">' + ICON(lockOpen(11, 12, 11), 22, 20, '0 0 22 20') + '<span>box 1 · opened</span></div>'
-  + '<h3>' + esc(B1.label) + '</h3>' + said(B1.statement) + '<p class="bx-p">' + esc(B1.attained) + ' ' + esc(B1.also) + '</p>'
+  + '<h3>' + esc(B1.label) + '</h3><p class="bx-p"><a href="#c35-deletion">Follow-up · The square survives a missing vertex</a></p>' + said(B1.statement) + '<p class="bx-p">' + esc(B1.attained) + ' ' + esc(B1.also) + '</p>'
   + '<p class="bx-p bx-why"><b>Why 39.</b> ' + esc(B1.why39) + '</p>'
   + '<p class="bx-p bx-why"><b>Exoo’s square.</b> ' + esc(B1.exoo_square.text) + ' <span class="bx-pc">(' + esc(B1.exoo_square.caveat) + '.)</span></p>'
   + '<p class="bx-p bx-why"><b>A smaller certificate.</b> ' + esc(B1.smaller_certificate.replace(/^A smaller certificate for Lemma P: /, 'For Lemma P, ')) + '</p>'
@@ -297,6 +297,13 @@ const R6BOX = '<article class="bx bx-open" id="box-3"><div class="bx-h">' + ICON
   + '<p class="bx-p"><b>Corrections beside the record.</b> ' + esc(B3.corrections_beside) + '</p>'
   + '<p class="bx-p">The run’s working files the page cites are public in <a href="' + ea(SRC_URL) + '">corpus/r310-live/sources/</a>; the full ledger (one row per core) is named by its sha256 in the trust layer below.</p>'
   + '</article>';
+const SQ=require('./paper-numbers/square.js');
+const FOLLOW_SQUARE=C.section({id:'c35-deletion',lab:'Box 1 · follow-up · 12 December 2026',
+ title:'The square survives a missing vertex',
+ bodyRaw:C.pRaw('Take the 35-vertex graph in Box 1. Delete any one vertex. If a triangle-free graph with no independent ten-set contains the remaining <b>'+SQ.baseEdges+' specified edges on '+SQ.base+' vertices</b>, it still has at most '+SQ.maxOrder+' vertices. Extra edges on those 34 vertices are allowed.')+
+ C.p('At 39, four of the five vertices outside any chosen copy must make a square. The fifth can touch zero corners, one corner or two opposite corners. All three possibilities occur. One example contains the required edges but no exact copy anywhere.')+
+ C.pRaw('<b>How we checked it.</b> Two programs verified each of eight SAT refutations. The original Lean proof covers the earlier theorem in Box 1. This follow-up is a separate preprint awaiting review. The question at 40 remains open.')+
+ C.pRaw('<a href="/reports/square.html">Explore the three shapes</a> &nbsp;·&nbsp; <a href="/reports/square.html#search">Test on saved graphs</a> &nbsp;·&nbsp; <a href="/reports/square.pdf">Read the proof</a> &nbsp;·&nbsp; <a href="https://github.com/carlostoledo1891/cert-machine/releases/download/r310-square-v1/square-proof.zip" download>Verification package</a>')});
 const BOXES = C.section({ lab: 'the boxes', title: 'Three boxes, all opened', id: 'boxes', wide: true,
   bodyRaw: '<div class="col">' + C.pRaw('Work in progress was kept in a sealed box: what it is, its rules stamped in Bitcoin, how far it had got, and nothing else; a box opened only after its audit. The first two opened on 23 November. The third, Case R(6), opened on 25 November 2026 on the operator’s word, with the rest of its case: the seal of this lane is gone.') + '</div>'
     + '<div class="wide"><div class="bx-grid">' + C35BOX + R7BOX + R6BOX + '</div></div>' });
@@ -704,7 +711,7 @@ const HEADER = C.header({ eyebrow: 'Carlos Toledo · live research and its verif
     return utc(d.toISOString(), false) + ' on ' + d.getUTCDate() + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getUTCMonth()] + ' ' + d.getUTCFullYear(); })()
     + '. Nothing on it is refereed. The lane was private until 25 November 2026; that night its seal was opened. How this page updates: it is rebuilt from its records at every phase finish, and its change log at the foot says what changed.') + '</div>';
 const MAPSEC = '<section class="cm-sec" id="map"><div class="col sec-head"><div class="lab">the case map</div><h2>The whole question, case by case</h2></div>' + MAPBLOCK + '</section>';
-let body = [HEADER, GAPS, MAPSEC, EXPLAIN, STRATA, ROUND8, BOXES, PROCESS, PATHS, QUESTIONS, FORECASTS, REPLAY, LEDGER, MACHINE, CREDITS, GLOSSARY, TRUST, CHANGES].join('\n\n');
+let body = [HEADER, '<div class="col">' + C.pRaw('<a href="#c35-deletion">12 December · A stronger theorem for Box 1</a>') + '</div>', GAPS, MAPSEC, EXPLAIN, STRATA, ROUND8, BOXES, FOLLOW_SQUARE, PROCESS, PATHS, QUESTIONS, FORECASTS, REPLAY, LEDGER, MACHINE, CREDITS, GLOSSARY, TRUST, CHANGES].join('\n\n');
 /* marketing page: a value's tooltip says its standing's word; the reasons are said once, in the trust layer, by the legend */
 body = body.replace(/(<span class="w-val (w-(decided|computed|chosen|refused))\b[^"]*"[^>]*?) title="[^"]*"/g, (m0, pre, cls, st) => pre + ' title="' + st + '"');
 
