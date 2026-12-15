@@ -39,6 +39,7 @@ function intervalStudyCard(key, alt, draw) {
 }
 
 const CARDS = {
+  get a39() { return require('./a39-card.js'); },
   'square': {
    "title": "The square survives a missing vertex",
    "path": "/reports/square.html",
