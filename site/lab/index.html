@@ -96,11 +96,52 @@ td:nth-child(2){text-align:left}.pane>p{padding:12px}.pick button{font-weight:65
 }
 @media(max-width:430px){nav a::after{content:''}nav{gap:9px}nav a,nav button{font-size:12px}.brand{font-size:15px}article{padding:14px}}
 @media(max-width:370px){.bar{flex-wrap:wrap}nav{width:100%;justify-content:space-between}tr{gap:6px;padding:11px}td{font-size:12px}}
+[hidden]{display:none!important}
+#studies{display:flex;width:100%;gap:22px;border-bottom:1px solid var(--line)}
+#studies a{color:var(--hint);padding:15px 1px 12px;border-bottom:3px solid transparent}
+#studies a::after{content:none}
+#studies a[aria-current]{color:var(--green);border-color:var(--green)}
+#studies a:hover{text-decoration:none;color:var(--green)}
+#trial-alert{color:#974221;font-size:14px}
+#trial-alert:not(:empty){margin-top:14px}
+#tri-summary{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0 28px}
+#tri-summary article{padding:16px 20px}
+#tri-summary article small{font-size:12px}
+#tri-summary h3{margin:6px 0 3px}
+#tri-summary .topline{margin-bottom:5px}
+#tri-title{font-size:clamp(30px,4vw,42px)}
+#results .topic{cursor:pointer}
+.topic td:first-child small{display:block;font-weight:450;margin-top:3px;font-size:12px}
+.topic button{padding:0;background:none;border:none;text-align:left}
+.topic[aria-selected=true]{background:#eaf5ef;box-shadow:inset 3px 0 var(--green)}
+.topic:hover{background:#f4f9f6}
+#results td{padding:12px 18px}
+#trial-detail{scroll-margin:14px}
+#trial-detail p{font-size:14px}
+#trial-detail article{margin:12px 0}
+#trial-detail h3{margin-bottom:5px}
+#trial-detail .note{margin-top:10px;color:var(--text)}
+#trial-detail .pane{margin-bottom:14px}
+#trial-choice{max-width:100%}
+#trials-how h3{margin-top:20px}
+@media(max-width:910px){#results td,#results th{padding:11px;font-size:13px}}
+@media(max-width:715px){
+#tri-summary{grid-template-columns:1fr;gap:10px;margin:18px auto 24px}
+#tri-summary article{padding:12px 14px}
+#trial-choice{width:100%}
+#results td,#results th{padding:0}
+#studies{gap:20px}
+#studies a{font-size:13px}
+#results td:first-child small{display:inline;margin-left:9px}
+}
+@media(max-width:490px){#results .topic td:not(:first-child){min-width:25%;text-align:left}#results .topic td:nth-child(4),#results .topic td:last-child{text-align:right}#results .topic td:first-child small{display:block;margin:1px 0}}
 </style>
 </head><body>
 <header><div class="wrap bar"><div class="brand"><span class="mark"></span>cert-machine</div>
 <nav aria-label="Laboratories"><a href="/swell/">Swell</a><a href="/markets/">Markets</a><button id="method">Method</button></nav></div></header>
 <main class="wrap">
+<nav id="studies" aria-label="Study"><a href="#shared">Shared forecasts</a><a href="#experiments">Three experiments</a></nav>
+<section id="original-view">
 <h1>Shared forecasts</h1>
 <p>Can one learning rule improve both offshore wave forecasts and predictions of fund outflows?</p>
 <p id="notice" role="status"></p>
@@ -111,6 +152,34 @@ td:nth-child(2){text-align:left}.pane>p{padding:12px}.pick button{font-weight:65
 <div id="overview"></div>
 <div id="focus" class="row"><h2 id="detailname">Test details</h2><select id="choice" aria-label="Select test"></select></div>
 <div id="one"></div>
+</section>
+<section id="trials" hidden>
+<h1 id="tri-title">Three forecast experiments</h1>
+<p>How large will the outcome be? Will conditions shift? When will Shared get it wrong?</p>
+<p id="trial-alert" role="status"></p>
+<div id="tri-summary"></div>
+<div class="row"><h2 id="tri-period">Historical replay</h2>
+<div class="tabs" role="group" aria-label="Experiment view">
+<button data-trial="live">Live results</button><button data-trial="replay">Replay</button><button data-trial="forecast">Forecasts</button>
+</div></div>
+<div id="results"></div>
+<div class="row" id="explain"><h2>Test details</h2><select id="trial-choice" aria-label="Select experiment"></select></div>
+<div id="trial-detail"></div>
+</section>
+<dialog id="trials-how" aria-labelledby="trial-method-title">
+<div class="row"><h2 id="trial-method-title">Three questions, six tests</h2><button id="exit-trials" aria-label="Close">×</button></div>
+<h3>Magnitude</h3>
+<p>Markets estimates the net cash leaving each of 20 funds. We count zero if inflows cover paid withdrawals. Swell estimates the size of Shared’s error across satellite passes in the next offshore window. Root mean squared error (RMSE) gives larger misses more weight, in reais or centimetres. Alert thresholds are R$1 million and 20 cm.</p>
+<h3>Regime change</h3>
+<p>Markets checks for a shift of at least 30 percentage points in the frequency of net outflows over five weekdays compared with the last ten known reports. Swell checks whether average wave height over five calendar days moves at least 50 cm from the average of the last five measured windows. All five days must be accounted for, with measurements on at least two days for Swell. Gaps stay unresolved. Windows overlap.</p>
+<h3>Forecast reliability</h3>
+<p>We estimate the chance of an error by Shared. For Markets, the 50% outflow call must be wrong. For Swell, the average absolute error must reach 20 cm. A higher forecast means more risk. We score both probability experiments with Brier error and count warnings at 50%.</p>
+<h3>How we compare</h3>
+<p>We match up to 12 similar past situations and add eight votes at the baseline. The cash estimate instead multiplies Shared’s probability by the average amount on prior outflow days. Controls use up to 60 known outcomes or the risk implied by Shared’s probability. Each forecast uses only outcomes available when the original was made.</p>
+<p>We review each test separately after 60 scored Swell starts or 126 complete Markets starts. We require at least 5% less error, at least 95% coverage, and for Markets improvements on at least 11 funds. We also require a positive lower bound for the reduction in mean loss, resampling at least six two-week blocks with 99.167% intervals across the six comparisons. Historical results and the opening preview are excluded.</p>
+<h3>Data and limits</h3>
+<p>These studies use the same offshore and fund data as <a href="/swell/">Swell</a> and <a href="/markets/">Markets</a>. The historical replay uses simulated reporting delays and may include data revisions. Its short wave record is especially uncertain. The studies are for research only.</p>
+</dialog>
 <noscript>Enable JavaScript to see the comparison and its most recent updates.</noscript>
 </main>
 <footer class="wrap"><span>Research only. No investment or safety recommendations.</span>
@@ -130,7 +199,7 @@ td:nth-child(2){text-align:left}.pane>p{padding:12px}.pick button{font-weight:65
 <h3>Sources and updates</h3>
 <p><a href="/swell/">Swell</a> uses ECMWF forecasts with satellite and airport observations. <a href="/markets/">Markets</a> uses <a href="https://dados.cvm.gov.br/dataset/fi-doc-inf_diario">CVM fund filings</a> and <a href="https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario">Banco Central do Brasil</a> rates. Both check for results daily. Markets issues forecasts on weekdays. A missed issue or missing observation stays unscored.</p>
 </dialog>
-<script type="application/json" id="boot">{"config":{"near":{"domain":"swell","label":"Next-day wave height","goal":60,"models":["Shared","Swell","Raw","Plain average"],"series":["Reference point"],"replay":{"n":22,"dates":18,"start":"2026-10-08","end":"2026-11-07","changed":0,"wins":0,"proposal":0.144007,"conditional":null,"scores":[[0.14414968181818183,0,0],[0.14414968181818183,0,0],[0.14554418181818182,0,0],[0.14410863636363636,0,0]]}},"flow":{"domain":"markets","label":"Net outflow · 20 additions","goal":126,"models":["Shared","Behavior","Rate 10","Rate 60","With peers","Without peers","Plain average"],"series":["BB Multimercado Ouro","BB Cambial Dólar Longo Prazo","BB Ações Ibovespa Ativo","BB Ações Petrobras I","BB Ações Bolsa Americana","BB Ações Vale","Bradesco Ouro","Bradesco Ações Ibovespa","Bradesco Bolsa Americana","BTG Pactual Digital Dólar","Caixa Petrobras","Caixa Vale do Rio Doce","Itaú Index Gold","Itaú Index Cambial Dólar","Itaú Index Petrobras","Itaú Ações Vale","Sicredi Ibovespa","Trend Dólar","Trend Tecnologia Americana","Western Asset Ações BDR"],"replay":{"n":2260,"dates":113,"start":"2026-07-01","end":"2026-12-10","changed":1631,"wins":12,"proposal":0.18841109059934116,"conditional":[0.18710521600367505,0.19042737408361005],"scores":[[0.18787471174311282,329,397],[0.19027225149018098,312,422],[0.20046705499025178,285,474],[0.19466078719858806,311,418],[0.18999759576406416,292,429],[0.18995066131392124,308,424],[0.1887394976336363,318,420]]}},"early":{"domain":"swell","label":"Two-day wave height","goal":0,"models":["Shared","Swell","Raw","Plain average"],"series":["Reference point"],"replay":{"n":22,"dates":18,"start":"2026-10-08","end":"2026-11-07","changed":0,"wins":0,"proposal":0.21434981818181817,"conditional":null,"scores":[[0.21626245454545454,1,2],[0.21626245454545454,1,2],[0.20218722727272728,1,2],[0.20849895454545456,1,2]]}},"wind":{"domain":"swell","label":"Airport wind","goal":0,"models":["Shared","Swell","Raw","Plain average"],"series":["Reference point"],"replay":null},"down":{"domain":"markets","label":"Unit value falls · 20 additions","goal":0,"models":["Shared","With flows","Price only","Plain average"],"series":["BB Multimercado Ouro","BB Cambial Dólar Longo Prazo","BB Ações Ibovespa Ativo","BB Ações Petrobras I","BB Ações Bolsa Americana","BB Ações Vale","Bradesco Ouro","Bradesco Ações Ibovespa","Bradesco Bolsa Americana","BTG Pactual Digital Dólar","Caixa Petrobras","Caixa Vale do Rio Doce","Itaú Index Gold","Itaú Index Cambial Dólar","Itaú Index Petrobras","Itaú Ações Vale","Sicredi Ibovespa","Trend Dólar","Trend Tecnologia Americana","Western Asset Ações BDR"],"replay":{"n":2260,"dates":113,"start":"2026-07-01","end":"2026-12-10","changed":1183,"wins":5,"proposal":0.25462797719402963,"conditional":[0.2559578872001572,0.254363745169164],"scores":[[0.2548487482517155,694,452],[0.2540142924894743,676,450],[0.2530059207602544,693,417],[0.25322509099892654,701,421]]}},"move":{"domain":"markets","label":"Move ≥1% · original five","goal":0,"models":["Shared","Context","Base","Price","Plain average"],"series":["Trend Ouro","Itaú Índice Ações Ibovespa","Bradesco Ações Petrobras","Itaú Index US Tech","Bradesco Ações Vale"],"replay":{"n":565,"dates":113,"start":"2026-07-01","end":"2026-12-10","changed":383,"wins":2,"proposal":0.24514980243841417,"conditional":[0.24732233997539166,0.24683029970391124],"scores":[[0.2458825106490991,150,88],[0.245548968305777,157,71],[0.24339965547877876,133,107],[0.24532140638167788,154,95],[0.24338488169896283,149,84]]}},"up":{"domain":"markets","label":"Unit value rises · original five","goal":0,"models":["Shared","Context","Base","Price","Plain average"],"series":["Trend Ouro","Itaú Índice Ações Ibovespa","Bradesco Ações Petrobras","Itaú Index US Tech","Bradesco Ações Vale"],"replay":{"n":565,"dates":113,"start":"2026-07-01","end":"2026-12-10","changed":407,"wins":3,"proposal":0.25355824211244954,"conditional":[0.2540633932940442,0.2565157872444889],"scores":[[0.2535089283669823,106,170],[0.25527552011535576,133,166],[0.25191217416593803,110,170],[0.25445788693027077,97,176],[0.25272426774353274,110,167]]}},"out":{"domain":"markets","label":"Net outflow · original five","goal":0,"models":["Shared","Context","Base","Price","Plain average"],"series":["Trend Ouro","Itaú Índice Ações Ibovespa","Bradesco Ações Petrobras","Itaú Index US Tech","Bradesco Ações Vale"],"replay":{"n":565,"dates":113,"start":"2026-07-01","end":"2026-12-10","changed":333,"wins":3,"proposal":0.18882359423978406,"conditional":[0.19340160593314715,0.1932932765351171],"scores":[[0.18958611122966904,42,116],[0.18952226399153804,49,106],[0.20602798765857522,54,143],[0.1986870241840761,59,131],[0.1958482582240407,64,115]]}}},"feeds":{"swell":{"version":1,"domain":"swell","checked":"2026-12-15T00:30:45-03:00","tests":{"near":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-15","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":18,"rows":[[1.307535,1.307535,1.296907,1.292361,1.317584,0]]}},"early":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-16","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":18,"rows":[[1.148241,1.148241,1.158108,1.148173,1.159618,0]]}},"wind":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-15","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":0,"rows":[[6.294391,6.294391,6.294391,6.294391,6.294391,2]]}}}},"markets":{"version":1,"domain":"markets","checked":"2026-12-15T00:30:45-03:00","tests":{"flow":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-15","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":60,"rows":[[0.963598,0.904467,0.963598,0.933465,0.976794,1],[0.601117,0.601117,0.601962,0.582343,0.625659,0],[0.724301,0.741315,0.724301,0.71923,0.733784,1],[0.594501,0.647022,0.594501,0.57279,0.600489,1],[0.798175,0.722705,0.798175,0.777373,0.820825,1],[0.99345,0.993797,0.99345,0.993431,0.99345,1],[0.661022,0.684864,0.661022,0.630539,0.66854,1],[0.404189,0.425558,0.404189,0.392864,0.409566,1],[0.739352,0.627792,0.739352,0.716625,0.78579,1],[0.511347,0.454715,0.511347,0.497718,0.519672,1],[0.655827,0.746898,0.655827,0.632229,0.677603,1],[0.557692,0.557692,0.588375,0.533333,0.631966,0],[0.973933,0.987593,0.973933,0.970242,0.978111,1],[0.614144,0.614144,0.619351,0.608289,0.632878,0],[0.22041,0.374069,0.22041,0.172236,0.258769,1],[0.993492,0.993797,0.993492,0.993476,0.993492,1],[0.546652,0.526675,0.546652,0.530774,0.556632,1],[0.28629,0.450372,0.28629,0.228704,0.330068,1],[0.47295,0.456576,0.47295,0.45835,0.495033,1],[0.967516,0.987593,0.967516,0.967446,0.975139,1]]}},"down":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-15","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":60,"rows":[[0.506203,0.506203,0.496916,0.488976,0.508934,0],[0.462779,0.462779,0.4161,0.378742,0.472752,0],[0.531017,0.531017,0.434134,0.423768,0.537568,0],[0.454715,0.454715,0.414291,0.406975,0.461007,0],[0.514881,0.525434,0.514881,0.509053,0.523732,1],[0.572001,0.524194,0.572001,0.555165,0.584346,1],[0.473945,0.473945,0.477563,0.471633,0.491256,0],[0.537221,0.537221,0.548142,0.530641,0.572643,0],[0.450106,0.455335,0.450106,0.445777,0.453243,1],[0.48201,0.48201,0.468378,0.453654,0.537426,0],[0.486973,0.486973,0.460958,0.453117,0.507604,0],[0.582866,0.562655,0.582866,0.56967,0.589991,1],[0.493176,0.493176,0.485281,0.482609,0.500288,0],[0.405087,0.405087,0.392593,0.312169,0.446117,0],[0.467742,0.467742,0.450059,0.436438,0.496673,0],[0.581886,0.581886,0.581708,0.570628,0.594969,0],[0.550248,0.550248,0.545517,0.501435,0.558221,0],[0.462779,0.462779,0.445044,0.424836,0.481956,0],[0.450558,0.423077,0.450558,0.443907,0.493307,1],[0.455955,0.455955,0.469188,0.451294,0.540667,0]]}},"move":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-15","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":60,"rows":[[0.513557,0.552109,0.513557,0.501691,0.525601,1],[0.385856,0.385856,0.399628,0.383171,0.409483,0],[0.598667,0.523573,0.598667,0.58539,0.625559,1],[0.422334,0.437345,0.422334,0.419202,0.427227,1],[0.549244,0.563275,0.549244,0.543385,0.556898,1]]}},"up":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-15","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":60,"rows":[[0.461236,0.442928,0.461236,0.453883,0.497869,1],[0.394116,0.366625,0.394116,0.377939,0.421964,1],[0.535852,0.551489,0.535852,0.489072,0.549449,1],[0.512902,0.525434,0.512902,0.510823,0.521517,1],[0.398883,0.398883,0.402,0.397043,0.407488,0]]}},"out":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-15","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":60,"rows":[[0.525434,0.525434,0.504249,0.471297,0.544119,0],[0.641755,0.601117,0.641755,0.634137,0.66614,1],[0.896343,0.867246,0.896343,0.867905,0.905193,1],[0.880835,0.743176,0.880835,0.815504,0.881566,1],[0.834163,0.810174,0.834163,0.832191,0.855248,1]]}}}}}}</script>
+<script type="application/json" id="boot">{"config":{"near":{"domain":"swell","label":"Next-day wave height","goal":60,"models":["Shared","Swell","Raw","Plain average"],"series":["Reference point"],"replay":{"n":22,"dates":18,"start":"2026-10-08","end":"2026-11-07","changed":0,"wins":0,"proposal":0.144007,"conditional":null,"scores":[[0.14414968181818183,0,0],[0.14414968181818183,0,0],[0.14554418181818182,0,0],[0.14410863636363636,0,0]]}},"flow":{"domain":"markets","label":"Net outflow · 20 additions","goal":126,"models":["Shared","Behavior","Rate 10","Rate 60","With peers","Without peers","Plain average"],"series":["BB Multimercado Ouro","BB Cambial Dólar Longo Prazo","BB Ações Ibovespa Ativo","BB Ações Petrobras I","BB Ações Bolsa Americana","BB Ações Vale","Bradesco Ouro","Bradesco Ações Ibovespa","Bradesco Bolsa Americana","BTG Pactual Digital Dólar","Caixa Petrobras","Caixa Vale do Rio Doce","Itaú Index Gold","Itaú Index Cambial Dólar","Itaú Index Petrobras","Itaú Ações Vale","Sicredi Ibovespa","Trend Dólar","Trend Tecnologia Americana","Western Asset Ações BDR"],"replay":{"n":2260,"dates":113,"start":"2026-07-01","end":"2026-12-10","changed":1631,"wins":12,"proposal":0.18841109059934116,"conditional":[0.18710521600367505,0.19042737408361005],"scores":[[0.18787471174311282,329,397],[0.19027225149018098,312,422],[0.20046705499025178,285,474],[0.19466078719858806,311,418],[0.18999759576406416,292,429],[0.18995066131392124,308,424],[0.1887394976336363,318,420]]}},"early":{"domain":"swell","label":"Two-day wave height","goal":0,"models":["Shared","Swell","Raw","Plain average"],"series":["Reference point"],"replay":{"n":22,"dates":18,"start":"2026-10-08","end":"2026-11-07","changed":0,"wins":0,"proposal":0.21434981818181817,"conditional":null,"scores":[[0.21626245454545454,1,2],[0.21626245454545454,1,2],[0.20218722727272728,1,2],[0.20849895454545456,1,2]]}},"wind":{"domain":"swell","label":"Airport wind","goal":0,"models":["Shared","Swell","Raw","Plain average"],"series":["Reference point"],"replay":null},"down":{"domain":"markets","label":"Unit value falls · 20 additions","goal":0,"models":["Shared","With flows","Price only","Plain average"],"series":["BB Multimercado Ouro","BB Cambial Dólar Longo Prazo","BB Ações Ibovespa Ativo","BB Ações Petrobras I","BB Ações Bolsa Americana","BB Ações Vale","Bradesco Ouro","Bradesco Ações Ibovespa","Bradesco Bolsa Americana","BTG Pactual Digital Dólar","Caixa Petrobras","Caixa Vale do Rio Doce","Itaú Index Gold","Itaú Index Cambial Dólar","Itaú Index Petrobras","Itaú Ações Vale","Sicredi Ibovespa","Trend Dólar","Trend Tecnologia Americana","Western Asset Ações BDR"],"replay":{"n":2260,"dates":113,"start":"2026-07-01","end":"2026-12-10","changed":1183,"wins":5,"proposal":0.25462797719402963,"conditional":[0.2559578872001572,0.254363745169164],"scores":[[0.2548487482517155,694,452],[0.2540142924894743,676,450],[0.2530059207602544,693,417],[0.25322509099892654,701,421]]}},"move":{"domain":"markets","label":"Move ≥1% · original five","goal":0,"models":["Shared","Context","Base","Price","Plain average"],"series":["Trend Ouro","Itaú Índice Ações Ibovespa","Bradesco Ações Petrobras","Itaú Index US Tech","Bradesco Ações Vale"],"replay":{"n":565,"dates":113,"start":"2026-07-01","end":"2026-12-10","changed":383,"wins":2,"proposal":0.24514980243841417,"conditional":[0.24732233997539166,0.24683029970391124],"scores":[[0.2458825106490991,150,88],[0.245548968305777,157,71],[0.24339965547877876,133,107],[0.24532140638167788,154,95],[0.24338488169896283,149,84]]}},"up":{"domain":"markets","label":"Unit value rises · original five","goal":0,"models":["Shared","Context","Base","Price","Plain average"],"series":["Trend Ouro","Itaú Índice Ações Ibovespa","Bradesco Ações Petrobras","Itaú Index US Tech","Bradesco Ações Vale"],"replay":{"n":565,"dates":113,"start":"2026-07-01","end":"2026-12-10","changed":407,"wins":3,"proposal":0.25355824211244954,"conditional":[0.2540633932940442,0.2565157872444889],"scores":[[0.2535089283669823,106,170],[0.25527552011535576,133,166],[0.25191217416593803,110,170],[0.25445788693027077,97,176],[0.25272426774353274,110,167]]}},"out":{"domain":"markets","label":"Net outflow · original five","goal":0,"models":["Shared","Context","Base","Price","Plain average"],"series":["Trend Ouro","Itaú Índice Ações Ibovespa","Bradesco Ações Petrobras","Itaú Index US Tech","Bradesco Ações Vale"],"replay":{"n":565,"dates":113,"start":"2026-07-01","end":"2026-12-10","changed":333,"wins":3,"proposal":0.18882359423978406,"conditional":[0.19340160593314715,0.1932932765351171],"scores":[[0.18958611122966904,42,116],[0.18952226399153804,49,106],[0.20602798765857522,54,143],[0.1986870241840761,59,131],[0.1958482582240407,64,115]]}}},"feeds":{"swell":{"version":1,"domain":"swell","checked":"2026-12-15T00:30:45-03:00","tests":{"near":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-15","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":18,"rows":[[1.307535,1.307535,1.296907,1.292361,1.317584,0]]}},"early":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-16","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":18,"rows":[[1.148241,1.148241,1.158108,1.148173,1.159618,0]]}},"wind":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-15","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":0,"rows":[[6.294391,6.294391,6.294391,6.294391,6.294391,2]]}}}},"markets":{"version":1,"domain":"markets","checked":"2026-12-15T00:30:45-03:00","tests":{"flow":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-15","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":60,"rows":[[0.963598,0.904467,0.963598,0.933465,0.976794,1],[0.601117,0.601117,0.601962,0.582343,0.625659,0],[0.724301,0.741315,0.724301,0.71923,0.733784,1],[0.594501,0.647022,0.594501,0.57279,0.600489,1],[0.798175,0.722705,0.798175,0.777373,0.820825,1],[0.99345,0.993797,0.99345,0.993431,0.99345,1],[0.661022,0.684864,0.661022,0.630539,0.66854,1],[0.404189,0.425558,0.404189,0.392864,0.409566,1],[0.739352,0.627792,0.739352,0.716625,0.78579,1],[0.511347,0.454715,0.511347,0.497718,0.519672,1],[0.655827,0.746898,0.655827,0.632229,0.677603,1],[0.557692,0.557692,0.588375,0.533333,0.631966,0],[0.973933,0.987593,0.973933,0.970242,0.978111,1],[0.614144,0.614144,0.619351,0.608289,0.632878,0],[0.22041,0.374069,0.22041,0.172236,0.258769,1],[0.993492,0.993797,0.993492,0.993476,0.993492,1],[0.546652,0.526675,0.546652,0.530774,0.556632,1],[0.28629,0.450372,0.28629,0.228704,0.330068,1],[0.47295,0.456576,0.47295,0.45835,0.495033,1],[0.967516,0.987593,0.967516,0.967446,0.975139,1]]}},"down":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-15","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":60,"rows":[[0.506203,0.506203,0.496916,0.488976,0.508934,0],[0.462779,0.462779,0.4161,0.378742,0.472752,0],[0.531017,0.531017,0.434134,0.423768,0.537568,0],[0.454715,0.454715,0.414291,0.406975,0.461007,0],[0.514881,0.525434,0.514881,0.509053,0.523732,1],[0.572001,0.524194,0.572001,0.555165,0.584346,1],[0.473945,0.473945,0.477563,0.471633,0.491256,0],[0.537221,0.537221,0.548142,0.530641,0.572643,0],[0.450106,0.455335,0.450106,0.445777,0.453243,1],[0.48201,0.48201,0.468378,0.453654,0.537426,0],[0.486973,0.486973,0.460958,0.453117,0.507604,0],[0.582866,0.562655,0.582866,0.56967,0.589991,1],[0.493176,0.493176,0.485281,0.482609,0.500288,0],[0.405087,0.405087,0.392593,0.312169,0.446117,0],[0.467742,0.467742,0.450059,0.436438,0.496673,0],[0.581886,0.581886,0.581708,0.570628,0.594969,0],[0.550248,0.550248,0.545517,0.501435,0.558221,0],[0.462779,0.462779,0.445044,0.424836,0.481956,0],[0.450558,0.423077,0.450558,0.443907,0.493307,1],[0.455955,0.455955,0.469188,0.451294,0.540667,0]]}},"move":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-15","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":60,"rows":[[0.513557,0.552109,0.513557,0.501691,0.525601,1],[0.385856,0.385856,0.399628,0.383171,0.409483,0],[0.598667,0.523573,0.598667,0.58539,0.625559,1],[0.422334,0.437345,0.422334,0.419202,0.427227,1],[0.549244,0.563275,0.549244,0.543385,0.556898,1]]}},"up":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-15","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":60,"rows":[[0.461236,0.442928,0.461236,0.453883,0.497869,1],[0.394116,0.366625,0.394116,0.377939,0.421964,1],[0.535852,0.551489,0.535852,0.489072,0.549449,1],[0.512902,0.525434,0.512902,0.510823,0.521517,1],[0.398883,0.398883,0.402,0.397043,0.407488,0]]}},"out":{"issued":0,"pending":0,"empty":0,"missing":0,"available":0,"first":null,"coverage":null,"live":null,"forecast":{"target":"2026-12-15","issued":"2026-12-15T00:30:45-03:00","preview":true,"history":60,"rows":[[0.525434,0.525434,0.504249,0.471297,0.544119,0],[0.641755,0.601117,0.641755,0.634137,0.66614,1],[0.896343,0.867246,0.896343,0.867905,0.905193,1],[0.880835,0.743176,0.880835,0.815504,0.881566,1],[0.834163,0.810174,0.834163,0.832191,0.855248,1]]}}}}},"trials":{"swell":{"version":1,"domain":"swell","checked":"2026-12-15T01:57:35-03:00","made":"2026-12-15T01:57:35-03:00","target":"2026-12-15","issues":0,"missing":0,"preview":true,"tables":{"magnitude":{"rows":[[13.7377,15.6602]],"live":null,"replay":{"dates":11,"n":11,"wins":0,"start":"2026-10-21","end":"2026-11-07","values":[17.004820490619178,16.8310952968011],"misses":[3,3],"false":[0,0],"volume":null,"errors":null},"first":null,"pending":0,"empty":0},"regime":{"rows":[[0.25,0.25]],"live":null,"replay":{"dates":14,"n":14,"wins":0,"start":"2026-10-20","end":"2026-11-03","values":[0.26956615883214285,0.2642634476838571],"misses":[2,2],"false":[9,9],"volume":null,"errors":[17.089933333333335,14.653609090909091]},"first":null,"pending":0,"empty":0},"reliability":{"rows":[[0.2,0.25]],"live":null,"replay":{"dates":11,"n":11,"wins":0,"start":"2026-10-21","end":"2026-11-07","values":[0.19957189278554543,0.19313804994554545],"misses":[3,3],"false":[0,0],"volume":null,"errors":null},"first":null,"pending":0,"empty":0}}},"markets":{"version":1,"domain":"markets","checked":"2026-12-15T01:57:35-03:00","made":"2026-12-15T01:57:35-03:00","target":"2026-12-15","issues":0,"missing":0,"preview":true,"tables":{"magnitude":{"rows":[[6249021.76,6268922.35],[525596.49,539192.59],[918031.83,866106.42],[2190676.96,1965280.21],[1464261.33,1161857.37],[189724.65,190975.54],[1306574.94,1153015.66],[262731.55,195006.46],[1131371.76,816117.73],[1810476.55,1888321.42],[826017.18,944628.52],[115747.03,103773.26],[2427047.08,2450472.77],[1673873.47,1635323.45],[736025.17,1057459.45],[88658.18,89238.95],[312584.11,238256.48],[419081.25,536739.41],[381839.76,309487.06],[1956067.82,1988046.38]],"live":null,"replay":{"dates":101,"n":2020,"wins":9,"start":"2026-07-17","end":"2026-12-10","values":[2874203.9176073177,2877136.621319825],"misses":[150,164],"false":[376,371],"volume":[1334849467.13,1320030193.9],"errors":null},"first":null,"pending":0,"empty":0},"regime":{"rows":[[0.064516,0.16129],[0.230645,0.451613],[0.36129,0.403226],[0.287097,0.467742],[0.332258,0.580645],[0.006452,0.016129],[0.019355,0.048387],[0.562903,0.532258],[0.322581,0.306452],[0.480645,0.451613],[0.303226,0.258065],[0.456452,0.516129],[0.032258,0.080645],[0.575806,0.564516],[0.575806,0.564516],[0.006452,0.016129],[0.619355,0.548387],[0.216129,0.290323],[0.090322,0.225806],[0.006452,0.016129]],"live":null,"replay":{"dates":81,"n":1620,"wins":11,"start":"2026-07-17","end":"2026-12-04","values":[0.20588768013494074,0.20342680005934136],"misses":[298,242],"false":[293,342],"volume":null,"errors":[0.27210649093374195,0.1534829128530119]},"first":null,"pending":0,"empty":0},"reliability":{"rows":[[0.014561,0.036402],[0.409553,0.398883],[0.26028,0.275699],[0.3622,0.405499],[0.13073,0.201825],[0.00262,0.00655],[0.335591,0.338978],[0.311676,0.404189],[0.204259,0.260648],[0.545461,0.488653],[0.237669,0.344173],[0.526923,0.442308],[0.010427,0.026067],[0.404342,0.385856],[0.338164,0.22041],[0.002603,0.006508],[0.681339,0.453348],[0.314516,0.28629],[0.53918,0.47295],[0.012994,0.032484]],"live":null,"replay":{"dates":101,"n":2020,"wins":5,"start":"2026-07-17","end":"2026-12-10","values":[0.1960326273382792,0.18960761534879209],"misses":[508,657],"false":[190,1],"volume":null,"errors":null},"first":null,"pending":0,"empty":0}}}}}</script>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
@@ -271,4 +340,162 @@ if(location.protocol==='https:'||location.protocol==='http:'){
  const refresh=()=>domains.forEach(update);
  refresh();setInterval(refresh,300000);document.addEventListener('visibilitychange',refresh);
 }
+;(()=>{
+const streams=JSON.parse(el('boot').textContent).trials;
+const domains=['swell','markets'];
+const names={magnitude:'Magnitude',regime:'Regime change',reliability:'Reliability'};
+const cases=Object.keys(names).flatMap(k=>domains.map(d=>[d,k]));
+const titles={swell:'Swell',markets:'Markets'};
+const labels={
+ swell:['Size of the wave forecast error','Five-day wave height shift','Wave error of 20 cm or more'],
+ markets:['Net withdrawals per fund','Five-day shift in outflow frequency','Wrong outflow call']
+};
+const questions={
+ swell:['How large will Shared’s next offshore error be?','Will wave height change by at least 50 cm?','Will Shared miss by at least 20 cm?'],
+ markets:['How much net cash will leave each fund?','Will the outflow rate move by at least 30 percentage points?','Will Shared get the direction of net flows wrong?']
+};
+const baselines={
+ swell:['Mean absolute error over past measured windows','Historical rate of five-day wave shifts','Historical rate of errors reaching 20 cm'],
+ markets:['Average net withdrawals, including zero on other days','Historical rate of five-weekday shifts','Error risk implied by Shared’s own outflow probability']
+};
+const choices=Object.keys(names);
+const select=el('trial-choice');
+const members=d=>config[d==='markets'?'flow':'near'].series;
+const index=k=>choices.indexOf(k);
+const goal=d=>d==='markets'?126:60;
+const alerts=(d,k)=>k!=='magnitude'?'50%':d==='markets'?'R$1 million':'20 cm';
+const money=n=>'R$ '+n.toLocaleString('en-US',{maximumFractionDigits:0});
+const amount=(d,n)=>d==='markets'?money(n):n.toFixed(2)+' cm';
+const loss=(d,k,n)=>k==='magnitude'?amount(d,n):fmt(n);
+const pct=n=>(n*100).toFixed(1)+'%';
+const pred=(d,k,v)=>k==='magnitude'?amount(d,v):pct(v);
+const countLive=()=>cases.some(([d,k])=>streams[d].tables[k].live);
+let view=countLive()?'live':'replay',manual=false;
+const health={swell:'Snapshot',markets:'Snapshot'};
+for(const [i,[d,k]] of cases.entries())select.add(new Option(names[k]+' · '+titles[d],i));
+const active=()=>location.hash==='#experiments';
+function navigate(){
+ el('trials').hidden=!active();
+ el('original-view').hidden=active();
+ for(const a of el('studies').children){
+  if((a.hash==='#experiments')===active())a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+}
+window.addEventListener('hashchange',navigate);
+el('method').onclick=()=>el(active()?'trials-how':'how').showModal();
+el('exit-trials').onclick=()=>el('trials-how').close();
+el('trials-how').onclick=e=>{if(e.target===el('trials-how'))el('trials-how').close()};
+function status(){
+ const alerts=[];
+ el('tri-summary').innerHTML=domains.map(d=>{
+   const s=streams[d],late=Date.now()>Date.parse(s.checked.slice(0,10)+'T22:30:00-03:00')+86400000;
+   const old=health[d]==='Saved'||late;
+   if(old)alerts.push(titles[d]+' is showing a saved copy.');
+   const counts=choices.map(k=>s.tables[k].live?.dates||0);
+   const text=counts.every(n=>n===counts[0])?counts[0]+' / '+goal(d)+' dates scored per test':counts.join(' · ')+' dates scored in test order';
+   return '<article><div class="topline"><strong>'+titles[d]+'</strong><time class="'+(old?'old':'')+'">'+(old?'Saved':health[d])+' '+issued(s.checked)+'</time></div>'+
+    '<h3>'+text+'</h3><p>'+(s.preview?'Opening preview excluded from scores.':s.issues+' issued · '+s.missing+' missed · '+s.tables.regime.pending+' unresolved five-day windows')+'</p></article>';
+ }).join('');
+ el('trial-alert').textContent=alerts.join(' ');
+}
+function bodyTable(headers,rows,note){
+ const baseTable=table(headers,rows,note);
+ let i=0;
+ return baseTable.replaceAll('<tr><td ',()=>'<tr class="topic" data-exp="'+(i++)+'"><td ');
+}
+function detail(){
+ const [d,k]=cases[Number(select.value)],data=streams[d],t=data.tables[k],j=index(k),s=t[view];
+ document.querySelectorAll('[data-exp]').forEach(row=>row.setAttribute('aria-selected',row.dataset.exp===select.value));
+ let html='<article><h3>'+questions[d][j]+'</h3><p>Baseline · '+baselines[d][j]+'. Alerts start at '+alerts(d,k)+'.</p>';
+ if(view==='forecast'){
+    html+='<p class="note">'+(data.preview?'Excluded preview':'Issued forecast')+' for '+when(data.target)+' · Recorded '+issued(data.made)+'. '+
+      (k==='reliability'?'Higher percentages indicate more risk of error.':k==='regime'?'Probability of a shift over the five dates starting on the target date.':'')+'</p></article>';
+    html+=table(['Series','Forecast','Baseline'],t.rows.map(([a,b],i)=>[esc(members(d)[i]),pred(d,k,a),pred(d,k,b)]),
+       d==='swell'?'Daily offshore windows start at 09:00 in Florianópolis.':'Each row represents a fund class. Cash estimates measure paid redemptions above subscriptions.');
+ }else if(s){
+   const g=delta(...s.values);
+   html+='<p class="note">'+when(s.start)+' – '+when(s.end)+' · '+s.n.toLocaleString('en-US')+' cases. '+
+     (d==='markets'?s.wins+' of 20 funds improved. ':'')+(k==='regime'?'Dates refer to the start of each five-day window.':'')+'</p>';
+   if(s.volume)html+='<p class="note">With three fund reviews per day, net outflows outside the review list totalled <strong>'+money(s.volume[0])+'</strong> for the model and '+money(s.volume[1])+' for the baseline. These totals measure cash volume. They do not establish losses or savings.</p>';
+   if(s.errors)html+='<p class="note">Shared’s average '+(d==='markets'?'Brier error':'absolute error')+' was '+(d==='markets'?fmt(s.errors[0]):amount(d,s.errors[0]))+' in shifted windows and '+(d==='markets'?fmt(s.errors[1]):amount(d,s.errors[1]))+' in other windows. This comparison uses overlapping periods.</p>';
+   html+='</article>'+table(['Method',k==='magnitude'?'RMSE':'Brier error','Misses','False alarms'],s.values.map((v,i)=>[i?'Baseline':'Experiment',loss(d,k,v),s.misses[i],s.false[i]]),
+      'Relative error reduction '+gain(g)+'. '+(k==='magnitude'?'Root mean squared error puts more weight on large misses.':'Lower Brier scores mean better probability estimates.'));
+ }else html+='<p class="note">Waiting for paired observations. '+t.pending+' unresolved · '+t.empty+' without enough measurements.</p></article>';
+ if(view==='live'){
+    const n=s?.dates||0;
+    html+='<p class="sub">'+n+' / '+goal(d)+' dates · '+(t.first?(t.first.passed?'First review criteria met.':'First review criteria missed.'):'First review pending.')+'</p>';
+ }
+ el('trial-detail').innerHTML=html;
+}
+function renderTrials(){
+ status();
+ document.querySelectorAll('[data-trial]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.trial===view));
+ el('tri-period').textContent={live:'Live results',replay:'Historical replay',forecast:'Forecasts'}[view];
+ const heads=view==='forecast'?['Experiment','Target','Series','Status']:['Experiment','Dates','Cases','Model error','Baseline','Gain'];
+ const rows=cases.map(([d,k])=>{
+    const t=streams[d],s=t.tables[k][view];
+    const title='<button>'+names[k]+' · '+titles[d]+'</button><small>'+labels[d][index(k)]+'</small>';
+    if(view==='forecast')return [title,when(t.target),members(d).length,t.preview?'Preview only':'Issued'];
+    return [title,s?.dates||0,s?.n?.toLocaleString('en-US')||0,s?loss(d,k,s.values[0]):'—',s?loss(d,k,s.values[1]):'—',s?gain(delta(...s.values)):'—'];
+ });
+ const note=view==='forecast'?'Choose a row to compare the latest estimates with their baselines.':(view==='replay'?'Exploratory only. The Swell replay has few measured days. ':'Only complete paired outcomes count. ')+
+   'Lower error is better. Magnitude uses RMSE. Probabilities use Brier error. Select a row for details.';
+ el('results').innerHTML=bodyTable(heads,rows,note);
+ detail();
+}
+el('results').onclick=e=>{
+ const r=e.target.closest('[data-exp]');if(!r)return;
+ select.value=r.dataset.exp;detail();el('explain').scrollIntoView({block:'nearest'});
+};
+select.onchange=detail;
+document.querySelectorAll('[data-trial]').forEach(b=>b.onclick=()=>{manual=true;view=b.dataset.trial;renderTrials()});
+function validScore(x,d,k){
+ return x&&count(x.n)&&count(x.dates)&&x.dates>0&&x.n===members(d).length*x.dates&&count(x.wins)&&x.wins<=members(d).length&&
+   day(x.start)&&day(x.end)&&x.start<=x.end&&[x.values,x.misses,x.false].every(r=>Array.isArray(r)&&r.length===2)&&
+   x.values.every(v=>Number.isFinite(v)&&v>=0&&v<(k==='magnitude'?1e20:2))&&
+   x.misses.every((v,i)=>count(v)&&count(x.false[i])&&v+x.false[i]<=x.n)&&
+   [x.volume,x.errors].every(r=>r===null||(Array.isArray(r)&&r.length===2&&r.every(v=>Number.isFinite(v)&&v>=0&&v<1e20)));
+}
+function accepts(d,data){
+ const old=streams[d];
+ if(!data||data.domain!==d||data.version!==1||!time(data.checked)||!time(data.made)||!day(data.target)||data.checked<old.checked||
+    data.made<old.made||data.made>data.checked||Date.parse(data.checked)>Date.now()+300000||data.target<old.target||
+    !count(data.issues)||!count(data.missing)||data.issues<old.issues||data.preview!==(data.issues===0)||
+    (!data.preview&&data.target<=data.made.slice(0,10))||!data.tables)return false;
+ return choices.every(k=>{
+    const a=old.tables[k],b=data.tables[k];
+    if(!b||!count(b.pending)||!count(b.empty)||b.empty+b.pending+(b.live?.dates||0)!==data.issues||
+       !Array.isArray(b.rows)||b.rows.length!==members(d).length||!b.rows.every(r=>Array.isArray(r)&&r.length===2&&r.every(v=>Number.isFinite(v)&&v>=0&&v<=(k==='magnitude'?1e20:1)))||
+       (old.target===data.target&&(old.made!==data.made||JSON.stringify(a.rows)!==JSON.stringify(b.rows)))||
+       JSON.stringify(a.replay)!==JSON.stringify(b.replay)||(b.live?.dates||0)<(a.live?.dates||0)||
+       (a.first&&JSON.stringify(a.first)!==JSON.stringify(b.first)))return false;
+    if(b.first!==null&&(typeof b.first?.passed!=='boolean'||(b.live?.dates||0)<goal(d)))return false;
+    return b.live===null||validScore(b.live,d,k);
+ });
+}
+const inflight=new Set();
+async function refreshOne(d){
+ if(document.hidden||inflight.has(d))return;
+ inflight.add(d);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+ try{
+   const response=await fetch(base+'experiments-'+d+'-v1.json?v='+Math.floor(Date.now()/300000),{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
+   if(!response.ok)throw Error('missing feed');
+   const data=await response.json();
+   if(!accepts(d,data))throw Error('invalid results');
+   health[d]='Checked';
+   if(JSON.stringify(data)!==JSON.stringify(streams[d])){
+     streams[d]=data;
+     if(!manual&&countLive())view='live';
+     renderTrials();
+   }
+ }catch{health[d]='Saved'}
+ finally{clearTimeout(timer);inflight.delete(d);status()}
+}
+navigate();renderTrials();
+if(/^https?:$/.test(location.protocol)){
+ const reload=()=>domains.forEach(refreshOne);
+ reload();setInterval(reload,300000);document.addEventListener('visibilitychange',reload);
+}
+})();
 </script></body></html>
