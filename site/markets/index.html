@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Compare daily probability forecasts for five Brazilian funds with reported results. Large moves, direction and cash flows.">
+<meta name="description" content="Compare daily forecasts for 25 Brazilian funds with reported results. Explore outflow behavior, peer flows and price changes.">
 <link rel="canonical" href="https://carlostoledo.co/markets/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath d='M3 26V16M12 26V6M21 26V12M30 26V3' stroke='%232d67b4' stroke-linecap='round' stroke-width='5'/%3E%3Ccircle cx='21' cy='5' r='2.6' fill='%23039780'/%3E%3C/svg%3E">
 <title>Markets · Brazilian fund forecast lab</title>
@@ -110,8 +110,10 @@ th,td{padding:7px 3px;font-size:12px}
 </head><body>
 <header><div class="wrap bar">
 <div class="logo"><svg viewBox="0 0 36 32" width="36" height="32" aria-hidden="true"><path d="M3 26V16M12 26V6M21 26V12M30 26V3" stroke="#2d67b4" stroke-linecap="round" stroke-width="5"/><circle cx="21" cy="5" r="2.6" fill="#039780"/></svg>Markets</div>
-<span>Brazilian funds</span><div id="time"></div><button class="method" id="method">Method</button></div></header>
+<span>Brazilian funds</span><div id="time" hidden></div><div id="flowtime"></div><button class="method" id="method">Method</button></div></header>
 <main class="wrap">
+<nav id="labs" aria-label="Research studies"><a href="#flows">Fund flows</a><a href="#original">Original five</a></nav>
+<div id="original" hidden>
 <div class="heading">
 <div><h1 id="day"></h1><p class="sub">Five Brazilian funds · three forecasting models</p></div>
 <div class="switch" role="group" aria-label="Select event" id="events">
@@ -129,6 +131,8 @@ th,td{padding:7px 3px;font-size:12px}
 <div class="card result" id="result"></div>
 <p id="note"></p>
 </section>
+</div>
+<div id="flows"></div>
 <footer><span>Research forecasts only. No investment recommendations.</span><span>Sources · <a href="https://dados.cvm.gov.br/dataset/fi-doc-inf_diario">CVM</a> and <a href="https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario">Banco Central do Brasil</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a></span></footer>
 </main>
 <dialog id="how" aria-labelledby="howTitle"><div class="heading"><h2 id="howTitle">How to read the test</h2><button id="dismiss" aria-label="Close">×</button></div>
@@ -274,4 +278,254 @@ if(location.protocol==='https:'||location.protocol==='http:'){
  setInterval(refresh,300000);
  document.addEventListener('visibilitychange',refresh);
 }
-</script></body></html>
+</script>
+<style>
+[hidden]{display:none!important}
+#flowtime{margin-left:auto;font-size:13px;color:var(--hint)}
+#labs{display:flex;gap:26px;border-bottom:1px solid var(--line)}
+#labs a{padding:17px 2px 14px;text-decoration:none;color:var(--hint);font-size:14px;font-weight:600;border-bottom:3px solid transparent}
+#labs a[aria-current]{color:var(--accent);border-color:var(--accent)}
+#flows,#original{scroll-margin-top:150px}
+.flow-top,.fold,.test-line,.ftools,.data-legend,.scope-header,.compare,.fold-name{display:flex;align-items:center}
+.flow-top,.scope-header,.compare,.fold{justify-content:space-between;gap:14px}
+.flow-top{margin:27px 0 17px}
+.ftools{gap:14px}
+#panel-choice{font:inherit;font-weight:550;font-size:14px;padding:10px 30px 10px 12px;border-radius:9px;color:var(--ink);border:1px solid #cbd7e3;background:white;max-width:100%}
+#flows .summary{background:linear-gradient(115deg,#0d243a,#153954);padding:23px 26px}
+#flows .summary h2{font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.025em}
+#flows .summary p{font-size:14px;color:#cee0f1;margin-top:6px}
+#flows .summary em{font-style:normal;color:var(--mint)}
+.test-line{display:grid;grid-template-columns:2.5fr 1fr 1fr 1.25fr 1.14fr 18px;gap:12px;padding:15px 26px}
+.test-line>*:not(:first-child){text-align:right}
+.test-line .plus{width:auto}
+.test-line span small{display:block;color:var(--hint);font-size:13px}
+.test-line b{font-weight:600}
+.test-line strong{font-size:17px}
+.test-line .bad{color:#994329}
+.test-head{font-size:12.5px;color:var(--hint);background:#f8fafc;padding-top:11px;padding-bottom:11px}
+#flows details[open] .test-line{background:#f5f9ff}
+.explain{font-size:14px;line-height:1.6;padding:14px 26px 20px}
+.explain p{margin-bottom:5px;max-width:92ch}
+.explain p:last-child{color:var(--hint);margin-bottom:0}
+#flow-note{font-size:13px;color:var(--hint);margin:12px 0 30px}
+.fold{padding:15px 23px}
+.fold-name{gap:12px}
+.fold small{color:var(--hint);font-size:13px}
+#flows .card details:first-child{border-top:0}
+.fold-name .plus{width:12px}
+#flows .sub{margin-top:5px}
+#flow-forecast table{margin:0;width:100%}
+.f-table{padding:0 20px 12px}
+.f-table tr:last-child{color:var(--ink)}
+.f-table td:nth-child(2){color:#285da8}
+.f-table th{color:#536878}
+.f-table td small{display:block;font-size:11px;color:var(--hint);font-weight:400}
+.f-table td{vertical-align:top}
+#flow-clock{font-size:13px;line-height:1.6;color:var(--hint)}
+#flow-clock.old{color:#98482d}
+#flow-summary{color:#e4f3ff}
+#flow-heading{margin-bottom:16px}
+#flow-method a{display:inline}
+@media(max-width:900px){
+.flow-top,.scope-header{flex-wrap:wrap}
+.test-line{grid-template-columns:1.75fr 1fr 1fr 1fr 1.1fr 13px;gap:8px;padding-left:18px;padding-right:18px}
+.test-line span small{font-size:12px}
+}
+@media(max-width:640px){
+#flowtime{font-size:11.5px;max-width:115px;text-align:right}
+#labs a{padding-top:12px;padding-bottom:9px;font-size:13px}
+.flow-top{margin:18px 0 14px}
+.ftools{width:100%;justify-content:space-between;gap:8px}
+#panel-choice{font-size:13px;padding:9px 4px;max-width:52%;min-width:0}
+#flow-period{flex-shrink:0}
+#flows .summary{padding:16px 15px}
+#flows .summary h2{font-size:18px}
+#flows .summary p,.explain{font-size:13px}
+.test-line{grid-template-columns:1.65fr 1.12fr 1fr 12px;gap:7px;padding:13px 12px;font-size:13px}
+.test-line strong{font-size:14px}
+.test-head{font-size:11px;padding:10px 12px}
+.test-line .brier{display:none}
+.test-line span small{display:none}
+.explain{padding:12px}
+.fold{padding:14px}
+.f-table{padding:0 10px 8px}
+.f-table th,.f-table td{font-size:11px}
+.f-table td:first-child{max-width:105px}
+.f-table td small{font-size:10.5px}
+#flow-note{font-size:12px;margin-bottom:22px}
+}
+@media(max-width:370px){
+.ftools{flex-wrap:wrap}
+#panel-choice,#flow-period{width:100%;max-width:100%}
+}
+</style>
+<script type="application/json" id="flow-data">{"version":1,"checked":"2026-12-15","target":"2026-12-15","issued":"2026-12-15T00:07:24-03:00","preview":true,"first":null,"roster":{"ibov":{"id":"ibov","group":"Brazil","cnpj":"01.135.345/0001-15","name":"Itaú Índice Ações Ibovespa"},"bbib":{"id":"bbib","group":"Brazil","cnpj":"00.822.059/0001-65","name":"BB Ações Ibovespa Ativo"},"brib":{"id":"brib","group":"Brazil","cnpj":"32.387.966/0001-10","name":"Bradesco Ações Ibovespa"},"sicr":{"id":"sicr","group":"Brazil","cnpj":"06.051.151/0001-55","name":"Sicredi Ibovespa"},"petr":{"id":"petr","group":"Petrobras","cnpj":"03.916.081/0001-62","name":"Bradesco Ações Petrobras"},"bbpe":{"id":"bbpe","group":"Petrobras","cnpj":"30.518.554/0001-46","name":"BB Ações Petrobras I"},"itpe":{"id":"itpe","group":"Petrobras","cnpj":"38.267.929/0001-54","name":"Itaú Index Petrobras"},"cxpe":{"id":"cxpe","group":"Petrobras","cnpj":"03.914.671/0001-56","name":"Caixa Petrobras"},"vale":{"id":"vale","group":"Vale","cnpj":"04.882.617/0001-39","name":"Bradesco Ações Vale"},"bbva":{"id":"bbva","group":"Vale","cnpj":"04.881.682/0001-40","name":"BB Ações Vale"},"itva":{"id":"itva","group":"Vale","cnpj":"04.881.177/0001-03","name":"Itaú Ações Vale"},"cxva":{"id":"cxva","group":"Vale","cnpj":"04.885.820/0001-69","name":"Caixa Vale do Rio Doce"},"tech":{"id":"tech","group":"Global","cnpj":"36.249.317/0001-03","name":"Itaú Index US Tech"},"trte":{"id":"trte","group":"Global","cnpj":"32.319.351/0001-56","name":"Trend Tecnologia Americana"},"bbus":{"id":"bbus","group":"Global","cnpj":"36.178.569/0001-99","name":"BB Ações Bolsa Americana"},"west":{"id":"west","group":"Global","cnpj":"19.831.126/0001-36","name":"Western Asset Ações BDR"},"brus":{"id":"brus","group":"Global","cnpj":"18.959.094/0001-96","name":"Bradesco Bolsa Americana"},"gold":{"id":"gold","group":"Gold","cnpj":"22.963.439/0001-52","name":"Trend Ouro"},"bbau":{"id":"bbau","group":"Gold","cnpj":"35.690.218/0001-08","name":"BB Multimercado Ouro"},"itau":{"id":"itau","group":"Gold","cnpj":"35.492.154/0001-22","name":"Itaú Index Gold"},"brau":{"id":"brau","group":"Gold","cnpj":"37.235.773/0001-67","name":"Bradesco Ouro"},"trfx":{"id":"trfx","group":"Dollar","cnpj":"31.132.386/0001-19","name":"Trend Dólar"},"btfx":{"id":"btfx","group":"Dollar","cnpj":"33.144.687/0001-98","name":"BTG Pactual Digital Dólar"},"bbfx":{"id":"bbfx","group":"Dollar","cnpj":"04.128.893/0001-06","name":"BB Cambial Dólar Longo Prazo"},"itfx":{"id":"itfx","group":"Dollar","cnpj":"37.306.612/0001-17","name":"Itaú Index Cambial Dólar"}},"scopes":{"new":{"ids":["bbib","brib","sicr","bbpe","itpe","cxpe","bbva","itva","cxva","trte","bbus","west","brus","bbau","itau","brau","trfx","btfx","bbfx","itfx"],"replay":{"n":113,"start":"2026-07-01","end":"2026-12-10","tests":{"behavior":{"model":{"brier":0.19027224970285606,"miss":312,"false":422},"control":{"brier":0.20046705998033432,"miss":285,"false":474},"wins":16,"byFund":[0.012519063470339552,0.04043599526543427,0.001758687383655067,0.012764891702185087,-0.04290850875885397,-0.003890717868642842,0.006873655994198903,0.006905961355453077,0.01399399350800809,0.038725367092040046,-0.005710759480569688,0.0063415790431326285,-0.010349817908466676,0.01105471344415772,0.0055619653927006935,0.03785409103736925,0.004329992301929158,0.011330596703626853,0.031325633270598556,0.024979822601269366]},"propagation":{"model":{"brier":0.18999760134565757,"miss":292,"false":429},"control":{"brier":0.18995066355607063,"miss":308,"false":424},"wins":11,"byFund":[-0.0007781791431520239,0.002599420277125105,-0.002397775701976494,0.0026114556077884194,-0.011839281461198928,0.0015769450361228746,1.0768453751391394e-05,0.0,-0.002194019665308003,7.083953399199506e-05,0.0004831023957486981,-9.290430687474945e-05,0.0023661037791782827,-2.1114615198811115e-05,0.0022299145111459805,0.0011857967895649846,-0.002438738055462189,-0.002021407686057762,0.006162722738075733,0.0015475957209965456]},"impact":{"model":{"brier":0.25401429174061096,"miss":676,"false":450},"control":{"brier":0.2530059263412153,"miss":693,"false":417},"wins":7,"byFund":[-0.002093197377733707,0.0017237971848305849,-0.0037145886788500734,-0.0011409282322675225,-0.00041944183092429004,-0.002478116812807952,-0.0024932137626751047,0.0,0.0002419734901783262,0.0005753732641674878,-0.0015915141206100621,-0.0018884911833812832,0.00022202017881545533,0.0002600264861733059,-0.0014680991947730374,-0.001713239877231177,0.0014896361022758119,-0.006287193394672697,-0.002414139528755567,0.0030220293003292206]},"long":{"model":{"brier":0.19027224970285606,"miss":312,"false":422},"control":{"brier":0.19466079765730757,"miss":311,"false":418},"wins":12,"byFund":[-0.005145774758439262,0.004904111176322732,-0.0017101135519485197,0.005317358251594363,-0.014817443445661091,0.0030164441440508364,0.00018935723133613744,0.0002216625925903116,-0.01177225958585821,0.03951111192724017,0.02854341794236632,-0.00011442078087895134,0.014370160972922257,0.017398929922199585,0.0011289371741844626,0.028509821865118537,0.0016264724310964744,-0.004327896733130385,-0.014987460370591744,-0.00409145731548401]}},"last":[[1,1],[0,1],[1,1],[1,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,1],[1,1],[1,1],[1,1],[1,1],[1,1],[0,1],[0,0],[1,0],[0,0],[1,0]]},"live":null,"gaps":0},"exTech":{"ids":["ibov","bbib","brib","sicr","petr","bbpe","itpe","cxpe","vale","bbva","itva","cxva","trte","bbus","west","brus","gold","bbau","itau","brau","trfx","btfx","bbfx","itfx"],"replay":{"n":113,"start":"2026-07-01","end":"2026-12-10","tests":{"behavior":{"model":{"brier":0.18746525013957896,"miss":321,"false":513},"control":{"brier":0.19980641592920353,"miss":313,"false":591},"wins":20,"byFund":[0.02059417020600592,0.012519063470339552,0.04043599526543427,0.001758687383655067,0.0036273308287494647,0.012764891702185087,-0.04290850875885397,-0.003890717868642842,0.006839893043379389,0.006873655994198903,0.006905961355453077,0.01399399350800809,0.038725367092040046,-0.005710759480569688,0.0063415790431326285,-0.010349817908466676,0.06123037932329011,0.01105471344415772,0.0055619653927006935,0.03785409103736925,0.004329992301929158,0.011330596703626853,0.031325633270598556,0.024979822601269366]},"propagation":{"model":{"brier":0.18878560861225469,"miss":307,"false":527},"control":{"brier":0.18845869718356098,"miss":335,"false":516},"wins":13,"byFund":[-0.00533407966459856,-0.0007781791431520239,0.002599420277125105,-0.002397775701976494,0.001400110133832879,0.0026114556077884194,-0.011839281461198928,0.0015769450361228746,-0.0037138496673181248,1.0768453751391394e-05,0.0,-0.002194019665308003,7.083953399199506e-05,0.0004831023957486981,-9.290430687474945e-05,0.0023661037791782827,0.0007407007011741367,-2.1114615198811115e-05,0.0022299145111459805,0.0011857967895649846,-0.002438738055462189,-0.002021407686057762,0.006162722738075733,0.0015475957209965456]},"impact":{"model":{"brier":0.25387669060296636,"miss":793,"false":562},"control":{"brier":0.25279971326148226,"miss":824,"false":514},"wins":7,"byFund":[-0.0016202299972804344,-0.002093197377733707,0.0017237971848305849,-0.0037145886788500734,-0.0013916642877533515,-0.0011409282322675225,-0.00041944183092429004,-0.002478116812807952,-0.0005494022874729535,-0.0024932137626751047,0.0,0.0002419734901783262,0.0005753732641674878,-0.0015915141206100621,-0.0018884911833812832,0.00022202017881545533,-0.0021188516352002623,0.0002600264861733059,-0.0014680991947730374,-0.001713239877231177,0.0014896361022758119,-0.006287193394672697,-0.002414139528755567,0.0030220293003292206]},"long":{"model":{"brier":0.18746525013957896,"miss":321,"false":513},"control":{"brier":0.19332123924500966,"miss":315,"false":542},"wins":15,"byFund":[-0.0012301851596458375,-0.005145774758439262,0.004904111176322732,-0.0017101135519485197,0.00042615764079075523,0.005317358251594363,-0.014817443445661091,0.0030164441440508364,0.0019581966582021145,0.00018935723133613744,0.0002216625925903116,-0.01177225958585821,0.03951111192724017,0.02854341794236632,-0.00011442078087895134,0.014370160972922257,0.0516186103019597,0.017398929922199585,0.0011289371741844626,0.028509821865118537,0.0016264724310964744,-0.004327896733130385,-0.014987460370591744,-0.00409145731548401]}},"last":[[0,1],[1,1],[0,1],[1,1],[1,0],[1,0],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[0,1],[1,1],[1,1],[1,1],[0,1],[1,1],[1,1],[0,1],[0,0],[1,0],[0,0],[1,0]]},"live":null,"gaps":0},"tech":{"ids":["tech"],"replay":{"n":113,"start":"2026-07-01","end":"2026-12-10","tests":{"behavior":{"model":{"brier":0.21521411078018532,"miss":17,"false":17},"control":{"brier":0.2115290068829892,"miss":15,"false":17},"wins":0,"byFund":[-0.0036851038971961216]},"propagation":{"model":{"brier":0.22236045786729744,"miss":30,"false":10},"control":{"brier":0.22662054262980869,"miss":30,"false":14},"wins":1,"byFund":[0.004260084762511254]},"impact":{"model":{"brier":0.2520446814409398,"miss":44,"false":11},"control":{"brier":0.25359048241964444,"miss":41,"false":14},"wins":1,"byFund":[0.001545800978704644]},"long":{"model":{"brier":0.21521411078018532,"miss":17,"false":17},"control":{"brier":0.28364627554262245,"miss":50,"false":19},"wins":1,"byFund":[0.06843216476243714]}},"last":[[1,1]]},"live":null,"gaps":0},"original":{"ids":["ibov","petr","vale","tech","gold"],"replay":{"n":113,"start":"2026-07-01","end":"2026-12-10","tests":{"behavior":{"model":{"brier":0.1817870240145918,"miss":26,"false":108},"control":{"brier":0.19950835791543756,"miss":43,"false":134},"wins":4,"byFund":[0.02059417020600592,0.0036273308287494647,0.006839893043379389,-0.0036851038971961216,0.06123037932329011]},"propagation":{"model":{"brier":0.1906526075296516,"miss":45,"false":108},"control":{"brier":0.1901232007827719,"miss":57,"false":106},"wins":3,"byFund":[-0.00533407966459856,0.001400110133832879,-0.0037138496673181248,0.004260084762511254,0.0007407007011741367]},"impact":{"model":{"brier":0.2529598842199828,"miss":161,"false":123},"control":{"brier":0.2521330147741823,"miss":172,"false":111},"wins":1,"byFund":[-0.0016202299972804344,-0.0013916642877533515,-0.0005494022874729535,0.001545800978704644,-0.0021188516352002623]},"long":{"model":{"brier":0.1817870240145918,"miss":26,"false":108},"control":{"brier":0.2060280128553406,"miss":54,"false":143},"wins":4,"byFund":[-0.0012301851596458375,0.00042615764079075523,0.0019581966582021145,0.06843216476243714,0.0516186103019597]}},"last":[[0,1],[1,0],[1,1],[1,1],[0,1]]},"live":null,"gaps":0},"all":{"ids":["ibov","bbib","brib","sicr","petr","bbpe","itpe","cxpe","vale","bbva","itva","cxva","tech","trte","bbus","west","brus","gold","bbau","itau","brau","trfx","btfx","bbfx","itfx"],"replay":{"n":113,"start":"2026-07-01","end":"2026-12-10","tests":{"behavior":{"model":{"brier":0.1885752045652032,"miss":338,"false":530},"control":{"brier":0.20027531956735498,"miss":328,"false":608},"wins":20,"byFund":[0.02059417020600592,0.012519063470339552,0.04043599526543427,0.001758687383655067,0.0036273308287494647,0.012764891702185087,-0.04290850875885397,-0.003890717868642842,0.006839893043379389,0.006873655994198903,0.006905961355453077,0.01399399350800809,-0.0036851038971961216,0.038725367092040046,-0.005710759480569688,0.0063415790431326285,-0.010349817908466676,0.06123037932329011,0.01105471344415772,0.0055619653927006935,0.03785409103736925,0.004329992301929158,0.011330596703626853,0.031325633270598556,0.024979822601269366]},"propagation":{"model":{"brier":0.1901286025824564,"miss":337,"false":537},"control":{"brier":0.1899851710014109,"miss":365,"false":530},"wins":14,"byFund":[-0.00533407966459856,-0.0007781791431520239,0.002599420277125105,-0.002397775701976494,0.001400110133832879,0.0026114556077884194,-0.011839281461198928,0.0015769450361228746,-0.0037138496673181248,1.0768453751391394e-05,0.0,-0.002194019665308003,0.004260084762511254,7.083953399199506e-05,0.0004831023957486981,-9.290430687474945e-05,0.0023661037791782827,0.0007407007011741367,-2.1114615198811115e-05,0.0022299145111459805,0.0011857967895649846,-0.002438738055462189,-0.002021407686057762,0.006162722738075733,0.0015475957209965456]},"impact":{"model":{"brier":0.25380341023648534,"miss":837,"false":573},"control":{"brier":0.2528313440278087,"miss":865,"false":528},"wins":8,"byFund":[-0.0016202299972804344,-0.002093197377733707,0.0017237971848305849,-0.0037145886788500734,-0.0013916642877533515,-0.0011409282322675225,-0.00041944183092429004,-0.002478116812807952,-0.0005494022874729535,-0.0024932137626751047,0.0,0.0002419734901783262,0.001545800978704644,0.0005753732641674878,-0.0015915141206100621,-0.0018884911833812832,0.00022202017881545533,-0.0021188516352002623,0.0002600264861733059,-0.0014680991947730374,-0.001713239877231177,0.0014896361022758119,-0.006287193394672697,-0.002414139528755567,0.0030220293003292206]},"long":{"model":{"brier":0.1885752045652032,"miss":338,"false":530},"control":{"brier":0.19693424069691418,"miss":365,"false":561},"wins":16,"byFund":[-0.0012301851596458375,-0.005145774758439262,0.004904111176322732,-0.0017101135519485197,0.00042615764079075523,0.005317358251594363,-0.014817443445661091,0.0030164441440508364,0.0019581966582021145,0.00018935723133613744,0.0002216625925903116,-0.01177225958585821,0.06843216476243714,0.03951111192724017,0.02854341794236632,-0.00011442078087895134,0.014370160972922257,0.0516186103019597,0.017398929922199585,0.0011289371741844626,0.028509821865118537,0.0016264724310964744,-0.004327896733130385,-0.014987460370591744,-0.00409145731548401]}},"last":[[0,1],[1,1],[0,1],[1,1],[1,0],[1,0],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[0,1],[1,1],[1,1],[1,1],[0,1],[1,1],[1,1],[0,1],[0,0],[1,0],[0,0],[1,0]]},"live":null,"gaps":0},"outsideGlobal":{"ids":["bbib","brib","sicr","bbpe","itpe","cxpe","bbva","itva","cxva","bbau","itau","brau","trfx","btfx","bbfx","itfx"],"replay":{"n":113,"start":"2026-07-01","end":"2026-12-10","tests":{"behavior":{"model":{"brier":0.19324680653705217,"miss":212,"false":390},"control":{"brier":0.20417742133726646,"miss":208,"false":409},"wins":14,"byFund":[0.012519063470339552,0.04043599526543427,0.001758687383655067,0.012764891702185087,-0.04290850875885397,-0.003890717868642842,0.006873655994198903,0.006905961355453077,0.01399399350800809,0.01105471344415772,0.0055619653927006935,0.03785409103736925,0.004329992301929158,0.011330596703626853,0.031325633270598556,0.024979822601269366]},"propagation":{"model":{"brier":0.1935568020797569,"miss":193,"false":397},"control":{"brier":0.19332143350514547,"miss":214,"false":383},"wins":8,"byFund":[-0.0007781791431520239,0.002599420277125105,-0.002397775701976494,0.0026114556077884194,-0.011839281461198928,0.0015769450361228746,1.0768453751391394e-05,0.0,-0.002194019665308003,-2.1114615198811115e-05,0.0022299145111459805,0.0011857967895649846,-0.002438738055462189,-0.002021407686057762,0.006162722738075733,0.0015475957209965456]},"impact":{"model":{"brier":0.2534908642185437,"miss":532,"false":368},"control":{"brier":0.25239807071061227,"miss":554,"false":336},"wins":5,"byFund":[-0.002093197377733707,0.0017237971848305849,-0.0037145886788500734,-0.0011409282322675225,-0.00041944183092429004,-0.002478116812807952,-0.0024932137626751047,0.0,0.0002419734901783262,0.0002600264861733059,-0.0014680991947730374,-0.001713239877231177,0.0014896361022758119,-0.006287193394672697,-0.002414139528755567,0.0030220293003292206]},"long":{"model":{"brier":0.19324680653705217,"miss":212,"false":390},"control":{"brier":0.19358809960126344,"miss":164,"false":411},"wins":9,"byFund":[-0.005145774758439262,0.004904111176322732,-0.0017101135519485197,0.005317358251594363,-0.014817443445661091,0.0030164441440508364,0.00018935723133613744,0.0002216625925903116,-0.01177225958585821,0.017398929922199585,0.0011289371741844626,0.028509821865118537,0.0016264724310964744,-0.004327896733130385,-0.014987460370591744,-0.00409145731548401]}},"last":[[1,1],[0,1],[1,1],[1,0],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[0,1],[0,0],[1,0],[0,0],[1,0]]},"live":null,"gaps":0}},"missed":0,"issues":0,"forecast":{"bbau":[0.9044665012406947,0.9166666666666666,0.9516129032258065,0.9429280397022333,0.9429280397022333,0.5062034739454094,0.5446650124069479],"bbfx":[0.6011166253101737,0.5833333333333334,0.6129032258064516,0.6203473945409429,0.6011166253101737,0.4627791563275434,0.44354838709677413],"bbib":[0.7413151364764268,0.6666666666666666,0.6774193548387096,0.760545905707196,0.7220843672456575,0.5310173697270472,0.5502481389578164],"bbpe":[0.6470223325062034,0.5,0.532258064516129,0.608560794044665,0.5893300248138957,0.45471464019851116,0.4931761786600496],"bbus":[0.7227047146401985,0.8333333333333334,0.6290322580645161,0.7611662531017369,0.7611662531017369,0.5254342431761786,0.5062034739454094],"bbva":[0.9937965260545906,0.9166666666666666,0.9838709677419355,0.9937965260545906,0.9937965260545906,0.5241935483870968,0.6011166253101737],"brau":[0.6848635235732009,0.5833333333333334,0.5806451612903226,0.5694789081885856,0.5887096774193549,0.4739454094292804,0.5124069478908189],"brib":[0.42555831265508687,0.5833333333333334,0.3064516129032258,0.4063275434243176,0.4447890818858561,0.5372208436724566,0.5372208436724566],"brus":[0.6277915632754342,0.75,0.532258064516129,0.7431761786600496,0.704714640198511,0.45533498759305213,0.45533498759305213],"btfx":[0.45471464019851116,0.5833333333333334,0.532258064516129,0.45471464019851116,0.4931761786600496,0.4820099255583126,0.5012406947890818],"cxpe":[0.7468982630272953,0.5,0.7419354838709677,0.6507444168734492,0.6892059553349876,0.48697270471464016,0.5254342431761786],"cxva":[0.5576923076923077,0.6666666666666666,0.5,0.6923076923076923,0.6730769230769231,0.5626550868486352,0.6011166253101737],"gold":[0.7177419354838709,0.5833333333333334,0.5161290322580645,0.5254342431761786,0.5254342431761786,0.5378411910669976,0.5570719602977667],"ibov":[0.5626550868486352,0.5833333333333334,0.6129032258064516,0.5626550868486352,0.6395781637717122,0.5564516129032259,0.5372208436724566],"itau":[0.9875930521091812,0.9166666666666666,0.967741935483871,0.968362282878412,0.968362282878412,0.4931761786600496,0.5124069478908189],"itfx":[0.6141439205955336,0.6666666666666666,0.5967741935483871,0.6910669975186104,0.6718362282878412,0.4050868486352357,0.44354838709677413],"itpe":[0.3740694789081886,0.08333333333333333,0.3225806451612903,0.3548387096774194,0.33560794044665015,0.46774193548387094,0.5254342431761786],"itva":[0.9937965260545906,0.9166666666666666,0.9838709677419355,0.9937965260545906,0.9937965260545906,0.5818858560794045,0.5818858560794045],"petr":[0.8672456575682381,0.9166666666666666,0.8548387096774194,0.8287841191066997,0.8672456575682381,0.48697270471464016,0.5254342431761786],"sicr":[0.5266749379652605,0.5,0.41935483870967744,0.6228287841191068,0.48821339950372206,0.5502481389578164,0.5502481389578164],"tech":[0.7624069478908188,0.9166666666666666,0.532258064516129,0.7624069478908188,0.781637717121588,0.4937965260545906,0.4745657568238214],"trfx":[0.4503722084367246,0.16666666666666666,0.3709677419354839,0.4311414392059554,0.41191066997518616,0.4627791563275434,0.4627791563275434],"trte":[0.456575682382134,0.5,0.3870967741935484,0.49503722084367247,0.533498759305211,0.4230769230769231,0.46153846153846156],"vale":[0.8486352357320098,0.8333333333333334,0.8064516129032258,0.8294044665012407,0.8294044665012407,0.5049627791563276,0.6011166253101737],"west":[0.9875930521091812,0.8333333333333334,0.967741935483871,0.9875930521091812,0.9875930521091812,0.45595533498759305,0.43672456575682383]},"funds":"2026-12-10","fx":"2026-12-14"}</script>
+<template id="flow-ui">
+<div class="flow-top">
+<div><h1>Fund flow experiments</h1><p class="sub">25 Brazilian funds · 20 new to the study</p></div>
+<div class="ftools"><select id="panel-choice" aria-label="Funds to compare">
+<option value="new">20 new funds</option><option value="outsideGlobal">16 outside Global</option><option value="exTech">24 excluding Itaú Tech</option><option value="tech">Itaú US Tech only</option><option value="original">Original five</option><option value="all">All 25 funds</option>
+</select>
+<div class="switch" id="flow-period" role="group" aria-label="Study period"><button value="live">Live test</button><button value="replay">Replay</button></div></div>
+</div>
+<div class="card">
+<div class="summary" aria-live="polite" id="flow-summary"></div>
+<div class="test-line test-head"><span>Experiment</span><span class="brier">Model error</span><span class="brier">Control</span><span>Error change</span><span>Funds better</span><span></span></div>
+<div id="comparisons"></div>
+</div>
+<p id="flow-note"></p>
+<div class="scope-header" id="flow-heading">
+<div><h2 id="flow-target"></h2><p class="sub" id="flow-caption"></p></div>
+<div id="flow-clock" role="status"></div>
+</div>
+<div class="card" id="flow-forecast"></div>
+</template>
+<dialog id="flow-method" aria-labelledby="flow-title"><div class="heading"><h2 id="flow-title">Three tests of fund flows</h2><button aria-label="Close" id="exit-flow">×</button></div>
+<article>
+<h3>Does the pattern hold elsewhere?</h3>
+<p>The initial replay suggested that reported withdrawals can cluster. We added 20 funds across six groups and reserved them for a separate comparison. The five original funds, including Itaú US Tech, never supply peer inputs. Funds within a group can have similar holdings, so the observations are related.</p>
+<h3>1 · Behavior</h3>
+<p>We predict whether redemptions paid will exceed subscriptions. We compare 32 historical days with similar recent fund flows against simple frequencies over 10 and 60 reports. Payments can follow the underlying orders by several days.</p>
+<h3>2 · Propagation</h3>
+<p>Can past flows at other funds in the same group improve the forecast? Both models use the target’s own cash flows, price history, peer returns and exchange rates. Only the challenger sees other funds’ earlier flows.</p>
+<h3>3 · Price impact</h3>
+<p>We test whether adding a predicted outflow helps forecast a decline in the fund’s unit value. We compute every historical outflow prediction from data available at its simulated cutoff. A better forecast would still leave the cause of the price change open.</p>
+<h3>How we score</h3>
+<p>We average squared probability errors across funds each day, then across complete dates. The Brier score is lower for better forecasts. At 50% or higher we count an alert. A false alarm means the event did not happen. A miss means the event happened without an alert.</p>
+<h3>First review</h3>
+<p>On 126 complete dates for the 20 additions we require 5% lower error, improvement in at least 11 funds and a positive lower bound in a 98.33% paired interval resampling whole weeks. Behavior must beat both frequencies. The replay assumes a two-session reporting lag and can include later revisions. Each evening at 20:30 São Paulo time we check for results and issue new forecasts on weekdays.</p>
+</article></dialog>
+<script>
+(()=>{
+ $('flows').append($('flow-ui').content);
+ const initial=JSON.parse($('flow-data').textContent);
+ const groups=['new','outsideGlobal','exTech','tech','original','all'];
+ const checks=['behavior','propagation','impact','long'];
+ const experiments=[
+ ['Behavior','vs 10 reports','Do recent outflows predict another one?',
+ 'This compares recent flow patterns against the frequency of net outflows over the last 10 reports.'],
+ ['Propagation','Peer flows','Do other funds give an early signal?',
+ 'This adds earlier flows from other funds in the same group to what we know about the fund, market prices and currency.'],
+ ['Price impact','Predicted outflow','Does predicted outflow help anticipate a price decline?',
+ 'This adds a forecast of net outflow to a model using only prices and exchange rates. The result cannot establish causation.']
+ ];
+ let panel=initial,scope='new',mode=initial.scopes.new.live?'live':'replay',selected=false,failed=false;
+ const tab=()=>location.hash==='#original'?'original':'flows';
+ function nav(){
+   for(const a of $('labs').children){
+     const active=a.hash==='#'+tab();
+     if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+     $(a.hash.slice(1)).hidden=!active;
+   }
+   $('time').hidden=tab()!=='original';$('flowtime').hidden=tab()==='original';
+ }
+ addEventListener('hashchange',nav);nav();
+ $('method').onclick=()=>$(tab()==='flows'?'flow-method':'how').showModal();
+ $('exit-flow').onclick=()=>$('flow-method').close();
+ $('flow-method').onclick=e=>{if(e.target===$('flow-method'))$('flow-method').close()};
+ $('panel-choice').onchange=e=>{scope=e.target.value; render2()};
+ for(const btn of $('flow-period').children)btn.onclick=()=>{mode=btn.value;selected=true;render2()};
+ const change=x=>x.model.brier/x.control.brier-1;
+ const gain=x=>Math.abs(x)<.00005?'Even':(100*Math.abs(x)).toFixed(2)+'% '+(x<0?'less':'more');
+ const brief=x=>'Brier error '+x.model.brier.toFixed(5)+' vs '+x.control.brier.toFixed(5)+
+    '. Misses '+x.model.miss+' vs '+x.control.miss+'. False alarms '+x.model.false+' vs '+x.control.false+'.';
+ function freshness2(){
+   const old=failed||Date.now()>Date.parse(panel.checked+'T20:30:00-03:00')+26*3600000;
+   $('flow-clock').className=old?'old':'';
+   $('flow-clock').textContent=(old?'Saved copy · ':'')+'Checked '+dateText(panel.checked)+' · Fund data from '+dateText(panel.funds)+' · USD/BRL '+dateText(panel.fx);
+ }
+ function render2(){
+   const group=panel.scopes[scope],s=group[mode],n=group.ids.length;
+   $('flowtime').textContent='Issued '+dateText(panel.issued)+' · '+panel.issued.slice(11,16)+' BRT';
+   for(const b of $('flow-period').children)b.setAttribute('aria-pressed',b.value===mode);
+   const live=mode==='live';
+   let title=live?'Live test':'Historical replay';
+   if(s)title+=' · '+s.n+' complete '+(s.n===1?'date':'dates');
+   const meta=s?dateText(s.start)+' – '+dateText(s.end,true)+' · '+(n*s.n).toLocaleString('en-US')+' fund observations':
+       'Waiting for a complete set of reports. Missing dates stay unscored.';
+   const detail=scope==='outsideGlobal'?'Exploratory view of the new funds outside the Global group, added after replay.':
+     scope==='exTech'?'Excludes Itaú Index US Tech only. Other global funds remain.':'';
+   $('flow-summary').innerHTML='<h2>'+title+'</h2><p>'+meta+'</p>'+(detail?'<p>'+detail+'</p>':'');
+   $('comparisons').innerHTML=experiments.map(([name,hint,question,method],i)=>{
+     const v=s?.tests[checks[i]],delta=v?change(v):0;
+     const more=v?'<p>'+brief(v)+'</p>':'';
+     const extra=v&&i===0?'<p>Against the 60-report rate, the same model had '+gain(change(s.tests.long)).toLowerCase()+
+       ' error and improved in '+s.tests.long.wins+' of '+n+' funds. '+brief(s.tests.long)+'</p>':'';
+     const verdict=live&&scope==='new'&&panel.first?'<p>First review criteria '+(panel.first[checks[i]]?'met.':'not met.')+'</p>':'';
+     return '<details><summary class="test-line"><span><b>'+name+'</b><small>'+hint+'</small></span>'+
+       '<span class="brier">'+(v?v.model.brier.toFixed(5):'—')+'</span><span class="brier">'+(v?v.control.brier.toFixed(5):'—')+
+       '</span><strong class="'+(delta<0?'good':delta>0?'bad':'')+'">'+(v?gain(delta):'Pending')+'</strong>'+
+       '<span>'+(v?v.wins+' / '+n:'—')+'</span><i class="plus">+</i></summary>'+
+       '<div class="explain"><p><b>'+question+'</b> '+method+'</p>'+more+extra+verdict+'</div></details>';
+   }).join('');
+   const progress=(panel.scopes.new.live?.n||0)+' of 126 dates scored for the 20 new funds.';
+   const controls=s?'Behavior vs 60 reports had '+gain(change(s.tests.long)).toLowerCase()+' error. ':'';
+   $('flow-note').textContent=controls+(live?progress+' '+group.gaps+' unresolved after seven days. '+panel.missed+' missed issues.':
+      'Lower Brier error is better. Replay dates do not count toward the live test. '+progress);
+   $('flow-target').textContent=(panel.preview?'Opening preview · ':'Forecast · ')+dateText(panel.target,true);
+   $('flow-caption').textContent=panel.preview?'Recorded after midnight and excluded from the live score.':'Behavior and propagation predict net outflows. Price impact predicts a decline in unit value.';
+   freshness2();
+   const keys=group.ids;
+   const categories=[...new Set(keys.map(k=>initial.roster[k].group))];
+   const outcome=group.live;
+   $('flow-forecast').innerHTML=categories.map((category,z)=>{
+     const members=keys.filter(k=>initial.roster[k].group===category);
+     const rows=members.map(k=>{
+       const f=initial.roster[k],v=panel.forecast[k],y=outcome?.last[keys.indexOf(k)];
+       const cell=(i,j)=>v?pct(v[i])+'<small>vs '+pct(v[j])+'</small>':'—';
+       return '<tr><td>'+f.name+(y?'<small>'+dateText(outcome.end)+' · '+(y[0]?'Net outflow':'No net outflow')+' · '+(y[1]?'Down':'Flat or up')+'</small>':'')+
+         '</td><td>'+cell(0,1)+'</td><td>'+cell(3,4)+'</td><td>'+cell(5,6)+'</td></tr>';
+     }).join('');
+     return '<details '+(z===0?'open':'')+'><summary class="fold"><span class="fold-name"><i class="plus">+</i><b>'+category+'</b></span><small>'+
+       members.length+(members.length===1?' fund':' funds')+'</small></summary><div class="f-table"><table><thead><tr><th>Fund</th><th>Outflow</th><th>With peers</th><th>Price down</th></tr></thead><tbody>'+rows+'</tbody></table></div></details>';
+   }).join('');
+ }
+ function validateFlow(d){
+   if(d?.version!==1 || typeof d.preview!=='boolean' || ![d.checked,d.target,d.funds,d.fx].every(isDate) ||
+     typeof d.issued!=='string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d-03:00$/.test(d.issued) ||
+     d.issued<panel.issued || d.checked<panel.checked || d.target<panel.target || !count(d.missed) ||
+     !count(d.issues)||d.issues<panel.issues || JSON.stringify(d.roster)!==JSON.stringify(initial.roster)||
+     !d.forecast||!Object.keys(d.forecast).length || !Object.entries(d.forecast).every(([k,v])=>
+       Object.hasOwn(initial.roster,k)&&Array.isArray(v)&&v.length===7&&v.every(probability)))return false;
+   if(d.target===panel.target&&JSON.stringify(d.forecast)!==JSON.stringify(panel.forecast))return false;
+   return groups.every(g=>{
+     const a=d.scopes?.[g];
+     if(!a||!count(a.gaps)||JSON.stringify(a.ids)!==JSON.stringify(initial.scopes[g].ids)||
+       (a.live?.n||0)<(panel.scopes[g].live?.n||0))return false;
+     return ['replay','live'].every(period=>{
+       const s=a[period];
+       if(period==='live'&&s===null)return true;
+       return s&&count(s.n)&&s.n>0&&isDate(s.start)&&isDate(s.end)&&Array.isArray(s.last)&&s.last.length===a.ids.length&&
+       s.last.every(r=>Array.isArray(r)&&r.length===2&&r.every(y=>y===0||y===1))&&checks.every(k=>{
+         const x=s.tests?.[k];
+         return x&&count(x.wins)&&x.wins<=a.ids.length&&[x.model,x.control].every(v=>v&&probability(v.brier)&&count(v.miss)&&count(v.false))&&x.control.brier>0;
+       });
+     });
+   });
+ }
+ let fetching=false;
+ async function update(){
+   if(fetching||document.hidden)return;
+   fetching=true;
+   const c=new AbortController(),timer=setTimeout(()=>c.abort(),10000);
+   try{
+     const res=await fetch(FEED.replace('lab-v1','flows-v1')+'?v='+Math.floor(Date.now()/300000),{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:c.signal});
+     if(!res.ok)throw Error('unavailable');
+     const d=await res.json();
+     if(!validateFlow(d))throw Error('bad data');
+     failed=false;
+     if(JSON.stringify(d)!==JSON.stringify(panel)){
+       if(!selected && d.scopes.new.live)mode='live';
+       panel=d;render2();
+     }
+   }catch{failed=true}
+   finally{fetching=false;clearTimeout(timer);freshness2()}
+ }
+ render2();
+ if(location.protocol==='https:'||location.protocol==='http:'){
+    update();setInterval(update,300000);document.addEventListener('visibilitychange',update);
+ }
+})();
+</script>
+
+</body></html>
