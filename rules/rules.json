@@ -1,7 +1,7 @@
 {
   "format": 1,
   "title": "cert-machine: the rulebook",
-  "version": "1.2",
+  "version": "1.6",
   "adopted": "2026-12-08",
   "budget": 45,
   "reviewAfterDays": 180,
@@ -19,6 +19,12 @@
     "Read from outside: INVARIANT and DEFAULT are the verification contract, RESERVED is this operator's authorisation, HOUSE is presentation. Another lab would keep the first and write its own of the other two."
   ],
   "revisions": [
+    {
+      "version": "1.6",
+      "date": "2026-12-14",
+      "what": "Compared with public version 1.2, I7 separates drafting from publication, D14 shortens the handoff and D15 protects exploratory work. I3 distinguishes a recorder test from proof of complete coverage.",
+      "why": "A result needs checkable evidence. A draft can develop without a site build. A passing test only covers the cases it exercises."
+    },
     {
       "version": "1.2",
       "date": "2026-12-08",
@@ -94,11 +100,11 @@
       "rule": "When deciders disagree, a required control does not fire or a checker runs out, the item is recorded as REFUSED with its kind (resources, statement, data, control, fidelity); it is never renamed an assumption after the results.",
       "why": "The multiplier writer of 8 Dec 2026 exits without a record when its two deciders disagree, which is exactly when a refusal is owed.",
       "check": {
-        "battery": "lane recorder, third version (the second read)"
+        "how": "Record each refusal and its reason. Run the lane recorder tests and inspect the disputed case independently. The tests cover specific examples and cannot establish completeness."
       },
-      "status": "new",
+      "status": "changed",
       "origin": "2.0 plan, the process red-team",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-14"
     },
     {
       "id": "I4",
@@ -142,15 +148,15 @@
     {
       "id": "I7",
       "tier": "INVARIANT",
-      "name": "numbers come from records",
-      "rule": "Every number a page shows is read from a record when the page is built.",
-      "why": "A number typed into a page stays when the record moves.",
+      "name": "proofs accompany results",
+      "rule": "Write numbers directly in prose. Values explicitly tied to a record must match it. Share a proof or replay ZIP and a GitHub source link with the finished result. Website publication is optional.",
+      "why": "Readers can inspect the evidence for the result as a whole. Drafting requires no separate registration of individual numbers.",
       "check": {
-        "battery": "stale claims (record -> page)"
+        "battery": "marks (pointed numbers re-read)"
       },
-      "status": "kept",
-      "origin": "CLAUDE.md 1.x rule 6",
-      "reviewed": "2026-12-08"
+      "status": "changed",
+      "origin": "Research workflow, December 2026",
+      "reviewed": "2026-12-14"
     },
     {
       "id": "I8",
@@ -532,15 +538,28 @@
     {
       "id": "D14",
       "tier": "DEFAULT",
-      "name": "one page of state",
-      "rule": "HANDOFF.md is the one page of state; a session that changes the state of a task edits its line in the same commit.",
-      "why": "State kept in two places is state nobody trusts.",
+      "name": "current public handoff",
+      "rule": "Keep HANDOFF.md short. Update it when a public result, its limits or the next decision changes. Keep detailed work logs with the experiment.",
+      "why": "A concise handoff lets readers find current evidence without treating an old queue as active work.",
       "check": {
-        "how": "the commit that closes a task touches HANDOFF.md"
+        "how": "Compare the entries with the current public results and link any archived decisions."
       },
-      "status": "kept",
+      "status": "changed",
       "origin": "CLAUDE.md 1.x",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-14"
+    },
+    {
+      "id": "D15",
+      "tier": "DEFAULT",
+      "name": "room to explore",
+      "rule": "Keep the research question intact. Explore alternative methods freely. Apply the verification criteria when making a claim or recording a verdict.",
+      "why": "A limitation of one method can leave other approaches open.",
+      "check": {
+        "how": "Compare the result with the original question and state which approaches remain untested."
+      },
+      "status": "new",
+      "origin": "Research workflow, December 2026",
+      "reviewed": "2026-12-14"
     },
     {
       "id": "H1",

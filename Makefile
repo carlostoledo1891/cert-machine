@@ -11,7 +11,8 @@ help:
 	@echo "  make control  rebuild index.html from the ledger (runs the batteries)"
 	@echo "  make test     every battery, side by side (tools/batteries.js); ONLY=word runs a subset"
 	@echo "  make site     assemble the public site bundle (site/)"
-	@echo "  make page R=x rebuild one page (tools/build-report-x.js), sync, run the page gates — no batteries"
+	@echo "  make page R=x run the selected report builder only"
+	@echo "  make page     sync the site and run page checks (R=x SYNC=1 builds x first)"
 	@echo "  make drift    re-hash the lift against the source lab"
 	@echo ""
 	@echo "  LIMIT=800000 CERT_CAP=600 make engine   to run wider"
@@ -45,10 +46,9 @@ site: playground control
 playground:
 	@$(NODE) playground/build.js
 
-# the edit loop (2026-10-17): the named builders, the sync, then the page gates on the synced bytes; no battery runs.
-# R="curveseeds pu" · R=playground · R=apps/janela · empty R syncs only · MEASURE=0 skips the ruler. tools/make-page.js says why.
+# A named builder runs locally. Explicit syncs also run page checks.
 page:
-	@R="$(R)" MEASURE="$(MEASURE)" $(NODE) tools/make-page.js
+	@R="$(R)" SYNC="$(SYNC)" ALL="$(ALL)" MEASURE="$(MEASURE)" $(NODE) tools/make-page.js
 
 # instruments/erdos1 needs python-flint (FLINT: exact determinants, rational solves, integer nullspace),
 # which lives in its own venv; the battery builds it on first run, and this target does it explicitly.

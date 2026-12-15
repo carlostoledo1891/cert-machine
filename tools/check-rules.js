@@ -4,8 +4,8 @@
 
    WHY. On 8 December 2026 a census found 3,889 rule-like lines in sixteen kinds of place: CLAUDE.md, the session
    guides, HANDOFF and its archives, lane documents, and comments in 463 code files. Nobody could say which of them
-   still bound. rules/rules.json is now the one place a rule lives. This tool keeps the two readable copies equal to
-   it and checks that the file says what it claims.
+   still bound. rules/rules.json is now the one place a rule lives. This tool renders the full rulebook and a short
+   guide for daily work from the same source.
 
    FACTS (exit 1):
      · the file's shape: ids unique and of their tier, every rule has a sentence, a reason and exactly one check;
@@ -126,15 +126,14 @@ function renderRules(d) {
 }
 
 function renderBlock(d) {
-  const L = [BEGIN, ''];
-  L.push('A rule lives in `rules/rules.json` or it is not a rule: guides, comments and old notes explain, they do not bind.');
-  L.push('`RULES.md` gives each rule its reason and its check, what changed from 1.x and what was retired.', '');
-  for (const t of TIERS) {
-    L.push('**' + t + '.** ' + d.tiers[t], '');
-    for (const r of d.rules.filter((x) => x.tier === t)) L.push('- **' + r.id + ' · ' + r.name + '.** ' + r.rule);
-    L.push('');
+  // Keep the day-to-day guide short. The full rulebook is still checked byte for byte.
+  const L = [BEGIN, '', '## Working rules', '',
+    'See [RULES.md](RULES.md) for all ' + d.rules.length + ' rules, their scope and their checks.', ''];
+  for (const id of ['I1', 'I2', 'I7', 'D14', 'D15']) {
+    const r = d.rules.find((row) => row.id === id);
+    if (r) L.push('- **' + r.id + '** ' + r.rule);
   }
-  L.push(END);
+  L.push('', END);
   return L.join('\n');
 }
 

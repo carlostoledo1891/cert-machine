@@ -9,7 +9,7 @@
    This battery refuses, from the bytes on disk:
      1. vercel.json without trailingSlash: true;
      2. a redirect whose extensionless, parameterless source has no slash and no slashed twin;
-     3. a redirect "/x/:path*" without its bare "/x/" twin (the empty path does not match the pattern);
+     3. a redirect "/x/:path*" missing its bare root or the pattern for nested directory URLs;
      4. any internal href/src in site/**.html (the foreign zones excluded) whose target is not a file, a folder with
         index.html, or a redirect source.
    Red controls (must fail): a config without trailingSlash; a slashless source without its twin; a pattern without its
@@ -32,6 +32,13 @@ function configProblems(cfg) {
   for (const r of reds) {
     const s = r.source;
     if (!s.endsWith('/') && !/\.[A-Za-z0-9]+$/.test(s) && !s.includes(':') && !sources.has(s + '/')) out.push('redirect ' + s + ' has no slashed twin ' + s + '/');
+    // A wildcard matches child files. Vercel also needs the final slash for child directories.
+    if (s.endsWith('/:path*') && r.statusCode === 301) {
+      const dest = r.destination.endsWith('/:path*') ? r.destination + '/' : r.destination;
+      const twin = reds.find((other) => other.source === s + '/');
+      if (!twin || twin.statusCode !== 301 || twin.destination !== dest)
+        out.push('missing or inconsistent directory 301 for ' + s + '/');
+    }
     if (s.endsWith('/:path*') && !sources.has(s.slice(0, -':path*'.length))) out.push('redirect ' + s + ' has no bare twin ' + s.slice(0, -':path*'.length));
   }
   return out;
@@ -90,6 +97,16 @@ say(lp.length === 0, 'every internal link of site/ resolves (' + (lp.length ? lp
 /* red controls */
 red(configProblems({ redirects: [] }).some((x) => /trailingSlash/.test(x)), 'a config without trailingSlash is refused');
 red(configProblems({ trailingSlash: true, redirects: [{ source: '/old', destination: '/new/' }] }).some((x) => /slashed twin/.test(x)), 'a slashless redirect without its twin is refused');
+const legacy = [
+  { source: '/old/', destination: '/new/', statusCode: 301 },
+  { source: '/old/:path*', destination: '/new/:path*', statusCode: 301 },
+];
+const directoryErrors = (...extra) => configProblems({ trailingSlash: true, redirects: legacy.concat(extra) });
+red(directoryErrors().some((x) => x.includes('directory 301')), 'a missing child directory redirect is refused');
+const directory = { source: '/old/:path*/', destination: '/new/:path*/', statusCode: 301 };
+red(directoryErrors({ ...directory, statusCode: 302 }).length > 0, 'a temporary child redirect is refused');
+red(directoryErrors({ ...directory, destination: '/new/' }).length > 0, 'dropping a preserved child path is refused');
+say(directoryErrors(directory).length === 0, 'child paths survive the directory redirect');
 red(configProblems({ trailingSlash: true, redirects: [{ source: '/x/:path*', destination: '/y/:path*' }] }).some((x) => /bare twin/.test(x)), 'a path pattern without its bare twin is refused');
 { const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'links-'));
   fs.mkdirSync(path.join(tmp, 'a')); fs.writeFileSync(path.join(tmp, 'a', 'index.html'), '<a href="missing/index.html">x</a><a href="index.html">y</a>');

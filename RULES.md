@@ -1,7 +1,7 @@
 # cert-machine: the rulebook
 
-Version 1.2, adopted 2026-12-08. Generated from `rules/rules.json` by `node tools/check-rules.js --write`;
-edit the JSON, never this file. 43 rules, budget 45.
+Version 1.6, adopted 2026-12-08. Generated from `rules/rules.json` by `node tools/check-rules.js --write`;
+edit the JSON, never this file. 44 rules, budget 45.
 
 ## How the rulebook works
 
@@ -21,18 +21,18 @@ edit the JSON, never this file. 43 rules, budget 45.
 
 A breach blocks: the build stops, the commit does not go out, or no CERTIFIED or REFUTED is written. A refusal is not a breach: it is recorded.
 
-Held by a battery or a tool: 8 of 13. Held only by a procedure, which is debt until a battery or a tool
-holds the rule: I6, I8, I9, I10, I11.
+Held by a battery or a tool: 7 of 13. Held only by a procedure, which is debt until a battery or a tool
+holds the rule: I3, I6, I8, I9, I10, I11.
 
 | | Rule | Why | Check | Held by |
 |---|---|---|---|---|
 | **I1** three verdicts | A verdict is CERTIFIED, REFUTED or REFUSED, decided by exact arithmetic, a rigorous enclosure or a proof kernel; the words live once, in instruments/verdict.js. | A REFUTED here has to be a proof, and a word spelled in two places drifts. | `instruments/verdict.js` | machine |
 | **I2** float proposes, exact decides | A float screen, a score, a model or a heuristic may order or prune a search and may never admit a result. | Everything fast is allowed to be wrong only in the direction the exact step can catch. | battery “funnel machine” | machine |
-| **I3** a refusal is a result · *new* | When deciders disagree, a required control does not fire or a checker runs out, the item is recorded as REFUSED with its kind (resources, statement, data, control, fidelity); it is never renamed an assumption after the results. | The multiplier writer of 8 Dec 2026 exits without a record when its two deciders disagree, which is exactly when a refusal is owed. | battery “lane recorder, third version (the second read)” | machine |
+| **I3** a refusal is a result · *changed* | When deciders disagree, a required control does not fire or a checker runs out, the item is recorded as REFUSED with its kind (resources, statement, data, control, fidelity); it is never renamed an assumption after the results. | The multiplier writer of 8 Dec 2026 exits without a record when its two deciders disagree, which is exactly when a refusal is owed. | Record each refusal and its reason. Run the lane recorder tests and inspect the disputed case independently. The tests cover specific examples and cannot establish completeness. | procedure |
 | **I4** every input pinned | Every input of a record is pinned by sha256 with its source; a copy from another repository enters only through a LIFT manifest and is never edited by hand. | A result nobody can re-derive from named bytes is a statement, not a record. | battery “claimbox lift (the Riemann records)” | machine |
 | **I5** a record re-derives | A record has a writer whose --check re-derives it from the pinned inputs, a row in tools/batteries.js and a row in tools/certs-shelf.js. | A record outside the battery list is checked once and never again. | battery “wiring” | machine |
 | **I6** pinned bytes are not edited | Before editing a tool or a record, look for the sha256 of its bytes in certs/ and corpus/; a file a record pins is superseded by a new file, never changed. | Many records pin the tool that wrote them; an edit turns a certified record into one that no longer checks. | git show HEAD:<file> \| shasum -a 256, then grep -rl <sha> certs corpus; the record's own --check goes red on a miss | procedure |
-| **I7** numbers come from records | Every number a page shows is read from a record when the page is built. | A number typed into a page stays when the record moves. | battery “stale claims (record -> page)” | machine |
+| **I7** proofs accompany results · *changed* | Write numbers directly in prose. Values explicitly tied to a record must match it. Share a proof or replay ZIP and a GitHub source link with the finished result. Website publication is optional. | Readers can inspect the evidence for the result as a whole. Drafting requires no separate registration of individual numbers. | battery “marks (pointed numbers re-read)” | machine |
 | **I8** seal before the first outcome · *changed* | The pre-registration is committed before the first run whose outcome bears on the claim; fetching sources and outcome-blind preflight may come first; a later change is a numbered amendment that says what had already been seen. | The commit order is the only evidence that the rules came before the result. | commit ancestry: the pre-registration's commit precedes the record's; an amendment carries its writing time | procedure |
 | **I9** red controls fire · *changed* | Every check has a red control that can fire, and the record shows that it fired; a required control that does not fire blocks CERTIFIED and the item is REFUSED for control. | A check that cannot fail proves nothing; one control here was worded so that it could not. | each record's --check replays its controls; a control that does not fire is exit 1 by the gate convention | procedure |
 | **I10** a claimant's code is not run · *changed* | A claimant's program never runs to reproduce its answer; its proof, or its program run observed-only as the pre-registration names, runs only as a pinned job on a pod holding no credential, and no verdict reads an observed output. | Running their program repeats their mistake and trusts their machine code; a proof term is data for a kernel. | the pod script of a replay lane: pinned commit, no credential in the environment, the pod deleted afterwards | procedure |
@@ -57,7 +57,7 @@ The operator's word, each time. One approval does not carry to the next item.
 | **R9** claimbox is the pair | Build what the pair asks, never substitute a design; a change to the receiver, the claims ledger or the intake format is followed by make lift in claimbox, on his word. | claimbox pins files here; a silent change is drift there. | battery “Lean intake: the spec format” | machine |
 | **R10** the one description | The one description stays verbatim in the site title, the README, CITATION.cff and .zenodo.json until 3 September 2027; marketing headlines are free. | Adopted on 3 September 2026 and held for a year so that the project is described once. | battery “wiring” | machine |
 
-## DEFAULT (14)
+## DEFAULT (15)
 
 How a lane runs. Depart with a written reason.
 
@@ -76,7 +76,8 @@ How a lane runs. Depart with a written reason.
 | **D11** gaps first | A write-up of an audit leads with what was not checked: the premises, the limits and every step that rests on one source. | The reader's first question is what the result does not cover. | by reading | procedure |
 | **D12** licences | Code is MIT; every corpus carries its own licence beside it; third-party data is linked, not republished, unless its licence allows it. | A pinned dataset without a licence cannot be passed on. | a licence file beside each corpus | procedure |
 | **D13** agents are checked | A claim from an agent or another model is checked against its source before anything rests on it; a brief that leaves the machine carries copies of its inputs, relative paths and no private name. | An agent's mistake comes back in the same confident voice as its finding. | the check is named where the claim is used | procedure |
-| **D14** one page of state | HANDOFF.md is the one page of state; a session that changes the state of a task edits its line in the same commit. | State kept in two places is state nobody trusts. | the commit that closes a task touches HANDOFF.md | procedure |
+| **D14** current public handoff · *changed* | Keep HANDOFF.md short. Update it when a public result, its limits or the next decision changes. Keep detailed work logs with the experiment. | A concise handoff lets readers find current evidence without treating an old queue as active work. | Compare the entries with the current public results and link any archived decisions. | procedure |
+| **D15** room to explore · *new* | Keep the research question intact. Explore alternative methods freely. Apply the verification criteria when making a claim or recording a verdict. | A limitation of one method can leave other approaches open. | Compare the result with the original question and state which approaches remain untested. | procedure |
 
 ## HOUSE (6)
 
@@ -129,5 +130,6 @@ Pages and voice. Reported, never blocks.
 
 | Version | Date | What changed | Why |
 |---|---|---|---|
+| 1.6 | 2026-12-14 | Compared with public version 1.2, I7 separates drafting from publication, D14 shortens the handoff and D15 protects exploratory work. I3 distinguishes a recorder test from proof of complete coverage. | A result needs checkable evidence. A draft can develop without a site build. A passing test only covers the cases it exercises. |
 | 1.2 | 2026-12-08 | Rule I3 is held by the battery of the lane recorder's third version and leaves the debt list. That recorder, whose contract is now listed under specs, writes the record of every lane sealed from pilot 2 on, unless the lane's pre-registration departs with its reason. The lanes recorded by their own 1.x writers are not moved. | Pilot 2 (certs/petersen-ramsey.json) was the second use the recorder waited for: a lane it was not written against, recorded with no change to it. The operator picked this by popup on 8 December 2026 and gave the go the same day. |
 | 1.1 | 2026-12-08 | The INVARIANT tier text: a breach blocks and a refusal is recorded (it said that on a failure 'the record is not written'). The debt list: INVARIANT rules held only by a procedure. The precedence of this file over a route's specification and a lane's pre-registration. The budget read as a trigger for a review. The reading of the four tiers from outside. | Two outside reviews of the 2.0 pages on 8 December 2026: the tier text contradicted rule I3, which says a refusal is always recorded; six invariants were promised as blocks while only a procedure held them. Applied on the operator's word the same day. |
