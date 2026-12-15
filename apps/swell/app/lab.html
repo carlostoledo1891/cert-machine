@@ -71,6 +71,18 @@
     <div id="status" aria-live="polite"></div>
     <div id="scores"></div>
   </section>
+  <section id="cameras" class="results" aria-labelledby="camera-title">
+    <div class="section-head"><h2 id="camera-title">Beach cameras</h2><span id="cam-count"></span></div>
+    <div id="cam-stamp" role="status">Checking morning coverage…</div>
+    <div class="list">
+      <div id="cam-pair"></div>
+      <div id="cam-note">No camera data loaded.</div>
+      <details id="cam-log" hidden>
+        <summary>Recent mornings and results</summary>
+        <div id="cam-history"></div>
+      </details>
+    </div>
+  </section>
   <footer><span>Research only. Do not use for navigation or safety decisions.</span><span>All times in Florianópolis (BRT)</span></footer>
 </main>
 <dialog id="method" aria-labelledby="mtitle">
@@ -86,6 +98,10 @@
     <h3>Wind and beaches</h3>
     <p>We check 09:00 wind against the airport report. For the error counts, a miss means the measurement reached 2 m offshore or 10 kt at the airport and the forecast fell below it. A false alarm is the reverse. Neither threshold defines safe conditions.</p>
     <p>The beach figures estimate breaking waves. Neither airport wind nor offshore satellites can validate these estimates. We need measurements at both beaches at the same time.</p>
+    <h3>Beach camera pilot</h3>
+    <p>We check for free, authorized views of Joaquina and Campeche. The pilot samples one image per minute from 08:50 to 09:10. At least 15 minutes must match within 15 seconds, including six from each half. Missing images never count as calm water.</p>
+    <p>For each fixed view we track the median percentage of bright, nearly white pixels in a selected area of water. Foam, glare and changing light affect this signal. Percentages from different cameras cannot tell us which beach has taller waves.</p>
+    <p>After seven usable mornings, the next forecast uses the three most similar modeled breaker heights from up to 30 previous pairs. We compare its error with the historical median at that same camera. A miss or false alarm means a wrong call about exceeding the prior median. This pilot leaves the offshore and beach height tests unchanged.</p>
     <h3>Sources</h3>
     <p>Derived from <a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF open data</a> and <a href="https://registry.opendata.aws/noaa-gfs-bdp-pds/">NOAA GFS-Wave</a>. Measurements from NOAA CoastWatch RADS and <a href="https://mesonet.agron.iastate.edu/request/download.phtml">Iowa Environmental Mesonet</a>. Depths © Marinha do Brasil, DHN chart 1902 (non-commercial use) and GMRT, Ryan et al. (2009). ECMWF and GMRT are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </article>

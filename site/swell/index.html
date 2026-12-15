@@ -223,10 +223,37 @@ summary:has(.numbers)>svg{grid-column:3}
 #when{font-size:13px}
 .diff,.diff strong{font-size:11.5px}
 }
+#cameras{scroll-margin-top:22px}
+#cameras .section-head{flex-wrap:wrap;gap:8px}
+#cam-count,#cam-stamp,#cam-note,#cam-history{color:var(--muted);font-size:14px}
+#cam-stamp{margin:5px 0 15px}
+#cam-stamp.old{color:#974c24}
+#cam-pair{display:grid;grid-template-columns:1fr 1fr}
+#cam-pair:empty{display:none}
+#cam-pair>div{display:flex;align-items:center;gap:13px;padding:18px 23px}
+#cam-pair>div+div{border-left:1px solid var(--border)}
+#cam-pair small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+#cam-note{background:#f8fbfa;padding:13px 23px;border-top:1px solid var(--border)}
+#cam-log{border-top:1px solid var(--border)}
+#cam-log summary{display:flex;color:var(--accent);font-size:14px;font-weight:550;padding:13px 23px}
+#cam-log summary:after{content:'+';margin-left:auto}
+#cam-log[open] summary:after{content:'−'}
+#cam-history{padding:0 23px 15px}
+#cam-history table{margin:2px 0 12px}
+#cam-history p+p{margin-top:6px}
+@media(max-width:640px){
+#cam-pair{grid-template-columns:1fr}
+#cam-pair>div+div{border:0;border-top:1px solid var(--border)}
+#cam-pair>div,#cam-note,#cam-log summary{padding:12px 14px}
+#cam-count,#cam-stamp,#cam-note,#cam-history{font-size:12.5px}
+#cam-history{padding:0 10px 10px}
+#cam-history table{font-size:12px}
+#cam-history td,#cam-history th{padding:8px 2px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script id="opening" type="application/json">{"beaches":[94,134],"checks":{"near":{"empty":0,"late":0,"missing":0,"next":"2026-12-19"},"paired":{"empty":0,"late":0,"missing":0,"next":"2026-12-20"},"wind":{"empty":0,"late":0,"missing":0,"next":"2026-12-15"}},"day":"2026-12-15","fixed":0.261882,"issued":"2026-12-14T22:43:32-03:00","live":{"near":null,"paired":null,"wind":null},"offsets":[0.021879,-0.012414],"passed":null,"raw":[1.285656,1.160657,1.066906,1.004405,1.160655,1.410657,1.379405,1.08253,0.957534],"replay":{"near":{"days":18,"fragile":true,"n":22,"raw":{"bias":-0.030501,"error":0.145544,"falseAlarms":0,"misses":0},"swell":{"bias":-0.006947,"error":0.14415,"falseAlarms":0,"misses":0}},"paired":{"days":18,"fragile":true,"n":22,"raw":{"bias":-0.030501,"error":0.145544,"falseAlarms":0,"misses":0},"swell":{"bias":0.039678,"error":0.216262,"falseAlarms":2,"misses":1}}},"version":1,"wind":{"raw":6.294391,"swell":6.294391}}</script>
-<script defer src="app.js?v=e2526523d5e0"></script>
+<script defer src="app.js?v=3af0a569ff96"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -280,6 +307,18 @@ summary:has(.numbers)>svg{grid-column:3}
     <div id="status" aria-live="polite"></div>
     <div id="scores"></div>
   </section>
+  <section id="cameras" class="results" aria-labelledby="camera-title">
+    <div class="section-head"><h2 id="camera-title">Beach cameras</h2><span id="cam-count"></span></div>
+    <div id="cam-stamp" role="status">Checking morning coverage…</div>
+    <div class="list">
+      <div id="cam-pair"></div>
+      <div id="cam-note">No camera data loaded.</div>
+      <details id="cam-log" hidden>
+        <summary>Recent mornings and results</summary>
+        <div id="cam-history"></div>
+      </details>
+    </div>
+  </section>
   <footer><span>Research only. Do not use for navigation or safety decisions.</span><span>All times in Florianópolis (BRT)</span></footer>
 </main>
 <dialog id="method" aria-labelledby="mtitle">
@@ -295,6 +334,10 @@ summary:has(.numbers)>svg{grid-column:3}
     <h3>Wind and beaches</h3>
     <p>We check 09:00 wind against the airport report. For the error counts, a miss means the measurement reached 2 m offshore or 10 kt at the airport and the forecast fell below it. A false alarm is the reverse. Neither threshold defines safe conditions.</p>
     <p>The beach figures estimate breaking waves. Neither airport wind nor offshore satellites can validate these estimates. We need measurements at both beaches at the same time.</p>
+    <h3>Beach camera pilot</h3>
+    <p>We check for free, authorized views of Joaquina and Campeche. The pilot samples one image per minute from 08:50 to 09:10. At least 15 minutes must match within 15 seconds, including six from each half. Missing images never count as calm water.</p>
+    <p>For each fixed view we track the median percentage of bright, nearly white pixels in a selected area of water. Foam, glare and changing light affect this signal. Percentages from different cameras cannot tell us which beach has taller waves.</p>
+    <p>After seven usable mornings, the next forecast uses the three most similar modeled breaker heights from up to 30 previous pairs. We compare its error with the historical median at that same camera. A miss or false alarm means a wrong call about exceeding the prior median. This pilot leaves the offshore and beach height tests unchanged.</p>
     <h3>Sources</h3>
     <p>Derived from <a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF open data</a> and <a href="https://registry.opendata.aws/noaa-gfs-bdp-pds/">NOAA GFS-Wave</a>. Measurements from NOAA CoastWatch RADS and <a href="https://mesonet.agron.iastate.edu/request/download.phtml">Iowa Environmental Mesonet</a>. Depths © Marinha do Brasil, DHN chart 1902 (non-commercial use) and GMRT, Ryan et al. (2009). ECMWF and GMRT are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </article>

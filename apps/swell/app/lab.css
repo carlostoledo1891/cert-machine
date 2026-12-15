@@ -206,4 +206,31 @@ summary:has(.numbers)>svg{grid-column:3}
 #when{font-size:13px}
 .diff,.diff strong{font-size:11.5px}
 }
+#cameras{scroll-margin-top:22px}
+#cameras .section-head{flex-wrap:wrap;gap:8px}
+#cam-count,#cam-stamp,#cam-note,#cam-history{color:var(--muted);font-size:14px}
+#cam-stamp{margin:5px 0 15px}
+#cam-stamp.old{color:#974c24}
+#cam-pair{display:grid;grid-template-columns:1fr 1fr}
+#cam-pair:empty{display:none}
+#cam-pair>div{display:flex;align-items:center;gap:13px;padding:18px 23px}
+#cam-pair>div+div{border-left:1px solid var(--border)}
+#cam-pair small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+#cam-note{background:#f8fbfa;padding:13px 23px;border-top:1px solid var(--border)}
+#cam-log{border-top:1px solid var(--border)}
+#cam-log summary{display:flex;color:var(--accent);font-size:14px;font-weight:550;padding:13px 23px}
+#cam-log summary:after{content:'+';margin-left:auto}
+#cam-log[open] summary:after{content:'−'}
+#cam-history{padding:0 23px 15px}
+#cam-history table{margin:2px 0 12px}
+#cam-history p+p{margin-top:6px}
+@media(max-width:640px){
+#cam-pair{grid-template-columns:1fr}
+#cam-pair>div+div{border:0;border-top:1px solid var(--border)}
+#cam-pair>div,#cam-note,#cam-log summary{padding:12px 14px}
+#cam-count,#cam-stamp,#cam-note,#cam-history{font-size:12.5px}
+#cam-history{padding:0 10px 10px}
+#cam-history table{font-size:12px}
+#cam-history td,#cam-history th{padding:8px 2px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

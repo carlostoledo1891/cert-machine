@@ -31,8 +31,31 @@
         (d.live[k]===null || scoreOK(d.live[k])) && (k==='wind' || scoreOK(d.replay[k]));
     });
   }
+  const cameraStates={blocked:'Waiting for a free, authorized feed',ready:'Source configured',review:'Access needs review',missed:'Morning check missed'};
+  function validCamera(x,prev=null) {
+    const pair=(v,ok)=>Array.isArray(v)&&v.length===2&&v.every(ok);
+    const values=(v,limit)=>pair(v,k=>count(k)&&k<=limit);
+    const access=s=>typeof s==='string'&&Object.hasOwn(cameraStates,s);
+    const metric=m=>m && number(m.mae)&&m.mae>=0&&m.mae<=100&&count(m.false)&&count(m.miss)&&m.false+m.miss<=x.scored;
+    if(!x||x.version!==1||!stamp(x.checked)||Date.parse(x.checked)>Date.now()+300000||
+       !isDay(x.next)||!pair(x.access,access)||!(x.forecast===null||values(x.forecast,5000))||
+       ![x.days,x.paired,x.scored].every(count)||x.days>50000||x.scored>x.paired||x.paired>x.days||
+       (x.scored?!pair(x.metrics,m=>pair(m,metric)):x.metrics!==null)||
+       !Array.isArray(x.recent)||x.recent.length!==Math.min(x.days,7))return false;
+    if(prev&&(['checked','days','paired','scored','next'].some(k=>x[k]<prev[k])||
+      (prev.next===x.next&&prev.forecast&&JSON.stringify(x.forecast)!==JSON.stringify(prev.forecast))))return false;
+    return x.recent.every((r,i)=>{
+      if(!r||!isDay(r.day)||Date.parse(r.day)!==Date.UTC(2026,11,16)+(x.days-i-1)*86400000||
+         r.day>x.checked.slice(0,10)||!pair(r.access,access)||!values(r.frames,20)||
+         !count(r.matched)||r.matched>Math.min(...r.frames)||
+         !r.access.every((s,j)=>s==='ready'||r.frames[j]===0)||
+         !(r.observed===null||(r.matched>=15&&values(r.observed,1000000))))return false;
+      const old=prev?.recent.find(o=>o.day===r.day);
+      return !old||JSON.stringify(r)===JSON.stringify(old);
+    })&&x.recent.filter(r=>r.observed).length<=x.paired;
+  }
   if (typeof document==='undefined') {
-    module.exports = {valid,reading,dateAt};
+    module.exports = {valid,reading,dateAt,validCamera};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -216,8 +239,59 @@
     } catch {failed=true;}
     finally {clearTimeout(timer); freshness();}
   }
+  let cameras=null,loadingCameras=false;
+  function renderCameras(failed) {
+    const d=cameras, stamp=$('cam-stamp');
+    if(!d){stamp.textContent='Camera report unavailable';stamp.className='old';return;}
+    const old=failed||Date.now()-Date.parse(d.checked)>26*3600000;
+    stamp.className=old?'old':'';
+    stamp.textContent='08:50–09:10 BRT · '+(old?'Saved report ':'Checked ')+label(d.checked.slice(0,10))+' at '+d.checked.slice(11,16);
+    $('cam-count').textContent=d.paired+' paired '+(d.paired===1?'morning':'mornings')+(d.days?' out of '+d.days:'');
+    const recent=d.recent[0], sites=['Joaquina','Campeche'];
+    const value=(r,j)=>r.observed?fmt(r.observed[j]/10000,1)+'%':'—';
+    $('cam-pair').innerHTML=sites.map((name,j)=>{
+      let status=cameraStates[d.access[j]];
+      if(recent?.observed)status=value(recent,j)+' bright water · '+label(recent.day);
+      else if(recent&&recent.access[j]==='ready')status=recent.frames[j]+' of 20 frames usable · '+label(recent.day);
+      return '<div><span class="symbol">'+icon('shore')+'</span><div><b>'+name+'</b><small>'+status+'</small></div></div>';
+    }).join('');
+    let note='Next check '+label(d.next)+'. ';
+    if(recent?.observed)note=label(recent.day)+' · '+recent.matched+' matched minutes. ';
+    else if(recent)note=label(recent.day)+' · No usable pair. ';
+    if(d.access.includes('blocked')||d.access.includes('review'))note+='A comparison needs two authorized cameras. ';
+    else if(!recent?.observed)note+='At least 15 synchronized minutes are needed. ';
+    $('cam-note').textContent=note+'The pilot tracks bright pixels on the water. Beach wave heights remain unverified.';
+    $('cam-log').hidden=!recent;
+    if(!recent)return;
+    let html='<table><thead><tr><th>Day</th><th>Matched</th><th>Joaquina</th><th>Campeche</th></tr></thead><tbody>'+
+      d.recent.map(r=>'<tr><th scope="row">'+label(r.day)+'</th><td>'+r.matched+'/20</td><td>'+value(r,0)+'</td><td>'+value(r,1)+'</td></tr>').join('')+
+      '</tbody></table><p>Values show the median share of bright pixels in a fixed water area. A dash means no usable pair.</p>';
+    if(!d.scored)html+='<p>Comparison begins after seven paired mornings with forecasts and unchanged camera views.</p>';
+    else {
+      html+='<p>'+d.scored+' scored morning'+(d.scored===1?'':'s')+' · Mean absolute error in percentage points</p>';
+      const line=m=>fmt(m.mae,2)+' points, '+m.miss+(m.miss===1?' miss, ':' misses, ')+m.false+(m.false===1?' false alarm':' false alarms');
+      d.metrics.forEach(([model,base],i)=>{html+='<p><b>'+sites[i]+'</b><br>Pilot · '+line(model)+'<br>Median · '+line(base)+'</p>';});
+    }
+    $('cam-history').innerHTML=html;
+  }
+  async function refreshCameras(){
+    if(loadingCameras)return;
+    loadingCameras=true;
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+    try{
+      const res=await fetch(feed.replace('lab-v1.json','cameras-v1.json')+'?v='+Math.floor(Date.now()/300000),
+        {signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+      if(!res.ok)throw Error('missing camera feed');
+      const d=await res.json();
+      if(!validCamera(d,cameras))throw Error('bad camera feed');
+      cameras=d;
+      renderCameras(false);
+    }catch{renderCameras(true);}
+    finally{clearTimeout(timer);loadingCameras=false;}
+  }
+  const update=()=>{refresh();refreshCameras();};
   render();
-  refresh();
-  setInterval(()=>{if(!document.hidden) refresh();},300000);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden) refresh();});
+  update();
+  setInterval(()=>{if(!document.hidden) update();},300000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
 })();
