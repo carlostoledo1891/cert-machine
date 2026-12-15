@@ -405,7 +405,7 @@ const REPORTS = [
     n: 'five kernels accept · only the standard axioms' },
   { g: 'ground', f: 'packings.html', k: 'Coding theory · packings',
     title: TITLES.entryFor('/reports/packings.html').title,
-    desc: 'Six entries in Stanton’s 1995 table gave a range. Each maximum equals the top of its range. Explore the codes and replay the Lean proofs.',
+    desc: 'A(39,12,7) equals 21. Explore this proof and 23 more, including six ranges in Stanton’s 1995 table that reach their upper bounds.',
     n: (() => { const d = require('./packings-data.js');
       return d.data.length + ' exact values · ' + fmt(d.count) + ' pairs · Lean 4.35.0'; })() },
   { g: 'ground', f: 'a39.html', k: 'Coding theory · constant weight',
@@ -2292,6 +2292,7 @@ for (const k of require('./lib/verify-gym-reports.js').keys) {
   put('reports/' + k + '.json', fs.readFileSync(path.join(study, 'results.json')));
 }
 for (const f of ['packings-replay.zip', 'packings-replay.zip.sha256', 'packings-verification.txt']) put('reports/' + f, fs.readFileSync(path.join(ROOT, 'corpus', f)));
+put('reports/constant-weight-codes.csv', Buffer.from(require('./packings-data.js').combined));
 put('reports/packings.csv', fs.readFileSync(path.join(ROOT, 'corpus/packings/table.csv')));
 for (const f of ['a39-replay.zip', 'a39-replay.zip.sha256']) put('reports/' + f, fs.readFileSync(path.join(ROOT, 'corpus', f)));
 for (const f of ['axioms.txt', 'controls.txt', 'export.txt', 'export.sha256']) {

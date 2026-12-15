@@ -29,7 +29,25 @@ const data=get('table.csv').split('\n').slice(1).map(s=>{
 })
 const six=data.filter(v=>v.w===11&&v.prior.includes('–'))
 assert.equal(six.length,6);assert.equal(data.length,23)
+// The original length-39 result has its own proof and archive. The counting
+// test permits 22, so the case analysis is essential at this length.
+const a39=require('./paper-numbers/a39.js')
+const first={
+ n:a39.positions.length,d:12,w:7,b:a39.words.length,prior:'21–22',
+ words:a39.words.map(row=>a39.positions.map(j=>row.includes(j)?'1':'0').join('')),
+ near:a39.pairs.length-a39.disjoint.length,far:a39.disjoint.length
+}
+const marks=(first.b+1)*first.w
+first.q=Math.floor(marks/first.n)
+first.r=marks%first.n
+first.need=first.n*pairs(first.q)+first.r*first.q
+first.have=pairs(first.b+1)
+assert.deepEqual([first.n,first.b,first.near,first.far,first.need,first.have],[39,21,207,3,228,231])
+data.unshift(first)
+const csv=get('table.csv').split('\n')
+csv.splice(1,0,[first.n,first.d,first.w,'21-22','Brouwer 2026-12-15',first.b,first.near,first.far,first.need,first.have].join(','))
+const combined=csv.map((s,i)=>s+','+(!i?'upper_bound_proof':i===1?'Counting and case analysis':'Counting')).join('\n')+'\n'
 const count=data.reduce((a,x)=>a+x.near+x.far,0)
 assert(transcript.includes("'allResults' depends on axioms: [propext, Classical.choice, Quot.sound]"))
-const title='23 exact values for constant-weight codes'
-module.exports={data,six,count,title,source,file,revision,digest,bytes:zip.length,alt:get('alternate97.txt').split('\n')}
+const title=data.length+' exact values for constant-weight codes'
+module.exports={data,six,count,title,combined,a39,source,file,revision,digest,bytes:zip.length,alt:get('alternate97.txt').split('\n')}
