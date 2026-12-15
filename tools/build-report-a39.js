@@ -109,7 +109,7 @@ const charts = groups.map(({bonds,graphs,nodes,inputs},k)=>{
     pts.map(([x,y])=>'<circle class="a39-node" cx="'+x+'" cy="'+y+'" r="3.7"/>').join('')+'</svg>'
   return '<div class="a39-chart-row"><div class="a39-shape">'+graph+'</div>'+
     [['inputs',inputs],['graphs',graphs],['nodes',nodes]].map(([metric,v])=>'<div data-series="'+metric+'"'+(metric!=='graphs'?' hidden':'')+'>'+
-      '<span class="a39-rail" aria-hidden="true"><span style="width:'+(100*v/Math.max(...groups.map(g=>g[metric])))+'%"></span></span><b>'+fmt(v)+'</b></div>').join('')+'</div>'
+      '<svg class="a39-rail" width="100%" height="11" aria-hidden="true"><rect width="'+(100*v/Math.max(...groups.map(g=>g[metric])))+'%" height="11"/></svg><b>'+fmt(v)+'</b></div>').join('')+'</div>'
 }).join('')
 const switcher = [['inputs','Inputs'],['graphs','Representatives'],['nodes','Search nodes']].map(([k,t])=>
   '<button type="button" data-metric="'+k+'" data-total="'+fmt(sum(k))+'" aria-pressed="'+(k==='graphs')+'">'+t+'</button>').join('')
@@ -122,7 +122,7 @@ section('search','04 · The finite search','Seven ways the six bonds can meet',
   chart,
   p('The last pattern has three bonds meeting at one word. It accounts for just '+fmt(groups[6].graphs)+' representatives but '+fmt(groups[6].nodes)+' of the '+fmt(sum('nodes'))+' search nodes. Counting representatives alone hides how much the work varies.'),
   p('For each input, 72 pairs of outside words still need a block. At each of the six array words, four triples of outside words must cover twelve of those pairs. The six choices must cover all 72 pairs exactly once.'),
-  p('For one array word, there are 15,400 ways to divide its twelve remaining neighbors into four triples. A bit records whether a partition uses a given pair. At each step it picks an uncovered pair. Lean checks that every available partition containing that pair has a branch in the search. Every branch eventually reaches a pair with no choice left. This rules out the second array and completes the upper bound.'),
+  p('For one array word, there are 15,400 ways to divide its twelve remaining neighbors into four triples. A bit records whether a partition uses a given pair. At each step the search picks an uncovered pair. Lean checks that every available partition containing that pair has a branch in the search. Every branch eventually reaches a pair with no choice left. This rules out the second array and completes the upper bound.'),
   p(link(proof+'Represent.lean','From a hypothetical code to the matrix')+' · '+link(proof+'Packed.lean','Why the search is exhaustive')))
 
 section('verification','05 · Verification','What Lean checked',

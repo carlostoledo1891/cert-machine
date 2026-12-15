@@ -68,8 +68,7 @@
 .a39-chart-row [data-series]:not([hidden]){grid-template-columns:1fr 72px;gap:18px}
 .a39-chart-row b{text-align:right}
 .a39-bond{stroke:var(--ink);stroke-width:1.7}
-.a39-rail,.a39-rail span{display:block;height:11px;background:var(--rule)}
-.a39-rail span{min-width:1px;background:var(--ink)}
+.a39-chart .a39-rail{display:block;width:100%;height:11px;background:var(--rule);fill:var(--ink)}
 .a39-code{font:14px/1.7 var(--f-mono);color:var(--ink);background:var(--sunk);border:1px solid var(--rule);border-radius:var(--radius-m);padding:20px 24px;white-space:pre-wrap;overflow-wrap:anywhere;margin:22px 0 26px}
 .a39-code code,.a39-digest code{font:inherit;background:none;padding:0}
 .a39-digest{display:flex;gap:4px 20px;flex-wrap:wrap;color:var(--ink-3);font:13px/1.7 var(--f-mono);overflow-wrap:anywhere;margin-top:10px}
