@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Compare daily probability forecasts for five Brazilian funds with reported results. Large moves, direction and cash flows.">
+<link rel="canonical" href="https://carlostoledo.co/markets/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath d='M3 26V16M12 26V6M21 26V12M30 26V3' stroke='%232d67b4' stroke-linecap='round' stroke-width='5'/%3E%3Ccircle cx='21' cy='5' r='2.6' fill='%23039780'/%3E%3C/svg%3E">
+<title>Markets · Brazilian fund forecast lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#12283c;--hint:#586e80;--accent:#2d60b3;--line:#dce4ed;--mint:#60ebcd}
+body{margin:0;font:450 15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f5f7fa;font-variant-numeric:tabular-nums}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(1080px,92%);margin:auto}
+.bar,.heading,.switch,summary,.title,.cols,.line,.caption,footer,.metric{display:flex;align-items:center}
+.bar{height:76px;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-size:27px;font-weight:700;letter-spacing:-1.1px}
+.bar>span{border-left:1px solid var(--line);padding-left:18px;color:var(--hint)}
+#time{margin-left:auto;font-size:13px;color:var(--hint)}
+#fresh.stale{color:#9a4a19;font-weight:600}
+button{cursor:pointer;font:inherit;font-weight:550;border:none;background:none;padding:0;color:inherit;white-space:nowrap}
+.method{font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:9px}
+button:hover,.method:hover{color:var(--accent);background:#edf5fe}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.18;letter-spacing:-.04em}
+h1{font-size:30px}h2{font-size:24px}h3{font-size:16px}
+.heading,footer,.caption{justify-content:space-between;gap:14px}
+.heading{margin:33px 0 16px}
+.sub{color:var(--hint);font-size:14px;margin-top:7px}
+.switch{border-radius:11px;padding:4px;background:#e4ebf3;gap:2px}
+.switch button{padding:8px 15px;font-size:14px;color:var(--hint);border-radius:8px}
+.switch [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #1c37471a}
+.card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.summary{background:linear-gradient(112deg,#0c253d,#13395b);color:white;padding:24px 30px}
+.title{gap:10px;color:#cde3f5;font-size:14px}
+.title svg{color:var(--mint)}
+.question{font-size:23px;line-height:1.25;font-weight:550;letter-spacing:-.025em;margin-top:8px}
+.row{display:grid;grid-template-columns:30% 42% 14% 14%;align-items:center;gap:0;position:relative;padding:16px 30px}
+.row span:not(.name){text-align:right}
+.row small{display:block;color:var(--hint);font-size:12px}
+.row b{font-weight:600;letter-spacing:-.01em}
+.cols{padding-top:14px;padding-bottom:12px;background:#fafbfd;color:var(--hint);font-size:13px}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f6fafe}
+.plus{display:inline-block;color:var(--hint);font-size:18px;font-style:normal;width:21px;transition:transform .14s}
+details[open] .plus{transform:rotate(45deg)}
+.name{display:flex;align-items:center}
+.line{gap:14px}
+.rail{position:relative;flex:1;height:10px;background:#e6eef6;border-radius:3px}
+.fill{position:absolute;left:0;top:0;height:100%;border-radius:3px;background:linear-gradient(90deg,#6ba7ed,#3975c2)}
+.mark{position:absolute;top:-4px;width:2px;bottom:-4px;background:#152d42;box-shadow:0 0 0 1px #ffffffab}
+.line strong{font-size:21px;color:#24579e;font-weight:650;min-width:68px;text-align:right;letter-spacing:-.04em}
+.legend{display:inline-block;background:#3975c2;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.legend.raw{background:#163048;width:2px;height:12px;vertical-align:middle}
+.detail{padding:0 30px 16px 51px;color:var(--hint);font-size:14px}
+.caption{padding:14px 30px;font-size:13px;color:var(--hint);background:#fafcfe;border-top:1px solid var(--line)}
+.result{padding:22px 28px}
+#result{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:center}
+#result.blank{display:block}
+#result h3{font-size:19px;letter-spacing:-.025em}
+.empty{display:flex;align-items:center;gap:24px}
+.count{flex:none;font-size:27px;font-weight:600;letter-spacing:-.04em;background:#edf3fc;color:#2b5da5;padding:14px 20px;border-radius:12px}
+.count span{font-size:17px;font-weight:450}
+#chart{width:100%;display:block;margin:5px 0}
+.chart-label,.chart-dates{display:flex;justify-content:space-between;color:var(--hint);font-size:13px}
+table{width:100%;border-spacing:0;text-align:right;font-size:14px}
+th,td{padding:10px 7px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;font-weight:500;color:var(--hint)}
+td:nth-child(2){font-weight:600}
+tbody tr:last-child{color:var(--accent)}
+.good{color:#077666}.bad{color:#a04b32}
+#note{margin-top:12px;font-size:14px;color:var(--hint)}
+footer{font-size:13px;color:var(--hint);padding:26px 0}
+a{color:var(--accent)}
+dialog{border:none;padding:0;color:var(--ink);width:min(540px,92vw);border-radius:18px;max-height:84dvh}
+dialog::backdrop{background:#0b1e3491;backdrop-filter:blur(3px)}
+dialog .heading{position:sticky;top:0;background:white;margin:0;padding:17px 25px;border-bottom:1px solid var(--line)}
+article{padding:22px 25px;color:#456074}
+article h3{color:var(--ink);margin:16px 0 5px}article h3:first-child{margin-top:0}
+#dismiss{font-size:24px}
+@media(max-width:840px){
+.row{padding:14px 17px;grid-template-columns:34% 38% 14% 14%}
+.caption{padding:12px 17px}
+.heading{flex-wrap:wrap}#time{font-size:12px}.bar{gap:12px}.bar>span{display:none}
+#result{display:block}table{margin-top:12px}.line{gap:4px}
+.summary{padding:21px 18px}
+.line strong{font-size:18px;min-width:58px}
+}
+@media(max-width:640px){
+.bar{height:66px;gap:9px}.logo{font-size:22px;gap:5px}.logo svg{width:27px}
+#time{font-size:11.5px;text-align:right;max-width:118px}.method{font-size:12px;padding:6px 9px}
+h1{font-size:24px}h2{font-size:20px}.heading{margin:24px 0 12px;gap:12px}
+.heading:first-of-type .switch{width:100%}.switch button{font-size:12.5px;padding:7px 10px;flex:1}
+.question{font-size:18px}.sub{font-size:13px}.title{font-size:13px}
+.summary{padding:17px 14px}.row{grid-template-columns:1fr 66px 58px 55px;padding:13px 12px;font-size:13px}
+.rail,.legend{display:none}.line{justify-content:flex-end}.line strong{min-width:0;font-size:16px}
+.cols{font-size:11px}.plus{font-size:14px;width:13px;flex:none}
+.caption,footer{display:block;font-size:12px}.caption span,footer span{display:block}
+.detail{padding:0 14px 13px;font-size:12.5px}
+.result{padding:16px}.empty{display:block}.count{display:inline-block;padding:6px 12px;margin-bottom:12px;font-size:21px}
+#result h3{font-size:16px}#note{font-size:13px}
+th,td{padding:7px 3px;font-size:12px}
+}
+@media(max-width:370px){.row{grid-template-columns:1fr 52px 50px 46px;padding:11px 8px;font-size:12px}.cols{font-size:10px}.legend{display:none}.line strong{font-size:14px}.heading .switch button{font-size:11.5px}}
+</style>
+<script type="application/json" id="data">{"version":1,"issued":"2026-12-14T23:45:50-03:00","checked":"2026-12-14","target":"2026-12-15","p":{"gold":{"base":[0.43548387096774194,0.45161290322580644,0.5161290322580645],"context":[0.5521091811414393,0.4429280397022332,0.5254342431761786],"price":[0.5713399503722084,0.5390818858560794,0.46774193548387094]},"ibov":{"base":[0.4032258064516129,0.4032258064516129,0.6129032258064516],"context":[0.3858560794044665,0.36662531017369726,0.6011166253101737],"price":[0.36662531017369726,0.4050868486352357,0.6780397022332506]},"petr":{"base":[0.6612903225806451,0.4838709677419355,0.8548387096774194],"context":[0.5235732009925559,0.5514888337468983,0.8672456575682381],"price":[0.619727047146402,0.4745657568238214,0.848014888337469]},"tech":{"base":[0.3870967741935484,0.5161290322580645,0.532258064516129],"context":[0.43734491315136476,0.5254342431761786,0.7431761786600496],"price":[0.3988833746898263,0.5062034739454094,0.6854838709677419]},"vale":{"base":[0.5645161290322581,0.3870967741935484,0.8064516129032258],"context":[0.5632754342431762,0.3988833746898263,0.8101736972704714],"price":[0.5248138957816377,0.41811414392059554,0.8486352357320098]}},"fundsThrough":"2026-12-10","ratesThrough":"2026-12-14","missing":0,"waiting":1,"overdue":0,"funds":[{"key":"ibov","name":"Itaú Índice Ações Ibovespa","id":"01.135.345/0001-15"},{"key":"petr","name":"Bradesco Ações Petrobras","id":"03.916.081/0001-62"},{"key":"vale","name":"Bradesco Ações Vale","id":"04.882.617/0001-39"},{"key":"tech","name":"Itaú Index US Tech","id":"36.249.317/0001-03"},{"key":"gold","name":"Trend Ouro","id":"22.963.439/0001-52"}],"live":null,"replay":{"n":113,"start":"2026-07-01","end":"2026-12-10","tests":{"move":{"scores":{"base":{"score":0.24339966664517973,"misses":133,"false":107,"events":267},"price":{"score":0.2453214038118664,"misses":154,"false":95,"events":267},"context":{"score":0.24554897713447918,"misses":157,"false":71,"events":267}},"gains":[0.056033,0.09932,0.148141,0.108714,0.036741,0.001036,-0.020766,-0.007541,-0.045449,-0.143506,-0.058048,-0.07723,-0.086104,-0.073852,-0.087009,-0.108807,-0.157201,-0.145736,-0.103933,-0.117265,-0.092526,-0.159046,-0.194884,-0.212184,-0.223409,-0.193489,-0.169101,-0.189132,-0.21609,-0.210443,-0.192,-0.252166,-0.225495,-0.217078,-0.240079,-0.268066,-0.275203,-0.234016,-0.21977,-0.175236,-0.199284,-0.209414,-0.249693,-0.247831,-0.303433,-0.296083,-0.304305,-0.295772,-0.321373,-0.31006,-0.292535,-0.274313,-0.279798,-0.306216,-0.308356,-0.271493,-0.265638,-0.241503,-0.209157,-0.252083,-0.263176,-0.2629,-0.254174,-0.252096,-0.214252,-0.222811,-0.228417,-0.248967,-0.254501,-0.218379,-0.22929,-0.227308,-0.252023,-0.279442,-0.28838,-0.320032,-0.339207,-0.296743,-0.266159,-0.22854,-0.236135,-0.199006,-0.204316,-0.221898,-0.18053,-0.170335,-0.195118,-0.17372,-0.150268,-0.170016,-0.182274,-0.210787,-0.196823,-0.230883,-0.251253,-0.257566,-0.280187,-0.292381,-0.278238,-0.287771,-0.279459,-0.305833,-0.357195,-0.32629,-0.283941,-0.284941,-0.284641,-0.300542,-0.342374,-0.31205,-0.238464,-0.239097,-0.242872],"byFund":{"ibov":{"base":0.234495,"price":0.2386,"context":0.236888},"petr":{"base":0.233344,"price":0.240594,"context":0.247469},"vale":{"base":0.256996,"price":0.259798,"context":0.261088},"tech":{"base":0.240966,"price":0.235959,"context":0.232876},"gold":{"base":0.251197,"price":0.251656,"context":0.249424}}},"up":{"scores":{"base":{"score":0.251912185868334,"misses":110,"false":170,"events":276},"price":{"score":0.2544578817098773,"misses":97,"false":176,"events":276},"context":{"score":0.25527552406883597,"misses":133,"false":166,"events":276}},"gains":[-0.022009,-0.03074,-0.018541,-0.031414,-0.046968,-0.062665,-0.019838,-0.00341,-0.05953,0.009418,0.010656,-0.074894,-0.102204,-0.108129,-0.075304,-0.08139,-0.127616,-0.161818,-0.145329,-0.154761,-0.166402,-0.155252,-0.128834,-0.104119,-0.098018,-0.114903,-0.132999,-0.115056,-0.141945,-0.120729,-0.156048,-0.156152,-0.195995,-0.233307,-0.233854,-0.257544,-0.289334,-0.296422,-0.311735,-0.296526,-0.282937,-0.293647,-0.252454,-0.274356,-0.223014,-0.185104,-0.200414,-0.273714,-0.273814,-0.277736,-0.252254,-0.262313,-0.264019,-0.247844,-0.224344,-0.271135,-0.259073,-0.283275,-0.303935,-0.316437,-0.29006,-0.302164,-0.300071,-0.32137,-0.298224,-0.333775,-0.339915,-0.326149,-0.353995,-0.344484,-0.359165,-0.361693,-0.358848,-0.373496,-0.391205,-0.431459,-0.413386,-0.444828,-0.44529,-0.430841,-0.412672,-0.416825,-0.462922,-0.464438,-0.450549,-0.404482,-0.444958,-0.445687,-0.450083,-0.421078,-0.368058,-0.388126,-0.335548,-0.383262,-0.389284,-0.399684,-0.368354,-0.360213,-0.381396,-0.406493,-0.424084,-0.422411,-0.408911,-0.387399,-0.364223,-0.372607,-0.358854,-0.382679,-0.386371,-0.376313,-0.373851,-0.353879,-0.380057],"byFund":{"ibov":{"base":0.246871,"price":0.254155,"context":0.251639},"petr":{"base":0.255972,"price":0.256147,"context":0.260099},"vale":{"base":0.252327,"price":0.260848,"context":0.256885},"tech":{"base":0.250504,"price":0.25677,"context":0.258075},"gold":{"base":0.253886,"price":0.24437,"context":0.249681}}},"out":{"scores":{"base":{"score":0.2060280128553406,"misses":54,"false":143,"events":383},"price":{"score":0.19868703533202556,"misses":59,"false":131,"events":383},"context":{"score":0.18952225771959869,"misses":49,"false":106,"events":383}},"gains":[0.014555,0.043656,0.068058,0.102426,0.083125,0.108008,0.157718,0.170571,0.189674,0.11705,0.094559,0.11084,0.062214,0.072698,0.070292,0.089205,0.104054,0.11631,0.050258,0.087107,0.058439,0.075001,0.102771,0.135188,0.135706,0.1754,0.219357,0.23394,0.229262,0.229555,0.260531,0.211406,0.20787,0.250257,0.232083,0.267797,0.242175,0.197339,0.241474,0.260153,0.284509,0.350905,0.33627,0.398287,0.392637,0.425525,0.486576,0.433138,0.446284,0.471169,0.478582,0.466809,0.523742,0.498433,0.524479,0.555293,0.558672,0.525336,0.504897,0.521399,0.513154,0.500057,0.50845,0.501721,0.506244,0.480039,0.476456,0.471891,0.479278,0.504351,0.534565,0.52653,0.516531,0.541095,0.563241,0.573645,0.537338,0.545008,0.539015,0.572832,0.558149,0.57215,0.5733,0.579651,0.577745,0.576256,0.526794,0.521084,0.596785,0.701333,0.763143,0.835328,0.868076,0.945531,1.031603,1.10455,1.179788,1.251917,1.339309,1.385123,1.429535,1.501692,1.471483,1.510351,1.54241,1.591792,1.642572,1.685569,1.720391,1.768259,1.782876,1.818786,1.86515],"byFund":{"ibov":{"base":0.236042,"price":0.229995,"context":0.234129},"petr":{"base":0.119586,"price":0.11769,"context":0.118862},"vale":{"base":0.139231,"price":0.132057,"context":0.132982},"tech":{"base":0.283646,"price":0.248316,"context":0.226497},"gold":{"base":0.251635,"price":0.265377,"context":0.235141}}}}},"last":null,"passed":null}</script>
+</head><body>
+<header><div class="wrap bar">
+<div class="logo"><svg viewBox="0 0 36 32" width="36" height="32" aria-hidden="true"><path d="M3 26V16M12 26V6M21 26V12M30 26V3" stroke="#2d67b4" stroke-linecap="round" stroke-width="5"/><circle cx="21" cy="5" r="2.6" fill="#039780"/></svg>Markets</div>
+<span>Brazilian funds</span><div id="time"></div><button class="method" id="method">Method</button></div></header>
+<main class="wrap">
+<div class="heading">
+<div><h1 id="day"></h1><p class="sub">Five Brazilian funds · three forecasting models</p></div>
+<div class="switch" role="group" aria-label="Select event" id="events">
+<button data-value="move">Large move</button><button data-value="up">Direction</button><button data-value="out">Net outflow</button>
+</div></div>
+<div class="card">
+<div class="summary"><div class="title"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="10" r="1"/></svg><span id="kind"></span></div><div class="question" id="question"></div></div>
+<div class="row cols"><span class="name">Fund</span><span><i class="legend"></i>Context</span><span>Price only</span><span><i class="legend raw"></i>Base rate</span></div>
+<div id="funds"></div>
+<div class="caption"><span id="filings"></span><span id="fx"></span><span id="fresh" role="status"></span></div>
+</div>
+<section>
+<div class="heading"><h2>Forecast accuracy</h2><div class="switch" role="group" aria-label="Select period" id="period">
+<button data-value="live">Live test</button><button data-value="replay">Replay</button></div></div>
+<div class="card result" id="result"></div>
+<p id="note"></p>
+</section>
+<footer><span>Research forecasts only. No investment recommendations.</span><span>Sources · <a href="https://dados.cvm.gov.br/dataset/fi-doc-inf_diario">CVM</a> and <a href="https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario">Banco Central do Brasil</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a></span></footer>
+</main>
+<dialog id="how" aria-labelledby="howTitle"><div class="heading"><h2 id="howTitle">How to read the test</h2><button id="dismiss" aria-label="Close">×</button></div>
+<article>
+<h3>What we predict</h3>
+<p>We check reports daily at 20:30 São Paulo time. Each weekday evening we estimate three probabilities for the next weekday. A large move is a change of at least 1% in unit value in either direction. A rise means a strictly higher value. Net outflow means cash redemptions paid exceeded subscriptions. Payments may follow investor decisions by several days.</p>
+<h3>What each model knows</h3>
+<p>The base rate uses the last 60 known outcomes. Price only looks for 32 days with similar returns and volatility. Context also uses fund flows and movements in the US dollar against the real. Both models blend their estimate with the base rate. Each fund learns from its own history.</p>
+<h3>What counts</h3>
+<p>The live test uses only forecasts recorded in advance. We wait for all five reports. Unreported dates and holidays cannot count as hits. Data from CVM can arrive several days late. The replay simulates a two-session lag on files obtained later, which may include revisions.</p>
+<h3>What would count as progress</h3>
+<p>Brier score is the average squared distance between each probability and the outcome, 1 for yes or 0 for no. Lower is better. Probabilities of 50% or more trigger an alert. The chart adds the base score minus the context score each day. Above zero means context is ahead.</p>
+<h3>First review</h3>
+<p>After 126 complete dates the context model must reduce large-move error by at least 5% versus the base rate and beat the price model. Both gains need positive lower bounds in paired 95% intervals from resampling whole weeks. Direction and cash flows are exploratory.</p>
+</article></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const opening=JSON.parse($('data').textContent);
+let data=opening;
+const models={base:'Base rate',price:'Price only',context:'Context'};
+const names={move:'Will the fund move 1% or more in either direction?',up:'Will the fund’s unit value rise?',out:'Will redemptions exceed new subscriptions?'};
+const pct=v=>(100*v).toFixed(1)+'%';
+const dateText=(d,y=false)=>new Date(d.slice(0,10)+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:y?'numeric':undefined,timeZone:'UTC'});
+let eventName='move',period='live';
+function bind(box,fn){
+ [...$(box).children].forEach(b=>b.onclick=()=>{fn(b.dataset.value);render();});
+}
+bind('events',v=>eventName=v);
+bind('period',v=>period=v);
+$('method').onclick=()=>$('how').showModal();
+$('dismiss').onclick=()=>$('how').close();
+$('how').onclick=e=>{if(e.target===$('how'))$('how').close()};
+function chart(gains){
+ const lo=Math.min(0,...gains),hi=Math.max(0,...gains);
+ const y=v=>102-(v-lo)*94/(hi-lo||1),x=i=>398*i/gains.length;
+ const path='M0 '+y(0)+' '+gains.map((g,i)=>'L'+x(i+1)+' '+y(g)).join(' ');
+ const color=gains.at(-1)>0?'#087c70':'#b4522e';
+ return '<svg id="chart" viewBox="0 0 400 112" role="img" aria-label="Cumulative Brier advantage against base rate. Above zero means context is ahead.">'+
+ '<path d="M0 '+y(0)+'H400" stroke="#96aebf" stroke-dasharray="3 4"/><path d="'+path+' V'+y(0)+'H0Z" fill="'+color+'" opacity=".085"/>'+
+ '<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round"/><circle cx="398" cy="'+y(gains.at(-1))+'" r="2" fill="'+color+'"/></svg>';
+}
+function render(){
+ const active=data[period],test=active?.tests[eventName],j=['move','up','out'].indexOf(eventName);
+ for(const id of ['events','period']) [...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===(id==='events'?eventName:period)));
+ $('time').textContent='Issued '+dateText(data.issued)+' · '+data.issued.slice(11,16)+' BRT';
+ $('day').textContent='Forecast for '+dateText(data.target,true);
+ $('kind').textContent=(j===0?'Primary test':'Exploratory test')+' · probability';
+ $('question').textContent=names[eventName];
+ $('filings').textContent='Fund reports through '+dateText(data.fundsThrough);
+ $('fx').textContent='USD/BRL through '+dateText(data.ratesThrough);
+ $('funds').innerHTML=data.funds.map(({key,name,id})=>{
+   const p=data.p[key],q=pct(p.context[j]);
+   let info='CNPJ '+id+'. ';
+   if(test)info+=(period==='live'?'Live':'Replay')+' Brier scores for this fund · '+Object.entries(models).map(([k,n])=>n+' '+test.byFund[key][k].toFixed(4)).join(' · ');
+   else info+='The forecast will be checked when the fund publishes its unit value and cash flows.';
+   return '<details><summary class="row"><span class="name"><i class="plus">+</i><b>'+name+'</b></span><div class="line"><div class="rail"><i class="fill" style="width:'+q+'"></i><i class="mark" style="left:'+pct(p.base[j])+'"></i></div><strong>'+q+'</strong></div><span>'+pct(p.price[j])+'</span><span>'+pct(p.base[j])+'</span></summary><div class="detail">'+info+'</div></details>';
+ }).join('');
+ const result=$('result');result.className='card result'+(test?'':' blank');
+ const coverage=data.waiting+' pending · '+data.overdue+' unresolved · '+data.missing+' missed forecasts';
+ if(!test){
+  result.innerHTML='<div class="empty"><div class="count">0 <span>/ 126 dates</span></div><div><h3>Waiting for the first fund reports</h3><p class="sub">Each day counts once all five results arrive. The reports can take several days.</p></div></div>';
+  $('note').textContent=coverage;
+  return;
+ }
+ const sc=test.scores,diff=1-sc.context.score/sc.base.score;
+ const change=Math.abs(diff)<0.0005?'Even with the base rate':pct(Math.abs(diff))+(diff>0?' less':' more')+' error than base rate';
+ result.innerHTML='<div><h3 class="'+(diff>0?'good':'bad')+'">'+change+'</h3>'+
+ '<p class="sub">Cumulative advantage · '+active.n+' dates</p>'+chart(test.gains)+
+ '<div class="chart-dates"><span>'+dateText(active.start)+'</span><span>'+dateText(active.end,true)+'</span></div></div>'+
+ '<div><table><thead><tr><th>Model</th><th>Brier ↓</th><th>Misses</th><th>False alarms</th></tr></thead><tbody>'+
+ Object.entries(models).map(([k,n])=>'<tr><td>'+n+'</td><td>'+sc[k].score.toFixed(4)+'</td><td>'+sc[k].misses+'</td><td>'+sc[k].false+'</td></tr>').join('')+
+ '</tbody></table><p class="sub">'+sc.base.events+' events in '+(active.n*5)+' fund observations. Lower scores are better.</p></div>';
+ if(period==='live' && data.last){
+    const r=data.last;
+    result.innerHTML+='<div style="grid-column:1/-1"><h3>Latest results · '+dateText(r.target)+'</h3><table><thead><tr><th>Fund</th><th>Forecast</th><th>Observed</th></tr></thead><tbody>'+
+      data.funds.map(f=>'<tr><td>'+f.name+'</td><td>'+pct(r.p[f.key].context[j])+'</td><td>'+(r.actual[f.key][j]?'Yes':'No')+'</td></tr>').join('')+'</tbody></table></div>';
+ }
+ $('note').textContent=period==='replay'?'Historical replay with an assumed reporting lag. These dates do not count toward the live test.':
+   (data.passed===null?active.n+' of 126 dates measured':data.passed?'First review criteria met':'First review criteria not met')+' · '+coverage;
+}
+// The public feed supplies numeric results, dates and the fixed fund roster.
+const FEED='https://raw.githubusercontent.com/carlostoledo1891/cert-machine/refs/heads/codex/markets-field/lab-v1.json';
+const isDate=v=>typeof v==='string' && /^\d{4}-\d\d-\d\d$/.test(v) && Number.isFinite(Date.parse(v));
+const count=v=>Number.isSafeInteger(v) && v>=0;
+const probability=v=>Number.isFinite(v) && v>=0 && v<=1;
+const triple=(v,test)=>Array.isArray(v) && v.length===3 && v.every(test);
+const eachFund=fn=>opening.funds.every(({key})=>fn(key));
+const eachModel=fn=>Object.keys(models).every(fn);
+const predictions=p=>eachFund(k=>eachModel(m=>triple(p?.[k]?.[m],probability)));
+function scoresValid(s){
+ return s && count(s.n) && s.n>0 && s.n<=50000 && isDate(s.start) && isDate(s.end) && s.start<=s.end &&
+   Object.keys(names).every(e=>{
+     const t=s.tests?.[e];
+     return t && Array.isArray(t.gains) && t.gains.length===s.n && t.gains.every(Number.isFinite) &&
+       eachFund(k=>eachModel(m=>probability(t.byFund?.[k]?.[m]))) &&
+       eachModel(m=>{
+         const r=t.scores?.[m];
+         return r && probability(r.score) && (m!=='base'||r.score>0) &&
+           [r.misses,r.false,r.events].every(n=>count(n)&&n<=5*s.n);
+       });
+   });
+}
+function valid(d){
+ if(!d || d.version!==1 || JSON.stringify(d.funds)!==JSON.stringify(opening.funds) ||
+    typeof d.issued!=='string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d-03:00$/.test(d.issued) ||
+    !Number.isFinite(Date.parse(d.issued)) || ![d.checked,d.target,d.ratesThrough,d.fundsThrough].every(isDate) ||
+    d.checked<d.issued.slice(0,10) || d.target<=d.issued.slice(0,10) ||
+    d.ratesThrough>d.issued.slice(0,10) || d.fundsThrough>d.ratesThrough ||
+    ![d.waiting,d.missing,d.overdue].every(count) || ![true,false,null].includes(d.passed) ||
+    !predictions(d.p) || !scoresValid(d.replay)) return false;
+ if(d.live===null) return d.last===null;
+ return scoresValid(d.live) && d.last?.target===d.live.end && d.live.end<d.target &&
+   predictions(d.last.p) && eachFund(k=>triple(d.last.actual?.[k],v=>v===0||v===1));
+}
+function freshness(failed){
+ const old=failed || Date.now()>Date.parse(data.checked+'T20:30:00-03:00')+26*3600000;
+ $('fresh').className=old?'stale':'';
+ $('fresh').textContent=(old?'Saved copy · checked ':'Checked ')+dateText(data.checked);
+}
+let refreshing=false;
+async function refresh(){
+ if(refreshing || document.hidden) return;
+ refreshing=true;
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),10000);
+ try{
+   const r=await fetch(FEED+'?v='+Math.floor(Date.now()/300000),{signal:c.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
+   if(!r.ok) throw Error('Feed unavailable');
+   const d=await r.json();
+   if(!valid(d) || d.checked<data.checked || d.issued<data.issued || (d.live?.n||0)<(data.live?.n||0)) throw Error('Stale or invalid feed');
+   if(JSON.stringify(d)!==JSON.stringify(data)){
+     data=d;
+     render();
+   }
+   freshness(false);
+ }catch{freshness(true)}
+ finally{clearTimeout(timer);refreshing=false}
+}
+render();
+freshness(false);
+if(location.protocol==='https:'||location.protocol==='http:'){
+ refresh();
+ setInterval(refresh,300000);
+ document.addEventListener('visibilitychange',refresh);
+}
+</script></body></html>
