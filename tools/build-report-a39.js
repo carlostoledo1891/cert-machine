@@ -70,11 +70,13 @@ section('one-more','02 · Try a 22nd row','Why this code has no room left',
   p('That uses up at least 7 × 3 = 21 rows. With only 21 available, every mark must meet exactly three. The first 30 positions each meet four, so only the last nine are available.'),
   figure,
   p('Of the last four positions, any two share a row. We can therefore take at most one of them, plus the five positions from 31 to 35. That gives <b>at most six marks</b>. We need seven.'),
-  p('This short argument depends on the specific rows above. Could a completely different choice of rows make space for 22?'))
+  p('This short argument depends on the specific rows above. Could a completely different choice of rows make space for 22?'),
+  p('On 15 December 2026, '+link('https://aeb.win.tue.nl/codes/Andw.html#d12','A. E. Brouwer’s table of constant-weight codes')+' listed <b>21–22</b> for A(39,12,7). A '+link('https://aeb.win.tue.nl/codes/cwc/d12/a39.12.7.21','construction with 21 words')+' was already known. The proof below closes the gap by ruling out 22.'))
 
 section('upper','03 · The upper bound','Start over with any 22 words',
   p('For each of the 39 positions, group the words that put a 1 there. Call each group a block. Every word belongs to seven blocks. A pair of words belongs together to at most one.'),
-  p('There would be 22 × 7 = 154 memberships and 231 distinct pairs of words. A block of four contains six pairs. A block of five contains ten. Counting the memberships and the pairs forces one of two structures. Solid dots mark words in the array. Hollow dots are the remaining words.'),
+  p('There would be 22 × 7 = 154 memberships and 231 distinct pairs of words. A block of four contains six pairs. A block of five contains ten. Counting the memberships and the pairs forces one of two structures.'),
+  p('In 1991, Stanton, Stone and Ruet d’Auteuil identified the two possible patterns of block sizes in '+link('https://combinatorialpress.com/article/jcmcc/Volume%2010/vol-10-paper%207.pdf#page=7','Packings in Septuples, p. 103')+'. Lean derives the two cases from the code conditions and rules out both. Solid dots mark words in each array. Hollow dots are the remaining words.'),
   '<div class="a39-cases">'+[
     [3,5,7,'A 3 × 5 array','Three blocks of five and five blocks of three form the rows and columns. The remaining 31 blocks have four words each. Lean checks all possible ways they can meet the array, reducing them to 141 configurations. None can accommodate the seven outside words.'],
     [2,3,16,'A 2 × 3 array','Two disjoint triples form the rows. Three pairs that never share a mark form the columns. The remaining 37 blocks of four must cover each pair outside the rows and columns exactly once. This case leads to the larger search below.']
@@ -87,6 +89,7 @@ section('upper','03 · The upper bound','Start over with any 22 words',
     const outside=Array.from({length:n},(_,i)=>'<circle class="a39-out" cx="'+(189+(i%4)*24)+'" cy="'+(54+(Math.floor(i/4)-(Math.ceil(n/4)-1)/2)*24)+'" r="5.3"/>').join('')
     return '<div><svg viewBox="0 0 288 108" role="img" aria-label="'+h+' and '+n+' outside words">'+lines+dots+outside+'</svg><h3>'+h+'</h3>'+p(text)+'</div>'
   }).join('')+'</div>',
+  p('For the 3 × 5 case, the table above Lemma 16 in the 1991 paper gives frequency four for the 31 remaining positions. The lemma itself prints two. The count confirms the table. The rows and columns use 3 × 5 + 5 × 3 = 30 memberships, leaving 124 ÷ 31 = 4 per position.'),
   p(link(D.file+'review/lean/a39/A39.lean','Reduction to two arrays')+' · '+link(D.file+'unconditional/Grid.lean','The 3 × 5 proof')+' · '+link(D.file+'unconditional/Extract.lean','The 2 × 3 reduction')))
 
 // Fixed layouts for the actual six-edge lists, indexed in FastShelf.lean.
