@@ -1,24 +1,32 @@
 {
   "format": 1,
   "title": "cert-machine: the rulebook",
-  "version": "1.6",
-  "adopted": "2026-12-08",
-  "budget": 45,
+  "version": "2.0",
+  "adopted": "2026-12-17",
+  "budget": 30,
   "reviewAfterDays": 180,
   "how": [
     "A rule lives in this file or it is not a rule. Guides, code comments, lane notes and old handoffs explain how and why; they do not bind.",
-    "The tier says what a rule does. INVARIANT: a breach blocks, and a refusal is recorded. RESERVED: the work waits for the operator's word. DEFAULT: how a lane runs; a lane may depart by writing the departure and its reason in its pre-registration, or in the commit message when no lane is involved. HOUSE: pages and voice; a miss is reported and never blocks.",
-    "A check is a battery, a tool or a procedure that a person or a session follows. An INVARIANT rule held only by a procedure is debt: RULES.md lists the debt until a battery or a tool holds the rule.",
+    "Evidence (2.0, the operator's rule of 17 December 2026): page builds run no batteries and pages carry no pinned data. A verdict's evidence is its replay, its GitHub revision, and its Zenodo record or paper. `make test` runs every battery, on demand.",
+    "The tier says what a rule does. INVARIANT: a breach blocks, and a refusal is recorded. RESERVED: the work waits for the operator's word. DEFAULT: how a lane runs; a lane may depart by writing the departure and its reason in its pre-registration, or in the commit message when no lane is involved. HOUSE: empty since 2.0.",
+    "A check is a battery, a tool or a procedure that a person or a session follows. Since 2.0 a procedure is enough: no rule asks for a new battery, and the debt list is a report, never a task.",
     "Every rule carries its reason. A rule whose reason no longer holds is retired, and the retired list says why.",
-    "The budget is 45 rules. Past it the check reports, and the report is answered by a review: merge, retire, or raise the budget with a written reason.",
+    "The budget is 30 rules. Past it the check reports, and the report is answered by a review: merge, retire, or raise the budget with a written reason.",
     "A rule not reviewed for 180 days is listed by the check, as a report, for a keep or retire decision.",
-    "INVARIANT and RESERVED rules change on the operator's word. DEFAULT and HOUSE changes are listed in the commit and in HANDOFF.md, for his veto.",
+    "INVARIANT and RESERVED rules change on the operator's word. DEFAULT changes are listed in the commit, for his veto.",
     "One other place holds rules: the private list of names and prohibitions, kept outside this repository because the names themselves are private.",
     "Mechanisms that belong to one route stay in that route's specification, listed under specs; this file points to them and does not repeat them.",
     "A route's specification and a lane's pre-registration may add restrictions for their route or lane, and may never relax an INVARIANT or a RESERVED rule. Where one of them disagrees with this file, this file holds and the other text is corrected.",
-    "Read from outside: INVARIANT and DEFAULT are the verification contract, RESERVED is this operator's authorisation, HOUSE is presentation. Another lab would keep the first and write its own of the other two."
+    "Read from outside: INVARIANT and DEFAULT are the verification contract, RESERVED is this operator's authorisation, HOUSE is presentation. Another lab would keep the first and write its own of the other two.",
+    "Advice, not rules (2.0): pages are born from the design template; product words on the surface and the verdict with its witness one click down; simulations are labelled and predicted never looks like decided; new pages are plain English; first person, dates instead of adjectives, AI help disclosed where the work is credited, and every credit owed given by name. design/WARRANT.md holds the visual grammar."
   ],
   "revisions": [
+    {
+      "version": "2.0",
+      "date": "2026-12-17",
+      "what": "44 rules to 26. I4 and I5 rewritten: inputs named by sha256 and a verdict ships with its replay, GitHub revision and Zenodo record or paper; I6, I7 and I13 retired into them. R2: fixes go to main once the checks that bear on them pass. Defaults merged (D2, D5, D8, D11) and the paperwork defaults retired (D1, D4, D9, D14). House style became advice. Surviving rules keep their ids; a retired id leaves a gap.",
+      "why": "The operator's rule of 17 December 2026 and his pick 'Keep truth, cut process': keep what makes a verdict true or protects people; drop the process around it."
+    },
     {
       "version": "1.6",
       "date": "2026-12-14",
@@ -39,10 +47,10 @@
     }
   ],
   "tiers": {
-    "INVARIANT": "A breach blocks: the build stops, the commit does not go out, or no CERTIFIED or REFUTED is written. A refusal is not a breach: it is recorded.",
+    "INVARIANT": "A breach blocks: no CERTIFIED or REFUTED is written, or the commit does not go out. A refusal is not a breach: it is recorded.",
     "RESERVED": "The operator's word, each time. One approval does not carry to the next item.",
     "DEFAULT": "How a lane runs. Depart with a written reason.",
-    "HOUSE": "Pages and voice. Reported, never blocks."
+    "HOUSE": "Empty since 2.0: pages and voice are advice, listed under how, and never block."
   },
   "specs": [
     {
@@ -78,7 +86,7 @@
       },
       "status": "kept",
       "origin": "CLAUDE.md 1.x, the framework page",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "I2",
@@ -91,7 +99,7 @@
       },
       "status": "kept",
       "origin": "CLAUDE.md 1.x (families), the funnel",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "I3",
@@ -102,61 +110,35 @@
       "check": {
         "how": "Record each refusal and its reason. Run the lane recorder tests and inspect the disputed case independently. The tests cover specific examples and cannot establish completeness."
       },
-      "status": "changed",
+      "status": "kept",
       "origin": "2.0 plan, the process red-team",
-      "reviewed": "2026-12-14"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "I4",
       "tier": "INVARIANT",
-      "name": "every input pinned",
-      "rule": "Every input of a record is pinned by sha256 with its source; a copy from another repository enters only through a LIFT manifest and is never edited by hand.",
-      "why": "A result nobody can re-derive from named bytes is a statement, not a record.",
+      "name": "inputs named",
+      "rule": "Every input a verdict rests on is named by path and sha256 with its source, and the bytes a released verdict rests on are never edited in place: a change is a new file or a new version.",
+      "why": "A verdict is only as good as the bytes it was decided on, and a reader must be able to fetch the same bytes and get the same digest.",
       "check": {
-        "battery": "claimbox lift (the Riemann records)"
+        "how": "the release lists each input with its sha256; shasum -a 256 on the fetched bytes"
       },
-      "status": "kept",
-      "origin": "CLAUDE.md 1.x rules 2 and 6",
-      "reviewed": "2026-12-08"
+      "status": "changed",
+      "origin": "2.0: the operator's rule of 17 December 2026 (no batteries per page build, no pinned page data, evidence on GitHub, Zenodo or in the paper)",
+      "reviewed": "2026-12-17"
     },
     {
       "id": "I5",
       "tier": "INVARIANT",
-      "name": "a record re-derives",
-      "rule": "A record has a writer whose --check re-derives it from the pinned inputs, a row in tools/batteries.js and a row in tools/certs-shelf.js.",
-      "why": "A record outside the battery list is checked once and never again.",
+      "name": "a verdict ships with its evidence",
+      "rule": "A verdict is released with its evidence: a replay script or ZIP that re-derives it and exits non-zero on a mismatch, the GitHub revision, and the Zenodo record or paper where one exists. Pages carry no pinned data; builds run no battery.",
+      "why": "The operator's rule of 17 December 2026: evidence lives in the release a reader can rerun, not in gates around every page build.",
       "check": {
-        "battery": "wiring"
-      },
-      "status": "kept",
-      "origin": "the framework page; session guide: build and gates",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "I6",
-      "tier": "INVARIANT",
-      "name": "pinned bytes are not edited",
-      "rule": "Before editing a tool or a record, look for the sha256 of its bytes in certs/ and corpus/; a file a record pins is superseded by a new file, never changed.",
-      "why": "Many records pin the tool that wrote them; an edit turns a certified record into one that no longer checks.",
-      "check": {
-        "how": "git show HEAD:<file> | shasum -a 256, then grep -rl <sha> certs corpus; the record's own --check goes red on a miss"
-      },
-      "status": "kept",
-      "origin": "CLAUDE.md 1.x rule 6",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "I7",
-      "tier": "INVARIANT",
-      "name": "proofs accompany results",
-      "rule": "Write numbers directly in prose. Values explicitly tied to a record must match it. Share a proof or replay ZIP and a GitHub source link with the finished result. Website publication is optional.",
-      "why": "Readers can inspect the evidence for the result as a whole. Drafting requires no separate registration of individual numbers.",
-      "check": {
-        "battery": "marks (pointed numbers re-read)"
+        "how": "the release names its replay command and its GitHub revision; run the replay and read its exit status"
       },
       "status": "changed",
-      "origin": "Research workflow, December 2026",
-      "reviewed": "2026-12-14"
+      "origin": "2.0: the operator's rule of 17 December 2026 (no batteries per page build, no pinned page data, evidence on GitHub, Zenodo or in the paper)",
+      "reviewed": "2026-12-17"
     },
     {
       "id": "I8",
@@ -167,9 +149,9 @@
       "check": {
         "how": "commit ancestry: the pre-registration's commit precedes the record's; an amendment carries its writing time"
       },
-      "status": "changed",
+      "status": "kept",
       "origin": "CLAUDE.md 1.x rule 6 (was: before a run)",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "I9",
@@ -180,9 +162,9 @@
       "check": {
         "how": "each record's --check replays its controls; a control that does not fire is exit 1 by the gate convention"
       },
-      "status": "changed",
+      "status": "kept",
       "origin": "CLAUDE.md 1.x rule 11 (now names what a miss does)",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "I10",
@@ -193,9 +175,9 @@
       "check": {
         "how": "the pod script of a replay lane: pinned commit, no credential in the environment, the pod deleted afterwards"
       },
-      "status": "changed",
+      "status": "kept",
       "origin": "CLAUDE.md 1.x rule 12 (the two texts contradicted each other)",
-      "reviewed": "2026-12-10"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "I11",
@@ -208,7 +190,7 @@
       },
       "status": "kept",
       "origin": "CLAUDE.md 1.x rule 8",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "I12",
@@ -221,20 +203,7 @@
       },
       "status": "kept",
       "origin": "CLAUDE.md 1.x rules 1 and 3",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "I13",
-      "tier": "INVARIANT",
-      "name": "gates measure facts",
-      "rule": "A gate measures a fact: exit 0 it holds, 1 a fact failed and the build stops, 3 a page measure moved and is a report, 77 an outside input is absent and the check is skipped; a check that refuses a direction is removed.",
-      "why": "One red light mixed real faults with taste and trained everyone to accept red.",
-      "check": {
-        "tool": "tools/lib/verdict.js"
-      },
-      "status": "kept",
-      "origin": "CLAUDE.md 1.x rule 7; the operator's decision of 2 Dec 2026",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "R1",
@@ -247,20 +216,20 @@
       },
       "status": "kept",
       "origin": "CLAUDE.md 1.x rule 9",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "R2",
       "tier": "RESERVED",
       "name": "the public surface",
-      "rule": "A new public page, a new element on the home page or /verify/, and a redesign of either need his word; records, tools and fixes go to main once the gates are green.",
-      "why": "Pushing a record and releasing a page are different acts; only the first is delegated.",
+      "rule": "A new public page, a new element on the home page or /verify/, and a redesign of either need his word; records, tools and fixes go to main once the checks that bear on them pass.",
+      "why": "The public surface speaks for him; a fix should not wait on a full battery run that no longer gates anything.",
       "check": {
-        "how": "gates green before the push; his word quoted in HANDOFF.md for a release"
+        "how": "run the checks that bear on the change; his word, in the session, for a new page or a redesign"
       },
       "status": "changed",
-      "origin": "CLAUDE.md 1.x rule 8 (push and release are now separate)",
-      "reviewed": "2026-12-08"
+      "origin": "2.0: the operator's rule of 17 December 2026 (no batteries per page build, no pinned page data, evidence on GitHub, Zenodo or in the paper)",
+      "reviewed": "2026-12-17"
     },
     {
       "id": "R3",
@@ -273,7 +242,7 @@
       },
       "status": "kept",
       "origin": "CLAUDE.md 1.x rule 8",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "R4",
@@ -286,7 +255,7 @@
       },
       "status": "kept",
       "origin": "CLAUDE.md 1.x rule 10",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "R5",
@@ -299,7 +268,7 @@
       },
       "status": "kept",
       "origin": "session memory: the private list",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "R6",
@@ -310,9 +279,9 @@
       "check": {
         "how": "corpus/recognition.json and corpus/external-reruns.json hold only agreed names"
       },
-      "status": "changed",
+      "status": "kept",
       "origin": "session guide: outreach and voice (was: one model never named)",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "R7",
@@ -325,7 +294,7 @@
       },
       "status": "kept",
       "origin": "HANDOFF.md; session guide: pages and design",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "R8",
@@ -338,7 +307,7 @@
       },
       "status": "kept",
       "origin": "session guide: outreach and voice",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "R9",
@@ -351,7 +320,7 @@
       },
       "status": "kept",
       "origin": "CLAUDE.md 1.x rule 4",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "R10",
@@ -364,150 +333,59 @@
       },
       "status": "kept",
       "origin": "CLAUDE.md, decision D1",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "D1",
-      "tier": "DEFAULT",
-      "name": "scout first",
-      "rule": "Scout before building and write the row in corpus/targets.json, also when the verdict is OPEN.",
-      "why": "The cheapest hour of a lane is the one that finds the target already closed.",
-      "check": {
-        "tool": "tools/targets.js"
-      },
-      "status": "kept",
-      "origin": "CLAUDE.md 1.x rule 11",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "D2",
       "tier": "DEFAULT",
-      "name": "calibrate",
-      "rule": "A new instrument reproduces a known answer before it decides anything new.",
-      "why": "An instrument that has never been right about something known cannot be trusted about something unknown.",
+      "name": "calibrate and recheck",
+      "rule": "A new instrument reproduces a known answer before it decides anything new, and a decision rests on two implementations that share no decision code: two kernels for a formal proof, the certifier and an independent recheck for a search hit.",
+      "why": "An uncalibrated instrument and a single implementation can both be wrong in ways nothing else would show.",
       "check": {
-        "how": "the record names its calibration and the value reproduced"
-      },
-      "status": "kept",
-      "origin": "CLAUDE.md 1.x rule 11",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "D3",
-      "tier": "DEFAULT",
-      "name": "two implementations",
-      "rule": "A decision rests on two implementations that share no decision code, the second written from the pre-registration and the source alone; for a formal proof the pair is two kernels, for a search hit the certifier and an independent recheck.",
-      "why": "A second run of the same code repeats the same mistake; what the second implementation must be depends on the route.",
-      "check": {
-        "how": "the record lists both, their inputs and what each was allowed to read"
+        "how": "the record names the known answer reproduced and both implementations"
       },
       "status": "changed",
-      "origin": "the framework page (was: two deciders on every route)",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "D4",
-      "tier": "DEFAULT",
-      "name": "one rule, one module",
-      "rule": "A rule used by two consumers lives in ONE module: orchestration and record formatting are shared, decision code is not, and a shared decoder or statement translation is named in the record and challenged by a control.",
-      "why": "Two copies of a rule drift; one shared decoder can fool both deciders at once.",
-      "check": {
-        "how": "imports of the two deciders; the control planted on the shared part"
-      },
-      "status": "changed",
-      "origin": "CLAUDE.md 1.x rule 6 (now scoped against D3)",
-      "reviewed": "2026-12-08"
+      "origin": "2.0: the operator's rule of 17 December 2026 (no batteries per page build, no pinned page data, evidence on GitHub, Zenodo or in the paper)",
+      "reviewed": "2026-12-17"
     },
     {
       "id": "D5",
       "tier": "DEFAULT",
       "name": "the statement first",
-      "rule": "Pin the claimant's own words and state exactly what is decided before deciding it; a correct answer to a different statement is REFUSED for statement.",
-      "why": "The commonest failure of a machine proof is a faithful proof of the wrong sentence.",
+      "rule": "Pin the claimant's own words and state exactly what is decided before deciding it; a result that rests on an assumption H is recorded as H implies P, and a heuristic that cuts a search makes the result conditional.",
+      "why": "A correct answer to a different statement, or an assumption that disappears, turns a true verdict into a false claim.",
       "check": {
-        "how": "the record quotes the source bytes and span beside the decided statement"
+        "how": "the record quotes the source beside the decided statement and lists its assumptions and cuts"
       },
-      "status": "new",
-      "origin": "2.0 plan; the intake specification",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "D6",
-      "tier": "DEFAULT",
-      "name": "conditions are implications",
-      "rule": "A result that depends on an assumption H is recorded as the implication H implies P; the unconditional P keeps its own row and its own verdict.",
-      "why": "A missing checker or a failed control must not come back later dressed as an assumption.",
-      "check": {
-        "how": "a conditional record carries two rows"
-      },
-      "status": "new",
-      "origin": "2.0 plan",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "D7",
-      "tier": "DEFAULT",
-      "name": "heuristics and reductions",
-      "rule": "A heuristic that only orders a complete search leaves the verdict plain; one that cuts the search makes the result conditional or best known to this search; a reduction comes with a checked proof that it is one, or it is a heuristic.",
-      "why": "The record has to say whether a shortcut found the evidence or the conclusion depends on it.",
-      "check": {
-        "how": "two fields in the record: heuristics used to find the evidence, assumptions the conclusion needs"
-      },
-      "status": "new",
-      "origin": "the framework page, 8 Dec 2026",
-      "reviewed": "2026-12-08"
+      "status": "changed",
+      "origin": "2.0: the operator's rule of 17 December 2026 (no batteries per page build, no pinned page data, evidence on GitHub, Zenodo or in the paper)",
+      "reviewed": "2026-12-17"
     },
     {
       "id": "D8",
       "tier": "DEFAULT",
       "name": "keep the denominators",
-      "rule": "Keep every attempt, reject, duplicate and zero-yield run; a retry is a new attempt and nothing is overwritten.",
-      "why": "A yield means nothing once the failures are gone.",
+      "rule": "Keep every attempt, reject, duplicate and zero-yield run, and overwrite nothing; the verdict of a run is its exit status, read from the exit line, never a grep of its log.",
+      "why": "A rate without its denominator, or a verdict read from a log, overstates what happened.",
       "check": {
-        "how": "the run folder holds one receipt per attempt"
+        "how": "the run folder holds one receipt per attempt; print the exit line"
       },
-      "status": "new",
-      "origin": "2.0 plan; the funnel",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "D9",
-      "tier": "DEFAULT",
-      "name": "read the clock",
-      "rule": "Read date -u in the same command that writes a time into a record.",
-      "why": "Remembered times were wrong by hours.",
-      "check": {
-        "how": "the writer takes the time from the system, not from an argument typed by hand"
-      },
-      "status": "kept",
-      "origin": "CLAUDE.md 1.x rule 6",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "D10",
-      "tier": "DEFAULT",
-      "name": "the exit status is the verdict",
-      "rule": "The verdict of a build or a battery is its exit status, read from the exit line, never a grep of its log.",
-      "why": "A grep for FAIL matched nothing on a build that had refused at line one, and a false green went into a commit.",
-      "check": {
-        "how": "print the exit line and the first and last lines of the log"
-      },
-      "status": "kept",
-      "origin": "session guide: build and gates",
-      "reviewed": "2026-12-08"
+      "status": "changed",
+      "origin": "2.0: the operator's rule of 17 December 2026 (no batteries per page build, no pinned page data, evidence on GitHub, Zenodo or in the paper)",
+      "reviewed": "2026-12-17"
     },
     {
       "id": "D11",
       "tier": "DEFAULT",
       "name": "gaps first",
-      "rule": "A write-up of an audit leads with what was not checked: the premises, the limits and every step that rests on one source.",
-      "why": "The reader's first question is what the result does not cover.",
+      "rule": "A write-up leads with what was not checked: the premises, the limits and every step that rests on one source; a claim from an agent or another model is checked against its source before anything rests on it.",
+      "why": "A reader needs the limits before the result, and an agent's report is a claim, not a check.",
       "check": {
-        "how": "by reading"
+        "how": "by reading; the check of an agent claim is named where the claim is used"
       },
-      "status": "kept",
-      "origin": "session guide: certification method",
-      "reviewed": "2026-12-08"
+      "status": "changed",
+      "origin": "2.0: the operator's rule of 17 December 2026 (no batteries per page build, no pinned page data, evidence on GitHub, Zenodo or in the paper)",
+      "reviewed": "2026-12-17"
     },
     {
       "id": "D12",
@@ -520,33 +398,7 @@
       },
       "status": "kept",
       "origin": "CLAUDE.md 1.x, the app doctrine",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "D13",
-      "tier": "DEFAULT",
-      "name": "agents are checked",
-      "rule": "A claim from an agent or another model is checked against its source before anything rests on it; a brief that leaves the machine carries copies of its inputs, relative paths and no private name.",
-      "why": "An agent's mistake comes back in the same confident voice as its finding.",
-      "check": {
-        "how": "the check is named where the claim is used"
-      },
-      "status": "kept",
-      "origin": "session guide: pods, agents and the Mac",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "D14",
-      "tier": "DEFAULT",
-      "name": "current public handoff",
-      "rule": "Keep HANDOFF.md short. Update it when a public result, its limits or the next decision changes. Keep detailed work logs with the experiment.",
-      "why": "A concise handoff lets readers find current evidence without treating an old queue as active work.",
-      "check": {
-        "how": "Compare the entries with the current public results and link any archived decisions."
-      },
-      "status": "changed",
-      "origin": "CLAUDE.md 1.x",
-      "reviewed": "2026-12-14"
+      "reviewed": "2026-12-17"
     },
     {
       "id": "D15",
@@ -557,90 +409,68 @@
       "check": {
         "how": "Compare the result with the original question and state which approaches remain untested."
       },
-      "status": "new",
+      "status": "kept",
       "origin": "Research workflow, December 2026",
-      "reviewed": "2026-12-14"
-    },
-    {
-      "id": "H1",
-      "tier": "HOUSE",
-      "name": "born from the template",
-      "rule": "Every page is born from the template (design tokens, components, template); never import built pages or CSS from elsewhere.",
-      "why": "One visual language, and no bytes of unknown origin on the site.",
-      "check": {
-        "battery": "wiring"
-      },
-      "status": "kept",
-      "origin": "CLAUDE.md 1.x rule 5",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "H2",
-      "tier": "HOUSE",
-      "name": "product words on the surface",
-      "rule": "Product words on the surface, the verdict and its witness one click down; NEEDS DATA is the product word for REFUSED for missing data.",
-      "why": "A reader needs the answer first and the proof within reach.",
-      "check": {
-        "how": "by reading the page"
-      },
-      "status": "changed",
-      "origin": "the app doctrine (NEEDS DATA was a fourth verdict)",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "H3",
-      "tier": "HOUSE",
-      "name": "standing is visible",
-      "rule": "Simulations are labelled; predicted and decided never share a colour or a typeface; severity is never colour alone.",
-      "why": "A reader must never take a forecast for a decision.",
-      "check": {
-        "how": "by reading the page"
-      },
-      "status": "kept",
-      "origin": "the app doctrine",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "H4",
-      "tier": "HOUSE",
-      "name": "ink is read, not chosen",
-      "rule": "A mark's ink comes from the standing of its data: solid decided, dashed computed or quoted, dotted chosen; one red; no new colour, dash or figure type without the operator's approval.",
-      "why": "The grammar is what lets a reader trust a figure without reading its caption.",
-      "check": {
-        "tool": "tools/check-grammar.js"
-      },
-      "status": "kept",
-      "origin": "design/WARRANT.md",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "H5",
-      "tier": "HOUSE",
-      "name": "voice",
-      "rule": "First person, dates instead of adjectives, AI help disclosed in the sentence that says who did the work; never first or most; never a replication of anyone; every credit owed is given by name.",
-      "why": "The lab's standing rests on saying exactly what was done and by whom.",
-      "check": {
-        "how": "by reading the text before it is approved"
-      },
-      "status": "kept",
-      "origin": "session guide: outreach and voice",
-      "reviewed": "2026-12-08"
-    },
-    {
-      "id": "H6",
-      "tier": "HOUSE",
-      "name": "plain pages",
-      "rule": "New pages are in English; a report leads with figures, keeps its limits and amendments on the page, and prints no commit hash.",
-      "why": "A page is for a reader who has five minutes.",
-      "check": {
-        "tool": "tools/check-copy.js"
-      },
-      "status": "kept",
-      "origin": "session guide: pages and design",
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-17"
     }
   ],
   "changed": [
+    {
+      "ids": [
+        "I4"
+      ],
+      "was": "Every input of a record is pinned by sha256 with its source; a copy from another repository enters only through a LIFT manifest and is never edited by hand.",
+      "now": "Every input a verdict rests on is named by path and sha256 with its source, and the bytes a released verdict rests on are never edited in place: a change is a new file or a new version.",
+      "why": "The operator's rule of 17 December 2026 and his pick 'Keep truth, cut process': keep what makes a verdict true or protects people; drop the process around it."
+    },
+    {
+      "ids": [
+        "I5"
+      ],
+      "was": "A record has a writer whose --check re-derives it from the pinned inputs, a row in tools/batteries.js and a row in tools/certs-shelf.js.",
+      "now": "A verdict is released with its evidence: a replay script or ZIP that re-derives it and exits non-zero on a mismatch, the GitHub revision, and the Zenodo record or paper where one exists. Pages carry no pinned data; builds run no battery.",
+      "why": "The operator's rule of 17 December 2026 and his pick 'Keep truth, cut process': keep what makes a verdict true or protects people; drop the process around it."
+    },
+    {
+      "ids": [
+        "R2"
+      ],
+      "was": "A new public page, a new element on the home page or /verify/, and a redesign of either need his word; records, tools and fixes go to main once the gates are green.",
+      "now": "A new public page, a new element on the home page or /verify/, and a redesign of either need his word; records, tools and fixes go to main once the checks that bear on them pass.",
+      "why": "The operator's rule of 17 December 2026 and his pick 'Keep truth, cut process': keep what makes a verdict true or protects people; drop the process around it."
+    },
+    {
+      "ids": [
+        "D2"
+      ],
+      "was": "A new instrument reproduces a known answer before it decides anything new.",
+      "now": "A new instrument reproduces a known answer before it decides anything new, and a decision rests on two implementations that share no decision code: two kernels for a formal proof, the certifier and an independent recheck for a search hit.",
+      "why": "The operator's rule of 17 December 2026 and his pick 'Keep truth, cut process': keep what makes a verdict true or protects people; drop the process around it."
+    },
+    {
+      "ids": [
+        "D5"
+      ],
+      "was": "Pin the claimant's own words and state exactly what is decided before deciding it; a correct answer to a different statement is REFUSED for statement.",
+      "now": "Pin the claimant's own words and state exactly what is decided before deciding it; a result that rests on an assumption H is recorded as H implies P, and a heuristic that cuts a search makes the result conditional.",
+      "why": "The operator's rule of 17 December 2026 and his pick 'Keep truth, cut process': keep what makes a verdict true or protects people; drop the process around it."
+    },
+    {
+      "ids": [
+        "D8"
+      ],
+      "was": "Keep every attempt, reject, duplicate and zero-yield run; a retry is a new attempt and nothing is overwritten.",
+      "now": "Keep every attempt, reject, duplicate and zero-yield run, and overwrite nothing; the verdict of a run is its exit status, read from the exit line, never a grep of its log.",
+      "why": "The operator's rule of 17 December 2026 and his pick 'Keep truth, cut process': keep what makes a verdict true or protects people; drop the process around it."
+    },
+    {
+      "ids": [
+        "D11"
+      ],
+      "was": "A write-up of an audit leads with what was not checked: the premises, the limits and every step that rests on one source.",
+      "now": "A write-up leads with what was not checked: the premises, the limits and every step that rests on one source; a claim from an agent or another model is checked against its source before anything rests on it.",
+      "why": "The operator's rule of 17 December 2026 and his pick 'Keep truth, cut process': keep what makes a verdict true or protects people; drop the process around it."
+    },
     {
       "ids": [
         "I10"
@@ -663,7 +493,7 @@
         "D4"
       ],
       "was": "Two deciders that share no code, on every route; and a rule used by two consumers lives in one module.",
-      "now": "Decision code is independent, orchestration is shared, a shared decoder is named and challenged; the second implementation depends on the route.",
+      "now": "Decision code is independent, orchestration is shared, a shared decoder is named and challenged; the second implementation depends on the route. [Retired in 2.0: D3, D4.]",
       "why": "The two sentences contradicted each other, and a kernel pair is not a clean-room pair."
     },
     {
@@ -680,7 +510,7 @@
         "H2"
       ],
       "was": "Apps add a fourth verdict, NEEDS DATA.",
-      "now": "Three verdicts; NEEDS DATA is the product word for REFUSED for missing data.",
+      "now": "Three verdicts; NEEDS DATA is the product word for REFUSED for missing data. [Retired in 2.0: H2.]",
       "why": "One vocabulary in the records, product words on the page."
     },
     {
@@ -688,7 +518,7 @@
         "D7"
       ],
       "was": "A record with a list of heuristics is conditional.",
-      "now": "Two fields: heuristics used to find the evidence, and assumptions the conclusion needs; only the second makes a result conditional.",
+      "now": "Two fields: heuristics used to find the evidence, and assumptions the conclusion needs; only the second makes a result conditional. [Retired in 2.0: D7.]",
       "why": "A witness found by a heuristic and checked exactly is plainly certified."
     },
     {
@@ -709,6 +539,96 @@
     }
   ],
   "retired": [
+    {
+      "was": "I6 · pinned bytes are not edited: Before editing a tool or a record, look for the sha256 of its bytes in certs/ and corpus/; a file a record pins is superseded by a new file, never changed.",
+      "where": "rules.json 1.6 (I6)",
+      "why": "Merged into I4: the bytes a released verdict rests on are never edited in place; tools and unreleased records change freely, with git history."
+    },
+    {
+      "was": "I7 · proofs accompany results: Write numbers directly in prose. Values explicitly tied to a record must match it. Share a proof or replay ZIP and a GitHub source link with the finished result. Website publication is optional.",
+      "where": "rules.json 1.6 (I7)",
+      "why": "Merged into I5: a verdict ships with its replay, its GitHub revision and its Zenodo record or paper; numbers in prose need no pin."
+    },
+    {
+      "was": "I13 · gates measure facts: A gate measures a fact: exit 0 it holds, 1 a fact failed and the build stops, 3 a page measure moved and is a report, 77 an outside input is absent and the check is skipped; a check that refuses a direction is removed.",
+      "where": "rules.json 1.6 (I13)",
+      "why": "No gate blocks a build any more; how a check reports its exit is a convention of the check tools (tools/lib/verdict.js), not a rule."
+    },
+    {
+      "was": "D1 · scout first: Scout before building and write the row in corpus/targets.json, also when the verdict is OPEN.",
+      "where": "rules.json 1.6 (D1)",
+      "why": "Paperwork: a scouting row in corpus/targets.json is no longer required before building."
+    },
+    {
+      "was": "D3 · two implementations: A decision rests on two implementations that share no decision code, the second written from the pre-registration and the source alone; for a formal proof the pair is two kernels, for a search hit the certifier and an independent recheck.",
+      "where": "rules.json 1.6 (D3)",
+      "why": "Merged into D2 (calibrate and recheck)."
+    },
+    {
+      "was": "D4 · one rule, one module: A rule used by two consumers lives in ONE module: orchestration and record formatting are shared, decision code is not, and a shared decoder or statement translation is named in the record and challenged by a control.",
+      "where": "rules.json 1.6 (D4)",
+      "why": "An engineering preference, not a condition of a true verdict; D2 already keeps the two deciders apart."
+    },
+    {
+      "was": "D6 · conditions are implications: A result that depends on an assumption H is recorded as the implication H implies P; the unconditional P keeps its own row and its own verdict.",
+      "where": "rules.json 1.6 (D6)",
+      "why": "Merged into D5 (the statement first)."
+    },
+    {
+      "was": "D7 · heuristics and reductions: A heuristic that only orders a complete search leaves the verdict plain; one that cuts the search makes the result conditional or best known to this search; a reduction comes with a checked proof that it is one, or it is a heuristic.",
+      "where": "rules.json 1.6 (D7)",
+      "why": "Merged into D5 (the statement first)."
+    },
+    {
+      "was": "D9 · read the clock: Read date -u in the same command that writes a time into a record.",
+      "where": "rules.json 1.6 (D9)",
+      "why": "Paperwork: the clock rule for record writers."
+    },
+    {
+      "was": "D10 · the exit status is the verdict: The verdict of a build or a battery is its exit status, read from the exit line, never a grep of its log.",
+      "where": "rules.json 1.6 (D10)",
+      "why": "Merged into D8 (keep the denominators)."
+    },
+    {
+      "was": "D13 · agents are checked: A claim from an agent or another model is checked against its source before anything rests on it; a brief that leaves the machine carries copies of its inputs, relative paths and no private name.",
+      "where": "rules.json 1.6 (D13)",
+      "why": "Merged into D11 (gaps first)."
+    },
+    {
+      "was": "D14 · current public handoff: Keep HANDOFF.md short. Update it when a public result, its limits or the next decision changes. Keep detailed work logs with the experiment.",
+      "where": "rules.json 1.6 (D14)",
+      "why": "Paperwork: AGENTS.md already says to keep the handoff short and update it when a decision changes."
+    },
+    {
+      "was": "H1 · born from the template: Every page is born from the template (design tokens, components, template); never import built pages or CSS from elsewhere.",
+      "where": "rules.json 1.6 (H1)",
+      "why": "House style is advice since 2.0 (see how)."
+    },
+    {
+      "was": "H2 · product words on the surface: Product words on the surface, the verdict and its witness one click down; NEEDS DATA is the product word for REFUSED for missing data.",
+      "where": "rules.json 1.6 (H2)",
+      "why": "House style is advice since 2.0 (see how)."
+    },
+    {
+      "was": "H3 · standing is visible: Simulations are labelled; predicted and decided never share a colour or a typeface; severity is never colour alone.",
+      "where": "rules.json 1.6 (H3)",
+      "why": "House style is advice since 2.0 (see how)."
+    },
+    {
+      "was": "H4 · ink is read, not chosen: A mark's ink comes from the standing of its data: solid decided, dashed computed or quoted, dotted chosen; one red; no new colour, dash or figure type without the operator's approval.",
+      "where": "rules.json 1.6 (H4)",
+      "why": "House style is advice since 2.0 (see how); a new colour or figure type no longer needs an approval."
+    },
+    {
+      "was": "H5 · voice: First person, dates instead of adjectives, AI help disclosed in the sentence that says who did the work; never first or most; never a replication of anyone; every credit owed is given by name.",
+      "where": "rules.json 1.6 (H5)",
+      "why": "House style is advice since 2.0 (see how)."
+    },
+    {
+      "was": "H6 · plain pages: New pages are in English; a report leads with figures, keeps its limits and amendments on the page, and prints no commit hash.",
+      "where": "rules.json 1.6 (H6)",
+      "why": "House style is advice since 2.0 (see how)."
+    },
     {
       "was": "Page-quality checks (layout and render ratchets, style, the dash census, vocabulary, the home brief) block the build.",
       "where": "check tools, the 1.x guides",

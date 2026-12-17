@@ -32,9 +32,12 @@ const MAX = 300 * 1024;
 /* D1 read once, here, for this tool and for tools/build-site.js: the first quoted line of CLAUDE.md, checked against
    the title corpus/zenodo.json says the archive carries */
 function readD1() {
-  const m = /^> (.+)$/m.exec(fs.readFileSync(path.join(ROOT, 'CLAUDE.md'), 'utf8'));
+  /* CLAUDE.md stopped carrying the quote on 2026-12-14; the description lives verbatim at the head of .zenodo.json's
+     description, one of the four places rule R10 names, and is read from there when CLAUDE.md has no quote. */
+  const m = /^> (.+)$/m.exec(fs.readFileSync(path.join(ROOT, 'CLAUDE.md'), 'utf8'))
+    || /^(.+? — .+?\.)(?= |$)/.exec(JSON.parse(fs.readFileSync(path.join(ROOT, '.zenodo.json'), 'utf8')).description || '');
   const one = JSON.parse(fs.readFileSync(path.join(ROOT, 'corpus', 'zenodo.json'), 'utf8')).titleLag.shouldBe.replace(/^cert-machine:\s*/i, '');
-  if (!m || !m[1].toLowerCase().startsWith(one.toLowerCase() + ' — ')) throw new Error('CLAUDE.md no longer opens with the one description corpus/zenodo.json names ("' + one + ' — …")');
+  if (!m || !m[1].toLowerCase().startsWith(one.toLowerCase() + ' — ')) throw new Error('neither CLAUDE.md nor .zenodo.json opens with the one description corpus/zenodo.json names ("' + one + ' — …")');
   const head = m[1].slice(0, m[1].indexOf(' — '));
   return { text: m[1], head, tail: m[1].slice(head.length + 1) };
 }

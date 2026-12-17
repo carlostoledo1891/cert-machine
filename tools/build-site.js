@@ -1372,8 +1372,8 @@ B.push(C.section({
   lab: 'the method', title: 'How a verdict is made',
   bodyRaw: C.p('A claim is read as a predicate over a declared box of inputs and decided in exact rational arithmetic or in '
       + 'outward-rounded interval arithmetic; the claimant’s program is never run in the trust path. A red control, a '
-      + 'deliberately wrong input, must be rejected before its check counts, and the control build refuses on any red '
-      + 'battery. The rerun kit gives the command that re-derives each record of the register (' + kitRederive + ' of ' + kitN
+      + 'deliberately wrong input, must be rejected before its check counts. Each result links its evidence: the code on '
+      + 'GitHub, the archive on Zenodo, the paper. The rerun kit gives the command that re-derives each record of the register (' + kitRederive + ' of ' + kitN
       + ' in one line, ' + kitVerifier + ' with a verifier in the standard library alone).')
     + C.plainList([
       { raw: '<a href="machine/index.html">How a claim becomes a certificate</a> — the machine, its batteries and its errata' },
@@ -2038,7 +2038,7 @@ const methodBody = [
       { b: 'Screens prune, never admit.', text: 'Floating point decides only what is worth certifying; a certifier is the only authority, and a screen that loses a planted known answer refuses the run.' },
       { b: 'Red controls must fire.', text: 'A red control is a deliberately wrong variant of a test that must be rejected; a battery whose red controls do not all fire fails, whatever its other checks say.' },
       { b: 'Calibrate before you decide.', text: 'A new machine, arithmetic or kernel decides nothing until it has reproduced a decision already made by an old one; a pre-registration states what a paid run will measure and at what cost it stops.' },
-      { b: 'Pin the bytes.', text: 'Every claim is decided against a byte sequence named by path and SHA-256 and re-hashed at decision time; a page refuses to build when a pinned input, a verifier version or a battery has changed under it.' },
+      { b: 'Pin the bytes.', text: 'Every claim is decided against a byte sequence named by path and SHA-256 and re-hashed at decision time; the result links those bytes and the code that decided them, on GitHub, on Zenodo or in the paper.' },
       { b: 'Independence from the claimant.', text: 'The decision is re-derived from the published statement and bytes. The precise form is that the system shares no code with the claimant: two of its own instruments reuse its own code across a producer–checker line, and the paper says which.' },
       { b: 'Second implementations.', text: 'Where a verdict is the product, a second program written from the specification in another language and arithmetic re-derives it. These are same-author checks and are counted apart from re-derivations by other parties.' },
       { b: 'Records re-run.', text: 'A record is re-derived, not believed: in the reader’s browser by the bytes that wrote it, and by the rerun kit from the standard library alone.' },
@@ -2053,9 +2053,9 @@ const methodBody = [
       { b: 'Verdict.', text: 'One of three words — CERTIFIED, REFUTED, REFUSED — each with its witness; the register’s composed words (PARTIAL, NEEDS DATA, MIXED, REPAIRED) say what they are made of.' },
       { b: 'Witness.', text: 'The object that justifies a verdict: a certificate, a falsifying point or equation, the two points of a split refusal.' },
       { b: 'Red control.', text: 'A deliberately wrong input that a check must reject before the check counts.' },
-      { b: 'Battery.', text: 'A program of checks with its red controls that exits non-zero when any fails; the control build runs every battery and refuses on a red one.' },
+      { b: 'Battery.', text: 'A program of checks with its red controls that exits non-zero when any fails; anyone can run them all from the public repository with make test.' },
       { b: 'Register.', text: 'The public ledger of published claims decided here, one row per claim, each derived from a record.' },
-      { b: 'Pinned bytes.', text: 'A file named by path and SHA-256 at decision time; a changed digest refuses the page that cites it.' },
+      { b: 'Pinned bytes.', text: 'A file named by path and SHA-256 at decision time; anyone can re-hash it against the published record.' },
       { b: 'Refusal.', text: 'A verdict, not an absence of one: the instrument did not reach a decision, and says why. NEEDS DATA is the refusal whose cause lies with the claimant.' },
       { b: 'Independent.', text: 'From the claimant: no code shared with the party whose claim is decided, and every certificate re-runnable with no engine present.' },
       /* the house grammar's two axes, defined here once because this page says every term used on the site is (WARRANT v2

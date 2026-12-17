@@ -7,7 +7,12 @@
    make page R=pu SYNC=1        build pu, then synchronize and check
    make page R=pu ALL=1         build pu, then synchronize and check all pages
 
-   A NEW PAGE fails the gates until its baselines are accepted, in this order and with every page present:
+   NO GATES BY DEFAULT (2026-12-17, on the operator's word: page builds run no batteries and pages need no pinned
+   data; evidence is a GitHub link, Zenodo or a PDF). A sync runs the site build and the link and redirect check only.
+   CHECK=1 runs the old page gates as well (copy census, style, marks, the one-page Chrome checks, render, the ruler).
+     make page SYNC=1           build the site, check links and redirects
+     make page SYNC=1 CHECK=1   the same, plus the page gates below
+   WITH CHECK=1, a new page fails the gates until its baselines are accepted, in this order and with every page present:
    node tools/check-measure.js --accept, check-render.js --accept, check-style.js --accept.
 
    ONLY WHAT CHANGED (2026-10-28). Render and the ruler drove all ~134 pages in Chrome on every loop, ~4 minutes to check
@@ -91,6 +96,11 @@ if (builders.length && process.env.SYNC !== '1' && process.env.ALL !== '1') {
   process.exit(0);
 }
 step('sync site/', 'tools/build-site.js', [], 1);
+step('links and redirects', 'tools/check-links.js', [], 1);
+if (process.env.CHECK !== '1' && process.env.ALL !== '1') {
+  console.log('make page: ' + (names.length ? names.join(' ') : 'sync only') + ' — green in ' + secs(t0) + '; page gates not run (CHECK=1 runs them)');
+  process.exit(0);
+}
 step('copy census', 'tools/check-copy.js', [], 1);
 step('style', 'tools/check-style.js', [], 1);
 step('marks (pointed numbers re-read)', 'tools/check-marks.js', [], 1);

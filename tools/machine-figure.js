@@ -101,9 +101,9 @@ function machineFlow(ledger, { gates }) {
   const H = gY + rH + 20;
 
   const gatesNode = {
-    k: 'THE GATES', v: gates.green + '/' + gates.ran + ' batteries',
+    k: 'THE GATES', v: gates && gates.ran ? gates.green + '/' + gates.ran + ' batteries' : 'make test',
     t: 'the gates — batteries and red controls',
-    d: 'Every battery is executed at every control build, never remembered: ' + gates.green + '/' + gates.ran + ' green at this ledger\'s build. Red controls are deliberate forgeries the instruments must catch — a control that cannot fire is decoration. Every real bug this project has shipped and then found is catalogued with what caught it at /reports/methods-note.html: most by a control, a calibration, an impossible number or a byte pin, and the rest by an adversarial read of the code, counted apart.'
+    d: (gates && gates.ran ? 'Every battery was executed at this build, never remembered: ' + gates.green + '/' + gates.ran + ' green. ' : 'The batteries run on demand from the public repository (make test), not at every page build; each result links its evidence on GitHub, Zenodo or in the paper. ') + 'Red controls are deliberate forgeries the instruments must catch — a control that cannot fire is decoration. Every real bug this project has shipped and then found is catalogued with what caught it at /reports/methods-note.html: most by a control, a calibration, an impossible number or a byte pin, and the rest by an adversarial read of the code, counted apart.'
   };
 
   const selfNode = {

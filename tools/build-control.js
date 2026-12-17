@@ -5,7 +5,7 @@
    Sources: ledger.json (the engine's output), instruments/trigmin/envelope.js,
    PROVENANCE.json, the batteries (run, not remembered), git.
 
-   usage: node tools/build-control.js [--no-batteries] */
+   usage: node tools/build-control.js [--batteries] */
 'use strict';
 
 const fs = require('fs');
@@ -15,7 +15,9 @@ const cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const C = require(path.join(ROOT, 'design', 'components.js'));
 const TPL = require(path.join(ROOT, 'design', 'template.js'));
-const runBatteries = !process.argv.includes('--no-batteries');
+/* NO BATTERIES BY DEFAULT (2026-12-17, the operator's word): the page is rebuilt from the records alone, and
+   `make control BATTERIES=1` (or --batteries) runs every battery and refuses on a red one, as it always did. */
+const runBatteries = process.argv.includes('--batteries') && !process.argv.includes('--no-batteries');
 /* the shelf module needs three counts that are themselves read off records;
    they are computed here rather than typed, the same as everywhere else */
 const CERTCOUNTS = (() => {
@@ -118,7 +120,7 @@ B.push(C.header({
   deck: 'Independent exact certification of machine-generated mathematics — exact arithmetic, no code shared '
     + 'with the claimant, refusal as a verdict. This page is the whole of it: what the machine is, what was '
     + 'built to make it true, and the live record underneath. Every number below was read off a record when '
-    + 'this page was built, and every battery it reports green was executed during that build.'
+    + 'this page was built' + (runBatteries ? ', and every battery it reports green was executed during that build.' : '. Each result links its evidence: the code on <a href="https://github.com/carlostoledo1891/cert-machine">GitHub</a>, the archives on <a href="https://doi.org/10.5281/zenodo.22225860">Zenodo</a>, the <a href="/papers/">papers</a>.')
 }));
 
 /* R1: the page must decompose what it counts, so the subtraction a reviewer
@@ -139,8 +141,7 @@ B.push(C.stats([
   { k: 'objects generated', v: commas(T.generated || 0), n: 'Across ' + ledger.families.length + ' families, one engine.' },
   { k: 'certified exactly', v: commas(T.certified || 0), role: 'held', n: 'Interval enclosures and exact rational decisions — no digit matching.' },
   { k: 'closed forms refuted', v: commas(refutedAll), n: decompose + ' A refutation here is proved, not unlikely.' },
-  { k: 'batteries green', v: green + ' / ' + ran, role: 'held', n: 'Executed during this build; every red control must fire.' }
-]));
+].concat(runBatteries ? [{ k: 'batteries green', v: green + ' / ' + ran, role: 'held', n: 'Executed during this build; every red control must fire.' }] : [])));
 
 const externalReruns = JSON.parse(fs.readFileSync(path.join(ROOT, 'corpus', 'external-reruns.json'), 'utf8'));
 B.push(C.scope('Published, not peer-reviewed. Every claim below is rerunnable from the public repository (the kit is '
@@ -160,9 +161,9 @@ B.push(C.section({
       + 'rules do all the work — the first is the one everything else pays for — and each is a measurement '
       + 'rather than a promise.'),
     C.pRaw('It is one system with two faces. The same certifiers feed <a href="../reports/">the reports</a> — '
-      + reportPages + ' pages, each re-deriving its record at build, refused by the gates below when a number moves — and '
+      + reportPages + ' pages, each generated from the records it cites and linking them — and '
       + '<a href="../instruments/">the instruments</a> — ' + instrCount.all + ' pages where the same arithmetic runs in the reader\'s '
-      + 'tab and every mark says what decided it; ' + instrCount.battery + ' of those run a battery in this build\'s test as well. '
+      + 'tab and every mark says what decided it; ' + instrCount.battery + ' of those also have a battery anyone can run with make test. '
       + 'Neither face illustrates the other; both are read off the records this page counts.'),
     C.plainList([
       { b: 'A fast check may only rule things out.',
@@ -183,8 +184,8 @@ B.push(C.section({
           + 'has no total.' },
       { b: 'Every run carries forgeries that must fail.',
         raw: 'Deliberate near-misses are planted before anything real is graded — including one wrong by a '
-          + 'billionth, invisible to any tolerance — and if one passes, the run aborts. ' + green + ' of ' + ran
-          + ' batteries were executed during this build, not remembered. Every genuine bug this project found '
+          + 'billionth, invisible to any tolerance — and if one passes, the run aborts. ' + (runBatteries ? green + ' of ' + ran
+          + ' batteries were executed during this build, not remembered. ' : 'The batteries run on demand from the public repository with make test. ') + 'Every genuine bug this project found '
           + 'before 2026-10-09 was caught that way; on 2026-10-09 an adversarial read of the certifier code found '
           + 'six more (§7, the erratum), and <a href="/reports/methods-note.html">the methods note</a> counts both kinds.' },
       { b: 'Independence is independence from the CLAIMANT.',
@@ -231,7 +232,7 @@ B.push(C.section({
       'Mercer\'s λ(3) and this lab\'s λ(4) closed forms re-derived before any λ(5) claim',
       '/reports/lambda5.html'],
     ['Forgeries as measured soundness',
-      '"The grader is sound" converted from an assertion into a number: planted near-misses that must fail, in every battery, on every build.',
+      '"The grader is sound" converted from an assertion into a number: planted near-misses that must fail, in every battery.',
       envsRec.forgeries.planted + ' planted in the environments, ' + envsRec.forgeries.leaked + ' leaked · ' + aiC.mutations + ' in the audit lanes, all rejected',
       '/reports/methods-note.html'],
     ['Certificates that detach',
@@ -239,7 +240,7 @@ B.push(C.section({
       '3 stdlib verifiers, no dependencies, ~1 second each',
       '/machine/log.html#certificates'],
     ['Pages born from records',
-      'No page here is written; every one is generated from the certificates it cites and re-derives its own numbers at build. A build that drifts refuses to ship.',
+      'No page here is written by hand; every one is generated from the certificates it cites and links them.',
       'this page, and every other',
       '/reports/'],
     ['One rule, one module',
@@ -467,7 +468,7 @@ if (ledger.conjectures.length) {
   ]);
   B.push(C.section({
     lab: '§8 · the instruments', title: 'What certifies, and whether it runs', wide: true,
-    bodyRaw: C.table({ cols: [{ h: 'battery' }, { h: 'covers' }, { h: 'this build' }], rows })
+    bodyRaw: C.table({ cols: [{ h: 'battery' }, { h: 'covers' }].concat(runBatteries ? [{ h: 'this build' }] : []), rows: runBatteries ? rows : rows.map((r) => r.slice(0, 2)) })
       + '<div class="col">' + C.pRaw('Lifted from the source lab: ' + C.m(prov.counts.files + ' files') + ', '
         + C.m(prov.counts.patched + ' patched') + ' on the way in, each patch declared. Drift now: ' + C.m(drift) + '. '
         + '<strong>The source lab (' + C.esc(require('path').basename(rj('LIFT.json').source_root)) + ') is read-only, permanently</strong> — read anything, '
@@ -504,9 +505,8 @@ if (ledger.conjectures.length) {
       + '</details></div>'
       + '<div class="col">' + C.pRaw('Three of these carry a <strong>detached verifier</strong> — standard library '
         + 'Python, nothing to install, zero code shared with the engine, and each one must refute a deliberately '
-        + 'forged value before it will exit green. The rest are gated by a battery instead: re-derived at every '
-        + 'build, with planted forgeries that must fire. A record with neither is not on this list, because the '
-        + 'build refuses when certs/ holds a file this table cannot describe.') + '</div>'
+        + 'forged value before it will exit green. The rest have a battery instead, with planted forgeries that must '
+        + 'fire; anyone can run it from the public repository with make test.') + '</div>'
   }));
 }
 
@@ -557,4 +557,4 @@ console.log('index.html written');
 console.log('  generated ' + commas(T.generated || 0) + ' · certified ' + commas(T.certified || 0)
   + ' · conjectures ' + (ledger.conjectures || []).length
   + ' · closed forms refuted ' + commas(T.closedFormRefuted || 0));
-console.log('  batteries ' + green + '/' + ran + ' · drift ' + drift);
+console.log('  batteries ' + (runBatteries ? green + '/' + ran : 'not run (BATTERIES=1 runs them)') + ' · drift ' + drift);

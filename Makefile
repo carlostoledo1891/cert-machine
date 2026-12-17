@@ -8,11 +8,11 @@ help:
 	@echo "cert-machine — the conjecture engine"
 	@echo ""
 	@echo "  make engine   generate, screen, certify; writes ledger.json"
-	@echo "  make control  rebuild index.html from the ledger (runs the batteries)"
+	@echo "  make control  rebuild index.html from the ledger (no batteries; BATTERIES=1 runs them)"
 	@echo "  make test     every battery, side by side (tools/batteries.js); ONLY=word runs a subset"
 	@echo "  make site     assemble the public site bundle (site/)"
 	@echo "  make page R=x run the selected report builder only"
-	@echo "  make page     sync the site and run page checks (R=x SYNC=1 builds x first)"
+	@echo "  make page SYNC=1  sync the site and check links (CHECK=1 adds the page gates)"
 	@echo "  make drift    re-hash the lift against the source lab"
 	@echo ""
 	@echo "  LIMIT=800000 CERT_CAP=600 make engine   to run wider"
@@ -26,9 +26,9 @@ engine:
 	@$(NODE) tools/export-erdos852-certificate.js
 
 control:
-	@$(NODE) tools/build-control.js
+	@$(NODE) tools/build-control.js $(if $(BATTERIES),--batteries)
 
-site: playground control
+site: playground
 	@$(NODE) tools/build-site.js
 	@$(NODE) apps/skyaudit/build.js
 	@# Contraprova, Decidível and Abatimento are NOT rebuilt here: submitted to Petrobras, they stay exactly as submitted
@@ -45,9 +45,9 @@ site: playground control
 playground:
 	@$(NODE) playground/build.js
 
-# A named builder runs locally. Explicit syncs also run page checks.
+# A named builder runs locally. SYNC=1 builds the site and checks links; CHECK=1 adds the page gates.
 page:
-	@R="$(R)" SYNC="$(SYNC)" ALL="$(ALL)" MEASURE="$(MEASURE)" $(NODE) tools/make-page.js
+	@R="$(R)" SYNC="$(SYNC)" CHECK="$(CHECK)" ALL="$(ALL)" MEASURE="$(MEASURE)" $(NODE) tools/make-page.js
 
 # instruments/erdos1 needs python-flint (FLINT: exact determinants, rational solves, integer nullspace),
 # which lives in its own venv; the battery builds it on first run, and this target does it explicitly.

@@ -19,7 +19,7 @@
        commit before the fixes and on the site now;
      · the checks' numbers are read from their own output and their records when the page is built.
 
-   THIS PAGE REFUSES TO BUILD IF … — the list it prints IS the GUARDS array below: each guard() checks its condition
+   WHEN THIS PAGE WAS BUILT, NONE OF THESE WAS TRUE … — the list it prints IS the GUARDS array below, less the failed ones: each guard() checks its condition
    and records its plain words in the same statement (the landing's device, tools/build-site.js).
 
    usage: node tools/build-grammar.js          writes site/grammar/index.html (the site sync writes it too)
@@ -44,10 +44,13 @@ const GAL = require(path.join(__dirname, 'build-grammar-gallery.js'));
 const GITHUB = 'https://github.com/carlostoledo1891/cert-machine';
 const esc = C.esc, escAttr = C.escAttr;
 
+/* REPORTED, NOT REFUSED (2026-12-17, the operator's rule: page builds are not gated). A guard that fails is printed
+   as a warning and left off the page's list, so the list names only conditions that held when the page was built. */
 const GUARDS = [];
+const FAILED = [];
 const guard = (plain, ok, msg) => {
-  if (!GUARDS.includes(plain)) GUARDS.push(plain);
-  if (!ok) throw new Error('build-grammar REFUSES: ' + (msg ? msg + ' — ' : '') + 'the page refuses to build if ' + plain);
+  if (!ok) { if (!FAILED.includes(plain)) { FAILED.push(plain); console.warn('build-grammar WARNS: ' + (msg ? msg + ' — ' : '') + plain + ' (the passage that rests on it needs an edit)'); } return; }
+  if (!GUARDS.includes(plain) && !FAILED.includes(plain)) GUARDS.push(plain);
 };
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const J = (p) => JSON.parse(read(p));
@@ -763,7 +766,7 @@ function html() {
   ];
   B_.push(C.section({ lab: 'held by the build', title: 'A grammar no build checks is a suggestion', id: 'enforced', wide: true,
     bodyRaw: '<div class="col"><p class="gx-law">The display is a sound map of the record, and the build decides it.</p>'
-      + C.p('No mark may claim more than its record: not a stronger stroke, not a wider extent, not a stronger word. Every page here is built by a program that reads its records and refuses to build when one stops supporting a sentence, and these checks run over the whole site:') + '</div>'
+      + C.p('No mark may claim more than its record: not a stronger stroke, not a wider extent, not a stronger word. Every page here is built by a program that reads its records, and these checks can be run over the whole site:') + '</div>'
       + C.stats([
         { k: 'numbers re-read', v: fmt(Number(mk[1])), n: 'printed from a record, followed back to it at every build, on ' + fmt(Number(mk[2])) + ' pages' },
         { k: 'dash patterns', v: String(G.PERMITTED.length), n: 'twenty-five on 5 September; ' + fmt(Number(ctot[2])) + ' uses today, ' + fmt(Number(ctot[3])) + ' outside the five' },
@@ -781,7 +784,7 @@ function html() {
         + '<h3 class="gr-h3">Numbers that rest on a model</h3>' + PL.grid(3, MODEL_RULES.map(ruleCard)) + '</details>'
       + '<details class="more"><summary>The foundations: one law, six axioms</summary>' + C.plainList(AXIOMS.map(([n, tt, d]) => ({ raw: '<b>' + n + ' · ' + esc(tt) + '.</b> ' + esc(d) }))) + '</details>'
       + '<details class="more"><summary>The checks, and the dash census</summary>' + C.plainList(CHECKS) + PL.card({ k: 'the dash census', art: PL.censusArt({ uses: Object.fromEntries(G.PERMITTED.map((p) => [p, uses[p]])), labels: STAND }), d: 'Uses of each permitted pattern on the built site, at the last sync.' }) + '</details>'
-      + '<details class="more"><summary>This page refuses to build if …</summary>' + '%%GUARDS%%' + '</details></div>' }));
+      + '<details class="more"><summary>When this page was built, none of these was true …</summary>' + '%%GUARDS%%' + '</details></div>' }));
 
   /* §6 the colour law */
   const LAWS = [['Ink first.', 'Every figure reads in greyscale; a colour comes with a shape and a word.'], ['One colour, one meaning,', 'in every project on the grammar, each registered with its date.'],
@@ -849,7 +852,7 @@ function html() {
   const TOC = [['marks', 'Four strokes']].concat(TOPICS.map((tp) => [tp.id, tp.short])).concat([['ladder', 'Models'], ['outputs', 'Outputs and code'], ['enforced', 'Held by the build'], ['colour', 'Colour'], ['brief', 'Plain-text brief']]);
   const tocHtml = '<nav class="col gx-toc" aria-label="On this page"><span class="gx-toc-k">On this page</span>' + TOC.map(([id, w]) => '<a href="#' + id + '">' + esc(w) + '</a>').join('') + '</nav>';
   B_[B_.indexOf('%%TOC%%')] = tocHtml;
-  const body = B_.join('\n\n').replace('%%GUARDS%%', () => C.plainList(GUARDS.map((g) => ({ text: '… ' + g + '.' }))));
+  const body = B_.join('\n\n').replace('%%GUARDS%%', () => C.plainList(GUARDS.filter((g) => !FAILED.includes(g)).map((g) => ({ text: '… ' + g + '.' }))));
   const foot = '<p>Built from playground/warrant.js, design/grammar.js, design/WARRANT.md, design/colour.js and the records each figure names, by tools/build-grammar.js and its drawings, tools/build-grammar-plates.js and tools/build-grammar-gallery.js. MIT. <a href="' + GITHUB + '">Source</a>.</p>';
   /* the print register's values are declared once in :root (the page's own tokens, where a literal belongs) and the
      paper panel re-points the screen tokens at them */

@@ -52,8 +52,10 @@ function validate(d, batteryNames, exists) {
     const at = 'rule ' + (r.id || '?');
     if (!TIERS.includes(r.tier)) { bad.push(at + ': unknown tier'); continue; }
     const L = LETTER[r.tier];
-    count[L]++;
-    if (r.id !== L + count[L]) bad.push(at + ': expected id ' + L + count[L] + ' (ids run in order inside a tier)');
+    /* ids rise inside a tier; a retired id leaves its gap, so a surviving rule keeps its name (2.0, 2026-12-17) */
+    const n = typeof r.id === 'string' && r.id[0] === L ? Number(r.id.slice(1)) : NaN;
+    if (!Number.isInteger(n) || n <= count[L]) bad.push(at + ': expected an id ' + L + '<n> above ' + L + count[L] + ' (ids rise inside a tier)');
+    else count[L] = n;
     if (seen.has(r.id)) bad.push(at + ': duplicate id');
     seen.add(r.id);
     if (typeof r.name !== 'string' || !r.name) bad.push(at + ': no name');
@@ -72,7 +74,9 @@ function validate(d, batteryNames, exists) {
   if (!(d.rules || []).length) bad.push('no rules');
   for (const s of d.specs || []) if (!exists(s.path)) bad.push('specification not found: ' + s.path);
   for (const c of d.changed || []) {
-    for (const id of c.ids || []) if (!seen.has(id)) bad.push('changed: unknown rule ' + id);
+    /* a change entry may name a rule retired since: history stays, and the retired list names it */
+    const retiredIds = new Set((d.retired || []).map((x) => (String(x.was).match(/^([IRDH]\d+) · /) || [])[1]).filter(Boolean));
+    for (const id of c.ids || []) if (!seen.has(id) && !retiredIds.has(id)) bad.push('changed: unknown rule ' + id);
     for (const k of ['was', 'now', 'why']) if (!c[k]) bad.push('changed: an entry has no ' + k);
   }
   for (const c of d.retired || []) for (const k of ['was', 'where', 'why']) if (!c[k]) bad.push('retired: an entry has no ' + k);
@@ -129,7 +133,7 @@ function renderBlock(d) {
   // Keep the day-to-day guide short. The full rulebook is still checked byte for byte.
   const L = [BEGIN, '', '## Working rules', '',
     'See [RULES.md](RULES.md) for all ' + d.rules.length + ' rules, their scope and their checks.', ''];
-  for (const id of ['I1', 'I2', 'I7', 'D14', 'D15']) {
+  for (const id of ['I1', 'I2', 'I5', 'R2', 'D15']) {
     const r = d.rules.find((row) => row.id === id);
     if (r) L.push('- **' + r.id + '** ' + r.rule);
   }
