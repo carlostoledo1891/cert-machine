@@ -435,9 +435,9 @@ const REPORTS = [
      the page is built from */
   { g: 'ai', f: 'close-the-table.html', k: 'RL environment · constant-weight codes',
     title: TITLES.entryFor('/reports/close-the-table.html').title,
-    desc: '46 tasks, each asking for a family of sets in which any two share at most one point, graded exactly. Finish tasks show part of a known maximum code and ask for the rest: with most of it shown Claude Opus 5.5 solves them, in a middle band it solves some runs, and on the five hardest settings no run has solved one, Claude Fable 5.2’s included.',
+    desc: 'RL tasks where frontier models fail: 46 exactly graded tasks that ask a model to finish a family of sets in which any two share at most one point. On the five hardest, both Claude models failed every run and GPT-6.3 Astra solved each one at the first try, mostly by finding a symmetry in the part it was shown.',
     n: (() => { const rows = (f) => fs.readFileSync(path.join(ROOT, 'corpus', 'close-the-table', 'results', f), 'utf8').trim().split('\n').length - 1;
-      return '46 tasks · ' + (rows('runs.csv') + rows('pod_runs.csv')) + ' graded runs · two Claude models so far'; })() },
+      return '46 tasks · ' + (rows('runs.csv') + rows('pod_runs.csv')) + ' graded runs · four models'; })() },
   /* the neuron page (the operator's word "build the neuron page … Send live when ready", 10 December): the card's words are
      read from the lane's second record, and the card refuses when the record no longer says what the card does */
   { g: 'ground', f: 'neuron-allen.html', k: 'neurons · a dendrite that computes XOR',
@@ -2314,7 +2314,7 @@ put('reports/overlap-replay.zip', fs.readFileSync(path.join(ROOT, 'corpus', 'ove
 for (const f of ['overlap-evidence.json', 'overlap-exhaustive.json']) put('reports/' + f, fs.readFileSync(path.join(ROOT, 'corpus', 'overlap', f)));
 put('reports/repair-record.pdf', fs.readFileSync(path.join(ROOT, 'reports/repair-record.pdf')));
 put('reports/repair-record-v1.zip', fs.readFileSync(path.join(ROOT, 'corpus/repair-record/release-v1.zip')));
-for (const f of ['close-the-table-2026-12-18.zip', 'close-the-table-2026-12-18.zip.sha256', 'close-the-table-2026-12-19.zip', 'close-the-table-2026-12-19.zip.sha256']) put('reports/' + f, fs.readFileSync(path.join(ROOT, 'corpus', f)));
+for (const f of ['close-the-table-2026-12-18.zip', 'close-the-table-2026-12-18.zip.sha256', 'close-the-table-2026-12-19.zip', 'close-the-table-2026-12-19.zip.sha256', 'close-the-table-2026-12-19b.zip', 'close-the-table-2026-12-19b.zip.sha256']) put('reports/' + f, fs.readFileSync(path.join(ROOT, 'corpus', f)));
 put('og-verify.png', fs.readFileSync(path.join(ROOT, 'design', 'assets', 'og-verify.png')));   /* /verify/'s share card: its hero chart, rendered 2026-10-31 (the operator: "a nice OG, very visually catching") */
 /* the reports' own share cards (tools/build-og-report.js, 2026-11-03: a shared report must not carry the landing's card) */
 for (const k of ['wsp', 'eth', 'eth-chain', 'verify-seal', 'z-in-q', 'erdos-488', 'heptagon', 'claims', 'lean-intake', 'prime-gaps-186', 'textbook-machine', 'textbook-machine-claims', 'percolation-critical', 'macmahon', 'prime-gap-premises', 'physics-key', 'physics-key-instrument', 'intmul', 'mfg-two-models', 'twelve-blocks', 'twelve-blocks-exact', 'blinking-light', 'alpoge-grh', 'r310', 'optconst-queue', 'vp-vnp', 'omega', 'delta3-hol4', 'grh-lean', 'yang-mills-statements', 'tesouro-conferido', 'qldpc-c447', 'qldpc-ibm-exact', 'repair-record', 'planted-intake', 'multiplier-conjecture', 'smooth-poincare', 'promislow-unit', 'petersen-ramsey', 'nielsen-semita-pnp', 'packings', 'a39', 'square', 'overlap', 'self-rewriting', 'neuron-allen']) { const f = path.join(ROOT, 'design', 'assets', 'og-' + k + '.png'); if (fs.existsSync(f)) put('og-' + k + '.png', fs.readFileSync(f)); }

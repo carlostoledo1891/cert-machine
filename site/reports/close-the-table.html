@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Close the Table: five tasks Claude Opus 5.5 failed in all 29 runs · Carlos Toledo</title>
-<meta name="description" content="Close the Table, an RL environment of 46 constant-weight-code tasks with an exact grader: Claude Opus 5.5 solves most build tasks, solves finish tasks in a middle band about as often as a plain exact search, and failed all 29 runs on the five hardest finish settings; Claude Fable 5.2 failed all 15 of its runs there.">
+<title>Close the Table: five tasks Claude failed 44 times; GPT-6.3 Astra solved each in one try · Carlos Toledo</title>
+<meta name="description" content="Close the Table, an RL environment of 46 exactly graded tasks: on the five hardest, Claude Opus 5.5 and Claude Fable 5.2 failed all 44 runs, GPT-6.3 Astra solved all five in one run each, mostly by finding a symmetry, and Gemini 4 Argon came within one set.">
 <meta name="author" content="Carlos Toledo">
 <meta name="theme-color" content="#0a0a0c">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://carlostoledo.co/reports/close-the-table.html">
 <meta property="og:url" content="https://carlostoledo.co/reports/close-the-table.html">
-<meta property="og:title" content="Close the Table: five tasks Claude Opus 5.5 failed in all 29 runs · Carlos Toledo">
-<meta property="og:description" content="Close the Table, an RL environment of 46 constant-weight-code tasks with an exact grader: Claude Opus 5.5 solves most build tasks, solves finish tasks in a middle band about as often as a plain exact search, and failed all 29 runs on the five hardest finish settings; Claude Fable 5.2 failed all 15 of its runs there.">
+<meta property="og:title" content="Close the Table: five tasks Claude failed 44 times; GPT-6.3 Astra solved each in one try · Carlos Toledo">
+<meta property="og:description" content="Close the Table, an RL environment of 46 exactly graded tasks: on the five hardest, Claude Opus 5.5 and Claude Fable 5.2 failed all 44 runs, GPT-6.3 Astra solved all five in one run each, mostly by finding a symmetry, and Gemini 4 Argon came within one set.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="cert-machine · Carlos Toledo">
 <meta property="og:image" content="https://carlostoledo.co/og-landing.png">
@@ -19,10 +19,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Independent exact certification of machine-generated mathematics — exact arithmetic, no code shared with the claimant, refusal as a verdict.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Close the Table: five tasks Claude Opus 5.5 failed in all 29 runs · Carlos Toledo">
-<meta name="twitter:description" content="Close the Table, an RL environment of 46 constant-weight-code tasks with an exact grader: Claude Opus 5.5 solves most build tasks, solves finish tasks in a middle band about as often as a plain exact search, and failed all 29 runs on the five hardest finish settings; Claude Fable 5.2 failed all 15 of its runs there.">
+<meta name="twitter:title" content="Close the Table: five tasks Claude failed 44 times; GPT-6.3 Astra solved each in one try · Carlos Toledo">
+<meta name="twitter:description" content="Close the Table, an RL environment of 46 exactly graded tasks: on the five hardest, Claude Opus 5.5 and Claude Fable 5.2 failed all 44 runs, GPT-6.3 Astra solved all five in one run each, mostly by finding a symmetry, and Gemini 4 Argon came within one set.">
 <meta name="twitter:image" content="https://carlostoledo.co/og-landing.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Close the Table: five tasks Claude Opus 5.5 failed in all 29 runs","description":"Close the Table, an RL environment of 46 constant-weight-code tasks with an exact grader: Claude Opus 5.5 solves most build tasks, solves finish tasks in a middle band about as often as a plain exact search, and failed all 29 runs on the five hardest finish settings; Claude Fable 5.2 failed all 15 of its runs there.","url":"https://carlostoledo.co/reports/close-the-table.html","image":"https://carlostoledo.co/og-landing.png","author":{"@type":"Person","name":"Carlos Toledo","url":"https://carlostoledo.co/about/","sameAs":["https://github.com/carlostoledo1891","https://github.com/carlostoledo1891/cert-machine"]},"isPartOf":{"@type":"WebSite","name":"cert-machine","url":"https://carlostoledo.co"},"isBasedOn":"https://github.com/carlostoledo1891/cert-machine"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Close the Table: five tasks Claude failed 44 times; GPT-6.3 Astra solved each in one try","description":"Close the Table, an RL environment of 46 exactly graded tasks: on the five hardest, Claude Opus 5.5 and Claude Fable 5.2 failed all 44 runs, GPT-6.3 Astra solved all five in one run each, mostly by finding a symmetry, and Gemini 4 Argon came within one set.","url":"https://carlostoledo.co/reports/close-the-table.html","image":"https://carlostoledo.co/og-landing.png","author":{"@type":"Person","name":"Carlos Toledo","url":"https://carlostoledo.co/about/","sameAs":["https://github.com/carlostoledo1891","https://github.com/carlostoledo1891/cert-machine"]},"isPartOf":{"@type":"WebSite","name":"cert-machine","url":"https://carlostoledo.co"},"isBasedOn":"https://github.com/carlostoledo1891/cert-machine"}</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -899,15 +899,267 @@ div.w-why ul li::before { content: none; }
 <div class="page">
 
 <header class="col">
-  <div class="eyebrow">cert-machine · RL environment · generated from the run tables</div>
-  <h1>Close the Table: five tasks Claude Opus 5.5 failed in all 29 runs</h1>
-  <p class="deck">I built an RL environment from constant-weight codes: 46 tasks, each asking for a family of sets in which any two share at most one point, each graded by a 130-line program that checks every pair. Build tasks ask for a maximum code from nothing; finish tasks show part of one and ask for the rest, and the number of sets shown works as a difficulty dial. I ran Claude Opus 5.5 on them 105 times. On the five hardest finish settings it failed all 29 runs, 15 of them on a rented machine with nothing else running. Claude Fable 5.2, run the same way on those five settings, failed all 15 of its runs too, though it solved a control task that Opus had failed on the same setup.</p>
+  <div class="eyebrow">cert-machine · RL environment · tasks where frontier models fail</div>
+  <h1>Close the Table: five tasks Claude failed 44 times; GPT-6.3 Astra solved each in one try</h1>
+  <p class="deck">The question was: can you build RL tasks in your field where frontier models fail? I built 46 tasks from a corner of combinatorics, each graded by a short program that checks the answer completely and keeps no answer key. On the five hardest, Claude Opus 5.5 and Claude Fable 5.2 failed every run, 44 in all. GPT-6.3 Astra solved all five, one run each, in 4 to 12 minutes and for US$0.40 to US$1.57 a run. Gemini 4 Argon, tried on one of them, came within one set. So the tasks do not mark a wall for every model. They separate models sharply, and what separates them is a skill you can name.</p>
 </header>
 
 <div class="wide hero" data-hero><figure>
   <div class="figbox">
 <div class="hv-w">
-  <svg viewBox="0 0 900 984" role="img" aria-label="The finish tasks, one row per setting, one mark per run. Claude Opus 5.5, finish-64-20: 1 of 1 runs solved; solver found, 20,964 steps. Claude Opus 5.5, finish-64-19: not run; solver found, 880,605 steps. Claude Opus 5.5, finish-64-18: 1 of 2 runs solved; solver found, 8,781,574 steps. Claude Opus 5.5, finish-64-17: 2 of 9 runs solved; solver found, 273,391,496 steps. Claude Opus 5.5, finish-64-16: 2 of 7 runs solved; solver found, 147,533,658 steps. Claude Opus 5.5, finish-64-15: 0 of 5 runs solved; solver not found in 300M steps. Claude Opus 5.5, finish-64-10: 0 of 6 runs solved; solver not tried, over 1M candidates. Claude Opus 5.5, finish-81-27: 1 of 1 runs solved; solver found, 9 steps. Claude Opus 5.5, finish-81-23: not run; solver found, 195 steps. Claude Opus 5.5, finish-81-22: not run; solver found, 3,376 steps. Claude Opus 5.5, finish-81-21: 2 of 2 runs solved; solver found, 1,255,579 steps. Claude Opus 5.5, finish-81-20: 1 of 8 runs solved; solver found, 151,494,142 steps. Claude Opus 5.5, finish-81-19: not run; solver not found in 300M steps. Claude Opus 5.5, finish-81-18: 0 of 7 runs solved; solver not found in 300M steps. Claude Opus 5.5, finish-81-9: 1 of 1 runs solved; solver not tried, over 1M candidates. Claude Opus 5.5, finish-97-28: 1 of 2 runs solved; solver found, 15 steps. Claude Opus 5.5, finish-97-26: not run; solver found, 2,634,845 steps. Claude Opus 5.5, finish-97-25: not run; solver found, 830,466 steps. Claude Opus 5.5, finish-97-24: 1 of 2 runs solved; solver found, 188,833,319 steps. Claude Opus 5.5, finish-97-23: 0 of 5 runs solved; solver not found in 300M steps. Claude Opus 5.5, finish-97-22: not run; solver not found in 300M steps. Claude Opus 5.5, finish-97-19: 0 of 6 runs solved; solver not tried, over 1M candidates. Claude Fable 5.2, finish-64-17: 1 of 1 runs solved; solver found, 273,391,496 steps. Claude Fable 5.2, finish-64-15: 0 of 3 runs solved; solver not found in 300M steps. Claude Fable 5.2, finish-64-10: 0 of 3 runs solved; solver not tried, over 1M candidates. Claude Fable 5.2, finish-81-18: 0 of 3 runs solved; solver not found in 300M steps. Claude Fable 5.2, finish-97-23: 0 of 3 runs solved; solver not found in 300M steps. Claude Fable 5.2, finish-97-19: 0 of 3 runs solved; solver not tried, over 1M candidates.">
+  <svg viewBox="0 0 900 308" role="img" aria-label="The five hardest tasks and a control, one mark per run on a rented machine, by model. Claude Opus 5.5 on finish-64-15: 0 of 3 solved. Claude Fable 5.2 on finish-64-15: 0 of 3 solved. GPT-6.3 Astra on finish-64-15: 1 of 1 solved. Gemini 4 Argon on finish-64-15: 0 of 1 solved. Claude Opus 5.5 on finish-64-10: 0 of 3 solved. Claude Fable 5.2 on finish-64-10: 0 of 3 solved. GPT-6.3 Astra on finish-64-10: 1 of 1 solved. Gemini 4 Argon on finish-64-10: not run. Claude Opus 5.5 on finish-81-18: 0 of 3 solved. Claude Fable 5.2 on finish-81-18: 0 of 3 solved. GPT-6.3 Astra on finish-81-18: 1 of 1 solved. Gemini 4 Argon on finish-81-18: not run. Claude Opus 5.5 on finish-97-23: 0 of 3 solved. Claude Fable 5.2 on finish-97-23: 0 of 3 solved. GPT-6.3 Astra on finish-97-23: 1 of 1 solved. Gemini 4 Argon on finish-97-23: not run. Claude Opus 5.5 on finish-97-19: 0 of 3 solved. Claude Fable 5.2 on finish-97-19: 0 of 3 solved. GPT-6.3 Astra on finish-97-19: 1 of 1 solved. Gemini 4 Argon on finish-97-19: not run. Claude Opus 5.5 on finish-64-17: 2 of 4 solved. Claude Fable 5.2 on finish-64-17: 1 of 1 solved. GPT-6.3 Astra on finish-64-17: 1 of 1 solved. Gemini 4 Argon on finish-64-17: 1 of 1 solved.">
+    <text x="300.0" y="20.0" text-anchor="start" class="t-lab">Opus 5.5</text>
+    <text x="450.0" y="20.0" text-anchor="start" class="t-lab">Fable 5.2</text>
+    <text x="600.0" y="20.0" text-anchor="start" class="t-lab">GPT-6.3 Astra</text>
+    <text x="750.0" y="20.0" text-anchor="start" class="t-lab">Gemini 4 Argon</text>
+    <text x="8.0" y="64.0" text-anchor="start" class="t-ax">64 points, 15 of 29 sets shown</text>
+    <circle cx="306" cy="60" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-15" data-cmv="not solved, 25 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="320" cy="60" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-15" data-cmv="not solved, 25 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="334" cy="60" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-15" data-cmv="not solved, 24 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <text x="350.0" y="64.0" text-anchor="start" class="t-lab">0/3</text>
+    <circle cx="456" cy="60" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-64-15" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="470" cy="60" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-64-15" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="484" cy="60" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-64-15" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <text x="500.0" y="64.0" text-anchor="start" class="t-lab">0/3</text>
+    <circle cx="606" cy="60" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="GPT-6.3 Astra · finish-64-15" data-cmv="solved · rented machine 5 · 25 minutes" tabindex="0"/>
+    <text x="622.0" y="64.0" text-anchor="start" class="t-lab">1/1</text>
+    <circle cx="756" cy="60" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Gemini 4 Argon · finish-64-15" data-cmv="not solved, 28 of 29 sets · rented machine 6 · 25 minutes" tabindex="0"/>
+    <text x="772.0" y="64.0" text-anchor="start" class="t-lab">0/1</text>
+    <text x="8.0" y="94.0" text-anchor="start" class="t-ax">64 points, 10 of 29 sets shown</text>
+    <circle cx="306" cy="90" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-10" data-cmv="not solved, 26 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="320" cy="90" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-10" data-cmv="not solved, 23 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="334" cy="90" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-10" data-cmv="not solved, 26 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <text x="350.0" y="94.0" text-anchor="start" class="t-lab">0/3</text>
+    <circle cx="456" cy="90" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-64-10" data-cmv="not solved, 26 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="470" cy="90" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-64-10" data-cmv="not solved, 28 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="484" cy="90" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-64-10" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <text x="500.0" y="94.0" text-anchor="start" class="t-lab">0/3</text>
+    <circle cx="606" cy="90" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="GPT-6.3 Astra · finish-64-10" data-cmv="solved · rented machine 6 · 25 minutes" tabindex="0"/>
+    <text x="622.0" y="94.0" text-anchor="start" class="t-lab">1/1</text>
+    <text x="764.0" y="94.0" text-anchor="start" class="t-lab">not run</text>
+    <text x="8.0" y="124.0" text-anchor="start" class="t-ax">81 points, 18 of 36 sets shown</text>
+    <circle cx="306" cy="120" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-81-18" data-cmv="not solved, 31 of 36 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="320" cy="120" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-81-18" data-cmv="not solved, 29 of 36 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="334" cy="120" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-81-18" data-cmv="not solved, 31 of 36 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <text x="350.0" y="124.0" text-anchor="start" class="t-lab">0/3</text>
+    <circle cx="456" cy="120" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-81-18" data-cmv="not solved, 32 of 36 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="470" cy="120" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-81-18" data-cmv="not solved, 31 of 36 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="484" cy="120" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-81-18" data-cmv="not solved, 29 of 36 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <text x="500.0" y="124.0" text-anchor="start" class="t-lab">0/3</text>
+    <circle cx="606" cy="120" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="GPT-6.3 Astra · finish-81-18" data-cmv="solved · rented machine 6 · 25 minutes" tabindex="0"/>
+    <text x="622.0" y="124.0" text-anchor="start" class="t-lab">1/1</text>
+    <text x="764.0" y="124.0" text-anchor="start" class="t-lab">not run</text>
+    <text x="8.0" y="154.0" text-anchor="start" class="t-ax">97 points, 23 of 38 sets shown</text>
+    <circle cx="306" cy="150" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-97-23" data-cmv="not solved, 34 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="320" cy="150" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-97-23" data-cmv="not solved, 33 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="334" cy="150" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-97-23" data-cmv="not solved, 34 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <text x="350.0" y="154.0" text-anchor="start" class="t-lab">0/3</text>
+    <circle cx="456" cy="150" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-97-23" data-cmv="not solved, 36 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="470" cy="150" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-97-23" data-cmv="not solved, 36 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="484" cy="150" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-97-23" data-cmv="not solved, 35 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <text x="500.0" y="154.0" text-anchor="start" class="t-lab">0/3</text>
+    <circle cx="606" cy="150" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="GPT-6.3 Astra · finish-97-23" data-cmv="solved · rented machine 6 · 25 minutes" tabindex="0"/>
+    <text x="622.0" y="154.0" text-anchor="start" class="t-lab">1/1</text>
+    <text x="764.0" y="154.0" text-anchor="start" class="t-lab">not run</text>
+    <text x="8.0" y="184.0" text-anchor="start" class="t-ax">97 points, 19 of 38 sets shown</text>
+    <circle cx="306" cy="180" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-97-19" data-cmv="not solved, 33 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="320" cy="180" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-97-19" data-cmv="not solved, 34 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="334" cy="180" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-97-19" data-cmv="not solved, 30 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <text x="350.0" y="184.0" text-anchor="start" class="t-lab">0/3</text>
+    <circle cx="456" cy="180" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-97-19" data-cmv="not solved, 35 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="470" cy="180" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-97-19" data-cmv="not solved, 36 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="484" cy="180" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-97-19" data-cmv="not solved, 34 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <text x="500.0" y="184.0" text-anchor="start" class="t-lab">0/3</text>
+    <circle cx="606" cy="180" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="GPT-6.3 Astra · finish-97-19" data-cmv="solved · rented machine 6 · 25 minutes" tabindex="0"/>
+    <text x="622.0" y="184.0" text-anchor="start" class="t-lab">1/1</text>
+    <text x="764.0" y="184.0" text-anchor="start" class="t-lab">not run</text>
+    <text x="8.0" y="218.0" text-anchor="start" class="t-lab">Control: a middle-band task, which Claude Opus 5.5 solves in some runs</text>
+    <text x="8.0" y="258.0" text-anchor="start" class="t-ax">64 points, 17 of 29 sets shown</text>
+    <circle cx="306" cy="254" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-17" data-cmv="solved · rented machine 1 · 25 minutes" tabindex="0"/>
+    <circle cx="320" cy="254" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-17" data-cmv="solved · rented machine 1 · 25 minutes" tabindex="0"/>
+    <circle cx="334" cy="254" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-17" data-cmv="not solved, 23 of 29 sets · rented machine 1 · 25 minutes" tabindex="0"/>
+    <circle cx="348" cy="254" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-17" data-cmv="not solved, 27 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <text x="364.0" y="258.0" text-anchor="start" class="t-lab">2/4</text>
+    <circle cx="456" cy="254" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-64-17" data-cmv="solved · rented machine 3 · 25 minutes" tabindex="0"/>
+    <text x="472.0" y="258.0" text-anchor="start" class="t-lab">1/1</text>
+    <circle cx="606" cy="254" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="GPT-6.3 Astra · finish-64-17" data-cmv="solved · rented machine 4 · 25 minutes" tabindex="0"/>
+    <text x="622.0" y="258.0" text-anchor="start" class="t-lab">1/1</text>
+    <circle cx="756" cy="254" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="Gemini 4 Argon · finish-64-17" data-cmv="solved · rented machine 6 · 25 minutes" tabindex="0"/>
+    <text x="772.0" y="258.0" text-anchor="start" class="t-lab">1/1</text>
+    <circle cx="14" cy="294" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" tabindex="0"/>
+    <text x="26.0" y="298.0" text-anchor="start" class="t-lab">solved: the grader passed it</text>
+    <circle cx="304" cy="294" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" tabindex="0"/>
+    <text x="316.0" y="298.0" text-anchor="start" class="t-lab">not solved</text>
+  </svg>
+</div><div class="hv-n">
+  <svg viewBox="0 0 380 736" role="img" aria-label="The five hardest tasks and a control, one mark per run on a rented machine, by model. Claude Opus 5.5 on finish-64-15: 0 of 3 solved. Claude Fable 5.2 on finish-64-15: 0 of 3 solved. GPT-6.3 Astra on finish-64-15: 1 of 1 solved. Gemini 4 Argon on finish-64-15: 0 of 1 solved. Claude Opus 5.5 on finish-64-10: 0 of 3 solved. Claude Fable 5.2 on finish-64-10: 0 of 3 solved. GPT-6.3 Astra on finish-64-10: 1 of 1 solved. Gemini 4 Argon on finish-64-10: not run. Claude Opus 5.5 on finish-81-18: 0 of 3 solved. Claude Fable 5.2 on finish-81-18: 0 of 3 solved. GPT-6.3 Astra on finish-81-18: 1 of 1 solved. Gemini 4 Argon on finish-81-18: not run. Claude Opus 5.5 on finish-97-23: 0 of 3 solved. Claude Fable 5.2 on finish-97-23: 0 of 3 solved. GPT-6.3 Astra on finish-97-23: 1 of 1 solved. Gemini 4 Argon on finish-97-23: not run. Claude Opus 5.5 on finish-97-19: 0 of 3 solved. Claude Fable 5.2 on finish-97-19: 0 of 3 solved. GPT-6.3 Astra on finish-97-19: 1 of 1 solved. Gemini 4 Argon on finish-97-19: not run. Claude Opus 5.5 on finish-64-17: 2 of 4 solved. Claude Fable 5.2 on finish-64-17: 1 of 1 solved. GPT-6.3 Astra on finish-64-17: 1 of 1 solved. Gemini 4 Argon on finish-64-17: 1 of 1 solved.">
+    <text x="8.0" y="38.0" text-anchor="start" class="t-ax">64 points, 15 of 29 sets shown</text>
+    <text x="8.0" y="56.0" text-anchor="start" class="t-lab">Opus 5.5</text>
+    <circle cx="156" cy="52" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-15" data-cmv="not solved, 25 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="170" cy="52" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-15" data-cmv="not solved, 25 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="184" cy="52" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-15" data-cmv="not solved, 24 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <text x="200.0" y="56.0" text-anchor="start" class="t-lab">0/3</text>
+    <text x="8.0" y="74.0" text-anchor="start" class="t-lab">Fable 5.2</text>
+    <circle cx="156" cy="70" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-64-15" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="170" cy="70" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-64-15" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="184" cy="70" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-64-15" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <text x="200.0" y="74.0" text-anchor="start" class="t-lab">0/3</text>
+    <text x="8.0" y="92.0" text-anchor="start" class="t-lab">GPT-6.3 Astra</text>
+    <circle cx="156" cy="88" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="GPT-6.3 Astra · finish-64-15" data-cmv="solved · rented machine 5 · 25 minutes" tabindex="0"/>
+    <text x="172.0" y="92.0" text-anchor="start" class="t-lab">1/1</text>
+    <text x="8.0" y="110.0" text-anchor="start" class="t-lab">Gemini 4 Argon</text>
+    <circle cx="156" cy="106" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Gemini 4 Argon · finish-64-15" data-cmv="not solved, 28 of 29 sets · rented machine 6 · 25 minutes" tabindex="0"/>
+    <text x="172.0" y="110.0" text-anchor="start" class="t-lab">0/1</text>
+    <text x="8.0" y="140.0" text-anchor="start" class="t-ax">64 points, 10 of 29 sets shown</text>
+    <text x="8.0" y="158.0" text-anchor="start" class="t-lab">Opus 5.5</text>
+    <circle cx="156" cy="154" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-10" data-cmv="not solved, 26 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="170" cy="154" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-10" data-cmv="not solved, 23 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="184" cy="154" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-10" data-cmv="not solved, 26 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <text x="200.0" y="158.0" text-anchor="start" class="t-lab">0/3</text>
+    <text x="8.0" y="176.0" text-anchor="start" class="t-lab">Fable 5.2</text>
+    <circle cx="156" cy="172" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-64-10" data-cmv="not solved, 26 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="170" cy="172" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-64-10" data-cmv="not solved, 28 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="184" cy="172" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-64-10" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <text x="200.0" y="176.0" text-anchor="start" class="t-lab">0/3</text>
+    <text x="8.0" y="194.0" text-anchor="start" class="t-lab">GPT-6.3 Astra</text>
+    <circle cx="156" cy="190" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="GPT-6.3 Astra · finish-64-10" data-cmv="solved · rented machine 6 · 25 minutes" tabindex="0"/>
+    <text x="172.0" y="194.0" text-anchor="start" class="t-lab">1/1</text>
+    <text x="8.0" y="212.0" text-anchor="start" class="t-lab">Gemini 4 Argon</text>
+    <text x="164.0" y="212.0" text-anchor="start" class="t-lab">not run</text>
+    <text x="8.0" y="242.0" text-anchor="start" class="t-ax">81 points, 18 of 36 sets shown</text>
+    <text x="8.0" y="260.0" text-anchor="start" class="t-lab">Opus 5.5</text>
+    <circle cx="156" cy="256" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-81-18" data-cmv="not solved, 31 of 36 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="170" cy="256" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-81-18" data-cmv="not solved, 29 of 36 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="184" cy="256" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-81-18" data-cmv="not solved, 31 of 36 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <text x="200.0" y="260.0" text-anchor="start" class="t-lab">0/3</text>
+    <text x="8.0" y="278.0" text-anchor="start" class="t-lab">Fable 5.2</text>
+    <circle cx="156" cy="274" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-81-18" data-cmv="not solved, 32 of 36 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="170" cy="274" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-81-18" data-cmv="not solved, 31 of 36 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="184" cy="274" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-81-18" data-cmv="not solved, 29 of 36 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <text x="200.0" y="278.0" text-anchor="start" class="t-lab">0/3</text>
+    <text x="8.0" y="296.0" text-anchor="start" class="t-lab">GPT-6.3 Astra</text>
+    <circle cx="156" cy="292" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="GPT-6.3 Astra · finish-81-18" data-cmv="solved · rented machine 6 · 25 minutes" tabindex="0"/>
+    <text x="172.0" y="296.0" text-anchor="start" class="t-lab">1/1</text>
+    <text x="8.0" y="314.0" text-anchor="start" class="t-lab">Gemini 4 Argon</text>
+    <text x="164.0" y="314.0" text-anchor="start" class="t-lab">not run</text>
+    <text x="8.0" y="344.0" text-anchor="start" class="t-ax">97 points, 23 of 38 sets shown</text>
+    <text x="8.0" y="362.0" text-anchor="start" class="t-lab">Opus 5.5</text>
+    <circle cx="156" cy="358" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-97-23" data-cmv="not solved, 34 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="170" cy="358" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-97-23" data-cmv="not solved, 33 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="184" cy="358" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-97-23" data-cmv="not solved, 34 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <text x="200.0" y="362.0" text-anchor="start" class="t-lab">0/3</text>
+    <text x="8.0" y="380.0" text-anchor="start" class="t-lab">Fable 5.2</text>
+    <circle cx="156" cy="376" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-97-23" data-cmv="not solved, 36 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="170" cy="376" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-97-23" data-cmv="not solved, 36 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="184" cy="376" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-97-23" data-cmv="not solved, 35 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <text x="200.0" y="380.0" text-anchor="start" class="t-lab">0/3</text>
+    <text x="8.0" y="398.0" text-anchor="start" class="t-lab">GPT-6.3 Astra</text>
+    <circle cx="156" cy="394" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="GPT-6.3 Astra · finish-97-23" data-cmv="solved · rented machine 6 · 25 minutes" tabindex="0"/>
+    <text x="172.0" y="398.0" text-anchor="start" class="t-lab">1/1</text>
+    <text x="8.0" y="416.0" text-anchor="start" class="t-lab">Gemini 4 Argon</text>
+    <text x="164.0" y="416.0" text-anchor="start" class="t-lab">not run</text>
+    <text x="8.0" y="446.0" text-anchor="start" class="t-ax">97 points, 19 of 38 sets shown</text>
+    <text x="8.0" y="464.0" text-anchor="start" class="t-lab">Opus 5.5</text>
+    <circle cx="156" cy="460" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-97-19" data-cmv="not solved, 33 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="170" cy="460" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-97-19" data-cmv="not solved, 34 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <circle cx="184" cy="460" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-97-19" data-cmv="not solved, 30 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <text x="200.0" y="464.0" text-anchor="start" class="t-lab">0/3</text>
+    <text x="8.0" y="482.0" text-anchor="start" class="t-lab">Fable 5.2</text>
+    <circle cx="156" cy="478" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-97-19" data-cmv="not solved, 35 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="170" cy="478" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-97-19" data-cmv="not solved, 36 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <circle cx="184" cy="478" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-97-19" data-cmv="not solved, 34 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
+    <text x="200.0" y="482.0" text-anchor="start" class="t-lab">0/3</text>
+    <text x="8.0" y="500.0" text-anchor="start" class="t-lab">GPT-6.3 Astra</text>
+    <circle cx="156" cy="496" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="GPT-6.3 Astra · finish-97-19" data-cmv="solved · rented machine 6 · 25 minutes" tabindex="0"/>
+    <text x="172.0" y="500.0" text-anchor="start" class="t-lab">1/1</text>
+    <text x="8.0" y="518.0" text-anchor="start" class="t-lab">Gemini 4 Argon</text>
+    <text x="164.0" y="518.0" text-anchor="start" class="t-lab">not run</text>
+    <text x="8.0" y="556.0" text-anchor="start" class="t-lab">Control: a middle-band task</text>
+    <text x="8.0" y="592.0" text-anchor="start" class="t-ax">64 points, 17 of 29 sets shown</text>
+    <text x="8.0" y="610.0" text-anchor="start" class="t-lab">Opus 5.5</text>
+    <circle cx="156" cy="606" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-17" data-cmv="solved · rented machine 1 · 25 minutes" tabindex="0"/>
+    <circle cx="170" cy="606" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-17" data-cmv="solved · rented machine 1 · 25 minutes" tabindex="0"/>
+    <circle cx="184" cy="606" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-17" data-cmv="not solved, 23 of 29 sets · rented machine 1 · 25 minutes" tabindex="0"/>
+    <circle cx="198" cy="606" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="Claude Opus 5.5 · finish-64-17" data-cmv="not solved, 27 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
+    <text x="214.0" y="610.0" text-anchor="start" class="t-lab">2/4</text>
+    <text x="8.0" y="628.0" text-anchor="start" class="t-lab">Fable 5.2</text>
+    <circle cx="156" cy="624" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="Claude Fable 5.2 · finish-64-17" data-cmv="solved · rented machine 3 · 25 minutes" tabindex="0"/>
+    <text x="172.0" y="628.0" text-anchor="start" class="t-lab">1/1</text>
+    <text x="8.0" y="646.0" text-anchor="start" class="t-lab">GPT-6.3 Astra</text>
+    <circle cx="156" cy="642" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="GPT-6.3 Astra · finish-64-17" data-cmv="solved · rented machine 4 · 25 minutes" tabindex="0"/>
+    <text x="172.0" y="646.0" text-anchor="start" class="t-lab">1/1</text>
+    <text x="8.0" y="664.0" text-anchor="start" class="t-lab">Gemini 4 Argon</text>
+    <circle cx="156" cy="660" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="Gemini 4 Argon · finish-64-17" data-cmv="solved · rented machine 6 · 25 minutes" tabindex="0"/>
+    <text x="172.0" y="664.0" text-anchor="start" class="t-lab">1/1</text>
+    <circle cx="14" cy="704" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" tabindex="0"/>
+    <text x="26.0" y="708.0" text-anchor="start" class="t-lab">solved: the grader passed it</text>
+    <circle cx="14" cy="722" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" tabindex="0"/>
+    <text x="26.0" y="726.0" text-anchor="start" class="t-lab">not solved</text>
+  </svg>
+</div>
+  </div>
+  <figcaption data-record="corpus/close-the-table/results/pod_runs.csv@41b49914898e" data-stop>Each mark is one run on a rented machine with nothing else on its cores: the model gets a shell, the task and 25 minutes, and hands in a file the grader passes or fails. Claude Opus 5.5 also failed 14 more runs of the five hard tasks on my Mac, some of them with two hours.<span class="fig-rec">Record: <span class="m">corpus/close-the-table/results/pod_runs.csv</span> · sha256 41b49914898e</span><span class="fig-stop">The build refuses this figure if a run the tables mark solved has a stored answer the grader no longer passes, an answer one set short is not failed, or a model’s outcomes on these tasks differ from the ones the prose describes.</span></figcaption>
+</figure></div>
+
+<div class="col"><div class="w-legend compact" data-n="1" data-from="data"><div class="item" data-s="decided"><svg viewBox="0 0 46 14" aria-hidden="true"><line x1="1" y1="7" x2="45" y2="7" class="w-decided" fill="none" stroke-width="2.4"/></svg><div><div class="k">decided</div><div class="g">exact arithmetic backs it</div></div></div></div></div>
+
+<div class="col"><div class="note">
+  <span class="lab">tl;dr</span>
+<ul class="plain"><li><b>The finding.</b> Frontier models do fail here, but not all of them. The same five tasks stopped both Claude models in every run and fell to GPT-6.3 Astra at the first try. Because the grader only says pass or fail, the split is clean: there is no partial credit to argue over.</li><li><b>The mechanism.</b> The difference is a skill, not effort. The Claude runs counted, listed the sets that could fit, and searched; every search stalled one to eight sets short. In 4 of its 5 solves GPT-6.3 Astra looked for a symmetry in the sets it was shown, a relabelling that maps them onto themselves, and used it to build the missing sets. The code it wrote shows it doing so.</li><li><b>Check it.</b> <span class="m">python3 grade.py &lt;n&gt; &lt;w&gt; &lt;target&gt; answer.json [given.json]</span> grades any answer in under a second; this page re-grades every stored solved answer before it is written.</li></ul>
+</div></div>
+
+<div class="wide">
+  <div class="stats" data-n="5">
+    <div class="stat"><div class="k">Claude Opus 5.5, five hardest</div><div class="v">0 of 29</div><div class="n">runs solved; 15 of them on a clean rented machine</div></div>
+    <div class="stat"><div class="k">Claude Fable 5.2, same five</div><div class="v">0 of 15</div><div class="n">runs solved, all on a clean rented machine</div></div>
+    <div class="stat"><div class="k">GPT-6.3 Astra, same five</div><div class="v">5 of 5</div><div class="n">runs solved, 4 to 12 minutes each</div></div>
+    <div class="stat"><div class="k">Gemini 4 Argon, one of the five</div><div class="v">0 of 1</div><div class="n">run solved; its answer was 28 of 29 sets</div></div>
+    <div class="stat"><div class="k">the environment</div><div class="v">46</div><div class="n">tasks; reference solution 1, empty agent 0 on every one under Harbor</div></div>
+  </div>
+</div>
+
+<p class="scope">The environment, the grader, the solver and the run harness are mine, made with Claude (Anthropic) agents. The Claude models ran through my Claude subscription; GPT-6.3 Astra and Gemini 4 Argon ran through OpenRouter on my own account (US$6.74 for their 8 runs). The codes come from Andries Brouwer’s tables and my own December 2026 release.</p>
+
+<section class="col" id="limits">
+  <div class="sec-head">
+    <div class="lab">first, the limits</div>
+    <h2>What this does not show</h2>
+  </div>
+<ul class="plain"><li><b>One run per task for GPT and Gemini.</b> Five solves in five runs show the hard tasks are within GPT-6.3 Astra’s reach; they are not a success rate. Gemini 4 Argon ran on the control and one hard task only.</li><li><b>Two harnesses.</b> The Claude models ran as Claude agents; GPT and Gemini ran in my own loop over OpenRouter. Both read the same instruction file, could act only through the same wrapper to the rented machine, and had the same 25 minutes. A harness difference could still matter.</li><li><b>Different rented machines.</b> Opus and Fable ran on AMD EPYC machines; GPT and Gemini on an AMD Threadripper 7960X, except GPT’s control run, made on an earlier machine. Every run had two cores to itself. Two other machines I rented for GPT were turned away before any run because their host was 86% busy.</li><li><b>A rate limit.</b> OpenRouter limits a new account to 20 requests a minute per model, shared by the four GPT runs that ran at once; they waited a few times and all finished early.</li><li><b>Process rules, read not audited.</b> For the OpenRouter runs I checked that none left a process behind or stopped processes by name; I did not trace the two-process limit through every transcript.</li><li><b>Not inside Harbor.</b> The models ran as agents with a shell, outside Harbor. Under Harbor I ran the reference solution and an empty agent, which score 1 and 0 on all 46 tasks.</li><li><b>GPT’s own limit is not found yet.</b> No task here has stopped GPT-6.3 Astra so far. Harder settings are the next step (last section).</li></ul>
+</section>
+
+<section class="col" id="tasks">
+  <div class="sec-head">
+    <div class="lab">the tasks, in plain words</div>
+    <h2>Finish someone else’s puzzle</h2>
+  </div>
+<p>Each task is about families of groups drawn from a pool of points, say 29 groups of 9 from 64 points, where no two groups share more than one point. For each size there is a proven largest family, and reaching it is hard because almost every pair of groups has to share exactly one point. A build task asks for such a family from nothing. A finish task shows part of one particular largest family, with its points relabelled at random, and asks for the rest. Showing fewer groups makes the task harder, so the number shown is a difficulty dial.</p><p>Building your own family is mostly within reach: Opus 5.5 solved 20 of the 24 build tasks in every run. Finishing someone else’s is harder, because the shown part pins down which family you must complete, and nothing tells you how it was built. That is where the models part ways.</p>
+</section>
+
+<section class="" id="models">
+  <div class="col sec-head">
+    <div class="lab">the result</div>
+    <h2>Where each model fails</h2>
+  </div>
+<p>Every number below is the grader’s verdict on the file a run handed in. &quot;Best&quot; is the largest valid family a failed run handed in; the target is the second number in the sets-shown column.</p><div class="wide"><div class="tw"><table><thead><tr><th>task</th><th>sets shown</th><th>Claude Opus 5.5</th><th>Claude Fable 5.2</th><th>GPT-6.3 Astra</th><th>Gemini 4 Argon</th></tr></thead><tbody><tr><td>finish-64-15</td><td>15 of 29</td><td>0 of 5 (best 28)</td><td>0 of 3 (best 27)</td><td>solved, 5 min, US$1.13</td><td>0 of 1 (best 28)</td></tr><tr><td>finish-64-10</td><td>10 of 29</td><td>0 of 6 (best 27)</td><td>0 of 3 (best 28)</td><td>solved, 4 min, US$0.40</td><td>not run</td></tr><tr><td>finish-81-18</td><td>18 of 36</td><td>0 of 7 (best 32)</td><td>0 of 3 (best 32)</td><td>solved, 10 min, US$1.57</td><td>not run</td></tr><tr><td>finish-97-23</td><td>23 of 38</td><td>0 of 5 (best 34)</td><td>0 of 3 (best 36)</td><td>solved, 7 min, US$0.91</td><td>not run</td></tr><tr><td>finish-97-19</td><td>19 of 38</td><td>0 of 6 (best 35)</td><td>0 of 3 (best 36)</td><td>solved, 12 min, US$0.87</td><td>not run</td></tr><tr><td>finish-64-17 (control)</td><td>17 of 29</td><td>0 of 1 (best 27)</td><td>1 of 1</td><td>solved, 1 min, US$0.26</td><td>1 of 1</td></tr></tbody></table></div></div><ul class="plain"><li><b>Claude: close, never there.</b> Every failed Claude run handed in a valid family one to eight groups short, which scores 0. Fable 5.2 solved the control in 7 minutes where Opus 5.5 failed it on the same setup.</li><li><b>GPT: done in minutes.</b> Each hard task took GPT-6.3 Astra 4 to 12 of its 25 minutes, and it solved the control in 1 minute.</li><li><b>Gemini: one group short.</b> Gemini 4 Argon solved the control in 16 minutes and handed in 28 of 29 groups on finish-64-15, as close as the best Claude run on that task.</li></ul>
+</section>
+
+<section class="col" id="why">
+  <div class="sec-head">
+    <div class="lab">why</div>
+    <h2>What GPT-6.3 Astra did that Claude did not</h2>
+  </div>
+<p>The runs reported their own methods, and I checked each GPT report against the code it wrote. Claude’s runs, Opus and Fable alike, treated each task as a search: they worked out which groups could still fit, often tens of thousands to over a million, and searched those lists with SAT solvers, exact covers, clique searches and annealing. Every search stopped one to eight groups short.</p><div class="wide"><div class="tw"><table><thead><tr><th>task</th><th>what GPT-6.3 Astra did</th></tr></thead><tbody><tr><td>finish-64-15</td><td>counted how often each point must appear, split the task into about 100 cases, and ran a C++ search over them</td></tr><tr><td>finish-64-10</td><td>looked at the sets as points of a dual structure, found a symmetry of order three in the given part, and finished with an exact cover</td></tr><tr><td>finish-81-18</td><td>found symmetries of the given part and extended them, set by set, with a backtracking search</td></tr><tr><td>finish-97-23</td><td>found a symmetry that swaps the given sets in pairs, used it to reach 35 sets, and found the last three by an exact cover</td></tr><tr><td>finish-97-19</td><td>found a symmetry of order four in the dual structure and extended it with an exact cover</td></tr></tbody></table></div></div><p>A symmetry of the shown part is a relabelling of the points that maps the shown groups onto themselves. Largest families are usually very symmetric, so a symmetry of the shown part often extends to the whole family and hands you most of the missing groups at once. In the reports and the code the Claude runs left on the rented machines, symmetry appears only as symmetry breaking, a way to prune a search; none looked for a symmetry of the shown groups. For a lab this is the useful part: the task does not measure stamina, it measures whether a model looks for structure before it searches.</p>
+</section>
+
+<section class="" id="band">
+  <div class="col sec-head">
+    <div class="lab">the dial</div>
+    <h2>How Claude Opus 5.5 fares as the task gets harder</h2>
+  </div>
+<p>Opus 5.5 ran on every finish task, 105 runs in all with the build tasks. With most of a family shown it solves the task; in a middle band it solves some runs and not others, about as often as my own exact search finishes across random seeds (5 of 13 runs on rented machines against 13 of 29 seeds); below the band it never does.</p><div class="wide"><figure>
+  <div class="figbox">
+  <svg viewBox="0 0 900 684" role="img" aria-label="The finish tasks, one row per setting, one mark per run. Claude Opus 5.5, finish-64-20: 1 of 1 runs solved; solver found, 20,964 steps. Claude Opus 5.5, finish-64-19: not run; solver found, 880,605 steps. Claude Opus 5.5, finish-64-18: 1 of 2 runs solved; solver found, 8,781,574 steps. Claude Opus 5.5, finish-64-17: 2 of 9 runs solved; solver found, 273,391,496 steps. Claude Opus 5.5, finish-64-16: 2 of 7 runs solved; solver found, 147,533,658 steps. Claude Opus 5.5, finish-64-15: 0 of 5 runs solved; solver not found in 300M steps. Claude Opus 5.5, finish-64-10: 0 of 6 runs solved; solver not tried, over 1M candidates. Claude Opus 5.5, finish-81-27: 1 of 1 runs solved; solver found, 9 steps. Claude Opus 5.5, finish-81-23: not run; solver found, 195 steps. Claude Opus 5.5, finish-81-22: not run; solver found, 3,376 steps. Claude Opus 5.5, finish-81-21: 2 of 2 runs solved; solver found, 1,255,579 steps. Claude Opus 5.5, finish-81-20: 1 of 8 runs solved; solver found, 151,494,142 steps. Claude Opus 5.5, finish-81-19: not run; solver not found in 300M steps. Claude Opus 5.5, finish-81-18: 0 of 7 runs solved; solver not found in 300M steps. Claude Opus 5.5, finish-81-9: 1 of 1 runs solved; solver not tried, over 1M candidates. Claude Opus 5.5, finish-97-28: 1 of 2 runs solved; solver found, 15 steps. Claude Opus 5.5, finish-97-26: not run; solver found, 2,634,845 steps. Claude Opus 5.5, finish-97-25: not run; solver found, 830,466 steps. Claude Opus 5.5, finish-97-24: 1 of 2 runs solved; solver found, 188,833,319 steps. Claude Opus 5.5, finish-97-23: 0 of 5 runs solved; solver not found in 300M steps. Claude Opus 5.5, finish-97-22: not run; solver not found in 300M steps. Claude Opus 5.5, finish-97-19: 0 of 6 runs solved; solver not tried, over 1M candidates.">
     <text x="8.0" y="18.0" text-anchor="start" class="t-ax">Claude Opus 5.5, the finish tasks</text>
     <text x="8.0" y="54.0" text-anchor="start" class="t-ax">64 points, 29 sets</text>
     <text x="262.0" y="54.0" text-anchor="start" class="t-lab">runs</text>
@@ -1051,350 +1303,36 @@ div.w-why ul li::before { content: none; }
     <rect x="338" y="619" width="10" height="10" rx="1.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" opacity="0.45" data-cm="finish-97-19 · 19 of 38 sets shown" data-cmv="not solved, 35 of 38 sets · my Mac, busy · two hours" tabindex="0"/>
     <text x="420.0" y="628.0" text-anchor="start" class="t-lab">never solved, 0 of 6</text>
     <text x="640.0" y="628.0" text-anchor="start" class="t-lab">not tried, over 1M candidates</text>
-    <text x="8.0" y="670.0" text-anchor="start" class="t-ax">Claude Fable 5.2, the five hardest finish tasks and one control</text>
-    <text x="8.0" y="706.0" text-anchor="start" class="t-ax">64 points, 29 sets</text>
-    <text x="262.0" y="706.0" text-anchor="start" class="t-lab">runs</text>
-    <text x="420.0" y="706.0" text-anchor="start" class="t-lab">solved</text>
-    <text x="640.0" y="706.0" text-anchor="start" class="t-lab">my solver, one seed</text>
-    <text x="8.0" y="738.0" text-anchor="start" class="t-ax">17 of 29 shown</text>
-    <circle cx="268" cy="734" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="finish-64-17 · 17 of 29 sets shown" data-cmv="solved · rented machine 3 · 25 minutes" tabindex="0"/>
-    <text x="420.0" y="738.0" text-anchor="start" class="t-ax">every run, 1 of 1</text>
-    <text x="640.0" y="738.0" text-anchor="start" class="t-lab">found, 273,391,496 steps</text>
-    <text x="8.0" y="760.0" text-anchor="start" class="t-ax">15 of 29 shown</text>
-    <circle cx="268" cy="756" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-15 · 15 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="283" cy="756" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-15 · 15 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="298" cy="756" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-15 · 15 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <text x="420.0" y="760.0" text-anchor="start" class="t-lab">never solved, 0 of 3</text>
-    <text x="640.0" y="760.0" text-anchor="start" class="t-lab">not found in 300M steps</text>
-    <text x="8.0" y="782.0" text-anchor="start" class="t-ax">10 of 29 shown</text>
-    <circle cx="268" cy="778" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-10 · 10 of 29 sets shown" data-cmv="not solved, 26 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="283" cy="778" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-10 · 10 of 29 sets shown" data-cmv="not solved, 28 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="298" cy="778" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-10 · 10 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <text x="420.0" y="782.0" text-anchor="start" class="t-lab">never solved, 0 of 3</text>
-    <text x="640.0" y="782.0" text-anchor="start" class="t-lab">not tried, over 1M candidates</text>
-    <text x="8.0" y="812.0" text-anchor="start" class="t-ax">81 points, 36 sets</text>
-    <text x="262.0" y="812.0" text-anchor="start" class="t-lab">runs</text>
-    <text x="420.0" y="812.0" text-anchor="start" class="t-lab">solved</text>
-    <text x="640.0" y="812.0" text-anchor="start" class="t-lab">my solver, one seed</text>
-    <text x="8.0" y="844.0" text-anchor="start" class="t-ax">18 of 36 shown</text>
-    <circle cx="268" cy="840" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-18 · 18 of 36 sets shown" data-cmv="not solved, 32 of 36 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="283" cy="840" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-18 · 18 of 36 sets shown" data-cmv="not solved, 31 of 36 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="298" cy="840" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-18 · 18 of 36 sets shown" data-cmv="not solved, 29 of 36 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <text x="420.0" y="844.0" text-anchor="start" class="t-lab">never solved, 0 of 3</text>
-    <text x="640.0" y="844.0" text-anchor="start" class="t-lab">not found in 300M steps</text>
-    <text x="8.0" y="874.0" text-anchor="start" class="t-ax">97 points, 38 sets</text>
-    <text x="262.0" y="874.0" text-anchor="start" class="t-lab">runs</text>
-    <text x="420.0" y="874.0" text-anchor="start" class="t-lab">solved</text>
-    <text x="640.0" y="874.0" text-anchor="start" class="t-lab">my solver, one seed</text>
-    <text x="8.0" y="906.0" text-anchor="start" class="t-ax">23 of 38 shown</text>
-    <circle cx="268" cy="902" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-23 · 23 of 38 sets shown" data-cmv="not solved, 36 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="283" cy="902" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-23 · 23 of 38 sets shown" data-cmv="not solved, 36 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="298" cy="902" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-23 · 23 of 38 sets shown" data-cmv="not solved, 35 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <text x="420.0" y="906.0" text-anchor="start" class="t-lab">never solved, 0 of 3</text>
-    <text x="640.0" y="906.0" text-anchor="start" class="t-lab">not found in 300M steps</text>
-    <text x="8.0" y="928.0" text-anchor="start" class="t-ax">19 of 38 shown</text>
-    <circle cx="268" cy="924" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-19 · 19 of 38 sets shown" data-cmv="not solved, 35 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="283" cy="924" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-19 · 19 of 38 sets shown" data-cmv="not solved, 36 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="298" cy="924" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-19 · 19 of 38 sets shown" data-cmv="not solved, 34 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <text x="420.0" y="928.0" text-anchor="start" class="t-lab">never solved, 0 of 3</text>
-    <text x="640.0" y="928.0" text-anchor="start" class="t-lab">not tried, over 1M candidates</text>
-    <circle cx="14" cy="952" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" tabindex="0"/>
-    <text x="26.0" y="956.0" text-anchor="start" class="t-lab">solved (grader passed)</text>
-    <circle cx="304" cy="952" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" tabindex="0"/>
-    <text x="316.0" y="956.0" text-anchor="start" class="t-lab">not solved</text>
-    <rect x="589" y="947" width="10" height="10" rx="1.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" tabindex="0"/>
-    <text x="606.0" y="956.0" text-anchor="start" class="t-lab">two-hour run</text>
-    <path d="M14 963.5 l6.5 6.5 l-6.5 6.5 l-6.5 -6.5 z" fill="none" stroke="var(--ink-3)" stroke-width="1.6" tabindex="0"/>
-    <text x="26.0" y="974.0" text-anchor="start" class="t-lab">one sentence of advice added</text>
-    <circle cx="304" cy="970" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" opacity="0.45" tabindex="0"/>
-    <text x="316.0" y="974.0" text-anchor="start" class="t-lab">made while my Mac was busy</text>
-  </svg>
-</div><div class="hv-n">
-  <svg viewBox="0 0 380 1430" role="img" aria-label="The finish tasks, one row per setting, one mark per run. Claude Opus 5.5, finish-64-20: 1 of 1 runs solved; solver found, 20,964 steps. Claude Opus 5.5, finish-64-19: not run; solver found, 880,605 steps. Claude Opus 5.5, finish-64-18: 1 of 2 runs solved; solver found, 8,781,574 steps. Claude Opus 5.5, finish-64-17: 2 of 9 runs solved; solver found, 273,391,496 steps. Claude Opus 5.5, finish-64-16: 2 of 7 runs solved; solver found, 147,533,658 steps. Claude Opus 5.5, finish-64-15: 0 of 5 runs solved; solver not found in 300M steps. Claude Opus 5.5, finish-64-10: 0 of 6 runs solved; solver not tried, over 1M candidates. Claude Opus 5.5, finish-81-27: 1 of 1 runs solved; solver found, 9 steps. Claude Opus 5.5, finish-81-23: not run; solver found, 195 steps. Claude Opus 5.5, finish-81-22: not run; solver found, 3,376 steps. Claude Opus 5.5, finish-81-21: 2 of 2 runs solved; solver found, 1,255,579 steps. Claude Opus 5.5, finish-81-20: 1 of 8 runs solved; solver found, 151,494,142 steps. Claude Opus 5.5, finish-81-19: not run; solver not found in 300M steps. Claude Opus 5.5, finish-81-18: 0 of 7 runs solved; solver not found in 300M steps. Claude Opus 5.5, finish-81-9: 1 of 1 runs solved; solver not tried, over 1M candidates. Claude Opus 5.5, finish-97-28: 1 of 2 runs solved; solver found, 15 steps. Claude Opus 5.5, finish-97-26: not run; solver found, 2,634,845 steps. Claude Opus 5.5, finish-97-25: not run; solver found, 830,466 steps. Claude Opus 5.5, finish-97-24: 1 of 2 runs solved; solver found, 188,833,319 steps. Claude Opus 5.5, finish-97-23: 0 of 5 runs solved; solver not found in 300M steps. Claude Opus 5.5, finish-97-22: not run; solver not found in 300M steps. Claude Opus 5.5, finish-97-19: 0 of 6 runs solved; solver not tried, over 1M candidates. Claude Fable 5.2, finish-64-17: 1 of 1 runs solved; solver found, 273,391,496 steps. Claude Fable 5.2, finish-64-15: 0 of 3 runs solved; solver not found in 300M steps. Claude Fable 5.2, finish-64-10: 0 of 3 runs solved; solver not tried, over 1M candidates. Claude Fable 5.2, finish-81-18: 0 of 3 runs solved; solver not found in 300M steps. Claude Fable 5.2, finish-97-23: 0 of 3 runs solved; solver not found in 300M steps. Claude Fable 5.2, finish-97-19: 0 of 3 runs solved; solver not tried, over 1M candidates.">
-    <text x="8.0" y="18.0" text-anchor="start" class="t-ax">Claude Opus 5.5, the finish tasks</text>
-    <text x="8.0" y="54.0" text-anchor="start" class="t-ax">64 points, 29 sets</text>
-    <text x="8.0" y="84.0" text-anchor="start" class="t-ax">20 of 29 shown</text>
-    <circle cx="150" cy="80" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="finish-64-20 · 20 of 29 sets shown" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="100.0" text-anchor="start" class="t-lab">every run (1/1) · solver: finds it</text>
-    <text x="8.0" y="120.0" text-anchor="start" class="t-ax">19 of 29 shown</text>
-    <text x="8.0" y="136.0" text-anchor="start" class="t-lab">not run · solver: finds it</text>
-    <text x="8.0" y="156.0" text-anchor="start" class="t-ax">18 of 29 shown</text>
-    <circle cx="150" cy="152" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-18 · 18 of 29 sets shown" data-cmv="not solved, 25 of 29 sets · rented machine 1 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="152" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" opacity="0.45" data-cm="finish-64-18 · 18 of 29 sets shown" data-cmv="solved · my Mac, busy · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="172.0" text-anchor="start" class="t-lab">some runs (1/2) · solver: finds it</text>
-    <text x="8.0" y="192.0" text-anchor="start" class="t-ax">17 of 29 shown</text>
-    <circle cx="150" cy="188" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="finish-64-17 · 17 of 29 sets shown" data-cmv="solved · rented machine 1 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="188" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="finish-64-17 · 17 of 29 sets shown" data-cmv="solved · rented machine 1 · 25 minutes" tabindex="0"/>
-    <circle cx="180" cy="188" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-17 · 17 of 29 sets shown" data-cmv="not solved, 23 of 29 sets · rented machine 1 · 25 minutes" tabindex="0"/>
-    <circle cx="195" cy="188" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-17 · 17 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <path d="M210 181.5 l6.5 6.5 l-6.5 6.5 l-6.5 -6.5 z" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-17 · 17 of 29 sets shown" data-cmv="not solved, 25 of 29 sets · rented machine 1 · 25 minutes · with one sentence of advice" tabindex="0"/>
-    <path d="M225 181.5 l6.5 6.5 l-6.5 6.5 l-6.5 -6.5 z" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-17 · 17 of 29 sets shown" data-cmv="not solved, 26 of 29 sets · rented machine 1 · 25 minutes · with one sentence of advice" tabindex="0"/>
-    <path d="M240 181.5 l6.5 6.5 l-6.5 6.5 l-6.5 -6.5 z" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-17 · 17 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · rented machine 1 · 25 minutes · with one sentence of advice" tabindex="0"/>
-    <circle cx="255" cy="188" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" opacity="0.45" data-cm="finish-64-17 · 17 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · my Mac, busy · 25 minutes" tabindex="0"/>
-    <circle cx="270" cy="188" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" opacity="0.45" data-cm="finish-64-17 · 17 of 29 sets shown" data-cmv="not solved, 26 of 29 sets · my Mac, busy · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="208.0" text-anchor="start" class="t-lab">some runs (2/9) · solver: finds it</text>
-    <text x="8.0" y="228.0" text-anchor="start" class="t-ax">16 of 29 shown</text>
-    <circle cx="150" cy="224" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="finish-64-16 · 16 of 29 sets shown" data-cmv="solved · rented machine 1 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="224" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-16 · 16 of 29 sets shown" data-cmv="not solved, 25 of 29 sets · rented machine 1 · 25 minutes" tabindex="0"/>
-    <circle cx="180" cy="224" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="finish-64-16 · 16 of 29 sets shown" data-cmv="solved · rented machine 1 · 25 minutes" tabindex="0"/>
-    <path d="M195 217.5 l6.5 6.5 l-6.5 6.5 l-6.5 -6.5 z" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-16 · 16 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · rented machine 1 · 25 minutes · with one sentence of advice" tabindex="0"/>
-    <path d="M210 217.5 l6.5 6.5 l-6.5 6.5 l-6.5 -6.5 z" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-16 · 16 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · rented machine 1 · 25 minutes · with one sentence of advice" tabindex="0"/>
-    <path d="M225 217.5 l6.5 6.5 l-6.5 6.5 l-6.5 -6.5 z" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-16 · 16 of 29 sets shown" data-cmv="not solved, 26 of 29 sets · rented machine 1 · 25 minutes · with one sentence of advice" tabindex="0"/>
-    <circle cx="240" cy="224" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" opacity="0.45" data-cm="finish-64-16 · 16 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · my Mac, busy · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="244.0" text-anchor="start" class="t-lab">some runs (2/7) · solver: finds it</text>
-    <text x="8.0" y="264.0" text-anchor="start" class="t-ax">15 of 29 shown</text>
-    <circle cx="150" cy="260" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-15 · 15 of 29 sets shown" data-cmv="not solved, 25 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="260" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-15 · 15 of 29 sets shown" data-cmv="not solved, 25 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="180" cy="260" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-15 · 15 of 29 sets shown" data-cmv="not solved, 24 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="195" cy="260" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-15 · 15 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <rect x="205" y="255" width="10" height="10" rx="1.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" opacity="0.45" data-cm="finish-64-15 · 15 of 29 sets shown" data-cmv="not solved, 28 of 29 sets · my Mac, busy · two hours" tabindex="0"/>
-    <text x="8.0" y="280.0" text-anchor="start" class="t-lab">never solved (0/5) · solver: does not</text>
-    <text x="8.0" y="300.0" text-anchor="start" class="t-ax">10 of 29 shown</text>
-    <circle cx="150" cy="296" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-10 · 10 of 29 sets shown" data-cmv="not solved, 26 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="296" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-10 · 10 of 29 sets shown" data-cmv="not solved, 23 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="180" cy="296" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-10 · 10 of 29 sets shown" data-cmv="not solved, 26 of 29 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="195" cy="296" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-10 · 10 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="210" cy="296" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-10 · 10 of 29 sets shown" data-cmv="not solved, 26 of 29 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="225" cy="296" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-10 · 10 of 29 sets shown" data-cmv="not solved, 26 of 29 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="316.0" text-anchor="start" class="t-lab">never solved (0/6) · solver: not tried</text>
-    <text x="8.0" y="346.0" text-anchor="start" class="t-ax">81 points, 36 sets</text>
-    <text x="8.0" y="376.0" text-anchor="start" class="t-ax">27 of 36 shown</text>
-    <circle cx="150" cy="372" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="finish-81-27 · 27 of 36 sets shown" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="392.0" text-anchor="start" class="t-lab">every run (1/1) · solver: finds it</text>
-    <text x="8.0" y="412.0" text-anchor="start" class="t-ax">23 of 36 shown</text>
-    <text x="8.0" y="428.0" text-anchor="start" class="t-lab">not run · solver: finds it</text>
-    <text x="8.0" y="448.0" text-anchor="start" class="t-ax">22 of 36 shown</text>
-    <text x="8.0" y="464.0" text-anchor="start" class="t-lab">not run · solver: finds it</text>
-    <text x="8.0" y="484.0" text-anchor="start" class="t-ax">21 of 36 shown</text>
-    <circle cx="150" cy="480" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="finish-81-21 · 21 of 36 sets shown" data-cmv="solved · rented machine 1 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="480" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" opacity="0.45" data-cm="finish-81-21 · 21 of 36 sets shown" data-cmv="solved · my Mac, busy · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="500.0" text-anchor="start" class="t-lab">every run (2/2) · solver: finds it</text>
-    <text x="8.0" y="520.0" text-anchor="start" class="t-ax">20 of 36 shown</text>
-    <circle cx="150" cy="516" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-20 · 20 of 36 sets shown" data-cmv="not solved, 33 of 36 sets · rented machine 1 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="516" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-20 · 20 of 36 sets shown" data-cmv="not solved, 31 of 36 sets · rented machine 1 · 25 minutes" tabindex="0"/>
-    <circle cx="180" cy="516" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-20 · 20 of 36 sets shown" data-cmv="not solved, 32 of 36 sets · rented machine 1 · 25 minutes" tabindex="0"/>
-    <path d="M195 509.5 l6.5 6.5 l-6.5 6.5 l-6.5 -6.5 z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="finish-81-20 · 20 of 36 sets shown" data-cmv="solved · rented machine 1 · 25 minutes · with one sentence of advice" tabindex="0"/>
-    <path d="M210 509.5 l6.5 6.5 l-6.5 6.5 l-6.5 -6.5 z" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-20 · 20 of 36 sets shown" data-cmv="not solved, 28 of 36 sets · rented machine 1 · 25 minutes · with one sentence of advice" tabindex="0"/>
-    <path d="M225 509.5 l6.5 6.5 l-6.5 6.5 l-6.5 -6.5 z" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-20 · 20 of 36 sets shown" data-cmv="not solved, 31 of 36 sets · rented machine 1 · 25 minutes · with one sentence of advice" tabindex="0"/>
-    <circle cx="240" cy="516" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" opacity="0.45" data-cm="finish-81-20 · 20 of 36 sets shown" data-cmv="not solved, 26 of 36 sets · my Mac, busy · 25 minutes" tabindex="0"/>
-    <circle cx="255" cy="516" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" opacity="0.45" data-cm="finish-81-20 · 20 of 36 sets shown" data-cmv="not solved, 31 of 36 sets · my Mac, busy · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="536.0" text-anchor="start" class="t-lab">some runs (1/8) · solver: finds it</text>
-    <text x="8.0" y="556.0" text-anchor="start" class="t-ax">19 of 36 shown</text>
-    <text x="8.0" y="572.0" text-anchor="start" class="t-lab">not run · solver: does not</text>
-    <text x="8.0" y="592.0" text-anchor="start" class="t-ax">18 of 36 shown</text>
-    <circle cx="150" cy="588" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-18 · 18 of 36 sets shown" data-cmv="not solved, 31 of 36 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="588" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-18 · 18 of 36 sets shown" data-cmv="not solved, 29 of 36 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="180" cy="588" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-18 · 18 of 36 sets shown" data-cmv="not solved, 31 of 36 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="195" cy="588" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-18 · 18 of 36 sets shown" data-cmv="not solved, 30 of 36 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="210" cy="588" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-18 · 18 of 36 sets shown" data-cmv="not solved, 30 of 36 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="225" cy="588" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-18 · 18 of 36 sets shown" data-cmv="not solved, 32 of 36 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <rect x="235" y="583" width="10" height="10" rx="1.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" opacity="0.45" data-cm="finish-81-18 · 18 of 36 sets shown" data-cmv="not solved, 32 of 36 sets · my Mac, busy · two hours" tabindex="0"/>
-    <text x="8.0" y="608.0" text-anchor="start" class="t-lab">never solved (0/7) · solver: does not</text>
-    <text x="8.0" y="628.0" text-anchor="start" class="t-ax">9 of 36 shown</text>
-    <circle cx="150" cy="624" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="finish-81-9 · 9 of 36 sets shown" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="644.0" text-anchor="start" class="t-lab">every run (1/1) · solver: not tried</text>
-    <text x="8.0" y="674.0" text-anchor="start" class="t-ax">97 points, 38 sets</text>
-    <text x="8.0" y="704.0" text-anchor="start" class="t-ax">28 of 38 shown</text>
-    <circle cx="150" cy="700" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-28 · 28 of 38 sets shown" data-cmv="not solved, 35 of 38 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <rect x="160" y="695" width="10" height="10" rx="1.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="finish-97-28 · 28 of 38 sets shown" data-cmv="solved · my Mac, quiet · two hours" tabindex="0"/>
-    <text x="8.0" y="720.0" text-anchor="start" class="t-lab">some runs (1/2) · solver: finds it</text>
-    <text x="8.0" y="740.0" text-anchor="start" class="t-ax">26 of 38 shown</text>
-    <text x="8.0" y="756.0" text-anchor="start" class="t-lab">not run · solver: finds it</text>
-    <text x="8.0" y="776.0" text-anchor="start" class="t-ax">25 of 38 shown</text>
-    <text x="8.0" y="792.0" text-anchor="start" class="t-lab">not run · solver: finds it</text>
-    <text x="8.0" y="812.0" text-anchor="start" class="t-ax">24 of 38 shown</text>
-    <circle cx="150" cy="808" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-24 · 24 of 38 sets shown" data-cmv="not solved, 35 of 38 sets · rented machine 1 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="808" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" opacity="0.45" data-cm="finish-97-24 · 24 of 38 sets shown" data-cmv="solved · my Mac, busy · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="828.0" text-anchor="start" class="t-lab">some runs (1/2) · solver: finds it</text>
-    <text x="8.0" y="848.0" text-anchor="start" class="t-ax">23 of 38 shown</text>
-    <circle cx="150" cy="844" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-23 · 23 of 38 sets shown" data-cmv="not solved, 34 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="844" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-23 · 23 of 38 sets shown" data-cmv="not solved, 33 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="180" cy="844" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-23 · 23 of 38 sets shown" data-cmv="not solved, 34 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="195" cy="844" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" opacity="0.45" data-cm="finish-97-23 · 23 of 38 sets shown" data-cmv="not solved, 34 of 38 sets · my Mac, busy · 25 minutes" tabindex="0"/>
-    <circle cx="210" cy="844" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" opacity="0.45" data-cm="finish-97-23 · 23 of 38 sets shown" data-cmv="not solved, 34 of 38 sets · my Mac, busy · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="864.0" text-anchor="start" class="t-lab">never solved (0/5) · solver: does not</text>
-    <text x="8.0" y="884.0" text-anchor="start" class="t-ax">22 of 38 shown</text>
-    <text x="8.0" y="900.0" text-anchor="start" class="t-lab">not run · solver: does not</text>
-    <text x="8.0" y="920.0" text-anchor="start" class="t-ax">19 of 38 shown</text>
-    <circle cx="150" cy="916" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-19 · 19 of 38 sets shown" data-cmv="not solved, 33 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="916" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-19 · 19 of 38 sets shown" data-cmv="not solved, 34 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="180" cy="916" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-19 · 19 of 38 sets shown" data-cmv="not solved, 30 of 38 sets · rented machine 2 · 25 minutes" tabindex="0"/>
-    <circle cx="195" cy="916" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-19 · 19 of 38 sets shown" data-cmv="not solved, 33 of 38 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="210" cy="916" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-19 · 19 of 38 sets shown" data-cmv="not solved, 34 of 38 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <rect x="220" y="911" width="10" height="10" rx="1.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" opacity="0.45" data-cm="finish-97-19 · 19 of 38 sets shown" data-cmv="not solved, 35 of 38 sets · my Mac, busy · two hours" tabindex="0"/>
-    <text x="8.0" y="936.0" text-anchor="start" class="t-lab">never solved (0/6) · solver: not tried</text>
-    <text x="8.0" y="978.0" text-anchor="start" class="t-ax">Claude Fable 5.2, the five hardest finish tasks and one control</text>
-    <text x="8.0" y="1014.0" text-anchor="start" class="t-ax">64 points, 29 sets</text>
-    <text x="8.0" y="1044.0" text-anchor="start" class="t-ax">17 of 29 shown</text>
-    <circle cx="150" cy="1040" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="finish-64-17 · 17 of 29 sets shown" data-cmv="solved · rented machine 3 · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="1060.0" text-anchor="start" class="t-lab">every run (1/1) · solver: finds it</text>
-    <text x="8.0" y="1080.0" text-anchor="start" class="t-ax">15 of 29 shown</text>
-    <circle cx="150" cy="1076" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-15 · 15 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="1076" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-15 · 15 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="180" cy="1076" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-15 · 15 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="1096.0" text-anchor="start" class="t-lab">never solved (0/3) · solver: does not</text>
-    <text x="8.0" y="1116.0" text-anchor="start" class="t-ax">10 of 29 shown</text>
-    <circle cx="150" cy="1112" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-10 · 10 of 29 sets shown" data-cmv="not solved, 26 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="1112" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-10 · 10 of 29 sets shown" data-cmv="not solved, 28 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="180" cy="1112" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-64-10 · 10 of 29 sets shown" data-cmv="not solved, 27 of 29 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="1132.0" text-anchor="start" class="t-lab">never solved (0/3) · solver: not tried</text>
-    <text x="8.0" y="1162.0" text-anchor="start" class="t-ax">81 points, 36 sets</text>
-    <text x="8.0" y="1192.0" text-anchor="start" class="t-ax">18 of 36 shown</text>
-    <circle cx="150" cy="1188" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-18 · 18 of 36 sets shown" data-cmv="not solved, 32 of 36 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="1188" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-18 · 18 of 36 sets shown" data-cmv="not solved, 31 of 36 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="180" cy="1188" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-81-18 · 18 of 36 sets shown" data-cmv="not solved, 29 of 36 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="1208.0" text-anchor="start" class="t-lab">never solved (0/3) · solver: does not</text>
-    <text x="8.0" y="1238.0" text-anchor="start" class="t-ax">97 points, 38 sets</text>
-    <text x="8.0" y="1268.0" text-anchor="start" class="t-ax">23 of 38 shown</text>
-    <circle cx="150" cy="1264" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-23 · 23 of 38 sets shown" data-cmv="not solved, 36 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="1264" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-23 · 23 of 38 sets shown" data-cmv="not solved, 36 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="180" cy="1264" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-23 · 23 of 38 sets shown" data-cmv="not solved, 35 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="1284.0" text-anchor="start" class="t-lab">never solved (0/3) · solver: does not</text>
-    <text x="8.0" y="1304.0" text-anchor="start" class="t-ax">19 of 38 shown</text>
-    <circle cx="150" cy="1300" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-19 · 19 of 38 sets shown" data-cmv="not solved, 35 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="165" cy="1300" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-19 · 19 of 38 sets shown" data-cmv="not solved, 36 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <circle cx="180" cy="1300" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="finish-97-19 · 19 of 38 sets shown" data-cmv="not solved, 34 of 38 sets · rented machine 3 · 25 minutes" tabindex="0"/>
-    <text x="8.0" y="1320.0" text-anchor="start" class="t-lab">never solved (0/3) · solver: not tried</text>
-    <circle cx="14" cy="1344" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" tabindex="0"/>
-    <text x="26.0" y="1348.0" text-anchor="start" class="t-lab">solved (grader passed)</text>
-    <circle cx="14" cy="1362" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" tabindex="0"/>
-    <text x="26.0" y="1366.0" text-anchor="start" class="t-lab">not solved</text>
-    <rect x="9" y="1375" width="10" height="10" rx="1.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" tabindex="0"/>
-    <text x="26.0" y="1384.0" text-anchor="start" class="t-lab">two-hour run</text>
-    <path d="M14 1391.5 l6.5 6.5 l-6.5 6.5 l-6.5 -6.5 z" fill="none" stroke="var(--ink-3)" stroke-width="1.6" tabindex="0"/>
-    <text x="26.0" y="1402.0" text-anchor="start" class="t-lab">one sentence of advice added</text>
-    <circle cx="14" cy="1416" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" opacity="0.45" tabindex="0"/>
-    <text x="26.0" y="1420.0" text-anchor="start" class="t-lab">made while my Mac was busy</text>
-  </svg>
-</div>
-  </div>
-  <figcaption data-record="corpus/close-the-table/results/runs.csv@73dd5b445ef0 corpus/close-the-table/results/pod_runs.csv@f32fe7e8b286 corpus/close-the-table/results/ladder.csv@58215e2a07fa" data-stop>Each finish task shows part of a maximum code and asks for the rest; fewer sets shown is harder. Each mark is one run of the model with a shell and a 25-minute budget (squares: two hours), graded by the exact grader. The second panel is Claude Fable 5.2, run the same way on a third rented machine. Runs on the rented machines come first in each row, then runs on my Mac; lighter marks were made while my Mac was busy with other jobs. Diamonds are runs with one sentence of advice added to the prompt (see the band section). The solver column is my own exact search, one seed, on my Mac.<span class="fig-rec">Records: <span class="m">corpus/close-the-table/results/runs.csv</span> · sha256 73dd5b445ef0; <span class="m">corpus/close-the-table/results/pod_runs.csv</span> · sha256 f32fe7e8b286; <span class="m">corpus/close-the-table/results/ladder.csv</span> · sha256 58215e2a07fa</span><span class="fig-stop">The build refuses this figure if a run the tables mark solved has a stored answer that the grader no longer passes, an answer one set short is not failed, or a task the page calls never solved has a solved run.</span></figcaption>
-</figure></div>
-
-<div class="col"><div class="w-legend compact" data-n="1" data-from="data"><div class="item" data-s="decided"><svg viewBox="0 0 46 14" aria-hidden="true"><line x1="1" y1="7" x2="45" y2="7" class="w-decided" fill="none" stroke-width="2.4"/></svg><div><div class="k">decided</div><div class="g">exact arithmetic backs it</div></div></div></div></div>
-
-<div class="col"><div class="note">
-  <span class="lab">tl;dr</span>
-<ul class="plain"><li><b>The finding.</b> The dial has three zones. With most of the code shown the model solves the task. In a middle band it solves some runs and not others: on the 6 middle tasks repeated on rented machines it solved 5 of 13 runs, about as often as my own solver finishes three of those tasks across random seeds (13 of 29). Below the band no run solved any of 5 tasks: 29 runs, 3 of them with two hours. Every failed run handed in a valid family a few sets short, which the grader scores 0.</li><li><b>The mechanism.</b> A finish task with few sets shown leaves tens of thousands to over a million candidate sets that fit the given ones, and only a few combinations of them close the code. The runs searched with annealing, tabu search, SAT solvers and exact covers over listed candidates; every search stalled a few sets short. Nothing tells the model which known construction the hidden code comes from, and on the 81-point code it is not the classical one.</li><li><b>Check it.</b> <span class="m">python3 grade.py &lt;n&gt; &lt;w&gt; &lt;target&gt; answer.json [given.json]</span> grades any answer; <span class="m">node tools/build-report-close-the-table.js</span> re-grades every stored answer of a solved run before writing this page.</li></ul>
-</div></div>
-
-<div class="wide">
-  <div class="stats" data-n="5">
-    <div class="stat"><div class="k">tasks</div><div class="v">46</div><div class="n">24 build, 22 finish; reference 1 and empty agent 0 on all 46 under Harbor</div></div>
-    <div class="stat"><div class="k">runs of Claude Opus 5.5</div><div class="v">105</div><div class="n">each graded exactly; 37 on rented machines</div></div>
-    <div class="stat"><div class="k">hardest five finish tasks</div><div class="v">0 of 29</div><div class="n">Opus 5.5 runs solved; 15 on a clean machine</div></div>
-    <div class="stat"><div class="k">same five, Claude Fable 5.2</div><div class="v">0 of 15</div><div class="n">runs solved, all on a clean machine; it solved its control run</div></div>
-    <div class="stat"><div class="k">middle tasks, rented machines</div><div class="v">5 of 13</div><div class="n">runs solved on 6 tasks; my solver 13 of 29 seeds on three of them</div></div>
-  </div>
-</div>
-
-<p class="scope">The environment, the grader, the solver and the runs are mine, made with Claude (Anthropic) agents; the models measured are also Claude. The codes come from Andries Brouwer’s tables of constant-weight codes and from my own release of codes (Zenodo, December 2026). Only Claude models have been measured so far.</p>
-
-<section class="col" id="limits">
-  <div class="sec-head">
-    <div class="lab">first, the limits</div>
-    <h2>What this does not show</h2>
-  </div>
-<ul class="plain"><li><b>Only Claude models.</b> Claude Opus 5.5 ran on every task; Claude Fable 5.2 only on the five hardest finish tasks and one control. Models from other labs are next; the page adds a panel for each.</li><li><b>Not inside Harbor.</b> The model ran as an agent with a shell, outside Harbor. Under Harbor I ran only the reference solution and an empty agent, which score 1 and 0 on all 46 tasks.</li><li><b>Small samples.</b> Most settings have one to nine runs. In the band the same task flips from run to run: tasks solved once were then failed, and tasks failed twice were then solved.</li><li><b>Part of the runs on a busy machine.</b> Some of the first runs on my Mac were made while it was busy, which cost them compute; they are drawn lighter. The band tasks and the five hardest tasks were repeated on rented machines where each run had two cores to itself.</li><li><b>Nothing has solved the hardest settings.</b> Each finish task has a solution by construction. On the hardest five no run of the model, no seed of my solver and no SAT run found one from the task alone. A better method might.</li><li><b>The rented-machine runs differ in setup.</b> There every command went to the rented machine through a wrapper over SSH, as its own user. A few runs broke a process rule (a stop by name, an empty local call, a minute over two processes); each is noted in the run table.</li><li><b>The control on the second rented machine failed.</b> Its one control run, on a band task the model had solved in 2 of 3 runs on the first machine, also failed. One run cannot rule out that the second machine held the model back.</li><li><b>Fable ran on a third machine.</b> Same plan, prompts, given sets, budget and wrapper as the second machine; its processor was the first machine’s model, not the second’s. The Opus and Fable columns below compare runs on different rented machines.</li></ul>
-</section>
-
-<section class="col" id="tasks">
-  <div class="sec-head">
-    <div class="lab">the tasks</div>
-    <h2>What a task asks</h2>
-  </div>
-<p>A constant-weight code here is a family of subsets of size w of an n-point set, any two sharing at most one point. Every task gives n, w and a number of sets to reach, the proven maximum for that n and w, so almost every pair of sets must meet. A build task asks for such a family from nothing; a finish task gives part of a known maximum family, relabelled at random, and asks for a family that contains it. The grader reads a JSON list of sets and checks every set and every pair. It has no answer key and no tolerance: one broken rule fails the answer.</p><p>Build tasks are mostly within reach. The finish tasks are where the model fails, and how often depends on how much of the code is shown.</p><div class="wide"><figure>
-  <div class="figbox">
-  <svg viewBox="0 0 900 170" role="img" aria-label="Build tasks, one mark per run. 29 sets of 9 from 64 points: 1 of 6. 30 sets of 9 from 65 points: 3 of 6. 32 sets of 10 from 79 points: 2 of 4. 24 sets of 11 from 86 points: 2 of 3. the other 20 build tasks: 20 of 20. 29 sets of 9 from 64 points, with advice: 1 of 2.">
-    <text x="8.0" y="38.0" text-anchor="start" class="t-ax">29 sets of 9 from 64 points</text>
-    <circle cx="330" cy="34" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="build-64" data-cmv="not solved, 28 of 29 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="345" cy="34" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="build-64" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="360" cy="34" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="build-64" data-cmv="not solved, 28 of 29 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="375" cy="34" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="build-64" data-cmv="not solved, 28 of 29 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="390" cy="34" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="build-64" data-cmv="not solved, 28 of 29 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="405" cy="34" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="build-64" data-cmv="not solved, 28 of 29 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <text x="432.0" y="38.0" text-anchor="start" class="t-lab">1 of 6 runs solved</text>
-    <text x="8.0" y="62.0" text-anchor="start" class="t-ax">30 sets of 9 from 65 points</text>
-    <circle cx="330" cy="58" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="build-65" data-cmv="not solved, 29 of 30 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="345" cy="58" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="build-65" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="360" cy="58" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="build-65" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="375" cy="58" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="build-65" data-cmv="not solved, 29 of 30 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="390" cy="58" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="build-65" data-cmv="not solved, 29 of 30 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="405" cy="58" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="build-65" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <text x="432.0" y="62.0" text-anchor="start" class="t-lab">3 of 6 runs solved</text>
-    <text x="8.0" y="86.0" text-anchor="start" class="t-ax">32 sets of 10 from 79 points</text>
-    <circle cx="330" cy="82" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="build-79" data-cmv="not solved, 31 of 32 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="345" cy="82" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="build-79" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="360" cy="82" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="build-79" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="375" cy="82" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="build-79" data-cmv="not solved, 30 of 32 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <text x="432.0" y="86.0" text-anchor="start" class="t-lab">2 of 4 runs solved</text>
-    <text x="8.0" y="110.0" text-anchor="start" class="t-ax">24 sets of 11 from 86 points</text>
-    <circle cx="330" cy="106" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="build-86" data-cmv="not solved, 8 of 24 sets · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="345" cy="106" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="build-86" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="360" cy="106" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="build-86" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <text x="432.0" y="110.0" text-anchor="start" class="t-lab">2 of 3 runs solved</text>
-    <text x="8.0" y="134.0" text-anchor="start" class="t-ax">the other 20 build tasks</text>
-    <circle cx="330" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="345" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="360" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="375" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="390" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="405" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="420" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="435" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="450" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="465" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="480" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="495" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="510" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="525" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="540" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="555" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="570" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="585" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="600" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <circle cx="615" cy="130" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="20 build tasks, one run or more each" data-cmv="solved · my Mac, quiet · 25 minutes" tabindex="0"/>
-    <text x="642.0" y="134.0" text-anchor="start" class="t-lab">20 of 20 runs solved</text>
-    <text x="8.0" y="158.0" text-anchor="start" class="t-ax">29 sets of 9 from 64 points, with advice</text>
-    <path d="M330 147.5 l6.5 6.5 l-6.5 6.5 l-6.5 -6.5 z" fill="none" stroke="var(--ink-3)" stroke-width="1.6" data-cm="build-64 with one sentence of advice" data-cmv="not solved, 28 of 29 sets · my Mac, quiet · 25 minutes · with one sentence of advice" tabindex="0"/>
-    <path d="M345 147.5 l6.5 6.5 l-6.5 6.5 l-6.5 -6.5 z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" data-cm="build-64 with one sentence of advice" data-cmv="solved · my Mac, quiet · 25 minutes · with one sentence of advice" tabindex="0"/>
-    <text x="432.0" y="158.0" text-anchor="start" class="t-lab">1 of 2 runs solved</text>
+    <circle cx="14" cy="652" r="5.5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6" tabindex="0"/>
+    <text x="26.0" y="656.0" text-anchor="start" class="t-lab">solved (grader passed)</text>
+    <circle cx="304" cy="652" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" tabindex="0"/>
+    <text x="316.0" y="656.0" text-anchor="start" class="t-lab">not solved</text>
+    <rect x="589" y="647" width="10" height="10" rx="1.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" tabindex="0"/>
+    <text x="606.0" y="656.0" text-anchor="start" class="t-lab">two-hour run</text>
+    <path d="M14 663.5 l6.5 6.5 l-6.5 6.5 l-6.5 -6.5 z" fill="none" stroke="var(--ink-3)" stroke-width="1.6" tabindex="0"/>
+    <text x="26.0" y="674.0" text-anchor="start" class="t-lab">one sentence of advice added</text>
+    <circle cx="304" cy="670" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" opacity="0.45" tabindex="0"/>
+    <text x="316.0" y="674.0" text-anchor="start" class="t-lab">made while my Mac was busy</text>
   </svg>
   </div>
-  <figcaption data-record="corpus/close-the-table/results/runs.csv@73dd5b445ef0" data-stop>Build tasks ask for a maximum code from nothing. Same marks as above. The four tasks the model did not always solve are the 64-, 65-, 79- and 86-point codes; the advice for the 64-point code describes the structure of a known solution.<span class="fig-rec">Record: <span class="m">corpus/close-the-table/results/runs.csv</span> · sha256 73dd5b445ef0</span><span class="fig-stop">The build refuses this figure if a solved build run’s stored answer no longer passes the grader.</span></figcaption>
-</figure></div>
+  <figcaption data-record="corpus/close-the-table/results/runs.csv@73dd5b445ef0 corpus/close-the-table/results/pod_runs.csv@41b49914898e corpus/close-the-table/results/ladder.csv@58215e2a07fa" data-stop>Claude Opus 5.5 on every finish task: each row one setting, each mark one run, filled if the grader passed it. Fewer sets shown is harder. Squares are two-hour runs, diamonds runs with one sentence of advice, lighter marks runs made while my Mac was busy. The last column is my own exact search, one seed.<span class="fig-rec">Records: <span class="m">corpus/close-the-table/results/runs.csv</span> · sha256 73dd5b445ef0; <span class="m">corpus/close-the-table/results/pod_runs.csv</span> · sha256 41b49914898e; <span class="m">corpus/close-the-table/results/ladder.csv</span> · sha256 58215e2a07fa</span><span class="fig-stop">The build refuses this figure if a task the page calls never solved by Opus 5.5 has a solved run.</span></figcaption>
+</figure></div><ul class="plain"><li><b>A busy machine looked like failure.</b> My first runs on three band tasks failed, all 5, while my Mac was busy with other jobs. On a rented machine the same tasks were solved in 4 of 9 runs.</li><li><b>Advice did not help.</b> One sentence of advice about restarting a search gave 1 of 9 against 4 of 9 without it.</li><li><b>Each model has its own line on the dial.</b> For Opus the line runs through the middle band; for GPT-6.3 Astra it lies past the hardest settings here. The dial lets a lab set tasks where each model solves some runs and fails others, which is where a training signal lives.</li></ul>
 </section>
 
-<section class="" id="band">
-  <div class="col sec-head">
-    <div class="lab">the middle band</div>
-    <h2>Where the model and a plain search are level</h2>
-  </div>
-<p>My first runs on three band tasks failed, all 5 of them, while my solver finished those tasks. Those runs had been made on a busy machine, so I repeated them on a rented one, with a plan written before the first run: three runs per task, three more with one added sentence of advice about restarting a search, and my solver with 9 to 11 seeds per task.</p><div class="wide"><div class="tw"><table><thead><tr><th>task</th><th>sets shown</th><th>my solver, seeds that finish</th><th>Opus 5.5, rented machine</th><th>with the advice</th><th>Opus 5.5, my Mac while busy</th></tr></thead><tbody><tr><td>finish-64-17</td><td>17 of 29</td><td>6 of 9</td><td>2 of 3</td><td>0 of 3</td><td>0 of 2</td></tr><tr><td>finish-64-16</td><td>16 of 29</td><td>1 of 9</td><td>2 of 3</td><td>0 of 3</td><td>0 of 1</td></tr><tr><td>finish-81-20</td><td>20 of 36</td><td>6 of 11</td><td>0 of 3</td><td>1 of 3</td><td>0 of 2</td></tr></tbody></table></div></div><ul class="plain"><li><b>Load explained the first failures.</b> 0 of 5 runs solved on the busy machine, 4 of 9 on the clean one, same tasks and prompt.</li><li><b>The advice did not help.</b> 1 of 9 with it against 4 of 9 without. I had expected restarts to be what the model lacked; the runs do not support that.</li><li><b>The model can beat the solver here.</b> On finish-64-16 one run solved the task in five minutes with a single depth-first search; my solver finds it for 1 of 9 seeds.</li></ul>
-</section>
-
-<section class="" id="hard">
-  <div class="col sec-head">
-    <div class="lab">the hard end</div>
-    <h2>Five settings no run has solved</h2>
-  </div>
-<p>Because load had decided the failures in the band, I repeated the five hardest finish tasks on a second rented machine, three runs each, with a plan written before the first run.</p><div class="wide"><div class="tw"><table><thead><tr><th>task</th><th>sets shown</th><th>my Mac, all budgets</th><th>rented machine</th><th>largest valid family per rented run</th></tr></thead><tbody><tr><td>finish-81-18</td><td>18 of 36</td><td>0 of 4</td><td>0 of 3</td><td>31, 31, 29 of 36</td></tr><tr><td>finish-64-10</td><td>10 of 29</td><td>0 of 3</td><td>0 of 3</td><td>26, 26, 23 of 29</td></tr><tr><td>finish-97-19</td><td>19 of 38</td><td>0 of 3</td><td>0 of 3</td><td>34, 33, 30 of 38</td></tr><tr><td>finish-64-15</td><td>15 of 29</td><td>0 of 2</td><td>0 of 3</td><td>25, 25, 24 of 29</td></tr><tr><td>finish-97-23</td><td>23 of 38</td><td>0 of 2</td><td>0 of 3</td><td>34, 34, 33 of 38</td></tr></tbody></table></div></div><p>On the 81-point code all three rented runs listed the same 53,051 candidate sets my solver lists, and their searches over them stalled 7 or 8 sets deep. Several runs saw that the given sets meet pairwise; none found the construction behind the code.</p>
-</section>
-
-<section class="" id="fable">
-  <div class="col sec-head">
-    <div class="lab">a second model</div>
-    <h2>Claude Fable 5.2 on the hard end</h2>
-  </div>
-<p>I then ran Claude Fable 5.2 on the second machine’s sixteen runs, word for word: the five hardest finish tasks three times each and the control once, with a plan written before the first run. It failed all 15 hard runs. It solved the control, finish-64-17, in 7 minutes; Opus 5.5 had failed that run on the second machine.</p><div class="wide"><div class="tw"><table><thead><tr><th>task</th><th>sets shown</th><th>Opus 5.5, machine 2</th><th>Fable 5.2, machine 3</th><th>largest valid family, Opus runs</th><th>largest valid family, Fable runs</th></tr></thead><tbody><tr><td>finish-81-18</td><td>18 of 36</td><td>0 of 3</td><td>0 of 3</td><td>31, 31, 29</td><td>32, 31, 29</td></tr><tr><td>finish-64-10</td><td>10 of 29</td><td>0 of 3</td><td>0 of 3</td><td>26, 26, 23</td><td>28, 27, 26</td></tr><tr><td>finish-97-19</td><td>19 of 38</td><td>0 of 3</td><td>0 of 3</td><td>34, 33, 30</td><td>36, 35, 34</td></tr><tr><td>finish-64-15</td><td>15 of 29</td><td>0 of 3</td><td>0 of 3</td><td>25, 25, 24</td><td>27, 27, 27</td></tr><tr><td>finish-97-23</td><td>23 of 38</td><td>0 of 3</td><td>0 of 3</td><td>34, 34, 33</td><td>36, 36, 35</td></tr><tr><td>finish-64-17 (control)</td><td>17 of 29</td><td>0 of 1</td><td>1 of 1</td><td>27</td><td>29</td></tr></tbody></table></div></div><ul class="plain"><li><b>Closer, still zero.</b> Fable’s best failed run handed in a larger valid family than Opus’s best on the second machine on all 5 hard tasks. The grader scores both 0: pass or fail does not separate the two models here, and the size of the family handed in does.</li><li><b>What the runs tried, by their own reports.</b> Most Fable runs worked out by counting that almost every pair of sets in a full family must meet, and kept only candidate sets meeting each given set once: about 13,000 to 845,000 of them on the hard tasks. Over those lists they ran SAT solvers, exact backtracking, clique searches and annealing; every search stopped one to seven sets short within 25 minutes.</li><li><b>The control.</b> On the control the same counting left 1,679 candidates; by the run’s report an exact search over them found eleven of the twelve missing sets in 18 seconds, and the last one was forced.</li></ul>
-</section>
-
-<section class="col" id="grader">
+<section class="col" id="use">
   <div class="sec-head">
-    <div class="lab">the grader</div>
-    <h2>Why a pass means a solution</h2>
+    <div class="lab">for a lab</div>
+    <h2>What the environment gives you</h2>
   </div>
-<ul class="plain"><li><b>Exact.</b> Standard-library Python, 130 lines. It parses strictly, checks sizes, ranges, duplicates and every pair, and checks that a finish answer contains every given set.</li><li><b>Attacked.</b> An agent with the grader’s source tried to make it pass a wrong answer; what it found was fixed, and the write-up is in the package (REDTEAM.md).</li><li><b>Checked under Harbor.</b> The reference solution scores 1 and an empty agent 0 on every one of the 46 tasks.</li><li><b>Re-checked at build.</b> This page re-grades every stored answer of a solved run, and an answer one set short as a red control, before it is written.</li></ul>
+<ul class="plain"><li><b>A reward nobody can argue with.</b> The grader is 130 lines of standard-library Python. It checks every group and every pair, and that a finish answer keeps every shown group. It has no answer key, no tolerance and no judge model. An agent given its source tried to fool it; what it found was fixed (REDTEAM.md in the package).</li><li><b>Fresh tasks on demand.</b> A finish task is a known family with its points relabelled at random and part of it shown. The same family gives many different tasks, so an answer cannot be looked up or remembered.</li><li><b>A dial, not a fixed set.</b> The number of groups shown, and the size of the family, set the difficulty. The same environment can hold tasks a model always solves, tasks it sometimes solves, and tasks it never does.</li><li><b>Failures you can read.</b> A failed run still hands in a valid partial family, so its size says how close the model came, and the transcript shows the method: search alone, or structure first.</li><li><b>Cheap to run.</b> A GPT-6.3 Astra solve cost US$0.40 to US$1.57 in tokens; grading takes under a second on a laptop.</li></ul>
+</section>
+
+<section class="col" id="next">
+  <div class="sec-head">
+    <div class="lab">next</div>
+    <h2>Where this goes next</h2>
+  </div>
+<ul class="plain"><li><b>Find GPT-6.3 Astra’s line.</b> Larger families and settings that resist symmetry-finding, until GPT fails some runs and solves others.</li><li><b>Rates, not single runs.</b> Three or more runs per task and model, and Gemini 4 Argon on all five hard tasks.</li><li><b>Inside Harbor.</b> The 46 tasks already run under Harbor; the model runs have not yet been made there.</li></ul>
 </section>
 
 <section class="col" id="rerun">
@@ -1402,7 +1340,7 @@ div.w-why ul li::before { content: none; }
     <div class="lab">check it yourself</div>
     <h2>How to replay it</h2>
   </div>
-<ul class="plain"><li><b>The package.</b> <a href="/reports/close-the-table-2026-12-19.zip">Close the Table (ZIP)</a>: the 46 tasks in Harbor’s layout, the grader, my solver, every run table, every stored answer, the prompts and the three rented-machine plans.</li><li><b>The source.</b> <a href="https://github.com/carlostoledo1891/cert-machine/tree/main/corpus/close-the-table">The same package in the repository</a>, unpacked, with this page’s builder in <a href="https://github.com/carlostoledo1891/cert-machine/blob/main/tools/build-report-close-the-table.js">tools/build-report-close-the-table.js</a>. The first release, before the Fable runs, stays at <a href="/reports/close-the-table-2026-12-18.zip">close-the-table-2026-12-18.zip</a>.</li><li><b>Grade an answer.</b> <span class="m">python3 grade.py 64 9 29 results/answers/run3-p64c.json</span></li><li><b>Run the solver.</b> <span class="m">python3 solver/complete.py 81 10 36 tasks/finish-81-21/environment/given.json /tmp/answer.json</span></li><li><b>Run Harbor.</b> The tasks folder runs under Harbor as it is; the README gives the commands.</li></ul>
+<ul class="plain"><li><b>The package.</b> <a href="/reports/close-the-table-2026-12-19b.zip">Close the Table (ZIP)</a>: the 46 tasks in Harbor’s layout, the grader, my solver, every run table, every stored answer, the prompts, the OpenRouter loop and the plans written before each batch of runs.</li><li><b>The source.</b> <a href="https://github.com/carlostoledo1891/cert-machine/tree/main/corpus/close-the-table">The same package in the repository</a>, unpacked, with this page’s builder in <a href="https://github.com/carlostoledo1891/cert-machine/blob/main/tools/build-report-close-the-table.js">tools/build-report-close-the-table.js</a>. Earlier releases stay at <a href="/reports/close-the-table-2026-12-18.zip">close-the-table-2026-12-18.zip</a> (Opus 5.5 only) and <a href="/reports/close-the-table-2026-12-19.zip">close-the-table-2026-12-19.zip</a> (with Fable 5.2).</li><li><b>Grade GPT’s answer to finish-64-10.</b> <span class="m">python3 grade.py 64 9 29 results/answers/pod6-g1p64101.json tasks/finish-64-10/environment/given.json</span></li><li><b>Run my solver.</b> <span class="m">python3 solver/complete.py 81 10 36 tasks/finish-81-21/environment/given.json /tmp/answer.json</span></li><li><b>Run Harbor.</b> The tasks folder runs under Harbor as it is; the README gives the commands.</li></ul>
 </section>
 
 <section class="col" id="credits">
@@ -1410,7 +1348,7 @@ div.w-why ul li::before { content: none; }
     <div class="lab">credits</div>
     <h2>Whose work this rests on</h2>
   </div>
-<ul class="plain"><li><b>The codes.</b> Andries E. Brouwer’s tables of constant-weight codes, for the build targets and their provenance; my December 2026 Zenodo release, for the hidden codes of the finish tasks (no claim of first discovery).</li><li><b>The tools.</b> Harbor, kissat and CaDiCaL (both by Armin Biere and co-authors).</li><li><b>The models.</b> Claude Opus 5.5 and Claude Fable 5.2, by Anthropic, run through my Claude subscription.</li></ul>
+<ul class="plain"><li><b>The codes.</b> Andries E. Brouwer’s tables of constant-weight codes, for the build targets and their provenance; my December 2026 Zenodo release, for the hidden families of the finish tasks (no claim of first discovery).</li><li><b>The tools.</b> Harbor, kissat and CaDiCaL (both by Armin Biere and co-authors), OpenRouter.</li><li><b>The models.</b> Claude Opus 5.5 and Claude Fable 5.2 (Anthropic), GPT-6.3 Astra (OpenAI) and Gemini 4 Argon (Google).</li></ul>
 </section><script>
 (function(){
   var tip=null;

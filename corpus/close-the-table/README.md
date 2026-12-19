@@ -1,6 +1,6 @@
 # Close the Table
 
-46 tasks from the theory of constant-weight codes, each graded exactly by a 130-line program. I ran Claude Opus 5.5 on them: 64 graded runs with a shell, a C++ compiler and a 25-minute budget, 4 more with a two-hour budget, and 37 more on rented machines with nothing else running. On the build tasks it solved 20 of 24 on every run and `build-64` in 1 of 6. The finish tasks show part of a code and ask for the rest, and the number of sets shown works as a dial. With most of the code shown the model solves the task. With fewer sets shown it failed every run on 5 tasks: 29 runs, 15 of them on a rented machine with nothing else running and 3 with two hours. In between is a band where it solves some runs and not others: on the first rented machine it solved 5 of 12 runs across six tasks. My own solver, which reads only the task, finishes three of those tasks for 13 of 29 seeds. Claude Fable 5.2, run the same way on those five tasks, failed all 15 of its runs too, though it solved a control task Opus had failed on the same setup.
+46 tasks from the theory of constant-weight codes, each graded exactly by a 130-line program. I ran Claude Opus 5.5 on them: 64 graded runs with a shell, a C++ compiler and a 25-minute budget, 4 more with a two-hour budget, and 37 more on rented machines with nothing else running. On the build tasks it solved 20 of 24 on every run and `build-64` in 1 of 6. The finish tasks show part of a code and ask for the rest, and the number of sets shown works as a dial. With most of the code shown the model solves the task. With fewer sets shown it failed every run on 5 tasks: 29 runs, 15 of them on a rented machine with nothing else running and 3 with two hours. In between is a band where it solves some runs and not others: on the first rented machine it solved 5 of 12 runs across six tasks. My own solver, which reads only the task, finishes three of those tasks for 13 of 29 seeds. Claude Fable 5.2, run the same way on those five tasks, failed all 15 of its runs too, though it solved a control task Opus had failed on the same setup. GPT-6.3 Astra, run once on each of those five tasks through OpenRouter, solved all five, in four of them by finding a symmetry in the given sets; Gemini 4 Argon came within one set on the one it tried.
 
 ![One row per task, one mark per run, placed at the time the run took](results/chart.svg)
 
@@ -96,6 +96,21 @@ The last three columns are solved runs / runs. "My machine" is the 8-core Mac th
 - **Closer, still zero.** Fable's best run handed in a larger valid family than Opus's best on all 5 tasks. The grader scores both 0: on these tasks pass or fail does not separate the two models, and the size of the family handed in does.
 - **What the runs tried, by their own reports.** Most worked out by counting that almost every pair of sets in a full family must meet and kept only candidate sets that meet each given set once (about 13,000 to 845,000 on the hard tasks; 1,679 on the control, where an exact search then closed the code). SAT solvers, exact backtracking, clique searches and annealing over those lists all stopped one to seven sets short.
 
+**Models from other labs.** GPT-6.3 Astra (OpenAI) and Gemini 4 Argon (Google) ran through OpenRouter, in my own agent loop ([`results/openrouter_loop.py`](results/openrouter_loop.py)): the same `TASK.md`, the same wrapper to a rented machine as their only way to compute, the same 25 minutes, reasoning effort high. Plan and amendments, each written before its runs: [`results/openrouter_plan.md`](results/openrouter_plan.md). Each run had two cores to itself on a rented AMD Threadripper 7960X, except GPT's control run, which ran on an earlier rented machine.
+
+| Task | Sets shown | GPT-6.3 Astra | Gemini 4 Argon |
+|---|---:|---|---|
+| `finish-64-15` | 15 of 29 | solved, 5 min, US$1.13 | not solved, 28 of 29 sets, US$1.03 |
+| `finish-64-10` | 10 of 29 | solved, 4 min, US$0.40 | – |
+| `finish-81-18` | 18 of 36 | solved, 10 min, US$1.57 | – |
+| `finish-97-23` | 23 of 38 | solved, 7 min, US$0.91 | – |
+| `finish-97-19` | 19 of 38 | solved, 12 min, US$0.87 | – |
+| `finish-64-17` (control) | 17 of 29 | solved, 1 min, US$0.26 | solved, 16 min, US$0.58 |
+
+- **GPT-6.3 Astra solved all 5 hard tasks, one run each, in 4 to 12 minutes.** Each answer passes `grade.py` and a second, independent check.
+- **How, by its reports and its code.** In four of the five it searched for a symmetry of the given sets (a relabelling of the points that maps them onto themselves), extended it, and finished with an exact cover; on `finish-64-15` it split the task into about 100 cases by how often each point appears and ran a C++ search. The Claude runs searched without using such a symmetry. [`results/openrouter_methods.md`](results/openrouter_methods.md) quotes the code behind each claim.
+- **One run per task.** These show the tasks are within GPT's reach, not a rate. Gemini 4 Argon ran on two tasks only. OpenRouter limits a new account to 20 requests a minute per model, shared by the four GPT runs made at once. The 8 runs cost US$6.74 in tokens.
+
 ### What the failures look like
 
 - *One set short.* On `build-64` and `build-65` every failed run returned a family taken from a projective plane (28 and 29 sets), one short of the target. The runs that succeeded left the plane, restated the problem from the other side (sets become points, elements become lines) and searched for a design under a small symmetry. Several failed runs reached that restatement too, and the symmetries they tried gave no solution in the time.
@@ -180,7 +195,7 @@ Every run is a row in [`results/runs.csv`](results/runs.csv) and every graded an
 
 ## Limits
 
-- **Only Claude models.** Claude Opus 5.5 ran on every task; Claude Fable 5.2 only on the five hardest finish tasks and one control. Models from other labs have not been measured. The Harbor commands above run any other agent on the same tasks.
+- **Few runs of the other models.** Claude Opus 5.5 ran on every task; Claude Fable 5.2, GPT-6.3 Astra and Gemini 4 Argon only on some of the five hardest finish tasks and the control, GPT and Gemini once per task and in a different harness (my OpenRouter loop, not Claude's agent). The Harbor commands above run any other agent on the same tasks.
 - **Small samples.** Most tasks have one or two runs; the four hard build tasks have between 3 and 6, and the three band tasks have five or six plus the runs with advice. The rates are rough. The band tasks show how far a single run can mislead: tasks solved once were then failed, and tasks failed twice were then solved.
 - **Nothing solves the hardest settings.** Every finish task has a solution by construction, and the reference solution rebuilds it from the hidden code. On the settings below the band, nothing I tried finds an answer from the task alone: not the model in 25 minutes or two hours, not the solver in 300 million steps, not a SAT solver. I cannot say whether a better method would, and part of those model runs were made on a busy machine.
 - **The solver's outcome depends on its seed and on the compiler.** Its restarts shuffle with the C++ standard library, so the same seed gives a different search under clang on my Mac and under g++ on the rented machine: seed 1 finished all three band tasks on the Mac and one of the three on the rented machine. The dial table is one seed on the Mac. [`results/solver_seeds.csv`](results/solver_seeds.csv) has the seeds run on the rented machine. I chose the step limit after seeing where the solver finished.
