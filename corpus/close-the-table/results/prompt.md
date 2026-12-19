@@ -85,3 +85,5 @@ Then at most five lines on your method and what you tried.
 ```
 
 The runs on the second rented machine (`experiment` = `clean-2`) used the plain version of this file, with their own task's numbers.
+
+The Claude Fable 5.2 runs on the third rented machine (`experiment` = `clean-3`) used the second machine's files word for word: only the folder path and the run name differ.

@@ -4,7 +4,7 @@
    word of 19 December 2026 ("build a report page already before running the other models").
 
    EVERY NUMBER IS READ FROM THE RUN TABLES in corpus/close-the-table/results/ (runs.csv: the runs on my Mac;
-   pod_runs.csv: the runs on two rented machines; ladder.csv and solver_seeds.csv: my solver; harbor.csv: the
+   pod_runs.csv: the runs on three rented machines, the third one Claude Fable 5.2's; ladder.csv and solver_seeds.csv: my solver; harbor.csv: the
    reference and empty agents under Harbor). A run's outcome is the grader's pass or fail on its answer file, as
    written in the table when the run was graded. The builder re-grades every stored answer that the tables mark
    solved and refuses if one no longer passes.
@@ -26,9 +26,9 @@ const die = (m) => { console.error('CLOSE-THE-TABLE REPORT REFUSED: ' + m); proc
 
 const ENV = 'corpus/close-the-table';
 const RES = ENV + '/results';
-const ZIP = 'corpus/close-the-table-2026-12-18.zip';   /* served at /reports/ by tools/build-site.js */
-const ZIP_OUT = 'close-the-table-2026-12-18.zip';
-const MODELS = [{ id: 'claude-opus-5.5', name: 'Claude Opus 5.5' }];
+const ZIP = 'corpus/close-the-table-2026-12-19.zip';   /* served at /reports/ by tools/build-site.js */
+const ZIP_OUT = 'close-the-table-2026-12-19.zip';   /* the 2026-12-18 release stays served beside it */
+const MODELS = [{ id: 'claude-opus-5.5', name: 'Claude Opus 5.5' }, { id: 'claude-fable-5.2', name: 'Claude Fable 5.2' }];
 const GH = 'https://github.com/carlostoledo1891/cert-machine/blob/main/';
 const e = C.esc;
 const m = (s) => '<span class="m">' + C.esc(s) + '</span>';
@@ -117,13 +117,24 @@ const b64 = of(runsOf('build-64', OPUS));
 const allOpus = RUNS.filter((r) => r.model === OPUS);
 /* the band test on the first rented machine, and the same tasks on the busy Mac */
 const BT = ['finish-64-17', 'finish-64-16', 'finish-81-20'];
-const busyBand = of(RUNS.filter((r) => BT.includes(r.task) && r.where === 'busy' && r.minutes === 25));
-const cleanPlain = of(RUNS.filter((r) => BT.includes(r.task) && r.where === 'clean-1' && r.arm === 'plain'));
-const cleanHint = of(RUNS.filter((r) => BT.includes(r.task) && r.where === 'clean-1' && r.arm === 'hint'));
+const isOpus = (r) => r.model === OPUS;
+const busyBand = of(RUNS.filter((r) => isOpus(r) && BT.includes(r.task) && r.where === 'busy' && r.minutes === 25));
+const cleanPlain = of(RUNS.filter((r) => isOpus(r) && BT.includes(r.task) && r.where === 'clean-1' && r.arm === 'plain'));
+const cleanHint = of(RUNS.filter((r) => isOpus(r) && BT.includes(r.task) && r.where === 'clean-1' && r.arm === 'hint'));
 /* the middle tasks repeated on rented machines: every plain or control run there on a task that is not never solved */
-const cleanMid = RUNS.filter((r) => (r.where === 'clean-1' || r.where === 'clean-2') && plain(r) && !never.some((t) => t.name === r.task));
+const cleanMid = RUNS.filter((r) => isOpus(r) && (r.where === 'clean-1' || r.where === 'clean-2') && plain(r) && !never.some((t) => t.name === r.task));
 const cleanBand = of(cleanMid), cleanMidTasks = new Set(cleanMid.map((r) => r.task)).size;
 if (never.length !== 5 || cleanBand.n !== 13) die('expected five never-solved tasks and 13 middle runs on rented machines; the prose was written for those');
+/* Claude Fable 5.2: the five hardest tasks and one control, on a third rented machine, the second machine's plan word for word */
+const FABLE = MODELS[1].id;
+const fableRuns = RUNS.filter((r) => r.model === FABLE);
+const fableHard = fableRuns.filter((r) => never.some((t) => t.name === r.task));
+const fableCtl = fableRuns.filter((r) => r.arm === 'control');
+const opusCtl2 = RUNS.filter((r) => isOpus(r) && r.where === 'clean-2' && r.arm === 'control');
+if (fableRuns.some((r) => r.where !== 'clean-3')) die('a Fable run outside the third rented machine');
+if (fableHard.length !== 15 || fableCtl.length !== 1 || fableHard.length + fableCtl.length !== fableRuns.length) die('expected 15 Fable runs on the hardest tasks and one control; the prose was written for those');
+if (of(fableHard).k !== 0) die('a Fable run solved a hard task; the page says none did');
+if (!fableCtl[0].ok || opusCtl2.length !== 1 || opusCtl2[0].ok) die('the control outcomes changed; the prose says Fable solved it and Opus did not');
 const seedOf = (task) => ({ k: SEEDS.filter((s) => s.task === task && s.solver_outcome === 'found').length, n: SEEDS.filter((s) => s.task === task).length });
 const seedAll = { k: BT.reduce((s, t) => s + seedOf(t).k, 0), n: BT.reduce((s, t) => s + seedOf(t).n, 0) };
 for (const s of SEEDS) if (s.solver_outcome === 'found' && s.answer_passes_grader !== 'yes') die('a solver seed answer is marked found but not passing');
@@ -143,9 +154,9 @@ const solverWord = (task) => {
   if (/candidate/.test(l.solver_outcome)) return 'not tried, over 1M candidates';
   return 'not found in ' + num(l.step_limit / 1e6) + 'M steps';
 };
-const ORDER = { 'clean-2': 0, 'clean-1': 0, mac: 1, busy: 2 };
+const ORDER = { 'clean-3': 0, 'clean-2': 0, 'clean-1': 0, mac: 1, busy: 2 };
 const ord = (r) => ORDER[r.where] * 2 + (r.prompt === 'hint' ? 1 : 0);
-const whereWord = { 'clean-1': 'rented machine 1', 'clean-2': 'rented machine 2', mac: 'my Mac, quiet', busy: 'my Mac, busy' };
+const whereWord = { 'clean-1': 'rented machine 1', 'clean-2': 'rented machine 2', 'clean-3': 'rented machine 3', mac: 'my Mac, quiet', busy: 'my Mac, busy' };
 function dot(x, y, r, head) {
   const two = r.minutes === 120, op = r.where === 'busy' ? ' opacity="0.45"' : '';
   const val = (r.ok ? 'solved' : 'not solved, ' + r.blocks + ' of ' + r.target + ' sets') + ' · ' + whereWord[r.where] + ' · ' + (two ? 'two hours' : '25 minutes');
@@ -159,16 +170,18 @@ function hero(w, narrow) {
   const alt = [];
   for (const M of MODELS) {
     if (!RUNS.some((r) => r.model === M.id)) continue;
-    body.push(CH.txt(8, y + 4, M.name + ', the finish tasks', 't-ax', 'start')); y += 14;
+    if (M.id !== OPUS) y += 18;   /* room between one model's panel and the next */
+    body.push(CH.txt(8, y + 4, M.name + (M.id === OPUS ? ', the finish tasks' : ', the five hardest finish tasks and one control'), 't-ax', 'start')); y += 14;
     for (const n of CODES) {
-      const ts = FIN.filter((t) => t.n === n).sort((p, q) => q.shown - p.shown);
+      const ts = FIN.filter((t) => t.n === n && (M.id === OPUS || runsOf(t.name, M.id, anyRun).length)).sort((p, q) => q.shown - p.shown);
+      if (!ts.length) continue;
       y += 26; body.push(CH.txt(8, y, n + ' points, ' + ts[0].target + ' sets', 't-ax', 'start'));
       if (!narrow) { body.push(CH.txt(262, y, 'runs', 't-lab', 'start')); body.push(CH.txt(420, y, 'solved', 't-lab', 'start')); body.push(CH.txt(640, y, 'my solver, one seed', 't-lab', 'start')); }
       y += 6;
       for (const t of ts) {
         const rs = runsOf(t.name, M.id, anyRun).sort((p, q) => ord(p) - ord(q) || p.minutes - q.minutes);
         const o = of(rs), z = zone(o), head = t.name + ' · ' + t.shown + ' of ' + t.target + ' sets shown';
-        alt.push(t.name + ': ' + (o.n ? o.k + ' of ' + o.n + ' runs solved' : 'not run') + '; solver ' + solverWord(t.name));
+        alt.push(M.name + ', ' + t.name + ': ' + (o.n ? o.k + ' of ' + o.n + ' runs solved' : 'not run') + '; solver ' + solverWord(t.name));
         y += narrow ? 20 : 22;
         body.push(CH.txt(8, y + 4, t.shown + ' of ' + t.target + ' shown', 't-ax', 'start'));
         const x0 = narrow ? 150 : 268;
@@ -203,7 +216,7 @@ const HERO = C.figure({ hero: true, svgRaw: hero(900, false), svgNarrowRaw: hero
   record: [RES + '/runs.csv', RES + '/pod_runs.csv', RES + '/ladder.csv'],
   stop: 'a run the tables mark solved has a stored answer that the grader no longer passes, an answer one set short is not failed, or a task the page calls never solved has a solved run',
   caption: 'Each finish task shows part of a maximum code and asks for the rest; fewer sets shown is harder. Each mark is one run of the model with a shell and a 25-minute budget (squares: two hours), graded by the exact grader. '
-    + 'Runs on the rented machines come first in each row, then runs on my Mac; lighter marks were made while my Mac was busy with other jobs. Diamonds are runs with one sentence of advice added to the prompt (see the band section). The solver column is my own exact search, one seed, on my Mac.' });
+    + 'The second panel is Claude Fable 5.2, run the same way on a third rented machine. Runs on the rented machines come first in each row, then runs on my Mac; lighter marks were made while my Mac was busy with other jobs. Diamonds are runs with one sentence of advice added to the prompt (see the band section). The solver column is my own exact search, one seed, on my Mac.' });
 
 /* ---- the build tasks ---- */
 function figBuild() {
@@ -232,7 +245,8 @@ O.push(C.header({
   title: TITLE,
   deck: 'I built an RL environment from constant-weight codes: 46 tasks, each asking for a family of sets in which any two share at most one point, each graded by a 130-line program that checks every pair. '
     + 'Build tasks ask for a maximum code from nothing; finish tasks show part of one and ask for the rest, and the number of sets shown works as a difficulty dial. '
-    + 'I ran Claude Opus 5.5 on them ' + allOpus.length + ' times. On the five hardest finish settings it failed all ' + neverRuns.length + ' runs, ' + neverClean.length + ' of them on a rented machine with nothing else running.'
+    + 'I ran Claude Opus 5.5 on them ' + allOpus.length + ' times. On the five hardest finish settings it failed all ' + neverRuns.length + ' runs, ' + neverClean.length + ' of them on a rented machine with nothing else running. '
+    + 'Claude Fable 5.2, run the same way on those five settings, failed all ' + fableHard.length + ' of its runs too, though it solved a control task that Opus had failed on the same setup.'
 }));
 O.push(HERO);
 O.push('<div class="col">' + W.legendHtml({ compact: true, from: [W.DECIDED] }) + '</div>');
@@ -244,22 +258,24 @@ O.push(C.tldr({
 }));
 O.push(C.stats([
   { k: 'tasks', v: '46', n: buildTasks.length + ' build, ' + finishTasks.length + ' finish; reference 1 and empty agent 0 on all 46 under Harbor' },
-  { k: 'runs of Claude Opus 5.5', v: num(allOpus.length), n: 'each graded exactly; ' + RUNS.filter((r) => r.where.startsWith('clean')).length + ' on rented machines' },
-  { k: 'hardest five finish tasks', v: ofs(of(neverRuns)), n: 'runs solved; ' + neverClean.length + ' on a clean machine' },
+  { k: 'runs of Claude Opus 5.5', v: num(allOpus.length), n: 'each graded exactly; ' + allOpus.filter((r) => r.where.startsWith('clean')).length + ' on rented machines' },
+  { k: 'hardest five finish tasks', v: ofs(of(neverRuns)), n: 'Opus 5.5 runs solved; ' + neverClean.length + ' on a clean machine' },
+  { k: 'same five, Claude Fable 5.2', v: ofs(of(fableHard)), n: 'runs solved, all on a clean machine; it solved its control run' },
   { k: 'middle tasks, rented machines', v: ofs(cleanBand), n: 'runs solved on ' + cleanMidTasks + ' tasks; my solver ' + ofs(seedAll) + ' seeds on three of them' }
 ]));
-O.push(C.scope('The environment, the grader, the solver and the runs are mine, made with Claude (Anthropic) agents; the model measured is also Claude. The codes come from Andries Brouwer’s tables of constant-weight codes and from my own release of codes (Zenodo, December 2026). Only one model has been measured so far.'));
+O.push(C.scope('The environment, the grader, the solver and the runs are mine, made with Claude (Anthropic) agents; the models measured are also Claude. The codes come from Andries Brouwer’s tables of constant-weight codes and from my own release of codes (Zenodo, December 2026). Only Claude models have been measured so far.'));
 
 O.push(C.section({
   lab: 'first, the limits', title: 'What this does not show', id: 'limits',
   bodyRaw: C.plainList([
-    { b: 'One model.', text: 'Only Claude Opus 5.5 has run so far. Other models are next; the page adds a panel for each.' },
+    { b: 'Only Claude models.', text: 'Claude Opus 5.5 ran on every task; Claude Fable 5.2 only on the five hardest finish tasks and one control. Models from other labs are next; the page adds a panel for each.' },
     { b: 'Not inside Harbor.', text: 'The model ran as an agent with a shell, outside Harbor. Under Harbor I ran only the reference solution and an empty agent, which score 1 and 0 on all 46 tasks.' },
     { b: 'Small samples.', text: 'Most settings have one to nine runs. In the band the same task flips from run to run: tasks solved once were then failed, and tasks failed twice were then solved.' },
     { b: 'Part of the runs on a busy machine.', text: 'Some of the first runs on my Mac were made while it was busy, which cost them compute; they are drawn lighter. The band tasks and the five hardest tasks were repeated on rented machines where each run had two cores to itself.' },
     { b: 'Nothing has solved the hardest settings.', text: 'Each finish task has a solution by construction. On the hardest five no run of the model, no seed of my solver and no SAT run found one from the task alone. A better method might.' },
     { b: 'The rented-machine runs differ in setup.', text: 'There every command went to the rented machine through a wrapper over SSH, as its own user. A few runs broke a process rule (a stop by name, an empty local call, a minute over two processes); each is noted in the run table.' },
-    { b: 'The control on the second rented machine failed.', text: 'Its one control run, on a band task the model had solved in 2 of 3 runs on the first machine, also failed. One run cannot rule out that the second machine held the model back.' }
+    { b: 'The control on the second rented machine failed.', text: 'Its one control run, on a band task the model had solved in 2 of 3 runs on the first machine, also failed. One run cannot rule out that the second machine held the model back.' },
+    { b: 'Fable ran on a third machine.', text: 'Same plan, prompts, given sets, budget and wrapper as the second machine; its processor was the first machine’s model, not the second’s. The Opus and Fable columns below compare runs on different rented machines.' }
   ])
 }));
 
@@ -276,7 +292,7 @@ O.push(C.section({
   bodyRaw: C.pRaw(e('My first runs on three band tasks failed, all ' + busyBand.n + ' of them, while my solver finished those tasks. Those runs had been made on a busy machine, so I repeated them on a rented one, with a plan written before the first run: three runs per task, three more with one added sentence of advice about restarting a search, and my solver with 9 to 11 seeds per task.'))
     + C.table({ cols: [{ h: 'task' }, { h: 'sets shown' }, { h: 'my solver, seeds that finish' }, { h: 'Opus 5.5, rented machine' }, { h: 'with the advice' }, { h: 'Opus 5.5, my Mac while busy' }],
       rows: BT.map((t) => {
-        const rs = RUNS.filter((r) => r.task === t);
+        const rs = RUNS.filter((r) => isOpus(r) && r.task === t);
         return [t, givenCount(t) + ' of ' + TASK[t].target, ofs(seedOf(t)), ofs(of(rs.filter((r) => r.where === 'clean-1' && r.arm === 'plain'))), ofs(of(rs.filter((r) => r.arm === 'hint'))), ofs(of(rs.filter((r) => r.where === 'busy' && r.minutes === 25)))];
       }) })
     + C.plainList([
@@ -297,6 +313,26 @@ O.push(C.section({
     + C.pRaw(e('On the 81-point code all three rented runs listed the same 53,051 candidate sets my solver lists, and their searches over them stalled 7 or 8 sets deep. Several runs saw that the given sets meet pairwise; none found the construction behind the code.'))
 }));
 
+const best = (rs) => Math.max(...rs.map((r) => r.blocks));
+const fableRows = never.map((t) => {
+  const o2 = RUNS.filter((r) => isOpus(r) && r.task === t.name && r.where === 'clean-2'), f = fableRuns.filter((r) => r.task === t.name);
+  return { t, o2, f, row: [t.name, givenCount(t.name) + ' of ' + t.target, ofs(of(o2)), ofs(of(f)),
+    o2.map((r) => r.blocks).sort((p, q) => q - p).join(', '), f.map((r) => r.blocks).sort((p, q) => q - p).join(', ')] };
+});
+const closer = fableRows.filter((x) => best(x.f) > best(x.o2)).length;
+const ctlT = TASK[fableCtl[0].task];
+O.push(C.section({
+  lab: 'a second model', title: 'Claude Fable 5.2 on the hard end', id: 'fable', wide: true,
+  bodyRaw: C.pRaw(e('I then ran Claude Fable 5.2 on the second machine’s sixteen runs, word for word: the five hardest finish tasks three times each and the control once, with a plan written before the first run. It failed all ' + fableHard.length + ' hard runs. It solved the control, ' + fableCtl[0].task + ', in ' + Math.round(fableCtl[0].secs / 60) + ' minutes; Opus 5.5 had failed that run on the second machine.'))
+    + C.table({ cols: [{ h: 'task' }, { h: 'sets shown' }, { h: 'Opus 5.5, machine 2' }, { h: 'Fable 5.2, machine 3' }, { h: 'largest valid family, Opus runs' }, { h: 'largest valid family, Fable runs' }],
+      rows: [...fableRows.map((x) => x.row), [fableCtl[0].task + ' (control)', givenCount(fableCtl[0].task) + ' of ' + ctlT.target, ofs(of(opusCtl2)), ofs(of(fableCtl)), opusCtl2.map((r) => r.blocks).join(', '), fableCtl.map((r) => r.blocks).join(', ')]] })
+    + C.plainList([
+      { b: 'Closer, still zero.', text: 'Fable’s best failed run handed in a larger valid family than Opus’s best on the second machine on ' + (closer === never.length ? 'all ' + never.length : closer + ' of the ' + never.length) + ' hard tasks. The grader scores both 0: pass or fail does not separate the two models here, and the size of the family handed in does.' },
+      { b: 'What the runs tried, by their own reports.', text: 'Most Fable runs worked out by counting that almost every pair of sets in a full family must meet, and kept only candidate sets meeting each given set once: about 13,000 to 845,000 of them on the hard tasks. Over those lists they ran SAT solvers, exact backtracking, clique searches and annealing; every search stopped one to seven sets short within 25 minutes.' },
+      { b: 'The control.', text: 'On the control the same counting left 1,679 candidates; by the run’s report an exact search over them found eleven of the twelve missing sets in 18 seconds, and the last one was forced.' }
+    ])
+}));
+
 O.push(C.section({
   lab: 'the grader', title: 'Why a pass means a solution', id: 'grader',
   bodyRaw: C.plainList([
@@ -310,8 +346,8 @@ O.push(C.section({
 O.push(C.section({
   lab: 'check it yourself', title: 'How to replay it', id: 'rerun',
   bodyRaw: C.plainList([
-    { b: 'The package.', raw: a('/reports/' + ZIP_OUT, 'Close the Table (ZIP)') + e(': the 46 tasks in Harbor’s layout, the grader, my solver, every run table, every stored answer, the prompts and both rented-machine plans.') },
-    { b: 'The source.', raw: a(GH.replace('/blob/', '/tree/') + ENV, 'The same package in the repository') + e(', unpacked, with this page’s builder in ') + a(GH + 'tools/build-report-close-the-table.js', 'tools/build-report-close-the-table.js') + e('.') },
+    { b: 'The package.', raw: a('/reports/' + ZIP_OUT, 'Close the Table (ZIP)') + e(': the 46 tasks in Harbor’s layout, the grader, my solver, every run table, every stored answer, the prompts and the three rented-machine plans.') },
+    { b: 'The source.', raw: a(GH.replace('/blob/', '/tree/') + ENV, 'The same package in the repository') + e(', unpacked, with this page’s builder in ') + a(GH + 'tools/build-report-close-the-table.js', 'tools/build-report-close-the-table.js') + e('. The first release, before the Fable runs, stays at ') + a('/reports/close-the-table-2026-12-18.zip', 'close-the-table-2026-12-18.zip') + e('.') },
     { b: 'Grade an answer.', raw: m('python3 grade.py 64 9 29 results/answers/run3-p64c.json') },
     { b: 'Run the solver.', raw: m('python3 solver/complete.py 81 10 36 tasks/finish-81-21/environment/given.json /tmp/answer.json') },
     { b: 'Run Harbor.', raw: e('The tasks folder runs under Harbor as it is; the README gives the commands.') }
@@ -323,7 +359,7 @@ O.push(C.section({
   bodyRaw: C.plainList([
     { b: 'The codes.', text: 'Andries E. Brouwer’s tables of constant-weight codes, for the build targets and their provenance; my December 2026 Zenodo release, for the hidden codes of the finish tasks (no claim of first discovery).' },
     { b: 'The tools.', text: 'Harbor, kissat and CaDiCaL (both by Armin Biere and co-authors).' },
-    { b: 'The model.', text: 'Claude Opus 5.5, by Anthropic, run through my Claude subscription.' }
+    { b: 'The models.', text: 'Claude Opus 5.5 and Claude Fable 5.2, by Anthropic, run through my Claude subscription.' }
   ])
 }));
 
@@ -333,5 +369,5 @@ fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true });
 const foot = '<p>' + e('Generated by tools/build-report-close-the-table.js from the run tables in ' + RES + '. I did this with Claude (Anthropic) agents, which wrote the tasks’ tooling, the grader, the solver and the run harness under my direction. Not peer-reviewed. MIT.') + '</p>';
 fs.writeFileSync(path.join(ROOT, 'reports', 'close-the-table.html'),
   TPL.render({ title: TITLE + ' · cert-machine', bodyRaw: O.join('\n\n') + CH.script(), footRaw: foot, path: '/reports/close-the-table.html',
-    desc: 'Close the Table, an RL environment of 46 constant-weight-code tasks with an exact grader: Claude Opus 5.5 solves most build tasks, solves finish tasks in a middle band about as often as a plain exact search, and failed all ' + neverRuns.length + ' runs on the five hardest finish settings.' }));
-console.log('reports/close-the-table.html written · ' + allOpus.length + ' runs · never solved ' + never.length + ' tasks / ' + neverRuns.length + ' runs (' + neverClean.length + ' clean) · band clean ' + ofs(cleanBand) + ' · seeds ' + ofs(seedAll));
+    desc: 'Close the Table, an RL environment of 46 constant-weight-code tasks with an exact grader: Claude Opus 5.5 solves most build tasks, solves finish tasks in a middle band about as often as a plain exact search, and failed all ' + neverRuns.length + ' runs on the five hardest finish settings; Claude Fable 5.2 failed all ' + fableHard.length + ' of its runs there.' }));
+console.log('reports/close-the-table.html written · ' + allOpus.length + ' Opus runs + ' + fableRuns.length + ' Fable (' + ofs(of(fableHard)) + ' hard, control ' + ofs(of(fableCtl)) + ') · never solved ' + never.length + ' tasks / ' + neverRuns.length + ' runs (' + neverClean.length + ' clean) · band clean ' + ofs(cleanBand) + ' · seeds ' + ofs(seedAll));
