@@ -907,6 +907,10 @@ const CARDS = {
       o.push('</svg>');
       return o.join('');
     })() },
+  'close-the-table': { eyebrow: 'Carlos Toledo · RL environment · tasks where frontier models fail',
+    title: 'Close the Table: tasks where frontier models fail, and the one that didn’t',
+    deck: 'Exactly graded tasks from combinatorics. On the hardest, Claude and Gemini failed every run; GPT‑6.3 Astra solved them all, mostly by finding a symmetry in the part it was shown.',
+    path: '/reports/close-the-table.html' },
   wsp: { eyebrow: 'Carlos Toledo · independent certification · Weight-Space Programming (MIT CSAIL)',
     title: 'Weight-Space Programming, decided from its bytes',
     deck: 'The edit is real and exactly as released. Run under its maker’s own recommended settings, the untouched model already reaches the edited one’s score: the gain is termination, the multiplier mostly a settings effect. Every answer graded exactly, every input pinned.',
