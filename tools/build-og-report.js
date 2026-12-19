@@ -908,8 +908,8 @@ const CARDS = {
       return o.join('');
     })() },
   'close-the-table': { eyebrow: 'Carlos Toledo · RL environment · tasks where frontier models fail',
-    title: 'Close the Table: tasks where frontier models fail, and the one that didn’t',
-    deck: 'Exactly graded tasks from combinatorics. On the hardest, Claude and Gemini failed every run; GPT‑6.3 Astra solved them all, mostly by finding a symmetry in the part it was shown.',
+    title: 'Close the Table: an exactly graded RL environment where frontier models fail',
+    deck: '46 tasks from combinatorics, with a difficulty dial and fresh instances on demand. On the five hardest, Claude and Gemini failed all 49 runs; GPT‑6.3 Astra solved each in its one run.',
     path: '/reports/close-the-table.html' },
   wsp: { eyebrow: 'Carlos Toledo · independent certification · Weight-Space Programming (MIT CSAIL)',
     title: 'Weight-Space Programming, decided from its bytes',

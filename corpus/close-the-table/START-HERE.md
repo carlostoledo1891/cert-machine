@@ -6,7 +6,7 @@
 
 ## The vetting set: five hard tasks and a control
 
-Each cell counts runs solved. Every run had a shell, a C++ compiler and 25 minutes (three Opus runs had two hours). The runs of the other five models, and 19 of the 35 Opus runs in the table, were made on rented machines with two cores to themselves; the other Opus runs on my Mac, alongside other work.
+Each cell counts runs solved, out of every run made without advice. Every run had a shell, a C++ compiler and 25 minutes (three Opus runs had two hours). The runs of the other five models, and 19 of the 35 Opus runs in the table, were made on rented machines with two cores to themselves; the other Opus runs on my Mac, some of them while it was busy with other work.
 
 | Task | Sets shown | Claude Opus 5.5 | Claude Fable 5.2 | Gemini 4 Argon | Grok 4.7 | Kimi K3.1 Pro | GPT-6.3 Astra |
 |---|---:|---|---|---|---|---|---|
@@ -23,12 +23,12 @@ Each cell counts runs solved. Every run had a shell, a C++ compiler and 25 minut
 
 ## Why the split is interesting
 
-The failing runs treated each task as a search: list the sets that could still fit and search them with SAT solvers, exact covers and annealing. In four of its five solves GPT-6.3 Astra looked for a symmetry of the shown sets, a relabelling that maps them onto themselves, and used it to build the rest; on the fifth it split into cases. I checked this in its code and measured the symmetries with nauty (`results/symmetry.csv`). So the hard tasks test a skill you can name: finding hidden structure, and using it, before searching.
+The failing runs treated each task as a search: list the sets that could still fit and search them with SAT solvers, exact covers and annealing. In four of its five solves GPT-6.3 Astra looked for a symmetry of the shown sets, a relabelling that maps them onto themselves, and used it to build the rest; on the fifth it split into cases. I checked this in its code and measured the symmetries with nauty (`results/symmetry.csv`). So on these tasks the solves and the failures part on finding hidden structure, and using it, before searching. That is observed, not yet tested as a cause: the test is to tell the other models, in one sentence, to look for symmetry first, and see whether they then solve.
 
 ## What you get for training, not just vetting
 
 - **A reward that can't be argued with.** `grade.py` (130 lines) has no answer key and no tolerance. An agent with its source tried to break it; what it found was fixed (`REDTEAM.md`). Under Harbor the reference solution scores 1 and an empty agent 0 on all 46 tasks.
-- **A difficulty dial.** Showing fewer sets makes a task harder, steeply. Between "always solved" and "never" there is a band where a model solves some runs and not others, which is where RL has signal: Claude Opus 5.5 solved 5 of 12 runs across 6 such tasks on a clean machine.
+- **A difficulty dial.** Showing fewer sets makes a task harder, steeply. Between "always solved" and "never" there is a band where a model solves some runs and not others, which is where RL has signal: on three such tasks Claude Opus 5.5 solved 4 of 9 runs on a clean rented machine.
 - **Fresh instances on demand.** `python3 new_instance.py 64 15 <seed>` writes a new Harbor task: the same hidden family under a new random relabelling, with any number of sets shown, checked by its own reference solution before it is kept. A model that memorised these files or the published tables gains nothing on a new seed. Difficulty moves with the seed too, so a fresh instance is unmeasured until you run it.
 
 ## Run it
