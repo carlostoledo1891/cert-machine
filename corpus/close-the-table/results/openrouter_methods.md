@@ -13,3 +13,5 @@ I checked these by reading the transcripts. Nothing here was run again to reprod
 
 "Dual" here means the run treated each given set as a point and each shared element as a line between sets.
 Four of the five runs used a symmetry of the given sets to build missing sets; `finish-64-15` used a case split and search.
+
+**Correction, 19 December 2026.** The sentence above is wrong in one word: the symmetries were not symmetries of the given sets. With the points that lie in only one given set left aside, nauty finds only the identity on the given part of all five tasks (`results/symhint_notes.md`). What the runs used were symmetries of a complete family, guessed from the given part: partial, as the runs' own words say for `finish-81-18`, `finish-97-23` and `finish-97-19`, mapping some given sets onto others and the rest onto sets still missing. On `finish-64-10` the order-three symmetry is one of the answer family it built (3 automorphisms, `results/symmetry.csv`), not of the ten given sets.

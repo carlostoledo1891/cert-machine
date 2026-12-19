@@ -108,10 +108,24 @@ The last three columns are solved runs / runs. "My machine" is the 8-core Mac th
 | `finish-64-17` (control) | 17 of 29 | solved, 1 min, US$0.26 | solved, 16 min, US$0.58 | not solved, 25 of 29 sets, US$1.53 | not solved, 17 of 29 sets, US$0.16 |
 
 - **GPT-6.3 Astra solved all 5 hard tasks, one run each, in 4 to 12 minutes.** Each answer passes `grade.py` and a second, independent check.
-- **How, by its reports and its code.** In four of the five it searched for a symmetry of the given sets (a relabelling of the points that maps them onto themselves), extended it, and finished with an exact cover; on `finish-64-15` it split the task into about 100 cases by how often each point appears and ran a C++ search. The Claude runs searched without using such a symmetry. [`results/openrouter_methods.md`](results/openrouter_methods.md) quotes the code behind each claim.
+- **How, by its reports and its code.** In four of the five it found a partial symmetry, a relabelling of the points that maps some given sets onto others and the rest onto sets still missing (the given sets alone have no symmetry), extended it, and finished with an exact cover; on `finish-64-15` it split the task into about 100 cases by how often each point appears and ran a C++ search. The Claude runs searched without using such a symmetry. [`results/openrouter_methods.md`](results/openrouter_methods.md) quotes the code behind each claim.
 - **Gemini 4 Argon failed all five hard tasks** (one run each) and solved the control. **Grok 4.7 and Kimi K3.1 Pro failed the control as well as `finish-64-15`**, Kimi handing in the given sets and nothing more, so their failures may come from my loop rather than the task.
 - **Symmetry, measured.** [`results/symmetry.csv`](results/symmetry.csv), from [`solver/symmetry.py`](solver/symmetry.py) (needs nauty), gives the order of the automorphism group of each hidden family and each solved answer. The 64-point hidden family has none beyond the identity, the 81-point one 5, the 97-point ones 12. GPT's answer to `finish-64-10` is a different largest family, with 3. Only one solved answer is the hidden family itself: the shown part does not pin down a single solution, and the grader accepts any.
 - **One run per task.** These show the tasks are within GPT's reach, not a rate. OpenRouter limits a new account to 20 requests a minute per model, shared by the four GPT runs made at once. The 16 runs cost US$18.76 in tokens.
+
+**Told to look for symmetry.** After these runs I added one sentence to the five hard tasks, in a plan committed before the first run with it ([`results/symhint_plan.md`](results/symhint_plan.md)): "Advice: before you search, look for symmetries of the given subsets (permutations of the points, or of the subsets themselves viewed as points, that map the given family onto itself) and use them to build the missing subsets." Opus 5.5, Fable 5.2 and Gemini 4 Argon ran each task once with it, on one rented AMD EPYC 9575F machine (Gemini's five runs cost US$8.10):
+
+| Task | Sets shown | Opus 5.5 | Fable 5.2 | Gemini 4 Argon |
+|---|---:|---|---|---|
+| `finish-64-15` | 15 of 29 | 24 of 29 | 23 of 29 | 25 of 29 |
+| `finish-64-10` | 10 of 29 | 24 of 29 | 25 of 29 | 23 of 29 |
+| `finish-81-18` | 18 of 36 | 28 of 36 | solved, 12 min | stopped by its cost cap |
+| `finish-97-23` | 23 of 38 | 32 of 38 | 34 of 38 | 23 of 38 |
+| `finish-97-19` | 19 of 38 | 27 of 38 | 28 of 38 | 26 of 38 |
+
+- **One solve in 15.** Fable 5.2 showed by counting that the complete family of `finish-81-18`, read with sets as points, is a 2-(41,5,1) design minus one block, built the cyclic designs of that kind over Z_41 and fitted the 18 given sets into one ([`results/symhint_code/`](results/symhint_code/)). Its answer is isomorphic to the hidden family but not the same sets.
+- **The symmetry the sentence named is not there.** With the points that lie in one given set left aside, nauty finds only the identity on the given part of all five tasks, and every run that reported back said the same. GPT's symmetries were partial, of the complete family. So being told to look for symmetry is not enough, and a sentence pointing at the complete family is not tested yet. Notes and departures from the plan: [`results/symhint_notes.md`](results/symhint_notes.md); every final report: [`results/symhint_reports.jsonl`](results/symhint_reports.jsonl).
+- **These runs are kept apart.** No count elsewhere in this README includes them.
 
 ### What the failures look like
 

@@ -23,7 +23,9 @@ Each cell counts runs solved, out of every run made without advice. Every run ha
 
 ## Why the split is interesting
 
-The failing runs treated each task as a search: list the sets that could still fit and search them with SAT solvers, exact covers and annealing. In four of its five solves GPT-6.3 Astra looked for a symmetry of the shown sets, a relabelling that maps them onto themselves, and used it to build the rest; on the fifth it split into cases. I checked this in its code and measured the symmetries with nauty (`results/symmetry.csv`). So on these tasks the solves and the failures part on finding hidden structure, and using it, before searching. That is observed, not yet tested as a cause: the test is to tell the other models, in one sentence, to look for symmetry first, and see whether they then solve.
+The failing runs treated each task as a search: list the sets that could still fit and search them with SAT solvers, exact covers and annealing. In four of its five solves GPT-6.3 Astra guessed a symmetry of the complete family, a relabelling that maps some shown sets onto others and the rest onto sets still missing, and used it to build them; on the fifth it split into cases. The shown sets themselves have no symmetry (nauty, with the points in only one shown set left aside). I checked this in its code and measured the symmetries with nauty (`results/symmetry.csv`).
+
+**Then I tested it.** With one sentence added, telling them to look for symmetries of the given sets first, Opus 5.5, Fable 5.2 and Gemini 4 Argon ran each hard task once more (15 runs, plan committed first: `results/symhint_plan.md`). One solved: Fable 5.2 on `finish-81-18`, in 12 minutes, by showing that the complete family, read with sets as points, is a 2-(41,5,1) design minus one block and fitting the shown sets into a cyclic one. Every run that reported back said it found no symmetry of the given sets, as nauty says. So being pointed at symmetry is not enough; the solves came from structure of the complete family that the shown part does not display (`results/symhint_notes.md`).
 
 ## What you get for training, not just vetting
 
@@ -46,3 +48,4 @@ python3 grade.py 64 9 29 answer.json tasks/finish-64-15/environment/given.json
 - **One run per task outside Claude.** GPT's five solves show the hard tasks are within its reach, not a success rate; Gemini's five failures are one run each.
 - **Two harnesses.** The Claude models ran as Claude agents, the others in my own loop over OpenRouter, with the same instruction, tools and time. I have not yet run a Claude model through my loop.
 - **GPT-6.3 Astra's own limit.** No task here stops it yet. Instances whose shown part leaves one possible completion, with no symmetry to find, are the next tier.
+- **A sharper hint.** The sentence I tested pointed at symmetries of the shown sets, which have none; one pointing at a symmetry of the complete family is not tested yet.
