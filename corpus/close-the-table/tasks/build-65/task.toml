@@ -16,7 +16,7 @@ family = "build"
 difficulty_explanation = "The target is the proven maximum A(65,16,9) = 30, so nearly every pair of blocks must meet and greedy or random search stalls short; the solver has to choose a construction or a symmetry."
 solution_explanation = "Develop the generating orbits stored in solution/source.json (the published construction)."
 verification_explanation = "tests/grade.py reads the answer, checks every list (length, integer type, range, no repeats) and every pair of lists (at most one integer in common) with integer bit operations, and for a completion task checks that each given list is present. No answer key, no tolerance, no model."
-measured = "Claude Opus 5.5, 25-minute budget: 3 solved of 6 runs, median 487 s when solved"
+measured = "25-minute budget, runs solved: Claude Opus 5.5 3 of 6"
 
 [verifier]
 timeout_sec = 120.0

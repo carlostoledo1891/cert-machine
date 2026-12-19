@@ -162,6 +162,8 @@ harbor run -p tasks/build-64 -a claude-code -m <model>
 harbor run -p tasks/finish-81-20 -a codex -m <model>
 ```
 
+For a task no model has seen, `python3 new_instance.py <n> <shown> <seed>` writes a fresh finish task: the same hidden family under a new relabelling, with any number of sets shown (n is 64, 81 or 97). Its reference solution is run and graded before the folder is kept. Difficulty moves with the seed, so a fresh instance is unmeasured until it is run. `START-HERE.md` is the one-page summary.
+
 I ran the first command and its empty-agent counterpart (`harbor run -p tasks -a nop`) on all 46 tasks with Harbor 0.29.0 and Docker under Colima on an Apple-silicon Mac. The reference solution scored 1 on 46 and the empty agent scored 0 on 46, with the verifier in its own container. The per-task scores are in [`results/harbor.csv`](results/harbor.csv).
 
 ## All build tasks
