@@ -26,16 +26,16 @@ const CH = require(path.join(ROOT, 'design', 'charts.js'));
 const W = require(path.join(ROOT, 'playground', 'warrant.js'));
 const die = (m) => { console.error('CLOSE-THE-TABLE REPORT REFUSED: ' + m); process.exit(1); };
 
+const GH = 'https://github.com/carlostoledo1891/cert-machine/blob/main/';
 const ENV = 'corpus/close-the-table';
 const RES = ENV + '/results';
-const ZIP = 'corpus/close-the-table-2026-12-19f.zip';   /* served at /reports/ by tools/build-site.js */
+const ZIP = 'corpus/close-the-table-2026-12-19f.zip';
 /* the page's own share card (tools/build-og-report.js 'close-the-table'); none in core, where the page is not served */
 const OG_CARD = () => { try { return { image: '/og-close-the-table.png', alt: require(path.join(ROOT, 'tools', 'build-og-report.js')).alt('close-the-table') }; } catch (_) { return undefined; } };
-const ZIP_OUT = 'close-the-table-2026-12-19f.zip';   /* the earlier releases stay served beside it */
+const ZIP_OUT = 'close-the-table-2026-12-20.zip';   /* the earlier releases stay served beside it */
 const MODELS = [{ id: 'claude-opus-5.5', name: 'Claude Opus 5.5', short: 'Opus 5.5' }, { id: 'claude-fable-5.2', name: 'Claude Fable 5.2', short: 'Fable 5.2' },
   { id: 'gpt-6.3-astra', name: 'GPT-6.3 Astra', short: 'GPT-6.3 Astra' }, { id: 'gemini-4-argon', name: 'Gemini 4 Argon', short: 'Gemini 4 Argon' },
   { id: 'grok-4.7', name: 'Grok 4.7', short: 'Grok 4.7' }, { id: 'kimi-k3.1-pro', name: 'Kimi K3.1 Pro', short: 'Kimi K3.1 Pro' }];
-const GH = 'https://github.com/carlostoledo1891/cert-machine/blob/main/';
 const e = C.esc;
 const m = (s) => '<span class="m">' + C.esc(s) + '</span>';
 const a = (href, text) => '<a href="' + C.escAttr(href) + '">' + C.esc(text) + '</a>';
@@ -209,7 +209,7 @@ function hero(w, narrow) {
   y += 14;
   return [CH.open({ w, h: y, alt: 'The finish tasks, one row per setting, one mark per run. ' + alt.join('. ') + '.' }), ...body, CH.close].join('\n');
 }
-/* ---- the four models on the five hardest tasks and the control ---- */
+/* ---- the four models on the five selected tasks and the control ---- */
 const FABLE = MODELS[1].id, GPT = MODELS[2].id, GEM = MODELS[3].id, GROK = MODELS[4].id, KIMI = MODELS[5].id;
 const CTL = 'finish-64-17';
 const rented = (r) => r.where.startsWith('clean') || r.where.startsWith('or-');
@@ -226,7 +226,7 @@ if (gemRuns.length !== 6 || gemCtl.length !== 1 || !gemCtl[0].ok || gemHard.leng
 const xRuns = RUNS.filter((r) => r.model === GROK || r.model === KIMI);
 for (const M of [GROK, KIMI]) { const rs = xRuns.filter((r) => r.model === M); if (rs.length !== 2 || rs.some((r) => r.ok) || !rs.some((r) => r.arm === 'control') || !rs.some((r) => r.task === 'finish-64-15')) die('expected ' + M + ' to have failed the control and finish-64-15; the prose was written for that'); }
 for (const r of [...gptRuns, ...gemRuns, ...xRuns]) if (!r.where.startsWith('or-') || r.usd == null) die('an OpenRouter run without its machine or its cost: ' + r.id);
-const claudeHard = neverRuns.length + fableHard.length;
+
 const claudeGaps = [...neverRuns, ...fableHard].map((r) => r.target - r.blocks), gapLo = Math.min(...claudeGaps), gapHi = Math.max(...claudeGaps);
 const word = (n) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'][n] || String(n);
 const mins = (r) => Math.max(1, Math.round(r.secs / 60));
@@ -234,13 +234,13 @@ const usd = (x) => 'US$' + x.toFixed(2);
 const gptMin = Math.min(...gptHard.map(mins)), gptMax = Math.max(...gptHard.map(mins));
 const gptUsdLo = Math.min(...gptHard.map((r) => r.usd)), gptUsdHi = Math.max(...gptHard.map((r) => r.usd));
 const orRuns = [...gptRuns, ...gemRuns, ...xRuns], orUsd = orRuns.reduce((s, r) => s + r.usd, 0);
-const failHard = claudeHard + gemHard.length;
-/* Opus on the control: the table counts every run without advice, the chart only those on rented machines */
+
+/* The table separates the Mac screen from rented runs. */
 const opusCtlPlain = RUNS.filter((r) => isOpus(r) && r.task === CTL && plain(r)), opusCtlMac = opusCtlPlain.filter((r) => !rented(r)), opusCtlHint = RUNS.filter((r) => isOpus(r) && r.task === CTL && !plain(r));
 const opusHardMac = neverRuns.filter((r) => !rented(r));
 if (of(opusCtlMac).k !== 0 || of(opusCtlHint).k !== 0 || !opusCtlHint.length || !opusCtlMac.length || of(opusCtlPlain).k === 0) die('the caption says Opus failed the control on the Mac and with advice, and solved it otherwise');
 if (neverRuns.some((r) => !plain(r))) die('a hard-task Opus run with advice; the table says it counts runs without advice');
-const GRADE_LINES = fs.readFileSync(path.join(ROOT, ENV, 'grade.py'), 'utf8').replace(/\n$/, '').split('\n').length;   /* the runs of Claude and Gemini on the five hardest tasks, all failed */
+const GRADE_LINES = fs.readFileSync(path.join(ROOT, ENV, 'grade.py'), 'utf8').replace(/\n$/, '').split('\n').length;   /* the runs of Claude and Gemini on the five selected tasks, all failed */
 const best = (rs) => Math.max(...rs.map((r) => r.blocks));
 const gemShort = gemHard.map((r) => r.target - r.blocks), gemLo = Math.min(...gemShort), gemHi = Math.max(...gemShort);
 /* what each GPT solve did, from its final report, checked against the code it wrote (results/openrouter_methods.md) */
@@ -307,7 +307,7 @@ function heroModels(w, narrow) {
     body.push(CH.txt(kx + 18, ky + 4, txt, 't-lab', 'start'));
   });
   y += narrow ? 32 : 14;
-  return [CH.open({ w, h: y, alt: 'The five hardest tasks and a control, one mark per run on a rented machine, by model. ' + alt.join('. ') + '.' }), ...body, CH.close].join('\n');
+  return [CH.open({ w, h: y, alt: 'The five selected tasks and a control, one mark per run on a rented machine, by model. ' + alt.join('. ') + '.' }), ...body, CH.close].join('\n');
 }
 const finRun = finishTasks.filter((t) => runsOf(t.name, OPUS, anyRun).length);
 const lowSolved = finishTasks.filter((t) => givenCount(t.name) < Math.min(...never.map((x) => givenCount(x.name))) && of(runsOf(t.name, OPUS, anyRun)).k > 0);
@@ -318,32 +318,33 @@ if (clMax > 1500 || !orOver.length || orOver.some((r) => r.model === GPT || r.ok
 const HERO = C.figure({ hero: true, svgRaw: heroModels(910, false), svgNarrowRaw: heroModels(380, true),
   record: RES + '/pod_runs.csv',
   stop: 'a run the tables mark solved has a stored answer the grader no longer passes, an answer one set short is not failed, or a model’s outcomes on these tasks differ from the ones the prose describes',
-  caption: 'Each mark is one run on a rented machine with nothing else on its cores: the model gets a shell, the task as written and 25 minutes, and hands in a file the grader passes or fails. Claude Opus 5.5 also ran on my Mac: it failed ' + opusHardMac.length + ' more runs of the five hard tasks there, some of them with two hours, and ' + opusCtlMac.length + ' of the control; counting those, it solved the control in ' + ofs(of(opusCtlPlain)) + ' runs, as the table below says. ' + word(opusCtlHint.length)[0].toUpperCase() + word(opusCtlHint.length).slice(1) + ' more control runs, given one sentence of advice, all failed (the dial further down). Grok 4.7 and Kimi K3.1 Pro failed the control too, so their failures on the hard task may come from my harness rather than the task.' });
+  caption: 'Each mark represents a rented-machine run without advice. The initial ' + opusHardMac.length + ' Mac attempts selected the five puzzles and appear separately in the table. The bottom row checks whether each model could solve an easier puzzle. Grok and Kimi missed it, so their other results are hard to interpret.' });
 
 const DIAL = C.figure({ svgRaw: hero(900, false), record: [RES + '/runs.csv', RES + '/pod_runs.csv', RES + '/ladder.csv'],
   stop: 'a task the page calls never solved by Opus 5.5 has a solved run',
-  caption: 'Claude Opus 5.5 on every finish task: each row one setting, each mark one run, filled if the grader passed it. Fewer sets shown is harder. Squares are two-hour runs, diamonds runs with one sentence of advice, lighter marks runs made while my Mac was busy. The last column is my own exact search, one seed.' });
+  caption: 'Claude Opus 5.5 on every finish task: each row one setting, each mark one run, filled if the grader passed it. The number of visible sets varies. Squares are two-hour runs, diamonds runs with one sentence of advice, lighter marks runs made while my Mac was busy. The last column is my own exact search, one seed.' });
 
 /* ---- the page ---- */
-const TITLE = 'Close the Table: an exactly graded RL environment, with five tasks Claude and Gemini failed in all ' + failHard + ' runs';
+const TITLE = 'Close the Table · Five puzzles GPT solved and Gemini missed in the same harness';
+const audit = cp.execFileSync('python3', ['-I', 'corpus/close-the-table-review/recheck.py'], {cwd: ROOT, encoding: 'utf8'});
+const orbit = Object.fromEntries([...audit.matchAll(/^(finish-\d+-\d+) swap (\d+) (\d+) .*orbit (\d+)$/gm)].map(([, task, x, y, count]) => [task, [x,y,Number(count)]]));
+if (!audit.includes('union lower bound 6621718118400') || opusHardMac.length !== 14 || neverClean.length !== 15 || shFail.length !== 13 || !never.every(t => orbit[t.name]) || orbit['finish-64-10'][2] !== 3310859059200) die('selection, replication or orbit changed');
 if (gptHard.length !== 5) die('the title says five tasks solved in one try each');
 const O = [];
 O.push(C.header({
   eyebrow: 'cert-machine · RL environment · tasks where frontier models fail',
   title: TITLE,
-  deck: 'The question was: can you build RL tasks in your field where frontier models fail? I built 46 tasks from a corner of combinatorics. Each is graded by a ' + GRADE_LINES + '-line program that checks the answer completely and keeps no answer key; the number of sets shown is a difficulty dial, and new instances can be made on demand. '
-    + 'On the five hardest, Claude Opus 5.5, Claude Fable 5.2 and Gemini 4 Argon failed every run, ' + failHard + ' in all, though each solved an easier control. GPT-6.3 Astra, run in the same loop as Gemini, solved all five, one run each, in ' + gptMin + ' to ' + gptMax + ' minutes. '
-    + 'Told in one sentence to look for symmetry first, the three failing models then solved 1 of ' + SYMH.length + ' runs. One run per task shows what a model can do, not how often it does it, and the Claude models ran in a different harness.'
+  deck: 'I built 46 combinatorics tasks with an exact grader. After Claude Opus 5.5 missed five puzzles in ' + opusHardMac.length + ' attempts on my Mac, I selected those puzzles for a second test. In the same OpenRouter loop, GPT-6.3 Astra solved all five in ' + gptMin + ' to ' + gptMax + ' minutes each and Gemini 4 Argon solved none. Each had one attempt per puzzle. Both solved an easier control. The most surprising solution used a symmetry absent from the family I started with.'
 }));
 O.push(HERO);
 O.push('<div class="col">' + W.legendHtml({ compact: true, from: [W.DECIDED] }) + '</div>');
 O.push(C.tldr({
-  findingRaw: e('No run of Claude Opus 5.5, Claude Fable 5.2 or Gemini 4 Argon solved one of the five hardest tasks, ' + failHard + ' tries in all, though all three solved the control. GPT-6.3 Astra, in the same loop as Gemini, solved each in its one run. Grok 4.7 and Kimi K3.1 Pro failed the control too, so I do not count their failures. Because the grader only says pass or fail, the split is clean: there is no partial credit to argue over.'),
-  mechanismRaw: e('Observed, then tested once. The failing runs counted, listed the sets that could fit, and searched; on the five hardest, every Claude search stalled ' + word(gapLo) + ' to ' + word(gapHi) + ' sets short, and Gemini’s ' + word(gemLo) + ' to ' + word(gemHi) + '. In ' + symmetryRuns + ' of its 5 solves GPT-6.3 Astra guessed a symmetry of the complete family, a relabelling that maps some shown sets onto others and the rest onto sets still missing, and used it to build them; the shown sets themselves have no symmetry. Told in one sentence to look for symmetry, the three failing models solved 1 of ' + SYMH.length + ' runs: being pointed at symmetry is not enough.'),
+  findingRaw: e('On rented machines, Opus solved ' + ofs(of(neverClean)) + ' and Fable solved ' + ofs(of(fableHard)) + ' in the Claude agent harness. The GPT and Gemini comparison used a separate harness. These results describe five selected puzzles. Estimating success rates requires more attempts on fresh instances.'),
+  mechanismRaw: e('In ' + symmetryRuns + ' of five solves GPT used a symmetry of a completion. No symmetry of the input can move a shown set to another shown set. Some point labels can still trade places. A later prompt asked about the input, leaving the completion strategy untested.'),
   checkRaw: m('python3 grade.py <n> <w> <target> answer.json [given.json]') + e(' grades any answer in under a second; this page re-grades every stored solved answer before it is written.')
 }));
 O.push(C.stats([
-  { k: 'Claude Opus 5.5, five hardest', v: ofs(of(neverRuns)), n: 'runs solved; ' + neverClean.length + ' of them on a clean rented machine' },
+  { k: 'Claude Opus 5.5, selected five', v: ofs(of(neverClean)), n: 'rented-machine attempts after selection' },
   { k: 'Claude Fable 5.2, same five', v: ofs(of(fableHard)), n: 'runs solved, all on a clean rented machine' },
   { k: 'Gemini 4 Argon, same five', v: ofs(of(gemHard)), n: 'runs solved; it solved the control' },
   { k: 'GPT-6.3 Astra, same five', v: ofs(of(gptHard)), n: 'runs solved, ' + gptMin + ' to ' + gptMax + ' minutes each' },
@@ -359,17 +360,17 @@ O.push(C.section({
     { b: 'Grok and Kimi failed the control.', text: 'Grok 4.7 and Kimi K3.1 Pro failed a task that Opus, Fable, GPT and Gemini all solved at least once, and Kimi handed in the given sets and nothing more. Their failures on the hard task may say more about my harness than about the task.' },
     { b: 'Different rented machines.', text: 'Opus and Fable ran on AMD EPYC machines; the OpenRouter runs on AMD Threadripper 7960X machines, except GPT’s control run, made on an earlier machine. Every run had two cores to itself. Two machines rented for GPT were turned away before any run because their host was 86% busy; on the one used for Grok, Kimi and four Gemini runs, the host’s other cores were about 57% busy while ours were idle. The ' + SYMH.length + ' runs with the sentence of advice ran on one AMD EPYC 9575F machine whose host was 8% busy when I checked.' },
     { b: 'A rate limit.', text: 'OpenRouter limits a new account to 20 requests a minute per model, shared by the runs of one model made at once; the GPT runs waited a few times and all finished early.' },
-    { b: 'Process rules, read not audited.', text: 'For the OpenRouter runs I checked that none left a process behind or stopped processes by name; I did not trace the two-process limit through every transcript.' },
+    { b: 'Process checks.', text: 'I checked the initial OpenRouter runs for leftover processes and stops by name. I did not audit the two-process limit throughout. In the later hint experiment a capped Gemini run left one solver running, which was stopped after grading.' },
     { b: 'Not inside Harbor.', text: 'The models ran as agents with a shell, outside Harbor. Under Harbor I ran the reference solution and an empty agent, which score 1 and 0 on all 46 tasks.' },
-    { b: 'GPT’s own limit is not found yet.', text: 'No task here has stopped GPT-6.3 Astra so far. Harder settings are the next step (last section).' }
+    { b: 'GPT’s own limit is not found yet.', text: 'GPT-6.3 Astra solved the six tasks it attempted. The other 40 remain untested for this model. Harder settings are the next step (last section).' }
   ])
 }));
 
 O.push(C.section({
   lab: 'the tasks, in plain words', title: 'Finish someone else’s puzzle', id: 'tasks',
   bodyRaw: C.pRaw(e('Each task is about families of groups drawn from a pool of points, say 29 groups of 9 from 64 points, where no two groups share more than one point. For each size there is a proven largest family, and reaching it is hard because almost every pair of groups has to share exactly one point. '
-    + 'A build task asks for such a family from nothing. A finish task shows part of one particular largest family, with its points relabelled at random, and asks for the rest. Showing fewer groups makes the task harder, so the number shown is a difficulty dial.'))
-    + C.pRaw(e('Building your own family is mostly within reach: Opus 5.5 solved ' + buildAlways.length + ' of the ' + buildTasks.length + ' build tasks in every run. Finishing someone else’s is harder, because the shown part pins down which family you must complete, and nothing tells you how it was built. That is where the models part ways.'))
+    + 'A build task asks for such a family from nothing. A finish task shows part of one particular largest family, with its points relabelled at random, and asks for the rest. Changing how many groups are shown often changes difficulty. The particular groups also matter.'))
+    + C.pRaw(e('Building your own family is mostly within reach: Opus 5.5 solved ' + buildAlways.length + ' of the ' + buildTasks.length + ' build tasks in every run. Finishing requires the answer to contain every shown set. Several different families can fit the same clues.'))
 }));
 
 const tableRows = [...never.map((t) => t.name).sort((p, q) => TASK[p].n - TASK[q].n || givenCount(q) - givenCount(p)), CTL].map((name) => {
@@ -377,18 +378,18 @@ const tableRows = [...never.map((t) => t.name).sort((p, q) => TASK[p].n - TASK[q
   const cell = (rs) => { if (!rs.length) return '–'; const o = of(rs); return ofs(o) + (o.k < o.n ? ' (best ' + best(rs.filter((r) => !r.ok)) + ')' : ''); };
   const g = gptRuns.find((r) => r.task === name);
   return [name + (name === CTL ? ' (control)' : ''), givenCount(name) + ' of ' + t.target,
-    cell(RUNS.filter((r) => isOpus(r) && r.task === name && plain(r))), cell(fableRuns.filter((r) => r.task === name)),
+    cell(opusCtlMac.concat(opusHardMac).filter(r => r.task === name)), cell(RUNS.filter(r => isOpus(r) && r.task === name && plain(r) && rented(r))), cell(fableRuns.filter((r) => r.task === name)),
     cell(gemRuns.filter((r) => r.task === name)), cell(xRuns.filter((r) => r.model === GROK && r.task === name)), cell(xRuns.filter((r) => r.model === KIMI && r.task === name)),
     g ? (g.ok ? 'solved, ' + mins(g) + ' min, ' + usd(g.usd) : cell([g])) : '–'];
 });
 O.push(C.section({
   lab: 'the result', title: 'Where each model fails', id: 'models', wide: true,
-  bodyRaw: C.pRaw(e('Every number below is the grader’s verdict on the file a run handed in. The Opus 5.5 column counts all its runs without advice, on my Mac as well as on rented machines, so it has more runs than the chart at the top. "Best" is the largest valid family a failed run handed in; the target is the second number in the sets-shown column. A dash means the model did not run that task.'))
-    + C.table({ cols: [{ h: 'task' }, { h: 'sets shown' }, { h: 'Opus 5.5' }, { h: 'Fable 5.2' }, { h: 'Gemini 4 Argon' }, { h: 'Grok 4.7' }, { h: 'Kimi K3.1 Pro' }, { h: 'GPT-6.3 Astra' }], rows: tableRows })
+  bodyRaw: C.pRaw(e('Every number below is the grader’s verdict on the file a run handed in. The Mac column shows the initial screen. All other columns show rented-machine attempts. This table excludes advice. The clean-machine and OpenRouter plans keep the experiments separate. "Best" is the largest valid family a failed run handed in; the target is the second number in the sets-shown column. A dash means the model did not run that task.'))
+    + C.table({ cols: [{ h: 'task' }, { h: 'sets shown' }, { h: 'Opus · Mac' }, { h: 'Opus · rented' }, { h: 'Fable 5.2' }, { h: 'Gemini 4 Argon' }, { h: 'Grok 4.7' }, { h: 'Kimi K3.1 Pro' }, { h: 'GPT-6.3 Astra' }], rows: tableRows })
     + C.plainList([
-      { b: 'Claude and Gemini: close, never there.', text: 'Every failed run handed in a valid family a few groups short (' + word(gapLo) + ' to ' + word(gapHi) + ' for Claude, ' + word(gemLo) + ' to ' + word(gemHi) + ' for Gemini), which scores 0. All three solved the control at least once.' },
-      { b: 'Grok and Kimi: not a fair reading yet.', text: 'Both failed the control as well as the hard task, Kimi handing in the given sets and nothing more. My loop may not suit them; their rows are reported, not interpreted.' },
-      { b: 'GPT: done in minutes.', text: 'Each hard task took GPT-6.3 Astra ' + gptMin + ' to ' + gptMax + ' of its 25 minutes, and it solved the control in ' + mins(gptCtl[0]) + ' minute' + (mins(gptCtl[0]) > 1 ? 's' : '') + '.' }
+      { b: 'Claude and Gemini on the selected five.', text: 'Every failed run handed in a valid family a few groups short (' + word(gapLo) + ' to ' + word(gapHi) + ' for Claude, ' + word(gemLo) + ' to ' + word(gemHi) + ' for Gemini), which scores 0. All three solved the control at least once.' },
+      { b: 'Grok and Kimi missed the control.', text: 'Both failed the control as well as the hard task, Kimi handing in the given sets and nothing more. My loop may not suit them; their rows are reported, not interpreted.' },
+      { b: 'GPT finished in minutes.', text: 'Each hard task took GPT-6.3 Astra ' + gptMin + ' to ' + gptMax + ' of its 25 minutes, and it solved the control in ' + mins(gptCtl[0]) + ' minute' + (mins(gptCtl[0]) > 1 ? 's' : '') + '.' }
     ])
 }));
 
@@ -396,20 +397,29 @@ O.push(C.section({
   lab: 'why', title: 'What GPT-6.3 Astra did that the others did not', id: 'why',
   bodyRaw: C.pRaw(e('The runs reported their own methods, and I checked each GPT report against the code it wrote. The failing runs treated each task as a search: they worked out which groups could still fit, often tens of thousands to over a million, and searched those lists with SAT solvers, exact covers, clique searches and annealing. In the Claude runs’ reports and code, symmetry appears only as symmetry breaking, a way to prune a search. One Gemini run did look for symmetries of the shown groups, on ' + 'finish-97-19' + ', and still stopped ' + word(gemHard.find((r) => r.task === 'finish-97-19').target - gemHard.find((r) => r.task === 'finish-97-19').blocks) + ' groups short.'))
     + C.table({ cols: [{ h: 'task' }, { h: 'what GPT-6.3 Astra did' }, { h: 'symmetries: hidden family / GPT’s answer' }], rows: gptHard.map((r) => { const y = SYM.find((x) => x.run === r.id); return [r.task, GPT_METHOD[r.task], y.hidden_aut_order + ' / ' + y.answer_aut_order + (y.isomorphic_to_hidden === 'yes' ? '' : ', a different family')]; }) })
-    + C.pRaw(e('A symmetry here is a relabelling of the points that maps a family onto itself; I counted them with nauty for each hidden family and each answer. The 81- and 97-point hidden families have ' + symOf('finish-81-18') + ' and ' + symOf('finish-97-19') + ', and GPT found and used them. The 64-point hidden family has none, and GPT still found a way: on finish-64-15 by splitting into cases, and on finish-64-10 by building a different largest family, one with ' + sym6410.answer_aut_order + ' symmetries, that also contains the ten shown groups. No answer is the hidden family itself, except one control: the shown part does not pin down a single solution, and the grader accepts any. The shown part has no symmetry at all: with the points that lie in only one shown set left aside, nauty finds a symmetry group of order 1 on all five tasks. So the symmetries GPT used were partial, guessed for the complete family from a part that does not display them.'))
-    + C.pRaw(e('For a lab this is the useful part: the solves and the failures part on whether a model found structure of the complete family, which the shown part does not display, before it searched. One sentence pointing at symmetry did not close that gap (next section).'))
+    + C.pRaw(e('A symmetry relabels points while preserving a family as a collection of sets. The hidden family on 64 points has only the identity. On finish-64-10, GPT found a different completion with ' + sym6410.answer_aut_order + ' symmetries. Isomorphic families have equal group orders, so no relabelling turns this solution into the original. The grader accepts both.'))
+    + C.pRaw(e('This comparison suggests a strategy to test. The runs alone cannot establish which step caused the difference.'))
 }));
 
 O.push(C.section({
-  lab: 'the test', title: 'Told to look for symmetry: 1 of ' + SYMH.length, id: 'hint', wide: true,
-  bodyRaw: C.pRaw(e('Before these runs I committed a plan (results/symhint_plan.md) and added one sentence to the task, where the advice about restarts had gone: “' + ADVICE + '” Nothing else changed. Each of the three models that had failed all ' + failHard + ' runs ran each hard task once with it, ' + SYMH.length + ' runs in all.'))
+  lab: 'new analysis · 20 December', title: 'Two designs give at least 6,621,718,118,400 labeled answers', id: 'orbit',
+  bodyRaw: C.pRaw(e('On finish-64-10, points 1 and 62 appear in precisely the same shown sets. Swapping them leaves all ten clues intact while changing the completed answer. In fact, every symmetry of each of the five puzzles fixes every shown set individually. This still leaves many ways to shuffle points.'))
+    + C.pRaw(e('Here is a direct way to see that GPT built something different. Count the sets containing each point. In my original family, 59 points appear four times and five appear five times. In GPT’s answer, one appears three times, 57 appear four times and six appear five times. Relabeling cannot change those counts.'))
+    + C.table({cols:[{h:'puzzle'}, {h:'example swap'}, {h:'labeled answers from one GPT solution'}], rows: Object.entries(orbit).map(([task,[x,y,count]]) => [task,x + ' ↔ ' + y,num(count)])})
+    + C.pRaw(e('Group points by the list of clues containing them. Within each group of size k we can permute labels in k! ways. Multiplying those counts gives the number of permutations. To see why every permutation gives a different answer here, color points and sets separately. Repeatedly split each color by the counts of neighboring colors in the incidence graph. Symmetries preserve these colors at every step.'))
+    + C.pRaw(e('On the clues alone, each set acquires a unique color. Now mark each clue separately and include the rest of GPT’s answer. Every vertex acquires its own color. Only the identity preserves both the clues and the full answer, so two different permitted permutations cannot give the same answer. Each row counts an orbit of one solution under the permutations that preserve the clues. On finish-64-10 I repeated the test with the original family. That gives another 3,310,859,059,200 answers, disjoint from GPT’s entire orbit by the frequency counts above. The sum is a lower bound. There may be more orbits.'))
+}));
+
+O.push(C.section({
+  lab: 'the test', title: 'A hint about the visible sets yielded one solve and one budget stop', id: 'hint', wide: true,
+  bodyRaw: C.pRaw(e('The separate plan in results/symhint_plan.md added this sentence to the prompt. “' + ADVICE + '” Opus, Fable and Gemini each tried all five puzzles. The machine changed and Gemini had a per-run cost cap.'))
     + C.table({ cols: [{ h: 'task' }, { h: 'sets shown' }, { h: 'Opus 5.5' }, { h: 'Fable 5.2' }, { h: 'Gemini 4 Argon' }],
       rows: never.map((t) => t.name).sort((p, q) => TASK[p].n - TASK[q].n || givenCount(q) - givenCount(p)).map((name) => [name, givenCount(name) + ' of ' + TASK[name].target].concat([OPUS, FABLE, GEM].map((M) => shCell(SYMH.find((r) => r.model === M && r.task === name))))) })
     + C.plainList([
-      { b: 'One solve in ' + SYMH.length + '.', text: 'Claude Fable 5.2 solved ' + shOk[0].task + ' in ' + mins(shOk[0]) + ' minutes, a task these three models had failed in all ' + [...neverRuns, ...fableHard, ...gemHard].filter((r) => r.task === shOk[0].task).length + ' of their runs without the sentence. The other runs failed ' + word(shGapLo) + ' to ' + word(shGapHi) + ' sets short, further off than without it (' + word(Math.min(gapLo, gemLo)) + ' to ' + word(Math.max(gapHi, gemHi)) + '), and one Gemini run hit its US$2.20 cost cap at 26 minutes before it reported.' },
-      { b: 'The sentence pointed at a symmetry that is not there.', text: 'It asked for relabellings that map the shown sets onto themselves, and the shown part of every hard task has none (above). Every run looked, and the ' + word(SYMH.length - shStop.length) + ' that reported back said so. What GPT-6.3 Astra used was a partial symmetry, of the complete family. One Gemini run found such a partial symmetry, on finish-97-23, as its time ran out.' },
+      { b: 'Outcomes across ' + SYMH.length + ' launches.', text: 'Fable solved ' + shOk[0].task + ' in ' + mins(shOk[0]) + ' minutes. The ' + shFail.length + ' completed misses fell ' + word(shGapLo) + ' to ' + word(shGapHi) + ' sets short. Gemini reached its cost cap on finish-81-18 before reporting. The plan treats that run as a budget stop.' },
+      { b: 'What the hint asked for.', text: 'The hint directed attention to symmetries preserving the visible puzzle. These can exchange points but cannot move a shown set to another set. A symmetry of a full solution can send a shown set to a missing one.' },
       { b: 'How the one solve worked.', text: 'Fable showed by counting that the complete family, read with sets as points, is a known kind of design with one block removed (a 2-(41,5,1) design), built the designs of that kind that have a cyclic symmetry of order 41, and fitted the 18 shown sets into one of them. Its answer is isomorphic to the hidden family, with the same 5 symmetries, but is not the same sets. I read its code (results/symhint_code) and checked the answer with nauty.' },
-      { b: 'What it shows.', text: 'Being told to look for symmetry is not enough. The solves, GPT’s and Fable’s, came from structure of the complete family that the shown part does not display. One run per task and model shows what can happen, not how often; a sharper sentence, pointing at symmetries of the complete family, is not tested yet.' }
+      { b: 'Open question.', text: 'Would a prompt about the completed family change the outcome? The experiment tested a different instruction. Repeated trials on unseen families are needed.' }
     ])
 }));
 
@@ -419,17 +429,17 @@ O.push(C.section({
     + DIAL
     + C.plainList([
       { b: 'A busy machine looked like failure.', text: 'My first runs on three band tasks failed, all ' + busyBand.n + ', while my Mac was busy with other jobs. On the first rented machine the same tasks were solved in ' + ofs(cleanPlain) + ' runs.' },
-      { b: 'Advice did not help.', text: 'One sentence of advice about restarting a search gave ' + ofs(cleanHint) + ' against ' + ofs(cleanPlain) + ' without it.' },
-      { b: 'Each model has its own line on the dial.', text: 'For Opus the line runs through the middle band; for GPT-6.3 Astra it lies past the hardest settings here. The dial lets a lab set tasks where each model solves some runs and fails others, which is where a training signal lives.' }
+      { b: 'Restart advice in this sample.', text: 'One sentence of advice about restarting a search gave ' + ofs(cleanHint) + ' against ' + ofs(cleanPlain) + ' without it.' },
+      { b: 'Only part of the range was tested.', text: 'For Opus the line runs through the middle band; GPT solved each of the five selected puzzles once. Its failure threshold remains unknown. The dial lets a lab set tasks where each model solves some runs and fails others, which is where a training signal lives.' }
     ])
 }));
 
 O.push(C.section({
   lab: 'for a lab', title: 'What the environment gives you', id: 'use',
   bodyRaw: C.plainList([
-    { b: 'A reward nobody can argue with.', text: 'The grader is ' + GRADE_LINES + ' lines of standard-library Python. It checks every group and every pair, and that a finish answer keeps every shown group. It has no answer key, no tolerance and no judge model. An agent given its source tried to fool it; what it found was fixed (REDTEAM.md in the package).' },
-    { b: 'Fresh tasks on demand.', raw: e('A finish task is a known family with its points relabelled at random and part of it shown. The same family gives many different tasks, so an answer cannot be looked up or remembered. ') + m('python3 new_instance.py 64 15 <seed>') + e(' writes a new one in the Harbor layout and checks it against its own reference solution; a fresh instance is unmeasured until a model runs it, since difficulty moves with the seed.') },
-    { b: 'A dial, not a fixed set.', text: 'The number of groups shown, and the size of the family, set the difficulty. The same environment can hold tasks a model always solves, tasks it sometimes solves, and tasks it never does.' },
+    { b: 'An exact reward.', text: 'The grader is ' + GRADE_LINES + ' lines of standard-library Python. It checks every group and every pair, and that a finish answer keeps every shown group. It has no answer key, no tolerance and no judge model. An agent given its source tried to fool it; what it found was fixed (REDTEAM.md in the package).' },
+    { b: 'Fresh tasks on demand.', raw: e('A finish task is a known family with its points relabelled at random and part of it shown. The generator reuses three parent families. A solver could remember a parent and match a new puzzle to it. A generalization test should hold out entire families. ') + m('python3 new_instance.py 64 15 <seed>') + e(' writes a new one in the Harbor layout and checks it against its own reference solution; a fresh instance is unmeasured until a model runs it, since difficulty moves with the seed.') },
+    { b: 'Adjustable difficulty.', text: 'The number of groups shown, and the size of the family, set the difficulty. The same environment can hold tasks a model always solves, tasks it sometimes solves, and tasks it never does.' },
     { b: 'Failures you can read.', text: 'A failed run still hands in a valid partial family, so its size says how close the model came, and the transcript shows the method: search alone, or structure first.' },
     { b: 'Cheap to run.', text: 'A GPT-6.3 Astra solve of a hard task cost ' + usd(gptUsdLo) + ' to ' + usd(gptUsdHi) + ' in tokens, and of the control ' + usd(gptCtl[0].usd) + '; grading takes under a second on a laptop.' }
   ])
@@ -438,7 +448,8 @@ O.push(C.section({
 O.push(C.section({
   lab: 'next', title: 'Where this goes next', id: 'next',
   bodyRaw: C.plainList([
-    { b: 'A sharper test of the cause.', text: 'Point the failing models at a symmetry of the complete family, one that maps some shown sets onto others, rather than at symmetries of the shown sets, which have none. The sentence I tested gave 1 of ' + SYMH.length + '.' },
+    { b: 'A controlled follow-up.', raw: a('/reports/symmetry-trap.html', 'The Symmetry Trap') + e(' holds the clues fixed and changes the proposed symmetry. An exact solver demonstrates the tradeoff. Model tests are still open.') },
+    { b: 'A sharper test of the cause.', text: 'Point the failing models at a symmetry of the complete family, one that maps some shown sets onto others, and compare with a prompt about the shown sets alone. The sentence I tested gave 1 of ' + SYMH.length + '.' },
     { b: 'One harness for every model.', text: 'Run Claude Opus 5.5 and Fable 5.2 through the same OpenRouter loop as the others, so the harness drops out of the comparison.' },
     { b: 'Find GPT-6.3 Astra’s line.', text: 'Tasks whose shown part leaves a single solution with no symmetry to find, and larger families, until GPT fails some runs and solves others.' },
     { b: 'Rates, not single runs.', text: 'Three or more runs per task and model, and a harness that suits Grok 4.7 and Kimi K3.1 Pro (both failed the control here).' },
@@ -449,8 +460,9 @@ O.push(C.section({
 O.push(C.section({
   lab: 'check it yourself', title: 'How to replay it', id: 'rerun',
   bodyRaw: C.plainList([
-    { b: 'The package.', raw: a('/reports/' + ZIP_OUT, 'Close the Table (ZIP)') + e(': the 46 tasks in Harbor’s layout, the grader, my solver, every run table, every stored answer, the prompts, the OpenRouter loop, the symmetry measurements (solver/symmetry.py, needs nauty) and the plans written before each batch of runs.') },
-    { b: 'The source.', raw: a(GH.replace('/blob/', '/tree/') + ENV, 'The same package in the repository') + e(', unpacked, with this page’s builder in ') + a(GH + 'tools/build-report-close-the-table.js', 'tools/build-report-close-the-table.js') + e('. Earlier releases stay at ') + a('/reports/close-the-table-2026-12-18.zip', 'close-the-table-2026-12-18.zip') + e(' (Opus 5.5 only), ') + a('/reports/close-the-table-2026-12-19.zip', 'close-the-table-2026-12-19.zip') + e(' (with Fable 5.2), ') + a('/reports/close-the-table-2026-12-19b.zip', 'close-the-table-2026-12-19b.zip') + e(' (with GPT-6.3 Astra’s first round), ') + a('/reports/close-the-table-2026-12-19c.zip', 'close-the-table-2026-12-19c.zip') + e(' (with Gemini, Grok and Kimi), ') + a('/reports/close-the-table-2026-12-19d.zip', 'close-the-table-2026-12-19d.zip') + e(' (with START-HERE.md and new_instance.py) and ') + a('/reports/close-the-table-2026-12-19e.zip', 'close-the-table-2026-12-19e.zip') + e(' (before the symmetry test).') },
+    { b: 'The package.', raw: a('/reports/' + ZIP_OUT, 'Close the Table with the independent replay (ZIP)') + e(': the 46 tasks in Harbor’s layout, the grader, my solver, every run table, every stored answer, the prompts, the OpenRouter loop, the symmetry measurements (solver/symmetry.py, needs nauty) and the plans written before each batch of runs.') },
+    { b: 'The source.', raw: a(GH.replace('/blob/', '/tree/') + ENV, 'Original tasks in the repository') + e(', unpacked, with this page’s builder in ') + a(GH + 'tools/build-report-close-the-table.js', 'tools/build-report-close-the-table.js') + e('. Earlier releases stay at ') + a('/reports/close-the-table-2026-12-18.zip', 'close-the-table-2026-12-18.zip') + e(' (Opus 5.5 only), ') + a('/reports/close-the-table-2026-12-19.zip', 'close-the-table-2026-12-19.zip') + e(' (with Fable 5.2), ') + a('/reports/close-the-table-2026-12-19b.zip', 'close-the-table-2026-12-19b.zip') + e(' (with GPT-6.3 Astra’s first round), ') + a('/reports/close-the-table-2026-12-19c.zip', 'close-the-table-2026-12-19c.zip') + e(' (with Gemini, Grok and Kimi), ') + a('/reports/close-the-table-2026-12-19d.zip', 'close-the-table-2026-12-19d.zip') + e(' (with START-HERE.md and new_instance.py) and ') + a('/reports/close-the-table-2026-12-19e.zip', 'close-the-table-2026-12-19e.zip') + e(' (before the symmetry test). The original release with the hint experiment is ') + a('/reports/close-the-table-2026-12-19f.zip','19f') + e('. The new ') + a(GH + 'corpus/close-the-table-review/recheck.py','independent checker') + e(' takes 19f as its input.') },
+    { b: 'Recheck the December 20 analysis.', raw: e('Run ') + m('python3 recheck.py') + e(' beside the original 19f ZIP. This separate check reads all 152 answers, computes pairwise intersections and verifies the orbit counts. Extract the inner ZIP for the commands below.') },
     { b: 'Grade GPT’s answer to finish-64-10.', raw: m('python3 grade.py 64 9 29 results/answers/pod6-g1p64101.json tasks/finish-64-10/environment/given.json') },
     { b: 'Run my solver.', raw: m('python3 solver/complete.py 81 10 36 tasks/finish-81-21/environment/given.json /tmp/answer.json') },
     { b: 'Run Harbor.', raw: e('The tasks folder runs under Harbor as it is; the README gives the commands.') }
@@ -467,10 +479,12 @@ O.push(C.section({
 }));
 
 /* ---- write ---- */
-if (!fs.existsSync(path.join(ROOT, ZIP))) die(ZIP + ' is missing');
+const zipSrc = path.join(ROOT, ZIP);
+if (!fs.existsSync(zipSrc)) die(ZIP + ' is missing');
 fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true });
-const foot = '<p>' + e('Generated by tools/build-report-close-the-table.js from the run tables in ' + RES + '. I did this with Claude (Anthropic) agents, which wrote the tasks’ tooling, the grader, the solver and the run harness under my direction. Not peer-reviewed. MIT.') + '</p>';
+cp.execFileSync('python3', ['-I', 'corpus/close-the-table-review/package.py'], {cwd:ROOT});
+const foot = '<p>' + e('Generated by tools/build-report-close-the-table.js from the run tables in ' + RES + '. Claude agents helped build the original tasks, grader, solver and harness. The December 20 revision and independent checks used OpenAI assistance. No peer review yet. MIT.') + '</p>';
 fs.writeFileSync(path.join(ROOT, 'reports', 'close-the-table.html'),
   TPL.render({ title: TITLE + ' · cert-machine', og: OG_CARD(), bodyRaw: O.join('\n\n') + CH.script(), footRaw: foot, path: '/reports/close-the-table.html',
-    desc: 'Close the Table, an RL environment of 46 exactly graded tasks with a difficulty dial: on the five hardest, Claude Opus 5.5, Claude Fable 5.2 and Gemini 4 Argon failed all ' + failHard + ' runs; GPT-6.3 Astra solved each in its one run.' }));
-console.log('reports/close-the-table.html written · Opus ' + allOpus.length + ' runs, hard ' + ofs(of(neverRuns)) + ' · Fable hard ' + ofs(of(fableHard)) + ' · Gemini hard ' + ofs(of(gemHard)) + ' · GPT hard ' + ofs(of(gptHard)) + ' (' + gptMin + '-' + gptMax + ' min) · Grok/Kimi ' + ofs(of(xRuns)) + ' · OpenRouter ' + usd(orUsd));
+    desc: 'An exact grader for 46 combinatorics tasks. GPT solved five selected puzzles that Gemini missed in the same harness, with one run each. A symmetry check counts trillions of labeled answers.' }));
+console.log('reports/close-the-table.html written · Opus ' + allOpus.length + ' runs, hard ' + ofs(of(neverClean)) + ' rented · Fable hard ' + ofs(of(fableHard)) + ' · Gemini hard ' + ofs(of(gemHard)) + ' · GPT hard ' + ofs(of(gptHard)) + ' (' + gptMin + '-' + gptMax + ' min) · Grok/Kimi ' + ofs(of(xRuns)) + ' · OpenRouter ' + usd(orUsd));

@@ -907,10 +907,14 @@ const CARDS = {
       o.push('</svg>');
       return o.join('');
     })() },
-  'close-the-table': { eyebrow: 'Carlos Toledo · RL environment · tasks where frontier models fail',
-    title: 'Close the Table: an exactly graded RL environment where frontier models fail',
-    deck: '46 tasks from combinatorics, with a difficulty dial and fresh instances on demand. On the five hardest, Claude and Gemini failed all 49 runs; GPT‑6.3 Astra solved each in its one run.',
+  'close-the-table': { eyebrow: 'Carlos Toledo · RL environment · combinatorics',
+    title: 'Close the Table',
+    deck: 'Five puzzles GPT solved and Gemini missed in the same harness. One answer reveals a different mathematical design.',
     path: '/reports/close-the-table.html' },
+  'symmetry-trap': { eyebrow: 'Carlos Toledo · Exact search · combinatorics',
+    title: 'The Symmetry Trap',
+    deck: 'Two suggestions fit every clue. Only one can lead to a solution. How long should a solver follow a promising idea?',
+    path: '/reports/symmetry-trap.html' },
   wsp: { eyebrow: 'Carlos Toledo · independent certification · Weight-Space Programming (MIT CSAIL)',
     title: 'Weight-Space Programming, decided from its bytes',
     deck: 'The edit is real and exactly as released. Run under its maker’s own recommended settings, the untouched model already reaches the edited one’s score: the gain is termination, the multiplier mostly a settings effect. Every answer graded exactly, every input pinned.',
