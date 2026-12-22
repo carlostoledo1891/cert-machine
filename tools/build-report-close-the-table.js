@@ -11,6 +11,9 @@
    written in the table when the run was graded. The builder re-grades every stored answer that the tables mark
    solved and refuses if one no longer passes.
 
+   CLAUDE OPUS 5.6 (22 December 2026, on the operator's word) has its own folder, corpus/close-the-table-opus56/: runs.csv, answers, code and the
+   plan. Its runs are kept apart from RUNS as O56; runs the provider's safety filter cut into are listed, never counted.
+
    MODELS. Each panel of the hero is one model, in the order of MODELS below; a model with no runs is not drawn.
    Adding GPT or Gemini means adding their runs to the tables (same columns, their own `model` value) and a line here.
 
@@ -32,10 +35,11 @@ const RES = ENV + '/results';
 const ZIP = 'corpus/close-the-table-2026-12-19f.zip';
 /* the page's own share card (tools/build-og-report.js 'close-the-table'); none in core, where the page is not served */
 const OG_CARD = () => { try { return { image: '/og-close-the-table.png', alt: require(path.join(ROOT, 'tools', 'build-og-report.js')).alt('close-the-table') }; } catch (_) { return undefined; } };
-const ZIP_OUT = 'close-the-table-2026-12-20.zip';   /* the earlier releases stay served beside it */
+const ZIP_OUT = 'close-the-table-2026-12-22.zip';   /* the earlier releases stay served beside it */
+const O56DIR = 'corpus/close-the-table-opus56';
 const MODELS = [{ id: 'claude-opus-5.5', name: 'Claude Opus 5.5', short: 'Opus 5.5' }, { id: 'claude-fable-5.2', name: 'Claude Fable 5.2', short: 'Fable 5.2' },
   { id: 'gpt-6.3-astra', name: 'GPT-6.3 Astra', short: 'GPT-6.3 Astra' }, { id: 'gemini-4-argon', name: 'Gemini 4 Argon', short: 'Gemini 4 Argon' },
-  { id: 'grok-4.7', name: 'Grok 4.7', short: 'Grok 4.7' }, { id: 'kimi-k3.1-pro', name: 'Kimi K3.1 Pro', short: 'Kimi K3.1 Pro' }];
+  { id: 'grok-4.7', name: 'Grok 4.7', short: 'Grok 4.7' }, { id: 'kimi-k3.1-pro', name: 'Kimi K3.1 Pro', short: 'Kimi K3.1 Pro' }, { id: 'claude-opus-5.6', name: 'Claude Opus 5.6', short: 'Opus 5.6' }];
 const e = C.esc;
 const m = (s) => '<span class="m">' + C.esc(s) + '</span>';
 const a = (href, text) => '<a href="' + C.escAttr(href) + '">' + C.esc(text) + '</a>';
@@ -74,14 +78,18 @@ for (const r of POD) {
   (r.arm === 'symhint' ? SYMH : RUNS).push({ id: r.run, task: r.task, model: r.model, ok: r.certified === 'yes', blocks: +r.valid_blocks, target: +r.target,
     minutes: +r.budget_minutes, secs: +r.wall_seconds, where: r.experiment, arm: r.arm, prompt: r.arm === 'hint' ? 'hint' : 'plain', declared: r.declared, note: r.agent_note, usd: r.cost_usd ? +r.cost_usd : null });
 }
-for (const r of [...RUNS, ...SYMH]) if (!MODELS.some((x) => x.id === r.model)) die('a run of a model the page does not list: ' + r.model);
+/* Claude Opus 5.6: one row per planned run, with how it ended */
+const O56 = csv(O56DIR + '/runs.csv').map((r) => ({ id: r.run, task: r.task, model: r.model, ok: r.certified === 'yes', blocks: +r.valid_blocks, target: +r.target, minutes: +r.budget_minutes,
+  secs: +r.wall_seconds, where: r.experiment, arm: r.arm, prompt: 'plain', declared: r.declared, status: r.status, end: r.status === 'finished' ? 'finished' : /^stopped/.test(r.status) ? 'stopped' : /^cut into/.test(r.status) ? 'cut' : /^held/.test(r.status) ? 'held' : die('an Opus 5.6 run with an unknown ending: ' + r.status) }));
+const o56Done = O56.filter((r) => r.end === 'finished');
+for (const r of [...RUNS, ...SYMH, ...O56]) if (!TASK[r.task] || !MODELS.some((x) => x.id === r.model)) die('a run of a model the page does not list: ' + r.model);
 
 /* ---- every solved run's stored answer still passes the grader ---- */
 {
   const ansDir = path.join(ROOT, RES, 'answers');
   let checked = 0;
-  for (const r of [...RUNS, ...SYMH].filter((x) => x.ok)) {
-    const t = TASK[r.task], f = path.join(ansDir, r.id + '.json');
+  for (const r of [...RUNS, ...SYMH, ...O56].filter((x) => x.ok)) {
+    const t = TASK[r.task], f = r.model === 'claude-opus-5.6' ? path.join(ROOT, O56DIR, 'answers', r.id + '.json') : path.join(ansDir, r.id + '.json');
     if (!fs.existsSync(f)) die('no stored answer for the solved run ' + r.id);
     const args = [path.join(ROOT, ENV, 'grade.py'), String(t.n), String(t.w), String(t.target), f];
     if (t.kind === 'finish') args.push(path.join(ROOT, ENV, 'tasks', r.task, 'environment', 'given.json'));
@@ -152,9 +160,9 @@ const solverWord = (task) => {
   if (/candidate/.test(l.solver_outcome)) return 'not tried, over 1M candidates';
   return 'not found in ' + num(l.step_limit / 1e6) + 'M steps';
 };
-const ORDER = { 'or-4': 0, 'or-1': 0, 'or-2': 0, 'or-3': 0, 'clean-3': 0, 'clean-2': 0, 'clean-1': 0, mac: 1, busy: 2 };
+const ORDER = { 'clean-4': 0, 'or-4': 0, 'or-1': 0, 'or-2': 0, 'or-3': 0, 'clean-3': 0, 'clean-2': 0, 'clean-1': 0, mac: 1, busy: 2 };
 const ord = (r) => ORDER[r.where] * 2 + (r.prompt === 'hint' ? 1 : 0);
-const whereWord = { 'clean-1': 'rented machine 1', 'clean-2': 'rented machine 2', 'clean-3': 'rented machine 3', 'or-1': 'rented machine 4', 'or-2': 'rented machine 5', 'or-3': 'rented machine 6', 'or-4': 'rented machine 7', mac: 'my Mac, quiet', busy: 'my Mac, busy' };
+const whereWord = { 'clean-1': 'rented machine 1', 'clean-2': 'rented machine 2', 'clean-3': 'rented machine 3', 'or-1': 'rented machine 4', 'or-2': 'rented machine 5', 'or-3': 'rented machine 6', 'or-4': 'rented machine 7', 'clean-4': 'rented machine 8', mac: 'my Mac, quiet', busy: 'my Mac, busy' };
 function dot(x, y, r, head) {
   const two = r.minutes === 120, op = r.where === 'busy' ? ' opacity="0.45"' : '';
   const val = (r.ok ? 'solved' : 'not solved, ' + r.blocks + ' of ' + r.target + ' sets') + ' · ' + whereWord[r.where] + ' · ' + (two ? 'two hours' : '25 minutes');
@@ -210,7 +218,7 @@ function hero(w, narrow) {
   return [CH.open({ w, h: y, alt: 'The finish tasks, one row per setting, one mark per run. ' + alt.join('. ') + '.' }), ...body, CH.close].join('\n');
 }
 /* ---- the four models on the five selected tasks and the control ---- */
-const FABLE = MODELS[1].id, GPT = MODELS[2].id, GEM = MODELS[3].id, GROK = MODELS[4].id, KIMI = MODELS[5].id;
+const FABLE = MODELS[1].id, GPT = MODELS[2].id, GEM = MODELS[3].id, GROK = MODELS[4].id, KIMI = MODELS[5].id, OP56 = MODELS[6].id;
 const CTL = 'finish-64-17';
 const rented = (r) => r.where.startsWith('clean') || r.where.startsWith('or-');
 const isHard = (r) => never.some((t) => t.name === r.task);
@@ -226,6 +234,14 @@ if (gemRuns.length !== 6 || gemCtl.length !== 1 || !gemCtl[0].ok || gemHard.leng
 const xRuns = RUNS.filter((r) => r.model === GROK || r.model === KIMI);
 for (const M of [GROK, KIMI]) { const rs = xRuns.filter((r) => r.model === M); if (rs.length !== 2 || rs.some((r) => r.ok) || !rs.some((r) => r.arm === 'control') || !rs.some((r) => r.task === 'finish-64-15')) die('expected ' + M + ' to have failed the control and finish-64-15; the prose was written for that'); }
 for (const r of [...gptRuns, ...gemRuns, ...xRuns]) if (!r.where.startsWith('or-') || r.usd == null) die('an OpenRouter run without its machine or its cost: ' + r.id);
+
+const o56Hard = o56Done.filter(isHard), o56Ctl = O56.filter((r) => r.arm === 'control'), o56Stop = O56.filter((r) => r.end === 'stopped'), o56Cut = O56.filter((r) => r.end === 'cut'), o56Held = O56.filter((r) => r.end === 'held');
+const o56At = (task, end) => O56.filter((r) => r.task === task && r.end === end);
+if (O56.length !== 16 || O56.some((r) => r.model !== OP56) || o56Ctl.length !== 1 || !o56Ctl[0].ok || o56Hard.length !== 8 || of(o56Hard).k !== 5 || o56Stop.length !== 5 || o56Cut.length !== 1 || o56Held.length !== 1) die('the Opus 5.6 prose was written for a solved control, 5 of 8 finished hard runs, five stopped, one cut into and one held');
+for (const [t, k, n] of [['finish-64-15', 2, 2], ['finish-64-10', 1, 2], ['finish-81-18', 0, 2], ['finish-97-23', 2, 2], ['finish-97-19', 0, 0]]) { const o = of(o56At(t, 'finished')); if (o.k !== k || o.n !== n) die('the Opus 5.6 outcomes on ' + t + ' differ from the prose'); }
+if (o56Cut[0].task !== 'finish-81-18' || o56Cut[0].ok || o56Held[0].task !== 'finish-97-19' || o56Done.some((r) => r.secs > 1500)) die('the Opus 5.6 interrupted runs differ from the prose');
+const O56SYM = csv(O56DIR + '/symmetry.csv'), o56Fam = O56SYM.find((r) => r.task === 'finish-64-10');
+if (O56SYM.length !== 6 || !o56Fam || o56Fam.isomorphic_to_hidden !== 'no' || o56Fam.isomorphic_to_gpt_answer !== 'no' || o56Fam.answer_aut_order !== '3' || O56SYM.some((r) => r.task !== 'finish-64-10' && r.isomorphic_to_hidden !== 'yes')) die('the page says Opus 5.6 found a third family on finish-64-10 and the original up to relabelling elsewhere');
 
 const claudeGaps = [...neverRuns, ...fableHard].map((r) => r.target - r.blocks), gapLo = Math.min(...claudeGaps), gapHi = Math.max(...claudeGaps);
 const word = (n) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'][n] || String(n);
@@ -272,12 +288,17 @@ const SYMA = fs.readFileSync(path.join(ROOT, RES, 'symhint_notes.md'), 'utf8');
 if (!/isomorphic to the hidden family \(nauty; 5 automorphisms each\)/.test(SYMA)) die('symhint_notes.md no longer records the nauty check of the solved hint answer');
 const shCell = (r) => !r ? '–' : r.ok ? 'solved, ' + mins(r) + ' min' : r.declared === 'no final message' ? 'stopped by budget' : 'not solved (' + r.blocks + ' of ' + r.target + ')';
 
+/* a run the provider's safety filter cut into: a cross, never counted */
+function cross(x, y, r, head) {
+  const val = r.end === 'cut' ? 'a safety filter cut into this run, which went on: ' + r.blocks + ' of ' + r.target + ' sets, not counted' : 'stopped by a safety filter before any search, not counted';
+  return '    <path ' + CH.hit('d="M' + (x - 4.5) + ' ' + (y - 4.5) + ' l9 9 m0 -9 l-9 9" fill="none" stroke="var(--ink-3)" stroke-width="1.6"', head, val).trim() + '/>';
+}
 function heroModels(w, narrow) {
   const body = [], alt = []; let y = 8;
   const byDial = (p, q) => TASK[p].n - TASK[q].n || givenCount(q) - givenCount(p);
   const tasks = [...never.map((t) => t.name).sort(byDial), CTL];
-  const colX = (i) => 250 + i * 108;
-  const HM = [OPUS, FABLE, GEM, GROK, KIMI, GPT].map((id) => MODELS.find((x) => x.id === id));   /* failing models first, the exception last */
+  const colX = (i) => 236 + i * 96;
+  const HM = [OPUS, FABLE, GEM, GROK, KIMI, OP56, GPT].map((id) => MODELS.find((x) => x.id === id));   /* failing models first, the two that solved some last */
   if (!narrow) {
     HM.forEach((M, i) => { const w = M.short.split(' '), two = M.short.length > 9 && w.length > 1;
       body.push(CH.txt(colX(i), y + 10, two ? w.slice(0, -1).join(' ') : M.short, 't-lab', 'start'));
@@ -291,22 +312,25 @@ function heroModels(w, narrow) {
     const lab = t.n + ' points, ' + givenCount(name) + ' of ' + t.target + ' sets shown';
     body.push(CH.txt(8, y + 4, lab, 't-ax', 'start'));
     HM.forEach((M, i) => {
-      const rs = RUNS.filter((r) => r.task === name && r.model === M.id && rented(r) && r.prompt === 'plain').sort((p, q) => ord(p) - ord(q));
+      const rs = [...RUNS, ...o56Done].filter((r) => r.task === name && r.model === M.id && rented(r) && r.prompt === 'plain').sort((p, q) => ord(p) - ord(q));
+      const xs = M.id === OP56 ? [...o56At(name, 'stopped'), ...o56At(name, 'cut')] : [];
       const o = of(rs), x0 = narrow ? 156 : colX(i) + 6, yy = narrow ? y + 18 * (i + 1) : y;
       if (narrow) body.push(CH.txt(8, yy + 4, M.short, 't-lab', 'start'));
       rs.forEach((r, j) => body.push(dot(x0 + j * 14, yy, r, M.name + ' · ' + name)));
-      body.push(CH.txt(x0 + Math.max(rs.length, 1) * 14 + (rs.length ? 2 : -6), yy + 4, rs.length ? o.k + '/' + o.n : 'not run', 't-lab', 'start'));
-      alt.push(M.name + ' on ' + name + ': ' + (rs.length ? o.k + ' of ' + o.n + ' solved' : 'not run'));
+      xs.forEach((r, j) => body.push(cross(x0 + (rs.length + j) * 14, yy, r, M.name + ' · ' + name)));
+      const marks = rs.length + xs.length;
+      body.push(CH.txt(x0 + Math.max(marks, 1) * 14 + (marks ? 2 : -6), yy + 4, rs.length ? o.k + '/' + o.n : marks ? 'none' : 'not run', 't-lab', 'start'));
+      alt.push(M.name + ' on ' + name + ': ' + (rs.length ? o.k + ' of ' + o.n + ' solved' : marks ? 'no finished run' : 'not run') + (xs.length ? ', ' + xs.length + ' cut short by a safety filter' : ''));
     });
     if (narrow) y += 18 * MODELS.length + 4;
   });
   y += 40;
-  [[{ ok: true, minutes: 25, where: 'mac', blocks: 0, target: 0 }, 'solved: the grader passed it'], [{ ok: false, minutes: 25, where: 'mac', blocks: 0, target: 0 }, 'not solved']].forEach(([r, txt], i) => {
-    const kx = narrow ? 8 : 8 + i * 290, ky = narrow ? y + i * 18 : y;
-    body.push(dot(kx + 6, ky, r, 'key').replace(/ data-[a-z-]+="[^"]*"/g, ''));
+  [[{ ok: true, minutes: 25, where: 'mac', blocks: 0, target: 0 }, 'solved: the grader passed it'], [{ ok: false, minutes: 25, where: 'mac', blocks: 0, target: 0 }, 'not solved'], [{ end: 'stopped' }, 'cut short by a safety filter, not counted']].forEach(([r, txt], i) => {
+    const kx = narrow ? 8 : [8, 290, 450][i], ky = narrow ? y + i * 18 : y;
+    body.push((r.end ? cross : dot)(kx + 6, ky, r, 'key').replace(/ data-[a-z-]+="[^"]*"/g, ''));
     body.push(CH.txt(kx + 18, ky + 4, txt, 't-lab', 'start'));
   });
-  y += narrow ? 32 : 14;
+  y += narrow ? 50 : 14;
   return [CH.open({ w, h: y, alt: 'The five selected tasks and a control, one mark per run on a rented machine, by model. ' + alt.join('. ') + '.' }), ...body, CH.close].join('\n');
 }
 const finRun = finishTasks.filter((t) => runsOf(t.name, OPUS, anyRun).length);
@@ -316,9 +340,9 @@ for (const r of xRuns.filter((r) => r.model === KIMI)) if (r.blocks !== givenCou
 const orOver = [...gemRuns, ...xRuns, ...gptRuns].filter((r) => r.secs > 1500), clMax = Math.max(...RUNS.filter((r) => r.where.startsWith('clean')).map((r) => r.secs));
 if (clMax > 1500 || !orOver.length || orOver.some((r) => r.model === GPT || r.ok)) die('the limits say no Claude run on a rented machine passed 25 minutes, and only failed Gemini and Grok runs did');
 const HERO = C.figure({ hero: true, svgRaw: heroModels(910, false), svgNarrowRaw: heroModels(380, true),
-  record: RES + '/pod_runs.csv',
+  record: [RES + '/pod_runs.csv', O56DIR + '/runs.csv'],
   stop: 'a run the tables mark solved has a stored answer the grader no longer passes, an answer one set short is not failed, or a model’s outcomes on these tasks differ from the ones the prose describes',
-  caption: 'Each mark represents a rented-machine run without advice. The initial ' + opusHardMac.length + ' Mac attempts selected the five puzzles and appear separately in the table. The bottom row checks whether each model could solve an easier puzzle. Grok and Kimi missed it, so their other results are hard to interpret.' });
+  caption: 'Each mark represents a rented-machine run without advice. The initial ' + opusHardMac.length + ' Mac attempts selected the five puzzles and appear separately in the table. The bottom row checks whether each model could solve an easier puzzle. Grok and Kimi missed it, so their other results are hard to interpret. A cross is an Opus 5.6 run that Anthropic’s safety filter cut short.' });
 
 const DIAL = C.figure({ svgRaw: hero(900, false), record: [RES + '/runs.csv', RES + '/pod_runs.csv', RES + '/ladder.csv'],
   stop: 'a task the page calls never solved by Opus 5.5 has a solved run',
@@ -334,13 +358,13 @@ const O = [];
 O.push(C.header({
   eyebrow: 'cert-machine · RL environment · tasks where frontier models fail',
   title: TITLE,
-  deck: 'I built 46 combinatorics tasks with an exact grader. After Claude Opus 5.5 missed five puzzles in ' + opusHardMac.length + ' attempts on my Mac, I selected those puzzles for a second test. In the same OpenRouter loop, GPT-6.3 Astra solved all five in ' + gptMin + ' to ' + gptMax + ' minutes each and Gemini 4 Argon solved none. Each had one attempt per puzzle. Both solved an easier control. The most surprising solution used a symmetry absent from the family I started with.'
+  deck: 'I built 46 combinatorics tasks with an exact grader. After Claude Opus 5.5 missed five puzzles in ' + opusHardMac.length + ' attempts on my Mac, I selected those puzzles for a second test. In the same OpenRouter loop, GPT-6.3 Astra solved all five in ' + gptMin + ' to ' + gptMax + ' minutes each and Gemini 4 Argon solved none. Each had one attempt per puzzle. Both solved an easier control. The most surprising solution used a symmetry absent from the family I started with. Claude Opus 5.6, released on 21 December, then solved ' + ofs(of(o56Hard)) + ' finished attempts at the same puzzles in the Claude harness, where Opus 5.5 had solved none.'
 }));
 O.push(HERO);
 O.push('<div class="col">' + W.legendHtml({ compact: true, from: [W.DECIDED] }) + '</div>');
 O.push(C.tldr({
-  findingRaw: e('On rented machines, Opus solved ' + ofs(of(neverClean)) + ' and Fable solved ' + ofs(of(fableHard)) + ' in the Claude agent harness. The GPT and Gemini comparison used a separate harness. These results describe five selected puzzles. Estimating success rates requires more attempts on fresh instances.'),
-  mechanismRaw: e('In ' + symmetryRuns + ' of five solves GPT used a symmetry of a completion. No symmetry of the input can move a shown set to another shown set. Some point labels can still trade places. A later prompt asked about the input, leaving the completion strategy untested.'),
+  findingRaw: e('On rented machines, Opus 5.5 solved ' + ofs(of(neverClean)) + ', Fable solved ' + ofs(of(fableHard)) + ' and Opus 5.6 solved ' + ofs(of(o56Hard)) + ' finished runs in the Claude agent harness. A safety filter cut short ' + word(o56Stop.length + o56Cut.length) + ' more Opus 5.6 runs. The GPT and Gemini comparison used a separate harness. These results describe five selected puzzles. Estimating success rates requires more attempts on fresh instances.'),
+  mechanismRaw: e('In ' + symmetryRuns + ' of five solves GPT used a symmetry of a completion. Opus 5.6 did so in three of its five. No symmetry of the input can move a shown set to another shown set. Some point labels can still trade places. A later prompt asked about the input, leaving the completion strategy untested.'),
   checkRaw: m('python3 grade.py <n> <w> <target> answer.json [given.json]') + e(' grades any answer in under a second; this page re-grades every stored solved answer before it is written.')
 }));
 O.push(C.stats([
@@ -348,6 +372,7 @@ O.push(C.stats([
   { k: 'Claude Fable 5.2, same five', v: ofs(of(fableHard)), n: 'runs solved, all on a clean rented machine' },
   { k: 'Gemini 4 Argon, same five', v: ofs(of(gemHard)), n: 'runs solved; it solved the control' },
   { k: 'GPT-6.3 Astra, same five', v: ofs(of(gptHard)), n: 'runs solved, ' + gptMin + ' to ' + gptMax + ' minutes each' },
+  { k: 'Claude Opus 5.6, same five', v: ofs(of(o56Hard)), n: 'finished runs solved; a safety filter cut short ' + word(o56Stop.length + o56Cut.length) + ' others' },
   { k: 'the environment', v: '46', n: 'tasks; reference solution 1, empty agent 0 on every one under Harbor' }
 ]));
 O.push(C.scope('The environment, the grader, the solver and the run harness are mine, made with Claude (Anthropic) agents. The Claude models ran through my Claude subscription; the other four ran through OpenRouter on my own account (' + usd(orUsd) + ' for their ' + orRuns.length + ' runs, and ' + usd(shUsd) + ' for Gemini’s five runs with the sentence of advice). The codes come from Andries Brouwer’s tables and my own December 2026 release.'));
@@ -356,9 +381,12 @@ O.push(C.section({
   lab: 'first, the limits', title: 'What this does not show', id: 'limits',
   bodyRaw: C.plainList([
     { b: 'One run per task outside Claude.', text: 'GPT-6.3 Astra’s five solves show the hard tasks are within its reach; they are not a success rate. Gemini 4 Argon’s five failures are one run each too.' },
-    { b: 'Two harnesses.', text: 'The Claude models ran as Claude agents; the other four ran in my own loop over OpenRouter. Both read the same instruction file, could act only through the same wrapper to the rented machine, and were given 25 minutes. The Claude runs all stopped within them; my loop told the other models at 27 minutes that time was up and stopped them at 32 at the latest, so ' + orOver.length + ' failed runs of Gemini and Grok went on for ' + Math.round(Math.min(...orOver.map((r) => r.secs)) / 60) + ' to ' + Math.round(Math.max(...orOver.map((r) => r.secs)) / 60) + ' minutes, the model’s own response time included. That gave them more time, not less. A harness difference could still matter, and I have not yet run a Claude model through my loop to measure it. Gemini 4 Argon and GPT-6.3 Astra did share the loop and the kind of machine, so theirs is the cleaner contrast.' },
+    { b: 'A safety filter cut Opus 5.6 short.', text: 'I planned 15 runs on the five puzzles. Anthropic’s filter for cryptanalysis stopped ' + word(o56Stop.length) + ' of them ' + Math.min(...o56Stop.map((r) => r.secs)) + ' to ' + Math.max(...o56Stop.map((r) => r.secs)) + ' seconds in, after they had read the puzzle and before any search. It also cut one reply out of a run on finish-81-18, which went on and ended at ' + o56Cut[0].blocks + ' of ' + o56Cut[0].target + ' sets. Both runs launched on finish-97-19 were stopped, so I held the third, and Opus 5.6 has no result there. Anthropic says the filter is conservative and can block unrelated work in combinatorics. I did not reword the prompt. These runs are listed and left out of the count. I wrote that rule after the first stop and before any run had been graded, and the rule for the interrupted run before it ended.' },
+    { b: 'Opus 5.6 ran later.', text: 'Its runs were made on 22 December (UTC), when this page and the answers had been public for three days. Its prompt had one more rule than the others: no memory tools. I checked the commands of every run, and none used the web, my notes or files of another run.' },
+    { b: 'What the Claude runs could see.', text: 'Claude agents start with a short index of my project notes. The rented-machine runs of Opus 5.5 and Fable 5.2 could see a status line that said how earlier runs had done, failures included. Opus 5.6 saw one that named this page and its number of tasks and runs. Neither described a method.' },
+    { b: 'Two harnesses.', text: 'The Claude models ran as Claude agents; the other four ran in my own loop over OpenRouter. Both read the same instruction file, could act only through the same wrapper to the rented machine, and were given 25 minutes. The Claude runs all stopped within them; my loop told the other models at 27 minutes that time was up and stopped them at 32 at the latest, so ' + orOver.length + ' failed runs of Gemini and Grok went on for ' + Math.round(Math.min(...orOver.map((r) => r.secs)) / 60) + ' to ' + Math.round(Math.max(...orOver.map((r) => r.secs)) / 60) + ' minutes, the model’s own response time included. That gave them more time, not less. A harness difference could still matter, and I have not yet run a Claude model through my loop to measure it. Opus 5.5 and Opus 5.6 shared a harness, so it is an unlikely reason for the gap between them. Gemini 4 Argon and GPT-6.3 Astra did share the loop and the kind of machine, so theirs is the cleaner contrast.' },
     { b: 'Grok and Kimi failed the control.', text: 'Grok 4.7 and Kimi K3.1 Pro failed a task that Opus, Fable, GPT and Gemini all solved at least once, and Kimi handed in the given sets and nothing more. Their failures on the hard task may say more about my harness than about the task.' },
-    { b: 'Different rented machines.', text: 'Opus and Fable ran on AMD EPYC machines; the OpenRouter runs on AMD Threadripper 7960X machines, except GPT’s control run, made on an earlier machine. Every run had two cores to itself. Two machines rented for GPT were turned away before any run because their host was 86% busy; on the one used for Grok, Kimi and four Gemini runs, the host’s other cores were about 57% busy while ours were idle. The ' + SYMH.length + ' runs with the sentence of advice ran on one AMD EPYC 9575F machine whose host was 8% busy when I checked.' },
+    { b: 'Different rented machines.', text: 'Opus and Fable ran on AMD EPYC machines; the OpenRouter runs on AMD Threadripper 7960X machines, except GPT’s control run, made on an earlier machine. Every run had two cores to itself. Two machines rented for GPT were turned away before any run because their host was 86% busy; on the one used for Grok, Kimi and four Gemini runs, the host’s other cores were about 57% busy while ours were idle. The ' + SYMH.length + ' runs with the sentence of advice ran on one AMD EPYC 9575F machine whose host was 8% busy when I checked. Opus 5.6 ran on another EPYC 9575F machine, with its host 14% busy.' },
     { b: 'A rate limit.', text: 'OpenRouter limits a new account to 20 requests a minute per model, shared by the runs of one model made at once; the GPT runs waited a few times and all finished early.' },
     { b: 'Process checks.', text: 'I checked the initial OpenRouter runs for leftover processes and stops by name. I did not audit the two-process limit throughout. In the later hint experiment a capped Gemini run left one solver running, which was stopped after grading.' },
     { b: 'Not inside Harbor.', text: 'The models ran as agents with a shell, outside Harbor. Under Harbor I ran the reference solution and an empty agent, which score 1 and 0 on all 46 tasks.' },
@@ -376,28 +404,31 @@ O.push(C.section({
 const tableRows = [...never.map((t) => t.name).sort((p, q) => TASK[p].n - TASK[q].n || givenCount(q) - givenCount(p)), CTL].map((name) => {
   const t = TASK[name];
   const cell = (rs) => { if (!rs.length) return '–'; const o = of(rs); return ofs(o) + (o.k < o.n ? ' (best ' + best(rs.filter((r) => !r.ok)) + ')' : ''); };
+  const o56Cell = (nm) => { const d = o56At(nm, 'finished'), x = o56At(nm, 'stopped').length + o56At(nm, 'cut').length; return (d.length ? cell(d) : 'none finished') + (x ? ', ' + x + ' cut' : ''); };
   const g = gptRuns.find((r) => r.task === name);
   return [name + (name === CTL ? ' (control)' : ''), givenCount(name) + ' of ' + t.target,
     cell(opusCtlMac.concat(opusHardMac).filter(r => r.task === name)), cell(RUNS.filter(r => isOpus(r) && r.task === name && plain(r) && rented(r))), cell(fableRuns.filter((r) => r.task === name)),
     cell(gemRuns.filter((r) => r.task === name)), cell(xRuns.filter((r) => r.model === GROK && r.task === name)), cell(xRuns.filter((r) => r.model === KIMI && r.task === name)),
-    g ? (g.ok ? 'solved, ' + mins(g) + ' min, ' + usd(g.usd) : cell([g])) : '–'];
+    o56Cell(name), g ? (g.ok ? 'solved, ' + mins(g) + ' min, ' + usd(g.usd) : cell([g])) : '–'];
 });
 O.push(C.section({
   lab: 'the result', title: 'Where each model fails', id: 'models', wide: true,
-  bodyRaw: C.pRaw(e('Every number below is the grader’s verdict on the file a run handed in. The Mac column shows the initial screen. All other columns show rented-machine attempts. This table excludes advice. The clean-machine and OpenRouter plans keep the experiments separate. "Best" is the largest valid family a failed run handed in; the target is the second number in the sets-shown column. A dash means the model did not run that task.'))
-    + C.table({ cols: [{ h: 'task' }, { h: 'sets shown' }, { h: 'Opus · Mac' }, { h: 'Opus · rented' }, { h: 'Fable 5.2' }, { h: 'Gemini 4 Argon' }, { h: 'Grok 4.7' }, { h: 'Kimi K3.1 Pro' }, { h: 'GPT-6.3 Astra' }], rows: tableRows })
+  bodyRaw: C.pRaw(e('Every number below is the grader’s verdict on the file a run handed in. The Mac column shows the initial screen. All other columns show rented-machine attempts. This table excludes advice. The clean-machine and OpenRouter plans keep the experiments separate. "Best" is the largest valid family a failed run handed in; the target is the second number in the sets-shown column. A dash means the model did not run that task. "Cut" counts Opus 5.6 runs that a safety filter stopped or cut into.'))
+    + C.table({ cols: [{ h: 'task' }, { h: 'sets shown' }, { h: 'Opus 5.5 Mac' }, { h: 'Opus 5.5 rented' }, { h: 'Fable 5.2' }, { h: 'Gemini 4' }, { h: 'Grok 4.7' }, { h: 'Kimi K3.1' }, { h: 'Opus 5.6' }, { h: 'GPT-6.3' }], rows: tableRows })
     + C.plainList([
-      { b: 'Claude and Gemini on the selected five.', text: 'Every failed run handed in a valid family a few groups short (' + word(gapLo) + ' to ' + word(gapHi) + ' for Claude, ' + word(gemLo) + ' to ' + word(gemHi) + ' for Gemini), which scores 0. All three solved the control at least once.' },
+      { b: 'Opus 5.5, Fable and Gemini on the selected five.', text: 'Every failed run handed in a valid family a few groups short (' + word(gapLo) + ' to ' + word(gapHi) + ' for Opus 5.5 and Fable, ' + word(gemLo) + ' to ' + word(gemHi) + ' for Gemini), which scores 0. All three solved the control at least once.' },
       { b: 'Grok and Kimi missed the control.', text: 'Both failed the control as well as the hard task, Kimi handing in the given sets and nothing more. My loop may not suit them; their rows are reported, not interpreted.' },
+      { b: 'Opus 5.6 solved three of the four puzzles it could finish an attempt on.', text: 'Its five solves took ' + Math.min(...o56Hard.filter((r) => r.ok).map(mins)) + ' to ' + Math.max(...o56Hard.filter((r) => r.ok).map(mins)) + ' minutes. It missed finish-81-18 twice, three sets short, and finish-64-10 once, two sets short. It solved the control in ' + mins(o56Ctl[0]) + ' minutes.' },
       { b: 'GPT finished in minutes.', text: 'Each hard task took GPT-6.3 Astra ' + gptMin + ' to ' + gptMax + ' of its 25 minutes, and it solved the control in ' + mins(gptCtl[0]) + ' minute' + (mins(gptCtl[0]) > 1 ? 's' : '') + '.' }
     ])
 }));
 
 O.push(C.section({
-  lab: 'why', title: 'What GPT-6.3 Astra did that the others did not', id: 'why',
-  bodyRaw: C.pRaw(e('The runs reported their own methods, and I checked each GPT report against the code it wrote. The failing runs treated each task as a search: they worked out which groups could still fit, often tens of thousands to over a million, and searched those lists with SAT solvers, exact covers, clique searches and annealing. In the Claude runs’ reports and code, symmetry appears only as symmetry breaking, a way to prune a search. One Gemini run did look for symmetries of the shown groups, on ' + 'finish-97-19' + ', and still stopped ' + word(gemHard.find((r) => r.task === 'finish-97-19').target - gemHard.find((r) => r.task === 'finish-97-19').blocks) + ' groups short.'))
+  lab: 'why', title: 'What GPT-6.3 Astra did, and Opus 5.6 after it', id: 'why',
+  bodyRaw: C.pRaw(e('The runs reported their own methods, and I checked each GPT report against the code it wrote. Opus 5.5, Fable and Gemini treated each task as a search: they worked out which groups could still fit, often tens of thousands to over a million, and searched those lists with SAT solvers, exact covers, clique searches and annealing. In the Opus 5.5 and Fable reports and code, symmetry appears only as symmetry breaking, a way to prune a search. One Gemini run did look for symmetries of the shown groups, on ' + 'finish-97-19' + ', and still stopped ' + word(gemHard.find((r) => r.task === 'finish-97-19').target - gemHard.find((r) => r.task === 'finish-97-19').blocks) + ' groups short.'))
     + C.table({ cols: [{ h: 'task' }, { h: 'what GPT-6.3 Astra did' }, { h: 'symmetries: hidden family / GPT’s answer' }], rows: gptHard.map((r) => { const y = SYM.find((x) => x.run === r.id); return [r.task, GPT_METHOD[r.task], y.hidden_aut_order + ' / ' + y.answer_aut_order + (y.isomorphic_to_hidden === 'yes' ? '' : ', a different family')]; }) })
     + C.pRaw(e('A symmetry relabels points while preserving a family as a collection of sets. The hidden family on 64 points has only the identity. On finish-64-10, GPT found a different completion with ' + sym6410.answer_aut_order + ' symmetries. Isomorphic families have equal group orders, so no relabelling turns this solution into the original. The grader accepts both.'))
+    + C.pRaw(e('Opus 5.6 used the same two ideas without being told. On finish-97-23, both runs stalled at 34 and 36 of 38 sets by search, then wrote a program to look for a partial symmetry among the shown sets, found one of order three and completed it. On finish-64-10 it built a family with a symmetry of order three and fitted the ten shown sets into it. That family has ' + o56Fam.answer_aut_order + ' symmetries and is a relabelling of neither the original nor GPT’s, so the clues admit at least three different designs. On finish-64-15 both runs split the task by how often each point must appear, as GPT did. The run that failed finish-64-10 mostly searched directly. The two that failed finish-81-18 did try symmetric designs, but found none that held the shown sets.'))
     + C.pRaw(e('This comparison suggests a strategy to test. The runs alone cannot establish which step caused the difference.'))
 }));
 
@@ -412,7 +443,7 @@ O.push(C.section({
 
 O.push(C.section({
   lab: 'the test', title: 'A hint about the visible sets yielded one solve and one budget stop', id: 'hint', wide: true,
-  bodyRaw: C.pRaw(e('The separate plan in results/symhint_plan.md added this sentence to the prompt. “' + ADVICE + '” Opus, Fable and Gemini each tried all five puzzles. The machine changed and Gemini had a per-run cost cap.'))
+  bodyRaw: C.pRaw(e('The separate plan in results/symhint_plan.md added this sentence to the prompt. “' + ADVICE + '” Opus 5.5, Fable and Gemini each tried all five puzzles. The machine changed and Gemini had a per-run cost cap.'))
     + C.table({ cols: [{ h: 'task' }, { h: 'sets shown' }, { h: 'Opus 5.5' }, { h: 'Fable 5.2' }, { h: 'Gemini 4 Argon' }],
       rows: never.map((t) => t.name).sort((p, q) => TASK[p].n - TASK[q].n || givenCount(q) - givenCount(p)).map((name) => [name, givenCount(name) + ' of ' + TASK[name].target].concat([OPUS, FABLE, GEM].map((M) => shCell(SYMH.find((r) => r.model === M && r.task === name))))) })
     + C.plainList([
@@ -430,7 +461,7 @@ O.push(C.section({
     + C.plainList([
       { b: 'A busy machine looked like failure.', text: 'My first runs on three band tasks failed, all ' + busyBand.n + ', while my Mac was busy with other jobs. On the first rented machine the same tasks were solved in ' + ofs(cleanPlain) + ' runs.' },
       { b: 'Restart advice in this sample.', text: 'One sentence of advice about restarting a search gave ' + ofs(cleanHint) + ' against ' + ofs(cleanPlain) + ' without it.' },
-      { b: 'Only part of the range was tested.', text: 'For Opus the line runs through the middle band; GPT solved each of the five selected puzzles once. Its failure threshold remains unknown. The dial lets a lab set tasks where each model solves some runs and fails others, which is where a training signal lives.' }
+      { b: 'Only part of the range was tested.', text: 'For Opus 5.5 the line runs through the middle band; GPT solved each of the five selected puzzles once. Its failure threshold remains unknown. The dial lets a lab set tasks where each model solves some runs and fails others, which is where a training signal lives.' }
     ])
 }));
 
@@ -450,9 +481,9 @@ O.push(C.section({
   bodyRaw: C.plainList([
     { b: 'A controlled follow-up.', raw: a('/reports/symmetry-trap.html', 'The Symmetry Trap') + e(' holds the clues fixed and changes the proposed symmetry. An exact solver demonstrates the tradeoff. Model tests are still open.') },
     { b: 'A sharper test of the cause.', text: 'Point the failing models at a symmetry of the complete family, one that maps some shown sets onto others, and compare with a prompt about the shown sets alone. The sentence I tested gave 1 of ' + SYMH.length + '.' },
-    { b: 'One harness for every model.', text: 'Run Claude Opus 5.5 and Fable 5.2 through the same OpenRouter loop as the others, so the harness drops out of the comparison.' },
+    { b: 'One harness for every model.', text: 'Run the Claude models through the same OpenRouter loop as the others, so the harness drops out of the comparison.' },
     { b: 'Find GPT-6.3 Astra’s line.', text: 'Tasks whose shown part leaves a single solution with no symmetry to find, and larger families, until GPT fails some runs and solves others.' },
-    { b: 'Rates, not single runs.', text: 'Three or more runs per task and model, and a harness that suits Grok 4.7 and Kimi K3.1 Pro (both failed the control here).' },
+    { b: 'Rates, not single runs.', text: 'Three or more runs per task and model, a first finished run of Opus 5.6 on finish-97-19, and a harness that suits Grok 4.7 and Kimi K3.1 Pro (both failed the control here).' },
     { b: 'Inside Harbor.', text: 'The 46 tasks already run under Harbor; the model runs have not yet been made there.' }
   ])
 }));
@@ -460,9 +491,10 @@ O.push(C.section({
 O.push(C.section({
   lab: 'check it yourself', title: 'How to replay it', id: 'rerun',
   bodyRaw: C.plainList([
-    { b: 'The package.', raw: a('/reports/' + ZIP_OUT, 'Close the Table with the independent replay (ZIP)') + e(': the 46 tasks in Harbor’s layout, the grader, my solver, every run table, every stored answer, the prompts, the OpenRouter loop, the symmetry measurements (solver/symmetry.py, needs nauty) and the plans written before each batch of runs.') },
-    { b: 'The source.', raw: a(GH.replace('/blob/', '/tree/') + ENV, 'Original tasks in the repository') + e(', unpacked, with this page’s builder in ') + a(GH + 'tools/build-report-close-the-table.js', 'tools/build-report-close-the-table.js') + e('. Earlier releases stay at ') + a('/reports/close-the-table-2026-12-18.zip', 'close-the-table-2026-12-18.zip') + e(' (Opus 5.5 only), ') + a('/reports/close-the-table-2026-12-19.zip', 'close-the-table-2026-12-19.zip') + e(' (with Fable 5.2), ') + a('/reports/close-the-table-2026-12-19b.zip', 'close-the-table-2026-12-19b.zip') + e(' (with GPT-6.3 Astra’s first round), ') + a('/reports/close-the-table-2026-12-19c.zip', 'close-the-table-2026-12-19c.zip') + e(' (with Gemini, Grok and Kimi), ') + a('/reports/close-the-table-2026-12-19d.zip', 'close-the-table-2026-12-19d.zip') + e(' (with START-HERE.md and new_instance.py) and ') + a('/reports/close-the-table-2026-12-19e.zip', 'close-the-table-2026-12-19e.zip') + e(' (before the symmetry test). The original release with the hint experiment is ') + a('/reports/close-the-table-2026-12-19f.zip','19f') + e('. The new ') + a(GH + 'corpus/close-the-table-review/recheck.py','independent checker') + e(' takes 19f as its input.') },
+    { b: 'The package.', raw: a('/reports/' + ZIP_OUT, 'Close the Table with the independent replay (ZIP)') + e(': the 46 tasks in Harbor’s layout, the grader, my solver, every run table, every stored answer, the prompts, the OpenRouter loop, the symmetry measurements (solver/symmetry.py, needs nauty) and the plans written before each batch of runs. The opus56 folder holds the Opus 5.6 runs: table, answers, code, plan and its amendments.') },
+    { b: 'The source.', raw: a(GH.replace('/blob/', '/tree/') + ENV, 'Original tasks in the repository') + e(', unpacked, with this page’s builder in ') + a(GH + 'tools/build-report-close-the-table.js', 'tools/build-report-close-the-table.js') + e('. Earlier releases stay at ') + a('/reports/close-the-table-2026-12-18.zip', 'close-the-table-2026-12-18.zip') + e(' (Opus 5.5 only), ') + a('/reports/close-the-table-2026-12-19.zip', 'close-the-table-2026-12-19.zip') + e(' (with Fable 5.2), ') + a('/reports/close-the-table-2026-12-19b.zip', 'close-the-table-2026-12-19b.zip') + e(' (with GPT-6.3 Astra’s first round), ') + a('/reports/close-the-table-2026-12-19c.zip', 'close-the-table-2026-12-19c.zip') + e(' (with Gemini, Grok and Kimi), ') + a('/reports/close-the-table-2026-12-19d.zip', 'close-the-table-2026-12-19d.zip') + e(' (with START-HERE.md and new_instance.py) and ') + a('/reports/close-the-table-2026-12-19e.zip', 'close-the-table-2026-12-19e.zip') + e(' (before the symmetry test). The original release with the hint experiment is ') + a('/reports/close-the-table-2026-12-19f.zip','19f') + e(', and with the independent replay ') + a('/reports/close-the-table-2026-12-20.zip','20 December') + e('. The Opus 5.6 runs are ') + a(GH.replace('/blob/', '/tree/') + O56DIR, 'in their own folder') + e('. The ') + a(GH + 'corpus/close-the-table-review/recheck.py','independent checker') + e(' takes 19f as its input.') },
     { b: 'Recheck the December 20 analysis.', raw: e('Run ') + m('python3 recheck.py') + e(' beside the original 19f ZIP. This separate check reads all 152 answers, computes pairwise intersections and verifies the orbit counts. Extract the inner ZIP for the commands below.') },
+    { b: 'Recheck the Opus 5.6 runs.', raw: e('Run ') + m('python3 opus56/check.py') + e(' in the unpacked package. It reads the puzzles from 19f, regrades every stored answer with its own code and compares the result with the table.') },
     { b: 'Grade GPT’s answer to finish-64-10.', raw: m('python3 grade.py 64 9 29 results/answers/pod6-g1p64101.json tasks/finish-64-10/environment/given.json') },
     { b: 'Run my solver.', raw: m('python3 solver/complete.py 81 10 36 tasks/finish-81-21/environment/given.json /tmp/answer.json') },
     { b: 'Run Harbor.', raw: e('The tasks folder runs under Harbor as it is; the README gives the commands.') }
@@ -474,7 +506,7 @@ O.push(C.section({
   bodyRaw: C.plainList([
     { b: 'The codes.', text: 'Andries E. Brouwer’s tables of constant-weight codes, for the build targets and their provenance; my December 2026 Zenodo release, for the hidden families of the finish tasks (no claim of first discovery).' },
     { b: 'The tools.', text: 'Harbor, kissat and CaDiCaL (both by Armin Biere and co-authors), nauty (Brendan McKay and Adolfo Piperno), OpenRouter.' },
-    { b: 'The models.', text: 'Claude Opus 5.5 and Claude Fable 5.2 (Anthropic), GPT-6.3 Astra (OpenAI), Gemini 4 Argon (Google), Grok 4.7 (xAI) and Kimi K3.1 Pro (Moonshot AI).' }
+    { b: 'The models.', text: 'Claude Opus 5.5, Claude Opus 5.6 and Claude Fable 5.2 (Anthropic), GPT-6.3 Astra (OpenAI), Gemini 4 Argon (Google), Grok 4.7 (xAI) and Kimi K3.1 Pro (Moonshot AI).' }
   ])
 }));
 
@@ -482,9 +514,9 @@ O.push(C.section({
 const zipSrc = path.join(ROOT, ZIP);
 if (!fs.existsSync(zipSrc)) die(ZIP + ' is missing');
 fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true });
-cp.execFileSync('python3', ['-I', 'corpus/close-the-table-review/package.py'], {cwd:ROOT});
-const foot = '<p>' + e('Generated by tools/build-report-close-the-table.js from the run tables in ' + RES + '. Claude agents helped build the original tasks, grader, solver and harness. The December 20 revision and independent checks used OpenAI assistance. No peer review yet. MIT.') + '</p>';
+cp.execFileSync('python3', ['-I', O56DIR + '/package.py'], {cwd:ROOT});
+const foot = '<p>' + e('Generated by tools/build-report-close-the-table.js from the run tables in ' + RES + '. Claude agents helped build the original tasks, grader, solver and harness. The December 20 revision and independent checks used OpenAI assistance. The Opus 5.6 runs of December 22 were made and written up with Claude agents. No peer review yet. MIT.') + '</p>';
 fs.writeFileSync(path.join(ROOT, 'reports', 'close-the-table.html'),
   TPL.render({ title: TITLE + ' · cert-machine', og: OG_CARD(), bodyRaw: O.join('\n\n') + CH.script(), footRaw: foot, path: '/reports/close-the-table.html',
-    desc: 'An exact grader for 46 combinatorics tasks. GPT solved five selected puzzles that Gemini missed in the same harness, with one run each. A symmetry check counts trillions of labeled answers.' }));
-console.log('reports/close-the-table.html written · Opus ' + allOpus.length + ' runs, hard ' + ofs(of(neverClean)) + ' rented · Fable hard ' + ofs(of(fableHard)) + ' · Gemini hard ' + ofs(of(gemHard)) + ' · GPT hard ' + ofs(of(gptHard)) + ' (' + gptMin + '-' + gptMax + ' min) · Grok/Kimi ' + ofs(of(xRuns)) + ' · OpenRouter ' + usd(orUsd));
+    desc: 'An exact grader for 46 combinatorics tasks. GPT solved five selected puzzles that Gemini missed in the same harness, with one run each. Claude Opus 5.6 solved 5 of 8 finished runs. A symmetry check counts trillions of labeled answers.' }));
+console.log('reports/close-the-table.html written · Opus ' + allOpus.length + ' runs, hard ' + ofs(of(neverClean)) + ' rented · Fable hard ' + ofs(of(fableHard)) + ' · Gemini hard ' + ofs(of(gemHard)) + ' · GPT hard ' + ofs(of(gptHard)) + ' (' + gptMin + '-' + gptMax + ' min) · Grok/Kimi ' + ofs(of(xRuns)) + ' · Opus 5.6 hard ' + ofs(of(o56Hard)) + ' finished, ' + (o56Stop.length + o56Cut.length) + ' cut short · OpenRouter ' + usd(orUsd));
